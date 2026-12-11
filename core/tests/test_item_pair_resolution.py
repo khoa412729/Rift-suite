@@ -687,3 +687,82 @@ class ItemPairResolutionTests(unittest.TestCase):
         self.assertEqual(m["new_special_pair_links"],0)
         self.assertEqual(m["exact_current_pair_admissions"],0)
         self.assertFalse(review["runtime_activation_allowed"] or review["release_admitted"])
+
+    def test_predicate_resolution_all_complementary_roles(self):
+        r = self.r
+        review = r["predicate_resolution"]
+        cat = sorted(self.d["item_rift_scope"]["catalog_ids"])
+        roles, covered, pools = {i:{} for i in cat}, set(), {}
+        def add(a,b,tag,pp,cp):
+            if a == b: return
+            covered.add(tuple(sorted((a,b))))
+            for i,side,pool in ((a,"P",pp),(b,"C",cp)):
+                roles[i].setdefault(tag,{"P":set(),"C":set()})[side].add(pool)
+        for x in r["relations"]:
+            add(x["producer"],x["consumer"],"relations:"+x["family"],"relation:"+x["producer"],"relation:"+x["consumer"])
+        for block in ("family_expansion","card_link_expansion","event_context_expansion"):
+            for f in r[block]["families"]:
+                for a in f["producers"]:
+                    for b in f["consumers"]:
+                        add(a["entity_id"],b["entity_id"],block+":"+f["id"],"producer","consumer")
+        for block in ("root_rule_expansion","scaling_context_expansion","temporal_event_expansion"):
+            pools.update(r[block]["pools"])
+            for f in r[block]["families"]:
+                for a in pools[f["producer_pool"]]["members"]:
+                    for b in pools[f["consumer_pool"]]["members"]:
+                        add(a,b,block+":"+f["root_rule"],f["producer_pool"],f["consumer_pool"])
+        covered.update(tuple(sorted((a,b))) for g in r["purchase_groups"] for a,b in combinations(g["members"],2))
+        signatures, pair_signatures = {}, {}
+        for a,b in combinations(cat,2):
+            if (a,b) in covered: continue
+            u,v = roles[a],roles[b]
+            for k in u.keys() & v.keys():
+                for p,c in ((u[k]["P"],v[k]["C"]),(v[k]["P"],u[k]["C"])):
+                    for x in p:
+                        for y in c:
+                            s = "|".join((k,x,y))
+                            signatures.setdefault(s,set()).add((a,b))
+                            pair_signatures.setdefault((a,b),set()).add(s)
+        m = review["metrics"]
+        self.assertEqual(set(signatures),set(review["signatures"]))
+        self.assertEqual(len(pair_signatures),m["candidate_pairs"])
+        self.assertEqual(m["candidate_pairs"],r["material_family_review"]["metrics"]["role_topology"]["complementary_role_candidate"])
+        self.assertEqual(len(signatures),m["distinct_role_signatures"])
+        roots = {x["id"] for x in review["roots"]}
+        self.assertEqual(len(roots),m["root_groups"])
+        kinds = dict.fromkeys(review["route_definitions"],0)
+        pair_kinds = dict(kinds)
+        for s,pairs in signatures.items():
+            x = review["signatures"][s]
+            self.assertEqual(x["distinct_residual_pairs"],len(pairs))
+            self.assertIn(x["root"],roots)
+            self.assertFalse(x["current_admission"])
+            self.assertTrue(x["reason"])
+            kinds[x["route"]] += 1
+        for ids in pair_signatures.values():
+            rs = {review["signatures"][i]["route"] for i in ids}
+            pair_kinds["source_limited" if "source_limited" in rs else "generic_or_indirect" if "generic_or_indirect" in rs else "separate_predicates"] += 1
+        self.assertEqual(kinds,m["signature_routes"])
+        self.assertEqual(pair_kinds,m["disjoint_pair_routes"])
+        self.assertEqual(sum(pair_kinds.values()),m["candidate_pairs"])
+        fields = []
+        for d in review["patch_deltas"]:
+            self.assertFalse(d["current_admission"])
+            self.assertTrue(d["source_locator"] and d["section"])
+            for entity,field,value in d["fields"]:
+                self.assertIn(entity,cat)
+                self.assertIsInstance(value,(int,float))
+                fields.append((entity,field,d["source_patch"]))
+        self.assertEqual(len(fields),len(set(fields)))
+        self.assertEqual(len(fields),m["patch_delta_fields"])
+        e = {x["id"]:x for x in review["conditional_examples"]}
+        self.assertAlmostEqual(e["ordinary_haste"]["result"],12/(1+50/100))
+        self.assertEqual(e["haste_frequency_vs_item_timer"]["result"],4)
+        self.assertEqual(e["rod_veteran_mana_delta"]["result"],5*40)
+        self.assertAlmostEqual(e["luden_first_packet"]["result"],80+0.09*200)
+        self.assertAlmostEqual(e["luden_later_packet"]["result"],22.5+0.014*200)
+        self.assertEqual(len(e),m["conditional_examples"])
+        self.assertEqual(m["remaining_unclassified_candidate_pairs"],0)
+        self.assertEqual(m["new_special_pair_links"],0)
+        self.assertEqual(m["exact_current_pair_admissions"],0)
+        self.assertFalse(review["runtime_activation_allowed"] or review["release_admitted"])

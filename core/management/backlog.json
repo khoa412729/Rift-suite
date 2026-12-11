@@ -2507,6 +2507,58 @@
         ],
         "ci": "candidate_pending",
         "next": "Only concrete complementary-root predicate gaps and new documentary sources; ordinary stat routes need no forced edge. Retain source-limited order and external deferral; after source-bounded item pair closure advance item x rune."
+      },
+      "predicate_resolution": {
+        "baseline": "e22c80a51e6aa8adfe9197e8280bb100adfd7700",
+        "receipt": "knowledge/item_pair_resolution.json#predicate_resolution",
+        "metrics": {
+          "candidate_pairs": 812,
+          "root_groups": 15,
+          "distinct_role_signatures": 64,
+          "signature_routes": {
+            "source_limited": 27,
+            "generic_or_indirect": 15,
+            "separate_predicates": 22
+          },
+          "disjoint_pair_routes": {
+            "source_limited": 117,
+            "generic_or_indirect": 479,
+            "separate_predicates": 216
+          },
+          "patch_delta_fields": 29,
+          "conditional_examples": 5,
+          "new_special_pair_links": 0,
+          "exact_current_pair_admissions": 0,
+          "remaining_unclassified_candidate_pairs": 0
+        },
+        "prior_ci": [
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48701624199,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48701624196,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48701624148,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48701624214,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "ci": "candidate_pending",
+        "next": "Verify exact CI, check source-limited role signatures for any remaining concrete documentary path; close bounded item-pair static queue only when none remain, then advance item x rune. Retain all external gates."
       }
     }
   }

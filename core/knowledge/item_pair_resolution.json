@@ -16401,5 +16401,1253 @@
     "empirical_deferred": true,
     "runtime_activation_allowed": false,
     "release_admitted": false
+  },
+  "predicate_resolution": {
+    "baseline": "e22c80a51e6aa8adfe9197e8280bb100adfd7700",
+    "reviewed_at": "2026-12-11",
+    "policy": "Classify every complementary-role residual by exact prior pool signature, not root name alone. Pair bucket takes source_limited precedence, then generic_or_indirect, then separate_predicates. This is conservative research routing; generic or separate does not prove gameplay independence. Store role signature aggregate, not 812 duplicate pair rows. Root summaries retain unresolved fields; owner client evidence priority and historical patch scope preserved.",
+    "route_definitions": {
+      "generic_or_indirect": "General stat/packet or opportunity-frequency effect, no new pair-specific edge justified.",
+      "separate_predicates": "The two mapped roles describe different event or resource predicates; require a named bridge to reopen.",
+      "source_limited": "Potential materially linked event/channel where exact eligibility, order or stacking is not established; defer unsupported conclusions."
+    },
+    "roots": [
+      {
+        "id": "cooldown_event_recovery",
+        "default_route": "generic_or_indirect",
+        "boundary": "Ordinary skill frequency and attack frequency do not themselves alter another item's internal cooldown. Separate base ability haste, flat own-cooldown reduction and remaining ability cooldown reduction; require a documented consumer event.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "1.1",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-1-1/",
+            "section": "Game Systems / Ability Haste",
+            "retrieved_at": "2026-12-11"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Marksman Item Adjustments / Kircheis Shard; Yun Tal Wildarrows",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Dynamic haste sampling, simultaneous events and cooldown floors remain source-limited.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "mobility_state",
+        "default_route": "generic_or_indirect",
+        "boundary": "Two movement-stat contributions use the ordinary stat pipeline, not a special proc pair. Phage's nonstacking effect is local, not a universal restriction.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Other Item Adjustments / Phage; Youmuu's Ghostblade",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Exact movement soft caps and flat/percent/slow ordering not established.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "combat_clock",
+        "default_route": "source_limited",
+        "boundary": "Combat state, periodic damage and resistance ramp are different clocks. A damage packet uses the applicable resistance; an armor source is not a magic-resistance source. Separate owner, attacker, target and clock.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.0d",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0d/",
+            "section": "Items / Unending Despair / Anguish",
+            "retrieved_at": "2026-12-11"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Other Item Adjustments / Amaranth's Twinguard; Force of Nature",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "First tick, combat entry and exit, max-stack hit, simultaneous periodic effects and refresh order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "mana_event_windows",
+        "default_route": "source_limited",
+        "boundary": "Mana charge, spending, refund and restoration are distinct. Attacking is not by itself mana expenditure; a generic ability cast need not spend mana.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Manamune / Mana Charge; Whispering Circlet / Harmony; Essence Reaver / Spellblade",
+            "retrieved_at": "2026-12-11"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3f",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+            "section": "Items / Rod of Ages / Eternity",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Whether gross or net spend is credited, charge window phase, refund ordering, multiple eligible sources.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "counter_classes",
+        "default_route": "generic_or_indirect",
+        "boundary": "Attack speed changes the rate of eligible events; it does not turn every delivered payload into a basic attack or a critical strike. Crit multiplier only applies to eligible damage.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Marksman Item Adjustments / Yun Tal; Kraken Slayer; Infinity Edge; Runaan's Hurricane",
+            "retrieved_at": "2026-12-11"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3d",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3d/",
+            "section": "Item / Fiendhunter Bolts",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Secondary event credit and crit-defense eligibility require packet-specific evidence.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ally_chain_clock",
+        "default_route": "source_limited",
+        "boundary": "Takedown healing, periodic ally healing, and healing/shield-triggered payloads are distinct; require correct recipient, credited owner and actual eligible event.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.2",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+            "section": "Cryptbloom / Life from Death",
+            "retrieved_at": "2026-12-11"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Diadem; Echoes of Helia; Harmonic Echo",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Recursive procs, consumption order, overheal and recipient ties.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "slow_and_cc_roles",
+        "default_route": "source_limited",
+        "boundary": "Spell denial, duration reduction, slow magnitude resistance and cleanse are separate defenses; slow is not universally immobilization. Require that the same hostile effect is eligible.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.2",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+            "section": "Banshee's Veil / Annul",
+            "retrieved_at": "2026-12-11"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Serylda's Grudge / Icy; Imperial Mandate / Command",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Shield/cleanse order, immunity, status class and multiple mark credit.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "ally_buff_routing",
+        "default_route": "generic_or_indirect",
+        "boundary": "Staff grants AP and skill haste; Censer grants attack speed and attack payload to caster and other recipient. A stat buff is not an unrelated on-hit event.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Ardent Censer / Censer; Staff of Flowing Waters / Rapids",
+            "retrieved_at": "2026-12-11"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3g",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+            "section": "Items / Ardent Censer",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Multiple caster buff stacking/refresh and indirect AP-to-attack conversion require explicit effect.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "vamp_and_shield_suppression",
+        "default_route": "separate_predicates",
+        "boundary": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield / Lifesteal; Bloodthirster / Ichorshield",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Cross-resource conversion order and effective received healing or shielding remain separately scoped.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "heal_scope",
+        "default_route": "source_limited",
+        "boundary": "Direct self healing, lifesteal, heal/shield power and overheal conversion require distinct eligibility. Wounds targets healing, not shield capacity by default.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield / Lifesteal; Bloodthirster / Ichorshield; Forbidden Idol",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Whether lifesteal receives heal/shield power and pre/post mitigation basis; no formula assumed.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "armor_personal_vs_shared",
+        "default_route": "generic_or_indirect",
+        "boundary": "Same-bucket personal armor penetration uses the shared stat model; historical same-owner purchase groups are distinct from opposing or allied owners.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.0",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+            "section": "Equipment Mutual Exclusivity Changes",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Flat versus percent stacking, negative resistance, current shop compatibility, shared shred order.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "mr_personal_vs_shared",
+        "default_route": "generic_or_indirect",
+        "boundary": "Personal MR penetration is separate from Bloodletter target reduction. Do not aggregate allied owners' personal penetration.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.2",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+            "section": "All Tier 3 Mage Items Adjustments; Bloodletter's Curse / Vile Decay",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Same-bucket stacking and current order are not specified.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "mana_conversion",
+        "default_route": "source_limited",
+        "boundary": "A mana stat is not AP without an evidenced conversion; each downstream coefficient must use its own stat basis.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Manamune / Awe; Muramana / Shock; Whispering Circlet / Harmony",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "AP conversion and amplification order, current scope and rounding.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "stat_scaling",
+        "default_route": "source_limited",
+        "boundary": "AP amplification, health conversion, mana-derived damage and AP-scaled effects are separate. Require the matching stat channel and ownership.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Muramana / Shock; Nashor's Tooth / Gnaw; Diadem of Songs",
+            "retrieved_at": "2026-12-11"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.2",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+            "section": "Mage item adjustments",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "No generic same-hit conversion ordering or chained coefficient.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "secondary_target_events",
+        "default_route": "source_limited",
+        "boundary": "Range changes target access; a secondary bolt may carry a payload but is not automatically another attack. Distinct secondary delivery mechanisms require explicit target eligibility.",
+        "sources": [
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Rapid Firecannon / Sharpshooter; Statikk Shiv / Electrospark; Runaan's Hurricane / Wind's Fury",
+            "retrieved_at": "2026-12-11"
+          },
+          {
+            "source_id": "riot_global",
+            "source_patch": "7.3f",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+            "section": "Items / Luden's Echo",
+            "retrieved_at": "2026-12-11"
+          }
+        ],
+        "remaining": "Target selection, recursion, same-target double delivery and attack credit remain unknown.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "signatures": {
+      "relations:stat_scaling|relation:item:muramana|relation:item:nashor-s-tooth": {
+        "root": "stat_scaling",
+        "producer_role": "relation:item:muramana",
+        "consumer_role": "relation:item:nashor-s-tooth",
+        "route": "source_limited",
+        "reason": "AP amplification, health conversion, mana-derived damage and AP-scaled effects are separate. Require the matching stat channel and ownership.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "relations:stat_scaling|relation:item:muramana|relation:item:riftmaker": {
+        "root": "stat_scaling",
+        "producer_role": "relation:item:muramana",
+        "consumer_role": "relation:item:riftmaker",
+        "route": "source_limited",
+        "reason": "AP amplification, health conversion, mana-derived damage and AP-scaled effects are separate. Require the matching stat channel and ownership.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "relations:stat_scaling|relation:item:rabadon-s-deathcap|relation:item:diadem-of-songs": {
+        "root": "stat_scaling",
+        "producer_role": "relation:item:rabadon-s-deathcap",
+        "consumer_role": "relation:item:diadem-of-songs",
+        "route": "source_limited",
+        "reason": "AP amplification, health conversion, mana-derived damage and AP-scaled effects are separate. Require the matching stat channel and ownership.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "root_rule_expansion:armor_personal_vs_shared|flat_armor_pen|flat_armor_pen": {
+        "root": "armor_personal_vs_shared",
+        "producer_role": "flat_armor_pen",
+        "consumer_role": "flat_armor_pen",
+        "route": "generic_or_indirect",
+        "reason": "Same-bucket personal armor penetration uses the shared stat model; historical same-owner purchase groups are distinct from opposing or allied owners.",
+        "distinct_residual_pairs": 4,
+        "current_admission": false
+      },
+      "root_rule_expansion:armor_personal_vs_shared|percent_armor_pen|percent_armor_pen": {
+        "root": "armor_personal_vs_shared",
+        "producer_role": "percent_armor_pen",
+        "consumer_role": "percent_armor_pen",
+        "route": "generic_or_indirect",
+        "reason": "Same-bucket personal armor penetration uses the shared stat model; historical same-owner purchase groups are distinct from opposing or allied owners.",
+        "distinct_residual_pairs": 4,
+        "current_admission": false
+      },
+      "root_rule_expansion:heal_scope|heal_shield_power|lifesteal": {
+        "root": "heal_scope",
+        "producer_role": "heal_shield_power",
+        "consumer_role": "lifesteal",
+        "route": "source_limited",
+        "reason": "Direct self healing, lifesteal, heal/shield power and overheal conversion require distinct eligibility. Wounds targets healing, not shield capacity by default.",
+        "distinct_residual_pairs": 20,
+        "current_admission": false
+      },
+      "root_rule_expansion:heal_scope|wounds|self_shield": {
+        "root": "heal_scope",
+        "producer_role": "wounds",
+        "consumer_role": "self_shield",
+        "route": "separate_predicates",
+        "reason": "Wounds is not an independent shield capacity modifier; preserve indirect overheal-to-shield possibility.",
+        "distinct_residual_pairs": 6,
+        "current_admission": false
+      },
+      "root_rule_expansion:mr_personal_vs_shared|flat_magic_pen|flat_magic_pen": {
+        "root": "mr_personal_vs_shared",
+        "producer_role": "flat_magic_pen",
+        "consumer_role": "flat_magic_pen",
+        "route": "generic_or_indirect",
+        "reason": "Personal MR penetration is separate from Bloodletter target reduction. Do not aggregate allied owners' personal penetration.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "root_rule_expansion:mr_personal_vs_shared|percent_magic_pen|percent_magic_pen": {
+        "root": "mr_personal_vs_shared",
+        "producer_role": "percent_magic_pen",
+        "consumer_role": "percent_magic_pen",
+        "route": "generic_or_indirect",
+        "reason": "Personal MR penetration is separate from Bloodletter target reduction. Do not aggregate allied owners' personal penetration.",
+        "distinct_residual_pairs": 4,
+        "current_admission": false
+      },
+      "scaling_context_expansion:ally_buff_routing|ally_ap_haste_buff|attack_speed": {
+        "root": "ally_buff_routing",
+        "producer_role": "ally_ap_haste_buff",
+        "consumer_role": "attack_speed",
+        "route": "separate_predicates",
+        "reason": "Staff AP/haste is not an attack-speed or lifesteal grant; a bridge requires a documented AP scaling or other eligible event.",
+        "distinct_residual_pairs": 13,
+        "current_admission": false
+      },
+      "scaling_context_expansion:ally_buff_routing|ally_ap_haste_buff|extra_on_hit": {
+        "root": "ally_buff_routing",
+        "producer_role": "ally_ap_haste_buff",
+        "consumer_role": "extra_on_hit",
+        "route": "separate_predicates",
+        "reason": "Staff AP/haste is not an attack-speed or lifesteal grant; a bridge requires a documented AP scaling or other eligible event.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "scaling_context_expansion:ally_buff_routing|ally_ap_haste_buff|lifesteal": {
+        "root": "ally_buff_routing",
+        "producer_role": "ally_ap_haste_buff",
+        "consumer_role": "lifesteal",
+        "route": "separate_predicates",
+        "reason": "Staff AP/haste is not an attack-speed or lifesteal grant; a bridge requires a documented AP scaling or other eligible event.",
+        "distinct_residual_pairs": 4,
+        "current_admission": false
+      },
+      "scaling_context_expansion:mana_conversion|mana_stat|ap_damage_coeff": {
+        "root": "mana_conversion",
+        "producer_role": "mana_stat",
+        "consumer_role": "ap_damage_coeff",
+        "route": "source_limited",
+        "reason": "A mana stat is not AP without an evidenced conversion; each downstream coefficient must use its own stat basis.",
+        "distinct_residual_pairs": 17,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|shield_suppression|lifesteal": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "shield_suppression",
+        "consumer_role": "lifesteal",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 3,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|shield_suppression|omnivamp": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "shield_suppression",
+        "consumer_role": "omnivamp",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|wounds_extra|ally_protection": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "wounds_extra",
+        "consumer_role": "ally_protection",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|wounds_extra|health_shield_bonus": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "wounds_extra",
+        "consumer_role": "health_shield_bonus",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|wounds_extra|health_shield_max": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "wounds_extra",
+        "consumer_role": "health_shield_max",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|wounds_extra|max_mana_to_shield": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "wounds_extra",
+        "consumer_role": "max_mana_to_shield",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|wounds_extra|self_shield": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "wounds_extra",
+        "consumer_role": "self_shield",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|wounds|ally_protection": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "wounds",
+        "consumer_role": "ally_protection",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|wounds|health_shield_bonus": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "wounds",
+        "consumer_role": "health_shield_bonus",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|wounds|health_shield_max": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "wounds",
+        "consumer_role": "health_shield_max",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 3,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|wounds|max_mana_to_shield": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "wounds",
+        "consumer_role": "max_mana_to_shield",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 4,
+        "current_admission": false
+      },
+      "scaling_context_expansion:vamp_and_shield_suppression|wounds|self_shield": {
+        "root": "vamp_and_shield_suppression",
+        "producer_role": "wounds",
+        "consumer_role": "self_shield",
+        "route": "separate_predicates",
+        "reason": "Healing reduction and shield reduction address different resource events; no cross-application by shared root alone. Do not infer an exception for an item that converts healing into shields.",
+        "distinct_residual_pairs": 6,
+        "current_admission": false
+      },
+      "temporal_event_expansion:ally_chain_clock|ally_heal_chain_source|periodic_ally_heal": {
+        "root": "ally_chain_clock",
+        "producer_role": "ally_heal_chain_source",
+        "consumer_role": "periodic_ally_heal",
+        "route": "source_limited",
+        "reason": "Specific recipient, eligibility and event sequence required; no automatic cross-proc.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "temporal_event_expansion:ally_chain_clock|heal_shield_power|damage_after_heal_chain": {
+        "root": "ally_chain_clock",
+        "producer_role": "heal_shield_power",
+        "consumer_role": "damage_after_heal_chain",
+        "route": "source_limited",
+        "reason": "Specific recipient, eligibility and event sequence required; no automatic cross-proc.",
+        "distinct_residual_pairs": 6,
+        "current_admission": false
+      },
+      "temporal_event_expansion:ally_chain_clock|takedown_effect|periodic_ally_heal": {
+        "root": "ally_chain_clock",
+        "producer_role": "takedown_effect",
+        "consumer_role": "periodic_ally_heal",
+        "route": "source_limited",
+        "reason": "Specific recipient, eligibility and event sequence required; no automatic cross-proc.",
+        "distinct_residual_pairs": 14,
+        "current_admission": false
+      },
+      "temporal_event_expansion:ally_chain_clock|wounds_extra|damage_after_heal_chain": {
+        "root": "ally_chain_clock",
+        "producer_role": "wounds_extra",
+        "consumer_role": "damage_after_heal_chain",
+        "route": "source_limited",
+        "reason": "Specific recipient, eligibility and event sequence required; no automatic cross-proc.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "temporal_event_expansion:ally_chain_clock|wounds|damage_after_heal_chain": {
+        "root": "ally_chain_clock",
+        "producer_role": "wounds",
+        "consumer_role": "damage_after_heal_chain",
+        "route": "source_limited",
+        "reason": "Specific recipient, eligibility and event sequence required; no automatic cross-proc.",
+        "distinct_residual_pairs": 8,
+        "current_admission": false
+      },
+      "temporal_event_expansion:combat_clock|combat_ramp|armor": {
+        "root": "combat_clock",
+        "producer_role": "combat_ramp",
+        "consumer_role": "armor",
+        "route": "generic_or_indirect",
+        "reason": "Use packet damage class and defender stat; not a new pair-specific clock. Mixed pools do not imply every packet is affected.",
+        "distinct_residual_pairs": 23,
+        "current_admission": false
+      },
+      "temporal_event_expansion:combat_clock|combat_ramp|combat_ramp": {
+        "root": "combat_clock",
+        "producer_role": "combat_ramp",
+        "consumer_role": "combat_ramp",
+        "route": "source_limited",
+        "reason": "Require matching combat owner, clock and trigger; simultaneous expiry or periodic overlap unresolved.",
+        "distinct_residual_pairs": 3,
+        "current_admission": false
+      },
+      "temporal_event_expansion:combat_clock|combat_ramp|magic_resistance": {
+        "root": "combat_clock",
+        "producer_role": "combat_ramp",
+        "consumer_role": "magic_resistance",
+        "route": "generic_or_indirect",
+        "reason": "Use packet damage class and defender stat; not a new pair-specific clock. Mixed pools do not imply every packet is affected.",
+        "distinct_residual_pairs": 11,
+        "current_admission": false
+      },
+      "temporal_event_expansion:combat_clock|periodic_enemy_damage|armor": {
+        "root": "combat_clock",
+        "producer_role": "periodic_enemy_damage",
+        "consumer_role": "armor",
+        "route": "generic_or_indirect",
+        "reason": "Use packet damage class and defender stat; not a new pair-specific clock. Mixed pools do not imply every packet is affected.",
+        "distinct_residual_pairs": 65,
+        "current_admission": false
+      },
+      "temporal_event_expansion:combat_clock|periodic_enemy_damage|magic_resistance": {
+        "root": "combat_clock",
+        "producer_role": "periodic_enemy_damage",
+        "consumer_role": "magic_resistance",
+        "route": "generic_or_indirect",
+        "reason": "Use packet damage class and defender stat; not a new pair-specific clock. Mixed pools do not imply every packet is affected.",
+        "distinct_residual_pairs": 40,
+        "current_admission": false
+      },
+      "temporal_event_expansion:combat_clock|periodic_enemy_damage|periodic_enemy_damage": {
+        "root": "combat_clock",
+        "producer_role": "periodic_enemy_damage",
+        "consumer_role": "periodic_enemy_damage",
+        "route": "source_limited",
+        "reason": "Require matching combat owner, clock and trigger; simultaneous expiry or periodic overlap unresolved.",
+        "distinct_residual_pairs": 5,
+        "current_admission": false
+      },
+      "temporal_event_expansion:combat_clock|resistance_ramp|combat_exit_recovery": {
+        "root": "combat_clock",
+        "producer_role": "resistance_ramp",
+        "consumer_role": "combat_exit_recovery",
+        "route": "source_limited",
+        "reason": "Require matching combat owner, clock and trigger; simultaneous expiry or periodic overlap unresolved.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "temporal_event_expansion:combat_clock|resistance_ramp|combat_ramp": {
+        "root": "combat_clock",
+        "producer_role": "resistance_ramp",
+        "consumer_role": "combat_ramp",
+        "route": "source_limited",
+        "reason": "Require matching combat owner, clock and trigger; simultaneous expiry or periodic overlap unresolved.",
+        "distinct_residual_pairs": 3,
+        "current_admission": false
+      },
+      "temporal_event_expansion:combat_clock|resistance_ramp|periodic_enemy_damage": {
+        "root": "combat_clock",
+        "producer_role": "resistance_ramp",
+        "consumer_role": "periodic_enemy_damage",
+        "route": "source_limited",
+        "reason": "Require matching combat owner, clock and trigger; simultaneous expiry or periodic overlap unresolved.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "temporal_event_expansion:cooldown_event_recovery|ability_haste_stat|basic_ability_cast_trigger": {
+        "root": "cooldown_event_recovery",
+        "producer_role": "ability_haste_stat",
+        "consumer_role": "basic_ability_cast_trigger",
+        "route": "generic_or_indirect",
+        "reason": "Ordinary ability haste may change opportunity frequency, not direct item cooldown.",
+        "distinct_residual_pairs": 270,
+        "current_admission": false
+      },
+      "temporal_event_expansion:cooldown_event_recovery|ally_as_onhit_buff|basic_ability_cast_trigger": {
+        "root": "cooldown_event_recovery",
+        "producer_role": "ally_as_onhit_buff",
+        "consumer_role": "basic_ability_cast_trigger",
+        "route": "separate_predicates",
+        "reason": "Attack/crit event frequency is not an ability-cast event; require an independently documented bridge.",
+        "distinct_residual_pairs": 5,
+        "current_admission": false
+      },
+      "temporal_event_expansion:cooldown_event_recovery|attack_speed|basic_ability_cast_trigger": {
+        "root": "cooldown_event_recovery",
+        "producer_role": "attack_speed",
+        "consumer_role": "basic_ability_cast_trigger",
+        "route": "separate_predicates",
+        "reason": "Attack/crit event frequency is not an ability-cast event; require an independently documented bridge.",
+        "distinct_residual_pairs": 96,
+        "current_admission": false
+      },
+      "temporal_event_expansion:cooldown_event_recovery|crit_chance|basic_ability_cast_trigger": {
+        "root": "cooldown_event_recovery",
+        "producer_role": "crit_chance",
+        "consumer_role": "basic_ability_cast_trigger",
+        "route": "separate_predicates",
+        "reason": "Attack/crit event frequency is not an ability-cast event; require an independently documented bridge.",
+        "distinct_residual_pairs": 45,
+        "current_admission": false
+      },
+      "temporal_event_expansion:cooldown_event_recovery|personal_attack_speed_effect|basic_ability_cast_trigger": {
+        "root": "cooldown_event_recovery",
+        "producer_role": "personal_attack_speed_effect",
+        "consumer_role": "basic_ability_cast_trigger",
+        "route": "separate_predicates",
+        "reason": "Attack/crit event frequency is not an ability-cast event; require an independently documented bridge.",
+        "distinct_residual_pairs": 20,
+        "current_admission": false
+      },
+      "temporal_event_expansion:counter_classes|ally_as_onhit_buff|ordinary_crit_multiplier": {
+        "root": "counter_classes",
+        "producer_role": "ally_as_onhit_buff",
+        "consumer_role": "ordinary_crit_multiplier",
+        "route": "generic_or_indirect",
+        "reason": "Attack speed changes the rate of eligible events; it does not turn every delivered payload into a basic attack or a critical strike. Crit multiplier only applies to eligible damage.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "temporal_event_expansion:counter_classes|attack_speed|crit_defense": {
+        "root": "counter_classes",
+        "producer_role": "attack_speed",
+        "consumer_role": "crit_defense",
+        "route": "generic_or_indirect",
+        "reason": "Attack speed changes the rate of eligible events; it does not turn every delivered payload into a basic attack or a critical strike. Crit multiplier only applies to eligible damage.",
+        "distinct_residual_pairs": 10,
+        "current_admission": false
+      },
+      "temporal_event_expansion:counter_classes|attack_speed|ordinary_crit_multiplier": {
+        "root": "counter_classes",
+        "producer_role": "attack_speed",
+        "consumer_role": "ordinary_crit_multiplier",
+        "route": "generic_or_indirect",
+        "reason": "Attack speed changes the rate of eligible events; it does not turn every delivered payload into a basic attack or a critical strike. Crit multiplier only applies to eligible damage.",
+        "distinct_residual_pairs": 13,
+        "current_admission": false
+      },
+      "temporal_event_expansion:counter_classes|extra_on_hit|crit_defense": {
+        "root": "counter_classes",
+        "producer_role": "extra_on_hit",
+        "consumer_role": "crit_defense",
+        "route": "source_limited",
+        "reason": "Do not assume extra on-hit payload crit eligibility or attack defense treatment.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "temporal_event_expansion:counter_classes|extra_on_hit|ordinary_crit_multiplier": {
+        "root": "counter_classes",
+        "producer_role": "extra_on_hit",
+        "consumer_role": "ordinary_crit_multiplier",
+        "route": "source_limited",
+        "reason": "Do not assume extra on-hit payload crit eligibility or attack defense treatment.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "temporal_event_expansion:counter_classes|personal_attack_speed_effect|crit_defense": {
+        "root": "counter_classes",
+        "producer_role": "personal_attack_speed_effect",
+        "consumer_role": "crit_defense",
+        "route": "generic_or_indirect",
+        "reason": "Attack speed changes the rate of eligible events; it does not turn every delivered payload into a basic attack or a critical strike. Crit multiplier only applies to eligible damage.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "temporal_event_expansion:counter_classes|personal_attack_speed_effect|ordinary_crit_multiplier": {
+        "root": "counter_classes",
+        "producer_role": "personal_attack_speed_effect",
+        "consumer_role": "ordinary_crit_multiplier",
+        "route": "generic_or_indirect",
+        "reason": "Attack speed changes the rate of eligible events; it does not turn every delivered payload into a basic attack or a critical strike. Crit multiplier only applies to eligible damage.",
+        "distinct_residual_pairs": 3,
+        "current_admission": false
+      },
+      "temporal_event_expansion:mana_event_windows|attack_speed|mana_spend_heal": {
+        "root": "mana_event_windows",
+        "producer_role": "attack_speed",
+        "consumer_role": "mana_spend_heal",
+        "route": "separate_predicates",
+        "reason": "Attack rate or generic cast event does not establish mana spend; only caller-confirmed mana expenditure qualifies.",
+        "distinct_residual_pairs": 37,
+        "current_admission": false
+      },
+      "temporal_event_expansion:mana_event_windows|basic_ability_cast_trigger|mana_spend_heal": {
+        "root": "mana_event_windows",
+        "producer_role": "basic_ability_cast_trigger",
+        "consumer_role": "mana_spend_heal",
+        "route": "separate_predicates",
+        "reason": "Attack rate or generic cast event does not establish mana spend; only caller-confirmed mana expenditure qualifies.",
+        "distinct_residual_pairs": 18,
+        "current_admission": false
+      },
+      "temporal_event_expansion:mana_event_windows|mana_refund|mana_spend_heal": {
+        "root": "mana_event_windows",
+        "producer_role": "mana_refund",
+        "consumer_role": "mana_spend_heal",
+        "route": "source_limited",
+        "reason": "Gross/net spending and refund/heal order not documented.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "temporal_event_expansion:mobility_state|movement_stat|movement_stat": {
+        "root": "mobility_state",
+        "producer_role": "movement_stat",
+        "consumer_role": "movement_stat",
+        "route": "generic_or_indirect",
+        "reason": "Two movement-stat contributions use the ordinary stat pipeline, not a special proc pair. Phage's nonstacking effect is local, not a universal restriction.",
+        "distinct_residual_pairs": 80,
+        "current_admission": false
+      },
+      "temporal_event_expansion:secondary_target_events|secondary_delivery|secondary_delivery": {
+        "root": "secondary_target_events",
+        "producer_role": "secondary_delivery",
+        "consumer_role": "secondary_delivery",
+        "route": "source_limited",
+        "reason": "Range changes target access; a secondary bolt may carry a payload but is not automatically another attack. Distinct secondary delivery mechanisms require explicit target eligibility.",
+        "distinct_residual_pairs": 1,
+        "current_admission": false
+      },
+      "temporal_event_expansion:secondary_target_events|target_range_change|on_hit": {
+        "root": "secondary_target_events",
+        "producer_role": "target_range_change",
+        "consumer_role": "on_hit",
+        "route": "source_limited",
+        "reason": "Range changes target access; a secondary bolt may carry a payload but is not automatically another attack. Distinct secondary delivery mechanisms require explicit target eligibility.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "temporal_event_expansion:slow_and_cc_roles|slow_delivery|slow_delivery": {
+        "root": "slow_and_cc_roles",
+        "producer_role": "slow_delivery",
+        "consumer_role": "slow_delivery",
+        "route": "source_limited",
+        "reason": "Concurrent slow magnitude and duration stacking not documented.",
+        "distinct_residual_pairs": 6,
+        "current_admission": false
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|ally_cleanse": {
+        "root": "slow_and_cc_roles",
+        "producer_role": "spell_denial",
+        "consumer_role": "ally_cleanse",
+        "route": "source_limited",
+        "reason": "Multiple defenses and marks require the same eligible status and owner; order not established.",
+        "distinct_residual_pairs": 3,
+        "current_admission": false
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|cc_mark": {
+        "root": "slow_and_cc_roles",
+        "producer_role": "spell_denial",
+        "consumer_role": "cc_mark",
+        "route": "source_limited",
+        "reason": "Multiple defenses and marks require the same eligible status and owner; order not established.",
+        "distinct_residual_pairs": 3,
+        "current_admission": false
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|immobilization_response": {
+        "root": "slow_and_cc_roles",
+        "producer_role": "spell_denial",
+        "consumer_role": "immobilization_response",
+        "route": "source_limited",
+        "reason": "Multiple defenses and marks require the same eligible status and owner; order not established.",
+        "distinct_residual_pairs": 2,
+        "current_admission": false
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|self_cleanse": {
+        "root": "slow_and_cc_roles",
+        "producer_role": "spell_denial",
+        "consumer_role": "self_cleanse",
+        "route": "source_limited",
+        "reason": "Multiple defenses and marks require the same eligible status and owner; order not established.",
+        "distinct_residual_pairs": 6,
+        "current_admission": false
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|slow_resistance": {
+        "root": "slow_and_cc_roles",
+        "producer_role": "spell_denial",
+        "consumer_role": "slow_resistance",
+        "route": "source_limited",
+        "reason": "Multiple defenses and marks require the same eligible status and owner; order not established.",
+        "distinct_residual_pairs": 8,
+        "current_admission": false
+      },
+      "temporal_event_expansion:slow_and_cc_roles|spell_denial|tenacity_stat": {
+        "root": "slow_and_cc_roles",
+        "producer_role": "spell_denial",
+        "consumer_role": "tenacity_stat",
+        "route": "source_limited",
+        "reason": "Multiple defenses and marks require the same eligible status and owner; order not established.",
+        "distinct_residual_pairs": 7,
+        "current_admission": false
+      }
+    },
+    "metrics": {
+      "candidate_pairs": 812,
+      "root_groups": 15,
+      "distinct_role_signatures": 64,
+      "signature_routes": {
+        "source_limited": 27,
+        "generic_or_indirect": 15,
+        "separate_predicates": 22
+      },
+      "disjoint_pair_routes": {
+        "source_limited": 117,
+        "generic_or_indirect": 479,
+        "separate_predicates": 216
+      },
+      "patch_delta_fields": 29,
+      "conditional_examples": 5,
+      "new_special_pair_links": 0,
+      "exact_current_pair_admissions": 0,
+      "remaining_unclassified_candidate_pairs": 0
+    },
+    "patch_deltas": [
+      {
+        "source_id": "riot_global",
+        "source_patch": "7.3d",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3d/",
+        "section": "Item / Fiendhunter Bolts; Stormrazor; Whispering Circlet; Diadem of Songs",
+        "retrieved_at": "2026-12-11",
+        "fields": [
+          [
+            "item:fiendhunter-bolts",
+            "opening_barrage_ordinary_crit_factor",
+            0.85
+          ],
+          [
+            "item:fiendhunter-bolts",
+            "opening_barrage_bonus_true_damage_ratio",
+            0.175
+          ],
+          [
+            "item:stormrazor",
+            "bolt_damage",
+            100
+          ],
+          [
+            "item:stormrazor",
+            "bolt_movement_speed_ratio",
+            0.35
+          ],
+          [
+            "item:whispering-circlet",
+            "base_heal_shield_power",
+            0.06
+          ],
+          [
+            "item:diadem-of-songs",
+            "base_heal_shield_power",
+            0.06
+          ]
+        ],
+        "note": "Standard Item section before GAMEPLAY and AAA ARAM.",
+        "current_admission": false
+      },
+      {
+        "source_id": "riot_global",
+        "source_patch": "7.3f",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+        "section": "Items / Luden's Echo; Rod of Ages; Lich Bane",
+        "retrieved_at": "2026-12-11",
+        "fields": [
+          [
+            "item:luden-s-echo",
+            "first_projectile_base_damage",
+            80
+          ],
+          [
+            "item:luden-s-echo",
+            "first_projectile_ap_ratio",
+            0.09
+          ],
+          [
+            "item:luden-s-echo",
+            "subsequent_projectile_base_damage",
+            22.5
+          ],
+          [
+            "item:luden-s-echo",
+            "subsequent_projectile_ap_ratio",
+            0.014
+          ],
+          [
+            "item:rod-of-ages",
+            "eternity_mana_refund_ratio",
+            0.2
+          ],
+          [
+            "item:rod-of-ages",
+            "veteran_health_per_stack",
+            20
+          ],
+          [
+            "item:rod-of-ages",
+            "veteran_mana_per_stack",
+            40
+          ],
+          [
+            "item:lich-bane",
+            "movement_speed_ratio",
+            0.06
+          ],
+          [
+            "item:lich-bane",
+            "spellblade_ap_ratio",
+            0.5
+          ]
+        ],
+        "note": "Only announced field deltas; no full tooltip continuity.",
+        "current_admission": false
+      },
+      {
+        "source_id": "riot_global",
+        "source_patch": "7.3g",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "section": "Items / Immortal Shieldbow; Berserker's Greaves; Gunmetal Greaves; Ardent Censer; Harmonic Echo; Guinsoo's Rageblade",
+        "retrieved_at": "2026-12-11",
+        "fields": [
+          [
+            "item:immortal-shieldbow",
+            "lifeline_melee_min",
+            380
+          ],
+          [
+            "item:immortal-shieldbow",
+            "lifeline_melee_max",
+            700
+          ],
+          [
+            "item:immortal-shieldbow",
+            "lifeline_ranged_min",
+            320
+          ],
+          [
+            "item:immortal-shieldbow",
+            "lifeline_ranged_max",
+            550
+          ],
+          [
+            "item:berserker-s-greaves",
+            "attack_speed_ratio",
+            0.3
+          ],
+          [
+            "item:berserker-s-greaves",
+            "on_hit_heal",
+            5
+          ],
+          [
+            "item:gunmetal-greaves",
+            "attack_speed_ratio",
+            0.45
+          ],
+          [
+            "item:gunmetal-greaves",
+            "on_hit_heal",
+            5
+          ],
+          [
+            "item:ardent-censer",
+            "censer_attack_speed_ratio",
+            0.25
+          ],
+          [
+            "item:harmonic-echo",
+            "ap",
+            25
+          ],
+          [
+            "item:guinsoo-s-rageblade",
+            "attack_speed_ratio",
+            0.25
+          ]
+        ],
+        "note": "AAA ARAM item adjustment for Circlet/Diadem 0.25→0.18% is explicitly excluded from standard Rift; do not overwrite standard 7.3 Harmony term.",
+        "current_admission": false
+      },
+      {
+        "source_id": "riot_global",
+        "source_patch": "7.3h",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+        "section": "Items / Blade of the Ruined King; Fated Ashes",
+        "retrieved_at": "2026-12-11",
+        "fields": [
+          [
+            "item:blade-of-the-ruined-king",
+            "melee_ruined_strikes_ratio",
+            0.09
+          ],
+          [
+            "item:fated-ashes",
+            "ap",
+            30
+          ],
+          [
+            "item:fated-ashes",
+            "price",
+            800
+          ]
+        ],
+        "note": "Only these item changes in standard section; no inferred current continuity.",
+        "current_admission": false
+      }
+    ],
+    "conditional_examples": [
+      {
+        "id": "ordinary_haste",
+        "source": {
+          "source_id": "riot_global",
+          "source_patch": "1.1",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-1-1/",
+          "section": "Game Systems / Ability Haste",
+          "retrieved_at": "2026-12-11"
+        },
+        "input": {
+          "base_cooldown_seconds": 12,
+          "ability_haste_points": 50
+        },
+        "formula": "C0/(1+H/100)",
+        "result": 8,
+        "unit": "seconds",
+        "condition": "Eligible ordinary ability; historical published rate law; no item cooldown inference.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "haste_frequency_vs_item_timer",
+        "source": {
+          "source_id": "riot_global",
+          "source_patch": "7.0d",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0d/",
+          "section": "Unending Despair / Anguish",
+          "retrieved_at": "2026-12-11"
+        },
+        "input": {
+          "tick_interval_seconds": 4,
+          "item_haste_points": 50
+        },
+        "formula": "T",
+        "result": 4,
+        "unit": "seconds",
+        "condition": "Historical explicit item-haste exclusion, not every passive.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "rod_veteran_mana_delta",
+        "source": {
+          "source_id": "riot_global",
+          "source_patch": "7.3f",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+          "section": "Items / Rod of Ages / Veteran",
+          "retrieved_at": "2026-12-11"
+        },
+        "input": {
+          "eligible_stacks": 5,
+          "mana_per_stack": 40
+        },
+        "formula": "n*m",
+        "result": 200,
+        "unit": "mana",
+        "condition": "Five caller-supplied eligible stacks; not a current stack count or purchase-legal combo.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "luden_first_packet",
+        "source": {
+          "source_id": "riot_global",
+          "source_patch": "7.3f",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+          "section": "Items / Luden's Echo / Discordic Echo",
+          "retrieved_at": "2026-12-11"
+        },
+        "input": {
+          "ap": 200
+        },
+        "formula": "80+0.09*AP",
+        "result": 98,
+        "unit": "raw damage",
+        "condition": "First projectile only; not target assignment, unused slot or post mitigation.",
+        "current_admission": false,
+        "actual_result": null
+      },
+      {
+        "id": "luden_later_packet",
+        "source": {
+          "source_id": "riot_global",
+          "source_patch": "7.3f",
+          "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+          "section": "Items / Luden's Echo / Discordic Echo",
+          "retrieved_at": "2026-12-11"
+        },
+        "input": {
+          "ap": 200
+        },
+        "formula": "22.5+0.014*AP",
+        "result": 25.3,
+        "unit": "raw damage",
+        "condition": "Subsequent projectile; not recursion or actual hit.",
+        "current_admission": false,
+        "actual_result": null
+      }
+    ],
+    "source_scope_exclusions": [
+      {
+        "source_id": "riot_global",
+        "source_patch": "7.3g",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+        "section": "AAA ARAM / Item Adjustments",
+        "retrieved_at": "2026-12-11",
+        "finding": "Circlet/Diadem mana conversion 0.25%→0.18% belongs to AAA ARAM; excluded from standard Rift."
+      },
+      {
+        "source_id": "riot_global",
+        "source_patch": "7.3a",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+        "section": "AAA ARAM / Stack One Up",
+        "retrieved_at": "2026-12-11",
+        "finding": "Haste-sensitive bonus damage is an Adventure augment, not universal item haste."
+      },
+      {
+        "source_id": "riot_global",
+        "source_patch": "7.2b",
+        "source_locator": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-2b/",
+        "section": "AAA ARAM / Blood Pact: Armor",
+        "retrieved_at": "2026-12-11",
+        "finding": "Missing-health item haste belongs to augment section, not standard items."
+      }
+    ],
+    "empirical_deferred": true,
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }
