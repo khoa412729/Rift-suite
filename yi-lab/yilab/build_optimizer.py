@@ -244,10 +244,15 @@ def optimize(spec):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request", type=Path)
+    parser.add_argument("--core-reference", action="store_true", help="Attach documentary references only; do not change simulation")
     args = parser.parse_args()
     try:
-        print(json.dumps(optimize(json.loads(args.request.read_text(encoding="utf-8"))),
-                         indent=2, allow_nan=False, sort_keys=True))
+        spec = json.loads(args.request.read_text(encoding="utf-8"))
+        report = optimize(spec)
+        if args.core_reference:
+            from .core_reference import query
+            report["core_reference"] = query("build", items=spec["pool"])
+        print(json.dumps(report, indent=2, allow_nan=False, sort_keys=True))
         return 0
     except (ValueError, TypeError, KeyError, OSError, OverflowError) as exc:
         print(json.dumps({"status": "invalid", "error": str(exc)}))

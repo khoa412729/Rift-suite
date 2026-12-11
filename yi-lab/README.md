@@ -49,3 +49,5 @@ Generic mechanism regression pack: `python -m yilab.mechanism_fixtures`. Reports
 M2.7: explicit `spell_shield`, `directional`/`directional_side`, `periodic_damage`, `stack_mark`, `resistance_buff` scenario actions. Generic fixture pack expanded to 29 cases. These are partial synthetic policies, not named champion implementations.
 
 M5 bounded internal build research: `python -m yilab.build_optimizer examples/build_optimizer.json`. Static stat projections using the pinned 7.3g data and existing scenario API; item effects explicitly omitted, no live legality or game accuracy. See docs/M5_BUILD_OPTIMIZER.md.
+
+Core documentary integration: `python -m yilab.core_reference summary`, or add `--core-reference` to the build optimizer CLI. Read current checked-out Core in place, with explicit version and source boundaries. No 7.3g model/pin upgrade. See docs/CORE_REFERENCE.md.
