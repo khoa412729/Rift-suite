@@ -11106,5 +11106,2721 @@
       "source_priority": "Owner-supplied reference priority conditional on compatible scope; exact patch and mode remain unshown.",
       "ledger_mutated": false
     }
+  },
+  "interaction_impact_qa": {
+    "baseline": "0f7601750b49adbb5d84780f854e70e4711ed4f8",
+    "date": "2026-12-12",
+    "state": "documentary_overlay_candidate",
+    "policy": "Owner-visible same-field parameters override older values only in this opt-in documentary layer; old patch examples retained, not silently rewritten. Identity occurrence counts are routing evidence, not adjudicated pairs. Use explicit owner predicates; no global order or current legality inferred.",
+    "source_paths": {
+      "item_item": "knowledge/item_pair_resolution.json",
+      "item_rune": "knowledge/item_rune_resolution.json",
+      "item_spell": "knowledge/item_spell_resolution.json",
+      "multi_component": "knowledge/item_spell_rune_resolution.json",
+      "yi": "management/backlog.json"
+    },
+    "field_routes": [
+      {
+        "entity_id": "item:caulfield-s-warhammer",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "no_exact_reference",
+        "owner_value": 25,
+        "historical_claim_ids": [],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:caulfield-s-warhammer",
+        "pointer": "stats.ability_haste",
+        "field": "stats.ability_haste",
+        "kind": "no_exact_reference",
+        "owner_value": 10,
+        "historical_claim_ids": [],
+        "dependency_family": "ability_cooldown"
+      },
+      {
+        "entity_id": "item:hexdrinker",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "historical_difference",
+        "owner_value": 1200,
+        "historical_claim_ids": [
+          "itemdepth2-4.4-item-hexdrinker-price-20261209"
+        ],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:last-whisper",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "no_exact_reference",
+        "owner_value": 1200,
+        "historical_claim_ids": [],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:last-whisper",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "no_exact_reference",
+        "owner_value": 15,
+        "historical_claim_ids": [],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:vampiric-scepter",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "no_exact_reference",
+        "owner_value": 1200,
+        "historical_claim_ids": [],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:vampiric-scepter",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "no_exact_reference",
+        "owner_value": 20,
+        "historical_claim_ids": [],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:phage",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "no_exact_reference",
+        "owner_value": 1000,
+        "historical_claim_ids": [],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:phage",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "no_exact_reference",
+        "owner_value": 150,
+        "historical_claim_ids": [],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:phage",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "no_exact_reference",
+        "owner_value": 15,
+        "historical_claim_ids": [],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:executioner-s-calling",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "no_exact_reference",
+        "owner_value": 15,
+        "historical_claim_ids": [],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:executioner-s-calling",
+        "pointer": "effect.grievous_wounds_fraction",
+        "field": "effect.grievous_wounds_ratio",
+        "kind": "no_exact_reference",
+        "owner_value": 0.4,
+        "historical_claim_ids": [],
+        "dependency_family": "healing_reduction"
+      },
+      {
+        "entity_id": "item:sheen",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "historical_difference",
+        "owner_value": 800,
+        "historical_claim_ids": [
+          "focus3-2.2-item-sheen-price-20261209"
+        ],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:sheen",
+        "pointer": "stats.ability_haste",
+        "field": "stats.ability_haste",
+        "kind": "no_exact_reference",
+        "owner_value": 10,
+        "historical_claim_ids": [],
+        "dependency_family": "ability_cooldown"
+      },
+      {
+        "entity_id": "item:sheen",
+        "pointer": "effect.cooldown_seconds",
+        "field": "effect.cooldown",
+        "kind": "no_exact_reference",
+        "owner_value": 1.5,
+        "historical_claim_ids": [],
+        "dependency_family": "independent_effect_cooldown"
+      },
+      {
+        "entity_id": "item:serrated-dirk",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "no_exact_reference",
+        "owner_value": 20,
+        "historical_claim_ids": [],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:serrated-dirk",
+        "pointer": "stats.armor_penetration_flat",
+        "field": "stats.flat_armor_penetration",
+        "kind": "no_exact_reference",
+        "owner_value": 8,
+        "historical_claim_ids": [],
+        "dependency_family": "physical_penetration"
+      },
+      {
+        "entity_id": "item:b-f-sword",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "no_exact_reference",
+        "owner_value": 40,
+        "historical_claim_ids": [],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:zeal",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "no_exact_reference",
+        "owner_value": 1400,
+        "historical_claim_ids": [],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:zeal",
+        "pointer": "stats.critical_strike_fraction",
+        "field": "stats.critical_chance",
+        "kind": "no_exact_reference",
+        "owner_value": 0.15,
+        "historical_claim_ids": [],
+        "dependency_family": "crit_chance"
+      },
+      {
+        "entity_id": "item:zeal",
+        "pointer": "stats.attack_speed_fraction",
+        "field": "stats.attack_speed_bonus",
+        "kind": "no_exact_reference",
+        "owner_value": 0.15,
+        "historical_claim_ids": [],
+        "dependency_family": "attack_cadence"
+      },
+      {
+        "entity_id": "item:recurve-bow",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "historical_difference",
+        "owner_value": 900,
+        "historical_claim_ids": [
+          "wide3-7.0-item-recurve-bow-price-20261209"
+        ],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:mejai-s-soulstealer",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "no_exact_reference",
+        "owner_value": 1800,
+        "historical_claim_ids": [],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:mejai-s-soulstealer",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "no_exact_reference",
+        "owner_value": 70,
+        "historical_claim_ids": [],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:mejai-s-soulstealer",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "no_exact_reference",
+        "owner_value": 25,
+        "historical_claim_ids": [],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:verdant-barrier",
+        "pointer": "stats.magic_resistance",
+        "field": "stats.magic_resistance",
+        "kind": "no_exact_reference",
+        "owner_value": 25,
+        "historical_claim_ids": [],
+        "dependency_family": "magic_mitigation"
+      },
+      {
+        "entity_id": "item:verdant-barrier",
+        "pointer": "effect.cooldown_seconds",
+        "field": "effect.cooldown",
+        "kind": "historical_difference",
+        "owner_value": 65,
+        "historical_claim_ids": [
+          "family-7.2-item-verdant-barrier-effect-cooldown-20261209"
+        ],
+        "dependency_family": "independent_effect_cooldown"
+      },
+      {
+        "entity_id": "item:needlessly-large-rod",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "no_exact_reference",
+        "owner_value": 65,
+        "historical_claim_ids": [],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:haunting-guise",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "no_exact_reference",
+        "owner_value": 30,
+        "historical_claim_ids": [],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:lost-chapter",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "no_exact_reference",
+        "owner_value": 35,
+        "historical_claim_ids": [],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:lost-chapter",
+        "pointer": "stats.max_mana",
+        "field": "stats.mana",
+        "kind": "no_exact_reference",
+        "owner_value": 200,
+        "historical_claim_ids": [],
+        "dependency_family": "mana_scaling"
+      },
+      {
+        "entity_id": "item:lost-chapter",
+        "pointer": "stats.ability_haste",
+        "field": "stats.ability_haste",
+        "kind": "no_exact_reference",
+        "owner_value": 10,
+        "historical_claim_ids": [],
+        "dependency_family": "ability_cooldown"
+      },
+      {
+        "entity_id": "item:hextech-alternator",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "historical_difference",
+        "owner_value": 1100,
+        "historical_claim_ids": [
+          "breadth-4.4-item-hextech-alternator-price-20261209"
+        ],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:hextech-alternator",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "historical_difference",
+        "owner_value": 45,
+        "historical_claim_ids": [
+          "breadth-4.4-item-hextech-alternator-stats-ability-power-20261209"
+        ],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:catalyst-of-aeons",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "no_exact_reference",
+        "owner_value": 200,
+        "historical_claim_ids": [],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:catalyst-of-aeons",
+        "pointer": "stats.max_mana",
+        "field": "stats.mana",
+        "kind": "no_exact_reference",
+        "owner_value": 300,
+        "historical_claim_ids": [],
+        "dependency_family": "mana_scaling"
+      },
+      {
+        "entity_id": "item:kindlegem",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "no_exact_reference",
+        "owner_value": 175,
+        "historical_claim_ids": [],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:kindlegem",
+        "pointer": "stats.ability_haste",
+        "field": "stats.ability_haste",
+        "kind": "no_exact_reference",
+        "owner_value": 10,
+        "historical_claim_ids": [],
+        "dependency_family": "ability_cooldown"
+      },
+      {
+        "entity_id": "item:aether-wisp",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "no_exact_reference",
+        "owner_value": 950,
+        "historical_claim_ids": [],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:aether-wisp",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "no_exact_reference",
+        "owner_value": 35,
+        "historical_claim_ids": [],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:oblivion-orb",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "historical_difference",
+        "owner_value": 900,
+        "historical_claim_ids": [
+          "breadth2-2.4-item-oblivion-orb-price-20261209"
+        ],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:oblivion-orb",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "historical_difference",
+        "owner_value": 35,
+        "historical_claim_ids": [
+          "breadth2-2.4-item-oblivion-orb-stats-ability-power-20261209"
+        ],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:oblivion-orb",
+        "pointer": "effect.grievous_wounds_fraction",
+        "field": "effect.grievous_wounds_ratio",
+        "kind": "no_exact_reference",
+        "owner_value": 0.4,
+        "historical_claim_ids": [],
+        "dependency_family": "healing_reduction"
+      },
+      {
+        "entity_id": "item:fiendish-codex",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "no_exact_reference",
+        "owner_value": 25,
+        "historical_claim_ids": [],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:fiendish-codex",
+        "pointer": "stats.ability_haste",
+        "field": "stats.ability_haste",
+        "kind": "no_exact_reference",
+        "owner_value": 10,
+        "historical_claim_ids": [],
+        "dependency_family": "ability_cooldown"
+      },
+      {
+        "entity_id": "item:blasting-wand",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "no_exact_reference",
+        "owner_value": 40,
+        "historical_claim_ids": [],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:fated-ashes",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "historical_difference",
+        "owner_value": 800,
+        "historical_claim_ids": [
+          "itembreadth-7.2-item-fated-ashes-price-20261209"
+        ],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:forbidden-idol",
+        "pointer": "stats.mana_regeneration_bonus_fraction",
+        "field": "stats.mana_regen_ratio",
+        "kind": "no_exact_reference",
+        "owner_value": 0.25,
+        "historical_claim_ids": [],
+        "dependency_family": "mana_regeneration"
+      },
+      {
+        "entity_id": "item:jaurim-s-fist",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "no_exact_reference",
+        "owner_value": 200,
+        "historical_claim_ids": [],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:jaurim-s-fist",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "no_exact_reference",
+        "owner_value": 15,
+        "historical_claim_ids": [],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:bami-s-cinder",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "no_exact_reference",
+        "owner_value": 250,
+        "historical_claim_ids": [],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:spectre-s-cowl",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "no_exact_reference",
+        "owner_value": 175,
+        "historical_claim_ids": [],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:spectre-s-cowl",
+        "pointer": "stats.magic_resistance",
+        "field": "stats.magic_resistance",
+        "kind": "no_exact_reference",
+        "owner_value": 20,
+        "historical_claim_ids": [],
+        "dependency_family": "magic_mitigation"
+      },
+      {
+        "entity_id": "item:warden-s-mail",
+        "pointer": "stats.armor",
+        "field": "stats.armor",
+        "kind": "no_exact_reference",
+        "owner_value": 35,
+        "historical_claim_ids": [],
+        "dependency_family": "physical_mitigation_bonus_armor"
+      },
+      {
+        "entity_id": "item:glacial-shroud",
+        "pointer": "stats.armor",
+        "field": "stats.armor",
+        "kind": "no_exact_reference",
+        "owner_value": 20,
+        "historical_claim_ids": [],
+        "dependency_family": "physical_mitigation_bonus_armor"
+      },
+      {
+        "entity_id": "item:glacial-shroud",
+        "pointer": "stats.max_mana",
+        "field": "stats.mana",
+        "kind": "no_exact_reference",
+        "owner_value": 150,
+        "historical_claim_ids": [],
+        "dependency_family": "mana_scaling"
+      },
+      {
+        "entity_id": "item:glacial-shroud",
+        "pointer": "stats.ability_haste",
+        "field": "stats.ability_haste",
+        "kind": "no_exact_reference",
+        "owner_value": 10,
+        "historical_claim_ids": [],
+        "dependency_family": "ability_cooldown"
+      },
+      {
+        "entity_id": "item:bramble-vest",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "no_exact_reference",
+        "owner_value": 1000,
+        "historical_claim_ids": [],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:bramble-vest",
+        "pointer": "stats.armor",
+        "field": "stats.armor",
+        "kind": "no_exact_reference",
+        "owner_value": 30,
+        "historical_claim_ids": [],
+        "dependency_family": "physical_mitigation_bonus_armor"
+      },
+      {
+        "entity_id": "item:bramble-vest",
+        "pointer": "effect.grievous_wounds_fraction",
+        "field": "effect.grievous_wounds_ratio",
+        "kind": "no_exact_reference",
+        "owner_value": 0.4,
+        "historical_claim_ids": [],
+        "dependency_family": "healing_reduction"
+      },
+      {
+        "entity_id": "item:giant-s-belt",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "no_exact_reference",
+        "owner_value": 300,
+        "historical_claim_ids": [],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:negatron-cloak",
+        "pointer": "stats.magic_resistance",
+        "field": "stats.magic_resistance",
+        "kind": "no_exact_reference",
+        "owner_value": 40,
+        "historical_claim_ids": [],
+        "dependency_family": "magic_mitigation"
+      },
+      {
+        "entity_id": "item:winged-moonplate",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "no_exact_reference",
+        "owner_value": 900,
+        "historical_claim_ids": [],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:winged-moonplate",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "no_exact_reference",
+        "owner_value": 150,
+        "historical_claim_ids": [],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:chain-vest",
+        "pointer": "stats.armor",
+        "field": "stats.armor",
+        "kind": "no_exact_reference",
+        "owner_value": 40,
+        "historical_claim_ids": [],
+        "dependency_family": "physical_mitigation_bonus_armor"
+      },
+      {
+        "entity_id": "item:ionian-boots-of-lucidity",
+        "pointer": "stats.mana_regeneration_bonus_fraction",
+        "field": "stats.mana_regen_ratio",
+        "kind": "no_exact_reference",
+        "owner_value": 0.5,
+        "historical_claim_ids": [],
+        "dependency_family": "mana_regeneration"
+      },
+      {
+        "entity_id": "item:ionian-boots-of-lucidity",
+        "pointer": "stats.ability_haste",
+        "field": "stats.ability_haste",
+        "kind": "no_exact_reference",
+        "owner_value": 15,
+        "historical_claim_ids": [],
+        "dependency_family": "ability_cooldown"
+      },
+      {
+        "entity_id": "item:berserker-s-greaves",
+        "pointer": "effect.health_restored_per_basic_attack_hit",
+        "field": "effect.on_hit_healing",
+        "kind": "no_exact_reference",
+        "owner_value": 5,
+        "historical_claim_ids": [],
+        "dependency_family": "fixed_hit_healing"
+      },
+      {
+        "entity_id": "item:mercury-s-treads",
+        "pointer": "stats.tenacity_fraction",
+        "field": "stats.tenacity",
+        "kind": "historical_difference",
+        "owner_value": 0.3,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-mercury-s-treads-stats-tenacity-20261209"
+        ],
+        "dependency_family": "eligible_cc_duration"
+      },
+      {
+        "entity_id": "item:plated-steelcaps",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "no_exact_reference",
+        "owner_value": 150,
+        "historical_claim_ids": [],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:boots-of-mana",
+        "pointer": "stats.magic_penetration_flat",
+        "field": "stats.flat_magic_penetration",
+        "kind": "no_exact_reference",
+        "owner_value": 8,
+        "historical_claim_ids": [],
+        "dependency_family": "magic_penetration"
+      },
+      {
+        "entity_id": "item:boots-of-mana",
+        "pointer": "effect.bonus_true_damage_to_minions",
+        "field": "effect.minion_bonus_true_damage",
+        "kind": "no_exact_reference",
+        "owner_value": 18,
+        "historical_claim_ids": [],
+        "dependency_family": "minion_true_damage"
+      },
+      {
+        "entity_id": "item:gunmetal-greaves",
+        "pointer": "stats.attack_speed_fraction",
+        "field": "stats.attack_speed_bonus",
+        "kind": "historical_difference",
+        "owner_value": 0.45,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-gunmetal-greaves-stats-attack-speed-bonus-20261209"
+        ],
+        "dependency_family": "attack_cadence"
+      },
+      {
+        "entity_id": "item:gunmetal-greaves",
+        "pointer": "effect.health_restored_per_basic_attack_hit",
+        "field": "effect.on_hit_healing",
+        "kind": "historical_difference",
+        "owner_value": 5,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-gunmetal-greaves-effect-on-hit-healing-20261209"
+        ],
+        "dependency_family": "fixed_hit_healing"
+      },
+      {
+        "entity_id": "item:chainlaced-crushers",
+        "pointer": "stats.magic_resistance",
+        "field": "stats.magic_resistance",
+        "kind": "historical_difference",
+        "owner_value": 30,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-chainlaced-crushers-stats-magic-resistance-20261209"
+        ],
+        "dependency_family": "magic_mitigation"
+      },
+      {
+        "entity_id": "item:armored-advance",
+        "pointer": "stats.armor",
+        "field": "stats.armor",
+        "kind": "historical_difference",
+        "owner_value": 30,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-armored-advance-stats-armor-20261209"
+        ],
+        "dependency_family": "physical_mitigation_bonus_armor"
+      },
+      {
+        "entity_id": "item:spellslinger-s-shoes",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "historical_difference",
+        "owner_value": 35,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-spellslinger-s-shoes-stats-ability-power-20261209"
+        ],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:spellslinger-s-shoes",
+        "pointer": "effect.bonus_true_damage_to_minions",
+        "field": "effect.minion_bonus_true_damage",
+        "kind": "historical_difference",
+        "owner_value": 18,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-spellslinger-s-shoes-effect-minion-bonus-true-damage-20261209"
+        ],
+        "dependency_family": "minion_true_damage"
+      },
+      {
+        "entity_id": "item:armorcrusher-boots",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "historical_difference",
+        "owner_value": 20,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-armorcrusher-boots-stats-attack-damage-20261209"
+        ],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:armorcrusher-boots",
+        "pointer": "stats.armor_penetration_flat",
+        "field": "stats.flat_armor_penetration",
+        "kind": "historical_difference",
+        "owner_value": 10,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-armorcrusher-boots-stats-flat-armor-penetration-20261209"
+        ],
+        "dependency_family": "physical_penetration"
+      },
+      {
+        "entity_id": "item:stridebreaker",
+        "pointer": "stats.attack_speed_fraction",
+        "field": "stats.attack_speed_bonus",
+        "kind": "historical_difference",
+        "owner_value": 0.25,
+        "historical_claim_ids": [
+          "itemdepth2-7.2-item-stridebreaker-stats-attack-speed-bonus-20261209"
+        ],
+        "dependency_family": "attack_cadence"
+      },
+      {
+        "entity_id": "item:goredrinker",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "historical_difference",
+        "owner_value": 400,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-goredrinker-stats-health-20261209"
+        ],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:goredrinker",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "historical_difference",
+        "owner_value": 45,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-goredrinker-stats-attack-damage-20261209"
+        ],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:galeforce",
+        "pointer": "stats.attack_damage",
+        "field": "stats.attack_damage",
+        "kind": "historical_difference",
+        "owner_value": 60,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-galeforce-stats-attack-damage-20261209"
+        ],
+        "dependency_family": "total_bonus_ad_scaling"
+      },
+      {
+        "entity_id": "item:galeforce",
+        "pointer": "stats.move_speed_fraction",
+        "field": "stats.movement_speed_bonus",
+        "kind": "historical_difference",
+        "owner_value": 0.04,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-galeforce-stats-movement-speed-bonus-20261209"
+        ],
+        "dependency_family": "movement_modifier"
+      },
+      {
+        "entity_id": "item:seeker-s-armguard",
+        "pointer": "effect.cooldown_seconds",
+        "field": "effect.cooldown",
+        "kind": "historical_difference",
+        "owner_value": 150,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-seeker-s-armguard-effect-cooldown-20261209"
+        ],
+        "dependency_family": "independent_effect_cooldown"
+      },
+      {
+        "entity_id": "item:redemption",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "historical_difference",
+        "owner_value": 2450,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-redemption-price-20261209"
+        ],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:redemption",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "historical_difference",
+        "owner_value": 40,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-redemption-stats-ability-power-20261209"
+        ],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:redemption",
+        "pointer": "stats.ability_haste",
+        "field": "stats.ability_haste",
+        "kind": "historical_difference",
+        "owner_value": 10,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-redemption-stats-ability-haste-20261209",
+          "riftitem-7.0-item-redemption-stats-ability-haste-20261209"
+        ],
+        "dependency_family": "ability_cooldown"
+      },
+      {
+        "entity_id": "item:redemption",
+        "pointer": "stats.heal_shield_power_fraction",
+        "field": "stats.heal_shield_power",
+        "kind": "historical_difference",
+        "owner_value": 0.08,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-redemption-stats-heal-shield-power-20261209"
+        ],
+        "dependency_family": "heal_shield_caster_modifier"
+      },
+      {
+        "entity_id": "item:hextech-rocketbelt",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "historical_difference",
+        "owner_value": 2650,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-hextech-rocketbelt-price-20261209"
+        ],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:hextech-rocketbelt",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "historical_difference",
+        "owner_value": 300,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-hextech-rocketbelt-stats-health-20261209"
+        ],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:zhonya-s-hourglass",
+        "pointer": "effect.cooldown_seconds",
+        "field": "effect.cooldown",
+        "kind": "historical_difference",
+        "owner_value": 90,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-zhonya-s-hourglass-effect-cooldown-20261209"
+        ],
+        "dependency_family": "independent_effect_cooldown"
+      },
+      {
+        "entity_id": "item:locket-of-the-iron-solari",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "historical_difference",
+        "owner_value": 2500,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-locket-of-the-iron-solari-price-20261209"
+        ],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:locket-of-the-iron-solari",
+        "pointer": "stats.max_health",
+        "field": "stats.health",
+        "kind": "historical_difference",
+        "owner_value": 300,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-locket-of-the-iron-solari-stats-health-20261209"
+        ],
+        "dependency_family": "hp_threshold_shield_health_scaling"
+      },
+      {
+        "entity_id": "item:mikael-s-blessing",
+        "pointer": "stats.heal_shield_power_fraction",
+        "field": "stats.heal_shield_power",
+        "kind": "historical_difference",
+        "owner_value": 0.09,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-mikael-s-blessing-stats-heal-shield-power-20261209"
+        ],
+        "dependency_family": "heal_shield_caster_modifier"
+      },
+      {
+        "entity_id": "item:mikael-s-blessing",
+        "pointer": "effect.cooldown_seconds",
+        "field": "effect.cooldown",
+        "kind": "historical_difference",
+        "owner_value": 75,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-mikael-s-blessing-effect-cooldown-20261209"
+        ],
+        "dependency_family": "independent_effect_cooldown"
+      },
+      {
+        "entity_id": "item:shurelya-s-battlesong",
+        "pointer": "price_gold",
+        "field": "price",
+        "kind": "historical_difference",
+        "owner_value": 2500,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-shurelya-s-battlesong-price-20261209"
+        ],
+        "dependency_family": "economy_recipe_build_budget"
+      },
+      {
+        "entity_id": "item:shurelya-s-battlesong",
+        "pointer": "stats.ability_power",
+        "field": "stats.ability_power",
+        "kind": "historical_difference",
+        "owner_value": 55,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-shurelya-s-battlesong-stats-ability-power-20261209"
+        ],
+        "dependency_family": "ap_scaling"
+      },
+      {
+        "entity_id": "item:shurelya-s-battlesong",
+        "pointer": "stats.move_speed_fraction",
+        "field": "stats.movement_speed_bonus",
+        "kind": "historical_difference",
+        "owner_value": 0.04,
+        "historical_claim_ids": [
+          "assetdepth-7.2-item-shurelya-s-battlesong-stats-movement-speed-bonus-20261209"
+        ],
+        "dependency_family": "movement_modifier"
+      }
+    ],
+    "identity_routes": {
+      "item:caulfield-s-warhammer": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "scaling_context_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:hexdrinker": {
+        "item_item": {
+          "card_link_expansion": 2,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 7
+        }
+      },
+      "item:last-whisper": {
+        "item_item": {
+          "purchase_groups": 1,
+          "card_link_expansion": 1,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:vampiric-scepter": {
+        "item_item": {
+          "documentary_depth": 1,
+          "card_link_expansion": 1,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_item_documentary_qa": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:hearthbound-axe": {
+        "item_item": {
+          "card_link_expansion": 2,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 6
+        }
+      },
+      "item:phage": {
+        "item_item": {
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "multi_component": {
+          "multi_component_final_bounded_qa": 1,
+          "multi_component_version_boundary_review": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 3
+        }
+      },
+      "item:executioner-s-calling": {
+        "item_item": {
+          "family_expansion": 3
+        },
+        "item_rune": {
+          "identity_projection": 2,
+          "role_expansion": 2,
+          "residual_routing_review": 1
+        },
+        "item_spell": {
+          "families": 3
+        },
+        "multi_component": {
+          "mechanism_review": 1,
+          "multi_component_review": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 2,
+          "active_development/master_yi_multi_component_family_review": 2
+        }
+      },
+      "item:sheen": {
+        "item_item": {
+          "purchase_groups": 1,
+          "event_context_expansion": 5,
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 4
+        }
+      },
+      "item:pickaxe": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 3
+        }
+      },
+      "item:serrated-dirk": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:b-f-sword": {
+        "item_item": {
+          "card_link_expansion": 2,
+          "scaling_context_expansion": 3
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 3
+        }
+      },
+      "item:zeal": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "root_rule_expansion": 2,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:noonquiver": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:recurve-bow": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "event_context_expansion": 4,
+          "root_rule_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:kircheis-shard": {
+        "item_item": {
+          "root_rule_expansion": 1,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:mejai-s-soulstealer": {
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_documentary_qa": 1
+        }
+      },
+      "item:verdant-barrier": {
+        "item_item": {
+          "family_expansion": 1,
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:needlessly-large-rod": {
+        "item_item": {
+          "card_link_expansion": 2,
+          "scaling_context_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 2
+        }
+      },
+      "item:haunting-guise": {
+        "item_item": {
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 6
+        }
+      },
+      "item:lost-chapter": {
+        "item_item": {
+          "card_link_expansion": 2,
+          "event_context_expansion": 1,
+          "scaling_context_expansion": 4
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 4
+        }
+      },
+      "item:hextech-alternator": {
+        "item_item": {
+          "scaling_context_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 7
+        }
+      },
+      "item:catalyst-of-aeons": {
+        "item_item": {
+          "purchase_groups": 1,
+          "card_link_expansion": 7,
+          "event_context_expansion": 3,
+          "scaling_context_expansion": 2,
+          "temporal_event_expansion": 1,
+          "material_family_review": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "multi_component": {
+          "bounded_documentary_closure": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 7
+        }
+      },
+      "item:kindlegem": {
+        "item_item": {
+          "card_link_expansion": 3,
+          "scaling_context_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 8
+        }
+      },
+      "item:void-amethyst": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 4
+        }
+      },
+      "item:aether-wisp": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 1,
+          "relevance_review": 1,
+          "material_family_review": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:oblivion-orb": {
+        "item_item": {
+          "family_expansion": 3,
+          "card_link_expansion": 4,
+          "event_context_expansion": 3,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 8
+        }
+      },
+      "item:fiendish-codex": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "scaling_context_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 4
+        }
+      },
+      "item:bandleglass-mirror": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "scaling_context_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 4
+        }
+      },
+      "item:blasting-wand": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "scaling_context_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 2
+        }
+      },
+      "item:fated-ashes": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 2,
+          "material_family_review": 1,
+          "predicate_resolution": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 1
+        },
+        "multi_component": {
+          "multi_component_residual_source_review": 3
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 8
+        }
+      },
+      "item:forbidden-idol": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:quicksilver-sash": {
+        "item_item": {
+          "family_expansion": 1,
+          "card_link_expansion": 1,
+          "event_context_expansion": 2,
+          "root_rule_expansion": 1,
+          "temporal_event_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 2,
+          "targeted_overlays": 3,
+          "final_documentary_review": 2
+        },
+        "multi_component": {
+          "mechanism_review": 1,
+          "exception_channel_review": 1,
+          "multi_component_review": 1,
+          "multi_component_residual_source_review": 2
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_exception_depth": 1,
+          "active_development/master_yi_multi_component_start": 1,
+          "active_development/master_yi_multi_component_family_review": 9
+        }
+      },
+      "item:jaurim-s-fist": {
+        "item_item": {
+          "card_link_expansion": 4,
+          "scaling_context_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 7
+        }
+      },
+      "item:bami-s-cinder": {
+        "item_item": {
+          "card_link_expansion": 3,
+          "scaling_context_expansion": 2,
+          "temporal_event_expansion": 1,
+          "relevance_review": 1,
+          "material_family_review": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 9
+        }
+      },
+      "item:spectre-s-cowl": {
+        "item_item": {
+          "card_link_expansion": 4,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 6
+        }
+      },
+      "item:warden-s-mail": {
+        "item_item": {
+          "card_link_expansion": 4,
+          "event_context_expansion": 1,
+          "root_rule_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_item_documentary_qa": 1,
+          "active_development/master_yi_multi_component_family_review": 7
+        }
+      },
+      "item:glacial-shroud": {
+        "item_item": {
+          "card_link_expansion": 4,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 3
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 9
+        }
+      },
+      "item:bramble-vest": {
+        "item_item": {
+          "purchase_groups": 1,
+          "family_expansion": 3,
+          "card_link_expansion": 3,
+          "event_context_expansion": 3,
+          "root_rule_expansion": 2,
+          "relevance_review": 1,
+          "material_family_review": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 7
+        }
+      },
+      "item:giant-s-belt": {
+        "item_item": {
+          "card_link_expansion": 11,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 6
+        }
+      },
+      "item:negatron-cloak": {
+        "item_item": {
+          "card_link_expansion": 2,
+          "root_rule_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 6
+        }
+      },
+      "item:winged-moonplate": {
+        "item_item": {
+          "card_link_expansion": 3,
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 9
+        }
+      },
+      "item:chain-vest": {
+        "item_item": {
+          "card_link_expansion": 3,
+          "root_rule_expansion": 1,
+          "material_family_review": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 6
+        }
+      },
+      "item:gluttonous-greaves": {
+        "item_item": {
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 6
+        }
+      },
+      "item:ionian-boots-of-lucidity": {
+        "item_item": {
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1,
+          "role_predicate_documentary_review": 1
+        },
+        "item_spell": {
+          "families": 1,
+          "targeted_overlays": 1,
+          "final_documentary_review": 1
+        },
+        "multi_component": {
+          "mechanism_review": 1,
+          "multi_component_temporal_review": 2
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 4,
+          "active_development/master_yi_multi_component_exception_review": 1
+        }
+      },
+      "item:berserker-s-greaves": {
+        "item_item": {
+          "root_rule_expansion": 1,
+          "predicate_resolution": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "multi_component": {
+          "multi_component_temporal_review": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 3,
+          "active_development/master_yi_multi_component_exception_review": 2
+        }
+      },
+      "item:mercury-s-treads": {
+        "item_item": {
+          "card_link_expansion": 4,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 2
+        },
+        "multi_component": {
+          "bounded_documentary_closure": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_start": 1,
+          "active_development/master_yi_multi_component_family_review": 9,
+          "active_development/master_yi_multi_component_exception_review": 1
+        }
+      },
+      "item:plated-steelcaps": {
+        "item_item": {
+          "family_expansion": 1,
+          "root_rule_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "final_documentary_review": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_exception_depth": 1,
+          "active_development/master_yi_multi_component_family_review": 7,
+          "active_development/master_yi_multi_component_exception_review": 1
+        }
+      },
+      "item:boots-of-mana": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "multi_component": {
+          "multi_component_temporal_review": 2,
+          "multi_component_residual_source_review": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 7,
+          "active_development/master_yi_multi_component_exception_review": 2
+        }
+      },
+      "item:boots-of-dynamism": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 8
+        }
+      },
+      "item:crimson-lucidity": {
+        "item_item": {
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 3,
+          "targeted_overlays": 1,
+          "final_documentary_review": 2
+        },
+        "multi_component": {
+          "mechanism_review": 2,
+          "joint_role_channel_review": 2,
+          "multi_component_review": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 4
+        }
+      },
+      "item:gunmetal-greaves": {
+        "item_item": {
+          "documentary_depth": 1,
+          "root_rule_expansion": 1,
+          "temporal_event_expansion": 1,
+          "predicate_resolution": 2,
+          "qa_review": 2
+        },
+        "item_rune": {
+          "identity_projection": 1,
+          "findings": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 5
+        }
+      },
+      "item:chainlaced-crushers": {
+        "item_item": {
+          "family_expansion": 2,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 2,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 4
+        },
+        "multi_component": {
+          "bounded_documentary_closure": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 9
+        }
+      },
+      "item:armored-advance": {
+        "item_item": {
+          "family_expansion": 3,
+          "root_rule_expansion": 2,
+          "scaling_context_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 2
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 7
+        }
+      },
+      "item:spellslinger-s-shoes": {
+        "item_item": {
+          "documentary_depth": 1,
+          "root_rule_expansion": 2,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 2,
+          "active_development/master_yi_multi_component_family_review": 4
+        }
+      },
+      "item:armorcrusher-boots": {
+        "item_item": {
+          "card_link_expansion": 1,
+          "root_rule_expansion": 2,
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 3,
+          "relevance_review": 1,
+          "material_family_review": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 11
+        }
+      },
+      "item:stridebreaker": {
+        "item_item": {
+          "family_expansion": 1,
+          "card_link_expansion": 5,
+          "event_context_expansion": 4,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 3,
+          "temporal_event_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1,
+          "documentary_closure": 1
+        },
+        "multi_component": {
+          "bounded_documentary_closure": 2,
+          "multi_component_residual_source_review": 2
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 13
+        }
+      },
+      "item:goredrinker": {
+        "item_item": {
+          "family_expansion": 2,
+          "card_link_expansion": 5,
+          "event_context_expansion": 5,
+          "scaling_context_expansion": 5
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 1
+        },
+        "multi_component": {
+          "multi_component_temporal_review": 1,
+          "multi_component_residual_source_review": 3
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 9
+        }
+      },
+      "item:mercurial-scimitar": {
+        "item_item": {
+          "documentary_depth": 1,
+          "card_link_expansion": 2,
+          "event_context_expansion": 2,
+          "root_rule_expansion": 2,
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 2
+        },
+        "multi_component": {
+          "multi_component_residual_source_review": 2
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 10
+        }
+      },
+      "item:galeforce": {
+        "item_item": {
+          "family_expansion": 1,
+          "card_link_expansion": 2,
+          "event_context_expansion": 4,
+          "root_rule_expansion": 2,
+          "scaling_context_expansion": 3,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 1,
+          "targeted_overlays": 1
+        },
+        "multi_component": {
+          "bounded_documentary_closure": 1,
+          "multi_component_residual_source_review": 2
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 10
+        }
+      },
+      "item:seeker-s-armguard": {
+        "item_item": {
+          "family_expansion": 2,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 2
+        },
+        "multi_component": {
+          "multi_component_residual_source_review": 2
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 7
+        }
+      },
+      "item:redemption": {
+        "item_item": {
+          "purchase_groups": 1,
+          "family_expansion": 2,
+          "card_link_expansion": 5,
+          "event_context_expansion": 6,
+          "root_rule_expansion": 3,
+          "scaling_context_expansion": 4,
+          "temporal_event_expansion": 1,
+          "material_family_review": 1,
+          "qa_review": 2
+        },
+        "item_rune": {
+          "identity_projection": 1,
+          "role_predicate_documentary_review": 3,
+          "documentary_closure": 2
+        },
+        "item_spell": {
+          "families": 1
+        },
+        "multi_component": {
+          "exception_channel_review": 1,
+          "bounded_documentary_closure": 1,
+          "multi_component_review": 1,
+          "multi_component_temporal_review": 1,
+          "multi_component_final_bounded_qa": 1,
+          "multi_component_residual_source_review": 3
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 2,
+          "active_development/master_yi_multi_component_family_review": 13
+        }
+      },
+      "item:hextech-rocketbelt": {
+        "item_item": {
+          "family_expansion": 2,
+          "card_link_expansion": 5,
+          "event_context_expansion": 3,
+          "scaling_context_expansion": 4
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 1,
+          "targeted_overlays": 1
+        },
+        "multi_component": {
+          "mechanism_review": 1,
+          "multi_component_residual_source_review": 4
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_start": 1,
+          "active_development/master_yi_multi_component_family_review": 10
+        }
+      },
+      "item:zhonya-s-hourglass": {
+        "item_item": {
+          "family_expansion": 2,
+          "card_link_expansion": 2,
+          "event_context_expansion": 5,
+          "root_rule_expansion": 1,
+          "scaling_context_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 3,
+          "targeted_overlays": 1,
+          "final_documentary_review": 2
+        },
+        "multi_component": {
+          "multi_component_temporal_review": 1,
+          "multi_component_residual_source_review": 5
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_exception_depth": 1,
+          "active_development/master_yi_multi_component_family_review": 7,
+          "active_development/master_yi_multi_component_exception_review": 1
+        }
+      },
+      "item:locket-of-the-iron-solari": {
+        "item_item": {
+          "family_expansion": 4,
+          "card_link_expansion": 10,
+          "event_context_expansion": 10,
+          "root_rule_expansion": 3,
+          "scaling_context_expansion": 2,
+          "material_family_review": 2
+        },
+        "item_rune": {
+          "identity_projection": 1,
+          "role_predicate_documentary_review": 1
+        },
+        "item_spell": {
+          "families": 1
+        },
+        "multi_component": {
+          "mechanism_review": 1,
+          "bounded_documentary_closure": 1,
+          "multi_component_review": 2,
+          "multi_owner_repeated_effect_review": 1,
+          "multi_component_final_bounded_qa": 1,
+          "multi_component_residual_source_review": 2
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 9
+        }
+      },
+      "item:gargoyle-stoneplate": {
+        "item_item": {
+          "relations": 1,
+          "family_expansion": 2,
+          "card_link_expansion": 8,
+          "event_context_expansion": 5,
+          "root_rule_expansion": 3,
+          "scaling_context_expansion": 3
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 2,
+          "final_documentary_review": 1
+        },
+        "multi_component": {
+          "multi_component_residual_source_review": 2
+        },
+        "yi": {
+          "active_development/master_yi_documentary_pairs_item_start": 1,
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_exception_depth": 1,
+          "active_development/master_yi_multi_component_family_review": 8
+        }
+      },
+      "item:mikael-s-blessing": {
+        "item_item": {
+          "card_link_expansion": 5,
+          "event_context_expansion": 5,
+          "root_rule_expansion": 2,
+          "scaling_context_expansion": 2,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 1,
+          "targeted_overlays": 2
+        },
+        "multi_component": {
+          "multi_component_review": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 9
+        }
+      },
+      "item:shurelya-s-battlesong": {
+        "item_item": {
+          "family_expansion": 1,
+          "card_link_expansion": 2,
+          "event_context_expansion": 3,
+          "scaling_context_expansion": 2,
+          "temporal_event_expansion": 2
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 1
+        },
+        "multi_component": {
+          "multi_component_residual_source_review": 2
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 9
+        }
+      },
+      "item:boots-of-speed": {
+        "item_item": {
+          "relevance_review": 2,
+          "material_family_review": 1,
+          "qa_review": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 3
+        }
+      },
+      "item:immortal-treads": {
+        "item_item": {
+          "scaling_context_expansion": 1,
+          "temporal_event_expansion": 1
+        },
+        "item_rune": {
+          "identity_projection": 1
+        },
+        "item_spell": {
+          "families": 4
+        },
+        "multi_component": {
+          "mechanism_review": 1,
+          "bounded_documentary_closure": 1
+        },
+        "yi": {
+          "active_development/master_yi_item_role_depth": 1,
+          "active_development/master_yi_item_residual_review": 1,
+          "active_development/master_yi_multi_component_family_review": 6
+        }
+      }
+    },
+    "conditional_rules": [
+      {
+        "entity_id": "item:sheen",
+        "source_pointer": "/observations/7",
+        "event": "ability_cast -> eligible next basic attack",
+        "owner_parameter_rule": "1.0*base_AD; 10s window; 1.5s cooldown; reduced structure damage",
+        "conditional_example": "100 base AD -> 100 raw physical on eligible nonstructure hit",
+        "residual": "No Q mark or Double Strike eligibility inferred; distinguish cast from on-hit; same-family exclusivity historical only.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:recurve-bow",
+        "source_pointer": "/observations/13",
+        "event": "eligible basic attack on-hit",
+        "owner_parameter_rule": "15 raw physical per accepted hit",
+        "conditional_example": "2 accepted hits -> 30 raw physical",
+        "residual": "No inferred P/Q multiplicity.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:kircheis-shard",
+        "source_pointer": "/observations/14",
+        "event": "champion damage -> ready proc; basic attack -> timer reduction",
+        "owner_parameter_rule": "40 raw magic; 25s cooldown; subtract 1s per accepted attack",
+        "conditional_example": "25s remaining minus 3 accepted attacks -> 22s, ignoring time elapsed",
+        "residual": "No double count Q/P; competing clocks unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:executioner-s-calling",
+        "source_pointer": "/observations/6",
+        "event": "physical champion damage -> wounds",
+        "owner_parameter_rule": "40% for 3s",
+        "conditional_example": "100 heal -> 60 conditional raw after wounds",
+        "residual": "Do not sum with Ignite or other wounds; refresh/order remain unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:oblivion-orb",
+        "source_pointer": "/observations/25",
+        "event": "magic champion damage -> wounds",
+        "owner_parameter_rule": "40% for 3s",
+        "conditional_example": "100 heal -> 60 conditional raw after wounds",
+        "residual": "Yi native physical/true damage is not magic eligibility.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bramble-vest",
+        "source_pointer": "/observations/37",
+        "event": "attacked -> retaliate; champion hits holder or holder damages champion -> wounds",
+        "owner_parameter_rule": "4+0.06*bonus_armor magic; 40% wounds for 3s",
+        "conditional_example": "100 bonus armor -> 10 raw retaliation magic",
+        "residual": "Retaliation attribution, trigger recursion and wound refresh unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:warden-s-mail",
+        "source_pointer": "/observations/35",
+        "event": "incoming basic attack -> attacker AS debuff",
+        "owner_parameter_rule": "15% for 1.5s",
+        "conditional_example": "At eligible hit, debuff parameter 0.15",
+        "residual": "R slow immunity is not assumed to prevent cripple; AS modifier bucket unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:haunting-guise",
+        "source_pointer": "/observations/18",
+        "event": "champion combat -> timed amp",
+        "owner_parameter_rule": "2% per 1s capped 6%",
+        "conditional_example": "3 accepted steps -> 6%",
+        "residual": "True damage eligibility, combat refresh and ordering unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:verdant-barrier",
+        "source_pointer": "/observations/16",
+        "event": "eligible enemy ability -> spell shield",
+        "owner_parameter_rule": "65s cooldown",
+        "conditional_example": "New documentary cooldown 65s",
+        "residual": "Which packet consumes shield and Q multi-hit eligibility unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mercury-s-treads",
+        "source_pointer": "/observations/45",
+        "event": "eligible CC duration modifier",
+        "owner_parameter_rule": "30% tenacity",
+        "conditional_example": "Isolated eligible 2s CC -> 1.4s, absent other modifiers/minimum",
+        "residual": "No additive/multiplicative stacking conclusion, no airborne/suppression assertion.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:berserker-s-greaves",
+        "source_pointer": "/observations/44",
+        "event": "eligible basic attack hit -> flat self-heal",
+        "owner_parameter_rule": "30% AS; 5 heal/hit",
+        "conditional_example": "2 accepted hits -> 10 raw healing",
+        "residual": "Not lifesteal; wounds/heal power and Yi P/Q eligibility separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:gunmetal-greaves",
+        "source_pointer": "/observations/50",
+        "event": "AS + lifesteal + eligible hit -> flat heal and champion-hit move speed",
+        "owner_parameter_rule": "45% AS; 5% lifesteal; 5 heal/hit; melee MS 10% decays 2s",
+        "conditional_example": "2 accepted hits -> 10 raw fixed heal, separate from lifesteal",
+        "residual": "No Q lifesteal or P secondary hit count assumed.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:ionian-boots-of-lucidity",
+        "source_pointer": "/observations/43",
+        "event": "summoner cooldown modifier separate from ability haste",
+        "owner_parameter_rule": "15 ability haste; 15% summoner cooldown reduction",
+        "conditional_example": "180s unmodified spell -> 153s isolated",
+        "residual": "Do not apply 15 ability haste to summoner or item active by default.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:crimson-lucidity",
+        "source_pointer": "/observations/49",
+        "event": "summoner cooldown and Noxus cast/heal/shield/damage window",
+        "owner_parameter_rule": "25 ability haste; 20% summoner cooldown reduction; melee 10% MS 4s, per-ability cooldown 4s",
+        "conditional_example": "180s unmodified spell -> 144s isolated",
+        "residual": "R cast vs damaging ultimate distinct; repeated cast window, stacking unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:plated-steelcaps",
+        "source_pointer": "/observations/46",
+        "event": "incoming champion basic attack",
+        "owner_parameter_rule": "10% damage reduction",
+        "conditional_example": "100 eligible damage -> 90 in isolation",
+        "residual": "Not general physical reduction; order with W, shields, on-hit packets unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:armored-advance",
+        "source_pointer": "/observations/52",
+        "event": "incoming physical champion damage -> physical shield; attack reduction separate",
+        "owner_parameter_rule": "30 armor; 10% basic attack reduction; shield level base 20–140 + 5% max HP; 5s/12s",
+        "conditional_example": "2000 max HP -> 120–240 raw shield",
+        "residual": "Sampling and shield availability/order unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:chainlaced-crushers",
+        "source_pointer": "/observations/51",
+        "event": "incoming magic champion damage -> magic shield",
+        "owner_parameter_rule": "30 MR; 30% tenacity; shield level base 20–140 + 5% max HP; 5s/12s",
+        "conditional_example": "2000 max HP -> 120–240 raw shield",
+        "residual": "No physical/true shield inference.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:boots-of-mana",
+        "source_pointer": "/observations/47",
+        "event": "basic attack or active ability against minion",
+        "owner_parameter_rule": "8 flat magic pen; 18 true damage",
+        "conditional_example": "One accepted trigger -> 18 raw true to minion",
+        "residual": "Not monster/champion; no magic pen on true damage.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spellslinger-s-shoes",
+        "source_pointer": "/observations/53",
+        "event": "magic pen and minion trigger",
+        "owner_parameter_rule": "35 AP; 18 flat + 8% magic pen; 18 true damage to minion",
+        "conditional_example": "One accepted trigger -> 18 raw true",
+        "residual": "Separate minion packet; penetration order retained; P/Q multiplicity unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:armorcrusher-boots",
+        "source_pointer": "/observations/54",
+        "event": "physical penetration and AD input",
+        "owner_parameter_rule": "20 AD; 10 flat + 6% armor pen",
+        "conditional_example": "Use 20 AD as item contribution, not base AD",
+        "residual": "No effect on Yi E true damage through armor pen; actual pen order uses separate combat rule.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:immortal-treads",
+        "source_pointer": "/observations/68",
+        "event": "HP threshold -> conditional amp/heal and champion credit -> vamp",
+        "owner_parameter_rule": "5% amp above 50%; 12% healing effectiveness below 50%; 5% base omni + 0.5 percentage points per credit capped +5 points",
+        "conditional_example": "10 accepted credits -> 10% total omnivamp; 100 eligible heal below 50% -> 112 before other modifiers",
+        "residual": "At exactly 50% unresolved; no shield amp inferred, vamp and threshold sample order unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:seeker-s-armguard",
+        "source_pointer": "/observations/59",
+        "event": "active -> stasis -> access lock",
+        "owner_parameter_rule": "2.5s stasis; 150s cooldown",
+        "conditional_example": "No next use before 150s base cooldown if no external modifier",
+        "residual": "Cannot move/attack/cast/use items during stasis; queued effects unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:zhonya-s-hourglass",
+        "source_pointer": "/observations/62",
+        "event": "active -> stasis -> access lock",
+        "owner_parameter_rule": "2.5s stasis; 90s cooldown",
+        "conditional_example": "No next use before 90s base cooldown if no external modifier",
+        "residual": "Do not inherit Seeker 150s; Q untargetability not stasis.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:quicksilver-sash",
+        "source_pointer": "/observations/31",
+        "event": "self cleanse and immunity -> post-immunity buffs",
+        "owner_parameter_rule": "0.25s immunity; 30% tenacity and slow resistance for 1.5s; 60s cooldown",
+        "conditional_example": "Two temporal phases, not one 1.75s immunity",
+        "residual": "Cannot activate airborne/knockback; distinguish Cleanse and Mikael.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mercurial-scimitar",
+        "source_pointer": "/observations/57",
+        "event": "self cleanse and immunity -> post-immunity buffs",
+        "owner_parameter_rule": "0.25s immunity; 30% tenacity and slow resistance for 1.5s; 60s cooldown",
+        "conditional_example": "Two temporal phases, not one 1.75s immunity",
+        "residual": "Cannot activate airborne/knockback; W interruption/recovery unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mikael-s-blessing",
+        "source_pointer": "/observations/65",
+        "event": "ally cleanse -> immunity/heal",
+        "owner_parameter_rule": "75s cooldown; 0.2s immunity; heal 150–250; 9% heal/shield stat",
+        "conditional_example": "Use 75s base and separate ally recipient; no automatic self-cleanse",
+        "residual": "Airborne/suppression exclusions; no inferred scope of other removal or amp ordering.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:redemption",
+        "source_pointer": "/observations/60",
+        "event": "area cast -> delayed allied heal/enemy champion true damage",
+        "owner_parameter_rule": "2.5s delay; heal 150–350 by recipient level; 10% target max HP true; 60s cooldown; 8% heal/shield stat",
+        "conditional_example": "2000 target max HP -> 200 raw true",
+        "residual": "Death cast permitted; do not import ARAM form; caster versus recipient amplification separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:locket-of-the-iron-solari",
+        "source_pointer": "/observations/63",
+        "event": "self/ally shield -> repeat recipient window",
+        "owner_parameter_rule": "250–370 shield; 2.5s; 60s cooldown; other Locket repeat within 20s halves new shield",
+        "conditional_example": "300 nominal second shield -> 150 before other modifiers",
+        "residual": "Not 50% reduction of existing shield; exact window edge/overlap/ownership unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:gargoyle-stoneplate",
+        "source_pointer": "/observations/64",
+        "event": "active -> decaying self shield",
+        "owner_parameter_rule": "100+0.9*bonus_HP; 2.5s decay; 60s cooldown",
+        "conditional_example": "500 bonus HP -> 550 raw shield",
+        "residual": "No global shield ordering or heal/shield power eligibility selected.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:goredrinker",
+        "source_pointer": "/observations/56",
+        "event": "active -> physical damage + per-champion heal",
+        "owner_parameter_rule": "175% base AD damage; heal 20% AD + 10% missing HP per champion; 12s cooldown; 8% omni",
+        "conditional_example": "100 base AD -> 175 raw damage; 150 AD and 500 missing HP -> 80 nominal heal per accepted champion",
+        "residual": "Do not substitute total AD for base AD; heal AD type retained as tooltip AD, multi-target sampling unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:stridebreaker",
+        "source_pointer": "/observations/55",
+        "event": "active dash -> physical AoE and slow; physical damage -> MS",
+        "owner_parameter_rule": "25% AS; 100% AD damage; 40% slow 3s; 25s cooldown; 20 flat MS 2s",
+        "conditional_example": "150 AD -> 150 raw physical if AD is total",
+        "residual": "Movement class, same-hit Cheap Shot eligibility and passive stacking unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:galeforce",
+        "source_pointer": "/observations/58",
+        "event": "dash -> 3 projectiles low-HP target, champion priority",
+        "owner_parameter_rule": "60 AD; 4% MS; base 40–125 + 35% bonus AD; 60s cooldown",
+        "conditional_example": "100 bonus AD -> 75–160 displayed damage expression",
+        "residual": "Cannot multiply by 3 or infer total damage; relocation and execute threshold separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:hextech-rocketbelt",
+        "source_pointer": "/observations/61",
+        "event": "dash -> rockets",
+        "owner_parameter_rule": "110+0.15*AP magic; additional rocket 10% vs same champion/monster; 30s cooldown",
+        "conditional_example": "200 AP -> 140 primary, 14 each eligible additional rocket",
+        "residual": "No asserted projectile count or Q relocation equivalence.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:shurelya-s-battlesong",
+        "source_pointer": "/observations/66",
+        "event": "active -> nearby allies MS",
+        "owner_parameter_rule": "55 AP; 4% static MS; active 30% MS 4s; 60s cooldown",
+        "conditional_example": "Separate 4% static and 30% active modifiers",
+        "residual": "Movement soft caps, self inclusion and stacking unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:mejai-s-soulstealer",
+        "source_pointer": "/observations/15",
+        "event": "champion credit/death -> stack state",
+        "owner_parameter_rule": "cap 30; melee kill 3, ranged kill 4, assist 2; death -10; 5 AP/stack; >=10 stacks +10% MS",
+        "conditional_example": "30 stacks -> 150 stack AP; plus 25 item AP = 175 AP contribution",
+        "residual": "No same-event double credit; noncatalog historical identity separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:gluttonous-greaves",
+        "source_pointer": "/observations/42",
+        "event": "champion takedown -> omni growth",
+        "owner_parameter_rule": "5% base + 0.5 percentage points per credit, cap +5 points",
+        "conditional_example": "10 accepted credits -> 10% omni",
+        "residual": "Not fixed-hit heal or lifesteal; no Yi Q/E vamp eligibility assumption.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:hextech-alternator",
+        "source_pointer": "/observations/20",
+        "event": "damaging ability or empowered attack on champion -> proc",
+        "owner_parameter_rule": "25–60 raw magic; 20s cooldown",
+        "conditional_example": "One eligible proc -> 25–60 raw magic",
+        "residual": "Q marks/P/E empowered attack eligibility unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:fated-ashes",
+        "source_pointer": "/observations/29",
+        "event": "damaging ability -> burn",
+        "owner_parameter_rule": "5 displayed magic, 3s duration; 15 displayed monster damage",
+        "conditional_example": "No total burn computed",
+        "residual": "Tick cadence and whether 15 is incremental unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:catalyst-of-aeons",
+        "source_pointer": "/observations/21",
+        "event": "damage from champion -> mana; spend mana -> heal",
+        "owner_parameter_rule": "15% damage to mana; 20% spent mana to heal capped 15/event",
+        "conditional_example": "100 accepted mana spent -> 15 raw heal cap",
+        "residual": "Mana cost/cast classification and heal modifiers separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:bami-s-cinder",
+        "source_pointer": "/observations/33",
+        "event": "proximity periodic magic damage",
+        "owner_parameter_rule": "10–20 per second; minion/monster 1.15 multiplier",
+        "conditional_example": "One eligible second vs minion -> 11.5–23 raw magic",
+        "residual": "No proximity uptime or Q untargetability persistence assumption.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:phage",
+        "source_pointer": "/observations/5",
+        "event": "basic attack hit -> MS",
+        "owner_parameter_rule": "20 flat MS 2s; ranged half; no stacking",
+        "conditional_example": "Melee eligible hit -> 20 flat MS",
+        "residual": "Movement caps and refresh unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:spectre-s-cowl",
+        "source_pointer": "/observations/34",
+        "event": "champion damage received -> regeneration",
+        "owner_parameter_rule": "150% regeneration increase 10s",
+        "conditional_example": "Base regen r -> 2.5r if isolated",
+        "residual": "Not direct heal; refresh and wounds handling unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "entity_id": "item:lost-chapter",
+        "source_pointer": "/observations/19",
+        "event": "level up -> mana restore",
+        "owner_parameter_rule": "20% max mana over 3s",
+        "conditional_example": "1000 max mana -> 200 nominal mana",
+        "residual": "Resource cap and tick timing unknown.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "tear_rule": {
+      "stacks_required": 700,
+      "transformation": "automatic",
+      "lineage_ref": "/owner_lock_clarification/tear_family_lineage",
+      "separate_guards": [
+        "family one-item limit",
+        "already selected editor lock"
+      ],
+      "current_shop_legal": null,
+      "actual_result": null
+    },
+    "metrics": {
+      "items": 69,
+      "compared_fields": 237,
+      "historical_difference_fields": 38,
+      "new_reference_fields": 62,
+      "field_routes": 100,
+      "conditional_item_rules": 43,
+      "identity_route_counts": {
+        "item_item": 68,
+        "item_rune": 68,
+        "item_spell": 23,
+        "multi_component": 24,
+        "yi": 69
+      },
+      "exact_current_admissions": 0,
+      "verified_gameplay": 0
+    },
+    "remaining": [
+      "Identity occurrence routing does not prove field consumption; targeted conditional rows do not exhaust every pair or triple.",
+      "Price-only changes affect build budget/recipe feasibility, not direct combat mechanics.",
+      "No new empirical evidence, no client testing, patch/mode not directly displayed.",
+      "Prior Yi Lab CI failure is independent and remains unresolved in this overlay."
+    ],
+    "runtime_activation_allowed": false,
+    "release_admitted": false,
+    "rollback": "Revert overlay commit only."
   }
 }
