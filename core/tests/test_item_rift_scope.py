@@ -324,6 +324,10 @@ class ItemRiftScopeTests(unittest.TestCase):
                 self.assertNotIn(name, pools)
                 pools[name] = set(data["members"])
         for row in pair["qa_review"]["owner_documentary_precedence"]:
+            if "pool" not in row:
+                self.assertIn("field", row)
+                self.assertFalse(row["current_admission"])
+                continue
             if row["pool"] in pools:
                 pools[row["pool"]].add(row["entity_id"])
         for row in pair["qa_review"]["pool_membership_repairs"]:
