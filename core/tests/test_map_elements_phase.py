@@ -632,3 +632,103 @@ class MapElementsPhaseTests(unittest.TestCase):
             self.assertTrue(r["limit"])
             self.assertFalse(r["current_admission"])
         self.assertEqual(len(refs),q["unique_owner_keys_referenced"])
+
+    def test_deep_component_residual_readthrough(self):
+        from collections import Counter
+        q = self.phase["deep_component_readthrough"]["item_residual_readthrough"]
+        prior = self.phase["deep_interaction_followup"]["item_component_review"]["rows"]
+        expected = {(r["id"],r["folder"],r["index"],k) for r in prior if r["category"]=="source_limit" for k in r["keys"]}
+        items = next(f["files"] for f in self.owner["folders"] if f["name"]=="Items")
+        obs = {n:load("evidence/owner_client_tooltip_intake_2026-12-11_items%d.json"%n)["observations"] for n in (2,3)}
+        seen = []
+        counts = Counter()
+        for r in q["rows"]:
+            n,i = r["folder"],r["index"]
+            facts = items[i]["sample"]["facts"] if n==1 else obs[n][i]["effect"]
+            for cat,keys in r["categories"].items():
+                self.assertIn(cat,q["limits"])
+                for k in keys:
+                    self.assertIn(k,facts)
+                    seen.append((r["id"],n,i,k))
+                    counts[cat]+=1
+        self.assertEqual(len(seen),len(set(seen)))
+        self.assertEqual(set(seen),expected)
+        self.assertEqual(dict(counts),q["counts"])
+
+    def test_deep_item_formula_original_field_reads(self):
+        q = self.phase["deep_component_readthrough"]["item_formula_probes"]
+        items = next(f["files"] for f in self.owner["folders"] if f["name"]=="Items")
+        obs = {n:load("evidence/owner_client_tooltip_intake_2026-12-11_items%d.json"%n)["observations"] for n in (2,3)}
+        formulas = {
+            "catalyst_spend_heal": lambda p,x: min(p[0]*x[0],p[1]),
+            "rod_spend_heal": lambda p,x: min(p[0]*x[0],p[1]),
+            "rod_stack_vector": lambda p,x: [min(min(x[0],p[0])*p[i],p[i+3]) for i in (1,2,3)],
+            "cleaver_reduction_cap": lambda p,x: min(min(x[0],p[1])*p[0],p[2]),
+            "bloodletter_cap": lambda p,x: min(x[0]*p[0],p[1]),
+            "phantom_dancer_stats": lambda p,x: [min(x[0],p[2])*p[0],min(x[0],p[2])*p[1]],
+            "haunting_guise_cap": lambda p,x: min(x[0]*p[0],p[1]),
+            "bramble_raw_retaliation": lambda p,x: p[0]['base']+p[0]['bonus_armor_ratio']*x[0],
+            "thornmail_raw_retaliation": lambda p,x: p[0]+p[1]*x[0]+p[2]*x[1],
+            "cryptbloom_raw_heal": lambda p,x: p[0]+p[1]*x[0],
+            "diadem_raw_tick": lambda p,x: p[0]*x[0],
+            "hollow_radiance_kill_packet": lambda p,x: p[0]+p[1]*x[0],
+            "sunfire_raw_tick": lambda p,x: p[0]+p[1]*x[0],
+            "lich_bane_raw": lambda p,x: p[0]*x[0]+p[1]*x[1],
+            "iceborn_raw": lambda p,x: p[0]*x[0]+p[1]*x[1],
+            "divine_branch_raw": lambda p,x: [v*x[0] for v in p],
+            "death_dance_debt_split": lambda p,x: [x[0]*p[0],x[0]*(1-p[0]),x[0]*p[1],x[0]*(1-p[1])],
+            "yun_tal_crit_cap": lambda p,x: [min(x[0]*p[i],p[2]) for i in (0,1)],
+            "titanic_packets": lambda p,x: [p[0]+p[1]*x[0],p[2]+p[3]*x[0],(p[0]+p[1]*x[0])*p[4],(p[2]+p[3]*x[0])*p[4]],
+            "heartsteel_raw": lambda p,x: p[0]+p[1]*x[0],
+            "sundered_sky_heal": lambda p,x: p[0]*x[0]+p[1]*x[1],
+            "eclipse_shield_branches": lambda p,x: [p[0]+p[1]*x[0],p[2]+p[3]*x[0]],
+            "winter_mana_hp": lambda p,x: [p[0]*x[0],p[1]*x[1]],
+            "relic_minion_gold": lambda p,x: [p[0]*x[0],(1-p[1])*x[1]],
+        }
+        refs = set()
+        self.assertEqual(set(formulas),{r["id"] for r in q["rows"]})
+        for r in q["rows"]:
+            n,i = r["folder"],r["index"]
+            facts = items[i]["sample"]["facts"] if n==1 else obs[n][i]["effect"]
+            p = [facts[k] for k in r["keys"]]
+            refs.update((n,i,k) for k in r["keys"])
+            val = formulas[r["id"]](p,r["inputs"])
+            if isinstance(val,list):
+                self.assertEqual(len(val),len(r["expected"]))
+                for a,b in zip(val,r["expected"]):
+                    self.assertAlmostEqual(a,b)
+            else:
+                self.assertAlmostEqual(val,r["expected"])
+            self.assertTrue(r["limit"])
+            self.assertFalse(r["current_admission"])
+        self.assertEqual(len(refs),q["unique_pointer_count"])
+
+    def test_deep_map_and_multi_owner_additional_contexts(self):
+        from itertools import combinations
+        q = self.phase["deep_component_readthrough"]
+        groups = {r["id"] for r in self.phase["owner_rows"]}
+        keys = {r["group"]+"/"+r["key"] for r in self.phase["field_depth_qa"]["field_routes"]}
+        pair = lambda a,b: tuple(sorted((a,b)))
+        prior = {pair(a,b) for r in self.phase["interaction_cases"] for a,b in combinations(r["map_groups"],2)}
+        prior.update(pair(a,b) for r in self.phase["deep_interaction_followup"]["map_pair_review"]["cases"] for a,b in r["pairs"])
+        new = set()
+        for r in q["map_cases"]:
+            self.assertTrue(set(r["refs"]) <= keys)
+            self.assertTrue(r["negative_control"])
+            for a,b in r["pairs"]:
+                self.assertTrue(a in groups and b in groups and a!=b)
+                new.add(pair(a,b))
+        m = q["map_pair_metrics"]
+        self.assertEqual(m["prior_contexts"],len(prior))
+        self.assertEqual(m["additional_contexts"],len(new-prior))
+        self.assertEqual(m["total_contexts"],len(prior|new))
+        self.assertEqual(m["remaining_without_context"],m["nominal"]-len(prior|new))
+        items = {r["id"] for r in self.phase["item_spell_target_review"]["item_inventory"]}
+        for r in q["multi_owner_cases"]:
+            self.assertTrue(set(r["items"]) <= items and set(r["map"]) <= groups)
+            self.assertGreaterEqual(len(r["actors"]),2)
+        for r in q["map_cases"]+q["multi_owner_cases"]:
+            self.assertTrue(all(0<=a<b<len(r["events"]) for a,b in r["precedence"]))
+            self.assertTrue(r["limit"])
+            self.assertIsNone(r["actual_result"])
+            self.assertFalse(r["current_admission"])
