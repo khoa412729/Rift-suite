@@ -237,3 +237,25 @@ class MapElementsPhaseTests(unittest.TestCase):
         self.assertIn("9 MR",correction["prior_value"]["effect"])
         self.assertFalse(correction["current_admission"])
 
+
+    def test_historical_parameter_followup(self):
+        review = self.phase["source_parameter_followup"]
+        rows = review["rows"]
+        maps = {r["id"] for r in self.phase["owner_rows"]}
+        self.assertEqual(len(rows), review["metrics"]["historical_rows"])
+        self.assertEqual(len({r["source_locator"] for r in rows}), review["metrics"]["distinct_in_scope_pages"])
+        for row in rows:
+            self.assertEqual(row["mode"], "standard_balance")
+            self.assertTrue(set(row["groups"]) <= maps and row["rule"] and row["limit"])
+            self.assertFalse(row["current_admission"])
+        self.assertEqual(len(review["excluded"]), review["metrics"]["excluded_sections"])
+        self.assertTrue(all(not r["current_admission"] for r in review["excluded"]))
+        self.assertEqual(review["metrics"]["actual_results"], 0)
+        self.assertEqual(review["metrics"]["current_admissions"], 0)
+        gates = next(r["rule"] for r in rows if r["section"] == "Wind Zone; Gates")
+        self.assertEqual(gates["charge_cap"] // gates["charge_cost_per_teleport"], 2)
+        self.assertLess(gates["mid_gate_start_s"], gates["mid_gate_end_s"])
+        self.assertEqual(sum(r["id"].startswith("historical_") and r["id"] in {
+            "historical_seedjar_plant_instance", "historical_control_ward_replacement",
+            "historical_turret_shield_transition", "historical_minion_growth_scope"
+        } for r in self.phase["interaction_cases"]), review["metrics"]["additional_cases"])

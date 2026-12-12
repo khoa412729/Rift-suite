@@ -27604,6 +27604,145 @@
           "negative_control": "Portal use not summoner cast or Nimbus trigger.",
           "actual_result": null,
           "current_admission": false
+        },
+        {
+          "id": "historical_seedjar_plant_instance",
+          "map_groups": [
+            "honeyfruit",
+            "blast_cone",
+            "scryer_bloom"
+          ],
+          "items": [],
+          "runes": [
+            "rune:ixtali-seedjar"
+          ],
+          "spells": [],
+          "events": [
+            "eligible_plant_hit",
+            "seed_drop",
+            "seed_pickup",
+            "temporary_trinket_substitution",
+            "seed_placement",
+            "maturation"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "limit": "5.3 historical seed timing only; separate plant-local cooldown and seed lifetime.",
+          "negative_control": "Do not count ally plant hit as self fruit consumption or a summoner spell.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "historical_control_ward_replacement",
+          "map_groups": [
+            "wards_sweeper",
+            "brush"
+          ],
+          "items": [],
+          "runes": [
+            "rune:zombie-ward"
+          ],
+          "spells": [],
+          "events": [
+            "owner_ward_exists",
+            "owner_places_replacement",
+            "old_ward_removed"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "3.2 one-control-ward limit; replacement is not a proven takedown; no current result.",
+          "negative_control": "Do not trigger Zombie Ward solely from replacing own control ward.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "historical_turret_shield_transition",
+          "map_groups": [
+            "outer_turret",
+            "inner_turret",
+            "inhibitor_turret"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "earlier_turret_destroyed",
+            "cutoff_and_lane_predicate",
+            "conditional_next_turret_shield"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "6.2 historical shield amounts and time thresholds; no shield decay curve or current transfer.",
+          "negative_control": "Do not grant the next-lane shield to an unrelated lane or to an ineligible late destruction.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "historical_minion_growth_scope",
+          "map_groups": [
+            "melee_minion",
+            "caster_minion",
+            "cannon_minion",
+            "super_minion"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "identify_wave_and_lane",
+            "select_dated_growth_branch",
+            "apply_single_eligible_growth"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "6.2 historical lane/global rules; boundary and overlap precedence unresolved.",
+          "negative_control": "Do not sum mid cannon and global cannon growth or apply to cannon vehicle.",
+          "actual_result": null,
+          "current_admission": false
         }
       ],
       "metrics": {
@@ -27614,12 +27753,12 @@
         "historical_monster_stat_classes": 15,
         "additional_map_identity_candidates": 3,
         "source_pages": 8,
-        "scenario_count": 50,
-        "precedence_edges": 121,
+        "scenario_count": 54,
+        "precedence_edges": 132,
         "actual_results": 0,
         "current_admissions": 0
       },
-      "remaining": "41 group depth questions remain open/partial; complete unshown rewards, scaling, target/geometry and clock details. Source-limited evidence may close documentary questions only with explicit disposition. Reconcile ledger correction and native refresh before integration. Material coverage of 177 item / 52 rune / 9 spell universes not yet completed; cases are source-linked conditional hypotheses, not exhaustive configurations.",
+      "remaining": "All 177 item / 52 rune / 9 spell identities have documentary routing; pair-specific applicability and arbitrary configurations remain open. 41 groups have depth routes, with unshown parameters and source conflicts retained. Historical parameter follow-up adds bounded references, not current admissions. Native QA and final documentary closure pending.",
       "native_ci": "pending",
       "runtime_activation_allowed": false,
       "release_admitted": false,
@@ -40294,6 +40433,224 @@
         "derived_refresh_expectation": "No count, identity, scope, field, value-presence or source change; aggregate and demand reports expected unchanged. Native CI must verify refresh/drift; no local native run in connector.",
         "state": "applied_source_correction_candidate",
         "current_admission": false
+      },
+      "source_parameter_followup": {
+        "date": "2026-12-12",
+        "baseline": "c4691fffa1acca384ab34ce5961931df99bee6df",
+        "state": "historical_parameter_review_candidate",
+        "rows": [
+          {
+            "patch": "3.2",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-2/",
+            "section": "System / Control Ward",
+            "region": "global",
+            "mode": "standard_balance",
+            "retrieved_at": "2026-12-12",
+            "groups": [
+              "wards_sweeper",
+              "brush"
+            ],
+            "rule": {
+              "health": 3,
+              "owner_map_limit": 1,
+              "visible": true,
+              "expiry": "destruction_or_replacement"
+            },
+            "limit": "Historical control ward only; no transfer to sight wards, no present-day continuity or detection radius.",
+            "current_admission": false
+          },
+          {
+            "patch": "5.3",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-3/",
+            "section": "Item changes / support items",
+            "region": "global",
+            "mode": "standard_balance",
+            "retrieved_at": "2026-12-12",
+            "groups": [
+              "wards_sweeper",
+              "scryer_bloom"
+            ],
+            "rule": {
+              "revealed_sight_ward_extra_damage_base": 1,
+              "revealed_sight_ward_extra_damage_upgraded": 2,
+              "reveal_sources": [
+                "sweeping_lens",
+                "control_ward",
+                "scryer_bloom"
+              ]
+            },
+            "limit": "Dated support-item rule, not generic damage amplification; do not infer control ward damage or 7.3h continuity.",
+            "current_admission": false
+          },
+          {
+            "patch": "5.3",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-3/",
+            "section": "New rune / Ixtali Seedjar; Sweet Tooth",
+            "region": "global",
+            "mode": "standard_balance",
+            "retrieved_at": "2026-12-12",
+            "groups": [
+              "honeyfruit",
+              "blast_cone",
+              "scryer_bloom"
+            ],
+            "rule": {
+              "seed_trinket_duration_s": 60,
+              "planted_seed_maturation_s": 1,
+              "first_pickup_s": 120,
+              "plant_individual_cooldown_s": 45,
+              "seed_pickup_ms_fraction": 0.4,
+              "ms_decay_s": 2.5,
+              "sweet_tooth_self_fruit_gold": 15
+            },
+            "limit": "Historical rune versions; ally plant hit and seed pickup separate from self fruit consumption. No current gold value selection.",
+            "current_admission": false
+          },
+          {
+            "patch": "6.2",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+            "section": "Battlefield pacing / Turrets",
+            "region": "global",
+            "mode": "standard_balance",
+            "retrieved_at": "2026-12-12",
+            "groups": [
+              "outer_turret",
+              "inner_turret",
+              "inhibitor_turret"
+            ],
+            "rule": {
+              "outer_plate_resistance_by_plates_5_to_1": [
+                15,
+                55,
+                85,
+                145,
+                265
+              ],
+              "outer_unplated_resistance": 50,
+              "inner_base_resistance": 7,
+              "outer_mid_attack_interval_vs_minions_s": 1.35,
+              "early_inner_shield": {
+                "cutoff_s": 540,
+                "hp": 1500,
+                "duration_s": 30
+              },
+              "early_inhibitor_shield": {
+                "cutoff_s": 690,
+                "hp": 1600,
+                "duration_s": 30
+              }
+            },
+            "limit": "Superseded/historical candidates; 7.3 changes turret base resistance and owner current timing; preserve lane and target-specific attack interval, do not select these as current.",
+            "current_admission": false
+          },
+          {
+            "patch": "6.2",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+            "section": "Battlefield pacing / Minions",
+            "region": "global",
+            "mode": "standard_balance",
+            "retrieved_at": "2026-12-12",
+            "groups": [
+              "melee_minion",
+              "caster_minion",
+              "cannon_minion",
+              "super_minion"
+            ],
+            "rule": {
+              "mid_cannon_base_hp": 470,
+              "mid_cannon_growth_per_wave": 15,
+              "mid_cannon_armor": 20,
+              "mid_cannon_mr": 8,
+              "post_360s_global_hp_growth_per_wave": {
+                "melee": 30,
+                "ranged": 11,
+                "siege": 29,
+                "cannon": 25,
+                "super": 60
+              },
+              "top_minion_vs_minion_before_360s": 0.75,
+              "top_solo_xp_before_420s": 1.3
+            },
+            "limit": "Dated mid-lane and global post-threshold branches. Do not add both growth rates, infer boundary wave rounding or transfer siege values to vehicle.",
+            "current_admission": false
+          },
+          {
+            "patch": "6.2",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+            "section": "Battlefield pacing / Nexus shield; Baron; Elder",
+            "region": "global",
+            "mode": "standard_balance",
+            "retrieved_at": "2026-12-12",
+            "groups": [
+              "nexus",
+              "baron",
+              "elder"
+            ],
+            "rule": {
+              "nexus_initial_shield_max_hp_ratio": 1,
+              "nexus_decay_start_s": 720,
+              "nexus_decay_end_s": 960,
+              "baron_first_buff_s": 90,
+              "baron_later_buff_s": 120,
+              "elder_burn_total_true_damage": 450,
+              "elder_burn_duration_s": 3
+            },
+            "limit": "Historical endpoints, no linear shield decay or burn tick assumptions. Later patches and owner observations take precedence.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.0",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+            "section": "Wind Zone; Gates",
+            "region": "global",
+            "mode": "standard_balance",
+            "retrieved_at": "2026-12-12",
+            "groups": [
+              "wind_zone",
+              "portal"
+            ],
+            "rule": {
+              "wind_start_s": 120,
+              "wind_end_s": 360,
+              "wind_requires_own_zone_direction": true,
+              "wind_removed_by_enemy_champion_combat": true,
+              "mid_gate_start_s": 450,
+              "mid_gate_end_s": 630,
+              "charge_interval_s": 10,
+              "charge_cap": 2,
+              "charge_cost_per_teleport": 1,
+              "late_gate_single_user": true
+            },
+            "limit": "Dated source; late gate is cooldown-based, not shared charge storage. Initial charges, collision and interruption not resolved.",
+            "current_admission": false
+          }
+        ],
+        "excluded": [
+          {
+            "patch": "7.1",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+            "section": "Turret Overheat Adjustments",
+            "reason": "Adventure-mode subsection; exclude armor penetration, max-health damage and Overheat stack cap from standard Rift.",
+            "current_admission": false
+          }
+        ],
+        "metrics": {
+          "historical_rows": 7,
+          "distinct_in_scope_pages": 4,
+          "excluded_sections": 1,
+          "additional_cases": 4,
+          "actual_results": 0,
+          "current_admissions": 0
+        },
+        "remaining": "Current continuity, uncovered camp rewards and scaling, precise geometry, event ordering and target-specific applicability remain unresolved. Dated parameter rows are not exhaustive.",
+        "native_ci": "pending"
       }
     }
   }
