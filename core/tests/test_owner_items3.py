@@ -420,44 +420,61 @@ class OwnerItems3Tests(unittest.TestCase):
         from tools.owner_items3 import evaluate_owner_items3_reference
         p = owner_items3_documentary(self.intake, self.records, self.receipt)
         cases = [
-            ("blade-of-the-ruined-king", dict(target_current_health=100, ranged=False, monster=False), "raw_physical_per_eligible_on_hit", 15),
-            ("luden-s-echo", dict(ap=100, secondary_count=4), "primary_raw_total_before_type_resolution", 89),
-            ("the-collector", dict(previous_executions=10, target_remaining_ratio=.06), "uncapped_documentary_threshold", .06),
-            ("dusk-and-dawn", dict(base_ad=100, ap=100, bonus_health=500), "raw_heal", 25),
-            ("fimbulwinter", dict(max_mana=2000, multiple=True, ranged=True), "raw_shield", 189),
-            ("navori-quickblades", dict(remaining_basic_cd=10), "remaining_basic_cd_after_one_eligible_attack", 8.5),
-            ("guinsoo-s-rageblade", dict(stacks=4), "bonus_as_from_stacks", .32),
-            ("death-s-dance", dict(eligible_damage_at_caller_selected_stage=1000, ranged=False, bonus_ad=100), "deferred_damage", 300),
-            ("statikk-shiv", dict(champion_targets=2, minion_monster_targets=3), "raw_lightning_magic_total", 390),
-            ("serpent-s-fang", dict(bonus_ad=400, ranged=False, eligible_shield_at_caller_selected_stage=1000), "shield_after_this_reduction_only", 400),
-            ("oceanid-s-trident", dict(ap=100, aoe=True, eligible_shield_at_caller_selected_stage=1000), "shield_after_this_reduction_only", 700),
-            ("frozen-heart", dict(attack_speed_at_caller_selected_stage=2), "isolated_attack_speed_after_reduction", 1.5),
-            ("warmog-s-armor", dict(self_received_heal_or_shield=100, bonus_health=1250, max_health=2000, damage_free_seconds=5), "raw_regen_per_second_if_eligible", 70),
-            ("randuin-s-omen", dict(eligible_physical_crit_at_caller_selected_stage=100, stacks=4), "isolated_physical_crit_damage", 70),
-            ("sundered-sky", dict(base_ad=100, missing_health=500), "raw_heal", 155),
-            ("black-cleaver", dict(accepted_applications=7), "isolated_armor_reduction_fraction", .30),
-            ("bloodletter-s-curse", dict(accepted_applications=5), "isolated_mr_reduction_fraction", .30),
-            ("muramana", dict(max_mana=2000, ranged=True), "raw_physical_per_accepted_ability_target", 60),
-            ("spear-of-shojin", dict(accepted_stacks=7), "isolated_damage_bonus_fraction", .12),
-            ("trinity-force", dict(base_ad=100, ranged=True), "raw_physical_nonstructure_spellblade", 200),
-            ("divine-sunderer", dict(target_champion_max_health=2000, ranged=True), "raw_heal_if_eligible_champion", 50),
-            ("harmonic-echo", dict(eligible_amount_at_caller_selected_stage=100, shield=True), "raw_secondary_or_fallback_amount", 35),
-            ("ardent-censer", {}, "isolated_attack_speed_bonus", .25),
-            ("infinity-edge", dict(ordinary_crit_base_damage_at_caller_selected_stage=100), "ordinary_crit_raw_damage", 230),
-            ("kraken-slayer", dict(target_missing_health_fraction=1, ranged=True), "raw_physical_endpoint_range", [210, 294]),
-            ("titanic-hydra", dict(caller_selected_primary_health_basis=500, bonus_health=500, ranged=True), "rear_raw_physical_per_eligible_target", 97.5),
-            ("imperial-mandate", dict(eligible_damage_at_caller_selected_stage=100), "isolated_amplified_damage", 107),
-            ("echoes-of-helia", dict(eligible_pre_mitigation_damage=1000, existing_stored_shards=10, caller_selected_cap=80), "stored_shards_if_eligible", 80),
+            ("blade-of-the-ruined-king", "raw_physical_per_eligible_on_hit", 15),
+            ("luden-s-echo", "primary_raw_total_before_type_resolution", 89),
+            ("the-collector", "uncapped_documentary_threshold", .06),
+            ("dusk-and-dawn", "raw_heal", 25),
+            ("fimbulwinter", "raw_shield", 189),
+            ("navori-quickblades", "remaining_basic_cd_after_one_eligible_attack", 8.5),
+            ("guinsoo-s-rageblade", "bonus_as_from_stacks", .32),
+            ("death-s-dance", "deferred_damage", 300),
+            ("statikk-shiv", "raw_lightning_magic_total", 390),
+            ("serpent-s-fang", "shield_after_this_reduction_only", 400),
+            ("oceanid-s-trident", "shield_after_this_reduction_only", 700),
+            ("frozen-heart", "isolated_attack_speed_after_reduction", 1.5),
+            ("warmog-s-armor", "raw_regen_per_second_if_eligible", 70),
+            ("randuin-s-omen", "isolated_physical_crit_damage", 70),
+            ("sundered-sky", "raw_heal", 155),
+            ("black-cleaver", "isolated_armor_reduction_fraction", .30),
+            ("bloodletter-s-curse", "isolated_mr_reduction_fraction", .30),
+            ("muramana", "raw_physical_per_accepted_ability_target", 60),
+            ("spear-of-shojin", "isolated_damage_bonus_fraction", .12),
+            ("trinity-force", "raw_physical_nonstructure_spellblade", 200),
+            ("divine-sunderer", "raw_heal_if_eligible_champion", 50),
+            ("harmonic-echo", "raw_secondary_or_fallback_amount", 35),
+            ("ardent-censer", "isolated_attack_speed_bonus", .25),
+            ("infinity-edge", "ordinary_crit_raw_damage", 230),
+            ("kraken-slayer", "raw_physical_endpoint_range", [210, 294]),
+            ("titanic-hydra", "rear_raw_physical_per_eligible_target", 97.5),
+            ("imperial-mandate", "isolated_amplified_damage", 107),
+            ("echoes-of-helia", "stored_shards_if_eligible", 80),
+            ("eclipse", "raw_physical", 140),
+            ("experimental-hexplate", "bonus_attack_speed_fraction", 0.4),
+            ("yun-tal-wildarrows", "permanent_crit_gain_fraction", 0.25),
+            ("essence-reaver", "raw_physical_spellblade", 175),
+            ("diadem-of-songs", "raw_heal_per_eligible_interval", 16),
+            ("rod-of-ages", "raw_heal_from_mana_spend", 25),
+            ("seraph-s-embrace", "raw_shield_if_eligible", 320),
+            ("blackfire-torch", "raw_magic_per_second", 42),
+            ("cryptbloom", "raw_heal_per_eligible_ally", 120),
+            ("kaenic-rookern", "raw_magic_shield_endpoint_range", [330, 430]),
+            ("staff-of-flowing-water", "bonus_ap", 40),
+            ("sunfire-aegis", "raw_magic_per_second_endpoint_range", [45.5, 45.5]),
+            ("unending-despair", "raw_heal_if_eligible", 250),
+            ("heartsteel", "raw_physical", 210),
         ]
-        self.assertEqual(len(cases), 28)
+        self.assertEqual(len(cases), 42)
         self.assertEqual({"item:"+c[0] for c in cases},
                          {r["entity_id"] for r in self.intake["interaction_impact_qa"]["conditional_rules"]})
-        for entity, inputs, key, expected in cases:
+        for entity, key, expected in cases:
             with self.subTest(entity=entity):
+                inputs = item_row(p, "item:"+entity)["conditional_rules"][0]["qa_probe_inputs"]
                 out = evaluate_owner_items3_reference(p, "item:"+entity, **inputs)
                 actual = out["conditional_result"][key]
                 if isinstance(expected, list):
-                    self.assertEqual(actual, expected)
+                    self.assertEqual(len(actual), len(expected))
+                    for got, want in zip(actual, expected):
+                        self.assertAlmostEqual(got, want)
                 else:
                     self.assertAlmostEqual(actual, expected)
                 self.assertTrue(out["parameter_pointers"])

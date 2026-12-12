@@ -419,6 +419,118 @@ def evaluate_owner_items3_reference(projection, entity, **inputs):
         stored = min(cap, existing+damage*parameter("store_fraction_of_pre_mitigation_damage_to_enemy_champions"))
         result = {"stored_shards_if_eligible": stored, "raw_heal_if_later_eligible_consume": stored,
                   "actual_level_cap": None, "actual_consume_order": None}
+
+    elif entity == "item:eclipse":
+        hp, ad, ranged = number("target_max_health"), number("bonus_ad"), flag("ranged")
+        result = {"raw_physical": hp*parameter("ranged_fraction" if ranged else "physical_target_max_hp_fraction"),
+                  "raw_shield": arithmetic("affine", [parameter("ranged_shield_flat" if ranged else "shield_flat"),
+                      parameter("ranged_shield_bonus_ad_fraction" if ranged else "shield_bonus_ad_fraction")], [ad]),
+                  "window_s": parameter("window_s"), "shield_duration_s": parameter("shield_duration_s"),
+                  "cooldown_s": parameter("cooldown_s"), "damage_shield_order": None}
+    elif entity == "item:experimental-hexplate":
+        result = {"ultimate_ability_haste": parameter("ultimate_ability_haste"),
+                  "bonus_attack_speed_fraction": parameter("bonus_attack_speed_fraction"),
+                  "bonus_move_speed_fraction": parameter("bonus_move_speed_fraction"),
+                  "duration_s": parameter("duration_s"), "cooldown_s": parameter("cooldown_s"),
+                  "refresh_and_cooldown_order": None}
+    elif entity == "item:yun-tal-wildarrows":
+        n, ranged = number("accepted_attacks", integer=True), flag("ranged")
+        result = {"permanent_crit_gain_fraction": arithmetic("capped_growth", [
+                  parameter("per_attack_permanent_crit_ranged_fraction" if ranged else "per_attack_permanent_crit_melee_fraction"),
+                  parameter("permanent_crit_cap_fraction")], [n]),
+                  "flurry_attack_speed_fraction": parameter("flurry_attack_speed_fraction"),
+                  "flurry_duration_s": parameter("flurry_duration_s"), "flurry_cooldown_s": parameter("flurry_cooldown_s"),
+                  "basic_attack_recovery_s": parameter("basic_attack_cooldown_reduction_s"),
+                  "critical_attack_recovery_s": parameter("critical_basic_attack_cooldown_reduction_s"),
+                  "actual_attack_credit_or_recovery_order": None}
+    elif entity == "item:essence-reaver":
+        ad, crit = number("base_ad"), number("crit_percentage_points")
+        if crit > 100:
+            raise ValueError("caller crit percentage points outside 0..100")
+        damage = number("caller_selected_spellblade_damage")
+        result = {"raw_physical_spellblade": ad*parameter("spellblade_base_ad_fraction") +
+                  min(parameter("spellblade_flat_cap"), crit*parameter("spellblade_flat_per_crit_percentage_point")),
+                  "mana_restore_if_selected_damage_basis_correct": damage*parameter("mana_restore_fraction_of_spellblade_damage"),
+                  "window_s": parameter("spellblade_window_s"), "cooldown_s": parameter("cooldown_s"),
+                  "damage_basis_and_spellblade_order": None}
+    elif entity == "item:diadem-of-songs":
+        mana, spent = number("max_mana"), number("eligible_ability_mana_spend")
+        result = {"raw_heal_per_eligible_interval": mana*parameter("heal_max_mana_fraction"),
+                  "mana_refund_if_eligible": spent*parameter("ability_mana_spent_refund_fraction"),
+                  "recent_ally_window_s": parameter("recent_ally_window_s"), "heal_interval_s": parameter("heal_interval_s"),
+                  "heal_range": parameter("heal_range"), "recipient_rule": source_value("heal_target"),
+                  "heal_shield_power_source_text": source_value("bonus_heal_shield_power_tooltip"),
+                  "actual_recipient_and_stat_unit_conversion": None}
+    elif entity == "item:rod-of-ages":
+        n = number("accepted_stacks", integer=True)
+        incoming, spent = number("eligible_incoming_damage"), number("eligible_mana_spent")
+        n = min(n, parameter("max_stacks"))
+        result = {"bonus_health": min(parameter("max_bonus_hp"), n*parameter("hp_per_stack")),
+                  "bonus_mana": min(parameter("max_bonus_mana"), n*parameter("mana_per_stack")),
+                  "bonus_ap": min(parameter("max_bonus_ap"), n*parameter("ap_per_stack")),
+                  "stack_interval_s": parameter("stack_interval_s"),
+                  "mana_restore_if_eligible": incoming*parameter("mana_restore_fraction_of_damage_taken_from_enemy_champions"),
+                  "raw_heal_from_mana_spend": min(parameter("heal_cap_per_instance"), spent*parameter("heal_fraction_of_mana_spent")),
+                  "actual_conversion_or_refund_order": None}
+    elif entity == "item:seraph-s-embrace":
+        mana, spent = number("max_mana"), number("eligible_mana_spent")
+        result = {"bonus_ap": mana*parameter("bonus_ap_max_mana_fraction"),
+                  "mana_refund_if_eligible": spent*parameter("mana_spent_refund_fraction"),
+                  "raw_shield_if_eligible": mana*parameter("shield_max_mana_fraction"),
+                  "threshold_fraction": parameter("threshold_fraction"), "shield_duration_s": parameter("shield_duration_s"),
+                  "cooldown_s": parameter("cooldown_s"), "lifeline_selection": None}
+    elif entity == "item:blackfire-torch":
+        ap, monster, count = number("ap"), flag("monster"), number("affected_count", integer=True)
+        result = {"raw_magic_per_second": arithmetic("affine", [
+                  parameter("monster_burn_magic_per_second_flat" if monster else "burn_magic_per_second_flat"),
+                  parameter("monster_burn_magic_per_second_ap_fraction" if monster else "burn_magic_per_second_ap_fraction")], [ap]),
+                  "duration_s": parameter("duration_s"),
+                  "nominal_ap_bonus_term_if_each_count_eligible": count*parameter("ap_bonus_per_affected_enemy_champion_or_monster_fraction"),
+                  "actual_ap_composition_and_sampling": None}
+    elif entity == "item:cryptbloom":
+        ap = number("ap")
+        result = {"raw_heal_per_eligible_ally": arithmetic("affine", [
+                  parameter("heal_allies_from_enemy_corpse_flat"), parameter("heal_ap_fraction")], [ap]),
+                  "credit_window_s": parameter("credit_window_s"), "cooldown_s": parameter("cooldown_s"),
+                  "actual_radius_and_recipients": None}
+    elif entity == "item:kaenic-rookern":
+        hp = number("max_health")
+        result = {"raw_magic_shield_endpoint_range": [v+hp*parameter("magic_shield_max_hp_fraction")
+                                                      for v in endpoints("magic_shield_flat_range")],
+                  "magic_damage_free_duration_s": parameter("magic_damage_free_duration_s"),
+                  "actual_level_curve_and_refresh": None}
+    elif entity == "item:staff-of-flowing-water":
+        result = {"bonus_ap": parameter("bonus_ap"), "bonus_ability_haste": parameter("bonus_ability_haste"),
+                  "duration_s": parameter("duration_s"), "recipient_rule": source_value("recipients"),
+                  "multi_owner_and_self_eligibility": None}
+    elif entity == "item:sunfire-aegis":
+        hp = number("bonus_health")
+        target = supplied.pop("target_class", None)
+        if target not in ("champion", "monster", "minion"):
+            raise ValueError("explicit target class required")
+        raw = arithmetic("affine", [parameter("burn_magic_per_second_flat"),
+                                     parameter("burn_magic_per_second_bonus_hp_fraction")], [hp])
+        if target == "monster":
+            factors = [parameter("monster_damage_multiplier")]*2
+        elif target == "minion":
+            factors = endpoints("minion_damage_multiplier_range")
+        else:
+            factors = [1, 1]
+        result = {"raw_magic_per_second_endpoint_range": [raw*v for v in factors],
+                  "actual_minion_level_curve_and_tick_order": None}
+    elif entity == "item:unending-despair":
+        hp, damage = number("max_health"), number("caller_selected_damage_dealt")
+        result = {"raw_magic_per_eligible_target": hp*parameter("magic_damage_owner_max_hp_fraction"),
+                  "raw_heal_if_eligible": damage*parameter("heal_fraction_of_damage_dealt"),
+                  "interval_s": parameter("interval_s"), "affected_by_item_haste": source_value("affected_by_item_haste"),
+                  "actual_range_damage_basis_and_tick_order": None}
+    elif entity == "item:heartsteel":
+        hp, damage = number("max_health"), number("caller_selected_damage_dealt")
+        result = {"raw_physical": arithmetic("affine", [parameter("bonus_physical_flat"),
+                  parameter("bonus_physical_owner_max_hp_fraction")], [hp]),
+                  "permanent_hp_gain_if_selected_damage_basis_correct": damage*parameter("permanent_max_hp_gain_fraction_of_damage_dealt"),
+                  "charge_radius": parameter("enemy_champion_charge_radius"), "charge_time_s": parameter("charge_time_s"),
+                  "per_target_cooldown_s": parameter("per_target_cooldown_s"), "actual_damage_basis": None}
     else:
         raise ValueError("no isolated owner arithmetic reviewed for entity")
     if supplied:
@@ -428,6 +540,37 @@ def evaluate_owner_items3_reference(projection, entity, **inputs):
             "inputs": inputs, "conditional_result": result, "conditional_rule": row["conditional_rules"][0],
             "scope_compatibility_required": True, "observed_patch": None, "observed_mode": None,
             "current_admission": False, "actual_result": None, "runtime_activation_allowed": False}
+
+
+def reference_field_usage(projection):
+    """Derive exact field reads by executing the existing isolated reference probes.
+
+    Probe inputs are synthetic QA fixtures, not gameplay observations. Explore
+    each explicit boolean variant and the reviewed Sunfire target classes.
+    A field read does not establish runtime use or eligibility.
+    """
+    from itertools import product
+    routes = defaultdict(set)
+    cases = 0
+    for row in projection["rows"]:
+        for rule in row["conditional_rules"]:
+            inputs = rule.get("qa_probe_inputs")
+            if not isinstance(inputs, dict):
+                raise ValueError("missing reviewed reference probe")
+            flags = sorted(k for k, v in inputs.items() if type(v) is bool)
+            targets = ("champion", "monster", "minion") if row["entity_id"] == "item:sunfire-aegis" else (None,)
+            for values in product((False, True), repeat=len(flags)):
+                for target in targets:
+                    args = dict(inputs, **dict(zip(flags, values)))
+                    if target is not None:
+                        args["target_class"] = target
+                    out = evaluate_owner_items3_reference(projection, row["entity_id"], **args)
+                    if out["actual_result"] is not None or out["current_admission"] or out["runtime_activation_allowed"]:
+                        raise ValueError("promoted formula probe")
+                    cases += 1
+                    for pointer in out["parameter_pointers"]:
+                        routes[row["entity_id"], pointer].add(row["entity_id"])
+    return {"routes": {k: sorted(v) for k, v in routes.items()}, "probe_cases": cases}
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

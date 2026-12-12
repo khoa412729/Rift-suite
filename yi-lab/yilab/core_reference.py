@@ -41,10 +41,10 @@ INPUTS = {
 BASELINE_BLOBS = {
     "ledger": "eb8fca45271050612d5efa1b24627c17065cf248",
     "demand": "33ead33fecc7bde6161098264744b24b3f8881aa",
-    "backlog": "80d183ae2520baa73d97779adf8901a66a845bae",
+    "backlog": "81a97b428fb03974a2ad83cbd909606affa80160",
     "owner": "61e888b4d5e491811d35009a5f1bbf9631f757ab",
     "owner_items2": "bb2cd83e8ff09506bafe0c1671af0f2008155116",
-    "owner_items3": "17c01659b444a928b36c36ab41f46d91c88a86a1",
+    "owner_items3": "4be4ff3b6e19f54be2edace0646f20f3c1523bd6",
     "sources": "b23fca4a71fdb966f6af138c2d1c4dd220707097",
     "rights": "1cb43d93eda1883a21a60d46108ad2c404ee36a7",
     "reported_changes": "e621bbcac53268710147fc0e12beefd046b8a8b0",
@@ -59,7 +59,7 @@ BASELINE_BLOBS = {
 }
 HELPERS = {
     "tools/owner_documentary.py": "d94eede32d642a1e63360c3606ac4a473f4c9e9d",
-    "tools/owner_items3.py": "ee2223cfe9ba68e6a5a11c450c3daf2fb08a06b7",
+    "tools/owner_items3.py": "7c4557968c79a23a78fb70e541aa3c57fb6d771d",
     "tools/owner_utilization.py": "a11672de62761579e02b1875513b76bfba0dddad",
     "tools/item_rift_scope.py": "65414152719eb411aa2512bd31dd9e2689227fc2",
     "tools/research_lookup.py": "6f4b6ad230bcf8af4943b56cbe7f682b7547c64f",

@@ -79,3 +79,19 @@ class OwnerItemFieldQATests(unittest.TestCase):
         self.assertTrue(all(r["selected_global_order"] is None and r["actual_result"] is None and not r["current_admission"] for r in follow["rows"]))
         self.assertFalse(follow["runtime_activation_allowed"] or follow["release_admitted"])
         self.assertLess(self.summary["by_folder"]["3"]["untraced_effect_review_states"]["documentary_field_only"],206)
+
+
+    def test_isolated_formula_exact_field_routes_not_runtime_usage(self):
+        rows = self.rows
+        for pointer in ("effect.melee_fraction", "effect.basic_attack_on_hit_physical_current_hp_fraction",
+                        "effect.min_damage", "effect.monster_cap"):
+            self.assertEqual(rows[3,"item:blade-of-the-ruined-king",pointer]["isolated_formula_refs"],
+                             ["item:blade-of-the-ruined-king"])
+        for pointer in ("effect.monster_damage_multiplier", "effect.minion_damage_multiplier_range"):
+            self.assertEqual(rows[3,"item:sunfire-aegis",pointer]["isolated_formula_refs"], ["item:sunfire-aegis"])
+        self.assertEqual(rows[3,"item:dusk-and-dawn","effect.extra_application_delay"]["isolated_formula_refs"], [])
+        self.assertEqual(rows[3,"item:diadem-of-songs","effect.heal_max_mana_fraction"]["isolated_formula_refs"],
+                         ["item:diadem-of-songs"])
+        self.assertFalse(rows[3,"item:diadem-of-songs","effect.heal_max_mana_fraction"]["owner_value_runtime_consumption_established"])
+        self.assertGreater(self.summary["by_folder"]["3"]["isolated_formula_fields_without_static_trace"], 0)
+        self.assertGreater(self.summary["reference_probe_cases"], 42)

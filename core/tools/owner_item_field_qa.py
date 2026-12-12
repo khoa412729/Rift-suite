@@ -7,7 +7,7 @@ from pathlib import Path
 from tools.check_research_batch import load
 from tools.owner_documentary import project
 from tools.item_rift_scope import current_receipt, owner_items2_documentary
-from tools.owner_items3 import owner_items3_documentary
+from tools.owner_items3 import owner_items3_documentary, reference_field_usage
 from tools.r2_local_reader import read_originals, inherited_index
 
 SOURCES = ("evidence/owner_client_tooltip_intake_2026-12-10.json",
@@ -123,6 +123,7 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
     p1 = project(first, records)
     p2 = owner_items2_documentary(second, records, receipt)
     p3 = owner_items3_documentary(third, records, receipt)
+    formula_usage = reference_field_usage(p3)
     rows = []
     def add(folder, entity, pointer, value, semantic_role, **kw):
         rows.append(dict(folder=folder, receipt=SOURCES[folder-1], entity_id=entity,
@@ -227,17 +228,18 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
                             raise ValueError("stale owner static reference")
                         refs.append(static["path"] + "#" + static["pointer"])
                 cross_refs = multi_refs[SOURCES[folder-1],entity,pointer]
+                formula_refs = formula_usage["routes"].get((entity,pointer), []) if folder == 3 else []
                 state = ("explicit_source_limit" if limited else "metadata_only" if semantic == "observation_metadata" else
                     "acquisition_review" if semantic == "acquisition_or_transformation" else "named_static_trace" if traces else
                     "existing_family_pointer" if links else "existing_multi_field_pointer" if cross_refs else
-                    "entity_rule_only" if entity in rules else "existing_documentary_reference" if refs else "documentary_field_only")
+                    "isolated_formula_field" if formula_refs else "entity_rule_only" if entity in rules else "existing_documentary_reference" if refs else "documentary_field_only")
                 add(folder,entity,pointer,value,semantic,exact_trace_refs=traces,trace_states=states,pool_refs=links,
                     review_state=state,source_limited=limited,documentary_refs=sorted(set(refs)),
-                    multi_field_refs=sorted(set(cross_refs)),**common)
+                    multi_field_refs=sorted(set(cross_refs)),isolated_formula_refs=formula_refs,**common)
     ids = [(r["folder"],r["entity_id"],r["pointer"]) for r in rows]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate field audit row")
-    return dict(rows=rows,scope_compatibility_required=True,runtime_activation_allowed=False,current_admission=False,gameplay_verified=False)
+    return dict(rows=rows,reference_probe_cases=formula_usage["probe_cases"],scope_compatibility_required=True,runtime_activation_allowed=False,current_admission=False,gameplay_verified=False)
 
 def summarize(result):
     rows = result["rows"]
@@ -246,11 +248,12 @@ def summarize(result):
         group = [r for r in rows if r["folder"] == f]
         effects = [r for r in group if "review_state" in r]
         by[str(f)] = dict(fields=len(group), semantic_roles=dict(Counter(r["semantic_role"] for r in group)),
-            effect_fields=len(effects), effect_review_states=dict(Counter(r["review_state"] for r in effects)),
+            effect_fields=len(effects), isolated_formula_fields=sum(bool(r.get("isolated_formula_refs")) for r in effects),
+            isolated_formula_fields_without_static_trace=sum(bool(r.get("isolated_formula_refs")) and not r["exact_trace_refs"] for r in effects), effect_review_states=dict(Counter(r["review_state"] for r in effects)),
             untraced_effect_review_states=dict(Counter(r["review_state"] for r in effects if not r["exact_trace_refs"])),
             historical_comparison=dict(Counter(r["historical_comparison"]["state"] for r in group if "historical_comparison" in r)),
             stat_destinations=dict(Counter(r["static_stat_route"]["static_destination"] for r in group if r.get("static_stat_route"))))
-    return dict(fields=len(rows),by_folder=by,current_admissions=0,runtime_consumption_established=0,gameplay_verified=False)
+    return dict(fields=len(rows),by_folder=by,reference_probe_cases=result["reference_probe_cases"],current_admissions=0,runtime_consumption_established=0,gameplay_verified=False)
 
 def current():
     docs = [load(p) for p in SOURCES]

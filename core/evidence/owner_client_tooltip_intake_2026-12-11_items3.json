@@ -27921,7 +27921,12 @@
         "conditional_example": "At 1000 current HP: 90 melee / 60 ranged raw; monster cap independent",
         "residual": "Delivery order, current HP sampling and Q/Doublestrike eligibility.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "target_current_health": 100,
+          "ranged": false,
+          "monster": false
+        }
       },
       {
         "entity_id": "item:guinsoo-s-rageblade",
@@ -27931,7 +27936,10 @@
         "conditional_example": "Full stacks +32% AS; not automatically a second attack event",
         "residual": "Counter increment, timing, no recursion.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "stacks": 4
+        }
       },
       {
         "entity_id": "item:statikk-shiv",
@@ -27941,7 +27949,11 @@
         "conditional_example": "Primary and secondary targets handled separately",
         "residual": "Eligible on-hit classes, per-target and recursion order.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "champion_targets": 2,
+          "minion_monster_targets": 3
+        }
       },
       {
         "entity_id": "item:dusk-and-dawn",
@@ -27951,7 +27963,12 @@
         "conditional_example": "100 base AD, 100 AP, 500 bonus HP -> 85 magic, 25 heal before modifiers",
         "residual": "Additional attack effect wording not proof all on-hit/on-attack effects repeat; Q/Double Strike event distinction.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "base_ad": 100,
+          "ap": 100,
+          "bonus_health": 500
+        }
       },
       {
         "entity_id": "item:luden-s-echo",
@@ -27961,7 +27978,11 @@
         "conditional_example": "At 100 AP, n=0: 89+4*23.9=184.6 primary; n=4: 89 primary",
         "residual": "Existing historical evaluator uses 5; separate owner formula only; damage type of extra/target selection unresolved.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ap": 100,
+          "secondary_count": 4
+        }
       },
       {
         "entity_id": "item:navori-quickblades",
@@ -27971,7 +27992,10 @@
         "conditional_example": "10s -> 8.5s for eligible attack",
         "residual": "On-hit vs attack event, order with Yi Q and R reductions.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "remaining_basic_cd": 10
+        }
       },
       {
         "entity_id": "item:death-s-dance",
@@ -27981,7 +28005,12 @@
         "conditional_example": "Eligible 1000 damage packet -> 300 / 120 deferred before unknown basis/order",
         "residual": "Mitigation basis, shield and debt tick order.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_damage_at_caller_selected_stage": 1000,
+          "ranged": false,
+          "bonus_ad": 100
+        }
       },
       {
         "entity_id": "item:serpent-s-fang",
@@ -27991,7 +28020,12 @@
         "conditional_example": "100 bonus AD -> 50% / 35% reduction",
         "residual": "Existing shield and new shield application, refresh and multi-owner arbitration.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "bonus_ad": 400,
+          "ranged": false,
+          "eligible_shield_at_caller_selected_stage": 1000
+        }
       },
       {
         "entity_id": "item:oceanid-s-trident",
@@ -28001,7 +28035,12 @@
         "conditional_example": "200 AP -> 50% / 35% reduction",
         "residual": "Single/AoE classification and shared shield debuff precedence.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ap": 100,
+          "aoe": true,
+          "eligible_shield_at_caller_selected_stage": 1000
+        }
       },
       {
         "entity_id": "item:fimbulwinter",
@@ -28011,7 +28050,12 @@
         "conditional_example": "2000 mana -> 210 single melee, 378 multiple melee, 189 multiple ranged",
         "residual": "Nearby radius, proc eligibility, shield amp order.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_mana": 2000,
+          "multiple": true,
+          "ranged": true
+        }
       },
       {
         "entity_id": "item:frozen-heart",
@@ -28021,7 +28065,10 @@
         "conditional_example": "Separate aura from own bonus AS; do not subtract 25 percentage points without formula",
         "residual": "Aura stacking and attack interval sampling.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "attack_speed_at_caller_selected_stage": 2
+        }
       },
       {
         "entity_id": "item:warmog-s-armor",
@@ -28031,7 +28078,13 @@
         "conditional_example": "100 raw eligible self-heal -> 130 before other modifiers",
         "residual": "Order with Revitalize, wounds, self/ally target classification.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "self_received_heal_or_shield": 100,
+          "bonus_health": 1250,
+          "max_health": 2000,
+          "damage_free_seconds": 5
+        }
       },
       {
         "entity_id": "item:randuin-s-omen",
@@ -28041,7 +28094,11 @@
         "conditional_example": "100 eligible packet -> 70 after isolated modifier",
         "residual": "Critical packet qualification, armor and other mitigation order.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_physical_crit_at_caller_selected_stage": 100,
+          "stacks": 4
+        }
       },
       {
         "entity_id": "item:sundered-sky",
@@ -28051,7 +28108,11 @@
         "conditional_example": "100 base AD and 500 missing HP ->155 raw heal",
         "residual": "Interaction with natural crit, IE, guaranteed crit, per-target counter.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "base_ad": 100,
+          "missing_health": 500
+        }
       },
       {
         "entity_id": "item:black-cleaver",
@@ -28061,7 +28122,10 @@
         "conditional_example": "3 stacks ->18% armor reduction before other effects",
         "residual": "Sampling and ordering with flat/percent penetration; multi-owner behavior.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "accepted_applications": 7
+        }
       },
       {
         "entity_id": "item:bloodletter-s-curse",
@@ -28071,7 +28135,10 @@
         "conditional_example": "3 applications ->22.5% reduction under eligible increments",
         "residual": "Application rate and MR reduction vs penetration order.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "accepted_applications": 5
+        }
       },
       {
         "entity_id": "item:muramana",
@@ -28081,7 +28148,11 @@
         "conditional_example": "2000 mana ->30 attack, 70 melee ability, 60 ranged ability raw physical",
         "residual": "Q repeats, Double Strike and distinct event IDs; no double counting.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_mana": 2000,
+          "ranged": true
+        }
       },
       {
         "entity_id": "item:spear-of-shojin",
@@ -28091,7 +28162,10 @@
         "conditional_example": "4 stacks ->12% ability/passive damage amp",
         "residual": "Which passive packets qualify, ordering with other damage amps.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "accepted_stacks": 7
+        }
       },
       {
         "entity_id": "item:trinity-force",
@@ -28101,7 +28175,11 @@
         "conditional_example": "100 base AD ->200 raw bonus physical",
         "residual": "Spellblade same-owner exclusion and structure reduction not established current.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "base_ad": 100,
+          "ranged": true
+        }
       },
       {
         "entity_id": "item:divine-sunderer",
@@ -28111,7 +28189,11 @@
         "conditional_example": "2000 HP ->200/140 raw damage,120/50 raw heal",
         "residual": "Floor, structure clause, damage/heal basis.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "target_champion_max_health": 2000,
+          "ranged": true
+        }
       },
       {
         "entity_id": "item:harmonic-echo",
@@ -28121,7 +28203,11 @@
         "conditional_example": "100 eligible heal ->30; 100 shield ->35",
         "residual": "Recursion, self-targeting, multi-owner order.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_amount_at_caller_selected_stage": 100,
+          "shield": true
+        }
       },
       {
         "entity_id": "item:ardent-censer",
@@ -28131,7 +28217,8 @@
         "conditional_example": "100 base attack speed points -> do not infer total AS without champion formula",
         "residual": "Ally and owner event, repeated effects, on-hit classification.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {}
       },
       {
         "entity_id": "item:the-collector",
@@ -28141,7 +28228,11 @@
         "conditional_example": "10 prior executes ->6% threshold",
         "residual": "Strict below, cap unspecified, execute order vs shields/other lethality.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "previous_executions": 10,
+          "target_remaining_ratio": 0.06
+        }
       },
       {
         "entity_id": "item:infinity-edge",
@@ -28151,7 +28242,10 @@
         "conditional_example": "100 eligible base attack packet ->230 before mitigation",
         "residual": "Does not automatically modify every forced or modified crit packet.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ordinary_crit_base_damage_at_caller_selected_stage": 100
+        }
       },
       {
         "entity_id": "item:kraken-slayer",
@@ -28161,7 +28255,11 @@
         "conditional_example": "150 base, 50% missing ->206.25 raw",
         "residual": "Level curve, attack counter, extra on-hit not proof of count.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "target_missing_health_fraction": 1,
+          "ranged": true
+        }
       },
       {
         "entity_id": "item:titanic-hydra",
@@ -28171,7 +28269,12 @@
         "conditional_example": "Primary HP basis unresolved; no sample assuming total/bonus HP",
         "residual": "Separate splash/primary/structure event and interval.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "caller_selected_primary_health_basis": 500,
+          "bonus_health": 500,
+          "ranged": true
+        }
       },
       {
         "entity_id": "item:imperial-mandate",
@@ -28181,7 +28284,10 @@
         "conditional_example": "100 eligible damage ->107 before other modifiers if scope applies",
         "residual": "Owner/ally damage sources and multi-owner order.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_damage_at_caller_selected_stage": 100
+        }
       },
       {
         "entity_id": "item:echoes-of-helia",
@@ -28191,7 +28297,204 @@
         "conditional_example": "100 eligible pre-mitigation damage ->30 stored before cap",
         "residual": "Level curve, self target, overheal and concurrent effects.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_pre_mitigation_damage": 1000,
+          "existing_stored_shards": 10,
+          "caller_selected_cap": 80
+        }
+      },
+      {
+        "entity_id": "item:eclipse",
+        "source_pointer": "/observations/3",
+        "event": "two eligible separate attacks or abilities",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Damage and shield are separate, do not select their order or target credit.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "target_max_health": 2000,
+          "bonus_ad": 100,
+          "ranged": false
+        }
+      },
+      {
+        "entity_id": "item:experimental-hexplate",
+        "source_pointer": "/observations/5",
+        "event": "eligible ultimate cast",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Duration and haste are separate; no cooldown or refresh selection.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:yun-tal-wildarrows",
+        "source_pointer": "/observations/35",
+        "event": "accepted attacks and separate Flurry event",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Do not infer attack credit or double cooldown reduction on crit.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "accepted_attacks": 100,
+          "ranged": false
+        }
+      },
+      {
+        "entity_id": "item:essence-reaver",
+        "source_pointer": "/observations/38",
+        "event": "eligible Spellblade attack",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Refund damage stage caller supplied, no shared Spellblade arbitration.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "base_ad": 100,
+          "crit_percentage_points": 50,
+          "caller_selected_spellblade_damage": 100
+        }
+      },
+      {
+        "entity_id": "item:diadem-of-songs",
+        "source_pointer": "/observations/45",
+        "event": "eligible ally combat and ability spend",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "No self-target choice, stat unit conversion or tick order.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_mana": 2000,
+          "eligible_ability_mana_spend": 100
+        }
+      },
+      {
+        "entity_id": "item:rod-of-ages",
+        "source_pointer": "/observations/47",
+        "event": "accepted stacks, incoming damage and mana spend",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Independent arithmetic; no conversion/refund feedback, charge clock or stage selection.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "accepted_stacks": 10,
+          "eligible_incoming_damage": 200,
+          "eligible_mana_spent": 200
+        }
+      },
+      {
+        "entity_id": "item:seraph-s-embrace",
+        "source_pointer": "/observations/63",
+        "event": "eligible Lifeline and mana spend",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "No Lifeline selection or timing; evolved item not standalone purchase.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_mana": 2000,
+          "eligible_mana_spent": 100
+        }
+      },
+      {
+        "entity_id": "item:blackfire-torch",
+        "source_pointer": "/observations/54",
+        "event": "eligible burn and affected-target count",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "No selected target count, multi-target AP stacking or sampling order.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ap": 100,
+          "monster": true,
+          "affected_count": 2
+        }
+      },
+      {
+        "entity_id": "item:cryptbloom",
+        "source_pointer": "/observations/59",
+        "event": "qualified champion death",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "No inferred radius, corpse selection or actual ally target.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ap": 100
+        }
+      },
+      {
+        "entity_id": "item:kaenic-rookern",
+        "source_pointer": "/observations/84",
+        "event": "eligible magic damage free interval",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Level curve, refresh and damage-free clock unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_health": 2000
+        }
+      },
+      {
+        "entity_id": "item:staff-of-flowing-water",
+        "source_pointer": "/observations/93",
+        "event": "eligible heal or shield ally",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "No self-target, duplicate buff or recursion selection.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:sunfire-aegis",
+        "source_pointer": "/observations/87",
+        "event": "eligible burn target",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "No minion interpolation or periodic damage dispatch inferred.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "bonus_health": 1000,
+          "target_class": "monster"
+        }
+      },
+      {
+        "entity_id": "item:unending-despair",
+        "source_pointer": "/observations/88",
+        "event": "eligible periodic champion combat",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Damage basis supplied; no radius, multiple target or actual timer choice.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_health": 2000,
+          "caller_selected_damage_dealt": 100
+        }
+      },
+      {
+        "entity_id": "item:heartsteel",
+        "source_pointer": "/observations/83",
+        "event": "qualified charged attack",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Caller chooses damage basis for growth; no target clock or pre/post mitigation choice.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_health": 2000,
+          "caller_selected_damage_dealt": 100
+        }
       }
     ],
     "metrics": {
@@ -28202,7 +28505,7 @@
         "item_spell_explicit_overlays": 18,
         "multi_explicit_mechanism_review": 8
       },
-      "conditional_rules": 28,
+      "conditional_rules": 42,
       "identities": 95,
       "effect_semantic_routes": 604
     },

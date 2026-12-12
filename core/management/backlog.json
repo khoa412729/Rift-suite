@@ -2370,17 +2370,18 @@
         "metrics": {
           "effect_fields": 616,
           "partition": {
-            "named_static_trace": 246,
-            "source_limited_no_named_trace": 39,
-            "documentary_only_no_named_trace": 331
+            "documentary_only_no_named_trace": 301,
+            "named_static_trace": 278,
+            "source_limited_no_named_trace": 37
           },
-          "source_trace_rows": 80,
+          "source_trace_rows": 96,
           "trace_states": {
-            "partial_model": 57,
+            "partial_model": 59,
             "historical_difference": 3,
-            "older_source_model": 2,
-            "matching_coefficient_partial": 12,
-            "qualitative_only": 6
+            "older_source_model": 10,
+            "matching_coefficient_partial": 13,
+            "qualitative_only": 8,
+            "explicit_model_omission": 3
           },
           "owner_pool_routes": 381,
           "affected_pools": 68,
@@ -2398,28 +2399,72 @@
           "verified_gameplay": 0
         },
         "remaining": [
-          "Named static branches are not proof of live runtime use. Untraced fields preserve documentary evidence and explicit source limits. Historical models and source scope are unchanged.",
-          "Family overlays point to existing rules; no pair/triple outcome or global order selected.",
-          "Native CI pending; no empirical tests."
+          "Source-limited event order, gameplay eligibility and actual model consumption remain distinct from isolated reference arithmetic.",
+          "Family overlays reuse existing rule identities; no global precedence selected.",
+          "Candidate CI pending; no empirical testing."
         ],
         "runtime_activation_allowed": false,
         "release_admitted": false,
         "conditional_arithmetic": {
           "entity_ids": [
             "item:blade-of-the-ruined-king",
-            "item:luden-s-echo",
-            "item:the-collector",
-            "item:dusk-and-dawn",
-            "item:fimbulwinter",
-            "item:navori-quickblades",
             "item:guinsoo-s-rageblade",
-            "item:death-s-dance"
+            "item:statikk-shiv",
+            "item:dusk-and-dawn",
+            "item:luden-s-echo",
+            "item:navori-quickblades",
+            "item:death-s-dance",
+            "item:serpent-s-fang",
+            "item:oceanid-s-trident",
+            "item:fimbulwinter",
+            "item:frozen-heart",
+            "item:warmog-s-armor",
+            "item:randuin-s-omen",
+            "item:sundered-sky",
+            "item:black-cleaver",
+            "item:bloodletter-s-curse",
+            "item:muramana",
+            "item:spear-of-shojin",
+            "item:trinity-force",
+            "item:divine-sunderer",
+            "item:harmonic-echo",
+            "item:ardent-censer",
+            "item:the-collector",
+            "item:infinity-edge",
+            "item:kraken-slayer",
+            "item:titanic-hydra",
+            "item:imperial-mandate",
+            "item:echoes-of-helia",
+            "item:eclipse",
+            "item:experimental-hexplate",
+            "item:yun-tal-wildarrows",
+            "item:essence-reaver",
+            "item:diadem-of-songs",
+            "item:rod-of-ages",
+            "item:seraph-s-embrace",
+            "item:blackfire-torch",
+            "item:cryptbloom",
+            "item:kaenic-rookern",
+            "item:staff-of-flowing-water",
+            "item:sunfire-aegis",
+            "item:unending-despair",
+            "item:heartsteel"
           ],
           "helper": "tools/owner_items3.py#evaluate_owner_items3_reference",
           "state": "reference_only_candidate",
           "current_admission": false,
           "actual_result": null,
-          "runtime_activation_allowed": false
+          "runtime_activation_allowed": false,
+          "field_usage_helper": "tools/owner_items3.py#reference_field_usage",
+          "probe_policy": "Synthetic input fixtures in existing conditional rules; derive exact parameter reads per class variant, no persisted coefficient or field duplication."
+        },
+        "prior_native_ci": {
+          "commit": "4e2e8dc0cf268075746bc4949557346cfd0c9a17",
+          "verified_at_readback": true,
+          "core": 48923351549,
+          "yi_lab": 48923351539,
+          "laboratory": 48923351551,
+          "strategy": 48923351545
         }
       }
     },
