@@ -553,3 +553,35 @@ class MasterYiStatDepthTests(unittest.TestCase):
         self.assertEqual(len(x["r2_read_in_place"]["differences"]), 2)
         self.assertTrue(all(r["admission"] == "receipt_only" for r in x["historical_new_reference_candidates"]))
         self.assertEqual(x["metrics"], load("management/backlog.json")["active_development"]["master_yi_owner_client_intake_2026_12_12"]["stat_depth_metrics"])
+
+
+class MasterYiMechanicDiscoveryTests(unittest.TestCase):
+    def test_source_candidates_do_not_promote(self):
+        x = load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json")
+        q = x["mechanic_source_followup"]
+        ids = {r["id"] for r in q["candidates"]}
+        pairs = {p["pair"] for p in x["reconciliation"]["pairs"]}
+        self.assertEqual(len(ids), q["metrics"]["candidate_groups"])
+        self.assertEqual(len({p for r in q["candidates"] for p in r["pairs"]}), q["metrics"]["internal_pairs_linked"])
+        for r in q["candidates"]:
+            self.assertTrue(set(r["pairs"]) <= pairs)
+            self.assertEqual(r["admission"], "discovery_candidate_only")
+            self.assertIsNone(r["actual_result"])
+            self.assertFalse(r["canonical_admission"])
+        for s in q["conditional_examples"]:
+            self.assertTrue(set(s["candidate_ids"]) <= ids)
+            self.assertIsNone(s["actual_result"])
+            self.assertFalse(s["applied_to_model"])
+        self.assertEqual(q["metrics"]["exact_current_admissions"], 0)
+        self.assertEqual(q["metrics"]["ledger_added"], 0)
+
+    def test_conditional_example_arithmetic(self):
+        q = load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json")["mechanic_source_followup"]
+        s = {r["id"]: r for r in q["conditional_examples"]}
+        v = s["q_pve_repeat"]["inputs"]
+        self.assertAlmostEqual(s["q_pve_repeat"]["result"], (v["base"]+v["pve"])*(1+(v["marks"]-1)*v["repeat"]))
+        v = s["w_dynamic_heal"]["inputs"]
+        self.assertAlmostEqual(s["w_dynamic_heal"]["result"], v["base_per_second"]*v["tick_seconds"]*(1+v["missing_health_fraction"]))
+        v = s["w_turret_open"]["inputs"]
+        self.assertAlmostEqual(s["w_turret_open"]["result"], v["incoming"]*(1-v["opening_reduction"]*v["turret_factor"]))
+        self.assertEqual(s["r_remaining"]["result"], {"w":2,"q":3})

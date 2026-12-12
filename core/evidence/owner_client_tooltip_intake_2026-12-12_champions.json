@@ -1375,5 +1375,320 @@
       "run_id": 48849103395,
       "observed": "Yi Lab fails closed because Core helper tools/item_rift_scope.py revision changed. Requires explicit adapter compatibility review before repinning; no pin update or gate weakening here."
     }
+  },
+  "mechanic_source_followup": {
+    "schema": 1,
+    "date": "2026-12-12",
+    "baseline": "048a008c7980c08d571cbd7c3a2fe823d10be612",
+    "state": "bounded_documentary_discovery_followup_complete",
+    "source": {
+      "source_id": "riftpatchnotes",
+      "url": "https://www.riftpatchnotes.com/champion/master-yi",
+      "about": "https://www.riftpatchnotes.com/about",
+      "retrieved_at": "2026-12-12",
+      "access": "public Wild Rift page opened and reviewed",
+      "patch": null,
+      "mode": null,
+      "upstream": "ability text possibly wiki-derived; patch history Riot-derived; no independence assumed",
+      "rights": "registry unresolved; existing scope patch discovery only; minimal independently expressed candidate notes, no ledger ingestion or redistribution of source descriptions",
+      "version_guard": "Same page has HP growth 120 and AS growth 2.2%, superseded by Riot 7.3; do not infer whole-page continuity."
+    },
+    "rechecked": [
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+        "finding": "Historical Q repeat, PvE bonus and special crit confirmed; not exact PvE grouping or mark phase."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "finding": "HP growth 130 and AS growth .018; retains existing ledger references."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2/",
+        "finding": "No Yi movement-speed statement found in retrieved version; archive historical lead not promoted."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3/",
+        "finding": "No Yi cooldown series found in retrieved version; archive historical lead not promoted."
+      }
+    ],
+    "candidates": [
+      {
+        "id": "p_hold",
+        "slot": "P",
+        "locator": "44–45",
+        "finding": "4s refreshed hold, threshold three stacks before empowered attack",
+        "classification": "prior_discovery_strengthened",
+        "pairs": [
+          "P+Q",
+          "P+W",
+          "P+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "p_secondary",
+        "slot": "P",
+        "locator": "45–48",
+        "finding": "Secondary hit: .5 total AD; on-hit/on-attack and crit candidate; lethal-primary retarget",
+        "classification": "prior_discovery_strengthened",
+        "pairs": [
+          "P+Q",
+          "P+E",
+          "P+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "q_clock",
+        "slot": "Q",
+        "locator": "58–70",
+        "finding": "One-second marking phase; rear landing; first and repeat marks have different delivery times",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "Q+W",
+          "Q+E",
+          "Q+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "q_pve",
+        "slot": "Q",
+        "locator": "63–74",
+        "finding": "Repeat multiplier applies to combined PvE damage; special crit branch and on-hit refund candidate",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "P+Q",
+          "Q+E",
+          "Q+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "w_heal",
+        "slot": "W",
+        "locator": "83–91",
+        "finding": "Half-second ticks; heal multiplier 1+missing-health fraction",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "P+W",
+          "Q+W"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "w_turret",
+        "slot": "W",
+        "locator": "93–96",
+        "finding": "Turret mitigation half normal; opening 45% is conditional inference",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "Q+W"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "w_reset",
+        "slot": "W",
+        "locator": "98",
+        "finding": "Basic attack timer reset",
+        "classification": "prior_discovery_strengthened",
+        "pairs": [
+          "P+W",
+          "W+E"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "w_pause",
+        "slot": "W",
+        "locator": "98",
+        "finding": "Pauses E/R active durations, not established cooldown pause",
+        "classification": "prior_discovery_strengthened",
+        "pairs": [
+          "W+E",
+          "W+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "e_ad",
+        "slot": "E",
+        "locator": "104–109",
+        "finding": "Passive persists during E active; 8% total AD basis; conflicts with narrower tooltip wording",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "P+E",
+          "Q+E",
+          "W+E",
+          "E+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "r_cooldown",
+        "slot": "R",
+        "locator": "119",
+        "finding": "Reductions apply to current remaining cooldown",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "Q+R",
+          "W+R",
+          "E+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "r_cripple",
+        "slot": "R",
+        "locator": "124–126",
+        "finding": "Cleanses slows and cripples; temporary immunity to both",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "P+R",
+          "E+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "attack_range",
+        "slot": "stats",
+        "locator": "153–155",
+        "finding": "175 range; geometry and patch continuity unknown",
+        "classification": "prior_discovery_strengthened",
+        "pairs": [],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      }
+    ],
+    "conditional_examples": [
+      {
+        "id": "q_pve_repeat",
+        "candidate_ids": [
+          "q_pve"
+        ],
+        "conditions": "Rank 1, zero AD, four marks same monster, no crit; if repeat scales both base and bonus.",
+        "inputs": {
+          "base": 20,
+          "pve": 105,
+          "repeat": 0.25,
+          "marks": 4
+        },
+        "result": 218.75,
+        "alternative_if_pve_full": 455,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "w_dynamic_heal",
+        "candidate_ids": [
+          "w_heal"
+        ],
+        "conditions": "Rank 1, zero AP, one tick at fixed 50% missing health; no other modifier.",
+        "inputs": {
+          "base_per_second": 40,
+          "tick_seconds": 0.5,
+          "missing_health_fraction": 0.5
+        },
+        "result": 30,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "w_turret_open",
+        "candidate_ids": [
+          "w_turret"
+        ],
+        "conditions": "100 incoming damage already adjusted for prior mitigation; if opening guard also halved against turret.",
+        "inputs": {
+          "incoming": 100,
+          "opening_reduction": 0.9,
+          "turret_factor": 0.5
+        },
+        "result": 55.00000000000001,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "r_remaining",
+        "candidate_ids": [
+          "r_cooldown"
+        ],
+        "conditions": "Remaining W=20s, Q=10s, single eligible champion takedown; remaining-cooldown candidate.",
+        "inputs": {
+          "w": 20,
+          "q": 10
+        },
+        "result": {
+          "w": 2,
+          "q": 3
+        },
+        "actual_result": null,
+        "applied_to_model": false
+      }
+    ],
+    "remaining": "All original 15 question residuals and ten pair residuals remain; candidates narrow hypotheses, not measured outcomes. No remaining positive source paths asserted exhausted beyond selected reads. Do not repeatedly reread blocked wikis. New primary or permitted versioned evidence can reopen. Next individual champion under existing roadmap, unless new Yi source or regression.",
+    "metrics": {
+      "candidate_groups": 12,
+      "new_specific_candidate_groups": 7,
+      "prior_discovery_groups_strengthened": 5,
+      "internal_pairs_linked": 10,
+      "conditional_examples": 4,
+      "ledger_added": 0,
+      "exact_current_admissions": 0,
+      "verified_gameplay": 0
+    },
+    "ci_acceptance": {
+      "head": "048a008c7980c08d571cbd7c3a2fe823d10be612",
+      "workflows": [
+        {
+          "name": "Core",
+          "run_id": 48853557436,
+          "conclusion": "success"
+        },
+        {
+          "name": "Yi Lab",
+          "run_id": 48853557406,
+          "conclusion": "success"
+        },
+        {
+          "name": "Laboratory",
+          "run_id": 48853557823,
+          "conclusion": "success"
+        },
+        {
+          "name": "Strategist",
+          "run_id": 48853557408,
+          "conclusion": "success"
+        }
+      ]
+    }
   }
 }
