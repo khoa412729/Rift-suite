@@ -970,12 +970,12 @@
     "focus": "Core-first",
     "roadmap": "docs/ROADMAP.md",
     "baseline": "69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6",
-    "active_batch": "C1/C2 Master Yi individual research",
+    "active_batch": "RC-004/008 independent Map Elements depth and material cross-domain review",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "master_yi_bounded_documentary_scope_accepted_at_verified_baseline",
+    "status": "map_elements_depth_and_cross_domain_candidate",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Reuse the accepted bounded reference method on the next individual champion according to existing roadmap; do not expand champion × champion. Reopen Yi only on new accessible permitted source or owner evidence addressing named residual, or an actual regression.",
+    "next": "Continue individual map depth: unshown stats, rewards, timers, target predicates, corrected ledger with required native refresh, then complete Map × Map and all map pair/triple/four-component families; re-review Yi × Map only after map acceptance. Do not advance remaining champions, Lab/Strategy or inter-champion interactions.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -24503,6 +24503,1923 @@
           "cleanup_candidate_ci": "pending"
         }
       }
+    },
+    "map_elements_phase": {
+      "date": "2026-12-12",
+      "baseline": "8bb1263ba4967e909daa343c8fae71b7e8486e26",
+      "state": "source_backed_depth_and_initial_interaction_candidate",
+      "scope": "Independent standard 5v5 Map Elements, map-only and map × item/rune/spell including all pair/triple/four-domain material families. 41 owner navigation groups are not exhaustive map identity inventory.",
+      "source_paths": [
+        "evidence/owner_client_tooltip_intake_2026-12-10.json#folders[name=Map Elements]",
+        "evidence/owner_client_tooltip_intake_2026-12-12_champions.json#map_elements_review",
+        "docs/ROADMAP.md#active-map-elements-phase--owner-direction-2026-12-12-supersedes-next-champion-sequencing"
+      ],
+      "source_policy": "Owner same-visible-field priority; publisher dated facts staged with historical scope. No gameplay or canonical admission. No repeated owner confirmation for in-scope work.",
+      "owner_rows": [
+        {
+          "id": "fountain",
+          "source_indices": [
+            0,
+            1
+          ],
+          "field_occurrences": 12,
+          "local_keys": 11,
+          "depth_question": "Quantify heal/mana restoration rates, exit/recall clock and speed basis.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "nexus",
+          "source_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "field_occurrences": 19,
+          "local_keys": 19,
+          "depth_question": "Separate attack ramp, regeneration thresholds, shield and no-minion guard; base AD/range and target switch unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "inhibitor_turret",
+          "source_indices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "field_occurrences": 46,
+          "local_keys": 43,
+          "depth_question": "Exact respawn tier boundaries, aggro/range and plate/true crystal ordering.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "inner_turret",
+          "source_indices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "field_occurrences": 44,
+          "local_keys": 39,
+          "depth_question": "Plate/crystal/aggro rules; range and timing boundaries.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "outer_turret",
+          "source_indices": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "field_occurrences": 60,
+          "local_keys": 50,
+          "depth_question": "Weakening clock, plate gold, backdoor and anti-dive state; historical 7.3 removals not automatically current.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "honeyfruit",
+          "source_indices": [
+            32,
+            33,
+            34
+          ],
+          "field_occurrences": 17,
+          "local_keys": 12,
+          "depth_question": "Exact heal/mana/slow coefficients, regrowth origin and target eligibility.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "gromp",
+          "source_indices": [
+            35
+          ],
+          "field_occurrences": 3,
+          "local_keys": 3,
+          "depth_question": "7.3 stats and current-HP bonus attack; camp XP/gold and exact scaling unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "wolves",
+          "source_indices": [
+            36
+          ],
+          "field_occurrences": 3,
+          "local_keys": 3,
+          "depth_question": "Large/small identities and 7.3 endpoints; per-unit reward and clear event unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "blue_normal",
+          "source_indices": [
+            37,
+            38
+          ],
+          "field_occurrences": 9,
+          "local_keys": 8,
+          "depth_question": "7.3 monster stats; owner haste and transfer; mana/energy tick coefficients and recipient lifetime unresolved.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "blue_evolved",
+          "source_indices": [
+            39,
+            40
+          ],
+          "field_occurrences": 10,
+          "local_keys": 10,
+          "depth_question": "Keep six-minute phase, sharing pickup and timer; evolved stat continuity unresolved.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "blue_advanced",
+          "source_indices": [
+            41,
+            42
+          ],
+          "field_occurrences": 10,
+          "local_keys": 8,
+          "depth_question": "Eleven-minute team distribution; no assumption of evolved stats or dead recipients.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "baron",
+          "source_indices": [
+            43
+          ],
+          "field_occurrences": 4,
+          "local_keys": 4,
+          "depth_question": "Separate historical Gaze, 7.3 resistance debuff, Hand of Baron, spell packets and recipient buff; Gaze curve unresolved.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "herald",
+          "source_indices": [
+            44,
+            45,
+            46
+          ],
+          "field_occurrences": 12,
+          "local_keys": 10,
+          "depth_question": "Natural/summoned separate; weakpoint, charge, target and reward order.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "brush",
+          "source_indices": [
+            47
+          ],
+          "field_occurrences": 2,
+          "local_keys": 2,
+          "depth_question": "Vision ownership, reveal and targeting eligibility; geometry unavailable.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "wind_zone",
+          "source_indices": [
+            48
+          ],
+          "field_occurrences": 3,
+          "local_keys": 3,
+          "depth_question": "7.0 directional/combat removal; final movement cap and current continuity unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "wards_sweeper",
+          "source_indices": [
+            49,
+            50
+          ],
+          "field_occurrences": 9,
+          "local_keys": 7,
+          "depth_question": "Ward classes, disable/reveal and ownership; hit count, ranges, durations and cooldowns unresolved.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "raptors",
+          "source_indices": [
+            51,
+            52
+          ],
+          "field_occurrences": 5,
+          "local_keys": 4,
+          "depth_question": "Large/small 7.3 stats and 7.3b HP correction; camp rewards and cap unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "red_normal",
+          "source_indices": [
+            53,
+            54
+          ],
+          "field_occurrences": 11,
+          "local_keys": 10,
+          "depth_question": "7.3 stats; attack-trigger slow/burn vs transfer, tick damage and refresh unresolved.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "red_evolved",
+          "source_indices": [
+            55,
+            56,
+            57
+          ],
+          "field_occurrences": 15,
+          "local_keys": 13,
+          "depth_question": "Sharing phase and per-recipient clock; stat variant and transfer priority unresolved.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "red_advanced",
+          "source_indices": [
+            58,
+            59
+          ],
+          "field_occurrences": 13,
+          "local_keys": 11,
+          "depth_question": "Living ally distribution and killer transfer separate; exact recipient timing unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "portal",
+          "source_indices": [
+            60,
+            61
+          ],
+          "field_occurrences": 11,
+          "local_keys": 8,
+          "depth_question": "7.0 mid/late phase boundary; current charge policy, channel interruption and relocation timing.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "blast_cone",
+          "source_indices": [
+            62,
+            63
+          ],
+          "field_occurrences": 10,
+          "local_keys": 8,
+          "depth_question": "Maturation, valid units and knockback; radius/direction and terrain collision unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "krugs",
+          "source_indices": [
+            64,
+            65
+          ],
+          "field_occurrences": 5,
+          "local_keys": 4,
+          "depth_question": "Split tree and per-unit 7.3 endpoints; last-death camp timer and reward allocation.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "infernal_dragon",
+          "source_indices": [
+            66,
+            67,
+            68,
+            69
+          ],
+          "field_occurrences": 23,
+          "local_keys": 21,
+          "depth_question": "7.2c owner-aligned soul; shared elemental stats, adaptive damage class and team stack allocation.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "mountain_dragon",
+          "source_indices": [
+            70,
+            71,
+            72,
+            73
+          ],
+          "field_occurrences": 18,
+          "local_keys": 14,
+          "depth_question": "7.2c soul shield; resistance basis, rearm and damage-source predicate.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "ocean_dragon",
+          "source_indices": [
+            74,
+            75,
+            76,
+            77
+          ],
+          "field_occurrences": 24,
+          "local_keys": 21,
+          "depth_question": "7.2c corroborates 2.8% branch historically; preserve owner 2% conflict, no current selection; soul ticks unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "elder",
+          "source_indices": [
+            78,
+            79,
+            80
+          ],
+          "field_occurrences": 16,
+          "local_keys": 9,
+          "depth_question": "7.3 endpoints and separate execute/burn, 1130 vs 1140 spawn and recipient/death order unresolved.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "scuttler",
+          "source_indices": [
+            81,
+            82
+          ],
+          "field_occurrences": 10,
+          "local_keys": 10,
+          "depth_question": "7.3 first spawn 90s vs owner 85s; owner same-field preferred documentary only, no patch continuity; shrine state and reward.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "scryer_bloom",
+          "source_indices": [
+            83,
+            84,
+            85,
+            86
+          ],
+          "field_occurrences": 23,
+          "local_keys": 11,
+          "depth_question": "Separate reveal duration and ward/trap wording conflict; range, reveal priority unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "melee_minion",
+          "source_indices": [
+            87,
+            88,
+            89
+          ],
+          "field_occurrences": 12,
+          "local_keys": 10,
+          "depth_question": "Historical 7.3 minion changes; exact base/growth/reward and speed start conflict.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "caster_minion",
+          "source_indices": [
+            90,
+            91,
+            92
+          ],
+          "field_occurrences": 12,
+          "local_keys": 11,
+          "depth_question": "Range wording conflict and distinct minion class; HP/AD/gold/XP unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "cannon_minion",
+          "source_indices": [
+            93,
+            94,
+            95
+          ],
+          "field_occurrences": 16,
+          "local_keys": 12,
+          "depth_question": "Do not equate source title to all siege classes; HP/AD and reward unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "super_minion",
+          "source_indices": [
+            96,
+            97
+          ],
+          "field_occurrences": 10,
+          "local_keys": 9,
+          "depth_question": "Inhibitor wave spawn/stop; 7.3 aura excludes self, exact simultaneous wave state unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "cannon_vehicle",
+          "source_indices": [
+            98,
+            99,
+            100
+          ],
+          "field_occurrences": 15,
+          "local_keys": 12,
+          "depth_question": "675s first appearance not 50s cannon; siege class equivalence unresolved.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "infernal_terrain",
+          "source_indices": [
+            101
+          ],
+          "field_occurrences": 2,
+          "local_keys": 2,
+          "depth_question": "Terrain changes and added blast cones; wall geometry and collision unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "mountain_terrain",
+          "source_indices": [
+            102
+          ],
+          "field_occurrences": 1,
+          "local_keys": 1,
+          "depth_question": "Added obstacles; exact coordinates/pathing unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "ocean_terrain",
+          "source_indices": [
+            103
+          ],
+          "field_occurrences": 2,
+          "local_keys": 2,
+          "depth_question": "Added brush and fruit; exact coordinates and spawn capacity unknown.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "early_timeline",
+          "source_indices": [
+            104
+          ],
+          "field_occurrences": 8,
+          "local_keys": 8,
+          "depth_question": "Guide summary not event predicate; distinguish timestamps and phases.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "mid_timeline",
+          "source_indices": [
+            105
+          ],
+          "field_occurrences": 7,
+          "local_keys": 7,
+          "depth_question": "Objective appearance vs 365s strategic activation; no identity merge.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "late_timeline",
+          "source_indices": [
+            106
+          ],
+          "field_occurrences": 6,
+          "local_keys": 6,
+          "depth_question": "Baron/buff, vehicle and Nexus clock; independent triggers.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        },
+        {
+          "id": "end_timeline",
+          "source_indices": [
+            107
+          ],
+          "field_occurrences": 4,
+          "local_keys": 4,
+          "depth_question": "Elder spawn discrepancy and turret burning; no inferred damage rate.",
+          "state": "owner_fields_routed_depth_open",
+          "current_admission": false
+        }
+      ],
+      "historical_monster_stat_candidates": [
+        {
+          "group": "krugs",
+          "identity": "Krug",
+          "level_endpoints": [
+            1,
+            15
+          ],
+          "health_endpoints": [
+            1300,
+            3050
+          ],
+          "attack_damage": [
+            60,
+            172
+          ],
+          "armor": 40,
+          "magic_resistance": 35,
+          "attack_bonus_target_current_hp_fraction": 0.03,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "krugs",
+          "identity": "Mini Krug",
+          "level_endpoints": [
+            1,
+            15
+          ],
+          "health_endpoints": [
+            550,
+            1560
+          ],
+          "attack_damage": [
+            20,
+            62
+          ],
+          "armor": 20,
+          "magic_resistance": 20,
+          "attack_bonus_target_current_hp_fraction": null,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "gromp",
+          "identity": "Gromp",
+          "level_endpoints": [
+            1,
+            15
+          ],
+          "health_endpoints": [
+            1800,
+            4390
+          ],
+          "attack_damage": [
+            55,
+            160
+          ],
+          "armor": 40,
+          "magic_resistance": 35,
+          "attack_bonus_target_current_hp_fraction": 0.05,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "blue_normal",
+          "identity": "Blue Sentinel",
+          "level_endpoints": [
+            1,
+            15
+          ],
+          "health_endpoints": [
+            2200,
+            4650
+          ],
+          "attack_damage": [
+            70,
+            210
+          ],
+          "armor": 40,
+          "magic_resistance": 35,
+          "attack_bonus_target_current_hp_fraction": 0.05,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "red_normal",
+          "identity": "Red Brambleback",
+          "level_endpoints": [
+            1,
+            15
+          ],
+          "health_endpoints": [
+            2200,
+            4650
+          ],
+          "attack_damage": [
+            70,
+            210
+          ],
+          "armor": 40,
+          "magic_resistance": 35,
+          "attack_bonus_target_current_hp_fraction": 0.05,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "raptors",
+          "identity": "Crimson Raptor",
+          "level_endpoints": [
+            1,
+            15
+          ],
+          "health_endpoints": [
+            1000,
+            2540
+          ],
+          "attack_damage": [
+            20,
+            55
+          ],
+          "armor": 40,
+          "magic_resistance": 35,
+          "attack_bonus_target_current_hp_fraction": 0.03,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "raptors",
+          "identity": "Raptor",
+          "level_endpoints": [
+            1,
+            15
+          ],
+          "health_endpoints": [
+            500,
+            1270
+          ],
+          "attack_damage": [
+            10,
+            24
+          ],
+          "armor": 20,
+          "magic_resistance": 20,
+          "attack_bonus_target_current_hp_fraction": null,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "wolves",
+          "identity": "Greater Murk Wolf",
+          "level_endpoints": [
+            1,
+            15
+          ],
+          "health_endpoints": [
+            1200,
+            3230
+          ],
+          "attack_damage": [
+            30,
+            93
+          ],
+          "armor": 40,
+          "magic_resistance": 35,
+          "attack_bonus_target_current_hp_fraction": 0.03,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "wolves",
+          "identity": "Murk Wolf",
+          "level_endpoints": [
+            1,
+            15
+          ],
+          "health_endpoints": [
+            600,
+            1510
+          ],
+          "attack_damage": [
+            10,
+            31
+          ],
+          "armor": 20,
+          "magic_resistance": 20,
+          "attack_bonus_target_current_hp_fraction": null,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "scuttler",
+          "identity": "Rift Scuttler",
+          "level_endpoints": [
+            1,
+            15
+          ],
+          "health_endpoints": [
+            1500,
+            3600
+          ],
+          "attack_damage": null,
+          "armor": 40,
+          "magic_resistance": 40,
+          "attack_bonus_target_current_hp_fraction": null,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "infernal_dragon",
+          "identity": "Elemental Dragons (shared publisher stat class)",
+          "level_endpoints": [
+            5,
+            15
+          ],
+          "health_endpoints": [
+            4900,
+            10900
+          ],
+          "attack_damage": 70,
+          "armor": [
+            59,
+            119
+          ],
+          "magic_resistance": [
+            41,
+            81
+          ],
+          "attack_bonus_target_current_hp_fraction": null,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "herald",
+          "identity": "Natural Rift Herald",
+          "level_endpoints": [
+            5,
+            15
+          ],
+          "health_endpoints": [
+            7100,
+            11100
+          ],
+          "attack_damage": [
+            100,
+            200
+          ],
+          "armor": [
+            79,
+            139
+          ],
+          "magic_resistance": [
+            52,
+            82
+          ],
+          "attack_bonus_target_current_hp_fraction": null,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "herald",
+          "identity": "Summoned Rift Herald",
+          "level_endpoints": [
+            5,
+            15
+          ],
+          "health_endpoints": [
+            5300,
+            7300
+          ],
+          "attack_damage": [
+            80,
+            130
+          ],
+          "armor": [
+            54,
+            114
+          ],
+          "magic_resistance": [
+            32,
+            62
+          ],
+          "attack_bonus_target_current_hp_fraction": null,
+          "existing_claim_ids": [],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "baron",
+          "identity": "Baron Nashor",
+          "level_endpoints": [
+            9,
+            15
+          ],
+          "health_endpoints": null,
+          "attack_damage": [
+            280,
+            490
+          ],
+          "armor": null,
+          "magic_resistance": null,
+          "attack_bonus_target_current_hp_fraction": null,
+          "existing_claim_ids": [
+            "7.3-baron-health",
+            "7.3-baron-armor",
+            "7.3-baron-mr",
+            "7.3-baron-level"
+          ],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        },
+        {
+          "group": "elder",
+          "identity": "Elder Dragon",
+          "level_endpoints": [
+            11,
+            15
+          ],
+          "health_endpoints": null,
+          "attack_damage": 105,
+          "armor": [
+            150,
+            170
+          ],
+          "magic_resistance": [
+            95,
+            107
+          ],
+          "attack_bonus_target_current_hp_fraction": null,
+          "existing_claim_ids": [
+            "7.3-elder-health",
+            "7.3-elder-level"
+          ],
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Battlefield Adjustments > Jungle Monster Rules",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "limit": "Null means unprovided or referenced in existing ledger, not zero. Endpoint only; no implicit growth, unit-class, variant or current-patch transfer."
+        }
+      ],
+      "patch_reconciliation": [
+        {
+          "source": {
+            "patch": "7.0",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+            "section": "Baron Nashor / Abyssal Mask",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "excluded_claim_clause": "wide4-7.0-mechanic-baron-gaze-effect-rule-20261209",
+          "finding": "Solo Gaze applies from Baron damage (basic attacks excluded); damage reduction depends on Baron remaining HP fraction, also slow. +9 MR per cursed champion belongs to Abyssal Mask Unmake. Quarantine clause for map use; original ledger unchanged pending refresh."
+        },
+        {
+          "source": {
+            "patch": "7.0",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+            "section": "Spirit Flowers / Soulflowers / Jungle Spirit / Gates",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "finding": "Three additional historical map identity candidates outside 41 owner groups; no current identity admission.",
+          "candidates": [
+            {
+              "id": "spirit_flower",
+              "maturation_s": 5,
+              "lifetime_s": 90,
+              "trigger": "allied champion or enemy-killed large allied jungle monster",
+              "reward": "gold and mana"
+            },
+            {
+              "id": "soulflower",
+              "gold_by_turret": [
+                2,
+                2,
+                3
+              ]
+            },
+            {
+              "id": "vision_spirit",
+              "required_attacks": 2,
+              "gold": 20
+            }
+          ],
+          "gate_phase": {
+            "base_jungle_s": [
+              450,
+              630
+            ],
+            "charge_s": 10,
+            "cap": 2,
+            "late_simultaneous": 1
+          }
+        },
+        {
+          "source": {
+            "patch": "7.2c",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/",
+            "section": "Battlefield > Elemental Dragons",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "finding": "Owner-aligned infernal/mountain/ocean soul values. Ocean slayer historical 0.02 → 0.028 per 5s supports intro branch, does not override conflicting current owner text."
+        },
+        {
+          "source": {
+            "patch": "7.3",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Jungle Monster Rules / Crystalline Overgrowth / Battlefield Tempo",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "finding": "Historical Scuttler first spawn 90s vs owner 85s; minion MS 330s vs owner after 8 min; keep owner priority without asserting exact current continuity.",
+          "crystal": {
+            "min_hp_fraction_endpoints": [
+              0.02,
+              0.087
+            ],
+            "max_hp_fraction_endpoints": [
+              0.033,
+              0.189
+            ],
+            "cooldown_s": 50,
+            "minimum_stage_s": 30,
+            "linear_stage_s": 160
+          },
+          "baron_resistance_debuff": {
+            "reduction_per_stack": 0.5,
+            "max_stacks": 100,
+            "duration_s": 8,
+            "attack_stacks": 1,
+            "ability_stacks": 2
+          },
+          "baron_minion_ad_by_class": {
+            "melee": 10,
+            "caster": 30,
+            "siege": 100,
+            "cannon": 100
+          },
+          "baron_minion_minimum_ms": 3.3,
+          "super_aura": {
+            "armor": 35,
+            "mr": 35,
+            "ad_fraction_by_destroyed_inhibitors": [
+              0,
+              0.15,
+              0.4
+            ],
+            "super_self_excluded": true
+          }
+        },
+        {
+          "source": {
+            "patch": "7.3a",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+            "section": "Other Battlefield Content",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "finding": "Smite burn endpoint old wording 30–198 differs from 7.3 30–225. New 22–162; Nexus/plate changes already in ledger.",
+          "existing_claim_ids": [
+            "7.3a-nexus-hp",
+            "7.3a-plate-resist",
+            "7.3a-plate-duration"
+          ]
+        },
+        {
+          "source": {
+            "patch": "7.3b",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3b/",
+            "section": "Jungle Monsters",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "finding": "Raptor base HP and per-level correction; no interpolation of historical ranges into current.",
+          "existing_claim_ids": [
+            "7.3b-crimson-raptor-hp",
+            "7.3b-crimson-raptor-growth",
+            "7.3b-raptor-hp",
+            "7.3b-raptor-growth"
+          ]
+        },
+        {
+          "source": {
+            "patch": "7.3d",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+            "section": "Gameplay",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "finding": "Baron protection and turret ramp newer scoped references; no inferred multiplier stacking.",
+          "existing_claim_ids": [
+            "7.3d-baron-melee-caster",
+            "7.3d-baron-cannon",
+            "7.3d-baron-melee",
+            "7.3d-baron-other",
+            "7.3d-baron-turret",
+            "7.3d-turret-sequence"
+          ]
+        },
+        {
+          "source": {
+            "patch": "7.3f",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+            "section": "Systems",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "finding": "Smite burn base 18–158; bonus armor/MR ratios 0.20; Conservation 30/55 already in ledger; do not import AAA ARAM Minion Rescue.",
+          "existing_claim_ids": [
+            "7.3f-conservation-gold",
+            "7.3f-conservation-behind"
+          ]
+        },
+        {
+          "source": {
+            "patch": "7.3h",
+            "region": "global",
+            "mode": "standard_balance",
+            "source_id": "riot_global",
+            "upstream_identity": "riot",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+            "section": "Battlefield / Teleport",
+            "retrieved_at": "2026-12-12",
+            "evidence_kind": "publisher_announcement",
+            "current_admission": false
+          },
+          "finding": "Standard Teleport cooldown 180s; positive/neutral bounty inputs 30 farm/support/Smite gold or 4 kill/assist gold per one bounty gold; tier thresholds raised without exact values. No rounding or negative state rule selected."
+        }
+      ],
+      "interaction_cases": [
+        {
+          "id": "dragon_terrain",
+          "map_groups": [
+            "infernal_dragon",
+            "mountain_dragon",
+            "ocean_dragon",
+            "infernal_terrain",
+            "mountain_terrain",
+            "ocean_terrain",
+            "brush",
+            "honeyfruit",
+            "blast_cone"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "first_elemental_kill",
+            "next_element_selection",
+            "terrain_transition"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "No same-timestamp ordering or geometry; cap and despawn separate.",
+          "negative_control": "Do not use slain first dragon as new terrain element.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "inhibitor_wave",
+          "map_groups": [
+            "inhibitor_turret",
+            "super_minion",
+            "melee_minion",
+            "caster_minion"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "inhibitor_destroyed",
+            "next_lane_wave",
+            "super_minion_eligible",
+            "inhibitor_respawns",
+            "future_super_spawn_stops"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "limit": "Exact respawn-vs-wave boundary, existing unit persistence unresolved.",
+          "negative_control": "Do not spawn supers in unrelated lane.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "baron_wave",
+          "map_groups": [
+            "baron",
+            "melee_minion",
+            "caster_minion",
+            "cannon_minion",
+            "super_minion",
+            "outer_turret"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "baron_killed",
+            "eligible_recipient_buff",
+            "minion_near_recipient",
+            "empowered_minion_packet"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "7.3d source-class protection; no minion damage ordering or current transfer.",
+          "negative_control": "7.3 excludes super minion from Hand of Baron.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "herald_actor",
+          "map_groups": [
+            "herald",
+            "outer_turret"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "neutral_last_hit",
+            "summon_entitlement",
+            "summoned_unit",
+            "first_charge",
+            "weakened_state"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "limit": "7.0 one charge reference; 7.3 separate summon stats and charge reward.",
+          "negative_control": "Neutral and summoned Herald HP not interchangeable.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "krug_split",
+          "map_groups": [
+            "krugs"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "parent_death",
+            "child_spawn",
+            "eligible_child_death"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Camp-clear event and reward attribution unresolved.",
+          "negative_control": "Do not treat child spawn as a player kill.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "blue_red_transfer",
+          "map_groups": [
+            "blue_evolved",
+            "blue_advanced",
+            "red_evolved",
+            "red_advanced"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "eligible_kill",
+            "recipient_grant_or_drop",
+            "eligible_pickup_or_transfer"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Alternative phase branches, not same buff duplication; exact living recipient semantics unresolved.",
+          "negative_control": "No universal team grant at 6 min.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "item_pve_cap",
+          "map_groups": [
+            "gromp",
+            "baron",
+            "melee_minion"
+          ],
+          "items": [
+            "item:blade-of-the-ruined-king"
+          ],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "eligible_basic_attack",
+            "sample_target_hp",
+            "item_packet"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Monster cap explicit; exact sampling versus primary attack unknown; no cap on minion without evidence.",
+          "negative_control": "Do not use uncapped champion current-HP coefficient on monster.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "item_structure",
+          "map_groups": [
+            "outer_turret",
+            "inhibitor_turret"
+          ],
+          "items": [
+            "item:trinity-force",
+            "item:hullbreaker"
+          ],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "ability_cast",
+            "spellblade_armed",
+            "eligible_structure_attack"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Hullbreaker fourth-hit counter independent; structure coefficient and crystal arbitration unresolved.",
+          "negative_control": "Do not equate crystal detonation to additional basic attack.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "rune_structure",
+          "map_groups": [
+            "outer_turret"
+          ],
+          "items": [],
+          "runes": [
+            "rune:demolish"
+          ],
+          "spells": [],
+          "events": [
+            "eligible_turret_attack_1",
+            "eligible_turret_attack_2",
+            "eligible_turret_attack_3",
+            "demolish_packet"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "7.3 melee/ranged max-HP coefficients; crystal packet and armor stage separate.",
+          "negative_control": "No Demolish on Nexus without separate eligibility.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "rune_plants",
+          "map_groups": [
+            "honeyfruit",
+            "blast_cone",
+            "scryer_bloom"
+          ],
+          "items": [],
+          "runes": [
+            "rune:botanist",
+            "rune:ixtali-seedjar"
+          ],
+          "spells": [],
+          "events": [
+            "mature_plant_activation",
+            "plant_specific_effect",
+            "eligible_rune_effect"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "limit": "Rune alternatives/selection legality not asserted, plant-specific pickup and seed/slot separate.",
+          "negative_control": "No mature activation on untargetable sprout.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "spell_smite",
+          "map_groups": [
+            "gromp",
+            "baron",
+            "elder"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "eligible_cast",
+            "smite_true_packet",
+            "if_lethal_monster_kill"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Burn and heal have independent event gates; non-epic .5 incoming branch not Baron.",
+          "negative_control": "Elder champion execute not applied to monsters.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "spell_terrain",
+          "map_groups": [
+            "portal",
+            "mountain_terrain",
+            "wind_zone"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [
+            "spell:flash"
+          ],
+          "events": [
+            "legal_flash_cast",
+            "position_change"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ]
+          ],
+          "limit": "No assumed portal channel cancellation or exact Flash destination; path geometry unavailable.",
+          "negative_control": "Portal use alone not Flash cast.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_item_rune_structure",
+          "map_groups": [
+            "outer_turret",
+            "baron"
+          ],
+          "items": [
+            "item:hullbreaker"
+          ],
+          "runes": [
+            "rune:demolish"
+          ],
+          "spells": [],
+          "events": [
+            "eligible_turret_attack",
+            "independent_counter_samples",
+            "eligible_payloads"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Fourth Hullbreaker vs third Demolish, own champion versus minion owner separate; crystal order unresolved.",
+          "negative_control": "Do not award attack count from Baron-empowered allied minion.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_item_spell_monster",
+          "map_groups": [
+            "gromp",
+            "baron"
+          ],
+          "items": [
+            "item:sunfire-aegis"
+          ],
+          "runes": [],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "eligible_item_burn",
+            "eligible_smite_cast",
+            "smite_packet",
+            "conditional_monster_death"
+          ],
+          "precedence": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "Independent burn clock; item burn may precede/follow cast; no forced ordering or lethal total.",
+          "negative_control": "Do not count periodic item burn as Smite cast.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_rune_spell_movement",
+          "map_groups": [
+            "scuttler",
+            "wind_zone",
+            "portal"
+          ],
+          "items": [],
+          "runes": [
+            "rune:nimbus-cloak",
+            "rune:celerity"
+          ],
+          "spells": [
+            "spell:ghost"
+          ],
+          "events": [
+            "eligible_ghost_cast",
+            "nimbus_candidate",
+            "eligible_map_speed_state"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ]
+          ],
+          "limit": "Map shrine out-of-combat predicate independent; no final MS formula, no selection legality claim.",
+          "negative_control": "Map movement event alone cannot trigger Nimbus.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_item_rune_spell_objective",
+          "map_groups": [
+            "gromp",
+            "baron",
+            "elder"
+          ],
+          "items": [
+            "item:blade-of-the-ruined-king"
+          ],
+          "runes": [
+            "rune:overgrowth"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "eligible_attack",
+            "item_monster_packet",
+            "eligible_smite_cast",
+            "smite_packet",
+            "conditional_monster_death",
+            "eligible_nearby_overgrowth_credit"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "limit": "Item packet and Smite cast independently ordered; death may follow either; no assumed final hit or duplicate credit. Separate epic/non-epic guards.",
+          "negative_control": "Do not issue two death credits for two lethal candidate packets.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_item_rune_spell_structure",
+          "map_groups": [
+            "outer_turret",
+            "baron",
+            "cannon_minion"
+          ],
+          "items": [
+            "item:hullbreaker"
+          ],
+          "runes": [
+            "rune:demolish"
+          ],
+          "spells": [
+            "spell:teleport"
+          ],
+          "events": [
+            "eligible_standard_teleport_cast",
+            "conditional_arrival",
+            "eligible_turret_attack",
+            "independent_attack_counters"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "7.3h standard spell CD only; channel/target/purchase unresolved, no Arena carry-over. Baron minion independent actor.",
+          "negative_control": "Do not increment counters from teleport or minion attack.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_item_rune_spell_recovery",
+          "map_groups": [
+            "honeyfruit",
+            "fountain",
+            "ocean_dragon"
+          ],
+          "items": [
+            "item:warmog-s-armor"
+          ],
+          "runes": [
+            "rune:revitalize"
+          ],
+          "spells": [
+            "spell:heal"
+          ],
+          "events": [
+            "eligible_fruit_pickup",
+            "eligible_spell_heal",
+            "independent_recovery_samples"
+          ],
+          "precedence": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Separate item recovery, pickup, spell recipient and soul heal; unknown additive/multiplicative and caps.",
+          "negative_control": "Do not treat fountain or fruit as allied ability cast.",
+          "actual_result": null,
+          "current_admission": false
+        }
+      ],
+      "metrics": {
+        "groups": 41,
+        "source_files": 108,
+        "field_occurrences": 542,
+        "group_local_keys": 460,
+        "historical_monster_stat_classes": 15,
+        "additional_map_identity_candidates": 3,
+        "source_pages": 8,
+        "scenario_count": 18,
+        "precedence_edges": 42,
+        "actual_results": 0,
+        "current_admissions": 0
+      },
+      "remaining": "41 group depth questions remain open/partial; complete unshown rewards, scaling, target/geometry and clock details. Source-limited evidence may close documentary questions only with explicit disposition. Reconcile ledger correction and native refresh before integration. Material coverage of 177 item / 52 rune / 9 spell universes not yet completed; cases are source-linked conditional hypotheses, not exhaustive configurations.",
+      "native_ci": "pending",
+      "runtime_activation_allowed": false,
+      "release_admitted": false,
+      "external_empirical_deferred": true
     }
   }
 }

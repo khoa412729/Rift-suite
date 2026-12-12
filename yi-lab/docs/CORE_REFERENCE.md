@@ -47,3 +47,6 @@ Prior `2b13e81fbdf937f06ed0748c88d2c55899ab3bcf` all four native workflows passe
 
 ## Bounded Master Yi owner-equipment acceptance — 2026-12-12
 Verified `969dcc0118b8d14be8510585ad91ae5cabe079e5`: Core 398/398, Yi Lab 379/379, all four native workflows passed. Final receipt accepts documentary scope only at this verified baseline, with all source limits retained. Cleanup candidate normalizes explicit agreeing item field aliases and removes duplicated projection rows without copying/deleting evidence. Only nested backlog receipt changed among existing adapter inputs; update its exact reviewed blob. No historical coefficient, pin, UI, consumer simulation, release or gameplay admission changes. New cleanup native CI pending.
+
+## Map Elements independent Core phase (2026-12-12)
+Reviewed backlog-only documentary addition and active sequencing override; existing Master Yi acceptance, all historical formulas and protected pins retained. Update exact reviewed backlog blob to `44d0f4333ff6b80e8dcaadeb84058f15c29dd7e4` for compatibility only. No Yi simulator changes or new runtime admission. Native CI pending.
