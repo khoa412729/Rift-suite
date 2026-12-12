@@ -228,3 +228,79 @@ Order: individual base stats and growth → individual P/Q/W/E/R parameters, for
 
 
 Owner-directed extension 2026-12-12: include champion × Map Elements before final individual champion documentary acceptance. Reuse map/neutral/structure/vision/terrain receipts; separate map-object target eligibility, environment buffs, damage/recovery, event identity and objective phases. Start with Master Yi in existing champion intake receipt `evidence/owner_client_tooltip_intake_2026-12-12_champions.json#map_elements_review`; carry reusable families and unresolved source conflicts into later champion reviews. Do not treat map elements as other champions, expand inter-champion scope, or activate runtime. Follow material interactions with items/runes/spells rather than Cartesian enumeration.
+
+## Active Map Elements phase — owner direction 2026-12-12 (supersedes next-champion sequencing)
+
+Owner explicitly directs independent Map Elements work before remaining individual champions, including Map × Map, Map × item/rune/spell, Map × item × rune, Map × item × spell, Map × rune × spell, and Map × item × rune × spell. Preserve the verified Master Yi bounded documentary acceptance; re-review Yi × Map after independent Map acceptance. This does not reopen inter-champion research, Laboratory/Strategist implementation, runtime, protected pins, main or release. Continue RC-004/008 inside existing Core roadmap; no parallel database. External empirical work remains deferred. This section is the active sequencing override; older champion next-action receipts are historical until synchronized.
+
+### Independent Map inventory and first documentary review
+
+Baseline `aeb483351e4b9d4a3e000907d5e8ad2ef03be188`: Core 48942633049, Yi 48942633056, Lab 48942633029, Strategy 48942633159 all success at entry. Reuse owner intake `evidence/owner_client_tooltip_intake_2026-12-10.json#folders[name=Map Elements].files` (zero-based indices below) and existing grouping `evidence/owner_client_tooltip_intake_2026-12-12_champions.json#map_elements_review.elements`. Host checked complete disjoint routing of all 108 source indices, 41 groups, 15 existing Yi navigation families, 542 top-level visible field occurrences, 460 group-local distinct field keys. The latter is a navigation count only; identical field keys across variants are not equivalent values, repeated fields may be distinct claims, and separate keys may still be aliases. No new source image read or ledger record; no claim of current game coverage. Separate camp/entity, buff recipient, terrain transition, and timeline summary. Reuse original receipts rather than copying their values.
+
+| Group | Existing family | Owner file indices | Occurrences | Distinct local keys |
+|---|---|---|---:|---:|
+| fountain | recovery_movement | 0,1 | 12 | 11 |
+| nexus | structure | 2,3,4,5 | 19 | 19 |
+| inhibitor_turret | structure | 6,7,8,9,10,11,12,13,14 | 46 | 43 |
+| inner_turret | structure | 15,16,17,18,19,20,21 | 44 | 39 |
+| outer_turret | structure | 22,23,24,25,26,27,28,29,30,31 | 60 | 50 |
+| honeyfruit | plant_recovery | 32,33,34 | 17 | 12 |
+| gromp | monster | 35 | 3 | 3 |
+| wolves | monster | 36 | 3 | 3 |
+| blue_normal | blue_buff | 37,38 | 9 | 8 |
+| blue_evolved | blue_buff | 39,40 | 10 | 10 |
+| blue_advanced | blue_buff | 41,42 | 10 | 8 |
+| baron | epic | 43 | 4 | 4 |
+| herald | epic | 44,45,46 | 12 | 10 |
+| brush | vision_movement | 47 | 2 | 2 |
+| wind_zone | vision_movement | 48 | 3 | 3 |
+| wards_sweeper | ward | 49,50 | 9 | 7 |
+| raptors | monster | 51,52 | 5 | 4 |
+| red_normal | red_buff | 53,54 | 11 | 10 |
+| red_evolved | red_buff | 55,56,57 | 15 | 13 |
+| red_advanced | red_buff | 58,59 | 13 | 11 |
+| portal | portal_displacement | 60,61 | 11 | 8 |
+| blast_cone | portal_displacement | 62,63 | 10 | 8 |
+| krugs | monster | 64,65 | 5 | 4 |
+| infernal_dragon | dragon_soul | 66,67,68,69 | 23 | 21 |
+| mountain_dragon | dragon_soul | 70,71,72,73 | 18 | 14 |
+| ocean_dragon | dragon_soul | 74,75,76,77 | 24 | 21 |
+| elder | elder | 78,79,80 | 16 | 9 |
+| scuttler | monster_shrine | 81,82 | 10 | 10 |
+| scryer_bloom | ward | 83,84,85,86 | 23 | 11 |
+| melee_minion | minion | 87,88,89 | 12 | 10 |
+| caster_minion | minion | 90,91,92 | 12 | 11 |
+| cannon_minion | minion | 93,94,95 | 16 | 12 |
+| super_minion | minion | 96,97 | 10 | 9 |
+| cannon_vehicle | minion | 98,99,100 | 15 | 12 |
+| infernal_terrain | vision_movement | 101 | 2 | 2 |
+| mountain_terrain | vision_movement | 102 | 1 | 1 |
+| ocean_terrain | vision_movement | 103 | 2 | 2 |
+| early_timeline | timeline | 104 | 8 | 8 |
+| mid_timeline | timeline | 105 | 7 | 7 |
+| late_timeline | timeline | 106 | 6 | 6 |
+| end_timeline | timeline | 107 | 4 | 4 |
+
+### First source-linked map-only rules / conditional arithmetic
+
+All below are documentary probes over the receipt above, not executable gameplay admission. Use caller-provided validated eligible inputs; do not choose unspecified boundary ordering.
+
+- Camp clocks: Gromp/wolves/Krugs first spawn 20s, respawn delay 110s (35,36,64); blue/red first spawn 20s and 150s respawn delay (37,53). Conditional next spawn = eligible camp-clear timestamp + stated delay; Krug split completion, phase evolution and exact timer-start event are not established by these panels. Scuttler initial two locations then one random side after both initial kills (81), not two independent perpetual timers.
+- Elemental sequence (66–76): first 360s, next after kill +255s subject to cap of three and despawn/cutoff rules. No repetition among eligible elemental types; terrain changes after first kill to next element, not first killed dragon. Do not choose exact same-time event order. Separate slayer stack/stat buff and soul trigger.
+- Infernal Soul (69): conditional raw adaptive explosion = 180 + 0.35 × bonus AD + 0.15 × AP; 5s cooldown, attack or ability hits enemy champion. No adaptive type, mitigation or per-target dedup inference. Ocean Soul (77): conditional total nominal heal = 250 + 0.48 × bonus AD + 0.25 × AP + 0.10 × bonus HP over 4s, 6s cooldown; no tick distribution, missing-health cap or modifier ordering assumed. Ocean slayer 2.8% versus 2% remains conflicting, not selected.
+- Mountain Soul (70,73): displayed shield 350 after 5s without enemy champion or turret damage. Incoming source predicate is explicit; shield refresh, damage absorption and timer boundary unresolved. Slayer resistance text 4 + 3% lacks a selected stat basis.
+- Herald (44–46): eligible back-eye hit nominal true packet = 0.05 × Herald max HP. Natural Herald, summon entitlement, summoned unit, structure charge and killed-summon reward are separate actors/events. No global on-hit equivalence.
+- Elder (78–80): full uninterrupted nominal burn arithmetic 150 × 3 = 450 true damage, only under stated damage duration; actual ticks, refresh, death truncation and execute sampling unresolved. Execute predicate enemy champion below 15%; do not extend to monster/structure or claim kill attribution.
+- Turret weakening (30–31): given already-eligible completed interval count n, resistance loss = min(60, 15n), plate reward loss = min(40, 10n), with integer n >= 0. 5–7 minute window and 30s interval; exact first/last event boundary not selected. Crystal detonation (9,19,21,29): attackable structure and proximity/backdoor predicates separate from damage type; no generic attack event or base damage curve inferred.
+- Inhibitor (12,14,96,97): destruction starts lane-specific super-minion eligibility on next wave; respawn stops it. Preserve stated respawn tiers and ambiguous exact 13/18/19-minute boundaries. No retroactive removal of existing minions.
+- Vision and plants (32–34,47,49–50,62–63,83–86): separate immature targetability, mature basic-attack activation, fruit pickup, cone reveal, blast displacement, ward placement and reveal/disable. Do not equate attacks on ward/plant with champion/monster hits. Portal (60–61) charge/recharge, relocation loss and short channel are different clocks, not a universal dash.
+
+### Source-limit and correction queue
+
+Preserve original owner conflicts in `map_folder_review.conflicts`: [{"field":"Ocean Dragon slayer missing-health heal per 5 seconds","values":[0.028,0.02],"source_ids":["1kAgEfIbdcRyZBnbrisMnD5cMv9omQyI6","1jCKD3ky-p213fnDbBE0bHl5dS056pkL5"],"state":"same-source intro/detail conflict; no single chosen value"},{"field":"Elder first spawn","values_s":[1130,1140],"source_ids":["1zTGWnXT_18YKBscaqqvxBBOkef0q01Wd","1DcxIOtgaYe3nxplsWtsYOazbXsE1dxkF","1oH3HsXg-1UG-iyHufvFn6XG3OUxdqQtm"],"state":"elemental detail versus Elder intro/timeline conflict; no single chosen value"},{"field":"Scryer's Bloom trap/green ward reveal duration","values":["12 seconds (intro)","until destroyed or disappears (detail)"],"source_ids":["1zpO_96a8ETEqRTyrBn9Kj57fVemp8MV3","19Y1BRVHaALBk171VwyRvlyU-zpbLBpsV"],"state":"same-source wording conflict; retain distinct clauses"},{"field":"caster minion attack range","values":["medium","long"],"source_ids":["10ZxgKiKBcEJBihGnLBEcX4iS9mW8eVnm","1qaKWLa33BDOowkZf1efMxAPoQ17aM_VU"],"state":"qualitative intro/detail discrepancy; numeric range not shown"},{"field":"cannon minion vs vehicle identity","values":["Lính Bắn Pháo first spawn 50s","Xe Pháo first spawn 675s"],"source_ids":["12Ra6EpxSwM6LD06_mmcssDllyg8v40Jq","1gtHeb7j7xOS6gNEDWSMe8FFSd3Pc_wn8"],"state":"separate visible titles despite shared detail heading; do not merge spawn timings"}]. In the Yi map receipt, seven total conflict rows include the historical gate phase distinction and Baron Gaze misattribution. Exclude the +9 MR clause of `wide4-7.0-mechanic-baron-gaze-effect-rule-20261209` from map use: the earlier source review identifies it as a different item section. Historical ledger not rewritten here; correct with exact original publisher locator, derived refresh and native QA before accepting new ledger data. Numeric neutral HP/AD/resistances/growth, actual camp rewards, geometry, exact ward hit counts, buff coefficient/tick/transfer, structure damage/ramp/aggro and ambiguous timer boundaries remain named individual-depth questions; do not equate an omitted field with absence.
+
+### Map interaction gates (next, no closure claimed)
+
+Map × Map first: objective kill → recipient buff; buff → minion empowerment → structure damage; inhibitor → next-wave super minions → respawn stop; elemental kill → next element → terrain/plant/vision change; plant/portal/shrine → movement/visibility; camp split → unit kill and camp timer. Then match map target class and event predicates against existing 177 owner item identities, 52 rune identities and nine spell candidates, without claiming selection legality. Prioritize Smite/monster caps, Demolish/structure attacks, Spellblade/Hullbreaker/Titanic structure branches, jungle/sustain/reward, red buff/attack packets, blue haste/cooldown, Elder execute/death credit, Baron protection, vision/plant/portal and movement interactions. Three-component and four-component cases must keep per-actor/recipient state, order, repeated triggers and negative controls; pair classification does not establish joint execution. Preserve source-specific and target-specific limits. No Cartesian fabrication.
+
+Next executable batch: complete independent field-depth/source review by entity cluster, resolve correctable historical conflicts, then Map × Map and map cross-domain material families. Native candidate CI pending; host static routing checked only. No consumer or ledger changes. Revert only this candidate if required.
