@@ -2521,7 +2521,7 @@
       },
       "unified_item_qa": {
         "baseline": "1383451b6710106ca2177aaa02dbd21633436f51",
-        "state": "bounded_item_documentary_final_qa_verified_source_followup_candidate",
+        "state": "bounded_item_documentary_qa_and_source_review_candidate",
         "scope": "All three owner receipts as one 177-identity documentary catalog; not shop legality.",
         "helper": "tools/owner_item_field_qa.py#unified_catalog",
         "duplicate_review": "tools/owner_item_field_qa.py#cross_receipt_duplicate_review",
@@ -2607,16 +2607,40 @@
           "date": "2026-12-12",
           "baseline": "a949974213e80a0d5d98fb99dfabbfc2717cec2c",
           "scope": "Exact 38 residual source limits, standard Wild Rift only; original receipt read coverage remains unchanged. New publisher reference annotations do not assert exact target continuity or gameplay. No new formula/runtime admission.",
-          "state": "reference_followup_candidate_pending_native_ci",
+          "state": "bounded_second_pass_review_complete_pending_native_ci",
           "rows": [
             {
               "folder": 3,
               "entity_id": "item:black-cleaver",
               "pointer": "effect.move_speed_overlap",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "source_limited",
+              "remaining": "No replacement/addition rule for simultaneous Chase branches; do not sum.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1g/",
+                    "section": "Black Cleaver Chase",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrstats.app/en/items/black-cleaver",
+                    "section": "Chase",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "branches": [
+                    20,
+                    40
+                  ],
+                  "ranged_multiplier": 0.5
+                },
+                "remaining": "No replacement/addition rule for simultaneous Chase branches; do not sum.",
+                "reopen_on": "Explicit arbitration description or permitted empirical evidence."
+              }
             },
             {
               "folder": 3,
@@ -2635,23 +2659,60 @@
               },
               "corroborating_locator": "https://wrpocket.app/en/items/hullbreaker",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+                    "section": "Other Items / Hullbreaker / Skipper",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "health_basis": "owner_max_health",
+                  "champion_or_epic_fraction": 0.05,
+                  "structure_fraction": 0.09
+                },
+                "remaining": "Source-specific basis; no event counter ordering or current continuity inferred.",
+                "reopen_on": "New compatible evidence or actual regression."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:hullbreaker",
               "pointer": "effect.counter_and_scaling_order",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "source_limited",
+              "remaining": "Counter reset, cross-target sharing, fourth-hit sampling and ordering not specified.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/",
+                    "section": "Hullbreaker Skipper",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrpocket.app/en/items/hullbreaker",
+                    "section": "Skipper (prior reviewed locator)",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "owner_trigger": "fourth eligible attack",
+                  "owner_max_health_basis_reference": true
+                },
+                "remaining": "Counter reset, cross-target sharing, fourth-hit sampling and ordering not specified.",
+                "reopen_on": "Explicit counter transition rule."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:sterak-s-gage",
               "pointer": "effect.empowerment_numeric_details",
               "state": "partially_addressed",
-              "remaining": "Exact size/empowerment values and duration not settled. Community page still shows obsolete Fury tenacity.",
+              "remaining": "Size magnitude and any other empowerment remain unspecified; reject obsolete extra tenacity.",
               "source_id": "riot_global",
               "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
               "source_patch": "7.3",
@@ -2662,40 +2723,109 @@
               },
               "conflicting_discovery_locator": "https://wrpocket.app/en/items/steraks-gage",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "partially_addressed",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Item adjustments",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrpocket.app/en/items/steraks-gage",
+                    "section": "Sterak's Fury",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "owner_duration_s": 8,
+                  "publisher_fury_tenacity_removed": true,
+                  "community_obsolete_fury_tenacity_fraction": 0.3
+                },
+                "remaining": "Size magnitude and any other empowerment remain unspecified; reject obsolete extra tenacity.",
+                "reopen_on": "Exact size or revised Fury rule."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:divine-sunderer",
               "pointer": "effect.structure_damage",
               "state": "discovery_only",
-              "remaining": "Search preview only, direct source review not permitted by registry; no coefficient admitted. Liquipedia direct reads for Trinity and Lich Bane unavailable.",
+              "remaining": "Historical/community preview agrees on half damage; registered Wiki blocked and Liquipedia direct reads unavailable where attempted. No current exact coefficient admitted.",
               "discovery_locator": "https://wiki.leagueoflegends.com/en-us/WR%3ADivine_Sunderer",
               "discovery_candidate": {
                 "structure_multiplier": 0.5
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "discovery_only",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wiki.leagueoflegends.com/en-us/WR%3ADivine_Sunderer",
+                    "section": "Spellblade structure multiplier",
+                    "kind": "discovery_only"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+                    "section": "Spellblade series membership",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "candidate_structure_multiplier": 0.5,
+                  "owner_reduced": true
+                },
+                "remaining": "Historical/community preview agrees on half damage; registered Wiki blocked and Liquipedia direct reads unavailable where attempted. No current exact coefficient admitted.",
+                "reopen_on": "Accessible authorized source with exact coefficient and scope."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:trinity-force",
               "pointer": "effect.structure_damage",
               "state": "discovery_only",
-              "remaining": "Search preview only, direct source review not permitted by registry; no coefficient admitted. Liquipedia direct reads for Trinity and Lich Bane unavailable.",
+              "remaining": "Historical/community preview agrees on half damage; registered Wiki blocked and Liquipedia direct reads unavailable where attempted. No current exact coefficient admitted.",
               "discovery_locator": "https://wiki.leagueoflegends.com/en-us/WR%3ATrinity_Force",
               "discovery_candidate": {
                 "structure_multiplier": 0.5
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "discovery_only",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wiki.leagueoflegends.com/en-us/WR%3ATrinity_Force",
+                    "section": "Spellblade structure multiplier",
+                    "kind": "discovery_only"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+                    "section": "Spellblade series membership",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://liquipedia.net/wildrift/Trinity_Force",
+                    "section": "Historical 50% structure damage; direct open unavailable",
+                    "kind": "discovery_only"
+                  }
+                ],
+                "finding": {
+                  "candidate_structure_multiplier": 0.5,
+                  "owner_reduced": true
+                },
+                "remaining": "Historical/community preview agrees on half damage; registered Wiki blocked and Liquipedia direct reads unavailable where attempted. No current exact coefficient admitted.",
+                "reopen_on": "Accessible authorized source with exact coefficient and scope."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:fiendhunter-bolts",
               "pointer": "effect.natural_crit_damage_basis",
               "state": "partially_addressed",
-              "remaining": "Exact damage basis of natural-crit bonus not specified; later ratio in 7.3d.",
+              "remaining": "Natural-crit bonus basis (ordinary attack, crit payload, pre/post mitigation) not stated.",
               "source_id": "riot_global",
               "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
               "source_patch": "7.3",
@@ -2711,16 +2841,67 @@
                 "bonus_true_fraction": 0.175
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "partially_addressed",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Item adjustments",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+                    "section": "Opening Barrage",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrpocket.app/en/items/fiendhunter-bolts",
+                    "section": "Opening Barrage",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "guaranteed_crit_multiplier": 0.85,
+                  "natural_crit_bonus_true_fraction": 0.175
+                },
+                "remaining": "Natural-crit bonus basis (ordinary attack, crit payload, pre/post mitigation) not stated.",
+                "reopen_on": "Explicit base for bonus true damage."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:runaan-s-hurricane",
               "pointer": "effect.purchase_restriction",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "discovery_only",
+              "remaining": "Ranged attack description and historical purchase restriction do not prove current melee shop legality.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://liquipedia.net/wildrift/Runaan%27s_Hurricane",
+                    "section": "Historical ranged-only purchase; direct read unavailable",
+                    "kind": "discovery_only"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Item adjustments",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrpocket.app/en/items/runaans-hurricane",
+                    "section": "Wind's Fury",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "historical_ranged_only_candidate": true
+                },
+                "remaining": "Ranged attack description and historical purchase restriction do not prove current melee shop legality.",
+                "reopen_on": "Current explicit purchase restriction."
+              }
             },
             {
               "folder": 3,
@@ -2738,41 +2919,150 @@
                 "applies_on_hit": true
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Marksman Item Adjustments / Runaan's Hurricane / Wind's Fury",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "bolt_damage_type": "physical",
+                  "can_crit": true,
+                  "applies_on_hit": true
+                },
+                "remaining": "Melee purchase eligibility remains separate; no current coefficient inferred from this source.",
+                "reopen_on": "New compatible evidence or actual regression."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:essence-reaver",
               "pointer": "effect.damage_basis_before_after_mitigation",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "source_limited",
+              "remaining": "Damage dealt wording does not distinguish pre/post mitigation, shield absorption or overkill.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Essence Reaver Spellblade",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "mana_fraction_of_damage_dealt": 0.5
+                },
+                "remaining": "Damage dealt wording does not distinguish pre/post mitigation, shield absorption or overkill.",
+                "reopen_on": "Explicit damage stage for mana refund."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:lord-dominik-s-regard",
               "pointer": "effect.interpolation_and_damage_classes",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "source_limited",
+              "remaining": "No interpolation curve or eligible damage classes; archive label does not override owner receipt.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-1/",
+                    "section": "Giant Slayer",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2b/",
+                    "section": "Lord Dominik's Regards",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrstats.app/en/items/lord-dominiks-regard",
+                    "section": "Archived card and Giant Slayer",
+                    "kind": "community_reference"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+                    "section": "Item section: no removal listed",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "owner_cap_fraction": 0.12,
+                  "owner_bonus_hp_at_cap": 1200,
+                  "historical_7_1_cap_hp": 1500,
+                  "community_archived_label_conflicts_with_owner": true
+                },
+                "remaining": "No interpolation curve or eligible damage classes; archive label does not override owner receipt.",
+                "reopen_on": "Explicit scaling function and damage classes; independent shop evidence only if available."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:whispering-circlet",
               "pointer": "effect.bonus_heal_shield_power_tooltip",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "source_conflict",
+              "remaining": "Owner coefficient retained; percent-point versus fractional stat unit not explicitly specified. Do not replace with 7.3g value or apply 100x conversion silently.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Harmony",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/",
+                    "section": "Harmony",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+                    "section": "Item adjustments: Whispering Circlet / Diadem of Songs",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrpocket.app/en/items/whispering-circlet",
+                    "section": "Harmony",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "owner_conversion_fraction": 0.0025,
+                  "publisher_history": [
+                    [
+                      "7.3",
+                      0.005
+                    ],
+                    [
+                      "7.3a",
+                      0.0025
+                    ],
+                    [
+                      "7.3g",
+                      0.0018
+                    ]
+                  ],
+                  "owner_precedence": true
+                },
+                "remaining": "Owner coefficient retained; percent-point versus fractional stat unit not explicitly specified. Do not replace with 7.3g value or apply 100x conversion silently.",
+                "reopen_on": "Exact stat-unit convention or compatible owner clarification."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:diadem-of-songs",
               "pointer": "effect.self_target_and_tick_order",
               "state": "partially_addressed",
-              "remaining": "Self recipient eligibility and exact event ordering not specified.",
+              "remaining": "Owner as healing recipient and event/tie order remain unresolved; Harmony coefficient conflict linked to Circlet row, not duplicated.",
               "source_id": "riot_global",
               "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
               "source_patch": "7.3",
@@ -2782,54 +3072,162 @@
                 "range": 800
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "partially_addressed",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Diadem and Harmony",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/",
+                    "section": "Item adjustments: Whispering Circlet / Diadem of Songs",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "tick_s": 1,
+                  "range": 800,
+                  "owner_or_recent_ally_combat_gate": true,
+                  "harmony_conflict_same_as_whispering_circlet": true
+                },
+                "remaining": "Owner as healing recipient and event/tie order remain unresolved; Harmony coefficient conflict linked to Circlet row, not duplicated.",
+                "reopen_on": "Explicit recipient self eligibility and tick ordering."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:imperial-mandate",
               "pointer": "effect.eligible_damage_sources_and_stack_order",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "partially_addressed",
+              "remaining": "No explicit damage-class exclusions, first triggering hit order or multiple marks arbitration.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Command",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "mark_duration_s": 4,
+                  "damage_taken_amp_fraction": 0.07,
+                  "target_side_mark": true
+                },
+                "remaining": "No explicit damage-class exclusions, first triggering hit order or multiple marks arbitration.",
+                "reopen_on": "Explicit damage-class and multi-owner arbitration."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:horizon-focus",
               "pointer": "effect.amplification_source_and_exact_distance_boundary",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "partially_addressed",
+              "remaining": "At least 600 is documented; distance origin, first-hit eligibility and allied damage scope not settled; archive wording differs.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wrpocket.app/en/items/horizon-focus",
+                    "section": "Hypershot (full page)",
+                    "kind": "community_reference"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+                    "section": "Hypershot",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "documentary_distance_min_inclusive": 600,
+                  "damage_amp_fraction": 0.1
+                },
+                "remaining": "At least 600 is documented; distance origin, first-hit eligibility and allied damage scope not settled; archive wording differs.",
+                "reopen_on": "Explicit damage owner and distance origin."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:lich-bane",
               "pointer": "effect.structure_damage",
               "state": "discovery_only",
-              "remaining": "Search preview only, direct source review not permitted by registry; no coefficient admitted. Liquipedia direct reads for Trinity and Lich Bane unavailable.",
+              "remaining": "Historical/community preview agrees on half damage; registered Wiki blocked and Liquipedia direct reads unavailable where attempted. No current exact coefficient admitted.",
               "discovery_locator": "https://wiki.leagueoflegends.com/en-us/WR%3ALich_Bane",
               "discovery_candidate": {
                 "structure_multiplier": 0.5
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "discovery_only",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wiki.leagueoflegends.com/en-us/WR%3ALich_Bane",
+                    "section": "Spellblade structure multiplier",
+                    "kind": "discovery_only"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+                    "section": "Spellblade series membership",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://liquipedia.net/wildrift/Lich_Bane",
+                    "section": "Historical 50% structure damage; direct open unavailable",
+                    "kind": "discovery_only"
+                  }
+                ],
+                "finding": {
+                  "candidate_structure_multiplier": 0.5,
+                  "owner_reduced": true
+                },
+                "remaining": "Historical/community preview agrees on half damage; registered Wiki blocked and Liquipedia direct reads unavailable where attempted. No current exact coefficient admitted.",
+                "reopen_on": "Accessible authorized source with exact coefficient and scope."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:cryptbloom",
               "pointer": "effect.area_radius",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "source_limited",
+              "remaining": "No numerical Wild Rift radius; PC radius excluded.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+                    "section": "Life from Death",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrpocket.app/en/items/cryptbloom",
+                    "section": "Life from Death",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "center": "defeated_enemy_location",
+                  "radius": null
+                },
+                "remaining": "No numerical Wild Rift radius; PC radius excluded.",
+                "reopen_on": "Wild Rift numeric radius."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:dusk-and-dawn",
               "pointer": "effect.structure_damage",
-              "state": "open",
-              "remaining": "Exact reduction not published in this section; do not borrow other Spellblade values.",
+              "state": "source_limited",
+              "remaining": "Exact multiplier not specified; do not transfer other Spellblade coefficients.",
               "source_id": "riot_global",
               "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
               "source_patch": "7.3",
@@ -2838,41 +3236,136 @@
                 "structure_damage_reduced": true
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Dusk and Dawn Spellblade",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrpocket.app/en/items/dusk-and-dawn",
+                    "section": "Spellblade",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "structure_damage_reduced": true
+                },
+                "remaining": "Exact multiplier not specified; do not transfer other Spellblade coefficients.",
+                "reopen_on": "Exact Dusk and Dawn structure multiplier."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:infinity-orb",
               "pointer": "effect.interaction_with_normal_crit",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "source_limited",
+              "remaining": "No rule for already-critical empowered attacks or multiplicative/additive ordering; Light variant is historical only.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Inevitable Demise",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+                    "section": "Infinity Orb",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+                    "section": "Light Infinity Orb historical",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "owner_threshold_fraction": 0.4,
+                  "owner_bonus_damage_fraction": 0.2
+                },
+                "remaining": "No rule for already-critical empowered attacks or multiplicative/additive ordering; Light variant is historical only.",
+                "reopen_on": "Explicit ordinary crit interaction."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:abyssal-mask",
               "pointer": "effect.damage_source_scope",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "reference_addressed",
+              "remaining": "Publisher explicitly frames team empowerment and target-side magic damage; special damage-class exceptions and stacking order not established.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Abyssal Mask Unmake",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "magic_damage_taken_amp_fraction": 0.12,
+                  "radius_units": 650,
+                  "target_side": true,
+                  "benefits_allied_damage": true
+                },
+                "remaining": "Publisher explicitly frames team empowerment and target-side magic damage; special damage-class exceptions and stacking order not established.",
+                "reopen_on": "New compatible source contradicting target-side team benefit."
+              },
+              "source_id": "riot_global",
+              "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+              "source_patch": "7.3",
+              "section": "Abyssal Mask / Unmake",
+              "finding": {
+                "magic_damage_taken_amp_fraction": 0.12,
+                "radius_units": 650,
+                "target_side": true,
+                "benefits_allied_damage": true
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:knight-s-vow",
               "pointer": "effect.damage_redirect_basis_and_order",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "source_limited",
+              "remaining": "No explicit pre/post mitigation, shield order, redirect damage class or health floor.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0d/",
+                    "section": "Sacrifice",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Knight's Vow stats",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "redirect_fraction": 0.12,
+                  "heal_fraction": 0.1
+                },
+                "remaining": "No explicit pre/post mitigation, shield order, redirect damage class or health floor.",
+                "reopen_on": "Exact damage pipeline rule."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:mantle-of-the-twelfth-hour",
               "pointer": "effect.temporary_max_hp_tooltip",
               "state": "partially_addressed",
-              "remaining": "Scaling curve and sampling not specified.",
+              "remaining": "Exact level curve and health sampling not specified.",
               "source_id": "riot_global",
               "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
               "source_patch": "7.3",
@@ -2885,99 +3378,327 @@
                 "duration_s": 5
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "partially_addressed",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Lifeline",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "bonus_health_range": [
+                    200,
+                    300
+                  ],
+                  "duration_s": 5
+                },
+                "remaining": "Exact level curve and health sampling not specified.",
+                "reopen_on": "Explicit level table and pre/post application snapshot."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:fimbulwinter",
               "pointer": "effect.nearby_radius",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "source_limited",
+              "remaining": "No numerical nearby radius in reviewed sources.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Frozen Colossus",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrstats.app/en/items/fimbulwinter",
+                    "section": "Frozen Colossus",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "enemy_count_for_enhanced_shield": 2,
+                  "enhanced_multiplier": 1.8,
+                  "radius": null
+                },
+                "remaining": "No numerical nearby radius in reviewed sources.",
+                "reopen_on": "Explicit Wild Rift radius."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:radiant-virtue",
               "pointer": "effect.temporary_hp_sampling",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "partially_addressed",
+              "remaining": "Wording favors boosted max HP but exact snapshot and tick/expiry order not stated; do not assume.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/",
+                    "section": "Guiding Light",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-0a/",
+                    "section": "Guiding Light heal nerf",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "heal_basis": "owner_max_health_while_transcended_documentary_wording",
+                  "heal_per_second_fraction": 0.025
+                },
+                "remaining": "Wording favors boosted max HP but exact snapshot and tick/expiry order not stated; do not assume.",
+                "reopen_on": "Explicit health sampling and expiry."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:dawnshroud",
               "pointer": "effect.resistance_increase_basis_and_duration",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "partially_addressed",
+              "remaining": "Duration of reveal is not necessarily duration of resistance buff; base/bonus/total bucket unknown.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-3/",
+                    "section": "Dawnbringer",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrifter.com/en/items/dawnshroud",
+                    "section": "Light of Order",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "armor_mr_amp_fraction": 0.2
+                },
+                "remaining": "Duration of reveal is not necessarily duration of resistance buff; base/bonus/total bucket unknown.",
+                "reopen_on": "Explicit buff duration and resistance basis."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:hollow-radiance",
               "pointer": "effect.range_and_scaling_curve",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "discovery_only",
+              "remaining": "Wiki preview has conflicting target multiplier wording; retain owner values and no exact radius/curve admission.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+                    "section": "Hollow Radiance",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wiki.leagueoflegends.com/en-us/WR%3AHollow_Radiance",
+                    "section": "Immolate and Desolate ranges",
+                    "kind": "discovery_only"
+                  }
+                ],
+                "finding": {
+                  "candidate_burn_radius": 325,
+                  "candidate_kill_radius": 350,
+                  "candidate_scaling": "level",
+                  "owner_monster_multiplier": 1.25,
+                  "owner_minion_multiplier": 2
+                },
+                "remaining": "Wiki preview has conflicting target multiplier wording; retain owner values and no exact radius/curve admission.",
+                "reopen_on": "Accessible compatible range and level table."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:dead-man-s-plate",
               "pointer": "effect.exact_charge_rate_and_curve",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "partially_addressed",
+              "remaining": "Historical linear damage candidate agrees with endpoints, but current continuity and exact charge/decay rate or movement curve not established.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-1/",
+                    "section": "Crushing Blow",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrpocket.app/en/items/dead-mans-plate",
+                    "section": "Momentum and Crushing Blow",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "historical_damage_per_consumed_stack": 1,
+                  "owner_max_stacks": 100,
+                  "owner_damage_cap": 100
+                },
+                "remaining": "Historical linear damage candidate agrees with endpoints, but current continuity and exact charge/decay rate or movement curve not established.",
+                "reopen_on": "Current exact stack-rate and conversion function."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:kaenic-rookern",
               "pointer": "effect.flat_range_scaling_and_refresh",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "partially_addressed",
+              "remaining": "Level basis confirmed; exact curve and shield refresh/sampling not stated.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/",
+                    "section": "Magebane",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrstats.app/en/items/kaenic-rookern",
+                    "section": "Magebane",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "flat_range": [
+                    50,
+                    150
+                  ],
+                  "flat_scaling_basis": "champion_level",
+                  "max_hp_fraction": 0.14
+                },
+                "remaining": "Level basis confirmed; exact curve and shield refresh/sampling not stated.",
+                "reopen_on": "Exact level table and refresh behavior."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:thornmail",
               "pointer": "effect.retaliation_proc_class_and_order",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "discovery_only",
+              "remaining": "No current exact proc class/ordering proof from accessible primary sources; no assumption that all on-hit repeats reflect.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+                    "section": "Thorns bonus health ratio",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wiki.leagueoflegends.com/en-us/WR%3AThornmail",
+                    "section": "Thorns basic attack on-hit",
+                    "kind": "discovery_only"
+                  },
+                  {
+                    "url": "https://liquipedia.net/wildrift/Thornmail",
+                    "section": "Historical Thorns on-hit",
+                    "kind": "discovery_only"
+                  }
+                ],
+                "finding": {
+                  "candidate_trigger_class": "received_basic_attack_on_hit"
+                },
+                "remaining": "No current exact proc class/ordering proof from accessible primary sources; no assumption that all on-hit repeats reflect.",
+                "reopen_on": "Explicit qualifying event and ordering."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:sunfire-aegis",
               "pointer": "effect.minion_multiplier_scaling",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "discovery_only",
+              "remaining": "Exact interpolation and level breakpoints not specified.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Immolate",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-1/",
+                    "section": "Sunfire Aegis",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wiki.leagueoflegends.com/en-us/WR%3ASunfire_Aegis",
+                    "section": "Immolate level basis",
+                    "kind": "discovery_only"
+                  }
+                ],
+                "finding": {
+                  "owner_minion_multiplier_range": [
+                    1.75,
+                    2.5
+                  ],
+                  "candidate_scaling_basis": "champion_level"
+                },
+                "remaining": "Exact interpolation and level breakpoints not specified.",
+                "reopen_on": "Exact level table."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:iceborn-gauntlet",
               "pointer": "effect.structure_damage",
               "state": "discovery_only",
-              "remaining": "Search preview only, direct source review not permitted by registry; no coefficient admitted. Liquipedia direct reads for Trinity and Lich Bane unavailable.",
+              "remaining": "Historical/community preview agrees on half damage; registered Wiki blocked and Liquipedia direct reads unavailable where attempted. No current exact coefficient admitted.",
               "discovery_locator": "https://wiki.leagueoflegends.com/en-us/WR%3AIceborn_Gauntlet",
               "discovery_candidate": {
                 "structure_multiplier": 0.5
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "discovery_only",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wiki.leagueoflegends.com/en-us/WR%3AIceborn_Gauntlet",
+                    "section": "Spellblade structure multiplier",
+                    "kind": "discovery_only"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+                    "section": "Spellblade series membership",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "candidate_structure_multiplier": 0.5,
+                  "owner_reduced": true
+                },
+                "remaining": "Historical/community preview agrees on half damage; registered Wiki blocked and Liquipedia direct reads unavailable where attempted. No current exact coefficient admitted.",
+                "reopen_on": "Accessible authorized source with exact coefficient and scope."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:echoes-of-helia",
               "pointer": "effect.self_eligibility_and_exact_level_curve",
               "state": "partially_addressed",
-              "remaining": "Exact curve and later coefficient continuity not established.",
+              "remaining": "Exact level interpolation and same-event storage/consume ordering not stated.",
               "source_id": "riot_global",
               "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
               "source_patch": "7.3",
@@ -2991,32 +3712,86 @@
                 ]
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "partially_addressed",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Soul Siphon",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "self_eligible": false,
+                  "storage_cap_range": [
+                    80,
+                    250
+                  ],
+                  "cap_basis": "champion_level"
+                },
+                "remaining": "Exact level interpolation and same-event storage/consume ordering not stated.",
+                "reopen_on": "Explicit level table."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:ardent-censer",
               "pointer": "effect.multi_owner_stacking",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "source_limited",
+              "remaining": "No arbitration for multiple Censer owners; retain owner attack speed, not older 30% publisher value.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Censer",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "owner_and_ally_buff": true,
+                  "self_trigger": false,
+                  "duration_s": 6
+                },
+                "remaining": "No arbitration for multiple Censer owners; retain owner attack speed, not older 30% publisher value.",
+                "reopen_on": "Explicit multi-owner refresh/stack policy."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:staff-of-flowing-water",
               "pointer": "effect.self_eligibility_and_multi_owner_stacking",
-              "state": "open",
-              "remaining": "No newly reviewed source settles this exact question in this batch.",
+              "state": "partially_addressed",
+              "remaining": "Self-heal cannot trigger; multi-owner arbitration unspecified.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "open",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Rapids",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "self_trigger": false,
+                  "owner_and_recipient_buff": true,
+                  "duration_s": 6
+                },
+                "remaining": "Self-heal cannot trigger; multi-owner arbitration unspecified.",
+                "reopen_on": "Explicit multi-owner refresh/stack policy."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:harmonic-echo",
               "pointer": "effect.recursion_and_self_eligibility",
               "state": "partially_addressed",
-              "remaining": "Recursion and exact target ordering not specified.",
+              "remaining": "No explicit self-trigger rule, recursive propagation or ordering; secondary exclusion is not proof of self-trigger exclusion.",
               "source_id": "riot_global",
               "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
               "source_patch": "7.3",
@@ -3026,14 +3801,30 @@
                 "fallback": "original_recipient"
               },
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "partially_addressed",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Harmonic Echo",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "secondary_self_eligible": false,
+                  "fallback": "original_recipient"
+                },
+                "remaining": "No explicit self-trigger rule, recursive propagation or ordering; secondary exclusion is not proof of self-trigger exclusion.",
+                "reopen_on": "Explicit recursion and trigger eligibility."
+              }
             },
             {
               "folder": 3,
               "entity_id": "item:duskblade-of-draktharr",
               "pointer": "effect.range_scaling_basis",
-              "state": "discovery_only",
-              "remaining": "Publisher does not identify level basis; community search previews suggest level scaling; not accepted as full reviewed source.",
+              "state": "community_reference_addressed",
+              "remaining": "Exact interpolation not established; no formula or canonical admission.",
               "source_id": "riot_global",
               "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3d/",
               "source_patch": "4.3d",
@@ -3050,7 +3841,37 @@
               ],
               "reviewed_community_locator": "https://wrpocket.app/en/items/duskblade-of-draktharr",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "previous_state": "discovery_only",
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrifter.com/en/items/duskblade-of-draktharr",
+                    "section": "Nightstalker (full page, JP wiki translation)",
+                    "kind": "community_reference"
+                  },
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3d/",
+                    "section": "Nightstalker endpoints",
+                    "kind": "publisher"
+                  },
+                  {
+                    "url": "https://wrpocket.app/en/items/duskblade-of-draktharr",
+                    "section": "Nightstalker endpoints",
+                    "kind": "community_reference"
+                  }
+                ],
+                "finding": {
+                  "damage_range": [
+                    60,
+                    160
+                  ],
+                  "scaling_basis": "champion_level",
+                  "source_scope": "community reference only"
+                },
+                "remaining": "Exact interpolation not established; no formula or canonical admission.",
+                "reopen_on": "New compatible source giving exact level curve."
+              }
             },
             {
               "folder": 3,
@@ -3069,7 +3890,22 @@
               "conflicting_discovery_locator": "https://wiki.leagueoflegends.com/en-us/WR%3AMantle_of_the_Twelfth_Hour",
               "conflict": "Search preview says maximum health; direct Wiki access restricted by registered policy; publisher explicitly specifies bonus health.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+                    "section": "Mantle of the Twelfth Hour / Lifeline",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "health_basis": "bonus_health",
+                  "fraction": 0.15
+                },
+                "remaining": "Whether temporary health is sampled before or after application remains unknown.",
+                "reopen_on": "New compatible evidence or actual regression."
+              }
             },
             {
               "folder": 2,
@@ -3087,21 +3923,62 @@
               },
               "remaining": "No missing clause in this publisher description; exact current refresh/overlap behavior remains outside this field.",
               "current_admission": false,
-              "gameplay_verified": false
+              "gameplay_verified": false,
+              "second_pass": {
+                "sources": [
+                  {
+                    "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+                    "section": "Locket of the Iron Solari / Locket (Active)",
+                    "kind": "publisher"
+                  }
+                ],
+                "finding": {
+                  "recipient_repeat_window_s": 20,
+                  "repeat_shield_multiplier": 0.5,
+                  "recipient_specific": true
+                },
+                "remaining": "No missing clause in this publisher description; exact current refresh/overlap behavior remains outside this field.",
+                "reopen_on": "New compatible evidence or actual regression."
+              }
             }
           ],
           "counts": {
+            "source_limited": 10,
+            "reference_addressed": 5,
+            "partially_addressed": 13,
+            "discovery_only": 8,
+            "source_conflict": 1,
+            "community_reference_addressed": 1
+          },
+          "source_policy": "Registered Riot public source sections, minimal internal factual notes; community search previews discovery only; no direct blocked access or bulk reuse. 7.3h item section reviewed; no automatic continuity.",
+          "latest_patch_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+          "remaining": "All 38 have exact evidence routes and reopen conditions. Unresolved numerical/ordering questions remain explicit, not marked solved. No empirical work or repeated blocked reads.",
+          "current_admission": false,
+          "runtime_activation_allowed": false,
+          "release_admitted": false,
+          "prior_pass_counts": {
             "open": 23,
             "reference_addressed": 4,
             "partially_addressed": 6,
             "discovery_only": 5
           },
-          "source_policy": "Registered Riot public source sections, minimal internal factual notes; community search previews discovery only; no direct blocked access or bulk reuse. 7.3h item section reviewed; no automatic continuity.",
-          "latest_patch_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
-          "remaining": "Continue exact open and partial questions in grouped independent source review; retain discovery candidates and source conflicts. No client collection.",
-          "current_admission": false,
-          "runtime_activation_allowed": false,
-          "release_admitted": false
+          "second_pass": {
+            "baseline": "04dae95c8ef6856a0c1cabfbad0fd253818fe455",
+            "prior_ci": [
+              48937152112,
+              48937152093,
+              48937152098,
+              48937152115
+            ],
+            "reviewed_fields": 38,
+            "previously_unresolved_reviewed": 34,
+            "untriaged": 0,
+            "source_scope": "Publisher patch sections and targeted public community reference reading; blocked previews remain discovery only. No exhaustive internet or gameplay claim.",
+            "source_conflict_policy": "Owner capture precedence for visible compatible fields; preserve patch history. No silent conversion or current admission.",
+            "next": "Reopen only on materially new compatible documentary evidence or authorized empirical evidence; proceed independent Core queue.",
+            "runtime_activation_allowed": false,
+            "release_admitted": false
+          }
         }
       }
     },

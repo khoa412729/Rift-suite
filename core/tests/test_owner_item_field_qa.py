@@ -294,3 +294,27 @@ class OwnerItemFieldQATests(unittest.TestCase):
                 self.assertEqual(r["source_id"], "riot_global")
                 self.assertTrue(r["source_locator"].startswith("https://wildrift.leagueoflegends.com/"))
                 self.assertTrue(r["finding"])
+
+    def test_second_pass_source_limits_no_untriaged_or_silent_promotion(self):
+        from tools.check_research_batch import load
+        review = load("management/backlog.json")["active_development"]["client_tooltip_intake"]["unified_item_qa"]["source_limit_followup"]
+        rows = {(r["entity_id"], r["pointer"]):r for r in review["rows"]}
+        self.assertEqual(len(rows),38)
+        self.assertEqual(review["second_pass"]["previously_unresolved_reviewed"],34)
+        self.assertEqual(review["second_pass"]["untriaged"],0)
+        for r in rows.values():
+            self.assertNotEqual(r["state"],"open")
+            self.assertTrue(r["second_pass"]["sources"])
+            self.assertTrue(r["second_pass"]["remaining"])
+            self.assertTrue(r["second_pass"]["reopen_on"])
+            self.assertFalse(r["current_admission"] or r["gameplay_verified"])
+        harmony=rows["item:whispering-circlet","effect.bonus_heal_shield_power_tooltip"]
+        self.assertEqual(harmony["state"],"source_conflict")
+        self.assertEqual(harmony["second_pass"]["finding"]["owner_conversion_fraction"],.0025)
+        self.assertEqual(harmony["second_pass"]["finding"]["publisher_history"][-1],["7.3g",.0018])
+        self.assertTrue(harmony["second_pass"]["finding"]["owner_precedence"])
+        for name in ("divine-sunderer","trinity-force","lich-bane","iceborn-gauntlet"):
+            self.assertEqual(rows["item:"+name,"effect.structure_damage"]["state"],"discovery_only")
+        self.assertEqual(rows["item:abyssal-mask","effect.damage_source_scope"]["state"],"reference_addressed")
+        self.assertEqual(rows["item:duskblade-of-draktharr","effect.range_scaling_basis"]["state"],"community_reference_addressed")
+        self.assertFalse(review["runtime_activation_allowed"] or review["release_admitted"])
