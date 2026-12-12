@@ -404,6 +404,19 @@ def first_boundary_checks(projection):
             eq(n,raw,expected)
         probe.assertAlmostEqual(100*(1+read(n,"out_of_combat_move_speed_toward_perfect_partner")),110)
         probe.assertAlmostEqual(100*(1+read(n,"move_speed_beyond_threshold")),130)
+    for n in ("relic-shield","spectral-sickle"):
+        for raw,expected in (("reduced_minion_and_monster_kill_gold",True),
+            ("trigger_damage_targets",["enemy structure","enemy champion"]),
+            ("trigger_damage_methods",["basic attack","ability"]),
+            ("ward_reveal_sources",["sweeper","control ward","scryer bloom"]),
+            ("partner_selection","ally with most Tribute stacks"),
+            ("upgrade_trigger","earn displayed quest gold with item")):
+            eq(n,raw,expected)
+        eq(n,"upgrade_name_vi","Pháo Đài Sơn Thạch" if n=="relic-shield" else "Lưỡi Hái Sương Đen")
+    eq("relic-shield","tribute_condition_visible_gems",3)
+    eq("relic-shield","ward_bonus_damage",1)
+    for n in ("bulwark-of-the-mountain","black-mist-scythe"):
+        eq(n,"ward_reveal_sources",["sweeper","control ward","scryer bloom"])
     n = "blade-of-the-ruined-king"
     for raw,expected in (("effect.trigger_hits",3),("effect.duration",1.5),("effect.cooldown",30)):
         eq(n,raw,expected)
@@ -630,6 +643,20 @@ def cross_receipt_duplicate_review(rows):
                 current_admission=False))
     return links
 
+def residual_disposition(row):
+    if row["semantic_role"]=="source_limit" or row.get("source_limited"):
+        return "source_limit_preserved"
+    if row["semantic_role"]=="observation_metadata":
+        return "metadata_not_gameplay"
+    if row["semantic_role"]=="acquisition_or_transformation":
+        return "purchase_or_transformation"
+    if row.get("pool_refs") or row.get("multi_field_refs") or row.get("documentary_refs"):
+        return "exact_documentary_or_interaction_reference"
+    if row.get("entity_rule_ref") is not None:
+        return "entity_rule_without_exact_field_read"
+    return "field_only_requires_review"
+
+
 def summarize(result):
     rows = result["rows"]
     by = {}
@@ -644,6 +671,7 @@ def summarize(result):
             boundary_read_fields=sum(bool(r.get("boundary_read")) for r in effects),
             field_read_or_static_trace=sum(executed(r) or bool(r.get("boundary_read")) or bool(r["exact_trace_refs"]) for r in effects),
             fields_without_read_or_static_trace=sum(not (executed(r) or r.get("boundary_read") or r["exact_trace_refs"]) for r in effects),
+            residual_dispositions=dict(Counter(residual_disposition(r) for r in effects if not (executed(r) or r.get("boundary_read") or r["exact_trace_refs"]))),
             isolated_formula_fields=sum(bool(r.get("isolated_formula_refs")) for r in effects),
             isolated_formula_fields_without_static_trace=sum(bool(r.get("isolated_formula_refs")) and not r["exact_trace_refs"] for r in effects), effect_review_states=dict(Counter(r["review_state"] for r in effects if "review_state" in r)),
             untraced_effect_review_states=dict(Counter(r["review_state"] for r in effects if "review_state" in r and not r["exact_trace_refs"])),

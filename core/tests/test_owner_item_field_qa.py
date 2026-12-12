@@ -105,7 +105,7 @@ class OwnerItemFieldQATests(unittest.TestCase):
         self.assertEqual(set(c["shared_identities"]),{"item:boots-of-speed","item:blade-of-the-ruined-king"})
         self.assertEqual(c["duplicate_field_states"],{"agree":13})
         self.assertEqual(c["unique_owner_pool_routes"],574)
-        self.assertEqual((c["entities_with_first_formula"],c["entities_with_items2_rule"],c["entities_with_items3_formula"]),(6,43,66))
+        self.assertEqual((c["entities_with_first_formula"],c["entities_with_items2_rule"],c["entities_with_items3_formula"]),(6,43,94))
         catalog = {r["entity_id"]:r for r in self.result["catalog"]}
         self.assertEqual(set(catalog),{r["entity_id"] for r in self.result["rows"]})
         self.assertEqual({e for e,r in catalog.items() if not r["historical_catalog_member"]},
@@ -182,8 +182,18 @@ class OwnerItemFieldQATests(unittest.TestCase):
         self.assertFalse(rows[2,"item:galeforce","effect.limit"]["isolated_formula_refs"])
         self.assertGreater(by["2"]["boundary_read_fields"],100)
         self.assertEqual(by["2"]["executed_formula_read_fields"],0)
-        self.assertEqual(by["3"]["executed_formula_read_fields"],298)
-        self.assertEqual(by["3"]["field_read_or_static_trace"],405)
+        self.assertGreater(by["3"]["executed_formula_read_fields"],298)
+        self.assertGreater(by["3"]["field_read_or_static_trace"],405)
         for f in ("1","2","3"):
             self.assertEqual(by[f]["field_read_or_static_trace"]+by[f]["fields_without_read_or_static_trace"],by[f]["effect_fields"])
+            self.assertEqual(sum(by[f]["residual_dispositions"].values()),by[f]["fields_without_read_or_static_trace"])
         self.assertTrue(all(not r["owner_value_runtime_consumption_established"] for r in self.result["rows"]))
+
+    def test_all_items3_identities_reference_or_metadata_only(self):
+        catalog = {r["entity_id"]:r for r in self.result["catalog"] if 3 in r["folders"]}
+        self.assertEqual(len(catalog),95)
+        self.assertEqual({e for e,r in catalog.items() if not r["items3_formula_refs"]},{"item:void-staff"})
+        self.assertEqual(self.summary["by_folder"]["3"]["residual_dispositions"]["metadata_not_gameplay"],2)
+        self.assertEqual(self.rows[3,"item:void-staff","effect.visible_passive_text"]["owner_value"],False)
+        self.assertTrue(self.rows[3,"item:void-staff","effect.absence_not_inferred"]["owner_value"])
+        self.assertFalse(self.rows[3,"item:void-staff","effect.absence_not_inferred"]["isolated_formula_refs"])

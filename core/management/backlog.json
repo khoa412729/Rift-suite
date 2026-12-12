@@ -2399,10 +2399,9 @@
           "verified_gameplay": 0
         },
         "remaining": [
-          "66 isolated reference cases; remaining 29 identities require explicit review of endpoint, state, qualitative or unresolved applicability; do not equate formula presence with full field utilization.",
-          "Source-limited event order, gameplay eligibility and actual model consumption remain distinct from isolated reference arithmetic.",
-          "Family overlays reuse existing rule identities; no global precedence selected.",
-          "Candidate CI pending; no empirical testing."
+          "94 bounded references including isolated arithmetic, state and endpoint cases; Void Staff metadata-only, no passive absence inferred.",
+          "Source-limited exact order, eligibility and runtime consumption remain distinct.",
+          "Candidate CI pending."
         ],
         "runtime_activation_allowed": false,
         "release_admitted": false,
@@ -2473,10 +2472,38 @@
             "item:bloodthirster",
             "item:abyssal-mask",
             "item:hullbreaker",
-            "item:radiant-virtue"
+            "item:radiant-virtue",
+            "item:chempunk-chainsword",
+            "item:mortal-reminder",
+            "item:morellonomicon",
+            "item:serylda-s-grudge",
+            "item:overlord-s-bloodmail",
+            "item:youmuu-s-ghostblade",
+            "item:duskblade-of-draktharr",
+            "item:edge-of-night",
+            "item:banshee-s-veil",
+            "item:fiendhunter-bolts",
+            "item:hexoptics-c44",
+            "item:terminus",
+            "item:stormrazor",
+            "item:lord-dominik-s-regard",
+            "item:whispering-circlet",
+            "item:rylai-s-crystal-scepter",
+            "item:horizon-focus",
+            "item:malignance",
+            "item:cosmic-drive",
+            "item:infinity-orb",
+            "item:zeke-s-convergence",
+            "item:yordle-trap",
+            "item:mantle-of-the-twelfth-hour",
+            "item:dawnshroud",
+            "item:hollow-radiance",
+            "item:dead-man-s-plate",
+            "item:force-of-nature",
+            "item:amaranth-s-twinguard"
           ],
           "helper": "tools/owner_items3.py#evaluate_owner_items3_reference",
-          "state": "reference_only_candidate",
+          "state": "reference_and_state_endpoint_candidate",
           "current_admission": false,
           "actual_result": null,
           "runtime_activation_allowed": false,
@@ -2484,20 +2511,17 @@
           "probe_policy": "Synthetic input fixtures in existing conditional rules; derive exact parameter reads per class variant, no persisted coefficient or field duplication."
         },
         "prior_native_ci": {
-          "commit": "73868930486c0e9b77b2a43c5fd143a078cb8c9d",
+          "commit": "50fc039e3158c10ebbaaf534996c3caef65bc2c3",
           "verified_at_readback": true,
-          "core": 48930508996,
-          "yi_lab": 48930508990,
-          "laboratory": 48930508997,
-          "strategy": {
-            "id": 48930509090,
-            "status": "in_progress"
-          }
+          "core": 48931071457,
+          "yi_lab": 48931071440,
+          "laboratory": 48931071542,
+          "strategy": 48931071465
         }
       },
       "unified_item_qa": {
-        "baseline": "73868930486c0e9b77b2a43c5fd143a078cb8c9d",
-        "state": "integrated_field_read_candidate_pending_native_ci",
+        "baseline": "50fc039e3158c10ebbaaf534996c3caef65bc2c3",
+        "state": "all_items3_identities_reviewed_candidate_pending_ci",
         "scope": "All three owner receipts as one 177-identity documentary catalog; not shop legality.",
         "helper": "tools/owner_item_field_qa.py#unified_catalog",
         "duplicate_review": "tools/owner_item_field_qa.py#cross_receipt_duplicate_review",
@@ -2514,9 +2538,8 @@
           "receipt_local_fields": 1525
         },
         "remaining": [
-          "Confirm native field-read metrics for all three receipts; prioritize residual fields without executable or static links.",
-          "Items 2 boundary checks are not an independent model evaluator; do not count them as formula usage.",
-          "No actual trigger arbitration, gameplay validation or runtime reachability."
+          "Read native residual partition; close exact documentary links and supported condition boundaries across all three receipts.",
+          "No source-limit promotion or actual runtime/gameplay claim."
         ],
         "runtime_activation_allowed": false,
         "release_admitted": false,
@@ -2525,6 +2548,14 @@
           "first": "Execute 12 existing owner item formulas and separate source-boundary checks; exact projection pointers, not runtime.",
           "second": "Reuse and expand the existing 43-rule boundary regression; exact nested source field reads, not an independent evaluator.",
           "third": "Keep isolated formula reads separate from static trace and source limitations."
+        },
+        "prior_native_ci": {
+          "commit": "50fc039e3158c10ebbaaf534996c3caef65bc2c3",
+          "verified_at_readback": true,
+          "core": 48931071457,
+          "yi_lab": 48931071440,
+          "laboratory": 48931071542,
+          "strategy": 48931071465
         }
       }
     },

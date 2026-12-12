@@ -652,6 +652,161 @@ def evaluate_owner_items3_reference(projection, entity, **inputs):
                   "nominal_max_hp_increase_fraction": parameter("max_hp_increase_fraction"),
                   "duration_s": parameter("duration_s"), "radius": parameter("heal_radius"),
                   "cooldown_s": parameter("cooldown_s"), "actual_hp_sampling_and_tick_order": None}
+    elif entity == "item:chempunk-chainsword":
+        heal = number("eligible_heal")
+        result = {"heal_after_this_wound_only": heal*(1-parameter("grievous_wounds_fraction")),
+                  "duration_s": parameter("duration_s"), "combined_or_refresh_policy": None}
+    elif entity == "item:mortal-reminder":
+        heal = number("eligible_heal")
+        result = {"heal_after_this_wound_only": heal*(1-parameter("grievous_wounds_fraction")),
+                  "duration_s": parameter("duration_s"), "combined_or_refresh_policy": None}
+    elif entity == "item:morellonomicon":
+        heal = number("eligible_heal")
+        result = {"heal_after_this_wound_only": heal*(1-parameter("grievous_wounds_fraction")),
+                  "duration_s": parameter("duration_s"), "combined_or_refresh_policy": None}
+    elif entity == "item:serylda-s-grudge":
+        hp = number("target_health_fraction",ratio=True)
+        result = {"slow_if_below_threshold": parameter("slow_fraction") if hp < parameter("target_hp_below_fraction") else 0,
+                  "duration_s": parameter("slow_duration_s"), "sampling_stage": None}
+    elif entity == "item:overlord-s-bloodmail":
+        hp,ad,ratio = number("bonus_health"),number("ad_at_caller_selected_basis"),number("target_self_health_fraction",ratio=True)
+        result = {"bonus_ad_from_bonus_hp": hp*parameter("bonus_ad_bonus_hp_fraction"),
+                  "maximum_ad_increase_at_caller_basis": ad*parameter("max_ad_increase_fraction") if ratio < parameter("max_effect_below_hp_fraction") else None,
+                  "curve_and_bucket": None}
+    elif entity == "item:youmuu-s-ghostblade":
+        ranged,elapsed = flag("ranged"),number("seconds_since_champion_combat")
+        speed = parameter("move_speed_ranged_flat" if ranged else "move_speed_melee_flat")
+        result = {"bonus_move_speed_flat_if_eligible": speed if elapsed >= parameter("delay_s") else 0,
+                  "combat_clock": None}
+    elif entity == "item:duskblade-of-draktharr":
+        result = {"raw_physical_endpoint_range": endpoints("bonus_physical_range"),
+                  "slow_fraction": parameter("slow_fraction"), "slow_duration_s": parameter("slow_duration_s"),
+                  "cooldown_s": parameter("cooldown_s"), "takedown_refreshes_cooldown": source_value("takedown_refreshes_cooldown"),
+                  "actual_refresh_order": None}
+    elif entity == "item:edge-of-night":
+        result = {"cooldown_s": parameter("cooldown_s"),"blocks": source_value("spell_shield_blocks"),
+                  "simultaneous_denial_order": None}
+    elif entity == "item:banshee-s-veil":
+        result = {"cooldown_s": parameter("cooldown_s"),"blocks": source_value("spell_shield_blocks"),
+                  "simultaneous_denial_order": None}
+    elif entity == "item:fiendhunter-bolts":
+        crit = number("normal_crit_damage_at_caller_basis")
+        natural = flag("natural_crit")
+        basis = number("damage_at_caller_selected_true_basis")
+        result = {"guaranteed_crit_raw_at_caller_basis": None if natural else crit*parameter("guaranteed_crit_normal_crit_damage_multiplier"),
+                  "nominal_natural_crit_true_bonus_at_caller_basis": basis*parameter("natural_crit_bonus_true_damage_fraction") if natural else None,
+                  "ultimate_haste": parameter("ultimate_ability_haste"), "next_attacks": parameter("next_attacks"),
+                  "window_s": parameter("window_s"), "bonus_as_fraction": parameter("bonus_attack_speed_fraction"),
+                  "cooldown_s": parameter("cooldown_s"), "crit_arbitration": None}
+    elif entity == "item:hexoptics-c44":
+        damage = number("eligible_attack_damage")
+        result = {"raw_attack_damage_endpoint_range": [damage*(1+x) for x in endpoints("attack_damage_amplification_fraction_range")],
+                  "max_at_distance": parameter("max_at_distance"), "credit_window_s": parameter("credit_window_s"),
+                  "attack_range_bonus_flat": parameter("attack_range_bonus_flat"),"duration_s": parameter("duration_s"),
+                  "distance_curve": None}
+    elif entity == "item:terminus":
+        light,dark = number("light_stacks",integer=True),number("dark_stacks",integer=True)
+        cap = parameter("max_stacks_each")
+        if light > cap or dark > cap:
+            raise ValueError("stack count exceeds displayed cap")
+        result = {"raw_light_resistance_endpoint_range": [light*x for x in endpoints("light_armor_and_mr_range_per_stack")],
+                  "nominal_dark_pen_fraction": dark*parameter("dark_armor_pen_and_magic_pen_fraction_per_stack"),
+                  "displayed_pen_cap_fraction": parameter("armor_pen_and_magic_pen_cap_fraction"),
+                  "raw_magic_on_hit": parameter("attack_on_hit_magic_flat"), "stack_duration_s": parameter("stack_duration_s"),
+                  "alternation_rule": source_value("attack_alternates"), "cap_scope_and_refresh_order": None}
+    elif entity == "item:stormrazor":
+        speed = number("move_speed_at_caller_basis")
+        result = {"isolated_move_speed_before_caps": speed*(1+parameter("energized_move_speed_fraction")),
+                  "raw_magic": parameter("energized_magic_damage"),"duration_s": parameter("move_speed_duration_s"),
+                  "charge_order": None}
+    elif entity == "item:lord-dominik-s-regard":
+        damage = number("eligible_damage")
+        result = {"maximum_raw_damage_endpoint": damage*(1+parameter("max_damage_bonus_fraction")),
+                  "target_bonus_hp_at_max": parameter("target_bonus_hp_at_max"),"interpolation": None}
+    elif entity == "item:whispering-circlet":
+        mana,counts = number("eligible_mana_spent"),number("eligible_charge_triggers",integer=True)
+        result = {"nominal_charge_growth": min(parameter("charge_cap"),counts*parameter("mana_per_spend")),
+                  "raw_mana_refund": mana*parameter("ability_mana_spent_refund_fraction"),
+                  "max_triggers": parameter("max_triggers"), "window_s": parameter("window_s"),
+                  "stat_unit_and_transformation_dispatch": None}
+    elif entity == "item:rylai-s-crystal-scepter":
+        speed = number("eligible_move_speed")
+        result = {"isolated_move_speed_before_caps": speed*(1-parameter("slow_fraction")),
+                  "duration_s": parameter("slow_duration_s"), "combined_slow_policy": None}
+    elif entity == "item:horizon-focus":
+        damage = number("eligible_damage_at_caller_stage")
+        result = {"isolated_amplified_damage": damage*(1+parameter("damage_amplification_fraction")),
+                  "distance_threshold": parameter("distance_threshold"), "reveal_duration_s": parameter("reveal_duration_s"),
+                  "focus_reveal_radius": parameter("focus_reveal_radius_around_target"),
+                  "focus_reveal_duration_s": parameter("focus_reveal_duration_s"),"focus_cooldown_s": parameter("focus_cooldown_s"),
+                  "source_and_distance_boundary": None}
+    elif entity == "item:malignance":
+        ap = number("ap")
+        result = {"displayed_magic_amount": parameter("magic_damage_flat")+ap*parameter("magic_damage_ap_fraction"),
+                  "ultimate_haste": parameter("ultimate_ability_haste"),"burn_duration_s": parameter("ground_burn_duration_s"),
+                  "flat_mr_reduction": parameter("magic_resistance_reduction_flat"),"max_radius_at_damage": parameter("max_radius_at_damage"),
+                  "tick_count_and_radius": None}
+    elif entity == "item:cosmic-drive":
+        result = {"move_speed_flat": parameter("move_speed_flat"),"duration_s": parameter("duration_s"),
+                  "movement_cap_order": None}
+    elif entity == "item:infinity-orb":
+        result = {"additional_critical_damage_fraction": parameter("additional_critical_damage_fraction"),
+                  "target_health_threshold_fraction": parameter("target_health_threshold_fraction"),
+                  "normal_crit_arbitration": None}
+    elif entity == "item:zeke-s-convergence":
+        result = {"displayed_total_magic": parameter("total_magic_damage"),"ultimate_haste": parameter("ultimate_ability_haste"),
+                  "duration_s": parameter("storm_duration_s"),"radius": parameter("radius"),"slow_fraction": parameter("slow_fraction"),
+                  "max_delay_s": parameter("max_delay_if_no_enemy_s"),"cooldown_s": parameter("cooldown_s"),"start_rule": source_value("delayed_start"),
+                  "actual_start_and_tick_order": None}
+    elif entity == "item:yordle-trap":
+        ranged = flag("ranged")
+        result = {"attack_speed_fraction": parameter("owner_and_nearby_allies_attack_speed_ranged_fraction" if ranged else "owner_and_nearby_allies_attack_speed_melee_fraction"),
+                  "duration_s": parameter("duration_ranged_s" if ranged else "duration_melee_s"),
+                  "owner_move_speed_flat": parameter("owner_move_speed_flat"),"bonus_gold": parameter("bonus_gold"),"actual_credit": None}
+    elif entity == "item:mantle-of-the-twelfth-hour":
+        armor,mr,hp = number("bonus_armor"),number("bonus_mr"),number("health_at_caller_selected_basis")
+        delta = armor*parameter("heal_bonus_armor_fraction")+mr*parameter("heal_bonus_mr_fraction")+hp*parameter("heal_hp_fraction")
+        result = {"raw_heal_endpoint_range": [x+delta for x in endpoints("heal_level_flat_range")],
+                  "threshold_fraction": parameter("threshold_fraction"),"duration_s": parameter("duration_s"),
+                  "move_speed_fraction": parameter("move_speed_bonus_fraction"),"tenacity_fraction": parameter("tenacity_bonus_fraction"),
+                  "size_fraction": parameter("size_bonus_fraction"),"cooldown_s": parameter("cooldown_s"),"temporary_hp_and_sampling": None}
+    elif entity == "item:dawnshroud":
+        hp = number("bonus_health")
+        result = {"raw_magic": parameter("magic_damage_flat")+hp*parameter("magic_damage_bonus_hp_fraction"),
+                  "radius": parameter("radius"),"reveal_duration_s": parameter("reveal_nearby_enemy_champions_duration_s"),
+                  "displayed_resistance_increase": parameter("armor_mr_increase_fraction"),
+                  "cooldown_s": parameter("cooldown_s"),"resistance_basis_and_duration": None}
+    elif entity == "item:hollow-radiance":
+        hp = number("bonus_health")
+        burn = [x+hp*parameter("burn_magic_per_second_bonus_hp_fraction") for x in endpoints("burn_magic_per_second_flat_range")]
+        result = {"raw_burn_magic_endpoint_range": burn,
+                  "raw_monster_burn_endpoint_range": [x*parameter("monster_damage_multiplier") for x in burn],
+                  "raw_minion_burn_endpoint_range": [x*parameter("minion_damage_multiplier") for x in burn],
+                  "burn_duration_s": parameter("burn_duration_s"),
+                  "raw_kill_aoe_magic": parameter("kill_aoe_magic_flat")+hp*parameter("kill_aoe_magic_bonus_hp_fraction"),
+                  "tick_and_range_curve": None}
+    elif entity == "item:dead-man-s-plate":
+        result = {"bonus_magic_damage_cap": parameter("bonus_magic_damage_cap"),"max_momentum_stacks": parameter("max_momentum_stacks"),
+                  "max_move_speed_flat": parameter("max_move_speed_flat"),"full_stack_melee_slow_fraction": parameter("full_stack_melee_slow_fraction"),
+                  "slow_duration_s": parameter("slow_duration_s"),"consume_all_on_attack": source_value("consume_all_on_attack"),
+                  "decay_when_movement_restricted": source_value("decay_when_movement_restricted"),"charge_curve": None}
+    elif entity == "item:force-of-nature":
+        stacks = number("stacks",integer=True)
+        cap = parameter("max_stacks")
+        if stacks > cap:
+            raise ValueError("stack count exceeds displayed cap")
+        result = {"full_stack_bonus_magic_resistance": parameter("full_stack_bonus_magic_resistance") if stacks==cap else 0,
+                  "full_stack_move_speed_fraction": parameter("full_stack_move_speed_fraction") if stacks==cap else 0,
+                  "stack_duration_s": parameter("stack_duration_s"),"refresh_trigger": source_value("refresh_trigger"),"stack_multiplicity": None}
+    elif entity == "item:amaranth-s-twinguard":
+        armor,mr,stacks = number("bonus_armor"),number("bonus_mr"),number("stacks",integer=True)
+        cap = parameter("max_stacks")
+        if stacks > cap:
+            raise ValueError("stack count exceeds displayed cap")
+        result = {"isolated_bonus_armor_at_full_stack": armor*(1+parameter("full_stack_bonus_armor_increase_fraction")) if stacks==cap else armor,
+                  "isolated_bonus_mr_at_full_stack": mr*(1+parameter("full_stack_bonus_mr_increase_fraction")) if stacks==cap else mr,
+                  "full_stack_size_fraction": parameter("full_stack_size_fraction"),"full_stack_tenacity_fraction": parameter("full_stack_tenacity_fraction"),
+                  "stack_interval_s": parameter("stack_interval_s"),"duration_rule": source_value("duration"),"combat_exit_clock": None}
     else:
         raise ValueError("no isolated owner arithmetic reviewed for entity")
     if supplied:

@@ -28819,6 +28819,367 @@
           "max_health_at_caller_selected_stage": 2000,
           "ranged": false
         }
+      },
+      {
+        "entity_id": "item:chempunk-chainsword",
+        "source_pointer": "/observations/0",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No combined wounds, source-class arbitration or refresh inferred.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_heal": 100
+        }
+      },
+      {
+        "entity_id": "item:mortal-reminder",
+        "source_pointer": "/observations/37",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No combined wounds, source-class arbitration or refresh inferred.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_heal": 100
+        }
+      },
+      {
+        "entity_id": "item:morellonomicon",
+        "source_pointer": "/observations/46",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No combined wounds, source-class arbitration or refresh inferred.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_heal": 100
+        }
+      },
+      {
+        "entity_id": "item:serylda-s-grudge",
+        "source_pointer": "/observations/10",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Caller supplies eligible delivery and health sampling stage.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "target_health_fraction": 0.5
+        }
+      },
+      {
+        "entity_id": "item:overlord-s-bloodmail",
+        "source_pointer": "/observations/13",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "AD bucket, curve and intermediate values unresolved; only maximum endpoint.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "bonus_health": 1000,
+          "ad_at_caller_selected_basis": 100,
+          "target_self_health_fraction": 0.2
+        }
+      },
+      {
+        "entity_id": "item:youmuu-s-ghostblade",
+        "source_pointer": "/observations/21",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No combat clock implementation.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ranged": false,
+          "seconds_since_champion_combat": 3
+        }
+      },
+      {
+        "entity_id": "item:duskblade-of-draktharr",
+        "source_pointer": "/observations/22",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Level/range curve and refresh order not inferred.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:edge-of-night",
+        "source_pointer": "/observations/23",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "State reference only, no simultaneous spell shield arbitration.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:banshee-s-veil",
+        "source_pointer": "/observations/58",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "State reference only, no simultaneous spell shield arbitration.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:fiendhunter-bolts",
+        "source_pointer": "/observations/25",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Natural critical true damage basis unknown; caller selects isolated basis.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "normal_crit_damage_at_caller_basis": 200,
+          "natural_crit": false,
+          "damage_at_caller_selected_true_basis": 100
+        }
+      },
+      {
+        "entity_id": "item:hexoptics-c44",
+        "source_pointer": "/observations/32",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No distance interpolation or credit sampling order.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_attack_damage": 100
+        }
+      },
+      {
+        "entity_id": "item:terminus",
+        "source_pointer": "/observations/40",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Counter alternation, refresh and shared cap scope unresolved; no total pen selected.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "light_stacks": 3,
+          "dark_stacks": 3
+        }
+      },
+      {
+        "entity_id": "item:stormrazor",
+        "source_pointer": "/observations/41",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No energized charge or movement cap calculation.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "move_speed_at_caller_basis": 100
+        }
+      },
+      {
+        "entity_id": "item:lord-dominik-s-regard",
+        "source_pointer": "/observations/42",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Only maximum endpoint, no interpolation or damage-class selection.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_damage": 100
+        }
+      },
+      {
+        "entity_id": "item:whispering-circlet",
+        "source_pointer": "/observations/44",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Caller supplies eligible trigger count; no time window simulation, heal-shield stat unit or transformation dispatch.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_mana_spent": 100,
+          "eligible_charge_triggers": 50
+        }
+      },
+      {
+        "entity_id": "item:rylai-s-crystal-scepter",
+        "source_pointer": "/observations/50",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No slow priority or movement soft cap selected.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_move_speed": 100
+        }
+      },
+      {
+        "entity_id": "item:horizon-focus",
+        "source_pointer": "/observations/51",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Source ownership and exact distance boundary unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_damage_at_caller_stage": 100
+        }
+      },
+      {
+        "entity_id": "item:malignance",
+        "source_pointer": "/observations/52",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No tick cadence, total/per-tick interpretation or radius curve.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ap": 100
+        }
+      },
+      {
+        "entity_id": "item:cosmic-drive",
+        "source_pointer": "/observations/64",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Eligible event reference only; no movement caps.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:infinity-orb",
+        "source_pointer": "/observations/66",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No normal-crit combination or base amount selected.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:zeke-s-convergence",
+        "source_pointer": "/observations/70",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Delayed start and tick scheduling not implemented.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:yordle-trap",
+        "source_pointer": "/observations/71",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Caller selects owner class, actual recipient eligibility and kill credit unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ranged": false
+        }
+      },
+      {
+        "entity_id": "item:mantle-of-the-twelfth-hour",
+        "source_pointer": "/observations/74",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "HP bucket and temporary health scaling unresolved; caller supplies heal HP basis.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "bonus_armor": 100,
+          "bonus_mr": 100,
+          "health_at_caller_selected_basis": 1000
+        }
+      },
+      {
+        "entity_id": "item:dawnshroud",
+        "source_pointer": "/observations/78",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No resistance basis or actual trigger order selected.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "bonus_health": 1000
+        }
+      },
+      {
+        "entity_id": "item:hollow-radiance",
+        "source_pointer": "/observations/79",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Nominal per-second values and target modifiers; no actual tick/range curve.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "bonus_health": 1000
+        }
+      },
+      {
+        "entity_id": "item:dead-man-s-plate",
+        "source_pointer": "/observations/81",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No intermediate movement or charge curve.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:force-of-nature",
+        "source_pointer": "/observations/82",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "Ability damage gate distinct from generic magic damage; multiplicity/refresh order unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "stacks": 4
+        }
+      },
+      {
+        "entity_id": "item:amaranth-s-twinguard",
+        "source_pointer": "/observations/90",
+        "event": "Explicitly eligible isolated reference or state endpoint; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Synthetic source-boundary probe; output checked by regression.",
+        "residual": "No combat exit clock, actual stack generation or resistance ordering.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "bonus_armor": 100,
+          "bonus_mr": 100,
+          "stacks": 5
+        }
       }
     ],
     "metrics": {
@@ -28829,7 +29190,7 @@
         "item_spell_explicit_overlays": 18,
         "multi_explicit_mechanism_review": 8
       },
-      "conditional_rules": 66,
+      "conditional_rules": 94,
       "identities": 95,
       "effect_semantic_routes": 604
     },
