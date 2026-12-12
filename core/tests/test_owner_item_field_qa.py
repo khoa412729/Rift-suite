@@ -209,7 +209,7 @@ class OwnerItemFieldQATests(unittest.TestCase):
             self.assertTrue(row["boundary_read"])
             self.assertFalse(row["owner_value_runtime_consumption_established"])
         self.assertEqual(self.summary["by_folder"]["1"]["field_read_or_static_trace"],98)
-        self.assertEqual(self.summary["by_folder"]["3"]["field_read_or_static_trace"],552)
+        self.assertEqual(self.summary["by_folder"]["3"]["field_read_or_static_trace"],577)
         self.assertEqual(self.summary["by_folder"]["3"]["executed_formula_read_fields"],425)
         self.assertGreater(self.summary["by_folder"]["2"]["field_read_or_static_trace"],150)
         self.assertEqual(self.summary["by_folder"]["3"]["residual_dispositions"]["source_limit_preserved"],37)
@@ -233,3 +233,21 @@ class OwnerItemFieldQATests(unittest.TestCase):
             self.assertFalse(row["boundary_read"])
             self.assertFalse(row["isolated_formula_refs"])
         self.assertTrue(all(not r["owner_value_runtime_consumption_established"] for r in self.result["rows"]))
+
+
+    def test_remaining_documentary_and_acquisition_routes(self):
+        by=self.summary["by_folder"]
+        self.assertEqual(by["1"]["fields_without_read_or_static_trace"],0)
+        self.assertEqual(by["2"]["residual_dispositions"],{"source_limit_preserved":1})
+        self.assertEqual(by["3"]["residual_dispositions"],{"source_limit_preserved":37,"metadata_not_gameplay":2})
+        self.assertEqual(by["3"]["executed_formula_read_fields"],425)
+        self.assertEqual(by["3"]["boundary_read_fields"],76)
+        for name in ("manamune","whispering-circlet","archangel-s-staff","winter-s-approach"):
+            self.assertTrue(self.rows[3,"item:"+name,"effect.transforms_to"]["boundary_read"])
+        for name in ("muramana","diadem-of-songs","seraph-s-embrace","fimbulwinter"):
+            self.assertTrue(self.rows[3,"item:"+name,"effect.form_of"]["boundary_read"])
+        self.assertTrue(self.rows[3,"item:echoes-of-helia","effect.consume_all_shards"]["boundary_read"])
+        self.assertTrue(self.rows[3,"item:ardent-censer","effect.trigger"]["boundary_read"])
+        self.assertTrue(self.rows[3,"item:staff-of-flowing-water","effect.trigger"]["boundary_read"])
+        self.assertFalse(self.rows[3,"item:runaan-s-hurricane","effect.purchase_restriction"]["boundary_read"])
+        self.assertTrue(all(not r["current_admission"] and r["actual_result"] is None for r in self.result["rows"]))

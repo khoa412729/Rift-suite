@@ -543,6 +543,39 @@ def third_boundary_checks(intake):
     for k,expected in (("nearby_allied_siege_super_minion_armor_range",[5,32.5]),
                        ("nearby_allied_siege_super_minion_mr_range",[2.5,30])):
         probe.assertEqual([x*h["ranged_owner_minion_resist_bonus_fraction"] for x in h[k]],expected)
+    # Close remaining exact documentary references without creating new rules.
+    for name,key,expected in (
+        ("muramana","mana_spent_refund_fraction",.15),
+        ("fimbulwinter","mana_spent_refund_fraction",.15),
+        ("blade-of-the-ruined-king","slow_fraction",.3),
+        ("blade-of-the-ruined-king","slow_duration_s",1.5),
+        ("blade-of-the-ruined-king","cooldown_s",30),
+        ("diadem-of-songs","trigger","owner or ally healed/shielded by owner within last 3s is in combat with enemy champion"),
+        ("zeke-s-convergence","trigger","cast ultimate"),
+        ("echoes-of-helia","trigger","heal or shield ally"),
+        ("echoes-of-helia","consume_all_shards",True),
+        ("echoes-of-helia","heal_amount","equal to consumed soul shards"),
+        ("ardent-censer","trigger","heal or shield allied champion other than self"),
+        ("staff-of-flowing-water","trigger","heal/shield ally"),
+        ("harmonic-echo","trigger","heal or shield ally"),
+    ):
+        probe.assertEqual(e(name)[key],expected)
+    # Four distinct existing documentary Tear branches; no runtime shop admission.
+    lineage=intake["reconciliation"]["tear_lineage"]
+    probe.assertEqual(len(lineage),4)
+    probe.assertEqual(len({r["precursor"] for r in lineage}),4)
+    probe.assertEqual(len({r["result"] for r in lineage}),4)
+    for route in lineage:
+        parent,child=route["precursor"],route["result"]
+        p,c=e(parent.removeprefix("item:")),e(child.removeprefix("item:"))
+        probe.assertEqual(p["transforms_to"],obs[child]["entity_candidate"])
+        probe.assertEqual(c["form_of"],obs[parent]["entity_candidate"])
+        probe.assertEqual(p["charge_cap"],route["charge_cap"])
+        probe.assertEqual(route["charge_cap"],700)
+        probe.assertFalse(route["separate_purchase"])
+        probe.assertFalse(route["exact_current_admission"])
+    for name in ("manamune","archangel-s-staff","seraph-s-embrace","winter-s-approach"):
+        probe.assertEqual(e(name)["exclusive_tear_items"],1)
     # Verify the unresolved texts independently; do not add them to read coverage.
     probe.assertEqual(obs["item:duskblade-of-draktharr"]["effect"]["range_scaling_basis"],"not specified")
     probe.assertEqual(obs["item:mantle-of-the-twelfth-hour"]["effect"]["heal_hp_basis"],
@@ -599,7 +632,12 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
     for group, row_id in (("multi_component_final_bounded_qa", "exception_id"),
                           ("multi_component_temporal_review", "chain_id")):
         follow = multi[group]["owner_capture_followup"]
+        identities=[rule[row_id] for rule in follow["rows"]]
+        if len(identities) != len(set(identities)):
+            raise ValueError("duplicate multi follow-up identity")
         for rule in follow["rows"]:
+            if rule.get("selected_global_order") is not None:
+                raise ValueError("unsupported selected global order")
             if rule["current_admission"] or rule["actual_result"] is not None:
                 raise ValueError("promoted multi field reference")
             for ref in rule["owner_refs"]:

@@ -2399,9 +2399,9 @@
           "verified_gameplay": 0
         },
         "remaining": [
-          "94 bounded reference identities plus Void Staff explicitly owner-confirmed no passive; not a formula gap.",
-          "47 former unlinked effect fields checked by exact documentary boundaries, two ambiguous bases held as source limits.",
-          "No actual global event order or runtime admission; candidate CI pending."
+          "94 bounded references; Void Staff owner-confirmed stat-only.",
+          "Candidate exact field boundary and four Tear lineage checks; keep source limits and metadata distinct.",
+          "Native candidate CI pending."
         ],
         "runtime_activation_allowed": false,
         "release_admitted": false,
@@ -2520,8 +2520,8 @@
         }
       },
       "unified_item_qa": {
-        "baseline": "3ac36f27b56aa8cbfd12a6c8d72f078065edb19b",
-        "state": "exact_field_residual_closure_candidate_pending_ci",
+        "baseline": "1383451b6710106ca2177aaa02dbd21633436f51",
+        "state": "documentary_residual_and_lineage_candidate_pending_ci",
         "scope": "All three owner receipts as one 177-identity documentary catalog; not shop legality.",
         "helper": "tools/owner_item_field_qa.py#unified_catalog",
         "duplicate_review": "tools/owner_item_field_qa.py#cross_receipt_duplicate_review",
@@ -2538,8 +2538,9 @@
           "receipt_local_fields": 1525
         },
         "remaining": [
-          "Verify all three exact unlinked queues empty in native CI; inspect remaining linked/source-limit/acquisition/metadata fields separately.",
-          "Recheck all shared multi-component exception and temporal chains; preserve unresolved ordering and actual consumption gates."
+          "Native verification of 13 additional exact references and 12 purchase/transform fields; verify four independent Tear branches and preserve unobserved purchase legality.",
+          "38 source-limit fields and two original capture metadata fields expected as remaining untraced residuals; do not fabricate formula or resolve exact global order.",
+          "No gameplay or current runtime admission."
         ],
         "runtime_activation_allowed": false,
         "release_admitted": false,
@@ -2550,12 +2551,13 @@
           "third": "Keep isolated formula reads separate from static trace and source limitations."
         },
         "prior_native_ci": {
-          "commit": "3ac36f27b56aa8cbfd12a6c8d72f078065edb19b",
+          "commit": "1383451b6710106ca2177aaa02dbd21633436f51",
           "verified_at_readback": true,
-          "core": 48932542238,
-          "yi_lab": 48932542295,
-          "laboratory": 48932542240,
-          "strategy": 48932542250
+          "core": 48935532599,
+          "yi_lab": 48935532636,
+          "laboratory": 48935532617,
+          "strategy": 48935532608,
+          "core_tests": 391
         },
         "prior_failed_native_ci": {
           "commit": "1e1b8cdaf81f8bf4f7de299e40f1e6c508786370",
