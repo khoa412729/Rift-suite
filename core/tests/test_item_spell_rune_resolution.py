@@ -1095,3 +1095,38 @@ class ItemSpellRuneResolutionTests(unittest.TestCase):
         active=load("management/backlog.json")["active_development"]
         self.assertEqual(active["item_spell_rune_resolution"]["bounded_acceptance_metrics"],m)
         self.assertEqual(active["item_single_review"]["latest_gap_counter_observation"]["dimension_counts"],gap["dimension_counts"])
+
+
+    def test_owner_capture_followup_preserves_historical_exception_and_scope(self):
+        t = load("knowledge/item_spell_rune_resolution.json")
+        q = t["multi_component_final_bounded_qa"]
+        follow = q["owner_capture_followup"]
+        self.assertEqual({x["exception_id"] for x in follow["rows"]}, {x["id"] for x in q["exception_rows"]})
+        self.assertEqual(len(follow["rows"]), len({x["exception_id"] for x in follow["rows"]}))
+        cache = {}
+        rows = {x["exception_id"]: x for x in follow["rows"]}
+        fields = {}
+        for x in rows.values():
+            self.assertFalse(x["current_admission"])
+            self.assertIsNone(x["actual_result"])
+            for ref in x["owner_refs"]:
+                if ref["receipt"] not in cache:
+                    cache[ref["receipt"]] = load(ref["receipt"])
+                obs = cache[ref["receipt"]]["observations"][int(ref["observation_pointer"].split("/")[-1])]
+                self.assertEqual(obs["identity_candidate"]["entity_id"], ref["entity_id"])
+                self.assertFalse(obs["identity_candidate"]["canonical_admission"])
+                for f in ref["fields"]:
+                    group, key = f.split(".", 1)
+                    fields[(ref["entity_id"], key)] = obs[group][key]
+        self.assertEqual(follow["metrics"]["owner_ref_count"], sum(len(r["owner_refs"]) for r in rows.values()))
+        self.assertEqual(follow["metrics"]["owner_linked"], sum(bool(r["owner_refs"]) for r in rows.values()))
+        self.assertEqual(rows["heal_repeat_recipient"]["owner_refs"], [])
+        self.assertEqual(fields["item:force-of-nature", "trigger"], "take ability damage from enemy champion")
+        self.assertEqual(fields["item:force-of-nature", "refresh_trigger"], "deal damage to enemy champion")
+        self.assertEqual(fields["item:phantom-dancer", "max_stacks"], 5)
+        self.assertFalse(fields["item:abyssal-mask", "amplification_stacks"])
+        self.assertTrue(fields["item:oceanid-s-trident", "existing_shields_reduced_on_first_damage_to_unaffected_enemy"])
+        self.assertEqual(fields["item:mortal-reminder", "grievous_wounds_fraction"], .5)
+        self.assertEqual(fields["item:executioner-s-calling", "grievous_wounds_fraction"], .4)
+        self.assertIsNone(follow["selected_global_order"])
+        self.assertFalse(follow["runtime_activation_allowed"] or follow["release_admitted"])

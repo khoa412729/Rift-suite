@@ -12375,7 +12375,297 @@
       "Exact-SHA native CI and any remaining actionable source paths before champion-phase decision; no empirical work."
     ],
     "runtime_activation_allowed": false,
-    "release_admitted": false
+    "release_admitted": false,
+    "owner_capture_followup": {
+      "baseline": "152514618944c27eeca584db611086403d0260ee",
+      "policy": "Read original receipt fields by pointer; preserve historical exception rows and source scopes. No shared event order or copied coefficients. Owner observations preferred only at compatible scope.",
+      "rows": [
+        {
+          "exception_id": "locket_recipient_window",
+          "disposition": "owner_visible_supports_repeat_penalty",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+              "entity_id": "item:locket-of-the-iron-solari",
+              "observation_pointer": "/observations/63",
+              "fields": [
+                "effect.repeated_other_locket_shield_reduction_fraction",
+                "effect.repeat_window_seconds",
+                "effect.duration_seconds",
+                "effect.cooldown_seconds"
+              ]
+            }
+          ],
+          "boundary": "20-second repeat window is recipient-side; no exact expiry boundary, simultaneous grant priority or existing shield order inferred.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "redemption_version_guard",
+          "disposition": "legacy_penalty_not_carried_forward",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+              "entity_id": "item:redemption",
+              "observation_pointer": "/observations/60",
+              "fields": [
+                "effect.active",
+                "effect.delay_seconds",
+                "effect.heal_level_basis",
+                "effect.cooldown_seconds"
+              ]
+            }
+          ],
+          "boundary": "Owner modern active supports delayed area effect and after-death access; no repeat penalty appears, which establishes neither removal nor retention of old penalty.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "heal_repeat_recipient",
+          "disposition": "spell_only_prior_retained",
+          "owner_refs": [],
+          "boundary": "No Items 2/3 item field establishes spell Heal repeat policy; retain existing source-specific spell review.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "censer_staff_full_health",
+          "disposition": "historical_full_health_exception_retained_conditionally",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:ardent-censer",
+              "observation_pointer": "/observations/92",
+              "fields": [
+                "effect.trigger",
+                "effect.recipients",
+                "effect.duration_s",
+                "effect.multi_owner_stacking"
+              ]
+            },
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:staff-of-flowing-water",
+              "observation_pointer": "/observations/93",
+              "fields": [
+                "effect.trigger",
+                "effect.recipients",
+                "effect.duration_s",
+                "effect.self_eligibility_and_multi_owner_stacking"
+              ]
+            }
+          ],
+          "boundary": "Owner trigger excludes self for Censer. Historical full-health exception remains separate; no owner tooltip proof of repeat grant, full-health or recursive eligibility.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "force_of_nature_refresh",
+          "disposition": "owner_trigger_narrower_than_historical_summary",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:force-of-nature",
+              "observation_pointer": "/observations/82",
+              "fields": [
+                "effect.trigger",
+                "effect.refresh_trigger",
+                "effect.max_stacks",
+                "effect.stack_duration_s",
+                "effect.full_stack_bonus_magic_resistance",
+                "effect.full_stack_move_speed_fraction"
+              ]
+            }
+          ],
+          "boundary": "Use incoming enemy champion ability damage for owner stack predicate, not arbitrary incoming magic damage. Outgoing champion damage refresh remains separate; order/stack multiplicity unknown.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "phage_nonstack",
+          "disposition": "owner_visible_supports_nonstack",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+              "entity_id": "item:phage",
+              "observation_pointer": "/observations/5",
+              "fields": [
+                "effect.stacks",
+                "effect.attack_hit_move_speed_flat",
+                "effect.ranged_multiplier",
+                "effect.duration_seconds"
+              ]
+            }
+          ],
+          "boundary": "Named magnitude does not stack; refresh versus overwrite and cross-item movement remain unresolved.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "phantom_dancer_extension_removed",
+          "disposition": "historical_mechanism_not_owner_current_model",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:phantom-dancer",
+              "observation_pointer": "/observations/28",
+              "fields": [
+                "effect.trigger",
+                "effect.attack_speed_per_stack_fraction",
+                "effect.move_speed_per_stack_fraction",
+                "effect.duration_s",
+                "effect.max_stacks",
+                "effect.refresh_policy"
+              ]
+            }
+          ],
+          "boundary": "Owner five-stack attack-hit effect supersedes using historical 10-second cooldown/reduction model as current. Actual stack refresh and expiration order unknown; no duration extension inferred.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "cleaver_cap",
+          "disposition": "owner_visible_supports_cap",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:black-cleaver",
+              "observation_pointer": "/observations/7",
+              "fields": [
+                "effect.trigger",
+                "effect.armor_reduction_per_stack_fraction",
+                "effect.max_stacks",
+                "effect.max_armor_reduction_fraction",
+                "effect.duration_s",
+                "effect.move_speed_overlap"
+              ]
+            }
+          ],
+          "boundary": "Personal versus shared target stacks, first-hit order, and movement overlap remain unselected.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "bloodletter_cap",
+          "disposition": "owner_visible_supports_cap",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:bloodletter-s-curse",
+              "observation_pointer": "/observations/57",
+              "fields": [
+                "effect.trigger",
+                "effect.magic_resist_reduction_per_application_fraction",
+                "effect.maximum_reduction_fraction",
+                "effect.duration_s",
+                "effect.refresh_and_proc_granularity"
+              ]
+            }
+          ],
+          "boundary": "Per-application versus per-cast dedup, owner/target cap and refresh remain unselected.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "abyssal_duplicate_aura",
+          "disposition": "owner_visible_supports_named_nonstack",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:abyssal-mask",
+              "observation_pointer": "/observations/69",
+              "fields": [
+                "effect.enemy_champion_radius",
+                "effect.magic_damage_taken_increase_fraction",
+                "effect.amplification_stacks",
+                "effect.damage_source_scope"
+              ]
+            }
+          ],
+          "boundary": "Named amplification does not stack in owner tooltip; resolves earlier community-only magnitude/nonstack question within compatible scope. Does not establish priority, all damage classes or interaction with Mandate and Bloodletter.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "serpent_existing_shield_guard",
+          "disposition": "owner_visible_supports_first_application",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:serpent-s-fang",
+              "observation_pointer": "/observations/20",
+              "fields": [
+                "effect.existing_shield_reduction",
+                "effect.duration_s",
+                "effect.refresh_order"
+              ]
+            },
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:oceanid-s-trident",
+              "observation_pointer": "/observations/49",
+              "fields": [
+                "effect.trigger",
+                "effect.existing_shields_reduced_on_first_damage_to_unaffected_enemy",
+                "effect.duration_s"
+              ]
+            }
+          ],
+          "boundary": "Both owner effects name first damage to previously unaffected enemy; separate new shield debuff and old shield cut. Cross-name affected state, refresh and arbitration remain unknown.",
+          "current_admission": false,
+          "actual_result": null
+        },
+        {
+          "exception_id": "wounds_overlap",
+          "disposition": "owner_values_not_combined_policy",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:mortal-reminder",
+              "observation_pointer": "/observations/37",
+              "fields": [
+                "effect.trigger",
+                "effect.grievous_wounds_fraction",
+                "effect.duration_s"
+              ]
+            },
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+              "entity_id": "item:executioner-s-calling",
+              "observation_pointer": "/observations/6",
+              "fields": [
+                "effect.trigger",
+                "effect.grievous_wounds_fraction",
+                "effect.duration_seconds"
+              ]
+            },
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+              "entity_id": "item:oblivion-orb",
+              "observation_pointer": "/observations/25",
+              "fields": [
+                "effect.trigger",
+                "effect.grievous_wounds_fraction",
+                "effect.duration_seconds"
+              ]
+            }
+          ],
+          "boundary": "50% Mortal Reminder and 40% component values distinct; no strongest/additive/overwrite or simultaneous heal decision from tooltips.",
+          "current_admission": false,
+          "actual_result": null
+        }
+      ],
+      "metrics": {
+        "exception_rows": 12,
+        "owner_linked": 11,
+        "spell_only_prior": 1,
+        "owner_ref_count": 15,
+        "current_admissions": 0
+      },
+      "selected_global_order": null,
+      "runtime_activation_allowed": false,
+      "release_admitted": false
+    }
   },
   "multi_component_residual_source_review": {
     "baseline": "72cf8d6a65ee1bfa2375b3225ea8a7d318e8e03f",

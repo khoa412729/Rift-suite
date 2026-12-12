@@ -44,7 +44,7 @@ BASELINE_BLOBS = {
     "backlog": "96a0ff711ebc2481a3785d2fb333676402551007",
     "owner": "61e888b4d5e491811d35009a5f1bbf9631f757ab",
     "owner_items2": "bb2cd83e8ff09506bafe0c1671af0f2008155116",
-    "owner_items3": "852aca8266a56ff8b19e976ac8701e6770f120dd",
+    "owner_items3": "17c01659b444a928b36c36ab41f46d91c88a86a1",
     "sources": "b23fca4a71fdb966f6af138c2d1c4dd220707097",
     "rights": "1cb43d93eda1883a21a60d46108ad2c404ee36a7",
     "reported_changes": "e621bbcac53268710147fc0e12beefd046b8a8b0",
@@ -53,7 +53,7 @@ BASELINE_BLOBS = {
     "item_item": "217e60c04c832bd4b9a171ec4148393a1379b5ac",
     "item_rune": "323d18877aa285e6f86796ea864270ff16db2ced",
     "item_spell": "e6eeda60fb116faf5592446de393e93081ef3bcc",
-    "item_rune_spell": "46fcde43f13f2295630743ed7dbee4c7efbcc0ee",
+    "item_rune_spell": "98b9feb6475642ddfe905ccd607120ac071d9e9b",
     "rune_rune_context": "093783c661209034cba824e48b1374fd642fe840",
     "rune_spell": "cf7493228f89ce7d4274e2729bc858eccb1ae7bc",
 }
