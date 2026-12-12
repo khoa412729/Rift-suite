@@ -311,3 +311,58 @@ class ItemRiftScopeTests(unittest.TestCase):
         self.assertAlmostEqual(300*(1-e("locket-of-the-iron-solari")["repeated_other_locket_shield_reduction_fraction"]), 150)
         self.assertAlmostEqual(100*(1+e("immortal-treads")["below_half_health_healing_effectiveness_fraction"]), 112)
         self.assertEqual(Counter(x["state"] for x in qa["downstream_audit"]["stat_checks"]), qa["downstream_audit"]["metrics"]["states"])
+
+    def test_items2_family_overlay_has_no_unlinked_members_or_promotion(self):
+        from collections import Counter
+        intake = load("evidence/owner_client_tooltip_intake_2026-12-11_items2.json")
+        qa = intake["interaction_impact_qa"]["final_scope_qa"]["family_overlay"]
+        pair = load("knowledge/item_pair_resolution.json")
+        obs = {x["identity_candidate"]["entity_id"]: x for x in intake["observations"]}
+        pools = {}
+        for key in ("root_rule_expansion", "scaling_context_expansion", "temporal_event_expansion"):
+            for name, data in pair[key]["pools"].items():
+                self.assertNotIn(name, pools)
+                pools[name] = set(data["members"])
+        for row in pair["qa_review"]["owner_documentary_precedence"]:
+            if row["pool"] in pools:
+                pools[row["pool"]].add(row["entity_id"])
+        for row in pair["qa_review"]["pool_membership_repairs"]:
+            members = pools[row["pool"]]
+            if row["operation"] == "add_reference_membership":
+                members.add(row["entity_id"])
+            elif row["operation"] == "exclude_from_target_reference_membership":
+                members.discard(row["entity_id"])
+        keys = set()
+        for row in qa["pool_routes"]:
+            eid, pool = row["entity_id"], row["pool"]
+            self.assertNotIn((eid, pool), keys)
+            keys.add((eid, pool))
+            self.assertEqual(row["prior_effective_member"], eid in pools[pool])
+            self.assertTrue(row["source_pointers"])
+            for pointer in row["source_pointers"]:
+                value = obs[eid]
+                for part in pointer.split("."):
+                    value = value[part]
+            self.assertFalse(row["current_admission"])
+            if not obs[eid]["identity_candidate"]["strict_receipt_catalog"]:
+                self.assertEqual(row["disposition"], "outside_historical_catalog_candidate_only")
+        self.assertEqual(len(keys), qa["metrics"]["owner_pool_routes"])
+        self.assertEqual(Counter(r["disposition"] for r in qa["pool_routes"]), qa["metrics"]["by_disposition"])
+        self.assertIn(("item:executioner-s-calling","wounds"), keys)
+        self.assertIn(("item:haunting-guise","personal_combat_amp"), keys)
+        self.assertNotIn(("item:immortal-treads","heal_shield_power"), keys)
+        self.assertNotIn(("item:redemption","periodic_ally_heal"), keys)
+        self.assertNotIn(("item:goredrinker","total_ad_damage_coeff"), keys)
+        self.assertNotIn(("item:seeker-s-armguard","spell_denial"), keys)
+        docs = {"item_item": pair, "item_rune": load("knowledge/item_rune_resolution.json"),
+                "item_spell": load("knowledge/item_spell_resolution.json")}
+        for domain, rows in qa["family_routes"].items():
+            self.assertEqual(len(rows), qa["metrics"]["family_route_counts"][domain])
+            self.assertEqual(len({r["pointer"] for r in rows}), len(rows))
+            for row in rows:
+                target = docs[domain]
+                for part in row["pointer"].split("/")[1:]:
+                    target = target[int(part)] if isinstance(target, list) else target[part]
+                self.assertEqual(row["family_id"], target["id"])
+                self.assertTrue(set(row["pools"]) <= set(pools))
+        self.assertFalse(qa["runtime_activation_allowed"] or qa["release_admitted"])

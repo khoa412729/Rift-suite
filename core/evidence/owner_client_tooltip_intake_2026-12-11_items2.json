@@ -17898,7 +17898,3426 @@
         "No new client/empirical evidence; patch and mode not directly shown."
       ],
       "runtime_activation_allowed": false,
-      "release_admitted": false
+      "release_admitted": false,
+      "family_overlay": {
+        "baseline": "763d8ed526fd2e7602687ba844c66cba431c2ae8",
+        "policy": "Reuse existing pools, prior owner precedence and QA repair operations. Positive owner fields support a candidate route; no absence inference from omitted tooltip, no pair or current admission. Family references represent role incidence not individual adjudication. All old registries retained unchanged. Do not expand outside-catalog rows to pair universe.",
+        "pool_routes": [
+          {
+            "entity_id": "item:aether-wisp",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:aether-wisp",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armorcrusher-boots",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armorcrusher-boots",
+            "pool": "flat_armor_pen",
+            "source_pointers": [
+              "stats.armor_penetration_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armorcrusher-boots",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armorcrusher-boots",
+            "pool": "percent_armor_pen",
+            "source_pointers": [
+              "stats.armor_penetration_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armorcrusher-boots",
+            "pool": "personal_movement_effect",
+            "source_pointers": [
+              "effect.out_of_combat_move_speed_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armored-advance",
+            "pool": "armor",
+            "source_pointers": [
+              "stats.armor"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armored-advance",
+            "pool": "basic_attack_defense",
+            "source_pointers": [
+              "effect.champion_basic_attack_damage_reduction_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armored-advance",
+            "pool": "health_shield_max",
+            "source_pointers": [
+              "effect.physical_shield_base_range",
+              "effect.physical_shield_max_hp_ratio",
+              "effect.trigger"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armored-advance",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armored-advance",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:armored-advance",
+            "pool": "self_shield",
+            "source_pointers": [
+              "effect.cooldown_seconds",
+              "effect.duration_seconds",
+              "effect.physical_shield_base_range",
+              "effect.physical_shield_max_hp_ratio",
+              "effect.trigger"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:b-f-sword",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:bami-s-cinder",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:bami-s-cinder",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:bami-s-cinder",
+            "pool": "periodic_enemy_damage",
+            "source_pointers": [
+              "effect.minion_monster_damage_multiplier",
+              "effect.nearby_enemy_magic_damage_per_second_range"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:bandleglass-mirror",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:bandleglass-mirror",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:berserker-s-greaves",
+            "pool": "attack_speed",
+            "source_pointers": [
+              "stats.attack_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:berserker-s-greaves",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:blasting-wand",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:boots-of-dynamism",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:boots-of-dynamism",
+            "pool": "flat_armor_pen",
+            "source_pointers": [
+              "stats.armor_penetration_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:boots-of-dynamism",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:boots-of-mana",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:boots-of-mana",
+            "pool": "flat_magic_pen",
+            "source_pointers": [
+              "stats.magic_penetration_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:boots-of-mana",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:boots-of-speed",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:bramble-vest",
+            "pool": "armor",
+            "source_pointers": [
+              "stats.armor"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:bramble-vest",
+            "pool": "wounds",
+            "source_pointers": [
+              "effect.duration_seconds",
+              "effect.grievous_wounds_fraction",
+              "effect.grievous_wounds_trigger"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "pool": "mana_spend_heal",
+            "source_pointers": [
+              "effect.health_restore_cap_per_event",
+              "effect.health_restore_mana_spent_ratio"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:catalyst-of-aeons",
+            "pool": "mana_stat",
+            "source_pointers": [
+              "stats.max_mana"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:caulfield-s-warhammer",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:caulfield-s-warhammer",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:chain-vest",
+            "pool": "armor",
+            "source_pointers": [
+              "stats.armor"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:chainlaced-crushers",
+            "pool": "health_shield_max",
+            "source_pointers": [
+              "effect.magic_shield_base_range",
+              "effect.magic_shield_max_hp_ratio",
+              "effect.trigger"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:chainlaced-crushers",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:chainlaced-crushers",
+            "pool": "magic_resistance",
+            "source_pointers": [
+              "stats.magic_resistance"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:chainlaced-crushers",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:chainlaced-crushers",
+            "pool": "self_shield",
+            "source_pointers": [
+              "effect.cooldown_seconds",
+              "effect.duration_seconds",
+              "effect.magic_shield_base_range",
+              "effect.magic_shield_max_hp_ratio",
+              "effect.trigger"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:chainlaced-crushers",
+            "pool": "tenacity_stat",
+            "source_pointers": [
+              "stats.tenacity_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:crimson-lucidity",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:crimson-lucidity",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:crimson-lucidity",
+            "pool": "personal_movement_effect",
+            "source_pointers": [
+              "effect.noxus_move_speed"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:executioner-s-calling",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:executioner-s-calling",
+            "pool": "wounds",
+            "source_pointers": [
+              "effect.duration_seconds",
+              "effect.grievous_wounds_fraction",
+              "effect.trigger"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:fated-ashes",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:fated-ashes",
+            "pool": "basic_ability_cast_trigger",
+            "source_pointers": [
+              "effect.trigger"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:fated-ashes",
+            "pool": "periodic_enemy_damage",
+            "source_pointers": [
+              "effect.bonus_magic_damage_displayed",
+              "effect.bonus_magic_damage_to_monsters_displayed",
+              "effect.duration_seconds",
+              "effect.limit",
+              "effect.trigger"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:fiendish-codex",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:fiendish-codex",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:forbidden-idol",
+            "pool": "heal_shield_power",
+            "source_pointers": [
+              "stats.heal_shield_power_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:galeforce",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:galeforce",
+            "pool": "bonus_ad_damage_coeff",
+            "source_pointers": [
+              "effect.bonus_ad_ratio",
+              "effect.limit",
+              "effect.physical_damage_base_range"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:galeforce",
+            "pool": "crit_chance",
+            "source_pointers": [
+              "stats.critical_strike_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:galeforce",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "pool": "armor",
+            "source_pointers": [
+              "stats.armor"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "pool": "health_shield_bonus",
+            "source_pointers": [
+              "effect.shield_base",
+              "effect.shield_bonus_health_ratio"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "pool": "magic_resistance",
+            "source_pointers": [
+              "stats.magic_resistance"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gargoyle-stoneplate",
+            "pool": "self_shield",
+            "source_pointers": [
+              "effect.active",
+              "effect.decay_seconds",
+              "effect.shield_base",
+              "effect.shield_bonus_health_ratio"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:giant-s-belt",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:glacial-shroud",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:glacial-shroud",
+            "pool": "armor",
+            "source_pointers": [
+              "stats.armor"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:glacial-shroud",
+            "pool": "mana_stat",
+            "source_pointers": [
+              "stats.max_mana"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gluttonous-greaves",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gluttonous-greaves",
+            "pool": "omnivamp",
+            "source_pointers": [
+              "effect.additional_omnivamp_cap_fraction",
+              "effect.base_omnivamp_fraction",
+              "effect.omnivamp_per_champion_takedown_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gluttonous-greaves",
+            "pool": "takedown_effect",
+            "source_pointers": [
+              "effect.additional_omnivamp_cap_fraction",
+              "effect.omnivamp_per_champion_takedown_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:goredrinker",
+            "pool": "omnivamp",
+            "source_pointers": [
+              "effect.omnivamp_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gunmetal-greaves",
+            "pool": "attack_speed",
+            "source_pointers": [
+              "stats.attack_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gunmetal-greaves",
+            "pool": "lifesteal",
+            "source_pointers": [
+              "stats.lifesteal_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gunmetal-greaves",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:gunmetal-greaves",
+            "pool": "personal_movement_effect",
+            "source_pointers": [
+              "effect.decay_seconds",
+              "effect.melee_move_speed_fraction",
+              "effect.ranged_move_speed_fraction",
+              "effect.trigger"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:haunting-guise",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:haunting-guise",
+            "pool": "combat_ramp",
+            "source_pointers": [
+              "effect.combat_target",
+              "effect.damage_amp_cap_fraction",
+              "effect.step_seconds"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:haunting-guise",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:haunting-guise",
+            "pool": "personal_combat_amp",
+            "source_pointers": [
+              "effect.damage_amp_cap_fraction",
+              "effect.damage_amp_step_fraction",
+              "effect.step_seconds"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:hearthbound-axe",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:hearthbound-axe",
+            "pool": "attack_speed",
+            "source_pointers": [
+              "stats.attack_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:hexdrinker",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:hexdrinker",
+            "pool": "magic_resistance",
+            "source_pointers": [
+              "stats.magic_resistance"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:hextech-alternator",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "pool": "ap_damage_coeff",
+            "source_pointers": [
+              "effect.additional_rocket_damage_multiplier",
+              "effect.additional_rocket_target",
+              "effect.ap_ratio",
+              "effect.magic_damage_base"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:hextech-rocketbelt",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:immortal-treads",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:immortal-treads",
+            "pool": "omnivamp",
+            "source_pointers": [
+              "effect.additional_omnivamp_cap_fraction",
+              "effect.base_omnivamp_fraction",
+              "effect.omnivamp_per_champion_takedown_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:immortal-treads",
+            "pool": "takedown_effect",
+            "source_pointers": [
+              "effect.additional_omnivamp_cap_fraction",
+              "effect.omnivamp_per_champion_takedown_fraction",
+              "effect.takedown_stack_target"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:ionian-boots-of-lucidity",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:ionian-boots-of-lucidity",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:jaurim-s-fist",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:jaurim-s-fist",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:kindlegem",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:kindlegem",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:kircheis-shard",
+            "pool": "attack_cd_recovery",
+            "source_pointers": [
+              "effect.cooldown_reduction_per_attack_seconds"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:kircheis-shard",
+            "pool": "attack_speed",
+            "source_pointers": [
+              "stats.attack_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:last-whisper",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:last-whisper",
+            "pool": "percent_armor_pen",
+            "source_pointers": [
+              "stats.armor_penetration_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "pool": "ally_protection",
+            "source_pointers": [
+              "effect.active",
+              "effect.duration_seconds",
+              "effect.repeat_window_seconds",
+              "effect.repeated_other_locket_shield_reduction_fraction",
+              "effect.shield_range"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "pool": "armor",
+            "source_pointers": [
+              "stats.armor"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "pool": "magic_resistance",
+            "source_pointers": [
+              "stats.magic_resistance"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:locket-of-the-iron-solari",
+            "pool": "self_shield",
+            "source_pointers": [
+              "effect.active",
+              "effect.duration_seconds",
+              "effect.repeat_window_seconds",
+              "effect.repeated_other_locket_shield_reduction_fraction",
+              "effect.shield_range"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:lost-chapter",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:lost-chapter",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:lost-chapter",
+            "pool": "mana_stat",
+            "source_pointers": [
+              "stats.max_mana"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mejai-s-soulstealer",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": false,
+            "disposition": "outside_historical_catalog_candidate_only",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mejai-s-soulstealer",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": false,
+            "disposition": "outside_historical_catalog_candidate_only",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mejai-s-soulstealer",
+            "pool": "takedown_effect",
+            "source_pointers": [
+              "effect.assist_stacks",
+              "effect.melee_kill_stacks",
+              "effect.ranged_kill_stacks"
+            ],
+            "prior_effective_member": false,
+            "disposition": "outside_historical_catalog_candidate_only",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mercurial-scimitar",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mercurial-scimitar",
+            "pool": "lifesteal",
+            "source_pointers": [
+              "stats.lifesteal_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mercurial-scimitar",
+            "pool": "magic_resistance",
+            "source_pointers": [
+              "stats.magic_resistance"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mercurial-scimitar",
+            "pool": "self_cleanse",
+            "source_pointers": [
+              "effect.active",
+              "effect.immunity_seconds",
+              "effect.unusable_during"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mercurial-scimitar",
+            "pool": "slow_resistance",
+            "source_pointers": [
+              "effect.post_immunity_duration_seconds",
+              "effect.post_immunity_slow_resistance_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mercury-s-treads",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mercury-s-treads",
+            "pool": "magic_resistance",
+            "source_pointers": [
+              "stats.magic_resistance"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mercury-s-treads",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mercury-s-treads",
+            "pool": "tenacity_stat",
+            "source_pointers": [
+              "stats.tenacity_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mikael-s-blessing",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mikael-s-blessing",
+            "pool": "ally_cleanse",
+            "source_pointers": [
+              "effect.active",
+              "effect.excluded_control",
+              "effect.immunity_seconds"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mikael-s-blessing",
+            "pool": "ally_protection",
+            "source_pointers": [
+              "effect.active",
+              "effect.excluded_control",
+              "effect.heal_range"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mikael-s-blessing",
+            "pool": "heal_shield_power",
+            "source_pointers": [
+              "stats.heal_shield_power_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:mikael-s-blessing",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:needlessly-large-rod",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:negatron-cloak",
+            "pool": "magic_resistance",
+            "source_pointers": [
+              "stats.magic_resistance"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:noonquiver",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:noonquiver",
+            "pool": "crit_chance",
+            "source_pointers": [
+              "stats.critical_strike_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:oblivion-orb",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:oblivion-orb",
+            "pool": "wounds",
+            "source_pointers": [
+              "effect.duration_seconds",
+              "effect.grievous_wounds_fraction",
+              "effect.trigger"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:phage",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:phage",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:phage",
+            "pool": "personal_movement_effect",
+            "source_pointers": [
+              "effect.attack_hit_move_speed_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:pickaxe",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:plated-steelcaps",
+            "pool": "armor",
+            "source_pointers": [
+              "stats.armor"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:plated-steelcaps",
+            "pool": "basic_attack_defense",
+            "source_pointers": [
+              "effect.champion_basic_attack_damage_reduction_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:plated-steelcaps",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:plated-steelcaps",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:quicksilver-sash",
+            "pool": "magic_resistance",
+            "source_pointers": [
+              "stats.magic_resistance"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:quicksilver-sash",
+            "pool": "self_cleanse",
+            "source_pointers": [
+              "effect.active",
+              "effect.immunity_seconds",
+              "effect.unusable_during"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:quicksilver-sash",
+            "pool": "slow_resistance",
+            "source_pointers": [
+              "effect.post_immunity_duration_seconds",
+              "effect.post_immunity_slow_resistance_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:recurve-bow",
+            "pool": "attack_speed",
+            "source_pointers": [
+              "stats.attack_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:recurve-bow",
+            "pool": "on_hit",
+            "source_pointers": [
+              "effect.bonus_physical_damage",
+              "effect.trigger"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:redemption",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:redemption",
+            "pool": "ally_protection",
+            "source_pointers": [
+              "effect.active",
+              "effect.delay_seconds",
+              "effect.heal_level_basis",
+              "effect.heal_range"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:redemption",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:redemption",
+            "pool": "heal_shield_power",
+            "source_pointers": [
+              "stats.heal_shield_power_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:redemption",
+            "pool": "health_damage_target_max",
+            "source_pointers": [
+              "effect.true_damage_target_max_health_ratio"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:redemption",
+            "pool": "true_damage_packet",
+            "source_pointers": [
+              "effect.active",
+              "effect.true_damage_target_max_health_ratio"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:seeker-s-armguard",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:seeker-s-armguard",
+            "pool": "armor",
+            "source_pointers": [
+              "stats.armor"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:serrated-dirk",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:serrated-dirk",
+            "pool": "flat_armor_pen",
+            "source_pointers": [
+              "stats.armor_penetration_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:sheen",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:sheen",
+            "pool": "basic_ability_cast_trigger",
+            "source_pointers": [
+              "effect.cooldown_seconds",
+              "effect.trigger",
+              "effect.window_seconds"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:shurelya-s-battlesong",
+            "pool": "ability_haste_stat",
+            "source_pointers": [
+              "stats.ability_haste"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:shurelya-s-battlesong",
+            "pool": "ally_movement_effect",
+            "source_pointers": [
+              "effect.active",
+              "effect.duration_seconds",
+              "effect.move_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:shurelya-s-battlesong",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:shurelya-s-battlesong",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:spectre-s-cowl",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:spectre-s-cowl",
+            "pool": "magic_resistance",
+            "source_pointers": [
+              "stats.magic_resistance"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:spellslinger-s-shoes",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:spellslinger-s-shoes",
+            "pool": "flat_magic_pen",
+            "source_pointers": [
+              "stats.magic_penetration_flat"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:spellslinger-s-shoes",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_flat"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:spellslinger-s-shoes",
+            "pool": "percent_magic_pen",
+            "source_pointers": [
+              "stats.magic_penetration_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "pool": "attack_speed",
+            "source_pointers": [
+              "stats.attack_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "pool": "personal_movement_effect",
+            "source_pointers": [
+              "effect.passive_duration_seconds",
+              "effect.passive_move_speed_flat",
+              "effect.passive_trigger"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:stridebreaker",
+            "pool": "slow_delivery",
+            "source_pointers": [
+              "effect.active",
+              "effect.slow_fraction",
+              "effect.slow_seconds"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:vampiric-scepter",
+            "pool": "ad_stat",
+            "source_pointers": [
+              "stats.attack_damage"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:vampiric-scepter",
+            "pool": "lifesteal",
+            "source_pointers": [
+              "stats.lifesteal_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:verdant-barrier",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:verdant-barrier",
+            "pool": "magic_resistance",
+            "source_pointers": [
+              "stats.magic_resistance"
+            ],
+            "prior_effective_member": false,
+            "disposition": "owner_documentary_candidate_addition",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:verdant-barrier",
+            "pool": "spell_denial",
+            "source_pointers": [
+              "effect.cooldown_seconds",
+              "effect.spell_shield"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:void-amethyst",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:void-amethyst",
+            "pool": "percent_magic_pen",
+            "source_pointers": [
+              "stats.magic_penetration_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:warden-s-mail",
+            "pool": "armor",
+            "source_pointers": [
+              "stats.armor"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:warden-s-mail",
+            "pool": "attack_speed_slow",
+            "source_pointers": [
+              "effect.attacker_attack_speed_reduction_fraction",
+              "effect.duration_seconds",
+              "effect.trigger"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:winged-moonplate",
+            "pool": "health_stat",
+            "source_pointers": [
+              "stats.max_health"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:winged-moonplate",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:zeal",
+            "pool": "attack_speed",
+            "source_pointers": [
+              "stats.attack_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:zeal",
+            "pool": "crit_chance",
+            "source_pointers": [
+              "stats.critical_strike_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:zeal",
+            "pool": "movement_stat",
+            "source_pointers": [
+              "stats.move_speed_fraction"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:zhonya-s-hourglass",
+            "pool": "ap_stat",
+            "source_pointers": [
+              "stats.ability_power"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          },
+          {
+            "entity_id": "item:zhonya-s-hourglass",
+            "pool": "armor",
+            "source_pointers": [
+              "stats.armor"
+            ],
+            "prior_effective_member": true,
+            "disposition": "owner_field_supports_existing_route",
+            "current_admission": false
+          }
+        ],
+        "family_routes": {
+          "item_item": [
+            {
+              "pointer": "/root_rule_expansion/families/0",
+              "family_id": "flat_pen_armor",
+              "pools": [
+                "flat_armor_pen",
+                "armor"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/1",
+              "family_id": "percent_pen_armor",
+              "pools": [
+                "percent_armor_pen",
+                "armor"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/2",
+              "family_id": "armor_shred_target",
+              "pools": [
+                "armor"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/3",
+              "family_id": "personal_armor_pen_mix",
+              "pools": [
+                "percent_armor_pen",
+                "flat_armor_pen"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/4",
+              "family_id": "same_owner_armor_shred_pen",
+              "pools": [
+                "percent_armor_pen"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/5",
+              "family_id": "ally_armor_shred_pen",
+              "pools": [
+                "percent_armor_pen"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/6",
+              "family_id": "ally_armor_shred_flat",
+              "pools": [
+                "flat_armor_pen"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/7",
+              "family_id": "flat_pen_mr",
+              "pools": [
+                "flat_magic_pen",
+                "magic_resistance"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/8",
+              "family_id": "percent_pen_mr",
+              "pools": [
+                "percent_magic_pen",
+                "magic_resistance"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/9",
+              "family_id": "mr_shred_target",
+              "pools": [
+                "magic_resistance"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/10",
+              "family_id": "personal_mr_pen_mix",
+              "pools": [
+                "percent_magic_pen",
+                "flat_magic_pen"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/11",
+              "family_id": "same_owner_mr_shred_pen",
+              "pools": [
+                "percent_magic_pen"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/12",
+              "family_id": "ally_mr_shred_pen",
+              "pools": [
+                "percent_magic_pen"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/13",
+              "family_id": "ally_mr_shred_flat",
+              "pools": [
+                "flat_magic_pen"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/14",
+              "family_id": "attack_speed_stats_effect",
+              "pools": [
+                "attack_speed"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/15",
+              "family_id": "attack_speed_stats_slow",
+              "pools": [
+                "attack_speed",
+                "attack_speed_slow"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/16",
+              "family_id": "attack_speed_effect_slow",
+              "pools": [
+                "attack_speed_slow"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/17",
+              "family_id": "crit_chance_multiplier",
+              "pools": [
+                "crit_chance"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/18",
+              "family_id": "crit_chance_special",
+              "pools": [
+                "crit_chance"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/19",
+              "family_id": "crit_chance_defense",
+              "pools": [
+                "crit_chance"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/21",
+              "family_id": "crit_attack_defense",
+              "pools": [
+                "crit_chance",
+                "basic_attack_defense"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/22",
+              "family_id": "as_on_hit",
+              "pools": [
+                "attack_speed",
+                "on_hit"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/23",
+              "family_id": "as_extra_onhit",
+              "pools": [
+                "attack_speed"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/24",
+              "family_id": "lifesteal_on_hit",
+              "pools": [
+                "lifesteal",
+                "on_hit"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/25",
+              "family_id": "lifesteal_extra_on_hit",
+              "pools": [
+                "lifesteal"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/26",
+              "family_id": "wounds_lifesteal",
+              "pools": [
+                "wounds",
+                "lifesteal"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/27",
+              "family_id": "power_self_shield",
+              "pools": [
+                "heal_shield_power",
+                "self_shield"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/28",
+              "family_id": "power_other_ally_trigger",
+              "pools": [
+                "heal_shield_power"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/29",
+              "family_id": "ally_heal_protection_chain",
+              "pools": [
+                "ally_protection"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/30",
+              "family_id": "distinct_ally_protection_chain",
+              "pools": [
+                "ally_protection"
+              ]
+            },
+            {
+              "pointer": "/root_rule_expansion/families/31",
+              "family_id": "true_damage_modifier",
+              "pools": [
+                "true_damage_packet"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/0",
+              "family_id": "mana_max_mana_to_ad",
+              "pools": [
+                "mana_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/1",
+              "family_id": "mana_max_mana_to_damage",
+              "pools": [
+                "mana_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/2",
+              "family_id": "mana_max_mana_to_ap",
+              "pools": [
+                "mana_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/3",
+              "family_id": "mana_max_mana_to_shield",
+              "pools": [
+                "mana_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/4",
+              "family_id": "mana_max_mana_to_ally_heal",
+              "pools": [
+                "mana_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/5",
+              "family_id": "mana_max_mana_to_heal_shield_power",
+              "pools": [
+                "mana_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/6",
+              "family_id": "ap_to_amplification",
+              "pools": [
+                "ap_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/7",
+              "family_id": "ap_to_damage_term",
+              "pools": [
+                "ap_stat",
+                "ap_damage_coeff"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/8",
+              "family_id": "ap_to_heal_term",
+              "pools": [
+                "ap_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/9",
+              "family_id": "amplified_ap_damage",
+              "pools": [
+                "ap_damage_coeff"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/12",
+              "family_id": "mana_ap_damage",
+              "pools": [
+                "ap_damage_coeff"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/13",
+              "family_id": "mana_ad_damage",
+              "pools": [
+                "bonus_ad_damage_coeff"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/15",
+              "family_id": "ad_bonus_damage",
+              "pools": [
+                "ad_stat",
+                "bonus_ad_damage_coeff"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/16",
+              "family_id": "ad_bonus_defense",
+              "pools": [
+                "ad_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/17",
+              "family_id": "ad_total_damage",
+              "pools": [
+                "ad_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/18",
+              "family_id": "ad_total_heal",
+              "pools": [
+                "ad_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/19",
+              "family_id": "health_health_shield_max",
+              "pools": [
+                "health_stat",
+                "health_shield_max"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/20",
+              "family_id": "health_health_shield_bonus",
+              "pools": [
+                "health_stat",
+                "health_shield_bonus"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/21",
+              "family_id": "health_health_damage_bonus",
+              "pools": [
+                "health_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/22",
+              "family_id": "health_health_damage_own_max",
+              "pools": [
+                "health_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/23",
+              "family_id": "health_health_heal_own_max",
+              "pools": [
+                "health_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/24",
+              "family_id": "enemy_health_damage_target_max",
+              "pools": [
+                "health_stat",
+                "health_damage_target_max"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/25",
+              "family_id": "enemy_health_damage_target_current",
+              "pools": [
+                "health_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/26",
+              "family_id": "enemy_health_damage_target_bonus",
+              "pools": [
+                "health_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/27",
+              "family_id": "staff_ally_ap_damage_coeff",
+              "pools": [
+                "ap_damage_coeff"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/28",
+              "family_id": "staff_self_ap_damage_coeff",
+              "pools": [
+                "ap_damage_coeff"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/33",
+              "family_id": "censer_ally_attack_speed",
+              "pools": [
+                "attack_speed"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/34",
+              "family_id": "censer_self_attack_speed",
+              "pools": [
+                "attack_speed"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/37",
+              "family_id": "censer_ally_lifesteal",
+              "pools": [
+                "lifesteal"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/38",
+              "family_id": "censer_self_lifesteal",
+              "pools": [
+                "lifesteal"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/41",
+              "family_id": "combat_amp_overlap",
+              "pools": [
+                "personal_combat_amp"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/42",
+              "family_id": "combat_amp_onhit",
+              "pools": [
+                "personal_combat_amp"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/43",
+              "family_id": "haste_ultimate_haste",
+              "pools": [
+                "ability_haste_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/45",
+              "family_id": "haste_basic_haste",
+              "pools": [
+                "ability_haste_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/47",
+              "family_id": "haste_cc_haste",
+              "pools": [
+                "ability_haste_stat"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/49",
+              "family_id": "mortal_lifesteal",
+              "pools": [
+                "lifesteal"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/50",
+              "family_id": "mortal_omnivamp",
+              "pools": [
+                "omnivamp"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/51",
+              "family_id": "wounds_omnivamp",
+              "pools": [
+                "wounds",
+                "omnivamp"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/52",
+              "family_id": "serpent_health_shield_max",
+              "pools": [
+                "health_shield_max"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/53",
+              "family_id": "serpent_health_shield_bonus",
+              "pools": [
+                "health_shield_bonus"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/55",
+              "family_id": "serpent_self_shield",
+              "pools": [
+                "self_shield"
+              ]
+            },
+            {
+              "pointer": "/scaling_context_expansion/families/56",
+              "family_id": "serpent_ally_protection",
+              "pools": [
+                "ally_protection"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/0",
+              "family_id": "as_attack_counter",
+              "pools": [
+                "attack_speed"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/7",
+              "family_id": "as_event_cd",
+              "pools": [
+                "attack_speed",
+                "attack_cd_recovery"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/8",
+              "family_id": "as_buff_event_cd",
+              "pools": [
+                "attack_cd_recovery"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/9",
+              "family_id": "ally_as_event_cd",
+              "pools": [
+                "attack_cd_recovery"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/10",
+              "family_id": "crit_event_cd",
+              "pools": [
+                "crit_chance",
+                "attack_cd_recovery"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/11",
+              "family_id": "haste_recovery",
+              "pools": [
+                "ability_haste_stat",
+                "attack_cd_recovery"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/12",
+              "family_id": "recovery_ability_event",
+              "pools": [
+                "attack_cd_recovery",
+                "basic_ability_cast_trigger"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/13",
+              "family_id": "energized_attack_speed",
+              "pools": [
+                "attack_speed"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/14",
+              "family_id": "energized_movement_stat",
+              "pools": [
+                "movement_stat"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/15",
+              "family_id": "energized_movement_effect",
+              "pools": [
+                "personal_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/16",
+              "family_id": "energized_ally_speed",
+              "pools": [
+                "ally_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/20",
+              "family_id": "secondary_onhit",
+              "pools": [
+                "on_hit"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/21",
+              "family_id": "secondary_takedown",
+              "pools": [
+                "takedown_effect"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/23",
+              "family_id": "takedown_overlap",
+              "pools": [
+                "takedown_effect",
+                "takedown_effect"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/24",
+              "family_id": "takedown_allies",
+              "pools": [
+                "takedown_effect",
+                "takedown_effect"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/25",
+              "family_id": "death_branch_credit",
+              "pools": [
+                "takedown_effect"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/26",
+              "family_id": "takedown_ally_chain",
+              "pools": [
+                "takedown_effect"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/27",
+              "family_id": "ramp_periodic",
+              "pools": [
+                "combat_ramp",
+                "periodic_enemy_damage"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/28",
+              "family_id": "ramp_resistance",
+              "pools": [
+                "armor"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/29",
+              "family_id": "ramp_mr",
+              "pools": [
+                "magic_resistance"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/30",
+              "family_id": "enemy_periodic_ramp",
+              "pools": [
+                "periodic_enemy_damage",
+                "combat_ramp"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/31",
+              "family_id": "periodic_heal_wounds",
+              "pools": [
+                "wounds"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/33",
+              "family_id": "periodic_heal_power",
+              "pools": [
+                "heal_shield_power"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/34",
+              "family_id": "periodic_combat_exit",
+              "pools": [
+                "periodic_enemy_damage"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/35",
+              "family_id": "combat_ramp_exit",
+              "pools": [
+                "combat_ramp"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/36",
+              "family_id": "movement_stat_buff",
+              "pools": [
+                "movement_stat",
+                "personal_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/37",
+              "family_id": "movement_ally_stat",
+              "pools": [
+                "ally_movement_effect",
+                "movement_stat"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/38",
+              "family_id": "movement_ally_personal",
+              "pools": [
+                "ally_movement_effect",
+                "personal_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/39",
+              "family_id": "slow_vs_movement_stat",
+              "pools": [
+                "slow_delivery",
+                "movement_stat"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/40",
+              "family_id": "slow_vs_movement_buff",
+              "pools": [
+                "slow_delivery",
+                "personal_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/41",
+              "family_id": "slow_vs_resistance",
+              "pools": [
+                "slow_delivery",
+                "slow_resistance"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/42",
+              "family_id": "slow_vs_tenacity",
+              "pools": [
+                "slow_delivery",
+                "tenacity_stat"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/43",
+              "family_id": "slow_vs_self_cleanse",
+              "pools": [
+                "slow_delivery",
+                "self_cleanse"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/44",
+              "family_id": "slow_vs_ally_cleanse",
+              "pools": [
+                "slow_delivery",
+                "ally_cleanse"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/45",
+              "family_id": "slow_cc_mark",
+              "pools": [
+                "slow_delivery"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/46",
+              "family_id": "slow_immobilize_boundary",
+              "pools": [
+                "slow_delivery"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/47",
+              "family_id": "spell_denial_cc",
+              "pools": [
+                "spell_denial",
+                "slow_delivery"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/49",
+              "family_id": "mana_charge_spend_heal",
+              "pools": [
+                "mana_spend_heal"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/50",
+              "family_id": "mana_charge_ability",
+              "pools": [
+                "basic_ability_cast_trigger"
+              ]
+            },
+            {
+              "pointer": "/temporal_event_expansion/families/51",
+              "family_id": "mana_charge_attack",
+              "pools": [
+                "attack_speed"
+              ]
+            }
+          ],
+          "item_rune": [
+            {
+              "pointer": "/role_expansion/families/1",
+              "family_id": "as_input",
+              "pools": [
+                "attack_speed"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/3",
+              "family_id": "as_slow",
+              "pools": [
+                "attack_speed_slow"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/4",
+              "family_id": "critical_eligibility",
+              "pools": [
+                "crit_chance"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/5",
+              "family_id": "rune_attack_damage_vamp",
+              "pools": [
+                "lifesteal",
+                "omnivamp"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/6",
+              "family_id": "rune_nonattack_damage_vamp",
+              "pools": [
+                "omnivamp"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/7",
+              "family_id": "damage_amp",
+              "pools": [
+                "personal_combat_amp"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/8",
+              "family_id": "magic_packet_defense",
+              "pools": [
+                "magic_resistance",
+                "flat_magic_pen",
+                "percent_magic_pen"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/9",
+              "family_id": "rune_packet_defense",
+              "pools": [
+                "basic_attack_defense",
+                "self_shield",
+                "spell_denial"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/10",
+              "family_id": "adaptive_to_item",
+              "pools": [
+                "ap_damage_coeff",
+                "bonus_ad_damage_coeff"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/11",
+              "family_id": "item_ad_ap_to_rune",
+              "pools": [
+                "ap_stat",
+                "ad_stat"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/12",
+              "family_id": "max_health_to_rune",
+              "pools": [
+                "health_stat"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/13",
+              "family_id": "rune_health_to_item",
+              "pools": [
+                "health_shield_bonus",
+                "health_shield_max"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/14",
+              "family_id": "enemy_hp_threshold",
+              "pools": [
+                "health_stat",
+                "health_damage_target_max"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/15",
+              "family_id": "self_threshold",
+              "pools": [
+                "self_shield",
+                "health_stat"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/17",
+              "family_id": "mana_triggers",
+              "pools": [
+                "mana_spend_heal"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/18",
+              "family_id": "heal_amplification",
+              "pools": [
+                "heal_shield_power",
+                "lifesteal",
+                "omnivamp"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/19",
+              "family_id": "rune_heal_power",
+              "pools": [
+                "heal_shield_power"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/20",
+              "family_id": "heal_suppression",
+              "pools": [
+                "wounds"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/23",
+              "family_id": "ally_recipient",
+              "pools": [
+                "ally_protection"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/24",
+              "family_id": "resistance_input",
+              "pools": [
+                "armor",
+                "magic_resistance"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/25",
+              "family_id": "resistance_damage",
+              "pools": [
+                "flat_armor_pen",
+                "percent_armor_pen",
+                "flat_magic_pen",
+                "percent_magic_pen"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/26",
+              "family_id": "cc_source",
+              "pools": [
+                "slow_delivery"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/27",
+              "family_id": "cc_recipient",
+              "pools": [
+                "slow_delivery",
+                "self_cleanse",
+                "ally_cleanse",
+                "spell_denial",
+                "tenacity_stat",
+                "slow_resistance"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/28",
+              "family_id": "mobility",
+              "pools": [
+                "movement_stat",
+                "personal_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/29",
+              "family_id": "relocation",
+              "pools": [
+                "personal_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/30",
+              "family_id": "ability_haste",
+              "pools": [
+                "ability_haste_stat"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/31",
+              "family_id": "refund_events",
+              "pools": [
+                "attack_cd_recovery",
+                "basic_ability_cast_trigger",
+                "takedown_effect"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/32",
+              "family_id": "takedown",
+              "pools": [
+                "takedown_effect"
+              ]
+            },
+            {
+              "pointer": "/role_expansion/families/33",
+              "family_id": "combat_clock",
+              "pools": [
+                "combat_ramp",
+                "periodic_enemy_damage"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/0",
+              "family_id": "owner_magic_pen",
+              "pools": [
+                "flat_magic_pen",
+                "percent_magic_pen"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/2",
+              "family_id": "owner_physical_pen",
+              "pools": [
+                "flat_armor_pen",
+                "percent_armor_pen"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/3",
+              "family_id": "target_physical_defense",
+              "pools": [
+                "armor"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/5",
+              "family_id": "receiver_tenacity",
+              "pools": [
+                "tenacity_stat",
+                "slow_resistance"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/6",
+              "family_id": "receiver_cleanse",
+              "pools": [
+                "self_cleanse"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/7",
+              "family_id": "ally_cleanse",
+              "pools": [
+                "ally_cleanse"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/10",
+              "family_id": "health_scaling_attack",
+              "pools": [
+                "health_damage_target_max"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/11",
+              "family_id": "rune_damage_to_combat_items",
+              "pools": [
+                "periodic_enemy_damage",
+                "combat_ramp"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/13",
+              "family_id": "damage_to_wounds",
+              "pools": [
+                "wounds"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/14",
+              "family_id": "rune_amp_item_damage",
+              "pools": [
+                "on_hit",
+                "true_damage_packet",
+                "periodic_enemy_damage",
+                "health_damage_target_max"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/17",
+              "family_id": "recipient_health_sustain",
+              "pools": [
+                "ally_protection"
+              ]
+            },
+            {
+              "pointer": "/residual_routing_review/additional_families/18",
+              "family_id": "move_buff_recipient",
+              "pools": [
+                "ally_movement_effect"
+              ]
+            }
+          ],
+          "item_spell": [
+            {
+              "pointer": "/families/2",
+              "family_id": "smite_raw_stat",
+              "pools": [
+                "ad_stat",
+                "ap_stat",
+                "armor",
+                "magic_resistance",
+                "health_stat"
+              ]
+            },
+            {
+              "pointer": "/families/5",
+              "family_id": "smite_damage_proc",
+              "pools": [
+                "periodic_enemy_damage",
+                "on_hit",
+                "combat_ramp",
+                "personal_combat_amp",
+                "lifesteal",
+                "omnivamp",
+                "wounds"
+              ]
+            },
+            {
+              "pointer": "/families/6",
+              "family_id": "smite_kill_economy",
+              "pools": [
+                "takedown_effect"
+              ]
+            },
+            {
+              "pointer": "/families/7",
+              "family_id": "smite_jungle_speed",
+              "pools": [
+                "movement_stat",
+                "personal_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/families/8",
+              "family_id": "smite_speed_recipient",
+              "pools": [
+                "ally_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/families/9",
+              "family_id": "smite_sustain",
+              "pools": [
+                "heal_shield_power",
+                "omnivamp"
+              ]
+            },
+            {
+              "pointer": "/families/10",
+              "family_id": "heal_shield_caster",
+              "pools": [
+                "heal_shield_power"
+              ]
+            },
+            {
+              "pointer": "/families/12",
+              "family_id": "heal_received",
+              "pools": [
+                "ally_protection"
+              ]
+            },
+            {
+              "pointer": "/families/13",
+              "family_id": "personal_shield",
+              "pools": [
+                "self_shield",
+                "health_shield_bonus",
+                "health_shield_max"
+              ]
+            },
+            {
+              "pointer": "/families/15",
+              "family_id": "heal_wounds",
+              "pools": [
+                "wounds"
+              ]
+            },
+            {
+              "pointer": "/families/16",
+              "family_id": "ignite_wounds_owner",
+              "pools": [
+                "wounds"
+              ]
+            },
+            {
+              "pointer": "/families/17",
+              "family_id": "ignite_wounds_ally",
+              "pools": [
+                "wounds"
+              ]
+            },
+            {
+              "pointer": "/families/18",
+              "family_id": "ignite_sustain",
+              "pools": [
+                "lifesteal",
+                "omnivamp",
+                "heal_shield_power"
+              ]
+            },
+            {
+              "pointer": "/families/19",
+              "family_id": "ignite_absorb",
+              "pools": [
+                "self_shield",
+                "health_shield_bonus",
+                "health_shield_max",
+                "spell_denial"
+              ]
+            },
+            {
+              "pointer": "/families/20",
+              "family_id": "spell_damage_amp",
+              "pools": [
+                "personal_combat_amp"
+              ]
+            },
+            {
+              "pointer": "/families/21",
+              "family_id": "exhaust_outgoing",
+              "pools": [
+                "personal_combat_amp",
+                "true_damage_packet",
+                "periodic_enemy_damage",
+                "on_hit"
+              ]
+            },
+            {
+              "pointer": "/families/22",
+              "family_id": "defense_packet",
+              "pools": [
+                "armor",
+                "magic_resistance",
+                "basic_attack_defense"
+              ]
+            },
+            {
+              "pointer": "/families/23",
+              "family_id": "cleanse_self",
+              "pools": [
+                "self_cleanse",
+                "tenacity_stat",
+                "slow_resistance"
+              ]
+            },
+            {
+              "pointer": "/families/24",
+              "family_id": "cleanse_ally",
+              "pools": [
+                "ally_cleanse"
+              ]
+            },
+            {
+              "pointer": "/families/25",
+              "family_id": "cleanse_enemy_cc",
+              "pools": [
+                "slow_delivery"
+              ]
+            },
+            {
+              "pointer": "/families/26",
+              "family_id": "exhaust_receiver",
+              "pools": [
+                "tenacity_stat",
+                "slow_resistance",
+                "self_cleanse",
+                "spell_denial"
+              ]
+            },
+            {
+              "pointer": "/families/28",
+              "family_id": "move_owner",
+              "pools": [
+                "movement_stat",
+                "personal_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/families/29",
+              "family_id": "move_ally",
+              "pools": [
+                "ally_movement_effect"
+              ]
+            },
+            {
+              "pointer": "/families/30",
+              "family_id": "move_enemy",
+              "pools": [
+                "slow_delivery",
+                "slow_resistance",
+                "tenacity_stat"
+              ]
+            },
+            {
+              "pointer": "/families/32",
+              "family_id": "spell_ability_boundary",
+              "pools": [
+                "basic_ability_cast_trigger",
+                "mana_spend_heal",
+                "attack_cd_recovery"
+              ]
+            },
+            {
+              "pointer": "/families/33",
+              "family_id": "spell_kill_credit",
+              "pools": [
+                "takedown_effect"
+              ]
+            }
+          ]
+        },
+        "stat_types_without_existing_mapped_pool": [
+          "mana_regeneration_bonus_fraction"
+        ],
+        "semantic_guards": [
+          "Fixed 5 HP heal is not lifesteal or generic damage-on-hit. Do not use it to add lifesteal membership.",
+          "Goredrinker damage base AD and unspecified heal AD are not total-AD damage; retain source conflict. Sheen base AD distinct. Do not reinterpret Stridebreaker tooltip AD as known total AD.",
+          "Summoner spell reduction, ability haste, active cooldown and attack-based refund clocks distinct; no new general haste membership from summoner-only effects.",
+          "Immortal Treads healing effectiveness is not heal/shield power. Typed shields remain typed. Locket repeat modifier affects new qualifying grant only.",
+          "Fated Ashes periodic routing does not establish tick cadence or monster increment. Minion-only true damage from mana boots does not imply champion damage eligibility.",
+          "Lost Chapter level-up recovery and Catalyst damage-to-mana are not refund of a cast; no broad mana-refund membership added.",
+          "Redemption is delayed manual active, not historical periodic heal; previous exclusion preserved. Omitted HP on Oblivion Orb not treated as zero.",
+          "Stasis is not spell denial, no spell shield membership for Seeker/Zhonya. Mejai is outside the historical strict catalog."
+        ],
+        "metrics": {
+          "owner_pool_routes": 193,
+          "affected_pools": 44,
+          "by_disposition": {
+            "owner_field_supports_existing_route": 169,
+            "owner_documentary_candidate_addition": 21,
+            "outside_historical_catalog_candidate_only": 3
+          },
+          "family_route_counts": {
+            "item_item": 113,
+            "item_rune": 41,
+            "item_spell": 26
+          }
+        },
+        "current_admissions": 0,
+        "runtime_activation_allowed": false,
+        "release_admitted": false
+      }
     }
   }
 }

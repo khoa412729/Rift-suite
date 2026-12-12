@@ -2284,7 +2284,47 @@
             "No new client/empirical evidence; patch and mode not directly shown."
           ],
           "runtime_activation_allowed": false,
-          "release_admitted": false
+          "release_admitted": false,
+          "family_overlay": {
+            "baseline": "763d8ed526fd2e7602687ba844c66cba431c2ae8",
+            "metrics": {
+              "owner_pool_routes": 193,
+              "affected_pools": 44,
+              "by_disposition": {
+                "owner_field_supports_existing_route": 169,
+                "owner_documentary_candidate_addition": 21,
+                "outside_historical_catalog_candidate_only": 3
+              },
+              "family_route_counts": {
+                "item_item": 113,
+                "item_rune": 41,
+                "item_spell": 26
+              }
+            },
+            "state": "bounded_documentary_candidate",
+            "runtime_activation_allowed": false,
+            "release_admitted": false
+          },
+          "prior_native_ci": {
+            "commit": "763d8ed526fd2e7602687ba844c66cba431c2ae8",
+            "core": {
+              "id": 48913126098,
+              "conclusion": "success"
+            },
+            "yi_lab": {
+              "id": 48913126027,
+              "conclusion": "success"
+            },
+            "laboratory": {
+              "id": 48913126020,
+              "conclusion": "success"
+            },
+            "strategy": {
+              "id": 48913126111,
+              "status": "in_progress",
+              "conclusion": null
+            }
+          }
         }
       }
     },
