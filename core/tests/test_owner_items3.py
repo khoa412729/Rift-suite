@@ -599,3 +599,17 @@ class OwnerItems3Tests(unittest.TestCase):
         # Count group identities, not the sum of receipt-local incidences.
         self.assertEqual(sum(n for n, _ in counts.values()), 225)
         self.assertEqual(sum(n for _, n in counts.values()), 169)
+
+    def test_void_staff_owner_confirmed_stat_only(self):
+        p=owner_items3_documentary(self.intake,self.records,self.receipt)
+        row=item_row(p,"item:void-staff")
+        self.assertFalse(row["documentary_passive_present"])
+        self.assertFalse(row["owner_passive_confirmation"]["passive_present"])
+        self.assertTrue(row["effect"]["absence_not_inferred"])  # original image alone
+        self.assertEqual(row["conditional_rules"],[])
+        self.assertIsNone(row["canonical_value"])
+        bad=deepcopy(self.intake)
+        o=next(x for x in bad["observations"] if x["identity_candidate"]["entity_id"]=="item:void-staff")
+        o["owner_passive_confirmation"]["current_admission"]=True
+        with self.assertRaises(ValueError):
+            owner_items3_documentary(bad,self.records,self.receipt)

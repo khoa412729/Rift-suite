@@ -2399,9 +2399,9 @@
           "verified_gameplay": 0
         },
         "remaining": [
-          "94 bounded references including isolated arithmetic, state and endpoint cases; Void Staff metadata-only, no passive absence inferred.",
-          "Source-limited exact order, eligibility and runtime consumption remain distinct.",
-          "Candidate CI pending."
+          "94 bounded reference identities plus Void Staff explicitly owner-confirmed no passive; not a formula gap.",
+          "47 former unlinked effect fields checked by exact documentary boundaries, two ambiguous bases held as source limits.",
+          "No actual global event order or runtime admission; candidate CI pending."
         ],
         "runtime_activation_allowed": false,
         "release_admitted": false,
@@ -2511,17 +2511,17 @@
           "probe_policy": "Synthetic input fixtures in existing conditional rules; derive exact parameter reads per class variant, no persisted coefficient or field duplication."
         },
         "prior_native_ci": {
-          "commit": "50fc039e3158c10ebbaaf534996c3caef65bc2c3",
+          "commit": "3ac36f27b56aa8cbfd12a6c8d72f078065edb19b",
           "verified_at_readback": true,
-          "core": 48931071457,
-          "yi_lab": 48931071440,
-          "laboratory": 48931071542,
-          "strategy": 48931071465
+          "core": 48932542238,
+          "yi_lab": 48932542295,
+          "laboratory": 48932542240,
+          "strategy": 48932542250
         }
       },
       "unified_item_qa": {
-        "baseline": "50fc039e3158c10ebbaaf534996c3caef65bc2c3",
-        "state": "residual_semantic_regression_candidate_pending_ci",
+        "baseline": "3ac36f27b56aa8cbfd12a6c8d72f078065edb19b",
+        "state": "exact_field_residual_closure_candidate_pending_ci",
         "scope": "All three owner receipts as one 177-identity documentary catalog; not shop legality.",
         "helper": "tools/owner_item_field_qa.py#unified_catalog",
         "duplicate_review": "tools/owner_item_field_qa.py#cross_receipt_duplicate_review",
@@ -2538,8 +2538,8 @@
           "receipt_local_fields": 1525
         },
         "remaining": [
-          "Validate corrected zero-bucket assertion and expanded Items 2 exact trigger/recipient clauses; derive residual pointers.",
-          "Review remaining source limits and exact event/order/predicate references across three receipts; no runtime or gameplay claim."
+          "Verify all three exact unlinked queues empty in native CI; inspect remaining linked/source-limit/acquisition/metadata fields separately.",
+          "Recheck all shared multi-component exception and temporal chains; preserve unresolved ordering and actual consumption gates."
         ],
         "runtime_activation_allowed": false,
         "release_admitted": false,
@@ -2550,12 +2550,12 @@
           "third": "Keep isolated formula reads separate from static trace and source limitations."
         },
         "prior_native_ci": {
-          "commit": "50fc039e3158c10ebbaaf534996c3caef65bc2c3",
+          "commit": "3ac36f27b56aa8cbfd12a6c8d72f078065edb19b",
           "verified_at_readback": true,
-          "core": 48931071457,
-          "yi_lab": 48931071440,
-          "laboratory": 48931071542,
-          "strategy": 48931071465
+          "core": 48932542238,
+          "yi_lab": 48932542295,
+          "laboratory": 48932542240,
+          "strategy": 48932542250
         },
         "prior_failed_native_ci": {
           "commit": "1e1b8cdaf81f8bf4f7de299e40f1e6c508786370",

@@ -333,6 +333,7 @@ def items2_boundary_checks(intake):
     probe.assertEqual(e["cooldown_seconds"],30)
     e = effect("fated-ashes")
     probe.assertEqual(e["duration_seconds"],3)
+    probe.assertAlmostEqual(100*(1-effect("armored-advance")["champion_basic_attack_damage_reduction_fraction"]),90)
     # Exact trigger and recipient clauses are documentary checks, not a dispatcher.
     # In particular, do not treat every damage event, attack or ally as eligible.
     for name,pointer,expected in (
@@ -461,10 +462,98 @@ def first_boundary_checks(projection):
     eq("relic-shield","ward_bonus_damage",1)
     for n in ("bulwark-of-the-mountain","black-mist-scythe"):
         eq(n,"ward_reveal_sources",["sweeper","control ward","scryer bloom"])
+        eq(n,"ward_bonus_damage_target","revealed enemy green ward")
     n = "blade-of-the-ruined-king"
     for raw,expected in (("effect.trigger_hits",3),("effect.duration",1.5),("effect.cooldown",30)):
         eq(n,raw,expected)
     probe.assertAlmostEqual(read(n,"effect.slow"),.3)
+    return {"routes":set(probe.reads),"checks":probe.checks}
+
+
+
+# Explicitly unresolved basis fields previously routed as generic entity rules.
+# Do not count them as a successful formula or eligibility read.
+THIRD_RESIDUAL_SOURCE_LIMITS = {
+    ("item:duskblade-of-draktharr","effect.range_scaling_basis"),
+    ("item:mantle-of-the-twelfth-hour","effect.heal_hp_basis"),
+}
+
+def third_boundary_checks(intake):
+    """Exact source clauses and numeric boundaries, not a runtime dispatcher."""
+    probe = _BoundaryChecks()
+    obs = {o["identity_candidate"]["entity_id"]:o for o in intake["observations"]}
+    def e(name):
+        eid = "item:"+name
+        return _FieldReader(obs[eid],eid,"",probe.reads)["effect"]
+    for name,key,expected in (
+        ("manamune", "trigger", "attack or spend mana"),
+        ("experimental-hexplate", "trigger", "cast ultimate"),
+        ("black-cleaver", "move_speed_on_physical_damage_flat", 20),
+        ("black-cleaver", "move_speed_toward_5_stack_champion_flat", 40),
+        ("black-cleaver", "ranged_move_speed_multiplier", 0.5),
+        ("blade-of-the-ruined-king", "slow_trigger", "three basic attack or ability hits on enemy champion"),
+        ("serylda-s-grudge", "trigger", "damaging active ability or empowered attack"),
+        ("hullbreaker", "trigger", "every fourth attack on champions and large monsters; structure clause also shown"),
+        ("hullbreaker", "nearby_allied_siege_super_minion_armor_range", [20,130]),
+        ("hullbreaker", "nearby_allied_siege_super_minion_mr_range", [10,120]),
+        ("hullbreaker", "ranged_owner_minion_resist_bonus_fraction", 0.25),
+        ("guardian-angel", "trigger", "lethal damage"),
+        ("trinity-force", "move_speed_stacks", False),
+        ("youmuu-s-ghostblade", "trigger", "3s after leaving combat with champions"),
+        ("duskblade-of-draktharr", "trigger", "first attack on enemy champion"),
+        ("fiendhunter-bolts", "trigger", "cast ultimate"),
+        ("runaan-s-hurricane", "trigger", "basic attack"),
+        ("hexoptics-c44", "range_bonus_trigger", "champion damaged by owner within previous 3s dies"),
+        ("yun-tal-wildarrows", "flurry_trigger", "attack enemy champion"),
+        ("imperial-mandate", "trigger", "crowd control enemy champion"),
+        ("rylai-s-crystal-scepter", "trigger", "damaging abilities and empowered attacks"),
+        ("horizon-focus", "trigger", "ability damage to enemy champion from 600 range"),
+        ("malignance", "radius_scales_with_damage", True),
+        ("cryptbloom", "trigger", "enemy champion dies within 3s of owner's damage"),
+        ("seraph-s-embrace", "trigger", "damage drops health below 35%"),
+        ("cosmic-drive", "trigger", "magic or true damage to champion"),
+        ("infinity-orb", "trigger", "abilities and empowered attacks against enemy below 40% HP"),
+        ("yordle-trap", "trigger", "slow or immobilize enemy champion"),
+        ("yordle-trap", "bonus_gold_trigger", "owner or ally kills champion while empowered"),
+        ("knight-s-vow", "trigger", "designated worthy ally nearby"),
+        ("knight-s-vow", "designation", "choose ally on purchase or repurchase"),
+        ("mantle-of-the-twelfth-hour", "trigger", "damage drops health below 30%"),
+        ("winter-s-approach", "trigger", "attack, spend mana, or receive damage from champion, structure or epic monster"),
+        ("fimbulwinter", "trigger", "impair enemy champion movement"),
+        ("fimbulwinter", "shield_duration_s", 3),
+        ("fimbulwinter", "cooldown_s", 8),
+        ("radiant-virtue", "trigger", "cast ultimate"),
+        ("radiant-virtue", "heal_target", "owner and allied champions within 1200"),
+        ("dawnshroud", "trigger", "immobilize a champion or be immobilized within 400 units near enemy champion"),
+        ("hollow-radiance", "trigger", "in combat"),
+        ("hollow-radiance", "kill_trigger", "kill neutral monster or enemy"),
+        ("dead-man-s-plate", "charge_trigger", "movement"),
+        ("dead-man-s-plate", "damage_scales_with_consumed_momentum", True),
+        ("kaenic-rookern", "trigger", "no magic damage received for 12s"),
+        ("thornmail", "trigger", "receive attack"),
+        ("thornmail", "grievous_wounds_trigger", "enemy champion hits owner with attack OR owner deals damage to enemy champion"),
+        ("iceborn-gauntlet", "zone_size_scales_with_armor", True),
+    ):
+        probe.assertEqual(e(name)[key],expected)
+    # Separate eligible movement branches; never sum Cleaver movement bonuses.
+    c=e("black-cleaver")
+    probe.assertEqual(c["move_speed_on_physical_damage_flat"]*c["ranged_move_speed_multiplier"],10)
+    probe.assertEqual(c["move_speed_toward_5_stack_champion_flat"]*c["ranged_move_speed_multiplier"],20)
+    h=e("hullbreaker")
+    for k,expected in (("nearby_allied_siege_super_minion_armor_range",[5,32.5]),
+                       ("nearby_allied_siege_super_minion_mr_range",[2.5,30])):
+        probe.assertEqual([x*h["ranged_owner_minion_resist_bonus_fraction"] for x in h[k]],expected)
+    # Verify the unresolved texts independently; do not add them to read coverage.
+    probe.assertEqual(obs["item:duskblade-of-draktharr"]["effect"]["range_scaling_basis"],"not specified")
+    probe.assertEqual(obs["item:mantle-of-the-twelfth-hour"]["effect"]["heal_hp_basis"],
+                      "HP icon only; bonus versus total not unambiguously specified")
+    # Owner-confirmed absence is documentary, not an invented arithmetic recipe.
+    v=obs["item:void-staff"]
+    probe.assertFalse(v["owner_passive_confirmation"]["passive_present"])
+    probe.assertFalse(v["owner_passive_confirmation"]["current_admission"])
+    probe.assertFalse(v["owner_passive_confirmation"]["gameplay_verified"])
+    probe.assertFalse(v["effect"]["visible_passive_text"])
+    probe.assertEqual(v["owner_passive_confirmation"]["source"],"project_owner_direct_confirmation")
     return {"routes":set(probe.reads),"checks":probe.checks}
 
 
@@ -476,6 +565,7 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
     first_usage = first_reference_usage(p1,first)
     first_checks = first_boundary_checks(p1)
     second_checks = items2_boundary_checks(second)
+    third_checks = third_boundary_checks(third)
     rows = []
     def add(folder, entity, pointer, value, semantic_role, **kw):
         rows.append(dict(folder=folder, receipt=SOURCES[folder-1], entity_id=entity,
@@ -565,7 +655,8 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
                     states = sorted({q2["source_traces"][t]["state"] for t in traces})
                 else:
                     traces = f["consumer_trace_ids"]
-                    limited = f.get("semantic_review",{}).get("disposition") == "explicit_source_limit"
+                    limited = (f.get("semantic_review",{}).get("disposition") == "explicit_source_limit"
+                               or (entity,pointer) in THIRD_RESIDUAL_SOURCE_LIMITS)
                     states = sorted({t["state"] for t in rows3[entity]["consumer_traces"] if t["id"] in traces})
                 semantic = role(pointer,value,limited)
                 links = pool_refs(pointer)
@@ -594,19 +685,24 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
                 add(folder,entity,pointer,value,semantic,exact_trace_refs=traces,trace_states=states,pool_refs=links,
                     review_state=state,source_limited=limited,documentary_refs=sorted(set(refs)),
                     multi_field_refs=sorted(set(cross_refs)),isolated_formula_refs=formula_refs,
-                    boundary_read=folder==2 and (entity,pointer) in second_checks["routes"],**common)
+                    boundary_read=(entity,pointer) in (second_checks["routes"] if folder==2 else third_checks["routes"]),**common)
     ids = [(r["folder"],r["entity_id"],r["pointer"]) for r in rows]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate field audit row")
     actual2 = {(r["entity_id"],r["pointer"]) for r in rows if r["folder"]==2 and r.get("boundary_read")}
     if actual2 != second_checks["routes"]:
         raise ValueError("Items 2 boundary read outside field inventory")
+    actual3 = {(r["entity_id"],r["pointer"]) for r in rows if r["folder"]==3 and r.get("boundary_read")}
+    if actual3 != third_checks["routes"]:
+        raise ValueError("Items 3 boundary read outside field inventory")
     actual1 = {(r["entity_id"],r["pointer"]) for r in rows if r["folder"]==1 and r.get("boundary_read")}
     if actual1 != first_checks["routes"]:
         raise ValueError("Items boundary read outside field inventory")
     return dict(rows=rows,reference_probe_cases=formula_usage["probe_cases"],
         first_formula_probe_cases=first_usage["cases"],first_formula_outputs=first_usage["outputs"],
         first_boundary_checks=first_checks["checks"],second_boundary_checks=second_checks["checks"],
+        third_boundary_checks=third_checks["checks"],
+        owner_passive_confirmations={r["entity_id"]:r["owner_passive_confirmation"] for r in p3["rows"] if "owner_passive_confirmation" in r},
         scope_compatibility_required=True,runtime_activation_allowed=False,current_admission=False,gameplay_verified=False)
 
 
@@ -716,6 +812,8 @@ def summarize(result):
             field_read_or_static_trace=sum(executed(r) or bool(r.get("boundary_read")) or bool(r["exact_trace_refs"]) for r in effects),
             fields_without_read_or_static_trace=sum(not (executed(r) or r.get("boundary_read") or r["exact_trace_refs"]) for r in effects),
             residual_dispositions=dict(Counter(residual_disposition(r) for r in effects if not (executed(r) or r.get("boundary_read") or r["exact_trace_refs"]))),
+            residual_fields=[[r["entity_id"],r["pointer"],residual_disposition(r)] for r in effects
+                if not (executed(r) or r.get("boundary_read") or r["exact_trace_refs"])],
             residual_unlinked_fields=[[r["entity_id"],r["pointer"]] for r in effects
                 if not (executed(r) or r.get("boundary_read") or r["exact_trace_refs"])
                 and residual_disposition(r) in ("field_only_requires_review","entity_rule_without_exact_field_read")],
@@ -727,7 +825,8 @@ def summarize(result):
     catalog = result["catalog"]
     return dict(fields=len(rows),by_folder=by,reference_probe_cases=result["reference_probe_cases"],
         first_formula_probe_cases=result["first_formula_probe_cases"],first_boundary_checks=result["first_boundary_checks"],
-        second_boundary_checks=result["second_boundary_checks"],
+        second_boundary_checks=result["second_boundary_checks"],third_boundary_checks=result["third_boundary_checks"],
+        owner_confirmed_no_passive=sorted(e for e,c in result["owner_passive_confirmations"].items() if c["passive_present"] is False),
         unified_catalog=dict(identities=len(catalog), historical_members=sum(r["historical_catalog_member"] for r in catalog),
             receipt_identity_counts={str(f):sum(f in r["folders"] for r in catalog) for f in (1,2,3)},
             shared_identities=[r["entity_id"] for r in catalog if len(r["folders"])>1],
@@ -768,6 +867,7 @@ def main():
     else:
         result["rows"] = [r for r in result["rows"] if r["entity_id"] == a.entity and (a.field is None or r["pointer"] == a.field)]
         result.pop("first_formula_outputs",None)
+        result["owner_passive_confirmations"] = {k:v for k,v in result["owner_passive_confirmations"].items() if k==a.entity}
         result["catalog"] = [r for r in result["catalog"] if r["entity_id"] == a.entity]
         result["duplicate_field_review"] = [r for r in result["duplicate_field_review"] if r["entity_id"] == a.entity]
         if not result["rows"]:

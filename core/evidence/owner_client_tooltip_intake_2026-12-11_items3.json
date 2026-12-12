@@ -10958,8 +10958,17 @@
           "visible_passive_text",
           "absence_not_inferred"
         ],
-        "status": "explicit_semantic_alias_review_pending",
-        "note": "Do not infer equivalence by similar names; retain source field and conditions."
+        "status": "owner_confirmed_stat_only_documentary",
+        "note": "The original image-only observation is retained. Subsequent explicit owner confirmation establishes no passive in the documentary scope; not an inference or global patch claim."
+      },
+      "owner_passive_confirmation": {
+        "source": "project_owner_direct_confirmation",
+        "as_of": "2026-12-12",
+        "statement_vi": "void staff k có nội tại, trong hình đâu có đâu còn gì.",
+        "passive_present": false,
+        "scope": "Same owner-supplied standard build-editor item capture; screenshot-only absence guard retained as original evidence. Owner explicitly confirms absence.",
+        "current_admission": false,
+        "gameplay_verified": false
       }
     },
     {

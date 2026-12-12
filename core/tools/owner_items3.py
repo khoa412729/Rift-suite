@@ -121,6 +121,15 @@ def owner_items3_documentary(intake, records, receipt):
                "conditional_rules": conditionals[eid], "interaction_routes": impact["identity_routes"][eid],
                "consumer_traces": traces[eid],
                "canonical_value": None, "current_shop_legal": None}
+        confirmation = item.get("owner_passive_confirmation")
+        if confirmation is not None:
+            if (eid != "item:void-staff" or confirmation["source"] != "project_owner_direct_confirmation"
+                    or confirmation["passive_present"] is not False or confirmation["current_admission"]
+                    or confirmation["gameplay_verified"] or item["effect"]["visible_passive_text"] is not False
+                    or conditionals[eid]):
+                raise ValueError("unsupported owner passive confirmation")
+            row["owner_passive_confirmation"] = confirmation
+            row["documentary_passive_present"] = False
         rows.append(row)
     if (seen != set(impact["identity_routes"]) or not set(routes) <= seen or not set(conditionals) <= seen
             or len(seen) != intake["counts"]["distinct_named_items"] or covered != locators):

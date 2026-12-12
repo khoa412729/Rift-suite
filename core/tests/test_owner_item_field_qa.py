@@ -208,9 +208,28 @@ class OwnerItemFieldQATests(unittest.TestCase):
             row = rows[2,"item:"+entity,pointer]
             self.assertTrue(row["boundary_read"])
             self.assertFalse(row["owner_value_runtime_consumption_established"])
-        self.assertEqual(self.summary["by_folder"]["1"]["field_read_or_static_trace"],96)
-        self.assertEqual(self.summary["by_folder"]["3"]["field_read_or_static_trace"],505)
+        self.assertEqual(self.summary["by_folder"]["1"]["field_read_or_static_trace"],98)
+        self.assertEqual(self.summary["by_folder"]["3"]["field_read_or_static_trace"],552)
         self.assertEqual(self.summary["by_folder"]["3"]["executed_formula_read_fields"],425)
         self.assertGreater(self.summary["by_folder"]["2"]["field_read_or_static_trace"],150)
-        self.assertEqual(self.summary["by_folder"]["3"]["residual_dispositions"]["source_limit_preserved"],35)
+        self.assertEqual(self.summary["by_folder"]["3"]["residual_dispositions"]["source_limit_preserved"],37)
         self.assertEqual(self.summary["by_folder"]["3"]["residual_dispositions"]["metadata_not_gameplay"],2)
+
+    def test_owner_confirmation_and_residual_closure(self):
+        self.assertEqual(self.summary["owner_confirmed_no_passive"],["item:void-staff"])
+        confirmation=self.result["owner_passive_confirmations"]["item:void-staff"]
+        self.assertFalse(confirmation["passive_present"])
+        self.assertFalse(confirmation["current_admission"] or confirmation["gameplay_verified"])
+        for f in ("1","2","3"):
+            self.assertEqual(self.summary["by_folder"][f]["residual_unlinked_fields"],[])
+        for name,pointer in (("black-cleaver","effect.move_speed_toward_5_stack_champion_flat"),
+                             ("hullbreaker","effect.nearby_allied_siege_super_minion_mr_range"),
+                             ("fimbulwinter","effect.cooldown_s")):
+            self.assertTrue(self.rows[3,"item:"+name,pointer]["boundary_read"])
+        for name,pointer in (("duskblade-of-draktharr","effect.range_scaling_basis"),
+                             ("mantle-of-the-twelfth-hour","effect.heal_hp_basis")):
+            row=self.rows[3,"item:"+name,pointer]
+            self.assertTrue(row["source_limited"])
+            self.assertFalse(row["boundary_read"])
+            self.assertFalse(row["isolated_formula_refs"])
+        self.assertTrue(all(not r["owner_value_runtime_consumption_established"] for r in self.result["rows"]))
