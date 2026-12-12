@@ -583,6 +583,27 @@ class OwnerItems3Tests(unittest.TestCase):
         registries = {"item_item": load("knowledge/item_pair_resolution.json"),
                       "item_rune": load("knowledge/item_rune_resolution.json"),
                       "item_spell": load("knowledge/item_spell_resolution.json")}
+        pool_names = {name for group in ("root_rule_expansion", "scaling_context_expansion",
+                      "temporal_event_expansion") for name in registries["item_item"][group]["pools"]}
+        field_refs = 0
+        for intake, overlay in ((second, a), (self.intake, b)):
+            observations = {o["identity_candidate"]["entity_id"]: o for o in intake["observations"]}
+            active_pools = {r["pool"] for r in overlay["pool_routes"]}
+            self.assertTrue(active_pools <= pool_names)
+            for route in overlay["pool_routes"]:
+                obs = observations[route["entity_id"]]
+                self.assertEqual(len(route["source_pointers"]), len(set(route["source_pointers"])))
+                for field in route["source_pointers"]:
+                    value = obs
+                    for part in field.split("."):
+                        value = value[part]
+                    field_refs += 1
+            for records in overlay["family_routes"].values():
+                self.assertEqual(len(records), len({r["pointer"] for r in records}))
+                for record in records:
+                    self.assertEqual(len(record["pools"]), len(set(record["pools"])))
+                    self.assertTrue(set(record["pools"]) <= active_pools)
+        self.assertEqual(field_refs, 675)
         counts = {}
         for domain, doc in registries.items():
             left = {r["pointer"]: r for r in a["family_routes"][domain]}

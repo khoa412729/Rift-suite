@@ -20547,7 +20547,6 @@
               "pointer": "/temporal_event_expansion/families/23",
               "family_id": "takedown_overlap",
               "pools": [
-                "takedown_effect",
                 "takedown_effect"
               ]
             },
@@ -20555,7 +20554,6 @@
               "pointer": "/temporal_event_expansion/families/24",
               "family_id": "takedown_allies",
               "pools": [
-                "takedown_effect",
                 "takedown_effect"
               ]
             },

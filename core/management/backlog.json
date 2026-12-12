@@ -2521,10 +2521,32 @@
       },
       "unified_item_qa": {
         "baseline": "1383451b6710106ca2177aaa02dbd21633436f51",
-        "state": "documentary_residual_and_lineage_candidate_pending_ci",
+        "state": "bounded_item_documentary_final_qa_candidate_pending_ci",
         "scope": "All three owner receipts as one 177-identity documentary catalog; not shop legality.",
         "helper": "tools/owner_item_field_qa.py#unified_catalog",
         "duplicate_review": "tools/owner_item_field_qa.py#cross_receipt_duplicate_review",
+        "final_documentary_qa": {
+          "reviewed_head": "f6ae859264b3cfd19d3d9f28e6de26e624c22d76",
+          "native_core_run": 48935984882,
+          "native_core_tests": 392,
+          "read_or_static_trace_by_folder": [98, 183, 577],
+          "remaining_by_folder": [0, 1, 39],
+          "source_limited": 38,
+          "metadata": 2,
+          "unlinked": 0,
+          "pool_routes": 574,
+          "pool_field_refs": 675,
+          "family_refs": 225,
+          "cross_receipt_family_incidence_overlap": 169,
+          "duplicate_pool_labels_removed": 2,
+          "exceptions": 12,
+          "chains": 10,
+          "conditional_edges": 29,
+          "multi_owner_field_refs": 137,
+          "native_candidate_ci": "pending",
+          "runtime_activation_allowed": false,
+          "release_admitted": false
+        },
         "reference_counts": {
           "receipt_identities": [
             15,
@@ -2538,9 +2560,8 @@
           "receipt_local_fields": 1525
         },
         "remaining": [
-          "Native verification of 13 additional exact references and 12 purchase/transform fields; verify four independent Tear branches and preserve unobserved purchase legality.",
-          "38 source-limit fields and two original capture metadata fields expected as remaining untraced residuals; do not fabricate formula or resolve exact global order.",
-          "No gameplay or current runtime admission."
+          "38 source-limit fields and two original capture metadata fields remain; no unlinked fields. Preserve unknown purchase legality, stacking and timing.",
+          "Verify candidate exact-SHA native CI; no gameplay or runtime admission."
         ],
         "runtime_activation_allowed": false,
         "release_admitted": false,

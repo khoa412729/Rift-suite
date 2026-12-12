@@ -251,3 +251,30 @@ class OwnerItemFieldQATests(unittest.TestCase):
         self.assertTrue(self.rows[3,"item:staff-of-flowing-water","effect.trigger"]["boundary_read"])
         self.assertFalse(self.rows[3,"item:runaan-s-hurricane","effect.purchase_restriction"]["boundary_read"])
         self.assertTrue(all(not r["current_admission"] and r["actual_result"] is None for r in self.result["rows"]))
+
+    def test_final_exception_chain_field_crosswalk(self):
+        from tools.check_research_batch import load
+        multi = load("knowledge/item_spell_rune_resolution.json")
+        count = 0
+        for key, original, identity, expected in (
+            ("multi_component_final_bounded_qa","exception_rows","exception_id",12),
+            ("multi_component_temporal_review","chains","chain_id",10)):
+            group = multi[key]
+            follow = group["owner_capture_followup"]["rows"]
+            self.assertEqual(len(follow),expected)
+            self.assertEqual({r[identity] for r in follow},{r["id"] for r in group[original]})
+            for rule in follow:
+                self.assertFalse(rule["current_admission"])
+                self.assertIsNone(rule["actual_result"])
+                seen = set()
+                for ref in rule["owner_refs"]:
+                    folder = 2 if ref["receipt"].endswith("items2.json") else 3
+                    for pointer in ref["fields"]:
+                        k = (folder,ref["entity_id"],pointer)
+                        self.assertNotIn(k,seen)
+                        seen.add(k)
+                        row = self.rows[k]
+                        self.assertEqual(row["observation_pointer"],ref["observation_pointer"])
+                        self.assertIn(key+":"+rule[identity],row["multi_field_refs"])
+                        count += 1
+        self.assertEqual(count,137)
