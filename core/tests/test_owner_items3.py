@@ -271,3 +271,49 @@ class OwnerItems3Tests(unittest.TestCase):
         self.assertNotIn(("item:warmog-s-armor", "heal_shield_power"), seen)
         self.assertIn(("item:infinity-orb", "flat_magic_pen"), seen)
         self.assertIn(("item:fimbulwinter", "max_mana_to_shield"), seen)
+
+
+    def test_owner_formula_inputs_and_scope_are_separate_from_legacy(self):
+        from tools.owner_items3 import evaluate_owner_items3_reference
+        from tools.item_rift_scope import evaluate_reference
+        p = owner_items3_documentary(self.intake, self.records, self.receipt)
+        def ev(entity, **inputs):
+            r = evaluate_owner_items3_reference(p, "item:"+entity, **inputs)
+            self.assertIsNone(r["actual_result"])
+            self.assertFalse(r["current_admission"] or r["runtime_activation_allowed"])
+            self.assertTrue(r["parameter_pointers"])
+            self.assertTrue(r["source_file_ids"])
+            return r["conditional_result"]
+        self.assertEqual(ev("blade-of-the-ruined-king", target_current_health=1000,
+                            ranged=False, monster=False)["raw_physical_per_eligible_on_hit"], 90)
+        self.assertEqual(ev("blade-of-the-ruined-king", target_current_health=1000,
+                            ranged=True, monster=False)["raw_physical_per_eligible_on_hit"], 60)
+        self.assertEqual(ev("blade-of-the-ruined-king", target_current_health=2000,
+                            ranged=False, monster=True)["raw_physical_per_eligible_on_hit"], 100)
+        l = ev("luden-s-echo", ap=100, secondary_count=0)
+        self.assertAlmostEqual(l["primary_raw_total_before_type_resolution"], 184.6)
+        self.assertAlmostEqual(l["primary_extra_raw_type_unresolved"], 95.6)
+        self.assertEqual(ev("luden-s-echo", ap=100, secondary_count=4)["primary_extra_raw_type_unresolved"], 0)
+        self.assertAlmostEqual(evaluate_reference("luden", ap=100, secondary_count=0)["result"]["primary_magic"], 208.5)
+        with self.assertRaises(ValueError):
+            ev("luden-s-echo", ap=100, secondary_count=5)
+        self.assertFalse(ev("the-collector", previous_executions=10,
+                            target_remaining_ratio=.06)["strictly_below_if_no_other_cap"])
+        self.assertTrue(ev("the-collector", previous_executions=10,
+                           target_remaining_ratio=.055)["strictly_below_if_no_other_cap"])
+        d = ev("dusk-and-dawn", base_ad=100, ap=100, bonus_health=500)
+        self.assertEqual((d["raw_magic"], d["raw_heal"]), (85, 25))
+        self.assertIsNone(d["extra_on_hit_dispatch_count"])
+        self.assertEqual(ev("fimbulwinter", max_mana=2000, multiple=True, ranged=True)["raw_shield"], 189)
+        self.assertEqual(ev("navori-quickblades", remaining_basic_cd=10)["remaining_basic_cd_after_one_eligible_attack"], 8.5)
+        g = ev("guinsoo-s-rageblade", stacks=4)
+        self.assertAlmostEqual(g["bonus_as_from_stacks"], .32)
+        self.assertIsNone(g["actual_proc_count"])
+        dd = ev("death-s-dance", eligible_damage_at_caller_selected_stage=1000, ranged=True, bonus_ad=100)
+        self.assertEqual((dd["deferred_damage"], dd["raw_heal_if_qualified_death"]), (120, 90))
+        self.assertIsNone(dd["actual_tick_order"])
+        for inputs in ({"target_current_health": -1, "ranged": False, "monster": False},
+                       {"target_current_health": 100, "ranged": 0, "monster": False},
+                       {"target_current_health": 100, "ranged": False, "monster": False, "unknown": 1}):
+            with self.assertRaises(ValueError):
+                ev("blade-of-the-ruined-king", **inputs)

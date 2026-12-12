@@ -2367,7 +2367,24 @@
           "Native CI pending; no empirical tests."
         ],
         "runtime_activation_allowed": false,
-        "release_admitted": false
+        "release_admitted": false,
+        "conditional_arithmetic": {
+          "entity_ids": [
+            "item:blade-of-the-ruined-king",
+            "item:luden-s-echo",
+            "item:the-collector",
+            "item:dusk-and-dawn",
+            "item:fimbulwinter",
+            "item:navori-quickblades",
+            "item:guinsoo-s-rageblade",
+            "item:death-s-dance"
+          ],
+          "helper": "tools/owner_items3.py#evaluate_owner_items3_reference",
+          "state": "reference_only_candidate",
+          "current_admission": false,
+          "actual_result": null,
+          "runtime_activation_allowed": false
+        }
       }
     },
     "item_pair_resolution": {
