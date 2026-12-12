@@ -925,7 +925,7 @@ def master_yi_overlay(result, active, champion):
         if row["semantic_role"] in ("observation_metadata", "acquisition_price", "acquisition_or_transformation"):
             refs = set()
         fields[entity].append(dict(folder=row["folder"], pointer=row["pointer"],
-            semantic_role=row["semantic_role"], candidate_group_ids=sorted(refs),
+            semantic_role=row["semantic_role"], owner_value=row["owner_value"], candidate_group_ids=sorted(refs),
             owner_pool_refs=row["pool_refs"], static_trace_refs=row["exact_trace_refs"],
             isolated_formula_refs=row.get("isolated_formula_refs", row.get("first_executed_formula_refs", [])),
             source_limit=limit_index[key]["state"] if key in limit_index else None,
@@ -933,7 +933,7 @@ def master_yi_overlay(result, active, champion):
     rows = []
     for entity, entry in sorted(catalog.items()):
         case = cases.get(entity)
-        if case and not all((3, entity, pointer) in seen for pointer in case["fields"]):
+        if case and not all((case.get("folder", 3), entity, pointer) in seen for pointer in case["fields"]):
             raise ValueError("missing targeted Yi case field: " + entity)
         prior_groups = set(prior[entity].get("groups", []))
         owner_groups = {g for row in fields[entity] for g in row["candidate_group_ids"]}
@@ -947,7 +947,7 @@ def master_yi_overlay(result, active, champion):
         raise ValueError("Yi skill receipt missing slot")
     return dict(scope=receipt["scope"], rows=rows, skill_fields=skill_fields,
         group_definitions=old["groups"], internal_pair_refs=[r["pair"] for r in active["master_yi_documentary_pairs_item_start"]["pairs"]],
-        source_limit_count=len(limits), shared_item_qa=active["client_tooltip_intake"]["unified_item_qa"]["acceptance"]["counts"],
+        source_limit_count=len(limits), mechanism_qa=receipt.get("qa_followup"), shared_item_qa=active["client_tooltip_intake"]["unified_item_qa"]["acceptance"]["counts"],
         current_admission=False, actual_result=None, runtime_activation_allowed=False, release_admitted=False)
 
 def main():

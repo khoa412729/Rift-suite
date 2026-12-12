@@ -339,7 +339,7 @@ class MasterYiOwnerEquipmentConsolidationTests(unittest.TestCase):
         self.assertEqual(set(actual), expected)
         self.assertEqual(result["source_limit_count"], 38)
         self.assertEqual(len(result["internal_pair_refs"]), 10)
-        self.assertEqual(sum(x["targeted_case"] is not None for x in rows.values()), 25)
+        self.assertEqual(sum(x["targeted_case"] is not None for x in rows.values()), 60)
         self.assertEqual(result["skill_fields"]["Q"]["base_physical_damage_by_rank"], [20,60,100,140])
         self.assertEqual(result["skill_fields"]["E"]["bonus_ad_ratio"], .25)
         self.assertEqual(result["skill_fields"]["R"]["bonus_attack_speed_by_rank"], [.3,.6,.9])
@@ -349,3 +349,58 @@ class MasterYiOwnerEquipmentConsolidationTests(unittest.TestCase):
         self.assertFalse(result["runtime_activation_allowed"] or result["release_admitted"])
         self.assertEqual(result["shared_item_qa"]["repeat_exceptions"],12)
         self.assertEqual(result["shared_item_qa"]["partial_order_chains"],10)
+
+    def test_owner_yi_mechanism_reconciliation(self):
+        from tools.check_research_batch import load
+        from tools.owner_item_field_qa import master_yi_overlay
+        a = load("management/backlog.json")["active_development"]
+        c = load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json")
+        result = master_yi_overlay(current(), a, c)
+        rows = {r["item_id"]: r for r in result["rows"]}
+        def v(name, field, folder=3):
+            found = [x["owner_value"] for x in rows["item:"+name]["owner_field_rows"]
+                     if x["folder"] == folder and x["pointer"] == "effect."+field]
+            self.assertEqual(len(found), 1, (name, field))
+            return found[0]
+        q = result["skill_fields"]["Q"]
+        w = result["skill_fields"]["W"]
+        # Isolated arithmetic only; no selected joint event order or live dispatch.
+        self.assertEqual(min(v("blade-of-the-ruined-king","monster_cap"), max(
+            v("blade-of-the-ruined-king","min_damage"), 2000*v("blade-of-the-ruined-king","melee_fraction"))),100)
+        self.assertAlmostEqual(v("nashor-s-tooth","attack_on_hit_magic_flat") +
+            80*v("nashor-s-tooth","attack_on_hit_ap_fraction"),31)
+        self.assertAlmostEqual(v("spear-of-shojin","max_stacks") *
+            v("spear-of-shojin","champion_ability_and_passive_damage_bonus_per_stack_fraction"),.12)
+        self.assertEqual(v("experimental-hexplate","bonus_attack_speed_fraction"),.4)
+        self.assertEqual(v("experimental-hexplate","duration_s"),8)
+        self.assertAlmostEqual(2000*v("muramana","bonus_ad_max_mana_fraction"),40)
+        self.assertAlmostEqual(2000*v("muramana","attack_on_champion_physical_max_mana_fraction"),30)
+        self.assertAlmostEqual(2000*v("muramana","ability_damage_on_champion_physical_max_mana_fraction"),70)
+        refund = q["basic_attack_cooldown_reduction_seconds"]
+        n = v("navori-quickblades","remaining_basic_ability_cooldown_reduction_fraction")
+        self.assertAlmostEqual((10-refund)*(1-n),7.65)
+        self.assertAlmostEqual(10*(1-n)-refund,7.5)
+        d = v("death-s-dance","incoming_physical_magic_damage_deferred_melee_fraction")
+        self.assertAlmostEqual(100*(1-w["damage_reduction_by_rank"][0])*d,13.5)
+        self.assertAlmostEqual(100*d,30)  # alternate caller stage, not a chosen order
+        self.assertAlmostEqual(v("phantom-dancer","attack_speed_per_stack_fraction")*
+            v("phantom-dancer","max_stacks"),.3)
+        self.assertIn("fourth",v("hullbreaker","trigger"))
+        self.assertAlmostEqual(v("ardent-censer","attack_speed_fraction"),.25)
+        self.assertEqual(v("staff-of-flowing-water","bonus_ability_haste"),15)
+        self.assertAlmostEqual(v("black-cleaver","armor_reduction_per_stack_fraction")*
+            v("black-cleaver","max_stacks"),v("black-cleaver","max_armor_reduction_fraction"))
+        self.assertEqual(v("serpent-s-fang","melee_reduction_fraction_formula"),
+            "min(0.60,0.40+0.001*bonus_AD)")
+        qa = result["mechanism_qa"]
+        m = load("knowledge/item_spell_rune_resolution.json")
+        self.assertEqual({r["id"] for r in qa["scenario_updates"]},
+            {r["id"] for r in a["master_yi_multi_component_start"]["scenarios"]})
+        for key, section, ident in (("repeat_exceptions","multi_component_final_bounded_qa","exception_id"),
+                                    ("temporal_chains","multi_component_temporal_review","chain_id")):
+            source = m[section]["owner_capture_followup"]["rows"]
+            self.assertEqual({r["id"]:r["source_field_ref_count"] for r in qa[key]},
+                             {r[ident]:len(r["owner_refs"]) for r in source})
+        self.assertTrue(all(r["actual_result"] is None and not r["current_admission"]
+                         for key in ("scenario_updates","repeat_exceptions","temporal_chains") for r in qa[key]))
+        self.assertFalse(qa["runtime_activation_allowed"] or qa["release_admitted"])
