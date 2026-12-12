@@ -404,3 +404,38 @@ class MasterYiOwnerEquipmentConsolidationTests(unittest.TestCase):
         self.assertTrue(all(r["actual_result"] is None and not r["current_admission"]
                          for key in ("scenario_updates","repeat_exceptions","temporal_chains") for r in qa[key]))
         self.assertFalse(qa["runtime_activation_allowed"] or qa["release_admitted"])
+
+    def test_residual_and_cross_review(self):
+        from tools.check_research_batch import load
+        from tools.owner_item_field_qa import master_yi_overlay
+        active = load("management/backlog.json")["active_development"]
+        result = master_yi_overlay(current(),active,load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json"))
+        rows = {r["item_id"]:r for r in result["rows"]}
+        q = result["residual_and_cross_review"]
+        self.assertEqual(sum(r["residual_review"] is not None for r in rows.values()),117)
+        self.assertTrue(all((r["targeted_case"] is None) != (r["residual_review"] is None) for r in rows.values()))
+        self.assertEqual(sum(q["metrics"]["partition"].values()),117)
+        for r in rows.values():
+            case = r["residual_review"]
+            if case:
+                if case["disposition"] == "visible_stat_role_reviewed":
+                    self.assertFalse(case.get("effect_fields"))
+                else:
+                    self.assertTrue(case["rule"])
+        self.assertEqual({r["id"] for r in q["configuration_reviews"]},
+            {r["id"] for r in active["master_yi_multi_component_exception_review"]["loadouts"]})
+        for c in q["cross_contexts"]:
+            self.assertTrue(set(c["items"]) <= set(rows))
+            self.assertTrue(set(c["runes"]) <= {r["rune_id"] for r in active["master_yi_rune_documentary_review"]["rows"]})
+            self.assertTrue(set(c["spells"]) <= {s["spell_id"] for s in active["master_yi_spell_documentary_review"]["rows"]})
+            self.assertIsNone(c["actual_result"])
+            self.assertFalse(c["current_admission"])
+        f = result["family_routing"]
+        self.assertEqual(f["historical_nominal"],81900)
+        self.assertEqual(f["owner_nominal"],82836)
+        self.assertEqual(sum(f["historical_partition"].values()),81900)
+        self.assertEqual(sum(f["owner_field_partition"].values()),82836)
+        self.assertEqual(sum(f["owner_only_candidate_partition"].values()),936)
+        self.assertEqual(sum(r["count"] for r in f["matched_transition_rows"]),81900)
+        self.assertFalse(f["current_admission"] or result["runtime_activation_allowed"] or result["release_admitted"])
+        self.assertIsNone(f["actual_result"])

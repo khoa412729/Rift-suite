@@ -39,3 +39,7 @@ Compatibility follow-up: exact CI 48853263460 at 9c55fb8 reported 378 tests, six
 
 ## Accepted equipment consolidation compatibility review — 2026-12-12
 At `e95a4a5616a828b5324b563e1c39553f347e15ca` Yi Lab CI 48938536172 ran 379 tests with five input-drift errors. Parent `dafc93f` backlog blob exactly matches previously reviewed hash; only nested Master Yi documentary equipment acceptance changed. All other 16 input blobs unchanged. New candidate extends that same receipt with read-in-place field navigation and conditional QA; the existing conditional adapter does not consume new case text or owner item coefficients. Update only reviewed backlog blob, preserving exact drift refusal, existing historical references, model patch, protected R2 pins and runtime/release restrictions. Native CI pending; rollback candidate only.
+
+
+## Yi residual equipment and cross-domain review — 2026-12-12
+Prior `2b13e81fbdf937f06ed0748c88d2c55899ab3bcf` all four native workflows passed. Reviewed the appended nested Yi documentary receipt only: 117 residual item dispositions, seven configuration reviews, eight cross-contexts, derived owner-field candidate topology. Existing 16 other adapter inputs and helper code unchanged. Update exact reviewed backlog blob only; no conditional coefficients, R2 pin, simulation/runtime or release changes. Native candidate QA pending.

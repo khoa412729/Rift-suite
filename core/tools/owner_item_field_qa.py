@@ -903,6 +903,10 @@ def master_yi_overlay(result, active, champion):
     limit_index = {(r["folder"], r["entity_id"], r["pointer"]): r for r in limits}
     cases = {r["item_id"]: r for r in receipt["targeted_cases"]}
     groups = {r["id"]: r for r in old["groups"]}
+    review = receipt.get("residual_and_cross_review")
+    residual = {r["item_id"]: r for r in review["residual_rows"]} if review else {}
+    if review and (len(residual) != len(review["residual_rows"]) or set(cases) & set(residual) or set(cases) | set(residual) != set(catalog)):
+        raise ValueError("incomplete or overlapping Yi review partition")
     stat_groups = {"ad": "ad", "ap": "ap", "as": "attack_frequency", "crit": "critical",
         "haste": "cooldown", "hp": "health_defense", "armor": "health_defense", "mr": "health_defense",
         "mana": "mana", "manaRegen": "mana", "lifesteal": "healing", "healShield": "healing",
@@ -935,11 +939,14 @@ def master_yi_overlay(result, active, champion):
         case = cases.get(entity)
         if case and not all((case.get("folder", 3), entity, pointer) in seen for pointer in case["fields"]):
             raise ValueError("missing targeted Yi case field: " + entity)
+        residual_case = residual.get(entity)
+        if residual_case and not all((residual_case["folder"], entity, ptr) in seen for ptr in residual_case.get("effect_fields", [])):
+            raise ValueError("missing residual owner effect field: " + entity)
         prior_groups = set(prior[entity].get("groups", []))
         owner_groups = {g for row in fields[entity] for g in row["candidate_group_ids"]}
         rows.append(dict(item_id=entity, historical_catalog_member=entry["historical_catalog_member"],
             historical_group_ids=sorted(prior_groups), owner_field_group_ids=sorted(owner_groups),
-            owner_field_rows=fields[entity], targeted_case=case,
+            owner_field_rows=fields[entity], targeted_case=case, residual_review=residual_case,
             owner_pool_refs=entry["owner_pool_refs"], direct_rule_refs=entry["direct_rule_refs"],
             current_admission=False, actual_result=None))
     skill_fields = {r["slot"]: r["fields"] for r in champion["observations"]}
@@ -947,8 +954,49 @@ def master_yi_overlay(result, active, champion):
         raise ValueError("Yi skill receipt missing slot")
     return dict(scope=receipt["scope"], rows=rows, skill_fields=skill_fields,
         group_definitions=old["groups"], internal_pair_refs=[r["pair"] for r in active["master_yi_documentary_pairs_item_start"]["pairs"]],
-        source_limit_count=len(limits), mechanism_qa=receipt.get("qa_followup"), shared_item_qa=active["client_tooltip_intake"]["unified_item_qa"]["acceptance"]["counts"],
+        source_limit_count=len(limits), residual_and_cross_review=review, family_routing=master_yi_family_routing(rows, active) if review else None, mechanism_qa=receipt.get("qa_followup"), shared_item_qa=active["client_tooltip_intake"]["unified_item_qa"]["acceptance"]["counts"],
         current_admission=False, actual_result=None, runtime_activation_allowed=False, release_admitted=False)
+
+
+def master_yi_family_routing(rows, active):
+    """Compare distinct historical and owner-field candidate topology, not game outcomes."""
+    families = active["master_yi_multi_component_family_review"]["families"]
+    teleport = active["master_yi_multi_component_exception_review"]["teleport_overlay"]
+    runes = {r["rune_id"] for r in active["master_yi_rune_documentary_review"]["rows"]}
+    spells = {s["spell_id"] for s in active["master_yi_spell_documentary_review"]["rows"]}
+    item_ids = {r["item_id"] for r in rows}
+    if len(item_ids) != len(rows):
+        raise ValueError("duplicate Yi item identities")
+    rf = {r: {f["id"] for f in families if r in f["rune_ids"]} for r in runes}
+    sf = {s: {f["id"] for f in families if s in f["spell_ids"]} for s in spells}
+    sf["spell:teleport"] = set(teleport["family_ids"])
+    if not sf["spell:teleport"] <= {f["id"] for f in families}:
+        raise ValueError("unknown Teleport family")
+    historical = {i: {f["id"] for f in families if i in f["item_ids"]}
+                  for i in item_ids if any(r["item_id"] == i and r["historical_catalog_member"] for r in rows)}
+    owner = {r["item_id"]: {f["id"] for f in families
+              if set(r["owner_field_group_ids"]).intersection(f["item_groups"])} for r in rows}
+    def classify(i, r, s):
+        if i & r & s:
+            return "shared_family_candidate"
+        edges = sum(bool(x) for x in (i & r, i & s, r & s))
+        return "bridge_question" if edges >= 2 else "one_edge_only" if edges else "no_mapped_edge"
+    def partition(items):
+        return dict(Counter(classify(i,r,s) for i in items.values() for r in rf.values() for s in sf.values()))
+    prior = partition(historical)
+    expected = active["master_yi_multi_component_exception_review"]["routing_overlay"]["partition"]
+    if prior != expected:
+        raise ValueError("historical family topology drift")
+    transitions = Counter()
+    for entity, before in historical.items():
+        for r in rf.values():
+            for s in sf.values():
+                transitions[(classify(before,r,s),classify(owner[entity],r,s))] += 1
+    return dict(historical_partition=prior, owner_field_partition=partition(owner),
+        owner_only_candidate_partition=partition({i:g for i,g in owner.items() if i not in historical}),
+        matched_transition_rows=[dict(before=b,after=a,count=n) for (b,a),n in sorted(transitions.items())],
+        historical_nominal=len(historical)*len(rf)*len(sf), owner_nominal=len(owner)*len(rf)*len(sf),
+        current_admission=False, actual_result=None)
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
