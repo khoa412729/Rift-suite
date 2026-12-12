@@ -145,3 +145,16 @@ class ReviewedCoreBoundaryTests(unittest.TestCase):
         x = query("entity", entity_id="item:fimbulwinter")["result"]
         self.assertFalse(x["owner_equipment_documentary"]["items3"]["historical_strict_catalog_member"])
         self.assertIsNone(x["current_legal"])
+
+    def test_items2_downstream_impact_preserved(self):
+        r = query("entity", entity_id="item:zhonya-s-hourglass", field="effect.cooldown")["result"]
+        row = r["owner_equipment_documentary"]["items2"]
+        self.assertEqual(row["interaction_impact"]["field_routes"][0]["owner_value"], 90)
+        self.assertEqual(row["interaction_impact"]["conditional_rules"], [])
+        self.assertFalse(row["interaction_impact"]["current_admission"])
+        full = query("entity", entity_id="item:goredrinker")["result"]["owner_equipment_documentary"]["items2"]
+        rules = full["interaction_impact"]["conditional_rules"]
+        self.assertTrue(rules[0]["downstream_review"])
+        self.assertTrue(all(x["actual_result"] is None for x in rules[0]["downstream_review"]))
+        old = query("entity", entity_id="item:zhonya-s-hourglass", field="effect.cooldown", patch="7.3g")["result"]
+        self.assertFalse(old["owner_equipment_documentary"])
