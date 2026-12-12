@@ -973,9 +973,9 @@
     "active_batch": "RC-004/008 independent Map Elements depth and material cross-domain review",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "map_elements_depth_and_cross_domain_candidate",
+    "status": "map_elements_integrated_qa_candidate",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact native CI/refresh for Baron correction; deepen missing source fields in eight map clusters, then full repeated-effect/actor/order and target eligibility QA, cleanup and bounded acceptance. No champion expansion.",
+    "next": "Verify integrated QA candidate; resolve named residual source gaps and target predicates before bounded map acceptance. Preserve empirical deferral, champion sequencing and consumer freeze.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -27743,6 +27743,361 @@
           "negative_control": "Do not sum mid cannon and global cannon growth or apply to cannon vehicle.",
           "actual_result": null,
           "current_admission": false
+        },
+        {
+          "id": "herald_nexus_death_boundary",
+          "map_groups": [
+            "herald",
+            "nexus"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "summoned_herald_eligible_nexus_hit",
+            "dated_charge_packet",
+            "herald_death"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "4.4 historical; no current shield order.",
+          "negative_control": "Not champion attack or Demolish.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "elder_immunity_scope",
+          "map_groups": [
+            "elder"
+          ],
+          "items": [
+            "item:the-collector"
+          ],
+          "runes": [],
+          "spells": [
+            "spell:barrier"
+          ],
+          "events": [
+            "eligible_champion_damage",
+            "health_threshold_check",
+            "immunity_and_execute_gate"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "3.3 historical immunity; separate Collector and Barrier predicates.",
+          "negative_control": "Shield bypass does not imply bypassing invulnerability or death immunity.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "dragon_soul_heal_actor",
+          "map_groups": [
+            "ocean_dragon",
+            "honeyfruit",
+            "fountain"
+          ],
+          "items": [
+            "item:ardent-censer"
+          ],
+          "runes": [
+            "rune:revitalize"
+          ],
+          "spells": [
+            "spell:heal"
+          ],
+          "events": [
+            "eligible_champion_hit",
+            "map_soul_heal_candidate",
+            "recipient_and_heal_type_check"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Owner soul total, timing and recipient gates separate.",
+          "negative_control": "Self heal not automatically ally-targeted cast.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "baron_and_super_aura",
+          "map_groups": [
+            "baron",
+            "super_minion",
+            "melee_minion",
+            "cannon_minion"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "baron_recipient_nearby",
+            "minion_class_check",
+            "super_aura_eligibility_check",
+            "conditional_protection_and_stat_buckets"
+          ],
+          "precedence": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "7.3 aura self exclusion and 7.3d protection by source; overlap order unknown.",
+          "negative_control": "No super self-aura or blanket turret protection.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "turret_projectile_range_boundary",
+          "map_groups": [
+            "outer_turret",
+            "inner_turret",
+            "inhibitor_turret"
+          ],
+          "items": [],
+          "runes": [
+            "rune:nimbus-cloak"
+          ],
+          "spells": [
+            "spell:flash"
+          ],
+          "events": [
+            "turret_last_attack_committed",
+            "champion_relocation",
+            "historical_range_exception"
+          ],
+          "precedence": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "4.4 last attack only; projectile and Flash order unknown.",
+          "negative_control": "No claim all later shots hit.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "scuttler_participation_credit",
+          "map_groups": [
+            "scuttler"
+          ],
+          "items": [
+            "item:the-collector"
+          ],
+          "runes": [
+            "rune:legend-haste"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "eligible_participation_window",
+            "scuttler_death",
+            "historical_shared_bonus_check",
+            "separate_kill_progress_check"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "limit": "5.3 historical participation; no current allocation or Legend weight.",
+          "negative_control": "Participation not necessarily last-hit or champion takedown.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "minion_push_and_barons_reduction",
+          "map_groups": [
+            "baron",
+            "melee_minion",
+            "caster_minion",
+            "cannon_minion"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "lane_turret_advantage",
+            "team_level_advantage",
+            "minion_damage_packet",
+            "select_push_and_baron_eligibility"
+          ],
+          "precedence": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "7.3 damage formula both factors; 7.3d reduction unspecified.",
+          "negative_control": "Do not add reductions or infer composition.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "trinket_reciprocal_switch",
+          "map_groups": [
+            "wards_sweeper",
+            "brush"
+          ],
+          "items": [],
+          "runes": [
+            "rune:ixtali-seedjar",
+            "rune:zombie-ward"
+          ],
+          "spells": [],
+          "events": [
+            "existing_trinket_ward",
+            "different_trinket_use",
+            "historical_despawn"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "3.3 dated reciprocal rule, current owner narrower.",
+          "negative_control": "Despawn not enemy ward destruction.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "fountain_speed_and_summoner",
+          "map_groups": [
+            "fountain",
+            "wind_zone",
+            "portal"
+          ],
+          "items": [],
+          "runes": [
+            "rune:nimbus-cloak",
+            "rune:celerity"
+          ],
+          "spells": [
+            "spell:ghost"
+          ],
+          "events": [
+            "recall_or_initial_fountain_speed_state",
+            "eligible_summoner_cast",
+            "separate_speed_sources",
+            "final_movement_cap_unknown"
+          ],
+          "precedence": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "Separate owner clocks and spell/rune predicates; final stacking unknown.",
+          "negative_control": "Recall not summoner cast.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "mountain_shield_rearm",
+          "map_groups": [
+            "mountain_dragon",
+            "outer_turret",
+            "gromp"
+          ],
+          "items": [
+            "item:sterak-s-gage"
+          ],
+          "runes": [
+            "rune:revitalize"
+          ],
+          "spells": [
+            "spell:barrier"
+          ],
+          "events": [
+            "incoming_source_class",
+            "mountain_rearm_window",
+            "shield_candidates",
+            "unresolved_shield_order"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "Owner champion/turret damage gate; five seconds, distinct shields.",
+          "negative_control": "Monster damage reset not implied; Barrier not soul refresh.",
+          "actual_result": null,
+          "current_admission": false
         }
       ],
       "metrics": {
@@ -27753,12 +28108,12 @@
         "historical_monster_stat_classes": 15,
         "additional_map_identity_candidates": 3,
         "source_pages": 8,
-        "scenario_count": 54,
-        "precedence_edges": 132,
+        "scenario_count": 64,
+        "precedence_edges": 157,
         "actual_results": 0,
         "current_admissions": 0
       },
-      "remaining": "All 177 item / 52 rune / 9 spell identities have documentary routing; pair-specific applicability and arbitrary configurations remain open. 41 groups have depth routes, with unshown parameters and source conflicts retained. Historical parameter follow-up adds bounded references, not current admissions. Native QA and final documentary closure pending.",
+      "remaining": "41 groups and nominal map-domain identities have integrated navigation review; specific applicability and configurations still open. No full pair or documentary closure. Native QA pending.",
       "native_ci": "pending",
       "runtime_activation_allowed": false,
       "release_admitted": false,
@@ -40651,6 +41006,2213 @@
         },
         "remaining": "Current continuity, uncovered camp rewards and scaling, precise geometry, event ordering and target-specific applicability remain unresolved. Dated parameter rows are not exhaustive.",
         "native_ci": "pending"
+      },
+      "integrated_qa_followup": {
+        "date": "2026-12-12",
+        "baseline": "4e01e019c637764f2f335d12d1c03f3421529845",
+        "state": "candidate_bounded_review_not_full_acceptance",
+        "verified_baseline_ci": [
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48947306943,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48947306760,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48947306755,
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48947306737,
+            "conclusion": "success"
+          }
+        ],
+        "historical_sources": [
+          {
+            "id": "camp_gold_25",
+            "patch": "2.5",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-5/",
+            "section": "Jungle Monsters / Bounties",
+            "groups": [
+              "wolves",
+              "krugs",
+              "raptors",
+              "gromp",
+              "herald",
+              "scuttler",
+              "red_normal",
+              "red_evolved",
+              "blue_normal",
+              "blue_evolved"
+            ],
+            "rule": {
+              "greater_wolf": 90,
+              "ancient_krug": 60,
+              "large_raptor": 60,
+              "small_raptor": 25,
+              "gromp": 130,
+              "herald": 250,
+              "scuttler": 100,
+              "red": 130,
+              "evolved_red": 180,
+              "blue": 130,
+              "evolved_blue": 180
+            },
+            "limit": "Dated gold, not current; later Herald changes. No camp sum or scaling inferred.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "camp_range_35",
+            "patch": "3.5",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/",
+            "section": "Jungle Camp Leashing",
+            "groups": [
+              "raptors",
+              "gromp",
+              "blue_normal",
+              "red_normal"
+            ],
+            "rule": {
+              "crimson_raptor": 1,
+              "gromp": 0.9,
+              "blue_sentinel": 0.9,
+              "red_brambleback": 1.5
+            },
+            "limit": "Attack range in source units, not reset radius; no current transfer.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "share_35",
+            "patch": "3.5",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-5/",
+            "section": "Shareable Red Brambleback and Blue Sentinel",
+            "groups": [
+              "blue_evolved",
+              "red_evolved"
+            ],
+            "rule": {
+              "historical_spawn_after_s": 420,
+              "drop_only_jungler_clear": true,
+              "drop_lifetime_s": 45,
+              "ally_pickup_s": 2.5,
+              "enemy_clear_no_drop": true
+            },
+            "limit": "Historical sharing; 7.0 pickup and owner six-minute phase separately retained.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "herald_economy_42",
+            "patch": "4.2",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2/",
+            "section": "Passive Gain for Gold and Minion Experience / Rift Herald",
+            "groups": [
+              "melee_minion",
+              "cannon_minion",
+              "herald"
+            ],
+            "rule": {
+              "global_gold_per_s": 3,
+              "melee_gold": 60,
+              "cannon_gold": 80,
+              "cannon_xp_source_units": 1800,
+              "herald_killer_gold": 40,
+              "herald_team_gold": 40,
+              "herald_xp_source_units": 1500,
+              "herald_despawn_s": 690,
+              "combat_delayed_despawn_s": 710
+            },
+            "limit": "Dated rewards; XP source units not normalized, team allocation unknown.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "herald_structure_43b",
+            "patch": "4.3b",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3b/",
+            "section": "Systems / Rift Herald",
+            "groups": [
+              "herald",
+              "outer_turret",
+              "inner_turret",
+              "inhibitor_turret"
+            ],
+            "rule": {
+              "first_hit_turret_max_hp_ratio": 0.8,
+              "second_hit_turret_max_hp_ratio": 0.4
+            },
+            "limit": "Dated charge coefficients; no current or shield interaction selected.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "herald_nexus_44",
+            "patch": "4.4",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-4/",
+            "section": "Rift Herald / In-game Quality of Life Changes",
+            "groups": [
+              "herald",
+              "nexus",
+              "outer_turret",
+              "inner_turret",
+              "inhibitor_turret"
+            ],
+            "rule": {
+              "nexus_max_hp_ratio": 0.25,
+              "herald_dies_after_one_nexus_hit": true,
+              "turret_last_attack_not_interrupted_by_target_leaving_range": true
+            },
+            "limit": "Historical last-hit and summoned actor branches only; no universal range bypass.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "ward_switch_33",
+            "patch": "3.3",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3/",
+            "section": "Trinket and Wards",
+            "groups": [
+              "wards_sweeper",
+              "brush"
+            ],
+            "rule": {
+              "different_trinket_use_despawns_old_trinket_wards": true
+            },
+            "limit": "Historical reciprocal removal; owner current explicitly supplies only control ward removal direction.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "elemental_33",
+            "patch": "3.3",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3/",
+            "section": "Elemental Rift / Dragon Buffs / Dragon Spawning",
+            "groups": [
+              "infernal_terrain",
+              "mountain_terrain",
+              "ocean_terrain",
+              "infernal_dragon",
+              "mountain_dragon",
+              "ocean_dragon",
+              "elder"
+            ],
+            "rule": {
+              "first_dragon_death_terrain": "killed_element",
+              "if_no_dragon_slain_terrain_changes_on_despawn": true,
+              "elder_execute_ignores_shield": true,
+              "elder_execute_excludes_invulnerability_and_death_immunity": true,
+              "elder_buff_only_living_at_grant": true,
+              "elder_buff_ends_on_death": true
+            },
+            "limit": "Historical Ranked/Normal implementation; terrain and recipients differ from owner wording; no current selection.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "scuttler_credit_53",
+            "patch": "5.3",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-3/",
+            "section": "Hex Rift Scuttler / New Mechanics",
+            "groups": [
+              "scuttler"
+            ],
+            "rule": {
+              "participation_window_s": 8,
+              "shared_bonus_bounty_ratio": 0.25
+            },
+            "limit": "Historical Hex season; later normal-only shrine branches excluded.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "retired_turret_shield_73",
+            "patch": "7.3",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Turret Related Adjustments",
+            "groups": [
+              "outer_turret",
+              "inner_turret",
+              "inhibitor_turret"
+            ],
+            "rule": {
+              "previous_next_turret_30s_shield_removed": true,
+              "previous_early_multi_champion_stat_bonus_removed": true
+            },
+            "limit": "Supersedes 6.2 historical shield and old early multi-champion branch, not owner plate anti-dive wording.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "retired_top_reduction_72c",
+            "patch": "7.2c",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/",
+            "section": "Battlefield / Baron Lane Minions",
+            "groups": [
+              "melee_minion",
+              "caster_minion",
+              "cannon_minion"
+            ],
+            "rule": {
+              "pre_360s_minion_vs_minion_damage_reduction_removed": true
+            },
+            "limit": "Do not use 6.2 top .75 branch as current or merge with 7.3 team lead.",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          }
+        ],
+        "formula_probes": [
+          {
+            "id": "infernal_soul_raw",
+            "refs": [
+              "infernal_dragon/soul_aoe_adaptive_damage_base",
+              "infernal_dragon/soul_bonus_ad_ratio",
+              "infernal_dragon/soul_ap_ratio"
+            ],
+            "inputs": [
+              "bonus_ad",
+              "ap"
+            ],
+            "expression": "180+.35*bonus_ad+.15*ap",
+            "example": {
+              "input": [
+                100,
+                200
+              ],
+              "expected": 245
+            },
+            "limit": "Raw adaptive packet; champion gate and selection separate.",
+            "current_admission": false
+          },
+          {
+            "id": "ocean_soul_raw_heal",
+            "refs": [
+              "ocean_dragon/soul_heal_base",
+              "ocean_dragon/soul_bonus_ad_ratio",
+              "ocean_dragon/soul_ap_ratio",
+              "ocean_dragon/soul_bonus_health_ratio"
+            ],
+            "inputs": [
+              "bonus_ad",
+              "ap",
+              "bonus_hp"
+            ],
+            "expression": "250+.48*bonus_ad+.25*ap+.1*bonus_hp",
+            "example": {
+              "input": [
+                100,
+                200,
+                1000
+              ],
+              "expected": 448
+            },
+            "limit": "Displayed total, no tick or heal modifier order.",
+            "current_admission": false
+          },
+          {
+            "id": "ocean_slayer_disputed",
+            "refs": [
+              "ocean_dragon/slayer_missing_health_heal_ratio_intro",
+              "ocean_dragon/slayer_missing_health_heal_ratio_detail"
+            ],
+            "inputs": [
+              "missing_hp"
+            ],
+            "expression": "[.028*missing_hp,.02*missing_hp]",
+            "example": {
+              "input": [
+                1000
+              ],
+              "expected": [
+                28,
+                20
+              ]
+            },
+            "limit": "Both alternatives retained; no selection.",
+            "current_admission": false
+          },
+          {
+            "id": "herald_eye_raw",
+            "refs": [
+              "herald/back_eye_hit_true_damage_ratio_of_herald_max_health"
+            ],
+            "inputs": [
+              "max_hp"
+            ],
+            "expression": ".05*max_hp",
+            "example": {
+              "input": [
+                10000
+              ],
+              "expected": 500
+            },
+            "limit": "Weakpoint eligibility and cooldown separate.",
+            "current_admission": false
+          },
+          {
+            "id": "elder_nominal_burn",
+            "refs": [
+              "elder/buff_true_damage_per_second",
+              "elder/buff_damage_duration_s"
+            ],
+            "inputs": [
+              "completed_seconds"
+            ],
+            "expression": "150*min(3,completed_seconds)",
+            "example": {
+              "input": [
+                3
+              ],
+              "expected": 450
+            },
+            "limit": "Nominal full duration; not actual ticks or refresh order.",
+            "current_admission": false
+          },
+          {
+            "id": "nexus_no_minion_incoming",
+            "refs": [
+              "nexus/no_enemy_minions_in_range_damage_taken_reduction"
+            ],
+            "inputs": [
+              "packet"
+            ],
+            "expression": ".2*packet",
+            "example": {
+              "input": [
+                1000
+              ],
+              "expected": 200
+            },
+            "limit": "Isolated eligible packet; no armor or shield order.",
+            "current_admission": false
+          },
+          {
+            "id": "turret_no_minion_incoming",
+            "refs": [
+              "outer_turret/no_enemy_minions_in_range_damage_taken_reduction"
+            ],
+            "inputs": [
+              "packet"
+            ],
+            "expression": ".25*packet",
+            "example": {
+              "input": [
+                1000
+              ],
+              "expected": 250
+            },
+            "limit": "Isolated guard, not crystal/true damage eligibility.",
+            "current_admission": false
+          },
+          {
+            "id": "outer_plate_reward_weakening",
+            "refs": [
+              "outer_turret/plate_reward_gold",
+              "outer_turret/plate_reward_gold_loss_per_interval",
+              "outer_turret/max_plate_reward_gold_loss"
+            ],
+            "inputs": [
+              "accepted_intervals"
+            ],
+            "expression": "140-min(40,10*accepted_intervals)",
+            "example": {
+              "input": [
+                6
+              ],
+              "expected": 100
+            },
+            "limit": "Caller supplies accepted steps, not exact boundary or gold split.",
+            "current_admission": false
+          },
+          {
+            "id": "outer_resistance_weakening",
+            "refs": [
+              "outer_turret/armor_mr_loss_per_interval",
+              "outer_turret/max_armor_mr_loss"
+            ],
+            "inputs": [
+              "accepted_intervals"
+            ],
+            "expression": "min(60,15*accepted_intervals)",
+            "example": {
+              "input": [
+                5
+              ],
+              "expected": 60
+            },
+            "limit": "Loss magnitude only.",
+            "current_admission": false
+          },
+          {
+            "id": "nexus_regen_ceiling",
+            "refs": [
+              "nexus/heal_per_second_when_not_attacked",
+              "nexus/regeneration_thresholds"
+            ],
+            "inputs": [
+              "eligible_seconds",
+              "hp",
+              "selected_cap_hp"
+            ],
+            "expression": "min(25*eligible_seconds,max(0,selected_cap_hp-hp))",
+            "example": {
+              "input": [
+                10,
+                1300,
+                1600
+              ],
+              "expected": 250
+            },
+            "limit": "Caller selects eligible branch and seconds.",
+            "current_admission": false
+          },
+          {
+            "id": "herald_charge_historical",
+            "refs": [
+              "source:herald_structure_43b"
+            ],
+            "inputs": [
+              "turret_max_hp"
+            ],
+            "expression": "[.8*turret_max_hp,.4*turret_max_hp]",
+            "example": {
+              "input": [
+                3000
+              ],
+              "expected": [
+                2400,
+                1200
+              ]
+            },
+            "limit": "4.3b historical raw amounts.",
+            "current_admission": false
+          },
+          {
+            "id": "herald_nexus_historical",
+            "refs": [
+              "source:herald_nexus_44"
+            ],
+            "inputs": [
+              "nexus_max_hp"
+            ],
+            "expression": ".25*nexus_max_hp",
+            "example": {
+              "input": [
+                4000
+              ],
+              "expected": 1000
+            },
+            "limit": "4.4 historical raw amount.",
+            "current_admission": false
+          }
+        ],
+        "group_routes": [
+          {
+            "group": "fountain",
+            "prior_depth_question_ref": "fountain",
+            "cluster": "movement",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "map_item_rune_spell_recovery",
+              "map_resource_clock",
+              "dragon_soul_heal_actor",
+              "fountain_speed_and_summoner"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "nexus",
+            "prior_depth_question_ref": "nexus",
+            "cluster": "structure",
+            "added_source_refs": [
+              "herald_nexus_44"
+            ],
+            "formula_refs": [
+              "nexus_no_minion_incoming",
+              "nexus_regen_ceiling"
+            ],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "nexus_regen_shield",
+              "herald_nexus_death_boundary"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "inhibitor_turret",
+            "prior_depth_question_ref": "inhibitor_turret",
+            "cluster": "structure",
+            "added_source_refs": [
+              "herald_structure_43b",
+              "herald_nexus_44",
+              "retired_turret_shield_73"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "inhibitor_wave",
+              "item_structure",
+              "crystal_backdoor",
+              "turret_plate_and_backdoor",
+              "historical_turret_shield_transition",
+              "turret_projectile_range_boundary"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "inner_turret",
+            "prior_depth_question_ref": "inner_turret",
+            "cluster": "structure",
+            "added_source_refs": [
+              "herald_structure_43b",
+              "herald_nexus_44",
+              "retired_turret_shield_73"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "crystal_backdoor",
+              "turret_plate_and_backdoor",
+              "historical_turret_shield_transition",
+              "turret_projectile_range_boundary"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "outer_turret",
+            "prior_depth_question_ref": "outer_turret",
+            "cluster": "structure",
+            "added_source_refs": [
+              "herald_structure_43b",
+              "herald_nexus_44",
+              "retired_turret_shield_73"
+            ],
+            "formula_refs": [
+              "turret_no_minion_incoming",
+              "outer_plate_reward_weakening",
+              "outer_resistance_weakening"
+            ],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "baron_wave",
+              "herald_actor",
+              "item_structure",
+              "rune_structure",
+              "map_item_rune_structure",
+              "map_item_rune_spell_structure",
+              "crystal_backdoor",
+              "baron_minion_item_rune",
+              "map_spellblade_repeat",
+              "map_nonchampion_incoming",
+              "turret_plate_and_backdoor",
+              "historical_turret_shield_transition",
+              "turret_projectile_range_boundary",
+              "mountain_shield_rearm"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "honeyfruit",
+            "prior_depth_question_ref": "honeyfruit",
+            "cluster": "movement",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "dragon_terrain",
+              "rune_plants",
+              "map_item_rune_spell_recovery",
+              "plant_seed_ward_replacement",
+              "honeyfruit_wounds_recovery",
+              "map_ally_recipient",
+              "map_resource_clock",
+              "plant_recovery_speed",
+              "historical_seedjar_plant_instance",
+              "dragon_soul_heal_actor"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "gromp",
+            "prior_depth_question_ref": "gromp",
+            "cluster": "camp",
+            "added_source_refs": [
+              "camp_gold_25",
+              "camp_range_35"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [
+              2
+            ],
+            "case_refs": [
+              "item_pve_cap",
+              "spell_smite",
+              "map_item_spell_monster",
+              "map_item_rune_spell_objective",
+              "legend_clear_credit",
+              "support_farm_bounty",
+              "smite_stat_scaling",
+              "pve_extra_onhit",
+              "pve_crit_recovery",
+              "map_nonchampion_incoming",
+              "monster_retaliation",
+              "mountain_shield_rearm"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "wolves",
+            "prior_depth_question_ref": "wolves",
+            "cluster": "camp",
+            "added_source_refs": [
+              "camp_gold_25"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [
+              7,
+              8
+            ],
+            "case_refs": [
+              "legend_clear_credit",
+              "monster_retaliation"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "blue_normal",
+            "prior_depth_question_ref": "blue_normal",
+            "cluster": "buff",
+            "added_source_refs": [
+              "camp_gold_25",
+              "camp_range_35"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [
+              3
+            ],
+            "case_refs": [
+              "map_resource_clock"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "blue_evolved",
+            "prior_depth_question_ref": "blue_evolved",
+            "cluster": "buff",
+            "added_source_refs": [
+              "camp_gold_25",
+              "share_35"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "blue_red_transfer",
+              "map_buff_share"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "blue_advanced",
+            "prior_depth_question_ref": "blue_advanced",
+            "cluster": "buff",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "blue_red_transfer",
+              "map_buff_share"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "baron",
+            "prior_depth_question_ref": "baron",
+            "cluster": "epic",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [
+              13
+            ],
+            "case_refs": [
+              "baron_wave",
+              "item_pve_cap",
+              "spell_smite",
+              "map_item_rune_structure",
+              "map_item_spell_monster",
+              "map_item_rune_spell_objective",
+              "map_item_rune_spell_structure",
+              "baron_gaze_debuff",
+              "smite_stat_scaling",
+              "baron_minion_item_rune",
+              "pve_extra_onhit",
+              "map_nonchampion_incoming",
+              "map_cc_source",
+              "map_kill_credit_negative",
+              "baron_gaze_owner_source",
+              "baron_and_super_aura",
+              "minion_push_and_barons_reduction"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "herald",
+            "prior_depth_question_ref": "herald",
+            "cluster": "epic",
+            "added_source_refs": [
+              "camp_gold_25",
+              "herald_economy_42",
+              "herald_structure_43b",
+              "herald_nexus_44"
+            ],
+            "formula_refs": [
+              "herald_eye_raw"
+            ],
+            "historical_candidate_indices": [
+              11,
+              12
+            ],
+            "case_refs": [
+              "herald_actor",
+              "herald_weakpoint_vs_spell",
+              "herald_nexus_death_boundary"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "brush",
+            "prior_depth_question_ref": "brush",
+            "cluster": "vision",
+            "added_source_refs": [
+              "ward_switch_33"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "dragon_terrain",
+              "scuttler_vision_speed",
+              "map_vision_distance",
+              "ward_replacement_scope",
+              "historical_control_ward_replacement",
+              "trinket_reciprocal_switch"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "wind_zone",
+            "prior_depth_question_ref": "wind_zone",
+            "cluster": "movement",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "spell_terrain",
+              "map_rune_spell_movement",
+              "portal_relocation_charge",
+              "fountain_speed_and_summoner"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "wards_sweeper",
+            "prior_depth_question_ref": "wards_sweeper",
+            "cluster": "vision",
+            "added_source_refs": [
+              "ward_switch_33"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "scuttler_vision_speed",
+              "plant_seed_ward_replacement",
+              "map_vision_distance",
+              "ward_replacement_scope",
+              "historical_control_ward_replacement",
+              "trinket_reciprocal_switch"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "raptors",
+            "prior_depth_question_ref": "raptors",
+            "cluster": "camp",
+            "added_source_refs": [
+              "camp_gold_25",
+              "camp_range_35"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [
+              5,
+              6
+            ],
+            "case_refs": [
+              "legend_clear_credit"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "red_normal",
+            "prior_depth_question_ref": "red_normal",
+            "cluster": "buff",
+            "added_source_refs": [
+              "camp_gold_25",
+              "camp_range_35"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [
+              4
+            ],
+            "case_refs": [
+              "red_transfer_champion_death",
+              "map_cc_source"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "red_evolved",
+            "prior_depth_question_ref": "red_evolved",
+            "cluster": "buff",
+            "added_source_refs": [
+              "camp_gold_25",
+              "share_35"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "blue_red_transfer",
+              "red_transfer_champion_death",
+              "map_buff_share"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "red_advanced",
+            "prior_depth_question_ref": "red_advanced",
+            "cluster": "buff",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "blue_red_transfer",
+              "red_transfer_champion_death",
+              "map_buff_share"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "portal",
+            "prior_depth_question_ref": "portal",
+            "cluster": "movement",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "spell_terrain",
+              "map_rune_spell_movement",
+              "portal_flash_cooldown",
+              "portal_relocation_charge",
+              "fountain_speed_and_summoner"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "blast_cone",
+            "prior_depth_question_ref": "blast_cone",
+            "cluster": "movement",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "dragon_terrain",
+              "rune_plants",
+              "plant_seed_ward_replacement",
+              "map_cc_source",
+              "plant_recovery_speed",
+              "historical_seedjar_plant_instance"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "krugs",
+            "prior_depth_question_ref": "krugs",
+            "cluster": "camp",
+            "added_source_refs": [
+              "camp_gold_25"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [
+              0,
+              1
+            ],
+            "case_refs": [
+              "krug_split",
+              "legend_clear_credit"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "infernal_dragon",
+            "prior_depth_question_ref": "infernal_dragon",
+            "cluster": "epic",
+            "added_source_refs": [
+              "elemental_33"
+            ],
+            "formula_refs": [
+              "infernal_soul_raw"
+            ],
+            "historical_candidate_indices": [
+              10
+            ],
+            "case_refs": [
+              "dragon_terrain",
+              "elder_execute_credit"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "mountain_dragon",
+            "prior_depth_question_ref": "mountain_dragon",
+            "cluster": "epic",
+            "added_source_refs": [
+              "elemental_33"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "dragon_terrain",
+              "smite_stat_scaling",
+              "map_ally_recipient",
+              "mountain_shield_rearm"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "ocean_dragon",
+            "prior_depth_question_ref": "ocean_dragon",
+            "cluster": "epic",
+            "added_source_refs": [
+              "elemental_33"
+            ],
+            "formula_refs": [
+              "ocean_soul_raw_heal",
+              "ocean_slayer_disputed"
+            ],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "dragon_terrain",
+              "map_item_rune_spell_recovery",
+              "honeyfruit_wounds_recovery",
+              "map_ally_recipient",
+              "dragon_soul_heal_actor"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "elder",
+            "prior_depth_question_ref": "elder",
+            "cluster": "epic",
+            "added_source_refs": [
+              "elemental_33"
+            ],
+            "formula_refs": [
+              "elder_nominal_burn"
+            ],
+            "historical_candidate_indices": [
+              14
+            ],
+            "case_refs": [
+              "spell_smite",
+              "map_item_rune_spell_objective",
+              "elder_execute_credit",
+              "map_kill_credit_negative",
+              "elder_refresh_death",
+              "elder_immunity_scope"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "scuttler",
+            "prior_depth_question_ref": "scuttler",
+            "cluster": "movement",
+            "added_source_refs": [
+              "camp_gold_25",
+              "scuttler_credit_53"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [
+              9
+            ],
+            "case_refs": [
+              "map_rune_spell_movement",
+              "scuttler_vision_speed",
+              "scuttler_participation_credit"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "scryer_bloom",
+            "prior_depth_question_ref": "scryer_bloom",
+            "cluster": "vision",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "rune_plants",
+              "plant_seed_ward_replacement",
+              "map_vision_distance",
+              "ward_replacement_scope",
+              "historical_seedjar_plant_instance"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "melee_minion",
+            "prior_depth_question_ref": "melee_minion",
+            "cluster": "minions",
+            "added_source_refs": [
+              "herald_economy_42",
+              "retired_top_reduction_72c"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "inhibitor_wave",
+              "baron_wave",
+              "item_pve_cap",
+              "crystal_backdoor",
+              "support_farm_bounty",
+              "pve_crit_recovery",
+              "nexus_regen_shield",
+              "minion_credit_split",
+              "historical_minion_growth_scope",
+              "baron_and_super_aura",
+              "minion_push_and_barons_reduction"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "caster_minion",
+            "prior_depth_question_ref": "caster_minion",
+            "cluster": "minions",
+            "added_source_refs": [
+              "retired_top_reduction_72c"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "inhibitor_wave",
+              "baron_wave",
+              "historical_minion_growth_scope",
+              "minion_push_and_barons_reduction"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "cannon_minion",
+            "prior_depth_question_ref": "cannon_minion",
+            "cluster": "minions",
+            "added_source_refs": [
+              "herald_economy_42",
+              "retired_top_reduction_72c"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "baron_wave",
+              "map_item_rune_spell_structure",
+              "baron_minion_item_rune",
+              "minion_credit_split",
+              "historical_minion_growth_scope",
+              "baron_and_super_aura",
+              "minion_push_and_barons_reduction"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "super_minion",
+            "prior_depth_question_ref": "super_minion",
+            "cluster": "minions",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "inhibitor_wave",
+              "baron_wave",
+              "baron_minion_item_rune",
+              "minion_credit_split",
+              "historical_minion_growth_scope",
+              "baron_and_super_aura"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "cannon_vehicle",
+            "prior_depth_question_ref": "cannon_vehicle",
+            "cluster": "minions",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "infernal_terrain",
+            "prior_depth_question_ref": "infernal_terrain",
+            "cluster": "terrain_timeline",
+            "added_source_refs": [
+              "elemental_33"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "dragon_terrain"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "mountain_terrain",
+            "prior_depth_question_ref": "mountain_terrain",
+            "cluster": "terrain_timeline",
+            "added_source_refs": [
+              "elemental_33"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "dragon_terrain",
+              "spell_terrain",
+              "portal_flash_cooldown"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "ocean_terrain",
+            "prior_depth_question_ref": "ocean_terrain",
+            "cluster": "terrain_timeline",
+            "added_source_refs": [
+              "elemental_33"
+            ],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [
+              "dragon_terrain"
+            ],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "early_timeline",
+            "prior_depth_question_ref": "early_timeline",
+            "cluster": "terrain_timeline",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "mid_timeline",
+            "prior_depth_question_ref": "mid_timeline",
+            "cluster": "terrain_timeline",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "late_timeline",
+            "prior_depth_question_ref": "late_timeline",
+            "cluster": "terrain_timeline",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [],
+            "state": "bounded_review_residual_open"
+          },
+          {
+            "group": "end_timeline",
+            "prior_depth_question_ref": "end_timeline",
+            "cluster": "terrain_timeline",
+            "added_source_refs": [],
+            "formula_refs": [],
+            "historical_candidate_indices": [],
+            "case_refs": [],
+            "state": "bounded_review_residual_open"
+          }
+        ],
+        "pair_routing": {
+          "policy": "Disjoint nominal identity-pair navigation context counts, not proven interactions. Case co-membership not pair adjudication; no route is unadjudicated, never independence. No legal-loadout or arbitrary configuration claim.",
+          "metrics": {
+            "items": {
+              "named_case_context": 98,
+              "family_or_residual_context": 1301,
+              "no_specific_route": 5858
+            },
+            "runes": {
+              "named_case_context": 101,
+              "family_or_residual_context": 370,
+              "no_specific_route": 1661
+            },
+            "spells": {
+              "named_case_context": 53,
+              "family_or_residual_context": 84,
+              "no_specific_route": 232
+            }
+          },
+          "per_group": [
+            {
+              "group": "fountain",
+              "domains": {
+                "items": {
+                  "named_case_context": 5,
+                  "family_or_residual_context": 72,
+                  "no_specific_route": 100
+                },
+                "runes": {
+                  "named_case_context": 4,
+                  "family_or_residual_context": 10,
+                  "no_specific_route": 38
+                },
+                "spells": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 4,
+                  "no_specific_route": 2
+                }
+              },
+              "map_peer_case_contexts": 5
+            },
+            {
+              "group": "nexus",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 29,
+                  "no_specific_route": 147
+                },
+                "runes": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 4,
+                  "no_specific_route": 47
+                },
+                "spells": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 4,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 2
+            },
+            {
+              "group": "inhibitor_turret",
+              "domains": {
+                "items": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 22,
+                  "no_specific_route": 153
+                },
+                "runes": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 6,
+                  "no_specific_route": 44
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 4,
+                  "no_specific_route": 4
+                }
+              },
+              "map_peer_case_contexts": 5
+            },
+            {
+              "group": "inner_turret",
+              "domains": {
+                "items": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 22,
+                  "no_specific_route": 153
+                },
+                "runes": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 6,
+                  "no_specific_route": 44
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 4,
+                  "no_specific_route": 4
+                }
+              },
+              "map_peer_case_contexts": 3
+            },
+            {
+              "group": "outer_turret",
+              "domains": {
+                "items": {
+                  "named_case_context": 8,
+                  "family_or_residual_context": 85,
+                  "no_specific_route": 84
+                },
+                "runes": {
+                  "named_case_context": 5,
+                  "family_or_residual_context": 4,
+                  "no_specific_route": 43
+                },
+                "spells": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 3
+                }
+              },
+              "map_peer_case_contexts": 10
+            },
+            {
+              "group": "honeyfruit",
+              "domains": {
+                "items": {
+                  "named_case_context": 7,
+                  "family_or_residual_context": 61,
+                  "no_specific_route": 109
+                },
+                "runes": {
+                  "named_case_context": 7,
+                  "family_or_residual_context": 5,
+                  "no_specific_route": 40
+                },
+                "spells": {
+                  "named_case_context": 4,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 2
+                }
+              },
+              "map_peer_case_contexts": 12
+            },
+            {
+              "group": "gromp",
+              "domains": {
+                "items": {
+                  "named_case_context": 14,
+                  "family_or_residual_context": 82,
+                  "no_specific_route": 81
+                },
+                "runes": {
+                  "named_case_context": 8,
+                  "family_or_residual_context": 5,
+                  "no_specific_route": 39
+                },
+                "spells": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 8
+            },
+            {
+              "group": "wolves",
+              "domains": {
+                "items": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 42,
+                  "no_specific_route": 133
+                },
+                "runes": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 10,
+                  "no_specific_route": 40
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 3
+            },
+            {
+              "group": "blue_normal",
+              "domains": {
+                "items": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 58,
+                  "no_specific_route": 116
+                },
+                "runes": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 8,
+                  "no_specific_route": 43
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 6
+                }
+              },
+              "map_peer_case_contexts": 2
+            },
+            {
+              "group": "blue_evolved",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 24,
+                  "no_specific_route": 152
+                },
+                "runes": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 8,
+                  "no_specific_route": 43
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 6
+                }
+              },
+              "map_peer_case_contexts": 3
+            },
+            {
+              "group": "blue_advanced",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 24,
+                  "no_specific_route": 152
+                },
+                "runes": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 8,
+                  "no_specific_route": 43
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 6
+                }
+              },
+              "map_peer_case_contexts": 3
+            },
+            {
+              "group": "baron",
+              "domains": {
+                "items": {
+                  "named_case_context": 14,
+                  "family_or_residual_context": 122,
+                  "no_specific_route": 41
+                },
+                "runes": {
+                  "named_case_context": 10,
+                  "family_or_residual_context": 24,
+                  "no_specific_route": 18
+                },
+                "spells": {
+                  "named_case_context": 4,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 3
+                }
+              },
+              "map_peer_case_contexts": 10
+            },
+            {
+              "group": "herald",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 29,
+                  "no_specific_route": 147
+                },
+                "runes": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 7,
+                  "no_specific_route": 44
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 8
+                }
+              },
+              "map_peer_case_contexts": 2
+            },
+            {
+              "group": "brush",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 173
+                },
+                "runes": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 1,
+                  "no_specific_route": 48
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 8
+                }
+              },
+              "map_peer_case_contexts": 11
+            },
+            {
+              "group": "wind_zone",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 13,
+                  "no_specific_route": 163
+                },
+                "runes": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 47
+                },
+                "spells": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 4
+            },
+            {
+              "group": "wards_sweeper",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 4,
+                  "no_specific_route": 172
+                },
+                "runes": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 1,
+                  "no_specific_route": 48
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 1,
+                  "no_specific_route": 7
+                }
+              },
+              "map_peer_case_contexts": 5
+            },
+            {
+              "group": "raptors",
+              "domains": {
+                "items": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 38,
+                  "no_specific_route": 139
+                },
+                "runes": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 10,
+                  "no_specific_route": 40
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 3
+            },
+            {
+              "group": "red_normal",
+              "domains": {
+                "items": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 34,
+                  "no_specific_route": 141
+                },
+                "runes": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 22,
+                  "no_specific_route": 28
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 4
+            },
+            {
+              "group": "red_evolved",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 35,
+                  "no_specific_route": 141
+                },
+                "runes": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 22,
+                  "no_specific_route": 29
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 6
+                }
+              },
+              "map_peer_case_contexts": 4
+            },
+            {
+              "group": "red_advanced",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 35,
+                  "no_specific_route": 141
+                },
+                "runes": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 22,
+                  "no_specific_route": 29
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 6
+                }
+              },
+              "map_peer_case_contexts": 4
+            },
+            {
+              "group": "portal",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 13,
+                  "no_specific_route": 163
+                },
+                "runes": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 46
+                },
+                "spells": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 4
+            },
+            {
+              "group": "blast_cone",
+              "domains": {
+                "items": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 32,
+                  "no_specific_route": 142
+                },
+                "runes": {
+                  "named_case_context": 6,
+                  "family_or_residual_context": 10,
+                  "no_specific_route": 36
+                },
+                "spells": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 6,
+                  "no_specific_route": 1
+                }
+              },
+              "map_peer_case_contexts": 12
+            },
+            {
+              "group": "krugs",
+              "domains": {
+                "items": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 38,
+                  "no_specific_route": 139
+                },
+                "runes": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 10,
+                  "no_specific_route": 40
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 3
+            },
+            {
+              "group": "infernal_dragon",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 39,
+                  "no_specific_route": 137
+                },
+                "runes": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 29,
+                  "no_specific_route": 22
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 6
+                }
+              },
+              "map_peer_case_contexts": 9
+            },
+            {
+              "group": "mountain_dragon",
+              "domains": {
+                "items": {
+                  "named_case_context": 5,
+                  "family_or_residual_context": 52,
+                  "no_specific_route": 120
+                },
+                "runes": {
+                  "named_case_context": 4,
+                  "family_or_residual_context": 17,
+                  "no_specific_route": 31
+                },
+                "spells": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 4
+                }
+              },
+              "map_peer_case_contexts": 11
+            },
+            {
+              "group": "ocean_dragon",
+              "domains": {
+                "items": {
+                  "named_case_context": 4,
+                  "family_or_residual_context": 52,
+                  "no_specific_route": 121
+                },
+                "runes": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 31,
+                  "no_specific_route": 18
+                },
+                "spells": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 4
+                }
+              },
+              "map_peer_case_contexts": 9
+            },
+            {
+              "group": "elder",
+              "domains": {
+                "items": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 60,
+                  "no_specific_route": 114
+                },
+                "runes": {
+                  "named_case_context": 4,
+                  "family_or_residual_context": 28,
+                  "no_specific_route": 20
+                },
+                "spells": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 2,
+                  "no_specific_route": 4
+                }
+              },
+              "map_peer_case_contexts": 3
+            },
+            {
+              "group": "scuttler",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 24,
+                  "no_specific_route": 152
+                },
+                "runes": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 9,
+                  "no_specific_route": 40
+                },
+                "spells": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 4
+                }
+              },
+              "map_peer_case_contexts": 4
+            },
+            {
+              "group": "scryer_bloom",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 176
+                },
+                "runes": {
+                  "named_case_context": 4,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 48
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 8
+                }
+              },
+              "map_peer_case_contexts": 4
+            },
+            {
+              "group": "melee_minion",
+              "domains": {
+                "items": {
+                  "named_case_context": 5,
+                  "family_or_residual_context": 71,
+                  "no_specific_route": 101
+                },
+                "runes": {
+                  "named_case_context": 5,
+                  "family_or_residual_context": 4,
+                  "no_specific_route": 43
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 8
+                }
+              },
+              "map_peer_case_contexts": 9
+            },
+            {
+              "group": "caster_minion",
+              "domains": {
+                "items": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 16,
+                  "no_specific_route": 161
+                },
+                "runes": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 8,
+                  "no_specific_route": 44
+                },
+                "spells": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 1,
+                  "no_specific_route": 8
+                }
+              },
+              "map_peer_case_contexts": 6
+            },
+            {
+              "group": "cannon_minion",
+              "domains": {
+                "items": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 19,
+                  "no_specific_route": 155
+                },
+                "runes": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 6,
+                  "no_specific_route": 43
+                },
+                "spells": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 7
+                }
+              },
+              "map_peer_case_contexts": 5
+            },
+            {
+              "group": "super_minion",
+              "domains": {
+                "items": {
+                  "named_case_context": 2,
+                  "family_or_residual_context": 9,
+                  "no_specific_route": 166
+                },
+                "runes": {
+                  "named_case_context": 3,
+                  "family_or_residual_context": 6,
+                  "no_specific_route": 43
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 8
+                }
+              },
+              "map_peer_case_contexts": 6
+            },
+            {
+              "group": "cannon_vehicle",
+              "domains": {
+                "items": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 11,
+                  "no_specific_route": 166
+                },
+                "runes": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 8,
+                  "no_specific_route": 44
+                },
+                "spells": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 1,
+                  "no_specific_route": 8
+                }
+              },
+              "map_peer_case_contexts": 0
+            },
+            {
+              "group": "infernal_terrain",
+              "domains": {
+                "items": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 9,
+                  "no_specific_route": 168
+                },
+                "runes": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 5,
+                  "no_specific_route": 47
+                },
+                "spells": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 4,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 8
+            },
+            {
+              "group": "mountain_terrain",
+              "domains": {
+                "items": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 13,
+                  "no_specific_route": 163
+                },
+                "runes": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 5,
+                  "no_specific_route": 46
+                },
+                "spells": {
+                  "named_case_context": 1,
+                  "family_or_residual_context": 3,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 10
+            },
+            {
+              "group": "ocean_terrain",
+              "domains": {
+                "items": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 9,
+                  "no_specific_route": 168
+                },
+                "runes": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 5,
+                  "no_specific_route": 47
+                },
+                "spells": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 4,
+                  "no_specific_route": 5
+                }
+              },
+              "map_peer_case_contexts": 8
+            },
+            {
+              "group": "early_timeline",
+              "domains": {
+                "items": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 177
+                },
+                "runes": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 52
+                },
+                "spells": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 9
+                }
+              },
+              "map_peer_case_contexts": 0
+            },
+            {
+              "group": "mid_timeline",
+              "domains": {
+                "items": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 177
+                },
+                "runes": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 52
+                },
+                "spells": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 9
+                }
+              },
+              "map_peer_case_contexts": 0
+            },
+            {
+              "group": "late_timeline",
+              "domains": {
+                "items": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 177
+                },
+                "runes": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 52
+                },
+                "spells": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 9
+                }
+              },
+              "map_peer_case_contexts": 0
+            },
+            {
+              "group": "end_timeline",
+              "domains": {
+                "items": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 177
+                },
+                "runes": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 52
+                },
+                "spells": {
+                  "named_case_context": 0,
+                  "family_or_residual_context": 0,
+                  "no_specific_route": 9
+                }
+              },
+              "map_peer_case_contexts": 0
+            }
+          ],
+          "map_pairs": {
+            "nominal": 820,
+            "case_co_context": 107,
+            "no_named_case_context": 713
+          },
+          "multi_component_case_classes": [
+            "000",
+            "001",
+            "010",
+            "011",
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        },
+        "cleanup": {
+          "policy": "Reuse owner keys and historical rows. Preserve prior evidence; explicit supersession for navigation only.",
+          "superseded_routes": [
+            {
+              "old": "source_parameter_followup.rows[6.2 turret shield]",
+              "new": "retired_turret_shield_73"
+            },
+            {
+              "old": "source_parameter_followup.rows[6.2 top minion reduction]",
+              "new": "retired_top_reduction_72c"
+            },
+            {
+              "old": "patch_reconciliation[7.0 Gaze quarantine]",
+              "new": "ledger_source_correction"
+            },
+            {
+              "old": "depth_followup.findings[Minion Push Buffs].rule partial damage ratio",
+              "new": "residual_identity_review.source_corrections[7.3 Minion Push Buffs]"
+            }
+          ]
+        },
+        "metrics": {
+          "historical_source_rows": 11,
+          "distinct_pages": 9,
+          "group_routes": 41,
+          "new_formula_probes": 12,
+          "existing_formula_probes": 10,
+          "additional_cases": 10,
+          "actual_results": 0,
+          "current_admissions": 0
+        },
+        "remaining": "Exact current rewards, scaling, rounding, geometry, recovery/ward details, cross-source conflicts, unadjudicated target-specific pairs remain. Bounded QA not full closure; no empirical work.",
+        "native_ci": "pending",
+        "current_admission": false
       }
     }
   }

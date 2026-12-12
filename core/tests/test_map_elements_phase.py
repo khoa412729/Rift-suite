@@ -259,3 +259,90 @@ class MapElementsPhaseTests(unittest.TestCase):
             "historical_seedjar_plant_instance", "historical_control_ward_replacement",
             "historical_turret_shield_transition", "historical_minion_growth_scope"
         } for r in self.phase["interaction_cases"]), review["metrics"]["additional_cases"])
+
+    def test_integrated_map_group_and_pair_routing(self):
+        q = self.phase["integrated_qa_followup"]
+        groups = {r["id"] for r in self.phase["owner_rows"]}
+        cases = self.phase["interaction_cases"]
+        self.assertEqual({r["group"] for r in q["group_routes"]}, groups)
+        self.assertEqual(len(q["group_routes"]), len(groups))
+        for row in q["group_routes"]:
+            g = row["group"]
+            self.assertEqual(row["prior_depth_question_ref"], g)
+            self.assertEqual(set(row["added_source_refs"]), {r["id"] for r in q["historical_sources"] if g in r["groups"]})
+            self.assertEqual(set(row["case_refs"]), {c["id"] for c in cases if g in c["map_groups"]})
+            self.assertEqual(row["state"], "bounded_review_residual_open")
+        families = self.phase["material_family_review"]["families"]
+        residual = self.phase["residual_identity_review"]["groups"]
+        routes = self.phase["material_family_review"]["identity_routes"]
+        pair = q["pair_routing"]
+        expected = {}
+        for row in pair["per_group"]:
+            g = row["group"]
+            for domain, members in routes.items():
+                counts = dict(named_case_context=0, family_or_residual_context=0, no_specific_route=0)
+                for member in members:
+                    i = member["id"]
+                    case = any(g in c["map_groups"] and i in c[domain] for c in cases)
+                    family = any(g in f["map_groups"] and i in f[domain] for f in families)
+                    res = any(f["domain"] == domain and g in f["map_groups"] and i in f["identities"] for f in residual)
+                    key = "named_case_context" if case else "family_or_residual_context" if family or res else "no_specific_route"
+                    counts[key] += 1
+                self.assertEqual(row["domains"][domain], counts)
+                agg = expected.setdefault(domain, dict.fromkeys(counts, 0))
+                for k, n in counts.items():
+                    agg[k] += n
+            self.assertEqual(row["map_peer_case_contexts"], sum(any(g in c["map_groups"] and peer in c["map_groups"] for c in cases) for peer in groups if peer != g))
+        self.assertEqual({r["group"] for r in pair["per_group"]}, groups)
+        self.assertEqual(len(pair["per_group"]), len(groups))
+        self.assertEqual(expected, pair["metrics"])
+        for domain, members in routes.items():
+            self.assertEqual(sum(expected[domain].values()), len(groups)*len(members))
+        m = pair["map_pairs"]
+        self.assertEqual(m["nominal"], len(groups)*(len(groups)-1)//2)
+        self.assertEqual(m["case_co_context"], sum(r["map_peer_case_contexts"] for r in pair["per_group"])//2)
+        self.assertEqual(m["no_named_case_context"]+m["case_co_context"], m["nominal"])
+        self.assertEqual(len(pair["multi_component_case_classes"]),8)
+        self.assertFalse(q["current_admission"])
+
+    def test_integrated_map_reference_arithmetic(self):
+        q = self.phase["integrated_qa_followup"]
+        sources = {r["id"]: r for r in q["historical_sources"]}
+        group_keys = {r["group"]+"/"+r["key"] for r in self.phase["field_depth_qa"]["field_routes"]}
+        self.assertEqual(len(sources),q["metrics"]["historical_source_rows"])
+        self.assertEqual(len({r["source_locator"] for r in sources.values()}),q["metrics"]["distinct_pages"])
+        for row in sources.values():
+            self.assertEqual(row["mode"],"standard_balance")
+            self.assertFalse(row["current_admission"])
+        evals = {
+            "infernal_soul_raw": lambda ad,ap: 180+.35*ad+.15*ap,
+            "ocean_soul_raw_heal": lambda ad,ap,hp: 250+.48*ad+.25*ap+.1*hp,
+            "ocean_slayer_disputed": lambda hp: [.028*hp,.02*hp],
+            "herald_eye_raw": lambda hp: .05*hp,
+            "elder_nominal_burn": lambda t: 150*min(3,t),
+            "nexus_no_minion_incoming": lambda x: .2*x,
+            "turret_no_minion_incoming": lambda x: .25*x,
+            "outer_plate_reward_weakening": lambda n: 140-min(40,10*n),
+            "outer_resistance_weakening": lambda n: min(60,15*n),
+            "nexus_regen_ceiling": lambda t,hp,cap: min(25*t,max(0,cap-hp)),
+            "herald_charge_historical": lambda hp: [.8*hp,.4*hp],
+            "herald_nexus_historical": lambda hp: .25*hp,
+        }
+        self.assertEqual({r["id"] for r in q["formula_probes"]},set(evals))
+        self.assertEqual(len(q["formula_probes"]),q["metrics"]["new_formula_probes"])
+        for row in q["formula_probes"]:
+            self.assertTrue(all(ref in group_keys or ref.removeprefix("source:") in sources for ref in row["refs"]))
+            result = evals[row["id"]](*row["example"]["input"])
+            expected = row["example"]["expected"]
+            if isinstance(expected,list):
+                self.assertEqual(len(result),len(expected))
+                for x,y in zip(result,expected):
+                    self.assertAlmostEqual(x,y)
+            else:
+                self.assertAlmostEqual(result,expected)
+            self.assertFalse(row["current_admission"])
+        self.assertEqual(evals["outer_plate_reward_weakening"](0),140)
+        self.assertEqual(evals["outer_plate_reward_weakening"](99),100)
+        self.assertEqual(evals["nexus_regen_ceiling"](10,1590,1600),10)
+        self.assertTrue(sources["retired_turret_shield_73"]["rule"]["previous_next_turret_30s_shield_removed"])
+        self.assertTrue(sources["retired_top_reduction_72c"]["rule"]["pre_360s_minion_vs_minion_damage_reduction_removed"])
