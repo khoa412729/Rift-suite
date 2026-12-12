@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "baseline": "358f9ccde2a13ccadfe8d3902a8ec0c3915b1362",
+  "base_matrix": "knowledge/consumer_demand.json#rune_pair_resolution",
+  "base_matrix_blob": "b409244b8f115c3d8e59e49ec0752a5878f32084",
+  "scope": {
+    "game": "wild_rift",
+    "map": "summoners_rift",
+    "region": "global",
+    "mode": "standard_balance",
+    "target_patch": "7.3h"
+  },
+  "policy": "Companion final audit receipt, not a second matrix or runtime source. Join by exact unordered entities and distinct context; preserve the original 1378 rows. All references historical and conditional, not pair verification. Reopen only for material new evidence or explicit owner direction.",
+  "stats": {
+    "base_pairs": 1378,
+    "base_candidates": 759,
+    "added_context_references": 15,
+    "new_candidate_pairs": 2,
+    "combined_candidates": 761,
+    "remaining_unmapped": 617,
+    "directional_questions": 1177,
+    "conditional_formulas": 12,
+    "current_admission": 0
+  },
+  "prior_ci": [
+    {
+      "name": "Suite core QA",
+      "id": 48475040300,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Suite Yi Lab QA",
+      "id": 48475040282,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Suite laboratory QA",
+      "id": 48475040491,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Suite strategy QA",
+      "id": 48475040443,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "entries": [
+    {
+      "id": "final_context_ref_1",
+      "entities": [
+        "rune:aery",
+        "rune:aery"
+      ],
+      "kind": "shield_overlap",
+      "context": "ally",
+      "relation": "Separate owners may create overlapping shields on one recipient; no stacking or order established.",
+      "unknown": [
+        "recipient eligibility",
+        "replacement vs separate pools",
+        "consumption order and expiry"
+      ],
+      "claim_ids": [
+        "parameter-7.3b-rune-aery-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_2",
+      "entities": [
+        "rune:aery",
+        "rune:guardian"
+      ],
+      "kind": "shield_overlap",
+      "context": "ally",
+      "relation": "Separate owners may create overlapping shields on one recipient; no stacking or order established.",
+      "unknown": [
+        "recipient eligibility",
+        "replacement vs separate pools",
+        "consumption order and expiry"
+      ],
+      "claim_ids": [
+        "parameter-7.3b-rune-aery-effect-rule-20261209",
+        "runes1-7.1-guardian-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_3",
+      "entities": [
+        "rune:aery",
+        "rune:courage-of-the-colossus"
+      ],
+      "kind": "shield_overlap",
+      "context": "ally",
+      "relation": "Separate owners may create overlapping shields on one recipient; no stacking or order established.",
+      "unknown": [
+        "recipient eligibility",
+        "replacement vs separate pools",
+        "consumption order and expiry"
+      ],
+      "claim_ids": [
+        "parameter-7.3b-rune-aery-effect-rule-20261209",
+        "runes1-4.3-courage-of-the-colossus-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_4",
+      "entities": [
+        "rune:aery",
+        "rune:nullifying-orb"
+      ],
+      "kind": "shield_overlap",
+      "context": "ally",
+      "relation": "Separate owners may create overlapping shields on one recipient; no stacking or order established.",
+      "unknown": [
+        "recipient eligibility",
+        "replacement vs separate pools",
+        "consumption order and expiry"
+      ],
+      "claim_ids": [
+        "parameter-7.3b-rune-aery-effect-rule-20261209",
+        "breadth-4.3-rune-nullifying-orb-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_5",
+      "entities": [
+        "rune:courage-of-the-colossus",
+        "rune:guardian"
+      ],
+      "kind": "shield_overlap",
+      "context": "ally",
+      "relation": "Separate owners may create overlapping shields on one recipient; no stacking or order established.",
+      "unknown": [
+        "recipient eligibility",
+        "replacement vs separate pools",
+        "consumption order and expiry"
+      ],
+      "claim_ids": [
+        "runes1-7.1-guardian-effect-rule-20261209",
+        "runes1-4.3-courage-of-the-colossus-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_6",
+      "entities": [
+        "rune:guardian",
+        "rune:nullifying-orb"
+      ],
+      "kind": "shield_overlap",
+      "context": "ally",
+      "relation": "Separate owners may create overlapping shields on one recipient; no stacking or order established.",
+      "unknown": [
+        "recipient eligibility",
+        "replacement vs separate pools",
+        "consumption order and expiry"
+      ],
+      "claim_ids": [
+        "runes1-7.1-guardian-effect-rule-20261209",
+        "breadth-4.3-rune-nullifying-orb-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_7",
+      "entities": [
+        "rune:fleet-footwork",
+        "rune:font-of-life"
+      ],
+      "kind": "heal_overlap",
+      "context": "ally",
+      "relation": "Qualifying ally healing and recipient self-healing may share a recipient; no simultaneous proc or shared modifier assumed.",
+      "unknown": [
+        "recipient selection",
+        "heal eligibility and timestamp",
+        "missing-health clamp and order"
+      ],
+      "claim_ids": [
+        "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+        "wide5-3.3-rune-fleet-footwork-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_8",
+      "entities": [
+        "rune:conqueror",
+        "rune:font-of-life"
+      ],
+      "kind": "heal_overlap",
+      "context": "ally",
+      "relation": "Qualifying ally healing and recipient self-healing may share a recipient; no simultaneous proc or shared modifier assumed.",
+      "unknown": [
+        "recipient selection",
+        "heal eligibility and timestamp",
+        "missing-health clamp and order"
+      ],
+      "claim_ids": [
+        "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+        "runes6-5.0-conqueror-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_9",
+      "entities": [
+        "rune:font-of-life",
+        "rune:grasp-of-the-undying"
+      ],
+      "kind": "heal_overlap",
+      "context": "ally",
+      "relation": "Qualifying ally healing and recipient self-healing may share a recipient; no simultaneous proc or shared modifier assumed.",
+      "unknown": [
+        "recipient selection",
+        "heal eligibility and timestamp",
+        "missing-health clamp and order"
+      ],
+      "claim_ids": [
+        "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+        "runes3-3.2-rune-grasp-of-the-undying-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_10",
+      "entities": [
+        "rune:font-of-life",
+        "rune:legend-bloodline"
+      ],
+      "kind": "heal_overlap",
+      "context": "ally",
+      "relation": "Qualifying ally healing and recipient self-healing may share a recipient; no simultaneous proc or shared modifier assumed.",
+      "unknown": [
+        "recipient selection",
+        "heal eligibility and timestamp",
+        "missing-health clamp and order"
+      ],
+      "claim_ids": [
+        "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+        "breadth-4.3-rune-legend-bloodline-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_11",
+      "entities": [
+        "rune:font-of-life",
+        "rune:second-wind"
+      ],
+      "kind": "heal_overlap",
+      "context": "ally",
+      "relation": "Qualifying ally healing and recipient self-healing may share a recipient; no simultaneous proc or shared modifier assumed.",
+      "unknown": [
+        "recipient selection",
+        "heal eligibility and timestamp",
+        "missing-health clamp and order"
+      ],
+      "claim_ids": [
+        "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+        "runes3-4.1b-rune-second-wind-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_12",
+      "entities": [
+        "rune:font-of-life",
+        "rune:triumph"
+      ],
+      "kind": "heal_overlap",
+      "context": "ally",
+      "relation": "Qualifying ally healing and recipient self-healing may share a recipient; no simultaneous proc or shared modifier assumed.",
+      "unknown": [
+        "recipient selection",
+        "heal eligibility and timestamp",
+        "missing-health clamp and order"
+      ],
+      "claim_ids": [
+        "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+        "runes3-3.0b-rune-triumph-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_13",
+      "entities": [
+        "rune:aery",
+        "rune:font-of-life"
+      ],
+      "kind": "ally_sustain_overlap",
+      "context": "ally",
+      "relation": "Historical ally healing and ally shielding can share a recipient; distinguish health restoration, shield pool and damage trigger.",
+      "unknown": [
+        "recipient selection and trigger",
+        "damage/heal/shield order",
+        "threshold sampling"
+      ],
+      "claim_ids": [
+        "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+        "parameter-7.3b-rune-aery-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": false
+    },
+    {
+      "id": "final_context_ref_14",
+      "entities": [
+        "rune:font-of-life",
+        "rune:guardian"
+      ],
+      "kind": "ally_sustain_overlap",
+      "context": "ally",
+      "relation": "Historical ally healing and ally shielding can share a recipient; distinguish health restoration, shield pool and damage trigger.",
+      "unknown": [
+        "recipient selection and trigger",
+        "damage/heal/shield order",
+        "threshold sampling"
+      ],
+      "claim_ids": [
+        "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+        "runes1-7.1-guardian-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": true
+    },
+    {
+      "id": "final_context_ref_15",
+      "entities": [
+        "rune:first-strike",
+        "rune:legend-alacrity"
+      ],
+      "kind": "attack_cadence",
+      "context": "same_owner",
+      "relation": "Historical First Strike has a finite combat window; attack speed can conditionally change eligible attack count, not cooldown or coefficient.",
+      "unknown": [
+        "attack timing",
+        "combat entry and packet eligibility",
+        "current First Strike window"
+      ],
+      "claim_ids": [
+        "runes2-4.3-rune-first-strike-effect-rule-20261209",
+        "accel-7.3-rune-legend-alacrity-effect-rule-20261209"
+      ],
+      "current_admission": false,
+      "new_candidate": true
+    }
+  ],
+  "external_empirical": "deferred_RC-018",
+  "native_ci": "pending"
+}

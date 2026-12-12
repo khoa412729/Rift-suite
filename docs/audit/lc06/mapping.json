@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "baseline": "1f0072dcad62a8fb1f8d6892aaa13c12cd2cca20",
+  "champions": [
+    "Galio",
+    "Braum",
+    "Kog'Maw",
+    "Poppy",
+    "Jax"
+  ],
+  "atoms": [
+    {
+      "id": "galio-w-shield",
+      "champion": "Galio",
+      "ability": "Shield of Durand",
+      "effect": "magic shield",
+      "condition": "shield available",
+      "claims": [
+        "review-73g-galio-field-durability"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    },
+    {
+      "id": "galio-w-reduction",
+      "champion": "Galio",
+      "ability": "Shield of Durand",
+      "effect": "damage reduction",
+      "condition": "while charging",
+      "claims": [
+        "review-73g-galio-field-durability"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    },
+    {
+      "id": "galio-r-shield",
+      "champion": "Galio",
+      "ability": "Hero's Entrance",
+      "effect": "ally magic shield",
+      "condition": "near allied target",
+      "claims": [
+        "review-73g-galio-field-durability",
+        "review-73g-depth-galio-hero"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    },
+    {
+      "id": "braum-r-airborne",
+      "champion": "Braum",
+      "ability": "Glacial Fissure",
+      "effect": "knockup",
+      "condition": "eligible hit",
+      "claims": [
+        "review-73g-braum-field-crowdcontrol"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    },
+    {
+      "id": "braum-r-slow",
+      "champion": "Braum",
+      "ability": "Glacial Fissure",
+      "effect": "slowing zone",
+      "condition": "inside zone",
+      "claims": [
+        "review-73g-braum-field-crowdcontrol"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    },
+    {
+      "id": "braum-w-leap",
+      "champion": "Braum",
+      "ability": "Stand Behind Me",
+      "effect": "ally leap",
+      "condition": "valid ally",
+      "claims": [
+        "review-73g-braum-field-crowdcontrol",
+        "review-73g-depth-braum-ally-leap"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    },
+    {
+      "id": "braum-w-defense",
+      "champion": "Braum",
+      "ability": "Stand Behind Me",
+      "effect": "defensive stats",
+      "condition": "on arrival",
+      "claims": [
+        "review-73g-braum-field-crowdcontrol",
+        "review-73g-depth-braum-ally-leap"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    },
+    {
+      "id": "kog-w-damage",
+      "champion": "Kog'Maw",
+      "ability": "Bio-Arcane Barrage",
+      "effect": "maximum-health magic attack damage",
+      "condition": "W active and eligible attack",
+      "claims": [
+        "review-73g-kogmaw-field-damage"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    },
+    {
+      "id": "kog-w-range",
+      "champion": "Kog'Maw",
+      "ability": "Bio-Arcane Barrage",
+      "effect": "attack range increase",
+      "condition": "W active",
+      "claims": [
+        "review-73g-kogmaw-field-damage"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    },
+    {
+      "id": "poppy-w-stop",
+      "champion": "Poppy",
+      "ability": "Steadfast Presence",
+      "effect": "dash stop",
+      "condition": "eligible enemy dash through active field",
+      "claims": [
+        "review-73g-poppy-access",
+        "inherited-provider-poppy"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    },
+    {
+      "id": "jax-e-dodge",
+      "champion": "Jax",
+      "ability": "Counter Strike",
+      "effect": "eligible attack dodge",
+      "condition": "active window and eligible attack",
+      "claims": [
+        "review-73g-jax-delivery",
+        "inherited-provider-jax"
+      ],
+      "limitation": "Existing claim interpretation only; no native execution or independent source verification."
+    }
+  ],
+  "mappings": [
+    {
+      "role": "magic_shield",
+      "claim": "review-73g-galio-field-durability",
+      "ability": "Shield of Durand",
+      "atoms": [
+        "galio-w-shield",
+        "galio-w-reduction"
+      ],
+      "status": "composite",
+      "note": "Role association only; not independent evidence or runtime admission."
+    },
+    {
+      "role": "ally_magic_shield",
+      "claim": "review-73g-galio-field-durability",
+      "ability": "Hero's Entrance",
+      "atoms": [
+        "galio-r-shield"
+      ],
+      "status": "mapped",
+      "note": "Role association only; not independent evidence or runtime admission."
+    },
+    {
+      "role": "airborne",
+      "claim": "review-73g-braum-field-crowdcontrol",
+      "ability": "Glacial Fissure",
+      "atoms": [
+        "braum-r-airborne"
+      ],
+      "status": "mapped",
+      "note": "Role association only; not independent evidence or runtime admission."
+    },
+    {
+      "role": "displacement",
+      "claim": "review-73g-braum-field-crowdcontrol",
+      "ability": "Glacial Fissure",
+      "atoms": [
+        "braum-r-airborne"
+      ],
+      "status": "mapped",
+      "note": "Role association only; not independent evidence or runtime admission."
+    },
+    {
+      "role": "slow",
+      "claim": "review-73g-braum-field-crowdcontrol",
+      "ability": "Glacial Fissure",
+      "atoms": [
+        "braum-r-slow"
+      ],
+      "status": "mapped",
+      "note": "Role association only; not independent evidence or runtime admission."
+    },
+    {
+      "role": "attack_protection",
+      "claim": "review-73g-braum-field-crowdcontrol",
+      "ability": "Stand Behind Me / Glacial Fissure",
+      "atoms": [
+        "braum-w-leap",
+        "braum-w-defense",
+        "braum-r-airborne"
+      ],
+      "status": "composite",
+      "note": "Role association only; not independent evidence or runtime admission."
+    },
+    {
+      "role": "attack",
+      "claim": "review-73g-kogmaw-field-damage",
+      "ability": "Bio-Arcane Barrage",
+      "atoms": [
+        "kog-w-damage"
+      ],
+      "status": "mapped",
+      "note": "Role association only; not independent evidence or runtime admission."
+    },
+    {
+      "role": "magic_source",
+      "claim": "review-73g-kogmaw-field-damage",
+      "ability": "Bio-Arcane Barrage",
+      "atoms": [
+        "kog-w-damage"
+      ],
+      "status": "mapped",
+      "note": "Role association only; not independent evidence or runtime admission."
+    },
+    {
+      "role": "ranged_attack",
+      "claim": "review-73g-kogmaw-field-damage",
+      "ability": "Bio-Arcane Barrage",
+      "atoms": [
+        "kog-w-damage",
+        "kog-w-range"
+      ],
+      "status": "composite",
+      "note": "Role association only; not independent evidence or runtime admission."
+    },
+    {
+      "role": "target_mark_damage",
+      "claim": "review-73g-kogmaw-field-damage",
+      "ability": "Bio-Arcane Barrage",
+      "atoms": [],
+      "status": "unresolved",
+      "note": "Attack damage does not establish target marking."
+    },
+    {
+      "role": "dash_gate",
+      "claim": "review-73g-poppy-access",
+      "ability": "Steadfast Presence",
+      "atoms": [
+        "poppy-w-stop"
+      ],
+      "status": "mapped",
+      "note": "Role association only; not independent evidence or runtime admission."
+    },
+    {
+      "role": "blink_exception",
+      "claim": "review-73g-poppy-access",
+      "ability": "Steadfast Presence",
+      "atoms": [],
+      "status": "unresolved",
+      "note": "Dash stop does not establish blink behavior."
+    },
+    {
+      "role": "attack_gate",
+      "claim": "review-73g-jax-delivery",
+      "ability": "Counter Strike",
+      "atoms": [
+        "jax-e-dodge"
+      ],
+      "status": "mapped",
+      "note": "Role association only; not independent evidence or runtime admission."
+    }
+  ]
+}

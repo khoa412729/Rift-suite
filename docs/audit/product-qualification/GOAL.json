@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "PM-QUAL-01",
+  "status": "COMPLETED",
+  "branch": "dev/prematch-product-qualification",
+  "baseline": "f7543433f16bfe18a0f6ff7a9aa5e377c010185a",
+  "main": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+  "artifactSha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0",
+  "objective": "Qualify existing Strategist for actual prematch utility and repair observed high-impact defects, not expand the suite.",
+  "authority": {
+    "basis": "Owner requests preparation and reduced routine continuation prompts, 2026-12-09; future effects require current user scope and connector permission",
+    "allowed": [
+      "Read pinned sources and evidence",
+      "Run bounded browser and native QA",
+      "Prepare or implement reversible, evidence-backed presentation and interaction fixes on this development branch within current user scope",
+      "Record findings, reproducible evidence and coherent commits",
+      "Reconcile CI and retry bounded technical failures"
+    ],
+    "excluded": [
+      "Main merge or release",
+      "Score/weight changes",
+      "New knowledge admission or protected data changes",
+      "Rights clearance by assumption",
+      "External distribution",
+      "Deletion without dependency and rollback review",
+      "New cross-module runtime dependency",
+      "Background agent or scheduling"
+    ]
+  },
+  "methodReference": {
+    "repository": "khoa412729/Fundamentals",
+    "ref": "a4ba4ab4d3b32758562ff751838a49f132e0be32",
+    "path": "agent-harness/PROTOCOL.md",
+    "scope": "Personal AI OS v3.2 host-operated protocol; current authorization only, existing runtime fixed ACC routes not repurposed"
+  },
+  "budget": {
+    "maxTasks": 8,
+    "maxAttemptsPerTask": 3,
+    "maxTotalAttempts": 24,
+    "measure": "task attempts, not connector calls/tokens"
+  },
+  "tasks": [
+    {
+      "id": "Q0",
+      "status": "DONE",
+      "attempts": 1,
+      "depends": [],
+      "gate": "Verify live heads, product identity, latest CI and scope",
+      "evidence": [
+        "LC08 final run 48125021780 job 147685580258 success",
+        "artifact 16197148085 metadata digest sha256:8bc7cdbc174c36426a67e25ebc99e1eddf88604041071af1e8debe6d4e94c15a",
+        "LC05C ZIP independently hashed e738f1eb060b3f2ee59d841f266ceab86e4eb3006d31e18d14fd40558ff9a4f5; CRC all 34 entries PASS; candidate hash matched"
+      ]
+    },
+    {
+      "id": "Q1",
+      "status": "DONE",
+      "attempts": 1,
+      "depends": [
+        "Q0"
+      ],
+      "gate": "Execute actual UI baseline across at least partial/full Quick, guided entry and S-draft; include correction, ban, own pick, Build, Game Plan, pool and persistence when supported. Record origin, action counts, scroll/read burden and failures. Separate scripted timing from human timing.",
+      "evidence": [
+        "docs/audit/product-qualification/BASELINE_SMOKE.json (initial Quick scenario only; Q1 not complete)",
+        "docs/audit/product-qualification/Q1_ANALYTICAL.json",
+        "Historical preparation note superseded by observed native run 48141354169 / job 147743555957 success; five scenarios, 141 actions, 56 assertions.",
+        "docs/audit/product-qualification/Q1_NATIVE.json"
+      ]
+    },
+    {
+      "id": "Q2",
+      "status": "DONE",
+      "attempts": 1,
+      "depends": [
+        "Q1"
+      ],
+      "gate": "Review outputs against predeclared context-specific qualitative rubric; inspect existing 12 specialist templates before proposing changes. Compare alternatives and counterexamples, label AI review not independent. Record at most three high-impact evidenced defects, or conclude no repair warranted.",
+      "evidence": [
+        "docs/audit/product-qualification/Q2_REVIEW.md"
+      ]
+    },
+    {
+      "id": "Q3",
+      "status": "DONE",
+      "attempts": 1,
+      "depends": [
+        "Q2"
+      ],
+      "gate": "Implement at most three supported reversible fixes or record justified no-change; preserve scores, pins, save91 and offline behavior. Separate approval-dependent semantic/scoring changes; no duplicate engine or generic cleanup.",
+      "evidence": [
+        "6253749440ae3699ec9b7d75ead482f8627c3e4d source repair; 6bc50d8bb9cc3a7b172968241e0e97824f2fa648 candidate",
+        "Q4_EVIDENCE.json; qualification and full regression succeeded"
+      ]
+    },
+    {
+      "id": "Q4",
+      "status": "DONE",
+      "attempts": 1,
+      "depends": [
+        "Q3"
+      ],
+      "gate": "Matched before/after UI and output comparison, exact candidate identity, deterministic build and required native QA per WORKFLOW for runtime change; preserve original benchmarks/failures; ordinary revert rehearsal; observed CI and evidence.",
+      "evidence": [
+        "Q4_EVIDENCE.json; both CI runs observed, artifact identity, preserved report-only failures, exact-product-tree rollback rehearsal"
+      ]
+    },
+    {
+      "id": "Q5",
+      "status": "DONE",
+      "attempts": 1,
+      "depends": [
+        "Q4"
+      ],
+      "gate": "Close technical qualification slice with exact tested SHA, observed gates, top remaining issues and practical acceptance package; no product release claim.",
+      "evidence": [
+        "Q5_ACCEPTANCE.md; technical closure and practical acceptance package, external gates unchanged"
+      ]
+    }
+  ],
+  "external": [
+    {
+      "id": "X1",
+      "status": "WAITING_EXTERNAL",
+      "need": "Owner actual device, OS/browser, role/pool preferences and timed human workflows; not a prerequisite for synthetic engineering work"
+    },
+    {
+      "id": "X2",
+      "status": "WAITING_EXTERNAL",
+      "need": "Independent strategic review and authorized client evidence"
+    },
+    {
+      "id": "X3",
+      "status": "APPROVAL_REQUIRED",
+      "need": "Intended distribution scope, source rights and release authorization; unchanged compatibility and release gates"
+    }
+  ],
+  "next": "No ready technical task in PM-QUAL-01. X1/X2 await external evidence; X3 requires owner authorization. Do not merge or release.",
+  "stop": "Continue ready work same turn; checkpoint not a stop. Stop only technical slice complete, true external blocker with no ready work, approval boundary, exhausted budget or unavoidable platform limit. Reconcile uncertain effects before retry; no background promise. User-initiated resume can be a short status request with execution intent; read this goal and current branch, verify parent/readback and actual evidence. Status-only questions do not authorize writes.",
+  "rollback": "Revert scoped commits in reverse order on development branch; preserve history, old candidate, fixtures and all release gates. No force push.",
+  "metrics": {
+    "initialUserGoalTurns": 1,
+    "additionalContinuationTurns": 1,
+    "taskAttempts": 6,
+    "notes": "Initial Q1 smoke preliminary; two harness invocations due to local browser fallback race, not two completed tasks or organic product failure. Extended analytical run: 4 scenarios, 106 actions, 38 assertions passed; first guided fixture corrected to own-slot-first, not a product failure. Native file blocked locally. Native CI subsequently confirmed baseline and candidate; Q1–Q5 completed in authorized continuation. Off-ref rollback rehearsal, not a live revert."
+  },
+  "baselineArtifactSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+  "testedCandidate": "6bc50d8bb9cc3a7b172968241e0e97824f2fa648",
+  "completionScope": "PASS_TECHNICAL_SCOPE_NOT_RELEASE; external gates remain open"
+}

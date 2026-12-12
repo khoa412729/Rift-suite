@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "lane": "finished_static",
+  "pool": [
+    "Guinsoo's Rageblade",
+    "Terminus",
+    "Blade of the Ruined King"
+  ],
+  "budgets": [
+    3000,
+    6500
+  ],
+  "max_items": 2,
+  "level": 13,
+  "e_rank": 4,
+  "r_rank": 3,
+  "targets": {
+    "armored": {
+      "max_hp": 10000,
+      "armor": 150,
+      "mr": 100
+    }
+  },
+  "burst_ms": 2000,
+  "duration_ms": 6000,
+  "incoming": {
+    "physical": 1000,
+    "magic": 500,
+    "true": 0
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "patch": "7.3g",
+  "scope": "Prematch-only pair shortlist; diagnostic contribution sensitivity, not replacement scoring or independent efficacy",
+  "groups": [
+    "counter",
+    "composition",
+    "identity"
+  ],
+  "weights": [
+    0,
+    30,
+    100
+  ],
+  "cases": [
+    {
+      "id": "H02-control",
+      "origin": "historical",
+      "role": 2,
+      "pair": [
+        "Galio",
+        "Ahri"
+      ],
+      "allies": {},
+      "enemies": {
+        "0": "Garen",
+        "1": "Lee Sin"
+      }
+    },
+    {
+      "id": "H02-test",
+      "origin": "historical",
+      "role": 2,
+      "pair": [
+        "Galio",
+        "Ahri"
+      ],
+      "allies": {},
+      "enemies": {
+        "0": "Gwen",
+        "1": "Evelynn"
+      }
+    },
+    {
+      "id": "H04-control",
+      "origin": "historical",
+      "role": 4,
+      "pair": [
+        "Braum",
+        "Pyke"
+      ],
+      "allies": {
+        "3": "Jinx"
+      },
+      "enemies": {
+        "0": "Nasus",
+        "1": "Evelynn",
+        "3": "Jhin"
+      }
+    },
+    {
+      "id": "H04-test",
+      "origin": "historical",
+      "role": 4,
+      "pair": [
+        "Braum",
+        "Pyke"
+      ],
+      "allies": {
+        "3": "Jinx"
+      },
+      "enemies": {
+        "0": "Camille",
+        "1": "Nocturne",
+        "3": "Ashe"
+      }
+    },
+    {
+      "id": "H05-control",
+      "origin": "historical",
+      "role": 3,
+      "pair": [
+        "Kog'Maw",
+        "Miss Fortune"
+      ],
+      "allies": {
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Teemo",
+        "1": "Evelynn",
+        "4": "Soraka"
+      }
+    },
+    {
+      "id": "H05-test",
+      "origin": "historical",
+      "role": 3,
+      "pair": [
+        "Kog'Maw",
+        "Miss Fortune"
+      ],
+      "allies": {
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Ornn",
+        "1": "Rammus",
+        "4": "Nautilus"
+      }
+    },
+    {
+      "id": "G-mixed",
+      "role": 2,
+      "pair": [
+        "Galio",
+        "Ahri"
+      ],
+      "allies": {
+        "1": "Vi"
+      },
+      "enemies": {
+        "0": "Gwen",
+        "1": "Lee Sin",
+        "3": "Jinx"
+      },
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "G-magic",
+      "role": 2,
+      "pair": [
+        "Galio",
+        "Ahri"
+      ],
+      "allies": {
+        "1": "Vi"
+      },
+      "enemies": {
+        "0": "Garen",
+        "1": "Evelynn",
+        "2": "Brand"
+      },
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "G-empty",
+      "role": 2,
+      "pair": [
+        "Galio",
+        "Ahri"
+      ],
+      "allies": {},
+      "enemies": {},
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "B-projectile",
+      "role": 4,
+      "pair": [
+        "Braum",
+        "Pyke"
+      ],
+      "allies": {
+        "3": "Jinx"
+      },
+      "enemies": {
+        "0": "Garen",
+        "3": "Ashe"
+      },
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "B-entry",
+      "role": 4,
+      "pair": [
+        "Braum",
+        "Pyke"
+      ],
+      "allies": {
+        "3": "Jinx"
+      },
+      "enemies": {
+        "0": "Camille",
+        "1": "Nocturne"
+      },
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "B-no-carry",
+      "role": 4,
+      "pair": [
+        "Braum",
+        "Pyke"
+      ],
+      "allies": {},
+      "enemies": {
+        "1": "Nocturne"
+      },
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "K-durable",
+      "role": 3,
+      "pair": [
+        "Kog'Maw",
+        "Miss Fortune"
+      ],
+      "allies": {
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Ornn",
+        "1": "Amumu"
+      },
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "K-denial",
+      "role": 3,
+      "pair": [
+        "Kog'Maw",
+        "Miss Fortune"
+      ],
+      "allies": {
+        "4": "Lulu"
+      },
+      "enemies": {
+        "0": "Jax",
+        "1": "Rammus"
+      },
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "K-no-peel",
+      "role": 3,
+      "pair": [
+        "Kog'Maw",
+        "Miss Fortune"
+      ],
+      "allies": {},
+      "enemies": {
+        "0": "Ornn",
+        "1": "Rammus"
+      },
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "Y-denial",
+      "role": 1,
+      "pair": [
+        "Master Yi",
+        "Xin Zhao"
+      ],
+      "allies": {
+        "0": "Garen"
+      },
+      "enemies": {
+        "0": "Jax",
+        "4": "Shen"
+      },
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "Y-retaliation",
+      "role": 1,
+      "pair": [
+        "Master Yi",
+        "Xin Zhao"
+      ],
+      "allies": {
+        "0": "Garen"
+      },
+      "enemies": {
+        "1": "Rammus"
+      },
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "Y-empty",
+      "role": 1,
+      "pair": [
+        "Master Yi",
+        "Xin Zhao"
+      ],
+      "allies": {},
+      "enemies": {},
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "G-ban",
+      "role": 2,
+      "pair": [
+        "Galio",
+        "Ahri"
+      ],
+      "allies": {},
+      "enemies": {
+        "1": "Evelynn"
+      },
+      "bans": [
+        "Galio"
+      ],
+      "origin": "new_author_controls_not_independent"
+    },
+    {
+      "id": "B-pool",
+      "role": 4,
+      "pair": [
+        "Braum",
+        "Pyke"
+      ],
+      "allies": {
+        "3": "Jinx"
+      },
+      "enemies": {
+        "1": "Nocturne"
+      },
+      "pool": {
+        "Pyke": 2
+      },
+      "onlyPool": true,
+      "origin": "new_author_controls_not_independent"
+    }
+  ]
+}

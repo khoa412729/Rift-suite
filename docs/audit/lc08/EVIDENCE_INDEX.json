@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "CURRENT_INTERNAL_CANDIDATE_RELEASE_BLOCKED",
+  "product": {
+    "commit": "1f0072dcad62a8fb1f8d6892aaa13c12cd2cca20",
+    "blob": "e767291d8ef43f8c88bdd1f5ca609fc5bb8fb1b2",
+    "sha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+    "bytes": 1295835
+  },
+  "main": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+  "evidence": [
+    {
+      "id": "LC05A",
+      "ref": "c8caf8669f17767886fbebab73cf455aed41e06e",
+      "path": "docs/audit/kira/LC05_UX_BASELINE_ACCEPTANCE.json",
+      "run": 48072833669,
+      "artifact": 16171998950,
+      "scope": "baseline automation; historical audit branch; metadata digest only"
+    },
+    {
+      "id": "LC05B",
+      "ref": "1f0072dcad62a8fb1f8d6892aaa13c12cd2cca20",
+      "path": "docs/audit/kira/LC05B_ACCEPTANCE.json",
+      "run": 48075293601,
+      "artifact": 16172689064,
+      "scope": "superseded presentation candidate; preserve"
+    },
+    {
+      "id": "LC05C",
+      "ref": "1f0072dcad62a8fb1f8d6892aaa13c12cd2cca20",
+      "path": "docs/audit/LC05C_INTEGRATION_ACCEPTANCE.json",
+      "run": 48098840723,
+      "scope": "integrated exact artifact"
+    },
+    {
+      "id": "LC05C-regression",
+      "ref": "1f0072dcad62a8fb1f8d6892aaa13c12cd2cca20",
+      "path": "docs/audit/kira/LC05C_REPAIRED_ACCEPTANCE.json",
+      "run": 48097184358,
+      "artifact": 16184453860,
+      "scope": "full exact product regression; historical comparators separately scoped"
+    },
+    {
+      "id": "LC06",
+      "ref": "531686181f5877e5e7b0ee89877054d662c14482",
+      "path": "docs/audit/lc06/ACCEPTANCE.json",
+      "run": 48112045134,
+      "artifact": 16190404853,
+      "scope": "structural pilot only; freeze"
+    },
+    {
+      "id": "LC07",
+      "ref": "e10d6b4d597704f0448e3d539d6dab0be9779d38",
+      "path": "docs/audit/lc07/ACCEPTANCE.json",
+      "run": 48121352090,
+      "artifact": 16194759010,
+      "scope": "readiness review, not product acceptance"
+    },
+    {
+      "id": "LC08-trace",
+      "ref": "fa7d8c0f712fd8091de140374f9c16530f8926d6",
+      "path": "docs/audit/lc08/trace.json",
+      "run": 48123626316,
+      "artifact": 16194839409,
+      "scope": "Fresh CI PASS; all 11 failure traces reproduced; downloaded ZIP digest and CRC independently checked. Not semantic acceptance."
+    }
+  ],
+  "ledger": {
+    "path": "strategy/v1c/docs/release_gates.json",
+    "historicalCandidate": "9ef3f1afd780fcad18b86d64a5ade87745f71d89",
+    "reconciliation": "docs/audit/lc07/READINESS.json",
+    "pass": 6,
+    "partial": 6,
+    "blocked": 1,
+    "sourceReviewedClaims": 262,
+    "remainingNoBaselineOrReview": 631
+  },
+  "archivePolicy": "Commit-pinned records are durable; Actions artifacts may expire. No ZIP archive or independent digest verification claimed by LC08; preserve raw logs and approved artifacts where available; do not redistribute source material.",
+  "releaseAuthorized": false,
+  "productAcceptance": false,
+  "analyticalEvidence": {
+    "path": "docs/audit/lc08/FACTORIAL_OBSERVATIONS.json",
+    "observations": 80,
+    "scope": "local Chromium analytical sweep using set_content and storage shim; native file blocked; not human or physical-device certification"
+  },
+  "latestReview": "docs/audit/lc08/ACCEPTANCE.json"
+}

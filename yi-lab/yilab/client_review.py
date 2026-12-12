@@ -1,18 +1,15 @@
 """Review ledger for client observations. Attestations are not automatic certification."""
 import argparse
-import hashlib
 import json
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
-from .client_evidence import ROOT, read_json, require, validate
+from .client_evidence import ROOT, read_json, require, validate, group_key
+from .serialization import digest as _digest
 
 def digest(row):
-    return hashlib.sha256(json.dumps(row,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
-
-def group_key(row):
-    return (row["measurement"],row["setup"],row["client_build"],
-            json.dumps(row["conditions"],sort_keys=True,separators=(",",":"),allow_nan=False))
+    # Preserve the original ASCII-escaped review digest contract.
+    return _digest(row, ensure_ascii=True)
 
 def review_report(bundle,protocol,reviews,attachments):
     intake=validate(bundle,protocol,attachments)
