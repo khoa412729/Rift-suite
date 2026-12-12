@@ -973,9 +973,9 @@
     "active_batch": "RC-004/008 independent Map Elements depth and material cross-domain review",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "map_elements_integrated_qa_candidate",
+    "status": "map_elements_source_gate_candidate",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify integrated QA candidate; resolve named residual source gaps and target predicates before bounded map acceptance. Preserve empirical deferral, champion sequencing and consumer freeze.",
+    "next": "Verify exact candidate CI; close remaining source-limited and material target-specific predicates before bounded documentary acceptance; preserve empirical deferral and champion sequencing.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -24507,7 +24507,7 @@
     "map_elements_phase": {
       "date": "2026-12-12",
       "baseline": "8bb1263ba4967e909daa343c8fae71b7e8486e26",
-      "state": "field_depth_qa_and_ledger_correction_candidate",
+      "state": "source_gate_and_formula_readthrough_candidate",
       "scope": "Independent standard 5v5 Map Elements, map-only and map × item/rune/spell including all pair/triple/four-domain material families. 41 owner navigation groups are not exhaustive map identity inventory.",
       "source_paths": [
         "evidence/owner_client_tooltip_intake_2026-12-10.json#folders[name=Map Elements]",
@@ -28113,7 +28113,7 @@
         "actual_results": 0,
         "current_admissions": 0
       },
-      "remaining": "41 groups and nominal map-domain identities have integrated navigation review; specific applicability and configurations still open. No full pair or documentary closure. Native QA pending.",
+      "remaining": "41 groups routed and 16 scoped champion-gated component predicates checked against owner evidence; exact current source gaps, positive target eligibility, rune and pair-specific applicability/configurations remain open. Native QA pending.",
       "native_ci": "pending",
       "runtime_activation_allowed": false,
       "release_admitted": false,
@@ -43211,6 +43211,497 @@
           "current_admissions": 0
         },
         "remaining": "Exact current rewards, scaling, rounding, geometry, recovery/ward details, cross-source conflicts, unadjudicated target-specific pairs remain. Bounded QA not full closure; no empirical work.",
+        "native_ci": {
+          "commit": "9ccc0ed41df14c4cd24297333f7627bd2832693b",
+          "conclusion": "success",
+          "core": 48948394453,
+          "yi_lab": 48948394451,
+          "laboratory": 48948394459,
+          "strategy": 48948394471
+        },
+        "current_admission": false
+      },
+      "final_source_gate_followup": {
+        "date": "2026-12-12",
+        "baseline": "9ccc0ed41df14c4cd24297333f7627bd2832693b",
+        "state": "documentary_source_gate_candidate_residual_open",
+        "verified_baseline_ci": {
+          "core": 48948394453,
+          "yi_lab": 48948394451,
+          "laboratory": 48948394459,
+          "strategy": 48948394471,
+          "conclusion": "success"
+        },
+        "historical_sources": [
+          {
+            "id": "herald_single_charge_70",
+            "patch": "7.0",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+            "section": "Rift Herald",
+            "groups": [
+              "herald",
+              "outer_turret",
+              "inner_turret",
+              "inhibitor_turret"
+            ],
+            "rule": {
+              "successful_turret_charges_before_weakened": 1,
+              "additional_charge_allowed_in_weakened_state": false,
+              "remaining_attack_type": "basic_attack"
+            },
+            "limit": "Supersedes use of the 4.3b second-charge branch for 7.0. First-charge amount and exact 7.3h continuity not selected.",
+            "source_id": "riot_global",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "scryer_base_direction_43",
+            "patch": "4.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3/",
+            "section": "Scryer's Bloom",
+            "groups": [
+              "scryer_bloom"
+            ],
+            "rule": {
+              "base_direction_fixed": true,
+              "enemy_attack_destroys_without_vision": true
+            },
+            "limit": "Historical base-plant branch only; no global plant direction or current radius inferred.",
+            "source_id": "riot_global",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          },
+          {
+            "id": "summoned_herald_charge_gold_73",
+            "patch": "7.3",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "section": "Rift Herald",
+            "groups": [
+              "herald",
+              "outer_turret",
+              "inner_turret",
+              "inhibitor_turret"
+            ],
+            "rule": {
+              "charge_gold_previous": 200,
+              "charge_gold": 50
+            },
+            "limit": "Charge reward, not kill reward or charge damage; no allocation or 7.3h continuity inferred.",
+            "source_id": "riot_global",
+            "mode": "standard_balance",
+            "region": "global",
+            "retrieved_at": "2026-12-12",
+            "current_admission": false
+          }
+        ],
+        "source_attempts": [
+          {
+            "source_locator": "https://www.riftpatchnotes.com/unit/honeyfruit",
+            "groups": [
+              "honeyfruit"
+            ],
+            "disposition": "no_numeric_coefficients_found",
+            "limit": "Archive not independently authoritative; no current healing/mana coefficient.",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://www.riftpatchnotes.com/unit/blast-cone",
+            "groups": [
+              "blast_cone"
+            ],
+            "disposition": "no_numeric_geometry_found",
+            "limit": "No radius/collision resolution.",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://www.riftpatchnotes.com/unit/melee-minion",
+            "groups": [
+              "melee_minion"
+            ],
+            "disposition": "dated_reward_already_routed",
+            "limit": "No complete current base/growth table.",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://www.riftpatchnotes.com/unit/gromp",
+            "groups": [
+              "gromp"
+            ],
+            "disposition": "historical_mirror_not_current",
+            "limit": "Archive dated 3.5; publisher 7.3 changed monster statistics and removed gold scaling; no current rewards adopted.",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://www.riftpatchnotes.com/unit/blue-buff",
+            "groups": [
+              "blue_normal",
+              "blue_evolved",
+              "blue_advanced"
+            ],
+            "disposition": "undated_community_regeneration_not_selected",
+            "limit": "No verified current coefficient or phase continuity.",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://www.riftpatchnotes.com/unit/red-buff",
+            "groups": [
+              "red_normal",
+              "red_evolved",
+              "red_advanced"
+            ],
+            "disposition": "conflicts_with_owner_duration_and_slow",
+            "limit": "Do not override owner 90s or separate burn/transfer triggers.",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://wrstats.app/en/spells",
+            "groups": [],
+            "disposition": "7.3g_not_current_7.3h",
+            "limit": "Teleport 150s historical; owner Arena sample excluded; Riot 7.3h standard cooldown already routed. Smite charge count conflict; no current selection.",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://wildrifter.com/en/spells",
+            "groups": [],
+            "disposition": "mixed_date_community_reference",
+            "limit": "No independent current Teleport or Smite coefficient admission.",
+            "current_admission": false
+          }
+        ],
+        "event_projection": {
+          "direct_nonchampion_object_groups": [
+            "nexus",
+            "inhibitor_turret",
+            "inner_turret",
+            "outer_turret",
+            "honeyfruit",
+            "gromp",
+            "wolves",
+            "blue_normal",
+            "blue_evolved",
+            "blue_advanced",
+            "baron",
+            "herald",
+            "raptors",
+            "red_normal",
+            "red_evolved",
+            "red_advanced",
+            "blast_cone",
+            "krugs",
+            "infernal_dragon",
+            "mountain_dragon",
+            "ocean_dragon",
+            "elder",
+            "scuttler",
+            "scryer_bloom",
+            "melee_minion",
+            "caster_minion",
+            "cannon_minion",
+            "super_minion",
+            "cannon_vehicle"
+          ],
+          "mixed_context_groups": [
+            "fountain",
+            "brush",
+            "wind_zone",
+            "wards_sweeper",
+            "portal"
+          ],
+          "terrain_groups": [
+            "infernal_terrain",
+            "mountain_terrain",
+            "ocean_terrain"
+          ],
+          "guide_summary_groups": [
+            "early_timeline",
+            "mid_timeline",
+            "late_timeline",
+            "end_timeline"
+          ],
+          "limit": "Projection applies only to direct nonchampion source or target event as applicable to the component. No full group pair exclusion; champion/recipient interactions, ownership, indirect effects and unreviewed components remain open. No direct actor is inferred from terrain or guide."
+        },
+        "component_gates": [
+          {
+            "domain": "items",
+            "id": "item:blade-of-the-ruined-king",
+            "component": "slow_counter",
+            "source": {
+              "folder": 3,
+              "observation_index": 9,
+              "key": "slow_trigger"
+            },
+            "source_value": "three basic attack or ability hits on enemy champion",
+            "direct_nonchampion_only": true,
+            "limit": "Only champion hits advance slow counter; monster on-hit and cap remain separate.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:the-collector",
+            "component": "execute",
+            "source": {
+              "folder": 3,
+              "observation_index": 24,
+              "key": "trigger"
+            },
+            "source_value": "damage enemy champion below execute threshold",
+            "direct_nonchampion_only": true,
+            "limit": "Nonchampion target does not satisfy execute gate; gold/threshold growth not inferred.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:hexoptics-c44",
+            "component": "range_bonus",
+            "source": {
+              "folder": 3,
+              "observation_index": 32,
+              "key": "range_bonus_trigger"
+            },
+            "source_value": "champion damaged by owner within previous 3s dies",
+            "direct_nonchampion_only": true,
+            "limit": "Nonchampion death does not satisfy range-credit predicate; generic distance scaling not excluded.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:morellonomicon",
+            "component": "wounds",
+            "source": {
+              "folder": 3,
+              "observation_index": 46,
+              "key": "trigger"
+            },
+            "source_value": "magic damage to enemy champion",
+            "direct_nonchampion_only": true,
+            "limit": "Map-object magic damage does not satisfy the displayed champion-target wounds trigger.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:liandry-s-torment",
+            "component": "combat_ramp",
+            "source": {
+              "folder": 3,
+              "observation_index": 61,
+              "key": "damage_increase_per_second_in_champion_combat_fraction"
+            },
+            "source_value": 0.02,
+            "direct_nonchampion_only": true,
+            "limit": "Fighting a nonchampion alone is not champion combat; burn trigger remains separately eligible or unresolved.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:force-of-nature",
+            "component": "incoming_stack",
+            "source": {
+              "folder": 3,
+              "observation_index": 82,
+              "key": "trigger"
+            },
+            "source_value": "take ability damage from enemy champion",
+            "direct_nonchampion_only": true,
+            "limit": "A direct nonchampion damage source alone cannot satisfy enemy-champion ability gate.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:force-of-nature",
+            "component": "stack_refresh",
+            "source": {
+              "folder": 3,
+              "observation_index": 82,
+              "key": "refresh_trigger"
+            },
+            "source_value": "deal damage to enemy champion",
+            "direct_nonchampion_only": true,
+            "limit": "Damage to a direct nonchampion alone cannot satisfy champion-target refresh gate.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:heartsteel",
+            "component": "charged_hit",
+            "source": {
+              "folder": 3,
+              "observation_index": 83,
+              "key": "trigger"
+            },
+            "source_value": "charged attack against enemy champion",
+            "direct_nonchampion_only": true,
+            "limit": "A direct nonchampion hit is not the charged champion attack; permanent gain not inferred.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:thornmail",
+            "component": "wounds",
+            "source": {
+              "folder": 3,
+              "observation_index": 85,
+              "key": "grievous_wounds_trigger"
+            },
+            "source_value": "enemy champion hits owner with attack OR owner deals damage to enemy champion",
+            "direct_nonchampion_only": true,
+            "limit": "Neither direct nonchampion attacker nor target meets the champion wounds gate; retaliation is separate.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:amaranth-s-twinguard",
+            "component": "combat_stacks",
+            "source": {
+              "folder": 3,
+              "observation_index": 90,
+              "key": "trigger"
+            },
+            "source_value": "combat with enemy champion",
+            "direct_nonchampion_only": true,
+            "limit": "Map-only combat does not satisfy enemy-champion combat predicate.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:plated-steelcaps",
+            "component": "basic_attack_reduction",
+            "source": {
+              "folder": 2,
+              "observation_index": 46,
+              "key": "champion_basic_attack_damage_reduction_fraction"
+            },
+            "source_value": 0.1,
+            "direct_nonchampion_only": true,
+            "limit": "A direct nonchampion attack is not champion basic attack; armor remains separate.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:armored-advance",
+            "component": "basic_attack_reduction",
+            "source": {
+              "folder": 2,
+              "observation_index": 52,
+              "key": "champion_basic_attack_damage_reduction_fraction"
+            },
+            "source_value": 0.1,
+            "direct_nonchampion_only": true,
+            "limit": "A direct nonchampion attack is not champion basic attack; armor remains separate.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "items",
+            "id": "item:armored-advance",
+            "component": "physical_shield",
+            "source": {
+              "folder": 2,
+              "observation_index": 52,
+              "key": "trigger"
+            },
+            "source_value": "receive physical damage from champion",
+            "direct_nonchampion_only": true,
+            "limit": "Direct nonchampion physical damage alone does not satisfy champion-source shield trigger.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "spells",
+            "id": "spell:heal",
+            "component": "direct_recipient",
+            "source": {
+              "folder": "Spells",
+              "observation_index": 1,
+              "key": "targets",
+              "entity_candidate": "Hồi Máu / Heal"
+            },
+            "source_value": [
+              "self",
+              "lowest-health nearby allied champion"
+            ],
+            "direct_nonchampion_only": true,
+            "limit": "Map object is not the self/allied-champion recipient; healing while interacting with map remains possible.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "spells",
+            "id": "spell:exhaust",
+            "component": "direct_target",
+            "source": {
+              "folder": "Spells",
+              "observation_index": 3,
+              "key": "target",
+              "entity_candidate": "Exhaust / Kiệt Sức"
+            },
+            "source_value": "selected enemy champion",
+            "direct_nonchampion_only": true,
+            "limit": "Direct nonchampion object not the specified enemy champion.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "domain": "spells",
+            "id": "spell:ignite",
+            "component": "direct_target",
+            "source": {
+              "folder": "Spells",
+              "observation_index": 6,
+              "key": "target",
+              "entity_candidate": "Thiêu Đốt / Ignite"
+            },
+            "source_value": "enemy champion",
+            "direct_nonchampion_only": true,
+            "limit": "Direct nonchampion object not the specified enemy champion.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ],
+        "formula_source_readthrough": {
+          "probe_ids": [
+            "infernal_soul_raw",
+            "ocean_soul_raw_heal",
+            "ocean_slayer_disputed",
+            "herald_eye_raw",
+            "elder_nominal_burn",
+            "nexus_no_minion_incoming",
+            "turret_no_minion_incoming",
+            "outer_plate_reward_weakening",
+            "outer_resistance_weakening",
+            "nexus_regen_ceiling",
+            "herald_charge_historical",
+            "herald_nexus_historical"
+          ],
+          "method": "Native tests resolve original owner fact keys through primary field pointers and dated source rule keys; compare actual conditional arithmetic examples.",
+          "limit": "No runtime evaluation, exact current claim or inferred stacking order."
+        },
+        "metrics": {
+          "new_historical_rows": 3,
+          "source_attempt_rows": 8,
+          "group_projection_count": 41,
+          "direct_object_groups": 29,
+          "component_gate_rows": 16,
+          "component_event_projection_contexts": 464,
+          "formula_source_readthrough_probes": 12,
+          "actual_results": 0,
+          "current_admissions": 0
+        },
+        "remaining": "Exact current parameters, target-specific positive predicates, rune gates and configurations remain open; scoped component event exclusions do not close whole pairs.",
         "native_ci": "pending",
         "current_admission": false
       }

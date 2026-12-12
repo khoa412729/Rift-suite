@@ -65,6 +65,9 @@ class CoreReferenceTests(unittest.TestCase):
         self.assertEqual(len(p["yi_receipts"]["internal_pairs"]), 4)
         s = query("section", name="master_yi_multi_component_exception_review", path=["routing_overlay"])["result"]
         self.assertEqual(s["reference"]["nominal"], 81900)
+        m = query("section", name="map_elements_phase", path=["final_source_gate_followup","metrics"])["result"]
+        self.assertEqual(m["reference"]["formula_source_readthrough_probes"], 12)
+        self.assertEqual(m["reference"]["current_admissions"], 0)
         g = query("section", name="item_rune_spell", path=["bounded_nonchampion_acceptance"])["result"]
         self.assertIsNotNone(g["reference"])
         for args in ({"operation":"entity","entity_id":"champion:jax"},

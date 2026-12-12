@@ -346,3 +346,88 @@ class MapElementsPhaseTests(unittest.TestCase):
         self.assertEqual(evals["nexus_regen_ceiling"](10,1590,1600),10)
         self.assertTrue(sources["retired_turret_shield_73"]["rule"]["previous_next_turret_30s_shield_removed"])
         self.assertTrue(sources["retired_top_reduction_72c"]["rule"]["pre_360s_minion_vs_minion_damage_reduction_removed"])
+
+    def test_map_component_gate_owner_readthrough(self):
+        q = self.phase["final_source_gate_followup"]
+        e = q["event_projection"]
+        partitions = [e[k] for k in ("direct_nonchampion_object_groups", "mixed_context_groups", "terrain_groups", "guide_summary_groups")]
+        flattened = [g for part in partitions for g in part]
+        self.assertEqual(len(flattened), len(set(flattened)))
+        self.assertEqual(set(flattened), {r["id"] for r in self.phase["owner_rows"]})
+        owner = {i: load("evidence/owner_client_tooltip_intake_2026-12-11_items%d.json" % i)["observations"] for i in (2, 3)}
+        spells = next(f["files"] for f in self.owner["folders"] if f["name"] == "Spells")
+        routes = self.phase["material_family_review"]["identity_routes"]
+        seen = set()
+        for row in q["component_gates"]:
+            loc = row["source"]
+            self.assertIn(row["id"], {r["id"] for r in routes[row["domain"]]})
+            key = (row["id"], row["component"])
+            self.assertNotIn(key, seen)
+            seen.add(key)
+            if row["domain"] == "items":
+                obs = owner[loc["folder"]][loc["observation_index"]]
+                self.assertEqual(obs["identity_candidate"]["entity_id"], row["id"])
+                actual = obs["effect"][loc["key"]]
+            else:
+                sample = spells[loc["observation_index"]]["sample"]
+                self.assertEqual(sample["entity_candidate"], loc["entity_candidate"])
+                actual = sample["facts"][loc["key"]]
+            self.assertEqual(actual, row["source_value"])
+            self.assertTrue(row["direct_nonchampion_only"] and row["limit"])
+            self.assertIsNone(row["actual_result"])
+            self.assertFalse(row["current_admission"])
+        m = q["metrics"]
+        self.assertEqual(m["component_gate_rows"], len(seen))
+        self.assertEqual(m["component_event_projection_contexts"], len(seen)*len(partitions[0]))
+        self.assertEqual(m["group_projection_count"], len(flattened))
+        self.assertEqual(m["source_attempt_rows"], len(q["source_attempts"]))
+        self.assertEqual(m["new_historical_rows"], len(q["historical_sources"]))
+        sources = {r["id"]: r for r in q["historical_sources"]}
+        self.assertEqual(sources["herald_single_charge_70"]["rule"]["successful_turret_charges_before_weakened"], 1)
+        self.assertFalse(sources["herald_single_charge_70"]["rule"]["additional_charge_allowed_in_weakened_state"])
+        self.assertFalse(any(r["current_admission"] for r in q["historical_sources"]+q["source_attempts"]))
+        self.assertFalse(q["current_admission"])
+
+    def test_map_formula_coefficients_read_original_facts(self):
+        q = self.phase["integrated_qa_followup"]
+        f = next(f["files"] for f in self.owner["folders"] if f["name"] == "Map Elements")
+        routes = {r["group"]+"/"+r["key"]: r for r in self.phase["field_depth_qa"]["field_routes"]}
+        sources = {r["id"]: r["rule"] for r in q["historical_sources"]}
+        def params(row):
+            result = []
+            for ref in row["refs"]:
+                if ref.startswith("source:"):
+                    result.append(sources[ref.removeprefix("source:")])
+                else:
+                    route = routes[ref]
+                    self.assertEqual(len(route["variant_routes"]), 1)
+                    result.append(f[route["variant_routes"][0]["primary_index"]]["sample"]["facts"][route["key"]])
+            return result
+        formulas = {
+            "infernal_soul_raw": lambda p,x: p[0]+p[1]*x[0]+p[2]*x[1],
+            "ocean_soul_raw_heal": lambda p,x: p[0]+sum(a*b for a,b in zip(p[1:],x)),
+            "ocean_slayer_disputed": lambda p,x: [a*x[0] for a in p],
+            "herald_eye_raw": lambda p,x: p[0]*x[0],
+            "elder_nominal_burn": lambda p,x: p[0]*min(p[1],x[0]),
+            "nexus_no_minion_incoming": lambda p,x: (1-p[0])*x[0],
+            "turret_no_minion_incoming": lambda p,x: (1-p[0])*x[0],
+            "outer_plate_reward_weakening": lambda p,x: p[0]-min(p[2],p[1]*x[0]),
+            "outer_resistance_weakening": lambda p,x: min(p[1],p[0]*x[0]),
+            "nexus_regen_ceiling": lambda p,x: min(p[0]*x[0],max(0,x[2]-x[1])),
+            "herald_charge_historical": lambda p,x: [p[0][k]*x[0] for k in ("first_hit_turret_max_hp_ratio","second_hit_turret_max_hp_ratio")],
+            "herald_nexus_historical": lambda p,x: p[0]["nexus_max_hp_ratio"]*x[0],
+        }
+        ids = self.phase["final_source_gate_followup"]["formula_source_readthrough"]["probe_ids"]
+        self.assertEqual(set(ids), set(formulas))
+        for row in q["formula_probes"]:
+            p = params(row)
+            if row["id"] == "nexus_regen_ceiling":
+                self.assertEqual(p[1], [.4,.7])  # Branch selection remains the caller's responsibility.
+            val = formulas[row["id"]](p,row["example"]["input"])
+            expected = row["example"]["expected"]
+            if isinstance(expected,list):
+                self.assertEqual(len(val),len(expected))
+                for a,b in zip(val,expected):
+                    self.assertAlmostEqual(a,b)
+            else:
+                self.assertAlmostEqual(val,expected)
