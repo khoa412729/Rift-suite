@@ -2484,13 +2484,38 @@
           "probe_policy": "Synthetic input fixtures in existing conditional rules; derive exact parameter reads per class variant, no persisted coefficient or field duplication."
         },
         "prior_native_ci": {
-          "commit": "8a6326b432730423eb915172bbbe97ec11997d48",
+          "commit": "7a0d1f6f23be204489be8692b0952a60547e4ea0",
           "verified_at_readback": true,
-          "core": 48927895505,
-          "yi_lab": 48927895527,
-          "laboratory": 48927895553,
-          "strategy": 48927895517
+          "core": 48929653691,
+          "yi_lab": 48929653701,
+          "laboratory": 48929653679,
+          "strategy": 48929653657
         }
+      },
+      "unified_item_qa": {
+        "baseline": "7a0d1f6f23be204489be8692b0952a60547e4ea0",
+        "state": "integrated_documentary_candidate_pending_native_ci",
+        "scope": "All three owner receipts as one 177-identity documentary catalog; not shop legality.",
+        "helper": "tools/owner_item_field_qa.py#unified_catalog",
+        "duplicate_review": "tools/owner_item_field_qa.py#cross_receipt_duplicate_review",
+        "reference_counts": {
+          "receipt_identities": [
+            15,
+            69,
+            95
+          ],
+          "unique_identities": 177,
+          "historical_catalog_members": 175,
+          "overlapping_identities": 2,
+          "numeric_duplicate_comparisons": 13,
+          "receipt_local_fields": 1525
+        },
+        "remaining": [
+          "Verify native integrated regression, including cross-tier boundaries; finish per-field and rule/exception residuals across all three receipts.",
+          "No full runtime reachability, live eligibility, stacking or global event-order assertion."
+        ],
+        "runtime_activation_allowed": false,
+        "release_admitted": false
       }
     },
     "item_pair_resolution": {

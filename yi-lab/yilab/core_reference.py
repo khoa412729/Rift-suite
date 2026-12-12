@@ -41,7 +41,7 @@ INPUTS = {
 BASELINE_BLOBS = {
     "ledger": "eb8fca45271050612d5efa1b24627c17065cf248",
     "demand": "33ead33fecc7bde6161098264744b24b3f8881aa",
-    "backlog": "6128289608bd947f0909f34f68e09468888730e6",
+    "backlog": "393e752728c867b0aac918502d9a03e0d4f8e060",
     "owner": "61e888b4d5e491811d35009a5f1bbf9631f757ab",
     "owner_items2": "bb2cd83e8ff09506bafe0c1671af0f2008155116",
     "owner_items3": "16c73157c1688b5817c1fd76d22fc812d57e2d89",

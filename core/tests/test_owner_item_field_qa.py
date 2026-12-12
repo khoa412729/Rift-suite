@@ -95,3 +95,71 @@ class OwnerItemFieldQATests(unittest.TestCase):
         self.assertFalse(rows[3,"item:diadem-of-songs","effect.heal_max_mana_fraction"]["owner_value_runtime_consumption_established"])
         self.assertGreater(self.summary["by_folder"]["3"]["isolated_formula_fields_without_static_trace"], 0)
         self.assertGreater(self.summary["reference_probe_cases"], 42)
+
+
+    def test_unified_catalog_and_duplicate_sources(self):
+        c = self.summary["unified_catalog"]
+        self.assertEqual(c["identities"],177)
+        self.assertEqual(c["historical_members"],175)
+        self.assertEqual(c["receipt_identity_counts"],{"1":15,"2":69,"3":95})
+        self.assertEqual(set(c["shared_identities"]),{"item:boots-of-speed","item:blade-of-the-ruined-king"})
+        self.assertEqual(c["duplicate_field_states"],{"agree":13})
+        self.assertEqual(c["unique_owner_pool_routes"],574)
+        self.assertEqual((c["entities_with_first_formula"],c["entities_with_items2_rule"],c["entities_with_items3_formula"]),(6,43,66))
+        catalog = {r["entity_id"]:r for r in self.result["catalog"]}
+        self.assertEqual(set(catalog),{r["entity_id"] for r in self.result["rows"]})
+        self.assertEqual({e for e,r in catalog.items() if not r["historical_catalog_member"]},
+                         {"item:mejai-s-soulstealer","item:fimbulwinter"})
+        self.assertTrue(catalog["item:blade-of-the-ruined-king"]["first_formula_refs"])
+        self.assertTrue(catalog["item:blade-of-the-ruined-king"]["items3_formula_refs"])
+        self.assertTrue(all(not r["current_admission"] and r["actual_result"] is None for r in catalog.values()))
+        self.assertTrue(all(v>0 for v in c["direct_rule_identities"].values()))
+
+    def test_cross_tier_mechanic_boundaries(self):
+        # Use only extracted fields and existing arithmetic. These are isolated
+        # per-effect results, not simultaneous equipment legality or event order.
+        def v(folder,name,pointer):
+            return self.rows[folder,"item:"+name,pointer]["owner_value"]
+        def first(name,raw):
+            matches=[r for r in self.result["rows"] if r["folder"]==1 and r["entity_id"]=="item:"+name
+                     and raw in r["source_raw_fields"]]
+            self.assertEqual(len(matches),1)
+            return matches[0]["owner_value"]
+        # Same Tear cap, different gains and explicitly separate transformed forms.
+        cap=first("tear-of-the-goddess","mana_charge_cap")
+        self.assertEqual(cap,700)
+        self.assertEqual(first("tear-of-the-goddess","mana_charge_gain"),5)
+        self.assertEqual(first("tear-of-the-goddess","activation_limit"),3)
+        for name,gain in (("manamune","mana_per_trigger"),("archangel-s-staff","mana_per_spend"),
+                          ("winter-s-approach","mana_per_trigger"),("whispering-circlet","mana_per_spend")):
+            self.assertEqual(v(3,name,"effect.charge_cap"),cap)
+            self.assertEqual(v(3,name,"effect."+gain),14)
+            self.assertEqual(v(3,name,"effect.max_triggers"),3)
+            self.assertEqual(v(3,name,"effect.window_s"),first("tear-of-the-goddess","activation_window_seconds"))
+            self.assertTrue(v(3,name,"effect.transforms_to"))
+        # Source class and target gates remain separate; never add wound ratios.
+        for folder,names,expected in ((2,("executioner-s-calling","oblivion-orb","bramble-vest"),60),
+                                      (3,("chempunk-chainsword","morellonomicon","mortal-reminder","thornmail"),50)):
+            for name in names:
+                self.assertAlmostEqual(100*(1-v(folder,name,"effect.grievous_wounds_fraction")),expected)
+        # Base AD spellblade is not total AD, and the structure reduction is unknown.
+        self.assertEqual(100*v(2,"sheen","effect.bonus_physical_damage_base_ad_ratio"),100)
+        self.assertEqual(100*v(3,"lich-bane","effect.bonus_magic_base_ad_fraction")+100*v(3,"lich-bane","effect.bonus_magic_ap_fraction"),125)
+        self.assertEqual(100*v(3,"iceborn-gauntlet","effect.aoe_physical_base_ad_fraction")+100*v(3,"iceborn-gauntlet","effect.aoe_physical_bonus_armor_fraction"),125)
+        self.assertTrue(v(2,"sheen","effect.structure_damage_reduced"))
+        # Attack-triggered CD recovery is not spell CD or item active CD.
+        self.assertAlmostEqual(10*(1-v(3,"navori-quickblades","effect.remaining_basic_ability_cooldown_reduction_fraction")),8.5)
+        self.assertAlmostEqual(100*(1-v(2,"ionian-boots-of-lucidity","effect.summoner_spell_cooldown_reduction_fraction")),85)
+        # Recipient shield amp, repeat reduction and wound mitigation are not one stack.
+        self.assertAlmostEqual(100*(1+v(3,"warmog-s-armor","effect.self_heal_shield_increase_fraction")),130)
+        self.assertAlmostEqual(100*(1-v(2,"locket-of-the-iron-solari","effect.repeated_other_locket_shield_reduction_fraction")),50)
+        # Distinguish stasis, cleanse, and next-ability denial.
+        self.assertEqual(v(2,"zhonya-s-hourglass","effect.duration_seconds"),2.5)
+        self.assertEqual(v(3,"guardian-angel","effect.stasis_s"),4)
+        self.assertEqual(v(2,"quicksilver-sash","effect.immunity_seconds"),.25)
+        self.assertEqual(v(3,"edge-of-night","effect.spell_shield_blocks"),"next enemy ability")
+        self.assertEqual(v(3,"banshee-s-veil","effect.spell_shield_blocks"),"next enemy ability")
+        # Same source class, distinct ramp caps; no combined amplifier assumption.
+        self.assertAlmostEqual(v(2,"haunting-guise","effect.damage_amp_cap_fraction"),.06)
+        self.assertAlmostEqual(v(3,"liandry-s-torment","effect.damage_increase_cap_fraction"),.06)
+        self.assertAlmostEqual(v(3,"riftmaker","effect.damage_increase_cap_fraction"),.08)

@@ -145,7 +145,9 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
         add(1, entity, row["field"], value, "acquisition_price" if price else "base_stat" if stat else role(row["field"], value, value is None),
             source_ids=sorted({o["capture_id"] for o in row["observations"]}), source_raw_fields=sorted(raw),
             formula_refs=formulas[entity, row["field"]], exact_trace_refs=[], pool_refs=[], entity_rule_ref=None,
-            static_stat_route=stat_route(stat) if stat else None, evidence_state=row["state"])
+            static_stat_route=stat_route(stat) if stat else None, evidence_state=row["state"],
+            **({"historical_comparison": compare(entity, pack, index, "price_gold" if price else stat, value)}
+               if (price or stat) and type(value) in (int, float) else {}))
     # Link exact previously reviewed field pointers from the existing multi registry.
     capture_docs = dict(zip(SOURCES, (first, second, third)))
     multi_refs = defaultdict(list)
@@ -241,6 +243,84 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
         raise ValueError("duplicate field audit row")
     return dict(rows=rows,reference_probe_cases=formula_usage["probe_cases"],scope_compatibility_required=True,runtime_activation_allowed=False,current_admission=False,gameplay_verified=False)
 
+
+def unified_catalog(rows, receipt, pair, rune, spell, multi):
+    """One entity index across all receipts, with independent evidence routes.
+
+    Historical pool membership is not owner-field support. Direct rule incidence
+    is not special interaction coverage or executable dispatch.
+    """
+    entities = defaultdict(list)
+    for row in rows:
+        entities[row["entity_id"]].append(row)
+    catalog = set(receipt["catalog_ids"])
+    direct = defaultdict(lambda: defaultdict(set))
+    for domain, records in (("item_item", pair["relations"]), ("item_rune", rune["findings"]),
+                            ("item_spell", spell["targeted_overlays"]), ("multi_component", multi["mechanism_review"])):
+        for rule in records:
+            owners = (rule["producer"], rule["consumer"]) if domain == "item_item" else (rule["item"],)
+            identity = "|".join((rule["item"], rule["rune"], rule["spell"])) if domain == "multi_component" else rule["id"]
+            for entity in set(owners):
+                if entity in entities:
+                    direct[entity][domain].add(identity)
+    prior = {}
+    for group in ("root_rule_expansion", "scaling_context_expansion", "temporal_event_expansion"):
+        for pool, spec in pair[group]["pools"].items():
+            if pool in prior:
+                raise ValueError("duplicate historical pool")
+            prior[pool] = set(spec["members"])
+    for row in pair["qa_review"]["owner_documentary_precedence"]:
+        if row.get("pool") in prior:
+            prior[row["pool"]].add(row["entity_id"])
+    for row in pair["qa_review"]["pool_membership_repairs"]:
+        if row["operation"] == "add_reference_membership":
+            prior[row["pool"]].add(row["entity_id"])
+        elif row["operation"] == "exclude_from_target_reference_membership":
+            prior[row["pool"]].discard(row["entity_id"])
+    result = []
+    for entity, group in sorted(entities.items()):
+        folders = sorted({r["folder"] for r in group})
+        result.append(dict(entity_id=entity, folders=folders, historical_catalog_member=entity in catalog,
+            receipt_field_counts=dict(Counter(str(r["folder"]) for r in group)),
+            first_formula_refs=sorted({f for r in group for f in r.get("formula_refs", [])}),
+            items3_formula_refs=sorted({f for r in group for f in r.get("isolated_formula_refs", [])}),
+            items2_rule_indices=sorted({r["entity_rule_ref"] for r in group if r["folder"] == 2 and r["entity_rule_ref"] is not None}),
+            owner_pool_refs=sorted({p for r in group for p in r["pool_refs"]}),
+            historical_effective_pool_refs=sorted(p for p, members in prior.items() if entity in members),
+            direct_rule_refs={d: sorted(ids) for d, ids in sorted(direct[entity].items())},
+            current_admission=False, actual_result=None))
+    return result
+
+def cross_receipt_duplicate_review(rows):
+    """Compare explicitly equivalent visible fields; keep both provenance paths."""
+    by_key = {(r["folder"],r["entity_id"],r["pointer"]):r for r in rows}
+    def first(entity, raw):
+        candidates = [r for r in rows if r["folder"] == 1 and r["entity_id"] == entity and raw in r["source_raw_fields"]]
+        if len(candidates) != 1:
+            raise ValueError("ambiguous first receipt field: "+entity+" "+raw)
+        return candidates[0]
+    links = []
+    mappings = {
+        "item:boots-of-speed": (2, [("price_gold","price_gold"),("movement_speed","stats.move_speed_flat")]),
+        "item:blade-of-the-ruined-king": (3, [
+            ("price","price_gold"), ("stats.attack_damage","stats.attack_damage"),
+            ("stats.attack_speed_bonus","stats.attack_speed_fraction"), ("stats.lifesteal","stats.lifesteal_fraction"),
+            ("effect.target_current_health_ratio_melee","effect.melee_fraction"),
+            ("effect.target_current_health_ratio_ranged","effect.basic_attack_on_hit_physical_current_hp_fraction"),
+            ("effect.on_hit_minimum","effect.min_damage"), ("effect.on_hit_monster_cap","effect.monster_cap"),
+            ("effect.slow","effect.slow_fraction"), ("effect.duration","effect.slow_duration_s"),
+            ("effect.cooldown","effect.cooldown_s")])}
+    for entity,(folder,fields) in mappings.items():
+        for raw,pointer in fields:
+            a,b = first(entity,raw),by_key[folder,entity,pointer]
+            av,bv = a["owner_value"],b["owner_value"]
+            if type(av) not in (int,float) or type(bv) not in (int,float):
+                raise ValueError("expected numeric duplicate field")
+            links.append(dict(entity_id=entity, source_fields=[[1,a["pointer"]],[folder,pointer]],
+                state="agree" if math.isclose(av,bv,rel_tol=0,abs_tol=1e-9) else "conflict_hold",
+                current_admission=False))
+    return links
+
 def summarize(result):
     rows = result["rows"]
     by = {}
@@ -253,15 +333,32 @@ def summarize(result):
             untraced_effect_review_states=dict(Counter(r["review_state"] for r in effects if not r["exact_trace_refs"])),
             historical_comparison=dict(Counter(r["historical_comparison"]["state"] for r in group if "historical_comparison" in r)),
             stat_destinations=dict(Counter(r["static_stat_route"]["static_destination"] for r in group if r.get("static_stat_route"))))
-    return dict(fields=len(rows),by_folder=by,reference_probe_cases=result["reference_probe_cases"],current_admissions=0,runtime_consumption_established=0,gameplay_verified=False)
+    catalog = result["catalog"]
+    return dict(fields=len(rows),by_folder=by,reference_probe_cases=result["reference_probe_cases"],
+        unified_catalog=dict(identities=len(catalog), historical_members=sum(r["historical_catalog_member"] for r in catalog),
+            receipt_identity_counts={str(f):sum(f in r["folders"] for r in catalog) for f in (1,2,3)},
+            shared_identities=[r["entity_id"] for r in catalog if len(r["folders"])>1],
+            duplicate_field_states=dict(Counter(r["state"] for r in result["duplicate_field_review"])),
+            unique_owner_pool_routes=sum(len(r["owner_pool_refs"]) for r in catalog),
+            direct_rule_identities={d:len({i for r in catalog for i in r["direct_rule_refs"].get(d,[])})
+                                    for d in ("item_item","item_rune","item_spell","multi_component")},
+            entities_with_first_formula=sum(bool(r["first_formula_refs"]) for r in catalog),
+            entities_with_items2_rule=sum(bool(r["items2_rule_indices"]) for r in catalog),
+            entities_with_items3_formula=sum(bool(r["items3_formula_refs"]) for r in catalog)),
+        current_admissions=0,runtime_consumption_established=0,gameplay_verified=False)
 
 def current():
     docs = [load(p) for p in SOURCES]
     records = load("knowledge/research.json")["records"]
     receipt = current_receipt(load("knowledge/consumer_demand.json"))
     k, pack = read_originals(Path(__file__).resolve().parents[2]/"laboratory",load("baseline/r2_manifest.json"))
-    return audit(*docs,records,receipt,pack,inherited_index(k,pack),
-                 load("knowledge/item_single_static_closure.json"),load("knowledge/item_spell_rune_resolution.json"))
+    multi = load("knowledge/item_spell_rune_resolution.json")
+    result = audit(*docs,records,receipt,pack,inherited_index(k,pack),
+                   load("knowledge/item_single_static_closure.json"),multi)
+    result["catalog"] = unified_catalog(result["rows"],receipt,load("knowledge/item_pair_resolution.json"),
+        load("knowledge/item_rune_resolution.json"),load("knowledge/item_spell_resolution.json"),multi)
+    result["duplicate_field_review"] = cross_receipt_duplicate_review(result["rows"])
+    return result
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -277,6 +374,8 @@ def main():
         result = summarize(result)
     else:
         result["rows"] = [r for r in result["rows"] if r["entity_id"] == a.entity and (a.field is None or r["pointer"] == a.field)]
+        result["catalog"] = [r for r in result["catalog"] if r["entity_id"] == a.entity]
+        result["duplicate_field_review"] = [r for r in result["duplicate_field_review"] if r["entity_id"] == a.entity]
         if not result["rows"]:
             p.error("no exact owner field audit row")
     print(json.dumps(result,ensure_ascii=False,sort_keys=True,allow_nan=False))
