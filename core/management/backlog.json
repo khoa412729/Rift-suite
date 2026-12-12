@@ -2253,6 +2253,38 @@
           "state": "documentary_candidate",
           "prior_verified_ci": "048a008c7980c08d571cbd7c3a2fe823d10be612",
           "remaining": "Laboratory and Strategist executable formula dispatch audit beyond shared pinned stat inputs open."
+        },
+        "final_scope_qa": {
+          "baseline": "f52b0a20a78cc2cb02db33e6a282d6c11856267e",
+          "state": "bounded_documentary_candidate",
+          "metrics": {
+            "items": 69,
+            "visible_effect_items": 42,
+            "effect_field_pointers": 184,
+            "with_named_consumer_trace": 45,
+            "documentary_only_effect_fields": 139,
+            "explicit_interaction_rows": {
+              "item_item": 1,
+              "item_rune": 1,
+              "item_spell": 10,
+              "multi_component": 8
+            },
+            "item_item_endpoint_incidence": 1,
+            "source_trace_rows": 28
+          },
+          "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json#interaction_impact_qa/final_scope_qa",
+          "prior_core_and_yi_ci": {
+            "commit": "3e17af410cc7777ec11b37a2367e197ec8c20471",
+            "core": 48912248456,
+            "yi": 48912248394
+          },
+          "remaining": [
+            "Exact event ordering, target and per-hit dispatch, expiry/refresh, current slot legality, and unmodeled effects remain explicit conditional/source-limited questions.",
+            "No complete Laboratory or Strategist runtime reachability proof. Historical model execution not changed; new model activation requires separate authorization.",
+            "No new client/empirical evidence; patch and mode not directly shown."
+          ],
+          "runtime_activation_allowed": false,
+          "release_admitted": false
         }
       }
     },

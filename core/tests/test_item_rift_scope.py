@@ -257,3 +257,57 @@ class ItemRiftScopeTests(unittest.TestCase):
         row = owner_items2_documentary(intake, records, receipt, "item:zhonya-s-hourglass", "effect.cooldown")["rows"][0]
         self.assertEqual(row["interaction_impact"]["field_routes"][0]["owner_value"], 90)
         self.assertEqual(row["interaction_impact"]["conditional_rules"], [])
+
+    def test_items2_full_effect_field_partition_and_direct_interactions(self):
+        from collections import Counter
+        intake = load("evidence/owner_client_tooltip_intake_2026-12-11_items2.json")
+        qa = intake["interaction_impact_qa"]
+        audit = qa["final_scope_qa"]
+        obs = {x["identity_candidate"]["entity_id"]: x for x in intake["observations"]}
+        def leaves(value, prefix):
+            if isinstance(value, dict):
+                return {p for k, v in value.items() for p in leaves(v, prefix + "." + k)}
+            return {prefix}
+        self.assertEqual({x["entity_id"] for x in audit["effect_field_routes"]}, set(obs))
+        total = linked = 0
+        for row in audit["effect_field_routes"]:
+            eid = row["entity_id"]
+            fields = row["effect_fields"]
+            expected = leaves(obs[eid]["effect"], "effect") if obs[eid].get("effect") else set()
+            self.assertEqual({f["pointer"] for f in fields}, expected)
+            self.assertEqual(len(fields), len(expected))
+            self.assertFalse(row["effect_absence_inferred"])
+            if expected:
+                self.assertEqual(qa["conditional_rules"][row["conditional_rule_index"]]["entity_id"], eid)
+            for field in fields:
+                total += 1
+                refs = field["consumer_trace_indices"]
+                linked += bool(refs)
+                for i in refs:
+                    trace = audit["source_traces"][i]
+                    self.assertEqual(trace["entity_id"], eid)
+                    self.assertTrue(any(field["pointer"] == p or field["pointer"].startswith(p + ".") for p in trace["fields"]))
+        self.assertEqual(total, audit["metrics"]["effect_field_pointers"])
+        self.assertEqual(linked, audit["metrics"]["with_named_consumer_trace"])
+        self.assertEqual(total-linked, audit["metrics"]["documentary_only_effect_fields"])
+        for domain, key in (("item_item", "relations"), ("item_rune", "findings"),
+                            ("item_spell", "targeted_overlays"), ("multi_component", "mechanism_review")):
+            doc = load(audit["direct_interaction_sources"][domain])
+            expected = {}
+            for i, row in enumerate(doc[key]):
+                endpoints = sorted({row.get(k) for k in ("producer", "consumer", "item")} & set(obs))
+                if endpoints:
+                    expected["/" + key + "/" + str(i)] = endpoints
+            actual = {row["pointer"]: row["entity_ids"] for row in audit["direct_interactions"][domain]}
+            self.assertEqual(actual, expected)
+            self.assertEqual(len(actual), len(audit["direct_interactions"][domain]))
+            self.assertEqual(len(actual), audit["metrics"]["explicit_interaction_rows"][domain])
+        self.assertFalse(audit["runtime_activation_allowed"] or audit["release_admitted"])
+        # Source-driven arithmetic checks: no new coefficient table.
+        e = lambda name: obs["item:" + name]["effect"]
+        self.assertAlmostEqual(180 * (1-e("ionian-boots-of-lucidity")["summoner_spell_cooldown_reduction_fraction"]), 153)
+        self.assertAlmostEqual(180 * (1-e("crimson-lucidity")["summoner_spell_cooldown_reduction_fraction"]), 144)
+        self.assertAlmostEqual(100*e("goredrinker")["damage_base_ad_ratio"], 175)
+        self.assertAlmostEqual(300*(1-e("locket-of-the-iron-solari")["repeated_other_locket_shield_reduction_fraction"]), 150)
+        self.assertAlmostEqual(100*(1+e("immortal-treads")["below_half_health_healing_effectiveness_fraction"]), 112)
+        self.assertEqual(Counter(x["state"] for x in qa["downstream_audit"]["stat_checks"]), qa["downstream_audit"]["metrics"]["states"])

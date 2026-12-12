@@ -15920,6 +15920,1985 @@
       },
       "runtime_activation_allowed": false,
       "release_admitted": false
+    },
+    "final_scope_qa": {
+      "baseline": "f52b0a20a78cc2cb02db33e6a282d6c11856267e",
+      "state": "bounded_documentary_candidate",
+      "scope": "All supplied Items 2 visible effect leaf pointers linked to existing conditional rule; arrays remain atomic. Named source traces are bounded static code review, not exhaustive runtime path or actual application. Direct row inventory uses the four explicit registries only, not family cross-product.",
+      "direct_interaction_sources": {
+        "item_item": "knowledge/item_pair_resolution.json",
+        "item_rune": "knowledge/item_rune_resolution.json",
+        "item_spell": "knowledge/item_spell_resolution.json",
+        "multi_component": "knowledge/item_spell_rune_resolution.json"
+      },
+      "direct_interactions": {
+        "item_item": [
+          {
+            "pointer": "/relations/35",
+            "entity_ids": [
+              "item:gargoyle-stoneplate"
+            ]
+          }
+        ],
+        "item_rune": [
+          {
+            "pointer": "/findings/11",
+            "entity_ids": [
+              "item:gunmetal-greaves"
+            ]
+          }
+        ],
+        "item_spell": [
+          {
+            "pointer": "/targeted_overlays/0",
+            "entity_ids": [
+              "item:crimson-lucidity"
+            ]
+          },
+          {
+            "pointer": "/targeted_overlays/1",
+            "entity_ids": [
+              "item:ionian-boots-of-lucidity"
+            ]
+          },
+          {
+            "pointer": "/targeted_overlays/18",
+            "entity_ids": [
+              "item:quicksilver-sash"
+            ]
+          },
+          {
+            "pointer": "/targeted_overlays/19",
+            "entity_ids": [
+              "item:quicksilver-sash"
+            ]
+          },
+          {
+            "pointer": "/targeted_overlays/20",
+            "entity_ids": [
+              "item:quicksilver-sash"
+            ]
+          },
+          {
+            "pointer": "/targeted_overlays/21",
+            "entity_ids": [
+              "item:mikael-s-blessing"
+            ]
+          },
+          {
+            "pointer": "/targeted_overlays/22",
+            "entity_ids": [
+              "item:mikael-s-blessing"
+            ]
+          },
+          {
+            "pointer": "/targeted_overlays/24",
+            "entity_ids": [
+              "item:galeforce"
+            ]
+          },
+          {
+            "pointer": "/targeted_overlays/25",
+            "entity_ids": [
+              "item:hextech-rocketbelt"
+            ]
+          },
+          {
+            "pointer": "/targeted_overlays/26",
+            "entity_ids": [
+              "item:zhonya-s-hourglass"
+            ]
+          }
+        ],
+        "multi_component": [
+          {
+            "pointer": "/mechanism_review/0",
+            "entity_ids": [
+              "item:crimson-lucidity"
+            ]
+          },
+          {
+            "pointer": "/mechanism_review/1",
+            "entity_ids": [
+              "item:crimson-lucidity"
+            ]
+          },
+          {
+            "pointer": "/mechanism_review/2",
+            "entity_ids": [
+              "item:ionian-boots-of-lucidity"
+            ]
+          },
+          {
+            "pointer": "/mechanism_review/4",
+            "entity_ids": [
+              "item:immortal-treads"
+            ]
+          },
+          {
+            "pointer": "/mechanism_review/5",
+            "entity_ids": [
+              "item:locket-of-the-iron-solari"
+            ]
+          },
+          {
+            "pointer": "/mechanism_review/6",
+            "entity_ids": [
+              "item:executioner-s-calling"
+            ]
+          },
+          {
+            "pointer": "/mechanism_review/11",
+            "entity_ids": [
+              "item:quicksilver-sash"
+            ]
+          },
+          {
+            "pointer": "/mechanism_review/12",
+            "entity_ids": [
+              "item:hextech-rocketbelt"
+            ]
+          }
+        ]
+      },
+      "effect_field_routes": [
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:hexdrinker",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:last-whisper",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:vampiric-scepter",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:phage",
+          "conditional_rule_index": 40,
+          "effect_fields": [
+            {
+              "pointer": "effect.attack_hit_move_speed_flat",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.stacks",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.ranged_multiplier",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:executioner-s-calling",
+          "conditional_rule_index": 3,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.grievous_wounds_fraction",
+              "consumer_trace_indices": [
+                9
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [
+                9
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:sheen",
+          "conditional_rule_index": 0,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.window_seconds",
+              "consumer_trace_indices": [
+                2
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.bonus_physical_damage_base_ad_ratio",
+              "consumer_trace_indices": [
+                2
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [
+                2
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.structure_damage_reduced",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:serrated-dirk",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:b-f-sword",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:zeal",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:noonquiver",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:recurve-bow",
+          "conditional_rule_index": 1,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.bonus_physical_damage",
+              "consumer_trace_indices": [
+                3
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:kircheis-shard",
+          "conditional_rule_index": 2,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.bonus_magic_damage",
+              "consumer_trace_indices": [
+                6
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [
+                6
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.cooldown_reduction_per_attack_seconds",
+              "consumer_trace_indices": [
+                7
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:mejai-s-soulstealer",
+          "conditional_rule_index": 34,
+          "effect_fields": [
+            {
+              "pointer": "effect.stack_cap",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.melee_kill_stacks",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.ranged_kill_stacks",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.assist_stacks",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.death_stack_loss",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.ap_per_stack",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.move_speed_threshold_stacks",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.bonus_move_speed_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:verdant-barrier",
+          "conditional_rule_index": 8,
+          "effect_fields": [
+            {
+              "pointer": "effect.spell_shield",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:needlessly-large-rod",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:haunting-guise",
+          "conditional_rule_index": 7,
+          "effect_fields": [
+            {
+              "pointer": "effect.combat_target",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.damage_amp_step_fraction",
+              "consumer_trace_indices": [
+                13
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.step_seconds",
+              "consumer_trace_indices": [
+                13
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.damage_amp_cap_fraction",
+              "consumer_trace_indices": [
+                13
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:lost-chapter",
+          "conditional_rule_index": 42,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.mana_restore_max_mana_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:hextech-alternator",
+          "conditional_rule_index": 36,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.bonus_magic_damage_range",
+              "consumer_trace_indices": [
+                8
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [
+                8
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:catalyst-of-aeons",
+          "conditional_rule_index": 38,
+          "effect_fields": [
+            {
+              "pointer": "effect.mana_restore_damage_from_enemy_champion_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.health_restore_mana_spent_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.health_restore_cap_per_event",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:void-amethyst",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:aether-wisp",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:oblivion-orb",
+          "conditional_rule_index": 4,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.grievous_wounds_fraction",
+              "consumer_trace_indices": [
+                10
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [
+                10
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:fiendish-codex",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:blasting-wand",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:fated-ashes",
+          "conditional_rule_index": 37,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.bonus_magic_damage_displayed",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.bonus_magic_damage_to_monsters_displayed",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.limit",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:forbidden-idol",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:quicksilver-sash",
+          "conditional_rule_index": 23,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [
+                27
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.immunity_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.post_immunity_tenacity_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.post_immunity_slow_resistance_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.post_immunity_duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.unusable_during",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:bami-s-cinder",
+          "conditional_rule_index": 39,
+          "effect_fields": [
+            {
+              "pointer": "effect.nearby_enemy_magic_damage_per_second_range",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.minion_monster_damage_multiplier",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:spectre-s-cowl",
+          "conditional_rule_index": 41,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.health_regeneration_increase_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:warden-s-mail",
+          "conditional_rule_index": 6,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.attacker_attack_speed_reduction_fraction",
+              "consumer_trace_indices": [
+                12
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [
+                11
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:glacial-shroud",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:bramble-vest",
+          "conditional_rule_index": 5,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.retaliation_magic_damage.base",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.retaliation_magic_damage.bonus_armor_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.grievous_wounds_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.grievous_wounds_trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:giant-s-belt",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:negatron-cloak",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:winged-moonplate",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:gluttonous-greaves",
+          "conditional_rule_index": 35,
+          "effect_fields": [
+            {
+              "pointer": "effect.adaptive_attack_damage",
+              "consumer_trace_indices": [
+                14
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.adaptive_ability_power",
+              "consumer_trace_indices": [
+                14
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.base_omnivamp_fraction",
+              "consumer_trace_indices": [
+                15
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.omnivamp_per_champion_takedown_fraction",
+              "consumer_trace_indices": [
+                15
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.additional_omnivamp_cap_fraction",
+              "consumer_trace_indices": [
+                15
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:ionian-boots-of-lucidity",
+          "conditional_rule_index": 12,
+          "effect_fields": [
+            {
+              "pointer": "effect.summoner_spell_cooldown_reduction_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:berserker-s-greaves",
+          "conditional_rule_index": 10,
+          "effect_fields": [
+            {
+              "pointer": "effect.health_restored_per_basic_attack_hit",
+              "consumer_trace_indices": [
+                4
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:mercury-s-treads",
+          "conditional_rule_index": 9,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:plated-steelcaps",
+          "conditional_rule_index": 14,
+          "effect_fields": [
+            {
+              "pointer": "effect.champion_basic_attack_damage_reduction_fraction",
+              "consumer_trace_indices": [
+                21
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:boots-of-mana",
+          "conditional_rule_index": 17,
+          "effect_fields": [
+            {
+              "pointer": "effect.manaless_base_health_regeneration_bonus_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.bonus_true_damage_to_minions",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:boots-of-dynamism",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:crimson-lucidity",
+          "conditional_rule_index": 13,
+          "effect_fields": [
+            {
+              "pointer": "effect.summoner_spell_cooldown_reduction_fraction",
+              "consumer_trace_indices": [
+                16
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.noxus_move_speed.trigger",
+              "consumer_trace_indices": [
+                16
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.noxus_move_speed.melee_fraction",
+              "consumer_trace_indices": [
+                16
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.noxus_move_speed.ranged_fraction",
+              "consumer_trace_indices": [
+                16
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.noxus_move_speed.duration_seconds",
+              "consumer_trace_indices": [
+                16
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.noxus_move_speed.per_ability_cooldown_seconds",
+              "consumer_trace_indices": [
+                16
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:gunmetal-greaves",
+          "conditional_rule_index": 11,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.melee_move_speed_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.ranged_move_speed_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.decay_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.health_restored_per_basic_attack_hit",
+              "consumer_trace_indices": [
+                5
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:chainlaced-crushers",
+          "conditional_rule_index": 16,
+          "effect_fields": [
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.magic_shield_base_range",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.magic_shield_max_hp_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:armored-advance",
+          "conditional_rule_index": 15,
+          "effect_fields": [
+            {
+              "pointer": "effect.champion_basic_attack_damage_reduction_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.physical_shield_base_range",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.physical_shield_max_hp_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:spellslinger-s-shoes",
+          "conditional_rule_index": 18,
+          "effect_fields": [
+            {
+              "pointer": "effect.manaless_base_health_regeneration_bonus_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.bonus_true_damage_to_minions",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:armorcrusher-boots",
+          "conditional_rule_index": 19,
+          "effect_fields": [
+            {
+              "pointer": "effect.out_of_combat_move_speed_flat",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:stridebreaker",
+          "conditional_rule_index": 30,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.physical_damage_ad_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.slow_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.slow_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.passive_trigger",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.passive_move_speed_flat",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.passive_duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:goredrinker",
+          "conditional_rule_index": 29,
+          "effect_fields": [
+            {
+              "pointer": "effect.omnivamp_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.damage_base_ad_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.heal_ad_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.heal_missing_health_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:mercurial-scimitar",
+          "conditional_rule_index": 24,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.immunity_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.post_immunity_tenacity_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.post_immunity_slow_resistance_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.post_immunity_duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.unusable_during",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:galeforce",
+          "conditional_rule_index": 31,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.physical_damage_base_range",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.bonus_ad_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.limit",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:seeker-s-armguard",
+          "conditional_rule_index": 21,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [
+                26
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:redemption",
+          "conditional_rule_index": 26,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [
+                25
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.delay_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.heal_range",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.heal_level_basis",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.true_damage_target_max_health_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:hextech-rocketbelt",
+          "conditional_rule_index": 32,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.magic_damage_base",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.ap_ratio",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.additional_rocket_damage_multiplier",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.additional_rocket_target",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:zhonya-s-hourglass",
+          "conditional_rule_index": 22,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [
+                22
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [
+                22
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:locket-of-the-iron-solari",
+          "conditional_rule_index": 27,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.shield_range",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.repeated_other_locket_shield_reduction_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.repeat_window_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.scope_limit",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:gargoyle-stoneplate",
+          "conditional_rule_index": 28,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.shield_base",
+              "consumer_trace_indices": [
+                24
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.shield_bonus_health_ratio",
+              "consumer_trace_indices": [
+                24
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.decay_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:mikael-s-blessing",
+          "conditional_rule_index": 25,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.excluded_control",
+              "consumer_trace_indices": [
+                23
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.immunity_seconds",
+              "consumer_trace_indices": [
+                23
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.heal_range",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [
+                23
+              ],
+              "disposition": "named_consumer_trace"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:shurelya-s-battlesong",
+          "conditional_rule_index": 33,
+          "effect_fields": [
+            {
+              "pointer": "effect.active",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.move_speed_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.duration_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.cooldown_seconds",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:boots-of-speed",
+          "conditional_rule_index": null,
+          "effect_fields": [],
+          "effect_absence_inferred": false
+        },
+        {
+          "entity_id": "item:immortal-treads",
+          "conditional_rule_index": 20,
+          "effect_fields": [
+            {
+              "pointer": "effect.adaptive_attack_damage",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.adaptive_ability_power",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.base_omnivamp_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.omnivamp_per_champion_takedown_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.additional_omnivamp_cap_fraction",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.above_half_health_damage_amp_fraction",
+              "consumer_trace_indices": [
+                17
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.below_half_health_healing_effectiveness_fraction",
+              "consumer_trace_indices": [
+                17
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.health_threshold_fraction",
+              "consumer_trace_indices": [
+                17
+              ],
+              "disposition": "named_consumer_trace"
+            },
+            {
+              "pointer": "effect.threshold_equality",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.above_threshold_condition",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.below_threshold_condition",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            },
+            {
+              "pointer": "effect.takedown_stack_target",
+              "consumer_trace_indices": [],
+              "disposition": "documentary_rule_link_only"
+            }
+          ],
+          "effect_absence_inferred": false
+        }
+      ],
+      "source_traces": [
+        {
+          "entity_id": "item:fated-ashes",
+          "path": "laboratory/dev/engine_part3.js",
+          "line": 931,
+          "fields": [
+            "price_gold",
+            "stats.ability_power"
+          ],
+          "state": "historical_value_differs",
+          "note": "PURCHASE104_COMPONENTS uses 900 gold and 40 AP; owner 800/30. Purchase cost and AP projection affected if this historical row selected. Do not infer new combine fee from candidate icons.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:oblivion-orb",
+          "path": "laboratory/dev/engine_part3.js",
+          "line": 947,
+          "fields": [
+            "stats.ability_power"
+          ],
+          "state": "extra_historical_field",
+          "note": "P1041_COMPONENTS lists 125 HP beyond owner visible 35 AP; omitted HP is not independently verified zero. Preserve historical table and mark discrepancy.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:sheen",
+          "path": "laboratory/dev/combat_onhit.js",
+          "line": 4,
+          "fields": [
+            "effect.window_seconds",
+            "effect.bonus_physical_damage_base_ad_ratio",
+            "effect.cooldown_seconds"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "Base AD, 10s window and 1.5s timer match; first matching Spellblade in fixed list, structure modifier and exact P/Q consumption not established.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:recurve-bow",
+          "path": "laboratory/dev/combat_onhit.js",
+          "line": 3,
+          "fields": [
+            "effect.bonus_physical_damage"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "15 physical per onhit() dispatch. That dispatch is not proof of every basic-hit/extra-hit eligibility.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:berserker-s-greaves",
+          "path": "laboratory/dev/combat_onhit.js",
+          "line": 3,
+          "fields": [
+            "effect.health_restored_per_basic_attack_hit"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "Blessed Blade calls heal(5) on onhit dispatch; native basic-hit predicate not independently proven.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:gunmetal-greaves",
+          "path": "laboratory/dev/combat_onhit.js",
+          "line": 3,
+          "fields": [
+            "effect.health_restored_per_basic_attack_hit"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "Fixed 5 heal in onhit; champion-hit movement branch not established here; separate from lifesteal.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:kircheis-shard",
+          "path": "laboratory/dev/combat_advanced_effects.js",
+          "line": 9,
+          "fields": [
+            "effect.bonus_magic_damage",
+            "effect.cooldown_seconds"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "40 magic and 25s reset on direct event; exact enemy champion predicate not established.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:kircheis-shard",
+          "path": "laboratory/dev/combat_advanced_effects.js",
+          "line": 20,
+          "fields": [
+            "effect.cooldown_reduction_per_attack_seconds"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "Subtract 1s clamped to now on modeled auto-end; no P/Q extra attack count assumed.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:hextech-alternator",
+          "path": "laboratory/dev/combat_effects.js",
+          "line": 9,
+          "fields": [
+            "effect.bonus_magic_damage_range",
+            "effect.cooldown_seconds"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "Expanded extAbility primary branch uses lv(25,60), 20s; empowered-attack route not established in this branch.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:executioner-s-calling",
+          "path": "laboratory/dev/combat_execution.js",
+          "line": 54,
+          "fields": [
+            "effect.grievous_wounds_fraction",
+            "effect.duration_seconds"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "Physical damage sets at least 40% for 3s with max arbitration; combined Mortal/Morello branch can set 50. Exact target and per-source expiry not independently proven.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:oblivion-orb",
+          "path": "laboratory/dev/combat_execution.js",
+          "line": 54,
+          "fields": [
+            "effect.grievous_wounds_fraction",
+            "effect.duration_seconds"
+          ],
+          "state": "missing_named_dispatch_in_reviewed_branch",
+          "note": "Magic wounds branch names Morellonomicon, not Oblivion Orb. Do not equate inherited effect text with executable application.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:warden-s-mail",
+          "path": "laboratory/dev/combat_defense.js",
+          "line": 46,
+          "fields": [
+            "effect.duration_seconds"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "Incoming auto/crit tag sets 1.5s timer.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:warden-s-mail",
+          "path": "laboratory/dev/combat_defense.js",
+          "line": 53,
+          "fields": [
+            "effect.attacker_attack_speed_reduction_fraction"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "Generated enemy autos slowed by max(Frozen Heart, Warden 15%); max arbitration is historical model policy, not gameplay fact.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:haunting-guise",
+          "path": "laboratory/dev/combat_damage.js",
+          "line": 2,
+          "fields": [
+            "effect.damage_amp_step_fraction",
+            "effect.step_seconds",
+            "effect.damage_amp_cap_fraction"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "2% per modeled combat second, cap 6%; max with Liandry/Riftmaker and downstream damage eligibility are model choices.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:gluttonous-greaves",
+          "path": "laboratory/dev/combat_inventory.js",
+          "line": 10,
+          "fields": [
+            "effect.adaptive_attack_damage",
+            "effect.adaptive_ability_power"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "12 AD or 20 AP via archetype, not necessarily game adaptive selection; stack omnivamp not implemented by this branch.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:gluttonous-greaves",
+          "path": "laboratory/dev/engine_part3.js",
+          "line": 81,
+          "fields": [
+            "effect.base_omnivamp_fraction",
+            "effect.omnivamp_per_champion_takedown_fraction",
+            "effect.additional_omnivamp_cap_fraction"
+          ],
+          "state": "explicit_model_omission",
+          "note": "Static snapshot notes omnivamp omitted.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:crimson-lucidity",
+          "path": "laboratory/dev/engine_part3.js",
+          "line": 967,
+          "fields": [
+            "effect.summoner_spell_cooldown_reduction_fraction",
+            "effect.noxus_move_speed"
+          ],
+          "state": "explicit_model_omission",
+          "note": "Tier-3 upgrade row labels conditional passives not simulated; 20% reduction not ordinary haste.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:immortal-treads",
+          "path": "laboratory/dev/engine_part3.js",
+          "line": 967,
+          "fields": [
+            "effect.above_half_health_damage_amp_fraction",
+            "effect.below_half_health_healing_effectiveness_fraction",
+            "effect.health_threshold_fraction"
+          ],
+          "state": "explicit_model_omission",
+          "note": "Tier-3 conditional passives not simulated in purchase upgrade row; cannot infer shield amp.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:ionian-boots-of-lucidity",
+          "path": "laboratory/dev/engine_part3.js",
+          "line": 959,
+          "fields": [
+            "stats.ability_haste"
+          ],
+          "state": "coefficient_match_partial_predicate",
+          "note": "Install correction sets 15 AH, separate from summoner cooldown reduction.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mercury-s-treads",
+          "path": "laboratory/dev/combat_defense.js",
+          "line": 40,
+          "fields": [
+            "stats.tenacity_fraction"
+          ],
+          "state": "inherited_stat_route",
+          "note": "Reads inventory tenacity and uses modeled multiplicative resolveTenacity; no empirical CC stacking proof.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mercury-s-treads",
+          "path": "strategy/v1c/src/app_build.js",
+          "line": 81,
+          "fields": [
+            "stats.magic_resistance",
+            "stats.tenacity_fraction"
+          ],
+          "state": "heuristic_not_coefficient",
+          "note": "Selects boots for >=3 AP sources; MR/tenacity qualitative, no coefficient scaling.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:plated-steelcaps",
+          "path": "strategy/v1c/src/app_build.js",
+          "line": 82,
+          "fields": [
+            "effect.champion_basic_attack_damage_reduction_fraction"
+          ],
+          "state": "heuristic_not_coefficient",
+          "note": "Selection heuristic based on AD/auto counts, not 10% packet arithmetic.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:zhonya-s-hourglass",
+          "path": "strategy/v1c/src/app_build.js",
+          "line": 57,
+          "fields": [
+            "effect.duration_seconds",
+            "effect.cooldown_seconds"
+          ],
+          "state": "heuristic_not_coefficient",
+          "note": "Dive/lock response, no stasis timing calculation.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:mikael-s-blessing",
+          "path": "strategy/v1c/src/app_build.js",
+          "line": 57,
+          "fields": [
+            "effect.excluded_control",
+            "effect.immunity_seconds",
+            "effect.cooldown_seconds"
+          ],
+          "state": "heuristic_not_coefficient",
+          "note": "Qualitative eligible CC warning, not target/exclusion or cooldown simulator.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:gargoyle-stoneplate",
+          "path": "strategy/v1c/src/app_build.js",
+          "line": 57,
+          "fields": [
+            "effect.shield_base",
+            "effect.shield_bonus_health_ratio"
+          ],
+          "state": "heuristic_not_coefficient",
+          "note": "Defensive active recommendation; no shield amount calculation.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:redemption",
+          "path": "strategy/v1c/src/core_engine.js",
+          "line": 19,
+          "fields": [
+            "effect.active"
+          ],
+          "state": "historical_group_boundary",
+          "note": "Legacy eternity group contains Redemption; active list omits it. Owner active rule and old group retained separately, not current purchase legality.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:seeker-s-armguard",
+          "path": "strategy/v1c/src/core_engine.js",
+          "line": 19,
+          "fields": [
+            "effect.active"
+          ],
+          "state": "historical_group_boundary",
+          "note": "Active group omits component Seeker; no current slot or purchase rule inferred.",
+          "current_admission": false
+        },
+        {
+          "entity_id": "item:quicksilver-sash",
+          "path": "strategy/v1c/src/core_engine.js",
+          "line": 19,
+          "fields": [
+            "effect.active"
+          ],
+          "state": "historical_group_boundary",
+          "note": "Active group omits component QSS; separate activation access from purchase exclusion.",
+          "current_admission": false
+        }
+      ],
+      "stat_consumer_boundary": {
+        "source": "laboratory/dev/combat_inventory.js",
+        "lines": [
+          2,
+          4,
+          8,
+          15,
+          18,
+          22
+        ],
+        "note": "Known inventory totals use listed stat keys, extra stats retained separately; budget consumes historical gold. Defense consumes tenacity/lifesteal separately. This is shared pinned input navigation, not proof all fields affect a runtime output.",
+        "strategy_sources": [
+          "strategy/v1c/src/core_engine.js:19-22",
+          "strategy/v1c/src/app_build.js:51-84",
+          "strategy/v1c/src/app_legacy.js:82"
+        ],
+        "strategy_note": "Identity groups, archetype and threat-based choice; percent penetration qualitative capability labels. No Items 2 coefficients inserted into scoring or inferred from item membership."
+      },
+      "metrics": {
+        "items": 69,
+        "visible_effect_items": 42,
+        "effect_field_pointers": 184,
+        "with_named_consumer_trace": 45,
+        "documentary_only_effect_fields": 139,
+        "explicit_interaction_rows": {
+          "item_item": 1,
+          "item_rune": 1,
+          "item_spell": 10,
+          "multi_component": 8
+        },
+        "item_item_endpoint_incidence": 1,
+        "source_trace_rows": 28
+      },
+      "remaining": [
+        "Exact event ordering, target and per-hit dispatch, expiry/refresh, current slot legality, and unmodeled effects remain explicit conditional/source-limited questions.",
+        "No complete Laboratory or Strategist runtime reachability proof. Historical model execution not changed; new model activation requires separate authorization.",
+        "No new client/empirical evidence; patch and mode not directly shown."
+      ],
+      "runtime_activation_allowed": false,
+      "release_admitted": false
     }
   }
 }
