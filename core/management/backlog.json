@@ -973,9 +973,9 @@
     "active_batch": "RC-004/008 independent Map Elements depth and material cross-domain review",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "map_elements_source_gate_candidate",
+    "status": "map_elements_rune_component_target_qa_candidate",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact candidate CI; close remaining source-limited and material target-specific predicates before bounded documentary acceptance; preserve empirical deferral and champion sequencing.",
+    "next": "Verify native QA; continue item and spell target-specific component scopes and remaining map pair/combined configurations; no client requirement or consumer runtime changes.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -24507,7 +24507,7 @@
     "map_elements_phase": {
       "date": "2026-12-12",
       "baseline": "8bb1263ba4967e909daa343c8fae71b7e8486e26",
-      "state": "source_gate_and_formula_readthrough_candidate",
+      "state": "rune_component_target_qa_candidate",
       "scope": "Independent standard 5v5 Map Elements, map-only and map × item/rune/spell including all pair/triple/four-domain material families. 41 owner navigation groups are not exhaustive map identity inventory.",
       "source_paths": [
         "evidence/owner_client_tooltip_intake_2026-12-10.json#folders[name=Map Elements]",
@@ -28113,7 +28113,7 @@
         "actual_results": 0,
         "current_admissions": 0
       },
-      "remaining": "41 groups routed and 16 scoped champion-gated component predicates checked against owner evidence; exact current source gaps, positive target eligibility, rune and pair-specific applicability/configurations remain open. Native QA pending.",
+      "remaining": "52 rune primary components classified against 41 map groups; explicit target exclusions, candidates, and unresolved contexts remain distinct. Item/spell additional predicates, map pair and configuration QA still open.",
       "native_ci": "pending",
       "runtime_activation_allowed": false,
       "release_admitted": false,
@@ -43702,6 +43702,1252 @@
           "current_admissions": 0
         },
         "remaining": "Exact current parameters, target-specific positive predicates, rune gates and configurations remain open; scoped component event exclusions do not close whole pairs.",
+        "native_ci": {
+          "commit": "0fd47daf7b4b317c76199f8c0c94f6a80e7a50be",
+          "conclusion": "success",
+          "core": 48949126823,
+          "yi_lab": 48949126848,
+          "laboratory": 48949126821,
+          "strategy": 48949126836
+        },
+        "current_admission": false
+      },
+      "rune_target_review": {
+        "date": "2026-12-12",
+        "baseline": "0fd47daf7b4b317c76199f8c0c94f6a80e7a50be",
+        "state": "component_scope_review_candidate",
+        "owner_source": "evidence/owner_client_tooltip_intake_2026-12-10.json#folders[name=Runes]",
+        "group_classes": {
+          "turret": [
+            "outer_turret",
+            "inner_turret",
+            "inhibitor_turret"
+          ],
+          "nexus": [
+            "nexus"
+          ],
+          "camp": [
+            "gromp",
+            "wolves",
+            "raptors",
+            "krugs",
+            "blue_normal",
+            "blue_evolved",
+            "blue_advanced",
+            "red_normal",
+            "red_evolved",
+            "red_advanced"
+          ],
+          "epic": [
+            "baron",
+            "herald",
+            "elder",
+            "infernal_dragon",
+            "mountain_dragon",
+            "ocean_dragon"
+          ],
+          "river_monster": [
+            "scuttler"
+          ],
+          "minion": [
+            "melee_minion",
+            "caster_minion",
+            "cannon_minion",
+            "super_minion",
+            "cannon_vehicle"
+          ],
+          "plant": [
+            "honeyfruit",
+            "blast_cone",
+            "scryer_bloom"
+          ],
+          "ward_context": [
+            "wards_sweeper"
+          ],
+          "mixed": [
+            "fountain",
+            "brush",
+            "wind_zone",
+            "portal"
+          ],
+          "terrain": [
+            "infernal_terrain",
+            "mountain_terrain",
+            "ocean_terrain"
+          ],
+          "guide": [
+            "early_timeline",
+            "mid_timeline",
+            "late_timeline",
+            "end_timeline"
+          ]
+        },
+        "primary_components": [
+          {
+            "id": "rune:absolute-focus",
+            "component_kind": "own_state",
+            "source_routes": [
+              {
+                "file_index": 19,
+                "entity_index": 2,
+                "key": "self_health_above_ratio"
+              }
+            ],
+            "limit": "Map recovery or damage can alter HP threshold; adaptive selection remains independent.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:aery",
+            "component_kind": "unknown_target",
+            "source_routes": [
+              {
+                "file_index": 4,
+                "entity_index": 0,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Generic attack/ability wording does not prove dispatch on a particular map object; ally shield separate.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:arcane-comet",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 4,
+                "entity_index": 1,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Map object hit alone cannot launch champion-hit comet.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:axiom-arcanist",
+            "component_kind": "unknown_credit",
+            "source_routes": [
+              {
+                "file_index": 17,
+                "entity_index": 0,
+                "key": "takedown_remaining_ultimate_cooldown_reduction"
+              }
+            ],
+            "limit": "Takedown scope unspecified in visible field; ultimate payload and refund separate.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:battle-zeal",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 10,
+                "entity_index": 2,
+                "key": "target"
+              }
+            ],
+            "limit": "Champion-only basic ability amplification; map-only combat cannot advance champion-combat stack.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:bone-plating",
+            "component_kind": "champion_source",
+            "source_routes": [
+              {
+                "file_index": 15,
+                "entity_index": 2,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Direct nonchampion damage alone cannot start protection; already-active protection eligibility not inferred.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:botanist",
+            "component_kind": "plant",
+            "source_routes": [
+              {
+                "file_index": 17,
+                "entity_index": 2,
+                "key": "plant_destroy_gold"
+              },
+              {
+                "file_index": 18,
+                "entity_index": 1,
+                "key": "plant_destroy_gold"
+              }
+            ],
+            "limit": "Plant destruction gold; fruit healing, bloom vision and cone speed are different branches.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:brutal",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 10,
+                "entity_index": 0,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Champion basic attack gate; not generic PvE on-hit.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:celerity",
+            "component_kind": "movement_state",
+            "source_routes": [
+              {
+                "file_index": 19,
+                "entity_index": 1,
+                "key": "all_movement_speed_bonuses_increase"
+              }
+            ],
+            "limit": "Map movement bonus can be a candidate input; final cap and stacking unresolved.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:chain-assault",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 8,
+                "entity_index": 0,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Active ability on champion marks; next hits require same marked champion.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:cheap-shot",
+            "component_kind": "unknown_target",
+            "source_routes": [
+              {
+                "file_index": 7,
+                "entity_index": 0,
+                "key": "target"
+              }
+            ],
+            "limit": "Movement-impaired enemy wording does not prove all monsters or plants eligible.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:conqueror",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 2,
+                "entity_index": 1,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Map object hits cannot build champion-hit stacks; existing adaptive stats and vamp separate.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:coup-de-grace",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 11,
+                "entity_index": 2,
+                "key": "target"
+              }
+            ],
+            "limit": "Champion HP threshold modifier not universal low-health PvE amplifier.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:courage-of-the-colossus",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 14,
+                "entity_index": 1,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Requires immobilizing enemy champion; plant displacement actor attribution separate.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:cut-down",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 11,
+                "entity_index": 1,
+                "key": "target"
+              }
+            ],
+            "limit": "Champion high-health attack amplification not universal monster multiplier.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:dark-harvest",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 0,
+                "entity_index": 1,
+                "key": "enemy_champion_health_below_ratio"
+              }
+            ],
+            "limit": "Champion threshold damage gate; takedown cooldown reset not inferred from map kills.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:demolish",
+            "component_kind": "turret",
+            "source_routes": [
+              {
+                "file_index": 13,
+                "entity_index": 0,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Third eligible turret attack; no Nexus or Herald actor equivalence.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:electrocute",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 0,
+                "entity_index": 0,
+                "key": "same_enemy_champion_hits"
+              }
+            ],
+            "limit": "Three eligible events on same champion; direct map hits do not progress count.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:empowered-attack",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 7,
+                "entity_index": 2,
+                "key": "next_attack_target"
+              }
+            ],
+            "limit": "Ready attack requires enemy champion; not map object.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:empowerment",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 1,
+                "entity_index": 0,
+                "key": "target"
+              }
+            ],
+            "limit": "Champion-only attack count and damage amplification; existing buff not universal PvE amp.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:eyeball-collector",
+            "component_kind": "epic_credit",
+            "source_routes": [
+              {
+                "file_index": 9,
+                "entity_index": 0,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Champion or epic monster participation; ordinary camp clear and minion kill do not meet named branch.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:first-strike",
+            "component_kind": "unknown_target",
+            "source_routes": [
+              {
+                "file_index": 5,
+                "entity_index": 1,
+                "key": "combat_initiation_window_s"
+              }
+            ],
+            "limit": "Visible initiation clock lacks explicit target text; preserve source-limited target eligibility.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:fleet-footwork",
+            "component_kind": "minion_monster",
+            "source_routes": [
+              {
+                "file_index": 2,
+                "entity_index": 0,
+                "key": "melee_minion_monster_heal_multiplier"
+              }
+            ],
+            "limit": "Named minion/monster heal branch; charge and hit eligibility still separate.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:font-of-life",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 13,
+                "entity_index": 1,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Champion hit plus recipient and health conditions; map recovery not same event.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:gathering-storm",
+            "component_kind": "time_state",
+            "source_routes": [
+              {
+                "file_index": 20,
+                "entity_index": 2,
+                "key": "start_minute"
+              },
+              {
+                "file_index": 21,
+                "entity_index": 1,
+                "key": "start_minute"
+              }
+            ],
+            "limit": "Elapsed time grants stats; guide phase is not independent proc.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:grasp-of-the-undying",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 3,
+                "entity_index": 0,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Champion attack gate; do not infer whether map combat prepares timer.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:guardian",
+            "component_kind": "protected_champion",
+            "source_routes": [
+              {
+                "file_index": 3,
+                "entity_index": 1,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Map damage can be candidate incoming packet only when protected champion and threshold satisfied; map object is not shield recipient.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:hextech-flashtraption",
+            "component_kind": "spell_state",
+            "source_routes": [
+              {
+                "file_index": 18,
+                "entity_index": 2,
+                "key": "replaces_flash_while_on_cooldown"
+              }
+            ],
+            "limit": "Map portal does not replace Flash; terrain movement and channel interruption independent.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:hubris",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 8,
+                "entity_index": 2,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Enemy champion death/participation within named window; objective death alone insufficient.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:ice-overlord",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 6,
+                "entity_index": 1,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Outgoing champion immobilization; self displacement or monster CC not enough.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:ixtali-seedjar",
+            "component_kind": "plant",
+            "source_routes": [
+              {
+                "file_index": 21,
+                "entity_index": 2,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Plant destruction and seed collection/placement separate, including immediate self-destruction.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:last-stand",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 11,
+                "entity_index": 0,
+                "key": "target"
+              }
+            ],
+            "limit": "Own HP state may change from map; amp still enemy champion only.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:legend-alacrity",
+            "component_kind": "minion_monster",
+            "source_routes": [
+              {
+                "file_index": 12,
+                "entity_index": 0,
+                "key": "stack_sources"
+              }
+            ],
+            "limit": "Named monster/minion progress; kill weight and epic subtype attribution not inferred.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:legend-bloodline",
+            "component_kind": "minion_monster",
+            "source_routes": [
+              {
+                "file_index": 12,
+                "entity_index": 2,
+                "key": "stack_sources"
+              }
+            ],
+            "limit": "Named monster/minion progress; omnivamp eligibility separate.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:legend-haste",
+            "component_kind": "minion_monster",
+            "source_routes": [
+              {
+                "file_index": 12,
+                "entity_index": 1,
+                "key": "stack_sources"
+              }
+            ],
+            "limit": "Named monster/minion progress; stack weight separate from haste.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:lethal-tempo",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 1,
+                "entity_index": 1,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Champion attack builds stacks; projectile and existing AS separate.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:manaflow-band",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 17,
+                "entity_index": 1,
+                "key": "trigger"
+              },
+              {
+                "file_index": 18,
+                "entity_index": 0,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Champion hit grants max mana; map mana regeneration not mana gain stack.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:nimbus-cloak",
+            "component_kind": "spell_state",
+            "source_routes": [
+              {
+                "file_index": 20,
+                "entity_index": 1,
+                "key": "trigger"
+              },
+              {
+                "file_index": 21,
+                "entity_index": 0,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Requires summoner cast; map portal/recall alone not summoner cast.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:nullifying-orb",
+            "component_kind": "champion_source",
+            "source_routes": [
+              {
+                "file_index": 15,
+                "entity_index": 1,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Champion damage threshold; direct map source alone insufficient.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:overgrowth",
+            "component_kind": "minion_monster",
+            "source_routes": [
+              {
+                "file_index": 16,
+                "entity_index": 0,
+                "key": "nearby_minion_or_monster_kills_per_stack"
+              }
+            ],
+            "limit": "Nearby minion/monster deaths, not necessarily owner last hit; no epic or split weight inference.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:perseverance",
+            "component_kind": "unknown_cc",
+            "source_routes": [
+              {
+                "file_index": 16,
+                "entity_index": 2,
+                "key": "refresh_on_repeated_immobilize"
+              }
+            ],
+            "limit": "Need accepted immobilization; blast cone/Gaze subclass and removability unselected.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:phase-rush",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 5,
+                "entity_index": 0,
+                "key": "enemy_champion_hits"
+              }
+            ],
+            "limit": "Map hits alone cannot meet named champion count.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:relentless-hunter",
+            "component_kind": "epic_credit",
+            "source_routes": [
+              {
+                "file_index": 9,
+                "entity_index": 1,
+                "key": "flat_movement_speed_per_champion_or_epic_monster_kill"
+              }
+            ],
+            "limit": "Named epic or champion kill; out-of-combat bonus separate.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:revitalize",
+            "component_kind": "own_state",
+            "source_routes": [
+              {
+                "file_index": 16,
+                "entity_index": 1,
+                "key": "heal_shield_power"
+              }
+            ],
+            "limit": "Map healing/shield may be eligible but source/type/recipient must be established.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:scorch",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 20,
+                "entity_index": 0,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Champion ability damage required; PvE ability hit alone insufficient.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:second-wind",
+            "component_kind": "champion_source",
+            "source_routes": [
+              {
+                "file_index": 15,
+                "entity_index": 0,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Champion damage triggers additional heal; passive regen independently present.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:sudden-impact",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 7,
+                "entity_index": 1,
+                "key": "next_attack_or_ability_champion_window_s"
+              }
+            ],
+            "limit": "Map displacement may prepare gate if eligible; follow-up champion hit still required.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:transcendence",
+            "component_kind": "unknown_target",
+            "source_routes": [
+              {
+                "file_index": 19,
+                "entity_index": 0,
+                "key": "level_9_basic_ability_hit_remaining_cooldown_reduction"
+              }
+            ],
+            "limit": "Basic ability hit wording lacks target class; no universal PvE refund.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:triumph",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 10,
+                "entity_index": 1,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Champion takedown required; epic monster kill not same credit.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:tyrant",
+            "component_kind": "champion_hit",
+            "source_routes": [
+              {
+                "file_index": 8,
+                "entity_index": 1,
+                "key": "enemy_champion_health_below_ratio"
+              }
+            ],
+            "limit": "Champion health threshold; direct nonchampion insufficient.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:unshakeable",
+            "component_kind": "nearby_champion",
+            "source_routes": [
+              {
+                "file_index": 14,
+                "entity_index": 2,
+                "key": "max_nearby_enemy_champions"
+              }
+            ],
+            "limit": "Count enemy champions not nearby monsters; baseline stats independent.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "rune:zombie-ward",
+            "component_kind": "ward",
+            "source_routes": [
+              {
+                "file_index": 9,
+                "entity_index": 2,
+                "key": "trigger"
+              }
+            ],
+            "limit": "Enemy ward destruction participation; replacement/despawn/reveal alone not enough.",
+            "actual_result": null,
+            "current_admission": false
+          }
+        ],
+        "additional_components": [
+          {
+            "id": "rune:fleet-footwork",
+            "key": "champion_hit_missing_mana_or_energy_restore_ratio",
+            "source_routes": [
+              {
+                "file_index": 2,
+                "entity_index": 0,
+                "key": "champion_hit_missing_mana_or_energy_restore_ratio"
+              }
+            ],
+            "limit": "Champion hit recovery distinct from named minion/monster healing.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:botanist",
+            "key": "honeyfruit_healing_increase",
+            "source_routes": [
+              {
+                "file_index": 17,
+                "entity_index": 2,
+                "key": "honeyfruit_healing_increase"
+              },
+              {
+                "file_index": 18,
+                "entity_index": 1,
+                "key": "honeyfruit_healing_increase"
+              }
+            ],
+            "limit": "Only fruit healing increase; no general heal amp.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:botanist",
+            "key": "scryer_bloom_vision_duration_increase",
+            "source_routes": [
+              {
+                "file_index": 17,
+                "entity_index": 2,
+                "key": "scryer_bloom_vision_duration_increase"
+              },
+              {
+                "file_index": 18,
+                "entity_index": 1,
+                "key": "scryer_bloom_vision_duration_increase"
+              }
+            ],
+            "limit": "Only bloom vision duration; disputed ward duration preserved.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:botanist",
+            "key": "blast_cone_movement_speed_bonus",
+            "source_routes": [
+              {
+                "file_index": 17,
+                "entity_index": 2,
+                "key": "blast_cone_movement_speed_bonus"
+              },
+              {
+                "file_index": 18,
+                "entity_index": 1,
+                "key": "blast_cone_movement_speed_bonus"
+              }
+            ],
+            "limit": "Speed bonus separate from knockback magnitude.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:ixtali-seedjar",
+            "key": "per_plant_cooldown_s",
+            "source_routes": [
+              {
+                "file_index": 21,
+                "entity_index": 2,
+                "key": "per_plant_cooldown_s"
+              }
+            ],
+            "limit": "Owner 30s distinct from historical 45s.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:ixtali-seedjar",
+            "key": "seed_placed_grows_and_self_destroys_immediately",
+            "source_routes": [
+              {
+                "file_index": 21,
+                "entity_index": 2,
+                "key": "seed_placed_grows_and_self_destroys_immediately"
+              }
+            ],
+            "limit": "Do not transfer historical 1s maturation to current owner wording.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:second-wind",
+            "key": "health_regen",
+            "source_routes": [
+              {
+                "file_index": 15,
+                "entity_index": 0,
+                "key": "health_regen"
+              }
+            ],
+            "limit": "Passive regen independent of champion-damage heal.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:unshakeable",
+            "key": "armor_and_mr_base_ratio",
+            "source_routes": [
+              {
+                "file_index": 14,
+                "entity_index": 2,
+                "key": "armor_and_mr_base_ratio"
+              }
+            ],
+            "limit": "Baseline resistances independent of nearby champion counter.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:conqueror",
+            "key": "max_stack_melee_omnivamp",
+            "source_routes": [
+              {
+                "file_index": 2,
+                "entity_index": 1,
+                "key": "max_stack_melee_omnivamp"
+              }
+            ],
+            "limit": "Existing buff vamp eligibility independent of stack source.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:transcendence",
+            "key": "level_1_ability_haste",
+            "source_routes": [
+              {
+                "file_index": 19,
+                "entity_index": 0,
+                "key": "level_1_ability_haste"
+              }
+            ],
+            "limit": "Level-based stat independent of hit-based refund.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:relentless-hunter",
+            "key": "out_of_combat_flat_movement_speed_base",
+            "source_routes": [
+              {
+                "file_index": 9,
+                "entity_index": 1,
+                "key": "out_of_combat_flat_movement_speed_base"
+              }
+            ],
+            "limit": "Out-of-combat state distinct from kill progress.",
+            "current_admission": false
+          },
+          {
+            "id": "rune:guardian",
+            "key": "shield_recipients",
+            "source_routes": [
+              {
+                "file_index": 3,
+                "entity_index": 1,
+                "key": "shield_recipients"
+              }
+            ],
+            "limit": "Protected champions, not map object recipients.",
+            "current_admission": false
+          }
+        ],
+        "classification_policy": {
+          "direct_nonchampion_gate_excluded": "Only named champion-source/target/count component fails in a direct map-object event; not a whole rune exclusion or champion interaction while on map.",
+          "named_target_candidate": "Source names target class; accepted event, credit, actor variant, timing and legal configuration remain conditional.",
+          "different_named_target_class": "Specific named component requires another target class; no claim about secondary effects.",
+          "subtype_or_actor_unresolved": "Generic monster/minion wording does not establish epic or summoned actor eligibility.",
+          "separate_structure_identity_unresolved": "Nexus not assumed turret.",
+          "separate_context_or_unresolved": "No specific direct event selected; map context, movement, recovery, clock or uncertain target predicate retained."
+        },
+        "pair_projection": {
+          "nominal": 2132,
+          "counts": {
+            "separate_context_or_unresolved": 1000,
+            "direct_nonchampion_gate_excluded": 812,
+            "different_named_target_class": 187,
+            "named_target_candidate": 102,
+            "separate_structure_identity_unresolved": 1,
+            "subtype_or_actor_unresolved": 30
+          },
+          "by_rune": {
+            "rune:absolute-focus": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:aery": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:arcane-comet": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:axiom-arcanist": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:battle-zeal": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:bone-plating": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:botanist": {
+              "different_named_target_class": 26,
+              "named_target_candidate": 3,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:brutal": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:celerity": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:chain-assault": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:cheap-shot": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:conqueror": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:coup-de-grace": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:courage-of-the-colossus": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:cut-down": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:dark-harvest": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:demolish": {
+              "named_target_candidate": 3,
+              "separate_structure_identity_unresolved": 1,
+              "different_named_target_class": 25,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:electrocute": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:empowered-attack": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:empowerment": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:eyeball-collector": {
+              "different_named_target_class": 23,
+              "named_target_candidate": 6,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:first-strike": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:fleet-footwork": {
+              "different_named_target_class": 7,
+              "named_target_candidate": 16,
+              "subtype_or_actor_unresolved": 6,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:font-of-life": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:gathering-storm": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:grasp-of-the-undying": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:guardian": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:hextech-flashtraption": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:hubris": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:ice-overlord": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:ixtali-seedjar": {
+              "different_named_target_class": 26,
+              "named_target_candidate": 3,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:last-stand": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:legend-alacrity": {
+              "different_named_target_class": 7,
+              "named_target_candidate": 16,
+              "subtype_or_actor_unresolved": 6,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:legend-bloodline": {
+              "different_named_target_class": 7,
+              "named_target_candidate": 16,
+              "subtype_or_actor_unresolved": 6,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:legend-haste": {
+              "different_named_target_class": 7,
+              "named_target_candidate": 16,
+              "subtype_or_actor_unresolved": 6,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:lethal-tempo": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:manaflow-band": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:nimbus-cloak": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:nullifying-orb": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:overgrowth": {
+              "different_named_target_class": 7,
+              "named_target_candidate": 16,
+              "subtype_or_actor_unresolved": 6,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:perseverance": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:phase-rush": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:relentless-hunter": {
+              "different_named_target_class": 23,
+              "named_target_candidate": 6,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:revitalize": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:scorch": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:second-wind": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:sudden-impact": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:transcendence": {
+              "separate_context_or_unresolved": 41
+            },
+            "rune:triumph": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:tyrant": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:unshakeable": {
+              "direct_nonchampion_gate_excluded": 29,
+              "separate_context_or_unresolved": 12
+            },
+            "rune:zombie-ward": {
+              "different_named_target_class": 29,
+              "named_target_candidate": 1,
+              "separate_context_or_unresolved": 11
+            }
+          }
+        },
+        "metrics": {
+          "runes": 52,
+          "group_classes": 11,
+          "groups": 41,
+          "additional_components": 12,
+          "source_routes": 71,
+          "actual_results": 0,
+          "current_admissions": 0
+        },
+        "remaining": "All rune identities reviewed at primary component scope; no full pair, indirect source or configuration conclusion. Preserve source-limited target classes, credit, existing buff applicability and geometry.",
         "native_ci": "pending",
         "current_admission": false
       }

@@ -431,3 +431,60 @@ class MapElementsPhaseTests(unittest.TestCase):
                     self.assertAlmostEqual(a,b)
             else:
                 self.assertAlmostEqual(val,expected)
+
+    def test_map_rune_primary_component_routes(self):
+        q = self.phase["rune_target_review"]
+        files = next(f["files"] for f in self.owner["folders"] if f["name"] == "Runes")
+        expected = {r["rune_id"]: r for r in self.active["master_yi_rune_documentary_review"]["rows"]}
+        rows = q["primary_components"]
+        self.assertEqual({r["id"] for r in rows}, set(expected))
+        self.assertEqual(len(rows), len(expected))
+        all_rows = rows + q["additional_components"]
+        for row in all_rows:
+            refs = {(r["file_id"], r["label"]) for r in expected[row["id"]]["owner_refs"]}
+            values = []
+            for ptr in row["source_routes"]:
+                file = files[ptr["file_index"]]
+                entity = file["sample"]["entities"][ptr["entity_index"]]
+                self.assertIn((file["id"], entity["entity_candidate"]), refs)
+                values.append(entity["facts"][ptr["key"]])
+            self.assertTrue(values)
+            self.assertTrue(all(v == values[0] for v in values))
+            self.assertTrue(row["limit"])
+            self.assertFalse(row["current_admission"])
+        cats = q["group_classes"]
+        flat = [g for group in cats.values() for g in group]
+        self.assertEqual(len(flat), len(set(flat)))
+        self.assertEqual(set(flat), {r["id"] for r in self.phase["owner_rows"]})
+        direct = {"turret","nexus","camp","epic","river_monster","minion","plant"}
+        def classify(kind, cat):
+            default = "separate_context_or_unresolved"
+            different = "different_named_target_class"
+            named = "named_target_candidate"
+            if kind in {"champion_hit","champion_source","nearby_champion"}:
+                return "direct_nonchampion_gate_excluded" if cat in direct else default
+            if kind == "turret":
+                return named if cat == "turret" else "separate_structure_identity_unresolved" if cat == "nexus" else different if cat in direct else default
+            if kind == "epic_credit":
+                return named if cat == "epic" else different if cat in direct else default
+            if kind == "minion_monster":
+                return named if cat in {"camp","river_monster","minion"} else "subtype_or_actor_unresolved" if cat == "epic" else different if cat in direct else default
+            if kind == "plant":
+                return named if cat == "plant" else different if cat in direct else default
+            if kind == "ward":
+                return named if cat == "ward_context" else different if cat in direct else default
+            return default
+        from collections import Counter
+        total = Counter()
+        for row in rows:
+            counts = Counter()
+            for cat, groups in cats.items():
+                counts[classify(row["component_kind"], cat)] += len(groups)
+            self.assertEqual(dict(counts), q["pair_projection"]["by_rune"][row["id"]])
+            total.update(counts)
+        self.assertEqual(dict(total), q["pair_projection"]["counts"])
+        self.assertEqual(sum(total.values()), len(rows)*len(flat))
+        self.assertEqual(sum(total.values()), q["pair_projection"]["nominal"])
+        self.assertEqual(q["metrics"]["source_routes"], sum(len(r["source_routes"]) for r in all_rows))
+        self.assertFalse(q["current_admission"])
+        self.assertEqual(q["metrics"]["actual_results"], 0)
