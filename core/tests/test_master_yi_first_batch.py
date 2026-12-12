@@ -585,3 +585,49 @@ class MasterYiMechanicDiscoveryTests(unittest.TestCase):
         v = s["w_turret_open"]["inputs"]
         self.assertAlmostEqual(s["w_turret_open"]["result"], v["incoming"]*(1-v["opening_reduction"]*v["turret_factor"]))
         self.assertEqual(s["r_remaining"]["result"], {"w":2,"q":3})
+
+
+class MasterYiMapElementsTests(unittest.TestCase):
+    def test_map_source_coverage_and_scope(self):
+        original = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        files = next(f["files"] for f in original["folders"] if f["name"] == "Map Elements")
+        q = load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json")["map_elements_review"]
+        seen = [i for e in q["elements"] for i in e["source_indices"]]
+        self.assertEqual(sorted(seen), list(range(len(files))))
+        self.assertEqual(len(files), q["metrics"]["receipt_files_routed"])
+        claims = {r["id"] for r in load("knowledge/research.json")["records"]}
+        self.assertTrue(set(q["yi_claim_ids"]) <= claims)
+        for e in q["elements"]:
+            self.assertIn(e["family"], q["families"])
+            self.assertEqual(e["field_occurrences"], sum(len(files[i]["sample"]["facts"]) for i in e["source_indices"]))
+            self.assertEqual(set(e["source_labels"]), {files[i]["sample"]["entity_candidate"] for i in e["source_indices"]})
+            self.assertIsNone(e["actual_result"])
+            self.assertFalse(e["current_admission"])
+        self.assertEqual(sum(e["field_occurrences"] for e in q["elements"]), q["metrics"]["visible_field_occurrences"])
+        for f in q["families"].values():
+            self.assertEqual(set(f["slots"]), set("PQWER"))
+            self.assertTrue(set(f["claim_ids"]) <= claims)
+            self.assertTrue(set(f.get("inherit", [])) <= set(q["families"]))
+        self.assertFalse(q["runtime_activation_allowed"] or q["release_admitted"])
+        self.assertEqual(q["metrics"]["current_admissions"], 0)
+        self.assertEqual(q["metrics"]["verified_gameplay"], 0)
+
+    def test_probes_and_source_conflicts(self):
+        q = load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json")["map_elements_review"]
+        ids = {e["id"] for e in q["elements"]}
+        for s in q["conditional_probes"]:
+            self.assertIn(s["element"], ids)
+            self.assertIsNone(s["actual_result"])
+            self.assertFalse(s["applied_to_model"])
+        p = {s["id"]: s["expected"] for s in q["conditional_probes"]}
+        self.assertEqual(p["q_pve_rank1"], 20 + .6*100 + 105)
+        self.assertEqual(p["e_attack_rank4"], 45 + .25*100)
+        self.assertAlmostEqual(p["outer_no_minions"], 100*1.2*(1-.75))
+        self.assertAlmostEqual(p["herald_eye"], 10000*.05)
+        self.assertAlmostEqual(p["blue_haste"], 17/1.15)
+        self.assertEqual(p["ocean_conflict"], [20,28])
+        self.assertEqual(p["elder_threshold"], 300)
+        self.assertAlmostEqual(p["turret_guard"], 55)
+        self.assertEqual(p["baron_minion"], [45,25])
+        self.assertIs(p["nonchampion_kill"], False)
+        self.assertEqual(q["source_conflicts"][0]["state"], "source_misattribution_detected_do_not_use_mr_clause")

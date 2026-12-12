@@ -1690,5 +1690,1051 @@
         }
       ]
     }
+  },
+  "map_elements_review": {
+    "schema": 1,
+    "date": "2026-12-12",
+    "baseline": "1f381bbcef17f512cfaefd45ab6412d0c6b62e34",
+    "scope": "Summoner's Rift map elements from owner guide; no champion × champion expansion. Source labels grouped for navigation, not unique proven game entities. Owner same-field preference, no numeric patch displayed.",
+    "source": {
+      "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+      "folder": "Map Elements",
+      "blob_at_review": "2dbf47b9b4dfe41b241f0bb015f26f8b3eeef35e",
+      "locator": "zero-based index in folders[name=Map Elements].files; original sample facts read in place",
+      "drive_verification": "108/108 metadata IDs, filenames and byte sizes matched; no new file or mismatch; existing visual extraction reused, no new visual read"
+    },
+    "yi_claim_ids": [
+      "yi-first-yi-doc-02-20261211",
+      "yi-first-yi-doc-03-20261211",
+      "yi-first-yi-doc-08-20261211",
+      "yi-first-yi-doc-12-20261211",
+      "yi-first-yi-doc-14-20261211",
+      "yi-first-yi-doc-15-20261211",
+      "yi-depth-22-20261211"
+    ],
+    "families": {
+      "structure": {
+        "slots": {
+          "P": "Attack-based structure damage; secondary packet/stack effect unknown.",
+          "Q": "No confirmed structure targeting; Q on nearby enemy and aggro/projectile ordering separate.",
+          "W": "Incoming mitigation; turret-specific reduction candidate, Nexus not assumed equal.",
+          "E": "Structure true-damage eligibility unknown; no automatic on-hit transfer.",
+          "R": "AS influences eligible attacks; structure destruction does not satisfy champion takedown."
+        },
+        "claim_ids": [
+          "7.3-turret-melee",
+          "7.3d-turret-sequence",
+          "7.3a-plate-resist",
+          "7.3a-plate-duration",
+          "accel-7.3-mechanic-crystalline-overgrowth-effect-rule-20261209"
+        ]
+      },
+      "monster": {
+        "slots": {
+          "P": "Ordinary neutral attacks, second-hit retarget pending.",
+          "Q": "PvE rank bonus; repeat grouping and target snapshot pending.",
+          "W": "Incoming monster packet mitigation and healing; sample timing pending.",
+          "E": "Conditional eligible attack true packet; not automatically each Q mark.",
+          "R": "AS/MS influence clear; neutral kill not champion takedown."
+        },
+        "claim_ids": [
+          "7.3-monster-level-rule",
+          "7.3b-crimson-raptor-hp",
+          "7.3b-raptor-hp",
+          "spells1-7.3-smite-effect-rule-20261209"
+        ]
+      },
+      "epic": {
+        "slots": {
+          "P": "Attack and event identity; objective special weakpoint eligibility separate.",
+          "Q": "PvE packet and objective geometry; do not infer invulnerability to existing effect.",
+          "W": "Mitigation of incoming damage separate from outgoing debuff.",
+          "E": "Eligible attack packet; objective-specific modifiers not inferred.",
+          "R": "Attack/move speed; objective kill not champion takedown."
+        },
+        "claim_ids": [
+          "7.3-baron-health",
+          "7.3-baron-armor",
+          "7.3-baron-mr",
+          "7.3-elder-health",
+          "wide4-7.0-mechanic-baron-gaze-effect-rule-20261209"
+        ]
+      },
+      "monster_shrine": {
+        "inherit": [
+          "monster",
+          "vision_movement"
+        ],
+        "slots": {
+          "P": "Monster family",
+          "Q": "Monster family",
+          "W": "Monster family",
+          "E": "Monster family",
+          "R": "Shrine speed + R speed; no neutral kill reset."
+        },
+        "claim_ids": [
+          "wide5-2.1-mechanic-rift-scuttler-spawn-effect-rule-20261209"
+        ]
+      },
+      "blue_buff": {
+        "inherit": [
+          "monster"
+        ],
+        "slots": {
+          "P": "Monster family",
+          "Q": "Haste and 1s attack refund order",
+          "W": "Haste and mana cost",
+          "E": "Haste and active vs cooldown duration",
+          "R": "Haste vs takedown reduction; buff acquisition alone no reset"
+        },
+        "claim_ids": [
+          "wide5-3.2-mechanic-crest-of-insight-effect-rule-20261209"
+        ]
+      },
+      "red_buff": {
+        "inherit": [
+          "monster"
+        ],
+        "slots": {
+          "P": "Secondary red burn dispatch/refresh unresolved",
+          "Q": "No automatic on-hit/burn from Q marks",
+          "W": "Incoming burn vs mitigation; true damage not assumed mitigated",
+          "E": "Independent true damage sources",
+          "R": "Slow immunity distinct from damage, champion transfer distinct from neutral kill"
+        },
+        "claim_ids": [
+          "breadth-7.1g-mechanic-crest-of-cinders-effect-rule-20261209",
+          "breadth-3.2-mechanic-crest-of-cinders-effect-rule-20261209"
+        ]
+      },
+      "minion": {
+        "slots": {
+          "P": "Primary/secondary eligibility and lethal retarget.",
+          "Q": "PvE bonus; repeat grouping.",
+          "W": "Mitigation of minion incoming damage.",
+          "E": "Eligible attack true damage; Baron protection type unknown.",
+          "R": "AS/MS, no minion kill reset."
+        },
+        "claim_ids": [
+          "7.3-minion-champion-dmg",
+          "7.3-super-minion-hp",
+          "7.3d-baron-melee-caster",
+          "7.3d-baron-cannon"
+        ]
+      },
+      "dragon_soul": {
+        "inherit": [
+          "epic"
+        ],
+        "slots": {
+          "P": "Champion-hit soul trigger, dedup pending.",
+          "Q": "PvE attack against dragon vs champion-hit soul trigger separate.",
+          "W": "Healing/shield and mitigation sampling",
+          "E": "AD contribution to bonus AD, separate damage packet",
+          "R": "No objective kill reset; stats and speed effects separately"
+        },
+        "claim_ids": []
+      },
+      "elder": {
+        "inherit": [
+          "epic"
+        ],
+        "slots": {
+          "P": "Burn trigger/refresh and lethal secondary order",
+          "Q": "Mark vs burn trigger count",
+          "W": "Incoming burn/execute vs W not inferred",
+          "E": "Independent true packets",
+          "R": "Champion execute attribution before cooldown/extension, no epic kill reset"
+        },
+        "claim_ids": [
+          "7.3-elder-health",
+          "7.3-elder-level"
+        ]
+      },
+      "plant_recovery": {
+        "slots": {
+          "P": "Attack-trigger counts unknown",
+          "Q": "Plant target/refund not confirmed",
+          "W": "Pickup recovery vs dynamic W tick",
+          "E": "Plant durability is not HP damage",
+          "R": "Slow immunity candidate; no plant kill reset"
+        },
+        "claim_ids": []
+      },
+      "ward": {
+        "slots": {
+          "P": "Durability/attack counter not damage coefficient",
+          "Q": "Legal target and refund unknown",
+          "W": "No direct ward damage interaction; timing may affect clear",
+          "E": "Do not apply true packet to ward durability",
+          "R": "AS may affect legal attacks; no ward kill reset"
+        },
+        "claim_ids": [
+          "wide5-3.2-map-control-ward-rule-20261209",
+          "wide4-7.2-map-vision-score-rule-20261209"
+        ]
+      },
+      "vision_movement": {
+        "slots": {
+          "P": "No distinct damage proc from terrain",
+          "Q": "Visibility, eligible target, landing and terrain graph",
+          "W": "Stationary channel vs position changes",
+          "E": "No terrain-specific coefficient evidenced",
+          "R": "Movement modifiers and slow class; geometry not immunity"
+        },
+        "claim_ids": []
+      },
+      "portal_displacement": {
+        "slots": {
+          "P": "Only attack-activated plant branch; portal use not attack",
+          "Q": "Cast/landing relative to displacement/portal channel",
+          "W": "Channel interruption and opening guard",
+          "E": "Duration and attack eligibility during relocation",
+          "R": "No knockback immunity from slow immunity; duration clock unresolved"
+        },
+        "claim_ids": []
+      },
+      "recovery_movement": {
+        "slots": {
+          "P": "No direct attack trigger",
+          "Q": "Resource availability and movement access",
+          "W": "Independent recovery and missing-health sampling",
+          "E": "No direct coefficient from fountain",
+          "R": "Homeguard + MS stacking and duration"
+        },
+        "claim_ids": []
+      },
+      "timeline": {
+        "slots": {
+          "P": "No direct skill event from timeline",
+          "Q": "Target availability only",
+          "W": "No phase-triggered healing assumed",
+          "E": "No phase-triggered stat change assumed",
+          "R": "No phase-triggered cooldown or extension assumed"
+        },
+        "claim_ids": []
+      }
+    },
+    "elements": [
+      {
+        "id": "fountain",
+        "source_indices": [
+          0,
+          1
+        ],
+        "source_labels": [
+          "Bệ Đá Cổ / Fountain"
+        ],
+        "family": "recovery_movement",
+        "field_occurrences": 12,
+        "review": "Fountain recovery and homeguard: W healing is separate; R movement speed combines only under supported MS rule; recall channel/exit timing and heal sampling unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "nexus",
+        "source_indices": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "source_labels": [
+          "Nhà Chính / Nexus",
+          "Nexus / Nhà Chính"
+        ],
+        "family": "structure",
+        "field_occurrences": 19,
+        "review": "Separate Nexus attack ramp, shield decay, no-minion defense, regen thresholds and 50% armor penetration; do not reuse turret ramp or crystal mechanic.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "inhibitor_turret",
+        "source_indices": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_labels": [
+          "Trụ Nhà Lính / Inhibitor turret"
+        ],
+        "family": "structure",
+        "field_occurrences": 46,
+        "review": "Plate defense, backdoor, crystal and inhibitor respawn; super minions stop after respawn. Do not infer Q targetability/E true packet on structures.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "inner_turret",
+        "source_indices": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "source_labels": [
+          "Trụ Trong / Inner turret"
+        ],
+        "family": "structure",
+        "field_occurrences": 44,
+        "review": "120 gold plate; attackable/outer prerequisite for crystals; distinguish incoming aggro and outgoing Yi damage; plate timer owner differs from 7.3a history.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "outer_turret",
+        "source_indices": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "source_labels": [
+          "Trụ Ngoài / Outer turret"
+        ],
+        "family": "structure",
+        "field_occurrences": 60,
+        "review": "140 plate base; weakening 5–7 min; conditional anti-dive extra damage and crystal gate. No use of 300% bonus as final multiplier without resolving wording.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "honeyfruit",
+        "source_indices": [
+          32,
+          33,
+          34
+        ],
+        "source_labels": [
+          "Quả Hồi Phục / Honeyfruit"
+        ],
+        "family": "plant_recovery",
+        "field_occurrences": 17,
+        "review": "Mature basic-attack activation then pickup heal/mana and slow; R slow immunity candidate, W heal sampling and plant attack P/Q refund unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "gromp",
+        "source_indices": [
+          35
+        ],
+        "source_labels": [
+          "Cóc Thành Tinh / Gromp"
+        ],
+        "family": "monster",
+        "field_occurrences": 3,
+        "review": "Camp and incoming current-HP bonus attack candidate; Smite and Q PvE bonus independent.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "wolves",
+        "source_indices": [
+          36
+        ],
+        "source_labels": [
+          "Sói Hai Đầu"
+        ],
+        "family": "monster",
+        "field_occurrences": 3,
+        "review": "Multi-target camp: Q mark allocation, kill-retarget P and small-unit death timing.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "blue_normal",
+        "source_indices": [
+          37,
+          38
+        ],
+        "source_labels": [
+          "Khổng Lồ Đá Xanh"
+        ],
+        "family": "blue_buff",
+        "field_occurrences": 9,
+        "review": "15 haste, mana recovery and duration/transfer; do not infer Q refund before haste or restoration interval from old exact coefficients.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "blue_evolved",
+        "source_indices": [
+          39,
+          40
+        ],
+        "source_labels": [
+          "Khổng Lồ Đá Xanh Cường Hóa"
+        ],
+        "family": "blue_buff",
+        "field_occurrences": 10,
+        "review": "6-min variant; ally pickup only under jungler-kill condition, pickup deadline and transfer ownership separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "blue_advanced",
+        "source_indices": [
+          41,
+          42
+        ],
+        "source_labels": [
+          "Khổng Lồ Đá Xanh Tiến Hóa"
+        ],
+        "family": "blue_buff",
+        "field_occurrences": 10,
+        "review": "11-min variant; killer and living teammates; per-recipient buff instance and death transfer distinct.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "baron",
+        "source_indices": [
+          43
+        ],
+        "source_labels": [
+          "Baron Nashor"
+        ],
+        "family": "epic",
+        "field_occurrences": 4,
+        "review": "Baron HP and MR/armor historical ranges; solo Gaze, Hand of Baron stats, recall and minion empowerment; exact damage reduction curve, R vs Gaze slow, E/Smite true damage and re-target unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "herald",
+        "source_indices": [
+          44,
+          45,
+          46
+        ],
+        "source_labels": [
+          "Sứ Giả Khe Nứt"
+        ],
+        "family": "epic",
+        "field_occurrences": 12,
+        "review": "Back-eye true damage requires eligible hit; Q landing/damage timing and P secondary eligibility unknown. Summoned Herald is separate unit; 7.0 charge once then weakened.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "brush",
+        "source_indices": [
+          47
+        ],
+        "source_labels": [
+          "Bụi Cỏ"
+        ],
+        "family": "vision_movement",
+        "field_occurrences": 2,
+        "review": "Vision can gate Q target selection; untargetable is not invisibility. Existing selected Q target after visibility lost unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "wind_zone",
+        "source_indices": [
+          48
+        ],
+        "source_labels": [
+          "Phong Vực"
+        ],
+        "family": "vision_movement",
+        "field_occurrences": 3,
+        "review": "Directional speed and 2–6 min phase; historical 7.0 loss on reverse direction or enemy champion combat, R speed stacking unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "wards_sweeper",
+        "source_indices": [
+          49,
+          50
+        ],
+        "source_labels": [
+          "Mắt Xanh / Máy Quét Oracle / Mắt Kiểm Soát"
+        ],
+        "family": "ward",
+        "field_occurrences": 9,
+        "review": "Ward attack count versus damage packet; ward detection, Q targetability, P stack/refund and E eligibility not inferred. Oracle and control ward scopes separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "raptors",
+        "source_indices": [
+          51,
+          52
+        ],
+        "source_labels": [
+          "Chim Biến Dị Đầu Đàn"
+        ],
+        "family": "monster",
+        "field_occurrences": 5,
+        "review": "Multi-target Q distribution and pack damage; leader/small raptor distinct historical stats.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "red_normal",
+        "source_indices": [
+          53,
+          54
+        ],
+        "source_labels": [
+          "Yêu Quái Gai Đỏ"
+        ],
+        "family": "red_buff",
+        "field_occurrences": 11,
+        "review": "Basic attack slow melee 20% / ranged 6%, 3s; true burn separate from E. P double hit refresh/dedup unknown; R slow immunity does not imply burn immunity.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "red_evolved",
+        "source_indices": [
+          55,
+          56,
+          57
+        ],
+        "source_labels": [
+          "Yêu Quái Gai Đỏ Cường Hóa"
+        ],
+        "family": "red_buff",
+        "field_occurrences": 15,
+        "review": "6-min variant: pickup per ally; same visible attack trigger; don't sum duplicate buffs.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "red_advanced",
+        "source_indices": [
+          58,
+          59
+        ],
+        "source_labels": [
+          "Yêu Quái Gai Đỏ Tiến Hóa"
+        ],
+        "family": "red_buff",
+        "field_occurrences": 13,
+        "review": "11-min variant: living team recipients, separate owner/timer; transfer on champion kill not neutral monster death.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "portal",
+        "source_indices": [
+          60,
+          61
+        ],
+        "source_labels": [
+          "Cổng"
+        ],
+        "family": "portal_displacement",
+        "field_occurrences": 11,
+        "review": "Channel, charge/recharge and relocation; Q cast and W channel interruption, R timer progression and landing legal position not resolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "blast_cone",
+        "source_indices": [
+          62,
+          63
+        ],
+        "source_labels": [
+          "Hạt Thông Nổ"
+        ],
+        "family": "portal_displacement",
+        "field_occurrences": 10,
+        "review": "Mature plant basic attack triggers displacement; R slow immunity not displacement immunity; Q untargetable does not prove knockback avoidance; P secondary ordering unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "krugs",
+        "source_indices": [
+          64,
+          65
+        ],
+        "source_labels": [
+          "Quái Đá Cổ Đại"
+        ],
+        "family": "monster",
+        "field_occurrences": 5,
+        "review": "Split into smaller units on death; Q selection snapshot and mark redirection, P retarget and kill attribution must not assume newly spawned units eligible.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "infernal_dragon",
+        "source_indices": [
+          66,
+          67,
+          68,
+          69
+        ],
+        "source_labels": [
+          "Rồng Lửa"
+        ],
+        "family": "dragon_soul",
+        "field_occurrences": 23,
+        "review": "AD/AP 4% slayer; soul separate adaptive AoE on champion hit. AD basis and application to E bonus AD, Q multi-mark dedup and proc sampling unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mountain_dragon",
+        "source_indices": [
+          70,
+          71,
+          72,
+          73
+        ],
+        "source_labels": [
+          "Rồng Đất"
+        ],
+        "family": "dragon_soul",
+        "field_occurrences": 18,
+        "review": "Resistance 4+3% displayed, shield 350 after 5s qualifying quiet; W mitigation vs shield ordering and whether Q targetability pauses incoming damage unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ocean_dragon",
+        "source_indices": [
+          74,
+          75,
+          76,
+          77
+        ],
+        "source_labels": [
+          "Rồng Nước"
+        ],
+        "family": "dragon_soul",
+        "field_occurrences": 24,
+        "review": "Slayer heal 2% vs 2.8% conflicting; soul separate heal over 4s, 6s CD, champion-hit gate; W dynamic heal and simultaneous tick sampling unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "elder",
+        "source_indices": [
+          78,
+          79,
+          80
+        ],
+        "source_labels": [
+          "Rồng Ngàn Tuổi"
+        ],
+        "family": "elder",
+        "field_occurrences": 16,
+        "review": "150 true DPS for 3s and 15% enemy champion execute; not PvE execute. E and Elder packets separate, lethal attribution and R qualifying champion takedown order unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "scuttler",
+        "source_indices": [
+          81,
+          82
+        ],
+        "source_labels": [
+          "Cua Kỳ Cục"
+        ],
+        "family": "monster_shrine",
+        "field_occurrences": 10,
+        "review": "Neutral monster plus separate shrine; out-of-combat 40% speed for 2s; vision/reveal and R speed interaction; no R takedown for neutral kill.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "scryer_bloom",
+        "source_indices": [
+          83,
+          84,
+          85,
+          86
+        ],
+        "source_labels": [
+          "Hoa Soi Sáng"
+        ],
+        "family": "ward",
+        "field_occurrences": 23,
+        "review": "Mature attack releases facing cone; reveal enemy champion 3s; ward/trap duration conflict. Q access depends on legal target and vision, not automatic cast.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "melee_minion",
+        "source_indices": [
+          87,
+          88,
+          89
+        ],
+        "source_labels": [
+          "Lính Cận Chiến"
+        ],
+        "family": "minion",
+        "field_occurrences": 12,
+        "review": "Q PvE bonus; P/E ordinary target eligibility, minion death not R champion takedown; minion speed affects Q available marks.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "caster_minion",
+        "source_indices": [
+          90,
+          91,
+          92
+        ],
+        "source_labels": [
+          "Lính Phù Thủy"
+        ],
+        "family": "minion",
+        "field_occurrences": 12,
+        "review": "Medium vs long range text conflict; no numeric range. Q selection and kill attribution as melee minion.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "cannon_minion",
+        "source_indices": [
+          93,
+          94,
+          95
+        ],
+        "source_labels": [
+          "Lính Bắn Pháo"
+        ],
+        "family": "minion",
+        "field_occurrences": 16,
+        "review": "50s first spawn; conflicting heading preserved; do not merge with vehicle at 675s.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "super_minion",
+        "source_indices": [
+          96,
+          97
+        ],
+        "source_labels": [
+          "Lính Siêu Cấp"
+        ],
+        "family": "minion",
+        "field_occurrences": 10,
+        "review": "Inhibitor spawn/stop conditions; Baron protection excludes super in some source-specific rules.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "cannon_vehicle",
+        "source_indices": [
+          98,
+          99,
+          100
+        ],
+        "source_labels": [
+          "Xe Pháo"
+        ],
+        "family": "minion",
+        "field_occurrences": 15,
+        "review": "675s first spawn; separate identity candidate despite shared heading; exact attack packet and Baron class matching unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "infernal_terrain",
+        "source_indices": [
+          101
+        ],
+        "source_labels": [
+          "Địa hình Rồng Lửa"
+        ],
+        "family": "vision_movement",
+        "field_occurrences": 2,
+        "review": "Removed walls and extra cones change Q approach/landing graph, not proof Q may cross any wall.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mountain_terrain",
+        "source_indices": [
+          102
+        ],
+        "source_labels": [
+          "Địa hình Rồng Đất"
+        ],
+        "family": "vision_movement",
+        "field_occurrences": 1,
+        "review": "New walls near objectives; Q reach, landing and path fallback require geometry and target eligibility.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ocean_terrain",
+        "source_indices": [
+          103
+        ],
+        "source_labels": [
+          "Địa hình Rồng Nước"
+        ],
+        "family": "vision_movement",
+        "field_occurrences": 2,
+        "review": "Extra brush and fruit; use existing vision and plant family, not distinct proc.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "early_timeline",
+        "source_indices": [
+          104
+        ],
+        "source_labels": [
+          "Dẫn Nhịp Trận Đấu — đầu trận"
+        ],
+        "family": "timeline",
+        "field_occurrences": 8,
+        "review": "Guide phases/advice not combat predicates; preserve Nexus win condition.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mid_timeline",
+        "source_indices": [
+          105
+        ],
+        "source_labels": [
+          "Dẫn Nhịp Trận Đấu — giữa trận"
+        ],
+        "family": "timeline",
+        "field_occurrences": 7,
+        "review": "6-min buff/Herald/dragon and 7:30 portal; strategic objective activation at 365s distinct from spawn.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "late_timeline",
+        "source_indices": [
+          106
+        ],
+        "source_labels": [
+          "Dẫn Nhịp Trận Đấu — cuối trận"
+        ],
+        "family": "timeline",
+        "field_occurrences": 6,
+        "review": "Baron/buff evolution at 660, cannon vehicle 675, Nexus shield break 900; not automatic ability reset.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "end_timeline",
+        "source_indices": [
+          107
+        ],
+        "source_labels": [
+          "Dẫn Nhịp Trận Đấu — giai đoạn cuối trận"
+        ],
+        "family": "timeline",
+        "field_occurrences": 4,
+        "review": "Elder 1140 vs 1130 conflict; 1500 turret burning separate from Yi ability clock.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "conditional_probes": [
+      {
+        "id": "q_pve_rank1",
+        "element": "gromp",
+        "formula": "20+0.6*AD+105 before mitigation, single mark",
+        "inputs": {
+          "ad": 100
+        },
+        "expected": 185,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "e_attack_rank4",
+        "element": "baron",
+        "formula": "45+0.25*bonusAD for one eligible attack before objective-specific modifiers",
+        "inputs": {
+          "bonus_ad": 100
+        },
+        "expected": 70,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "outer_no_minions",
+        "element": "outer_turret",
+        "formula": "100*1.2*(1-.75), if both independent factors apply to same eligible packet",
+        "inputs": {
+          "packet": 100
+        },
+        "expected": 30,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "herald_eye",
+        "element": "herald",
+        "formula": "10000*.05 if qualifying rear-eye hit",
+        "inputs": {
+          "max_hp": 10000
+        },
+        "expected": 500,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "blue_haste",
+        "element": "blue_normal",
+        "formula": "17/(1+.15) if only 15 haste; no refund yet",
+        "inputs": {
+          "cooldown": 17
+        },
+        "expected": 14.782608695652176,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "ocean_conflict",
+        "element": "ocean_dragon",
+        "formula": "1000*.02 vs 1000*.028 per displayed interval; no selected branch",
+        "inputs": {
+          "missing_hp": 1000
+        },
+        "expected": [
+          20,
+          28
+        ],
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "elder_threshold",
+        "element": "elder",
+        "formula": "0.15*2000; strict below threshold, enemy champion only",
+        "inputs": {
+          "target_max_hp": 2000
+        },
+        "expected": 300,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "turret_guard",
+        "element": "outer_turret",
+        "formula": "100*(1-.9*.5) if historical candidate turret half-reduction applies to opening guard",
+        "inputs": {
+          "incoming": 100
+        },
+        "expected": 55,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "baron_minion",
+        "element": "melee_minion",
+        "formula": "100*(1-.55) vs 100*(1-.75) for documented 7.3d class endpoints only",
+        "inputs": {
+          "incoming": 100
+        },
+        "expected": [
+          45,
+          25
+        ],
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "nonchampion_kill",
+        "element": "krugs",
+        "formula": "R takedown qualification false for neutral death alone",
+        "inputs": {
+          "victim_kind": "neutral_monster"
+        },
+        "expected": false,
+        "actual_result": null,
+        "applied_to_model": false
+      }
+    ],
+    "source_review": [
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "locator": "Battlefield Adjustments, Baron Nashor, Rift Herald, Wind Zone, Gates, Jungle Spirit",
+        "access": "full relevant sections reviewed",
+        "patch": "7.0",
+        "result": "Solo Baron Gaze, ordinary Baron attacks excluded from Gaze, rear weakpoint, one charge then weakened, directional wind and phase-specific portal capacity; historical only."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "access": "indexed excerpt; full page unavailable",
+        "patch": "7.3",
+        "result": "Smite burn scaling and Gromp/red/blue current HP attack candidate; no exact new admission."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+        "access": "indexed excerpt; full page unavailable",
+        "patch": "7.3d",
+        "result": "Existing turret and Baron minion references retained."
+      }
+    ],
+    "source_conflicts": [
+      {
+        "claim_id": "wide4-7.0-mechanic-baron-gaze-effect-rule-20261209",
+        "state": "source_misattribution_detected_do_not_use_mr_clause",
+        "detail": "7.0 Baron section supports solo Gaze damage and slow, variable with Baron's health; +9 MR per cursed champion belongs to separate Abyssal Mask section, not Baron. Existing historical ledger preserved pending explicit correction/derived refresh. Reject MR clause in this review."
+      },
+      {
+        "state": "historical_scope_difference",
+        "detail": "7.0 Gates distinguish two-charge base-jungle phase and single-user late-game gates; owner generic panel has two simultaneous users; do not apply universally."
+      }
+    ],
+    "extra_discovery": [
+      "7.0 Spirit Flowers and turret Soulflowers and Jungle Vision Spirit are historical map candidates absent from reviewed owner folder labels; do not count as current available. Exact current presence and Yi plant attack eligibility open."
+    ],
+    "remaining": [
+      "No direct evidence for targetability of structures/wards/plants or P/E proc dispatch, Q retargeting or projectile persistence, W turret/Nexus damage boundary, R Gaze slow and displacement, kill credit ordering, exact map geometry.",
+      "Map guide lacks full neutral stats and current scene mechanics; no current completeness claim. Source conflict corrections need ledger/derived report QA; no mutation of ledger in this batch.",
+      "Do not use source-bound conditional probes as runtime rules. Follow up on item/rune/spell × map with actual material routes, not Cartesian expansion."
+    ],
+    "metrics": {
+      "drive_files_matched": 108,
+      "receipt_files_routed": 108,
+      "visible_field_occurrences": 542,
+      "element_groups": 41,
+      "families": 15,
+      "skill_family_slots": 75,
+      "conditional_probes": 10,
+      "existing_owner_conflicts": 5,
+      "additional_source_conflicts": 2,
+      "ledger_added": 0,
+      "current_admissions": 0,
+      "verified_gameplay": 0
+    },
+    "runtime_activation_allowed": false,
+    "release_admitted": false
   }
 }
