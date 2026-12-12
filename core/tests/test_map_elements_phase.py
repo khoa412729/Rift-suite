@@ -540,3 +540,95 @@ class MapElementsPhaseTests(unittest.TestCase):
         tele = next(r for r in q["spell_components"] if r["id"]=="spell:teleport")
         self.assertEqual(tele["kind"],"excluded_mode")
         self.assertEqual(spells[tele["index"]]["sample"]["facts"]["displayed_maps"],["Đấu Trường"])
+
+    def test_deep_map_pair_partition_and_source_routes(self):
+        from collections import Counter
+        from itertools import combinations
+        q = self.phase["deep_interaction_followup"]["map_pair_review"]
+        groups = [r["id"] for r in self.phase["owner_rows"]]
+        family = {g:k for k,gs in q["families"].items() for g in gs}
+        self.assertEqual(sorted(g for gs in q["families"].values() for g in gs), sorted(groups))
+        key = lambda a,b: tuple(sorted((a,b)))
+        prior = {key(a,b) for r in self.phase["interaction_cases"] for a,b in combinations(r["map_groups"],2)}
+        explicit = set()
+        routes = {r["group"]+"/"+r["key"]: r for r in self.phase["field_depth_qa"]["field_routes"]}
+        files = next(f["files"] for f in self.owner["folders"] if f["name"]=="Map Elements")
+        for r in q["cases"]:
+            for a,b in r["pairs"]:
+                self.assertIn(a,groups)
+                self.assertIn(b,groups)
+                self.assertNotEqual(a,b)
+                explicit.add(key(a,b))
+            for ref in r["refs"]:
+                route = routes[ref]
+                self.assertEqual(len(route["variant_routes"]),1)
+                self.assertIn(route["key"],files[route["variant_routes"][0]["primary_index"]]["sample"]["facts"])
+            self.assertTrue(r["actors"] and r["limit"] and r["negative_control"])
+            self.assertIsNone(r["actual_result"])
+            self.assertFalse(r["current_admission"])
+            self.assertTrue(all(0 <= a < b < len(r["events"]) for a,b in r["precedence"]))
+        total = Counter()
+        for i,g in enumerate(groups):
+            counts = Counter()
+            for h in groups[i+1:]:
+                k = key(g,h)
+                state = ("explicit_followup" if k in explicit else "prior_case_co_context" if k in prior else
+                         "guide_context_only" if "guide" in (family[g],family[h]) else
+                         "same_family_unadjudicated" if family[g]==family[h] else "cross_family_unadjudicated")
+                counts[state] += 1
+            self.assertEqual(dict(counts),q["by_group"][g])
+            total.update(counts)
+        self.assertEqual(dict(total),q["counts"])
+        self.assertEqual(sum(total.values()),q["nominal"])
+
+    def test_deep_item_residual_exact_partition_and_owner_cases(self):
+        from collections import Counter
+        q = self.phase["deep_interaction_followup"]
+        prior = self.phase["item_spell_target_review"]
+        selected = {(r["id"],r["source"]["folder"],r["source"]["index"],r["source"]["key"]) for r in prior["item_components"]}
+        available = {(r["id"],s["folder"],s["index"],k) for r in prior["item_inventory"] for s in r["source_routes"] for k in s.get("effect_keys",s.get("fact_keys",[]))}
+        residual = []
+        counts = Counter()
+        for r in q["item_component_review"]["rows"]:
+            self.assertIn(r["category"],q["item_component_review"]["category_limits"])
+            residual.extend((r["id"],r["folder"],r["index"],k) for k in r["keys"])
+            counts[r["category"]] += len(r["keys"])
+        self.assertEqual(len(residual),len(set(residual)))
+        self.assertEqual(set(residual),available-selected)
+        self.assertEqual(dict(counts),q["item_component_review"]["counts"])
+        items = {r["id"] for r in prior["item_inventory"]}
+        maps = {r["id"] for r in self.phase["owner_rows"]}
+        for r in q["multi_owner_cases"]:
+            self.assertTrue(set(r["items"]) <= items and set(r["map"]) <= maps)
+            self.assertTrue(len(r["actors"]) >= 2 and r["limit"])
+            self.assertTrue(all(0 <= a < b < len(r["events"]) for a,b in r["precedence"]))
+            self.assertIsNone(r["actual_result"])
+            self.assertFalse(r["current_admission"])
+
+    def test_deep_map_nominal_formula_reads(self):
+        q = self.phase["deep_interaction_followup"]["formula_readthrough"]
+        routes = {r["group"]+"/"+r["key"]: r for r in self.phase["field_depth_qa"]["field_routes"]}
+        files = next(f["files"] for f in self.owner["folders"] if f["name"]=="Map Elements")
+        def value(ref):
+            r = routes[ref]
+            self.assertEqual(len(r["variant_routes"]),1)
+            return files[r["variant_routes"][0]["primary_index"]]["sample"]["facts"][r["key"]]
+        refs = {k for r in self.phase["integrated_qa_followup"]["formula_probes"] for k in r["refs"] if not k.startswith("source:")}
+        for r in q["probes"]:
+            p = [value(k) for k in r["refs"]]
+            refs.update(r["refs"])
+            x = r["input"]
+            if r["id"] == "scuttler_initial_then_next":
+                self.assertGreaterEqual(min(x),p[0])
+                actual = max(x)+p[1]
+            elif r["id"] == "elemental_next_spawn_nominal":
+                actual = x[0]+p[0]
+                self.assertLess(actual,p[1])
+            elif r["id"] == "scuttler_initial_clock":
+                actual = p[0]
+            else:
+                actual = x[0]+p[0]
+            self.assertEqual(actual,r["expected"])
+            self.assertTrue(r["limit"])
+            self.assertFalse(r["current_admission"])
+        self.assertEqual(len(refs),q["unique_owner_keys_referenced"])
