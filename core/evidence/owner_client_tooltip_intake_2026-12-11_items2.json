@@ -13362,7 +13362,18 @@
         "conditional_example": "100 base AD -> 100 raw physical on eligible nonstructure hit",
         "residual": "No Q mark or Double Strike eligibility inferred; distinguish cast from on-hit; same-family exclusivity historical only.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "management/backlog.json",
+            "pointer": "/active_development/master_yi_item_residual_review/rows/99",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:sheen",
+            "owner_scope_disposition": "1.0 base AD, 10s next-attack window, 1.5s cooldown; no Q/P extra consumption inferred.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:recurve-bow",
@@ -13472,7 +13483,36 @@
         "conditional_example": "2 accepted hits -> 10 raw fixed heal, separate from lifesteal",
         "residual": "No Q lifesteal or P secondary hit count assumed.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "knowledge/item_pair_resolution.json",
+            "pointer": "/qa_review/pool_membership_repairs/0",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": null,
+            "owner_scope_disposition": "45% AS, 5% lifesteal and fixed 5 HP per eligible basic hit distinct.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_rune_resolution.json",
+            "pointer": "/findings/11",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "gunmetal_fleet",
+            "owner_scope_disposition": "Fixed 5 HP, 5% lifesteal and Fleet heal independent; no common modifier or extra hit assumed.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "management/backlog.json",
+            "pointer": "/active_development/master_yi_item_residual_review/rows/45",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:gunmetal-greaves",
+            "owner_scope_disposition": "45% AS, 5% lifesteal, 5 fixed heal; P secondary eligibility unknown.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:ionian-boots-of-lucidity",
@@ -13482,7 +13522,18 @@
         "conditional_example": "180s unmodified spell -> 153s isolated",
         "residual": "Do not apply 15 ability haste to summoner or item active by default.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "knowledge/item_spell_resolution.json",
+            "pointer": "/final_documentary_review/cooldown_sensitivities/0",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:ionian-boots-of-lucidity",
+            "owner_scope_disposition": "15% cooldown reduction: isolated 180 -> 153, not charge/refund formula.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:crimson-lucidity",
@@ -13492,7 +13543,63 @@
         "conditional_example": "180s unmodified spell -> 144s isolated",
         "residual": "R cast vs damaging ultimate distinct; repeated cast window, stacking unknown.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "knowledge/item_spell_resolution.json",
+            "pointer": "/targeted_overlays/0",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "crimson_all",
+            "owner_scope_disposition": "Owner explicit 20% summoner cooldown reduction: 180 -> 144; historical 150 haste interpretation retained only as hypothetical. Owner movement trigger names ability cast/damage or ally heal/shield; explicit summoner-cast trigger not established by this wording.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_spell_resolution.json",
+            "pointer": "/final_documentary_review/cooldown_sensitivities/1",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:crimson-lucidity",
+            "owner_scope_disposition": "Owner explicit 20% summoner cooldown reduction: 180 -> 144; historical 150 haste interpretation retained only as hypothetical. Owner movement trigger names ability cast/damage or ally heal/shield; explicit summoner-cast trigger not established by this wording.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_spell_resolution.json",
+            "pointer": "/final_documentary_review/cooldown_sensitivities/2",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:crimson-lucidity",
+            "owner_scope_disposition": "Owner explicit 20% summoner cooldown reduction: 180 -> 144; historical 150 haste interpretation retained only as hypothetical. Owner movement trigger names ability cast/damage or ally heal/shield; explicit summoner-cast trigger not established by this wording.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_spell_rune_resolution.json",
+            "pointer": "/mechanism_review/0",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:crimson-lucidity",
+            "owner_scope_disposition": "Ghost/Nimbus independent; owner cooldown wording supports isolated 20% reduction, not explicit summoner-cast movement predicate.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_spell_rune_resolution.json",
+            "pointer": "/mechanism_review/1",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:crimson-lucidity",
+            "owner_scope_disposition": "Ghost/Nimbus independent; owner cooldown wording supports isolated 20% reduction, not explicit summoner-cast movement predicate.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "management/backlog.json",
+            "pointer": "/active_development/master_yi_item_residual_review/rows/26",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:crimson-lucidity",
+            "owner_scope_disposition": "R cast candidate, not damage; W self-heal not other ally; summoner movement trigger unconfirmed by owner wording.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:plated-steelcaps",
@@ -13562,7 +13669,27 @@
         "conditional_example": "10 accepted credits -> 10% total omnivamp; 100 eligible heal below 50% -> 112 before other modifiers",
         "residual": "At exactly 50% unresolved; no shield amp inferred, vamp and threshold sample order unknown.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "knowledge/item_spell_rune_resolution.json",
+            "pointer": "/mechanism_review/4",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:immortal-treads",
+            "owner_scope_disposition": "Below 50% +12% healing effectiveness, not stated shield amp; no Barrier amplification from this field. Equality unknown.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "management/backlog.json",
+            "pointer": "/active_development/master_yi_item_residual_review/rows/58",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:immortal-treads",
+            "owner_scope_disposition": "5% damage amp above half HP, 12% healing effectiveness below; no shield amp inferred; W missing-HP function separate.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:seeker-s-armguard",
@@ -13572,7 +13699,18 @@
         "conditional_example": "No next use before 150s base cooldown if no external modifier",
         "residual": "Cannot move/attack/cast/use items during stasis; queued effects unresolved.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "management/backlog.json",
+            "pointer": "/active_development/master_yi_item_residual_review/rows/96",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:seeker-s-armguard",
+            "owner_scope_disposition": "150s cooldown, 2.5s stasis; Q target denial not stasis; timers/cast window unknown.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:zhonya-s-hourglass",
@@ -13582,7 +13720,36 @@
         "conditional_example": "No next use before 90s base cooldown if no external modifier",
         "residual": "Do not inherit Seeker 150s; Q untargetability not stasis.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "knowledge/item_spell_resolution.json",
+            "pointer": "/targeted_overlays/26",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "teleport_stasis",
+            "owner_scope_disposition": "90s cooldown, 2.5s stasis with action lock; no simultaneous spell access, queued packet removal or timer pause inferred.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_spell_resolution.json",
+            "pointer": "/final_documentary_review/additional_overlays/10",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "cleanse_stasis",
+            "owner_scope_disposition": "90s cooldown, 2.5s stasis with action lock; no simultaneous spell access, queued packet removal or timer pause inferred.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_spell_resolution.json",
+            "pointer": "/final_documentary_review/additional_overlays/22",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "barrier_stasis",
+            "owner_scope_disposition": "90s cooldown, 2.5s stasis with action lock; no simultaneous spell access, queued packet removal or timer pause inferred.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:quicksilver-sash",
@@ -13612,7 +13779,27 @@
         "conditional_example": "Use 75s base and separate ally recipient; no automatic self-cleanse",
         "residual": "Airborne/suppression exclusions; no inferred scope of other removal or amp ordering.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "knowledge/item_spell_resolution.json",
+            "pointer": "/targeted_overlays/21",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "cleanse_mikael",
+            "owner_scope_disposition": "75s cooldown, 0.2s immunity, 150–250 ally heal; airborne/suppression exclusions; no transfer to Cleanse or inference that Exhaust damage debuff is removed.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_spell_resolution.json",
+            "pointer": "/targeted_overlays/22",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "exhaust_mikael",
+            "owner_scope_disposition": "75s cooldown, 0.2s immunity, 150–250 ally heal; airborne/suppression exclusions; no transfer to Cleanse or inference that Exhaust damage debuff is removed.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:redemption",
@@ -13622,7 +13809,54 @@
         "conditional_example": "2000 target max HP -> 200 raw true",
         "residual": "Death cast permitted; do not import ARAM form; caster versus recipient amplification separate.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "knowledge/item_pair_resolution.json",
+            "pointer": "/qa_review/pool_membership_repairs/3",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": null,
+            "owner_scope_disposition": "Owner stat list corroborates zero-HP-stat branch, not proof of absent effects or legality.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_rune_resolution.json",
+            "pointer": "/role_predicate_documentary_review/exception_overlays/1",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "redemption_delayed",
+            "owner_scope_disposition": "2.5s delayed heal 150–350 by recipient level; 10% enemy champion max HP true damage; dead caster allowed; no basic ability or attack classification inferred.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_rune_resolution.json",
+            "pointer": "/role_predicate_documentary_review/exception_overlays/2",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "redemption_battle_zeal",
+            "owner_scope_disposition": "2.5s delayed heal 150–350 by recipient level; 10% enemy champion max HP true damage; dead caster allowed; no basic ability or attack classification inferred.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_rune_resolution.json",
+            "pointer": "/role_predicate_documentary_review/exception_overlays/13",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "cut_down_attack_redemption",
+            "owner_scope_disposition": "2.5s delayed heal 150–350 by recipient level; 10% enemy champion max HP true damage; dead caster allowed; no basic ability or attack classification inferred.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_spell_rune_resolution.json",
+            "pointer": "/exception_channel_review/examples/7",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:redemption",
+            "owner_scope_disposition": "8% heal/shield stat and raw delayed heal distinct; no Revitalize/Heal composition selected.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:locket-of-the-iron-solari",
@@ -13632,7 +13866,36 @@
         "conditional_example": "300 nominal second shield -> 150 before other modifiers",
         "residual": "Not 50% reduction of existing shield; exact window edge/overlap/ownership unknown.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "knowledge/item_pair_resolution.json",
+            "pointer": "/card_link_expansion/boundaries/0",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "locket_recipient_repeat",
+            "owner_scope_disposition": "20s repeat window, 50% reduction of qualifying new other-Locket shield; existing and independent shields separate.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_rune_resolution.json",
+            "pointer": "/role_predicate_documentary_review/exception_overlays/0",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "locket_repeat",
+            "owner_scope_disposition": "50% repeat reduction is not a rune shield modifier.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "knowledge/item_spell_rune_resolution.json",
+            "pointer": "/mechanism_review/5",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:locket-of-the-iron-solari",
+            "owner_scope_disposition": "50% repeat penalty only new qualifying Locket grant, not Guardian/Barrier.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:gargoyle-stoneplate",
@@ -13652,7 +13915,27 @@
         "conditional_example": "100 base AD -> 175 raw damage; 150 AD and 500 missing HP -> 80 nominal heal per accepted champion",
         "residual": "Do not substitute total AD for base AD; heal AD type retained as tooltip AD, multi-target sampling unresolved.",
         "actual_result": null,
-        "current_admission": false
+        "current_admission": false,
+        "downstream_review": [
+          {
+            "path": "knowledge/item_pair_resolution.json",
+            "pointer": "/scaling_context_expansion/root_rules/2",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "ad_basis",
+            "owner_scope_disposition": "Owner 175% base AD active, not historical total AD; heal AD basis unspecified.",
+            "current_admission": false,
+            "actual_result": null
+          },
+          {
+            "path": "management/backlog.json",
+            "pointer": "/active_development/master_yi_item_residual_review/rows/44",
+            "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+            "historical_row_id": "item:goredrinker",
+            "owner_scope_disposition": "175% base AD active, W separate, Q marks do not imply more champion hits.",
+            "current_admission": false,
+            "actual_result": null
+          }
+        ]
       },
       {
         "entity_id": "item:stridebreaker",
@@ -13821,6 +14104,1822 @@
     ],
     "runtime_activation_allowed": false,
     "release_admitted": false,
-    "rollback": "Revert overlay commit only."
+    "rollback": "Revert overlay commit only.",
+    "downstream_audit": {
+      "baseline": "ae5fbe6a7cc3a07224bb1f83d905cf3926f5e79e",
+      "pinned_r2_blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+      "scope": "Explicit numeric stat and price fields, historical read in place, normalize percent points, missing not zero. No model activation.",
+      "stat_checks": [
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "owner_pointer": "price_gold",
+          "r2_item": "Caulfield's Warhammer",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Caulfield's Warhammer",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:caulfield-s-warhammer",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Caulfield's Warhammer",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hexdrinker",
+          "owner_pointer": "price_gold",
+          "r2_item": "Hexdrinker",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hexdrinker",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Hexdrinker",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hexdrinker",
+          "owner_pointer": "stats.magic_resistance",
+          "r2_item": "Hexdrinker",
+          "r2_pointer": "stats/mr",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:last-whisper",
+          "owner_pointer": "price_gold",
+          "r2_item": "Last Whisper",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:last-whisper",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Last Whisper",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:last-whisper",
+          "owner_pointer": "stats.armor_penetration_fraction",
+          "r2_item": "Last Whisper",
+          "r2_pointer": "stats/armorPenPct",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:vampiric-scepter",
+          "owner_pointer": "price_gold",
+          "r2_item": "Vampiric Scepter",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:vampiric-scepter",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Vampiric Scepter",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:vampiric-scepter",
+          "owner_pointer": "stats.lifesteal_fraction",
+          "r2_item": "Vampiric Scepter",
+          "r2_pointer": "stats/lifesteal",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "owner_pointer": "price_gold",
+          "r2_item": "Hearthbound Axe",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Hearthbound Axe",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hearthbound-axe",
+          "owner_pointer": "stats.attack_speed_fraction",
+          "r2_item": "Hearthbound Axe",
+          "r2_pointer": "stats/as",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:phage",
+          "owner_pointer": "price_gold",
+          "r2_item": "Phage",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:phage",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Phage",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:phage",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Phage",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:executioner-s-calling",
+          "owner_pointer": "price_gold",
+          "r2_item": "Executioner's Calling",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:executioner-s-calling",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Executioner's Calling",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:sheen",
+          "owner_pointer": "price_gold",
+          "r2_item": "Sheen",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:sheen",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Sheen",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "owner_pointer": "price_gold",
+          "r2_item": "Pickaxe",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:pickaxe",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Pickaxe",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:serrated-dirk",
+          "owner_pointer": "price_gold",
+          "r2_item": "Serrated Dirk",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:serrated-dirk",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Serrated Dirk",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:serrated-dirk",
+          "owner_pointer": "stats.armor_penetration_flat",
+          "r2_item": "Serrated Dirk",
+          "r2_pointer": "stats/flatArmorPen",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:b-f-sword",
+          "owner_pointer": "price_gold",
+          "r2_item": "B. F. Sword",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:b-f-sword",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "B. F. Sword",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:zeal",
+          "owner_pointer": "price_gold",
+          "r2_item": "Zeal",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:zeal",
+          "owner_pointer": "stats.critical_strike_fraction",
+          "r2_item": "Zeal",
+          "r2_pointer": "stats/crit",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:zeal",
+          "owner_pointer": "stats.attack_speed_fraction",
+          "r2_item": "Zeal",
+          "r2_pointer": "stats/as",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:zeal",
+          "owner_pointer": "stats.move_speed_fraction",
+          "r2_item": "Zeal",
+          "r2_pointer": "stats/msPct",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:noonquiver",
+          "owner_pointer": "price_gold",
+          "r2_item": "Noonquiver",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:noonquiver",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Noonquiver",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:noonquiver",
+          "owner_pointer": "stats.critical_strike_fraction",
+          "r2_item": "Noonquiver",
+          "r2_pointer": "stats/crit",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:recurve-bow",
+          "owner_pointer": "price_gold",
+          "r2_item": "Recurve Bow",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:recurve-bow",
+          "owner_pointer": "stats.attack_speed_fraction",
+          "r2_item": "Recurve Bow",
+          "r2_pointer": "stats/as",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:kircheis-shard",
+          "owner_pointer": "price_gold",
+          "r2_item": "Kircheis Shard",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:kircheis-shard",
+          "owner_pointer": "stats.attack_speed_fraction",
+          "r2_item": "Kircheis Shard",
+          "r2_pointer": "stats/as",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mejai-s-soulstealer",
+          "owner_pointer": "price_gold",
+          "r2_item": null,
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "outside_pinned_catalog"
+        },
+        {
+          "entity_id": "item:mejai-s-soulstealer",
+          "owner_pointer": "stats.max_health",
+          "r2_item": null,
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "outside_pinned_catalog"
+        },
+        {
+          "entity_id": "item:mejai-s-soulstealer",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": null,
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "outside_pinned_catalog"
+        },
+        {
+          "entity_id": "item:verdant-barrier",
+          "owner_pointer": "price_gold",
+          "r2_item": "Verdant Barrier",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:verdant-barrier",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Verdant Barrier",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:verdant-barrier",
+          "owner_pointer": "stats.magic_resistance",
+          "r2_item": "Verdant Barrier",
+          "r2_pointer": "stats/mr",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:needlessly-large-rod",
+          "owner_pointer": "price_gold",
+          "r2_item": "Needlessly Large Rod",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:needlessly-large-rod",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Needlessly Large Rod",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:haunting-guise",
+          "owner_pointer": "price_gold",
+          "r2_item": "Haunting Guise",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:haunting-guise",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Haunting Guise",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:haunting-guise",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Haunting Guise",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:lost-chapter",
+          "owner_pointer": "price_gold",
+          "r2_item": "Lost Chapter",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:lost-chapter",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Lost Chapter",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:lost-chapter",
+          "owner_pointer": "stats.max_mana",
+          "r2_item": "Lost Chapter",
+          "r2_pointer": "stats/mana",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:lost-chapter",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Lost Chapter",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hextech-alternator",
+          "owner_pointer": "price_gold",
+          "r2_item": "Hextech Alternator",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hextech-alternator",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Hextech Alternator",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:catalyst-of-aeons",
+          "owner_pointer": "price_gold",
+          "r2_item": "Catalyst of Aeons",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:catalyst-of-aeons",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Catalyst of Aeons",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:catalyst-of-aeons",
+          "owner_pointer": "stats.max_mana",
+          "r2_item": "Catalyst of Aeons",
+          "r2_pointer": "stats/mana",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "owner_pointer": "price_gold",
+          "r2_item": "Kindlegem",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Kindlegem",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:kindlegem",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Kindlegem",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:void-amethyst",
+          "owner_pointer": "price_gold",
+          "r2_item": "Void Amethyst",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:void-amethyst",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Void Amethyst",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:void-amethyst",
+          "owner_pointer": "stats.magic_penetration_fraction",
+          "r2_item": "Void Amethyst",
+          "r2_pointer": "stats/magicPenPct",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:aether-wisp",
+          "owner_pointer": "price_gold",
+          "r2_item": "Aether Wisp",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:aether-wisp",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Aether Wisp",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:aether-wisp",
+          "owner_pointer": "stats.move_speed_fraction",
+          "r2_item": "Aether Wisp",
+          "r2_pointer": "stats/msPct",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:oblivion-orb",
+          "owner_pointer": "price_gold",
+          "r2_item": "Oblivion Orb",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:oblivion-orb",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Oblivion Orb",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:fiendish-codex",
+          "owner_pointer": "price_gold",
+          "r2_item": "Fiendish Codex",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:fiendish-codex",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Fiendish Codex",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:fiendish-codex",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Fiendish Codex",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "owner_pointer": "price_gold",
+          "r2_item": "Bandleglass Mirror",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Bandleglass Mirror",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "owner_pointer": "stats.mana_regeneration_bonus_fraction",
+          "r2_item": "Bandleglass Mirror",
+          "r2_pointer": "stats/manaRegen",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:bandleglass-mirror",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Bandleglass Mirror",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:blasting-wand",
+          "owner_pointer": "price_gold",
+          "r2_item": "Blasting Wand",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:blasting-wand",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Blasting Wand",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:fated-ashes",
+          "owner_pointer": "price_gold",
+          "r2_item": "Fated Ashes",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "different",
+          "owner_value": 800,
+          "inherited_normalized_value": 900
+        },
+        {
+          "entity_id": "item:fated-ashes",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Fated Ashes",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "different",
+          "owner_value": 30,
+          "inherited_normalized_value": 40
+        },
+        {
+          "entity_id": "item:forbidden-idol",
+          "owner_pointer": "price_gold",
+          "r2_item": "Forbidden Idol",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:forbidden-idol",
+          "owner_pointer": "stats.mana_regeneration_bonus_fraction",
+          "r2_item": "Forbidden Idol",
+          "r2_pointer": "stats/manaRegen",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:forbidden-idol",
+          "owner_pointer": "stats.heal_shield_power_fraction",
+          "r2_item": "Forbidden Idol",
+          "r2_pointer": "stats/healShield",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:quicksilver-sash",
+          "owner_pointer": "price_gold",
+          "r2_item": "Quicksilver Sash",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:quicksilver-sash",
+          "owner_pointer": "stats.magic_resistance",
+          "r2_item": "Quicksilver Sash",
+          "r2_pointer": "stats/mr",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "owner_pointer": "price_gold",
+          "r2_item": "Jaurim's Fist",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Jaurim's Fist",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:jaurim-s-fist",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Jaurim's Fist",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:bami-s-cinder",
+          "owner_pointer": "price_gold",
+          "r2_item": "Bami's Cinder",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:bami-s-cinder",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Bami's Cinder",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:bami-s-cinder",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Bami's Cinder",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:spectre-s-cowl",
+          "owner_pointer": "price_gold",
+          "r2_item": "Spectre's Cowl",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:spectre-s-cowl",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Spectre's Cowl",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:spectre-s-cowl",
+          "owner_pointer": "stats.magic_resistance",
+          "r2_item": "Spectre's Cowl",
+          "r2_pointer": "stats/mr",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:warden-s-mail",
+          "owner_pointer": "price_gold",
+          "r2_item": "Warden's Mail",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:warden-s-mail",
+          "owner_pointer": "stats.armor",
+          "r2_item": "Warden's Mail",
+          "r2_pointer": "stats/armor",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:glacial-shroud",
+          "owner_pointer": "price_gold",
+          "r2_item": "Glacial Shroud",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:glacial-shroud",
+          "owner_pointer": "stats.armor",
+          "r2_item": "Glacial Shroud",
+          "r2_pointer": "stats/armor",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:glacial-shroud",
+          "owner_pointer": "stats.max_mana",
+          "r2_item": "Glacial Shroud",
+          "r2_pointer": "stats/mana",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:glacial-shroud",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Glacial Shroud",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:bramble-vest",
+          "owner_pointer": "price_gold",
+          "r2_item": "Bramble Vest",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:bramble-vest",
+          "owner_pointer": "stats.armor",
+          "r2_item": "Bramble Vest",
+          "r2_pointer": "stats/armor",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:giant-s-belt",
+          "owner_pointer": "price_gold",
+          "r2_item": "Giant's Belt",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:giant-s-belt",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Giant's Belt",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:negatron-cloak",
+          "owner_pointer": "price_gold",
+          "r2_item": "Negatron Cloak",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:negatron-cloak",
+          "owner_pointer": "stats.magic_resistance",
+          "r2_item": "Negatron Cloak",
+          "r2_pointer": "stats/mr",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:winged-moonplate",
+          "owner_pointer": "price_gold",
+          "r2_item": "Winged Moonplate",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:winged-moonplate",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Winged Moonplate",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:winged-moonplate",
+          "owner_pointer": "stats.move_speed_fraction",
+          "r2_item": "Winged Moonplate",
+          "r2_pointer": "stats/msPct",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "owner_pointer": "price_gold",
+          "r2_item": "Chain Vest",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:chain-vest",
+          "owner_pointer": "stats.armor",
+          "r2_item": "Chain Vest",
+          "r2_pointer": "stats/armor",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gluttonous-greaves",
+          "owner_pointer": "price_gold",
+          "r2_item": "Gluttonous Greaves",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gluttonous-greaves",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Gluttonous Greaves",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:ionian-boots-of-lucidity",
+          "owner_pointer": "price_gold",
+          "r2_item": "Ionian Boots of Lucidity",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:ionian-boots-of-lucidity",
+          "owner_pointer": "stats.mana_regeneration_bonus_fraction",
+          "r2_item": "Ionian Boots of Lucidity",
+          "r2_pointer": "stats/manaRegen",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:ionian-boots-of-lucidity",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Ionian Boots of Lucidity",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:ionian-boots-of-lucidity",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Ionian Boots of Lucidity",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:berserker-s-greaves",
+          "owner_pointer": "price_gold",
+          "r2_item": "Berserker's Greaves",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:berserker-s-greaves",
+          "owner_pointer": "stats.attack_speed_fraction",
+          "r2_item": "Berserker's Greaves",
+          "r2_pointer": "stats/as",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:berserker-s-greaves",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Berserker's Greaves",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mercury-s-treads",
+          "owner_pointer": "price_gold",
+          "r2_item": "Mercury's Treads",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mercury-s-treads",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Mercury's Treads",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mercury-s-treads",
+          "owner_pointer": "stats.magic_resistance",
+          "r2_item": "Mercury's Treads",
+          "r2_pointer": "stats/mr",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mercury-s-treads",
+          "owner_pointer": "stats.tenacity_fraction",
+          "r2_item": "Mercury's Treads",
+          "r2_pointer": "stats/tenacity",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mercury-s-treads",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Mercury's Treads",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:plated-steelcaps",
+          "owner_pointer": "price_gold",
+          "r2_item": "Plated Steelcaps",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:plated-steelcaps",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Plated Steelcaps",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:plated-steelcaps",
+          "owner_pointer": "stats.armor",
+          "r2_item": "Plated Steelcaps",
+          "r2_pointer": "stats/armor",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:plated-steelcaps",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Plated Steelcaps",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-mana",
+          "owner_pointer": "price_gold",
+          "r2_item": "Boots of Mana",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-mana",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Boots of Mana",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-mana",
+          "owner_pointer": "stats.magic_penetration_flat",
+          "r2_item": "Boots of Mana",
+          "r2_pointer": "stats/flatMagicPen",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-mana",
+          "owner_pointer": "stats.mana_regeneration_bonus_fraction",
+          "r2_item": "Boots of Mana",
+          "r2_pointer": "stats/manaRegen",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-mana",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Boots of Mana",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-dynamism",
+          "owner_pointer": "price_gold",
+          "r2_item": "Boots of Dynamism",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-dynamism",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Boots of Dynamism",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-dynamism",
+          "owner_pointer": "stats.armor_penetration_flat",
+          "r2_item": "Boots of Dynamism",
+          "r2_pointer": "stats/flatArmorPen",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-dynamism",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Boots of Dynamism",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:crimson-lucidity",
+          "owner_pointer": "price_gold",
+          "r2_item": "Crimson Lucidity",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:crimson-lucidity",
+          "owner_pointer": "stats.mana_regeneration_bonus_fraction",
+          "r2_item": "Crimson Lucidity",
+          "r2_pointer": "stats/manaRegen",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:crimson-lucidity",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Crimson Lucidity",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:crimson-lucidity",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Crimson Lucidity",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gunmetal-greaves",
+          "owner_pointer": "price_gold",
+          "r2_item": "Gunmetal Greaves",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gunmetal-greaves",
+          "owner_pointer": "stats.attack_speed_fraction",
+          "r2_item": "Gunmetal Greaves",
+          "r2_pointer": "stats/as",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gunmetal-greaves",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Gunmetal Greaves",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gunmetal-greaves",
+          "owner_pointer": "stats.lifesteal_fraction",
+          "r2_item": "Gunmetal Greaves",
+          "r2_pointer": "stats/lifesteal",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:chainlaced-crushers",
+          "owner_pointer": "price_gold",
+          "r2_item": "Chainlaced Crushers",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:chainlaced-crushers",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Chainlaced Crushers",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:chainlaced-crushers",
+          "owner_pointer": "stats.magic_resistance",
+          "r2_item": "Chainlaced Crushers",
+          "r2_pointer": "stats/mr",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:chainlaced-crushers",
+          "owner_pointer": "stats.tenacity_fraction",
+          "r2_item": "Chainlaced Crushers",
+          "r2_pointer": "stats/tenacity",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:chainlaced-crushers",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Chainlaced Crushers",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:armored-advance",
+          "owner_pointer": "price_gold",
+          "r2_item": "Armored Advance",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:armored-advance",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Armored Advance",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:armored-advance",
+          "owner_pointer": "stats.armor",
+          "r2_item": "Armored Advance",
+          "r2_pointer": "stats/armor",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:armored-advance",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Armored Advance",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:spellslinger-s-shoes",
+          "owner_pointer": "price_gold",
+          "r2_item": "Spellslinger's Shoes",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:spellslinger-s-shoes",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Spellslinger's Shoes",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:spellslinger-s-shoes",
+          "owner_pointer": "stats.magic_penetration_flat",
+          "r2_item": "Spellslinger's Shoes",
+          "r2_pointer": "stats/flatMagicPen",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:spellslinger-s-shoes",
+          "owner_pointer": "stats.magic_penetration_fraction",
+          "r2_item": "Spellslinger's Shoes",
+          "r2_pointer": "stats/magicPenPct",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:spellslinger-s-shoes",
+          "owner_pointer": "stats.mana_regeneration_bonus_fraction",
+          "r2_item": "Spellslinger's Shoes",
+          "r2_pointer": "stats/manaRegen",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:spellslinger-s-shoes",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Spellslinger's Shoes",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:armorcrusher-boots",
+          "owner_pointer": "price_gold",
+          "r2_item": "Armorcrusher Boots",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:armorcrusher-boots",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Armorcrusher Boots",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:armorcrusher-boots",
+          "owner_pointer": "stats.armor_penetration_flat",
+          "r2_item": "Armorcrusher Boots",
+          "r2_pointer": "stats/flatArmorPen",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:armorcrusher-boots",
+          "owner_pointer": "stats.armor_penetration_fraction",
+          "r2_item": "Armorcrusher Boots",
+          "r2_pointer": "stats/armorPenPct",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:armorcrusher-boots",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Armorcrusher Boots",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:stridebreaker",
+          "owner_pointer": "price_gold",
+          "r2_item": "Stridebreaker",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:stridebreaker",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Stridebreaker",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:stridebreaker",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Stridebreaker",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:stridebreaker",
+          "owner_pointer": "stats.attack_speed_fraction",
+          "r2_item": "Stridebreaker",
+          "r2_pointer": "stats/as",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:goredrinker",
+          "owner_pointer": "price_gold",
+          "r2_item": "Goredrinker",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:goredrinker",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Goredrinker",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:goredrinker",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Goredrinker",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:goredrinker",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Goredrinker",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mercurial-scimitar",
+          "owner_pointer": "price_gold",
+          "r2_item": "Mercurial Scimitar",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mercurial-scimitar",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Mercurial Scimitar",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mercurial-scimitar",
+          "owner_pointer": "stats.magic_resistance",
+          "r2_item": "Mercurial Scimitar",
+          "r2_pointer": "stats/mr",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mercurial-scimitar",
+          "owner_pointer": "stats.lifesteal_fraction",
+          "r2_item": "Mercurial Scimitar",
+          "r2_pointer": "stats/lifesteal",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:galeforce",
+          "owner_pointer": "price_gold",
+          "r2_item": "Galeforce",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:galeforce",
+          "owner_pointer": "stats.attack_damage",
+          "r2_item": "Galeforce",
+          "r2_pointer": "stats/ad",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:galeforce",
+          "owner_pointer": "stats.critical_strike_fraction",
+          "r2_item": "Galeforce",
+          "r2_pointer": "stats/crit",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:galeforce",
+          "owner_pointer": "stats.move_speed_fraction",
+          "r2_item": "Galeforce",
+          "r2_pointer": "stats/msPct",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:seeker-s-armguard",
+          "owner_pointer": "price_gold",
+          "r2_item": "Seeker's Armguard",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:seeker-s-armguard",
+          "owner_pointer": "stats.armor",
+          "r2_item": "Seeker's Armguard",
+          "r2_pointer": "stats/armor",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:seeker-s-armguard",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Seeker's Armguard",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:redemption",
+          "owner_pointer": "price_gold",
+          "r2_item": "Redemption",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:redemption",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Redemption",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:redemption",
+          "owner_pointer": "stats.mana_regeneration_bonus_fraction",
+          "r2_item": "Redemption",
+          "r2_pointer": "stats/manaRegen",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:redemption",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Redemption",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:redemption",
+          "owner_pointer": "stats.heal_shield_power_fraction",
+          "r2_item": "Redemption",
+          "r2_pointer": "stats/healShield",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hextech-rocketbelt",
+          "owner_pointer": "price_gold",
+          "r2_item": "Hextech Rocketbelt",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hextech-rocketbelt",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Hextech Rocketbelt",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hextech-rocketbelt",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Hextech Rocketbelt",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:hextech-rocketbelt",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Hextech Rocketbelt",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:zhonya-s-hourglass",
+          "owner_pointer": "price_gold",
+          "r2_item": "Zhonya's Hourglass",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:zhonya-s-hourglass",
+          "owner_pointer": "stats.armor",
+          "r2_item": "Zhonya's Hourglass",
+          "r2_pointer": "stats/armor",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:zhonya-s-hourglass",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Zhonya's Hourglass",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:locket-of-the-iron-solari",
+          "owner_pointer": "price_gold",
+          "r2_item": "Locket of the Iron Solari",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:locket-of-the-iron-solari",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Locket of the Iron Solari",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:locket-of-the-iron-solari",
+          "owner_pointer": "stats.armor",
+          "r2_item": "Locket of the Iron Solari",
+          "r2_pointer": "stats/armor",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:locket-of-the-iron-solari",
+          "owner_pointer": "stats.magic_resistance",
+          "r2_item": "Locket of the Iron Solari",
+          "r2_pointer": "stats/mr",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:locket-of-the-iron-solari",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Locket of the Iron Solari",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gargoyle-stoneplate",
+          "owner_pointer": "price_gold",
+          "r2_item": "Gargoyle Stoneplate",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gargoyle-stoneplate",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Gargoyle Stoneplate",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gargoyle-stoneplate",
+          "owner_pointer": "stats.armor",
+          "r2_item": "Gargoyle Stoneplate",
+          "r2_pointer": "stats/armor",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gargoyle-stoneplate",
+          "owner_pointer": "stats.magic_resistance",
+          "r2_item": "Gargoyle Stoneplate",
+          "r2_pointer": "stats/mr",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:gargoyle-stoneplate",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Gargoyle Stoneplate",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mikael-s-blessing",
+          "owner_pointer": "price_gold",
+          "r2_item": "Mikael's Blessing",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mikael-s-blessing",
+          "owner_pointer": "stats.max_health",
+          "r2_item": "Mikael's Blessing",
+          "r2_pointer": "stats/hp",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mikael-s-blessing",
+          "owner_pointer": "stats.mana_regeneration_bonus_fraction",
+          "r2_item": "Mikael's Blessing",
+          "r2_pointer": "stats/manaRegen",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mikael-s-blessing",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Mikael's Blessing",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:mikael-s-blessing",
+          "owner_pointer": "stats.heal_shield_power_fraction",
+          "r2_item": "Mikael's Blessing",
+          "r2_pointer": "stats/healShield",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:shurelya-s-battlesong",
+          "owner_pointer": "price_gold",
+          "r2_item": "Shurelya's Battlesong",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:shurelya-s-battlesong",
+          "owner_pointer": "stats.ability_power",
+          "r2_item": "Shurelya's Battlesong",
+          "r2_pointer": "stats/ap",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:shurelya-s-battlesong",
+          "owner_pointer": "stats.mana_regeneration_bonus_fraction",
+          "r2_item": "Shurelya's Battlesong",
+          "r2_pointer": "stats/manaRegen",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:shurelya-s-battlesong",
+          "owner_pointer": "stats.ability_haste",
+          "r2_item": "Shurelya's Battlesong",
+          "r2_pointer": "stats/haste",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:shurelya-s-battlesong",
+          "owner_pointer": "stats.move_speed_fraction",
+          "r2_item": "Shurelya's Battlesong",
+          "r2_pointer": "stats/msPct",
+          "normalization": "divide_percent_points_by_100",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-speed",
+          "owner_pointer": "price_gold",
+          "r2_item": "Boots of Speed",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:boots-of-speed",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Boots of Speed",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:immortal-treads",
+          "owner_pointer": "price_gold",
+          "r2_item": "Immortal Treads",
+          "r2_pointer": "gold",
+          "normalization": "identity",
+          "state": "equal"
+        },
+        {
+          "entity_id": "item:immortal-treads",
+          "owner_pointer": "stats.move_speed_flat",
+          "r2_item": "Immortal Treads",
+          "r2_pointer": "stats/ms",
+          "normalization": "identity",
+          "state": "equal"
+        }
+      ],
+      "metrics": {
+        "stat_price_checks": 223,
+        "states": {
+          "equal": 218,
+          "outside_pinned_catalog": 3,
+          "different": 2
+        },
+        "explicit_interaction_rows": 29,
+        "distinct_targeted_items": 11
+      },
+      "model_boundary": {
+        "paths": [
+          "yi-lab/yilab/historical_r2.py",
+          "yi-lab/yilab/build_optimizer.py",
+          "yi-lab/yilab/conditional_core.py"
+        ],
+        "finding": "Default optimizer consumes pinned 7.3g model. Explicit conditional adapter uses narrow Items 1 OWNER_FIELDS and historical three proc items, not Items 2. No model upgrade authorized.",
+        "remaining": "Laboratory and Strategist executable formula dispatch audit beyond shared pinned stat inputs open."
+      },
+      "runtime_activation_allowed": false,
+      "release_admitted": false
+    }
   }
 }
