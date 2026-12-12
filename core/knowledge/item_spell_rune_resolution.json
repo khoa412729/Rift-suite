@@ -11416,7 +11416,253 @@
       "Need explicit review of cross-family long-chain residual boundaries and source-specific repeated target restrictions; no universal event order or verified current outcome."
     ],
     "runtime_activation_allowed": false,
-    "release_admitted": false
+    "release_admitted": false,
+    "owner_capture_followup": {
+      "baseline": "9f82a6210c00ef9a627919388dbaf0acd513aef6",
+      "policy": "Existing chain IDs only; owner pointers review named clauses, not automatic current timing or source compatibility. Historical precedence edges unchanged.",
+      "rows": [
+        {
+          "chain_id": "helia_storage_consume",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:echoes-of-helia",
+              "observation_pointer": "/observations/91",
+              "fields": [
+                "effect.store_fraction_of_pre_mitigation_damage_to_enemy_champions",
+                "effect.soul_shard_cap_range",
+                "effect.trigger",
+                "effect.consume_all_shards",
+                "effect.heal_amount",
+                "effect.self_eligibility_and_exact_level_curve"
+              ]
+            }
+          ],
+          "boundary": "Storage uses pre-mitigation damage; consume all only at eligible later ally heal/shield. Owner does not settle self eligibility, level curve or generated-heal recursion.",
+          "current_admission": false,
+          "actual_result": null,
+          "selected_global_order": null
+        },
+        {
+          "chain_id": "harmonic_branch",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:harmonic-echo",
+              "observation_pointer": "/observations/94",
+              "fields": [
+                "effect.trigger",
+                "effect.secondary_target",
+                "effect.radius",
+                "effect.heal_fraction",
+                "effect.shield_fraction",
+                "effect.fallback",
+                "effect.recursion_and_self_eligibility"
+              ]
+            }
+          ],
+          "boundary": "Lowest health percentage within 800, fallback to original recipient. No tie ordering, caster eligibility or recursion inferred.",
+          "current_admission": false,
+          "actual_result": null,
+          "selected_global_order": null
+        },
+        {
+          "chain_id": "diadem_periodic",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:diadem-of-songs",
+              "observation_pointer": "/observations/45",
+              "fields": [
+                "effect.bonus_heal_shield_power_tooltip",
+                "effect.ability_mana_spent_refund_fraction",
+                "effect.trigger",
+                "effect.recent_ally_window_s",
+                "effect.heal_interval_s",
+                "effect.heal_target",
+                "effect.heal_range",
+                "effect.heal_max_mana_fraction",
+                "effect.form_of",
+                "effect.self_target_and_tick_order"
+              ]
+            }
+          ],
+          "boundary": "Recent ally qualification, owner/ally combat and one-second tick remain separate. Lowest health is not assumed lowest percentage. No unit conversion of displayed heal/shield power.",
+          "current_admission": false,
+          "actual_result": null,
+          "selected_global_order": null
+        },
+        {
+          "chain_id": "censer_staff_parallel",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:ardent-censer",
+              "observation_pointer": "/observations/92",
+              "fields": [
+                "effect.trigger",
+                "effect.recipients",
+                "effect.duration_s",
+                "effect.attack_speed_fraction",
+                "effect.attack_bonus_magic_flat",
+                "effect.multi_owner_stacking"
+              ]
+            },
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:staff-of-flowing-water",
+              "observation_pointer": "/observations/93",
+              "fields": [
+                "effect.trigger",
+                "effect.recipients",
+                "effect.bonus_ability_haste",
+                "effect.bonus_ap",
+                "effect.duration_s",
+                "effect.self_eligibility_and_multi_owner_stacking"
+              ]
+            }
+          ],
+          "boundary": "Censer explicitly excludes self trigger; Staff self eligibility unresolved. Separate caster/recipient buffs, no shared-owner arbitration or ordering.",
+          "current_admission": false,
+          "actual_result": null,
+          "selected_global_order": null
+        },
+        {
+          "chain_id": "defer_defy",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:death-s-dance",
+              "observation_pointer": "/observations/18",
+              "fields": [
+                "effect.incoming_physical_magic_damage_deferred_melee_fraction",
+                "effect.incoming_physical_magic_damage_deferred_ranged_fraction",
+                "effect.debt_duration_s",
+                "effect.debt_damage_type",
+                "effect.clear_debt_trigger",
+                "effect.credit_window_s",
+                "effect.heal_bonus_ad_fraction",
+                "effect.heal_duration_s",
+                "effect.damage_basis_and_tick_order"
+              ]
+            }
+          ],
+          "boundary": "Physical/magic debt then true damage ticks; death credit within named window clears debt and gives timed heal. Actual shield/debt basis and tick priority unresolved.",
+          "current_admission": false,
+          "actual_result": null,
+          "selected_global_order": null
+        },
+        {
+          "chain_id": "luden_version_chain",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:luden-s-echo",
+              "observation_pointer": "/observations/55",
+              "fields": [
+                "effect.trigger",
+                "effect.magic_damage_flat",
+                "effect.magic_damage_ap_fraction",
+                "effect.additional_nearby_targets_max",
+                "effect.cooldown_s",
+                "effect.primary_extra_damage_per_missing_secondary_flat",
+                "effect.primary_extra_damage_per_missing_secondary_ap_fraction",
+                "effect.damage_type_of_extra"
+              ]
+            }
+          ],
+          "boundary": "Owner four additional slots, separate from historical five; target selection and additional damage type unresolved. Logical arithmetic dependency is not projectile order.",
+          "current_admission": false,
+          "actual_result": null,
+          "selected_global_order": null
+        },
+        {
+          "chain_id": "quicksilver_sequence",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+              "entity_id": "item:quicksilver-sash",
+              "observation_pointer": "/observations/31",
+              "fields": [
+                "effect.active",
+                "effect.immunity_seconds",
+                "effect.post_immunity_tenacity_fraction",
+                "effect.post_immunity_slow_resistance_fraction",
+                "effect.post_immunity_duration_seconds",
+                "effect.cooldown_seconds",
+                "effect.unusable_during"
+              ]
+            },
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+              "entity_id": "item:mercurial-scimitar",
+              "observation_pointer": "/observations/57",
+              "fields": [
+                "effect.active",
+                "effect.immunity_seconds",
+                "effect.post_immunity_tenacity_fraction",
+                "effect.post_immunity_slow_resistance_fraction",
+                "effect.post_immunity_duration_seconds",
+                "effect.cooldown_seconds",
+                "effect.unusable_during"
+              ]
+            }
+          ],
+          "boundary": "Activation restrictions, brief immunity then resistance window; no inference that all CC or other debuffs are removable. No shared item/spell cooldown.",
+          "current_admission": false,
+          "actual_result": null,
+          "selected_global_order": null
+        },
+        {
+          "chain_id": "guardian_relocation",
+          "owner_refs": [],
+          "boundary": "Rune/spell-only chain; retain previous source review, no item capture field supplies Guardian trigger.",
+          "current_admission": false,
+          "actual_result": null,
+          "selected_global_order": null
+        },
+        {
+          "chain_id": "zeke_delayed",
+          "owner_refs": [
+            {
+              "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+              "entity_id": "item:zeke-s-convergence",
+              "observation_pointer": "/observations/70",
+              "fields": [
+                "effect.ultimate_ability_haste",
+                "effect.trigger",
+                "effect.storm_duration_s",
+                "effect.total_magic_damage",
+                "effect.radius",
+                "effect.slow_fraction",
+                "effect.max_delay_if_no_enemy_s",
+                "effect.cooldown_s",
+                "effect.delayed_start"
+              ]
+            }
+          ],
+          "boundary": "Ultimate cast then proximity or maximum delay; distinct from other relocation and cast events; no tick cadence or precise radius boundary inferred.",
+          "current_admission": false,
+          "actual_result": null,
+          "selected_global_order": null
+        },
+        {
+          "chain_id": "legacy_enchant_scope",
+          "owner_refs": [],
+          "boundary": "Historical enchant version boundary; modern active item captures do not establish shared old enchant clock.",
+          "current_admission": false,
+          "actual_result": null,
+          "selected_global_order": null
+        }
+      ],
+      "metrics": {
+        "chains": 10,
+        "owner_linked": 8,
+        "owner_refs": 10
+      },
+      "runtime_activation_allowed": false,
+      "release_admitted": false
+    }
   },
   "multi_owner_repeated_effect_review": {
     "baseline": "4ccf4d2036742145b5c35f4acb156ec7c109e505",

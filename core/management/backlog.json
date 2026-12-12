@@ -2131,7 +2131,19 @@
         },
         "policy": "Derived field audit, not new facts or runtime reachability; retain source and migration boundaries.",
         "runtime_activation_allowed": false,
-        "current_admission": false
+        "current_admission": false,
+        "followup": {
+          "baseline": "9f82a6210c00ef9a627919388dbaf0acd513aef6",
+          "previous_core_ci": 48923002276,
+          "previous_yi_ci": 48923002342,
+          "verified_fields": 1525,
+          "verified_core_tests": 382,
+          "static_reference_pointers_verified": 145,
+          "temporal_chains": 10,
+          "owner_linked_chains": 8,
+          "policy": "Link existing documentary and exact cross-component field references; preserve historical chains and no current admission.",
+          "state": "candidate_native_ci_pending"
+        }
       }
     },
     "client_tooltip_intake": {

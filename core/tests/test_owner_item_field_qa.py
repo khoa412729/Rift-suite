@@ -61,3 +61,21 @@ class OwnerItemFieldQATests(unittest.TestCase):
                     cache[path] = (root/path).read_text(encoding="utf-8")
                 self.assertIn(anchor,cache[path])
         print("OWNER_ITEM_FIELD_QA",self.summary)
+
+
+    def test_existing_documentary_and_multi_field_links(self):
+        from tools.check_research_batch import load
+        rows = self.rows
+        self.assertTrue(rows[3,"item:rod-of-ages","effect.stack_interval_s"]["documentary_refs"])
+        self.assertTrue(rows[3,"item:diadem-of-songs","effect.heal_target"]["multi_field_refs"])
+        self.assertTrue(rows[3,"item:zeke-s-convergence","effect.delayed_start"]["multi_field_refs"])
+        self.assertTrue(rows[2,"item:locket-of-the-iron-solari","effect.repeat_window_seconds"]["multi_field_refs"])
+        self.assertEqual(rows[3,"item:void-staff","effect.absence_not_inferred"]["review_state"],"metadata_only")
+        doc = load("knowledge/item_spell_rune_resolution.json")["multi_component_temporal_review"]
+        follow = doc["owner_capture_followup"]
+        self.assertEqual({r["chain_id"] for r in follow["rows"]},{r["id"] for r in doc["chains"]})
+        self.assertEqual(len(follow["rows"]),10)
+        self.assertEqual(sum(bool(r["owner_refs"]) for r in follow["rows"]),8)
+        self.assertTrue(all(r["selected_global_order"] is None and r["actual_result"] is None and not r["current_admission"] for r in follow["rows"]))
+        self.assertFalse(follow["runtime_activation_allowed"] or follow["release_admitted"])
+        self.assertLess(self.summary["by_folder"]["3"]["untraced_effect_review_states"]["documentary_field_only"],206)

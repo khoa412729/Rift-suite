@@ -41,7 +41,7 @@ INPUTS = {
 BASELINE_BLOBS = {
     "ledger": "eb8fca45271050612d5efa1b24627c17065cf248",
     "demand": "33ead33fecc7bde6161098264744b24b3f8881aa",
-    "backlog": "abf5312e6ac96612bd6a166a7dff603bb37e7acb",
+    "backlog": "80d183ae2520baa73d97779adf8901a66a845bae",
     "owner": "61e888b4d5e491811d35009a5f1bbf9631f757ab",
     "owner_items2": "bb2cd83e8ff09506bafe0c1671af0f2008155116",
     "owner_items3": "17c01659b444a928b36c36ab41f46d91c88a86a1",
@@ -53,7 +53,7 @@ BASELINE_BLOBS = {
     "item_item": "217e60c04c832bd4b9a171ec4148393a1379b5ac",
     "item_rune": "323d18877aa285e6f86796ea864270ff16db2ced",
     "item_spell": "e6eeda60fb116faf5592446de393e93081ef3bcc",
-    "item_rune_spell": "98b9feb6475642ddfe905ccd607120ac071d9e9b",
+    "item_rune_spell": "7c2a59cdb8e9e674a5b44e8669e5cdf83ce8a45a",
     "rune_rune_context": "093783c661209034cba824e48b1374fd642fe840",
     "rune_spell": "cf7493228f89ce7d4274e2729bc858eccb1ae7bc",
 }

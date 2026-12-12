@@ -112,7 +112,14 @@ def compare(entity, pack, index, key, value):
                 inherited_pointer=loc[1]+(["gold"] if key == "price_gold" else ["stats", mapped]) if state != "unmatched" else None,
                 historical_value=prior if state == "differ" else None, current_admission=False)
 
-def audit(first, second, third, records, receipt, pack, index):
+def resolve_pointer(doc, pointer):
+    if not pointer.startswith("/"):
+        raise ValueError("expected absolute document pointer")
+    for key in pointer.split("/")[1:]:
+        doc = doc[int(key)] if isinstance(doc, list) else doc[key]
+    return doc
+
+def audit(first, second, third, records, receipt, pack, index, static_closure, multi):
     p1 = project(first, records)
     p2 = owner_items2_documentary(second, records, receipt)
     p3 = owner_items3_documentary(third, records, receipt)
@@ -138,6 +145,25 @@ def audit(first, second, third, records, receipt, pack, index):
             source_ids=sorted({o["capture_id"] for o in row["observations"]}), source_raw_fields=sorted(raw),
             formula_refs=formulas[entity, row["field"]], exact_trace_refs=[], pool_refs=[], entity_rule_ref=None,
             static_stat_route=stat_route(stat) if stat else None, evidence_state=row["state"])
+    # Link exact previously reviewed field pointers from the existing multi registry.
+    capture_docs = dict(zip(SOURCES, (first, second, third)))
+    multi_refs = defaultdict(list)
+    for group, row_id in (("multi_component_final_bounded_qa", "exception_id"),
+                          ("multi_component_temporal_review", "chain_id")):
+        follow = multi[group]["owner_capture_followup"]
+        for rule in follow["rows"]:
+            if rule["current_admission"] or rule["actual_result"] is not None:
+                raise ValueError("promoted multi field reference")
+            for ref in rule["owner_refs"]:
+                obs = resolve_pointer(capture_docs[ref["receipt"]], ref["observation_pointer"])
+                entity = obs["identity_candidate"]["entity_id"]
+                if entity != ref["entity_id"]:
+                    raise ValueError("stale multi field identity")
+                visible = dict(leaves(obs.get("effect"), "effect"))
+                for pointer in ref["fields"]:
+                    if pointer not in visible:
+                        raise ValueError("stale multi field pointer")
+                    multi_refs[ref["receipt"], entity, pointer].append(group + ":" + rule[row_id])
     q2 = second["interaction_impact_qa"]["final_scope_qa"]
     q3 = third["interaction_impact_qa"]["consumer_audit"]
     routes2 = {r["entity_id"]: r for r in q2["effect_field_routes"]}
@@ -184,11 +210,30 @@ def audit(first, second, third, records, receipt, pack, index):
                     states = sorted({t["state"] for t in rows3[entity]["consumer_traces"] if t["id"] in traces})
                 semantic = role(pointer,value,limited)
                 links = pool_refs(pointer)
+                refs = []
+                if folder == 3:
+                    source = f.get("semantic_review") or f.get("comparison") or {}
+                    refs.extend("ledger:" + cid for group in ("reference_claim_ids_agree","reference_claim_ids_differ")
+                                for cid in source.get(group, []))
+                    static = source.get("static_reference")
+                    if static:
+                        if static["path"] != "core/knowledge/item_single_static_closure.json":
+                            raise ValueError("unreviewed static reference path")
+                        original = resolve_pointer(static_closure, static["pointer"])
+                        parent = resolve_pointer(static_closure, "/".join(static["pointer"].split("/")[:3]))
+                        if (original != static["reference_value"] or parent["entity_id"] != entity
+                                or parent["source_patch"] != static["source_patch"]
+                                or parent["source_locator"] != static["source_locator"]):
+                            raise ValueError("stale owner static reference")
+                        refs.append(static["path"] + "#" + static["pointer"])
+                cross_refs = multi_refs[SOURCES[folder-1],entity,pointer]
                 state = ("explicit_source_limit" if limited else "metadata_only" if semantic == "observation_metadata" else
                     "acquisition_review" if semantic == "acquisition_or_transformation" else "named_static_trace" if traces else
-                    "existing_family_pointer" if links else "entity_rule_only" if entity in rules else "documentary_field_only")
+                    "existing_family_pointer" if links else "existing_multi_field_pointer" if cross_refs else
+                    "entity_rule_only" if entity in rules else "existing_documentary_reference" if refs else "documentary_field_only")
                 add(folder,entity,pointer,value,semantic,exact_trace_refs=traces,trace_states=states,pool_refs=links,
-                    review_state=state,source_limited=limited,**common)
+                    review_state=state,source_limited=limited,documentary_refs=sorted(set(refs)),
+                    multi_field_refs=sorted(set(cross_refs)),**common)
     ids = [(r["folder"],r["entity_id"],r["pointer"]) for r in rows]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate field audit row")
@@ -212,7 +257,8 @@ def current():
     records = load("knowledge/research.json")["records"]
     receipt = current_receipt(load("knowledge/consumer_demand.json"))
     k, pack = read_originals(Path(__file__).resolve().parents[2]/"laboratory",load("baseline/r2_manifest.json"))
-    return audit(*docs,records,receipt,pack,inherited_index(k,pack))
+    return audit(*docs,records,receipt,pack,inherited_index(k,pack),
+                 load("knowledge/item_single_static_closure.json"),load("knowledge/item_spell_rune_resolution.json"))
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
