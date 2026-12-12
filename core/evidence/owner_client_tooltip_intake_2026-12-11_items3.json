@@ -29363,6 +29363,214 @@
           ],
           "boundary": "Physical threat heuristic, not actual numeric or magic eligibility.",
           "current_admission": false
+        },
+        {
+          "id": "t81",
+          "entity_id": "item:maw-of-malmortius",
+          "path": "laboratory/dev/combat_defense.js",
+          "anchor": "(mawEnd?10:0)",
+          "state": "matching_coefficient_partial",
+          "fields": [
+            "effect.omnivamp_fraction"
+          ],
+          "boundary": "10 percentage points added to model vamp rate; damage-class basis and actual eligibility not established.",
+          "current_admission": false
+        },
+        {
+          "id": "t82",
+          "entity_id": "item:maw-of-malmortius",
+          "path": "laboratory/dev/combat_defense.js",
+          "anchor": "if(!activeCombat())mawEnd=false",
+          "state": "partial_model",
+          "fields": [
+            "effect.omnivamp_duration"
+          ],
+          "boundary": "Uses local combat timeout; not observed client end-of-combat clock.",
+          "current_admission": false
+        },
+        {
+          "id": "t83",
+          "entity_id": "item:randuin-s-omen",
+          "path": "laboratory/dev/combat_defense.js",
+          "anchor": "Physical crit reduction; movement effects omitted",
+          "state": "explicit_model_omission",
+          "fields": [
+            "effect.move_speed_per_stack_fraction",
+            "effect.slow_resistance_per_stack_fraction",
+            "effect.max_stacks",
+            "effect.stack_duration_and_refresh"
+          ],
+          "boundary": "Named model omission; no stack/movement execution demonstrated.",
+          "current_admission": false
+        },
+        {
+          "id": "t84",
+          "entity_id": "item:randuin-s-omen",
+          "path": "laboratory/dev/combat_defense.js",
+          "anchor": "kind==='physical'&&tag==='crit'",
+          "state": "partial_model",
+          "fields": [
+            "effect.trigger"
+          ],
+          "boundary": "Physical crit-tagged local packet, not full actual event classification.",
+          "current_admission": false
+        },
+        {
+          "id": "t85",
+          "entity_id": "item:statikk-shiv",
+          "path": "laboratory/dev/combat_advanced_effects.js",
+          "anchor": "function r2AutoEnd()",
+          "state": "explicit_model_omission",
+          "fields": [
+            "effect.lightning_targets_range",
+            "effect.magic_damage",
+            "effect.magic_damage_minions_monsters",
+            "effect.applies_on_hit_to_lightning_targets",
+            "effect.target_count_scaling_and_proc_order"
+          ],
+          "boundary": "Reviewed energized dispatch emits Firecannon and Stormrazor only; no Statikk lightning or secondary on-hit here.",
+          "current_admission": false
+        },
+        {
+          "id": "t86",
+          "entity_id": "item:titanic-hydra",
+          "path": "laboratory/dev/combat_advanced_effects.js",
+          "anchor": "Titanic · Cleave",
+          "state": "explicit_model_omission",
+          "fields": [
+            "effect.primary_applies_to_turrets",
+            "effect.rear_wave_physical_flat",
+            "effect.rear_wave_bonus_hp_fraction"
+          ],
+          "boundary": "Only single primary packet in reviewed branch; no structure or rear-wave dispatch.",
+          "current_admission": false
+        },
+        {
+          "id": "t87",
+          "entity_id": "item:muramana",
+          "path": "core/tools/item_rift_scope.py",
+          "anchor": "\"muramana_attack\":",
+          "state": "older_source_model",
+          "fields": [
+            "effect.attack_on_champion_physical_max_mana_fraction"
+          ],
+          "boundary": "Historical 7.3 arithmetic lookup, not Items 3 runtime or actual champion target check.",
+          "current_admission": false
+        },
+        {
+          "id": "t88",
+          "entity_id": "item:muramana",
+          "path": "core/tools/item_rift_scope.py",
+          "anchor": "\"muramana_ability\":",
+          "state": "older_source_model",
+          "fields": [
+            "effect.ability_damage_on_champion_physical_max_mana_fraction",
+            "effect.ranged_ability_fraction"
+          ],
+          "boundary": "Historical 7.3 arithmetic, distinct from attack; no dedup/actual eligibility inferred.",
+          "current_admission": false
+        },
+        {
+          "id": "t89",
+          "entity_id": "item:runaan-s-hurricane",
+          "path": "core/tools/item_rift_scope.py",
+          "anchor": "\"runaan_bolt\":",
+          "state": "older_source_model",
+          "fields": [
+            "effect.additional_nearby_enemy_targets",
+            "effect.bolt_ad_fraction"
+          ],
+          "boundary": "Historical aggregate raw bolt arithmetic; does not dispatch on-hit or select targets.",
+          "current_admission": false
+        },
+        {
+          "id": "t90",
+          "entity_id": "item:guardian-angel",
+          "path": "core/tools/item_rift_scope.py",
+          "anchor": "\"guardian_angel_mana\":",
+          "state": "older_source_model",
+          "fields": [
+            "effect.restore_max_mana_fraction"
+          ],
+          "boundary": "Historical mana-restoration arithmetic, assumes resurrection completion; no resurrection simulation.",
+          "current_admission": false
+        },
+        {
+          "id": "t91",
+          "entity_id": "item:riftmaker",
+          "path": "core/tools/item_rift_scope.py",
+          "anchor": "\"riftmaker_amp\":",
+          "state": "older_source_model",
+          "fields": [
+            "effect.damage_increase_per_second_in_enemy_champion_combat_fraction",
+            "effect.damage_increase_cap_fraction"
+          ],
+          "boundary": "Historical 7.2 isolated completed-time arithmetic; no timing selection.",
+          "current_admission": false
+        },
+        {
+          "id": "t92",
+          "entity_id": "item:riftmaker",
+          "path": "core/tools/item_rift_scope.py",
+          "anchor": "\"riftmaker_full_vamp\":",
+          "state": "older_source_model",
+          "fields": [
+            "effect.omnivamp_at_max_melee_fraction",
+            "effect.omnivamp_at_max_ranged_fraction"
+          ],
+          "boundary": "Historical at-cap rate only; no healing basis.",
+          "current_admission": false
+        },
+        {
+          "id": "t93",
+          "entity_id": "item:liandry-s-torment",
+          "path": "core/tools/item_rift_scope.py",
+          "anchor": "\"liandry_madness\":",
+          "state": "older_source_model",
+          "fields": [
+            "effect.damage_increase_per_second_in_champion_combat_fraction",
+            "effect.damage_increase_cap_fraction"
+          ],
+          "boundary": "Historical arithmetic; owner values not automatically used by older evaluator.",
+          "current_admission": false
+        },
+        {
+          "id": "t94",
+          "entity_id": "item:thornmail",
+          "path": "core/tools/item_rift_scope.py",
+          "anchor": "\"thornmail_7_0_thorns\":",
+          "state": "older_source_model",
+          "fields": [
+            "effect.retaliation_magic_flat",
+            "effect.retaliation_magic_bonus_armor_fraction",
+            "effect.retaliation_magic_bonus_hp_fraction"
+          ],
+          "boundary": "Historical 7.0 formula; owner values not adopted or deemed equal.",
+          "current_admission": false
+        },
+        {
+          "id": "t95",
+          "entity_id": "item:chempunk-chainsword",
+          "path": "strategy/v1c/src/app_build.js",
+          "anchor": "'Chempunk Chainsword'",
+          "state": "qualitative_only",
+          "fields": [
+            "effect.trigger"
+          ],
+          "boundary": "Antiheal recommendation depends on stable application, but does not distinguish current physical packet predicate or magnitude.",
+          "current_admission": false
+        },
+        {
+          "id": "t96",
+          "entity_id": "item:lord-dominik-s-regard",
+          "path": "strategy/v1c/src/app_build.js",
+          "anchor": "Lợi ích cá nhân phụ thuộc sát thương vật lý và mục tiêu.",
+          "state": "qualitative_only",
+          "fields": [
+            "effect.damage_bonus_against_enemy_champion_based_on_target_bonus_hp"
+          ],
+          "boundary": "Qualitative tank-threat explanation, not threshold or target bonus HP calculation.",
+          "current_admission": false
         }
       ],
       "pool_routes": [
@@ -34902,17 +35110,18 @@
       "metrics": {
         "effect_fields": 616,
         "partition": {
-          "named_static_trace": 246,
-          "source_limited_no_named_trace": 39,
-          "documentary_only_no_named_trace": 331
+          "documentary_only_no_named_trace": 298,
+          "named_static_trace": 269,
+          "source_limited_no_named_trace": 37
         },
-        "source_trace_rows": 80,
+        "source_trace_rows": 96,
         "trace_states": {
-          "partial_model": 57,
+          "partial_model": 59,
           "historical_difference": 3,
-          "older_source_model": 2,
-          "matching_coefficient_partial": 12,
-          "qualitative_only": 6
+          "older_source_model": 10,
+          "matching_coefficient_partial": 13,
+          "qualitative_only": 8,
+          "explicit_model_omission": 3
         },
         "owner_pool_routes": 381,
         "affected_pools": 68,

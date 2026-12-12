@@ -44,7 +44,7 @@ BASELINE_BLOBS = {
     "backlog": "96a0ff711ebc2481a3785d2fb333676402551007",
     "owner": "61e888b4d5e491811d35009a5f1bbf9631f757ab",
     "owner_items2": "bb2cd83e8ff09506bafe0c1671af0f2008155116",
-    "owner_items3": "b04700693153fed1e676fe020d6f947bd68f6918",
+    "owner_items3": "852aca8266a56ff8b19e976ac8701e6770f120dd",
     "sources": "b23fca4a71fdb966f6af138c2d1c4dd220707097",
     "rights": "1cb43d93eda1883a21a60d46108ad2c404ee36a7",
     "reported_changes": "e621bbcac53268710147fc0e12beefd046b8a8b0",

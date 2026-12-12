@@ -500,3 +500,33 @@ class OwnerItems3Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate_owner_items3_reference(bad, "item:serpent-s-fang", bonus_ad=100, ranged=False,
                                            eligible_shield_at_caller_selected_stage=100)
+
+
+    def test_cross_receipt_family_union_uses_existing_rule_identity(self):
+        second = load("evidence/owner_client_tooltip_intake_2026-12-11_items2.json")
+        a = second["interaction_impact_qa"]["final_scope_qa"]["family_overlay"]
+        b = self.intake["interaction_impact_qa"]["consumer_audit"]
+        routes = a["pool_routes"] + b["pool_routes"]
+        self.assertEqual(len(routes), 574)
+        self.assertEqual(len({(r["entity_id"], r["pool"]) for r in routes}), len(routes))
+        self.assertEqual(len({r["pool"] for r in routes}), 81)
+        self.assertTrue(all(not r["current_admission"] for r in routes))
+        registries = {"item_item": load("knowledge/item_pair_resolution.json"),
+                      "item_rune": load("knowledge/item_rune_resolution.json"),
+                      "item_spell": load("knowledge/item_spell_resolution.json")}
+        counts = {}
+        for domain, doc in registries.items():
+            left = {r["pointer"]: r for r in a["family_routes"][domain]}
+            right = {r["pointer"]: r for r in b["family_routes"][domain]}
+            for pointer in left.keys() | right.keys():
+                refs = [m[pointer] for m in (left, right) if pointer in m]
+                obj = doc
+                for part in pointer.split("/")[1:]:
+                    obj = obj[int(part)] if isinstance(obj, list) else obj[part]
+                self.assertTrue(all(r["family_id"] == obj["id"] for r in refs))
+                self.assertEqual(len({r["family_id"] for r in refs}), 1)
+            counts[domain] = (len(left.keys() | right.keys()), len(left.keys() & right.keys()))
+        self.assertEqual(counts, {"item_item": (144, 109), "item_rune": (50, 37), "item_spell": (31, 23)})
+        # Count group identities, not the sum of receipt-local incidences.
+        self.assertEqual(sum(n for n, _ in counts.values()), 225)
+        self.assertEqual(sum(n for _, n in counts.values()), 169)
