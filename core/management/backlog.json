@@ -21604,7 +21604,432 @@
       "inter_champion_expanded": false,
       "runtime_activation_allowed": false,
       "release_admitted": false,
-      "rollback": "Revert receipt commit only; preserve previously verified reference work and protected pins."
+      "rollback": "Revert receipt commit only; preserve previously verified reference work and protected pins.",
+      "owner_equipment_consolidation": {
+        "date": "2026-12-12",
+        "baseline": "dafc93fc8422f85cd77e666a91f6f3adeaf74ac8",
+        "state": "integrated_documentary_reference_candidate",
+        "scope": "Master Yi × all 177 owner item identities; standard 5v5 documentary reference, no shop legality, no other champion skills",
+        "source_paths": [
+          "evidence/owner_client_tooltip_intake_2026-12-12_champions.json",
+          "tools/owner_item_field_qa.py#master_yi_overlay",
+          "management/backlog.json#active_development.client_tooltip_intake.unified_item_qa"
+        ],
+        "identity_qa": {
+          "owner_unique": 177,
+          "previous_yi_unique": 177,
+          "matched": 177,
+          "missing": 0,
+          "extra": 0,
+          "historical": 175,
+          "noncatalog": 2
+        },
+        "targeted_cases": [
+          {
+            "item_id": "item:blade-of-the-ruined-king",
+            "slots": [
+              "P",
+              "Q",
+              "E"
+            ],
+            "fields": [
+              "effect.melee_fraction",
+              "effect.min_damage",
+              "effect.monster_cap",
+              "effect.slow_trigger"
+            ],
+            "rule": "Use owner melee current-HP on-hit coefficient, minimum and monster cap; separate attack/ability-hit slow counter. Sample target HP only at an eligible delivery; Q marks and P secondary credit remain unresolved."
+          },
+          {
+            "item_id": "item:guinsoo-s-rageblade",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.attack_on_hit_magic_flat",
+              "effect.basic_attack_speed_per_stack_fraction",
+              "effect.max_stacks",
+              "effect.full_stack_every_n_attacks_extra_on_hit",
+              "effect.extra_on_hit_applications"
+            ],
+            "rule": "Separate ordinary attack, P secondary and extra on-hit. Four accepted stacks, third accepted full-stack attack: extra delivery is not an extra attack, P stack, Q refund or E trigger without evidence."
+          },
+          {
+            "item_id": "item:nashor-s-tooth",
+            "slots": [
+              "P",
+              "W",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.attack_on_hit_magic_flat",
+              "effect.attack_on_hit_ap_fraction"
+            ],
+            "rule": "Owner coefficient supersedes older same-field magic on-hit formula; AP also feeds W separately. Do not infer bonus-vs-total AP or Q on-hit from a shared AP stat."
+          },
+          {
+            "item_id": "item:wit-s-end",
+            "slots": [
+              "P",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.attack_on_hit_magic_flat"
+            ],
+            "rule": "Separate magic on-hit from P physical and E true; MR and tenacity are independent defensive stats."
+          },
+          {
+            "item_id": "item:kraken-slayer",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.bonus_physical_melee_range",
+              "effect.damage_multiplier_formula",
+              "effect.trigger"
+            ],
+            "rule": "Physical, not true damage. Use caller-selected eligible melee base and missing-health sample; no interpolation or per-mark/secondary credit."
+          },
+          {
+            "item_id": "item:phantom-dancer",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.attack_speed_per_stack_fraction",
+              "effect.move_speed_per_stack_fraction",
+              "effect.max_stacks",
+              "effect.duration_s"
+            ],
+            "rule": "Attack-hit champion stack distinct from P counter and R AS/MS; no assumed refresh or uncapped final cadence."
+          },
+          {
+            "item_id": "item:infinity-edge",
+            "slots": [
+              "P",
+              "Q"
+            ],
+            "fields": [
+              "effect.critical_damage_multiplier",
+              "effect.baseline_critical_damage_multiplier"
+            ],
+            "rule": "Ordinary critical multiplier is not automatically Q special crit or P secondary multiplier; E remains separate."
+          },
+          {
+            "item_id": "item:navori-quickblades",
+            "slots": [
+              "P",
+              "Q",
+              "W",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.remaining_basic_ability_cooldown_reduction_fraction",
+              "effect.proc_granularity"
+            ],
+            "rule": "Remaining basic cooldown reduction distinct from Q flat refund and R takedown reductions; no chosen same-event order, no R cooldown reduction by this item."
+          },
+          {
+            "item_id": "item:terminus",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.attack_on_hit_magic_flat",
+              "effect.dark_armor_pen_and_magic_pen_fraction_per_stack",
+              "effect.max_stacks_each",
+              "effect.armor_pen_and_magic_pen_cap_fraction",
+              "effect.stack_duration_s"
+            ],
+            "rule": "Keep alternating stacks, per-stack penetration and stated cap distinct; do not force 40% from three 10% stacks or apply penetration to E true damage."
+          },
+          {
+            "item_id": "item:trinity-force",
+            "slots": [
+              "P",
+              "Q",
+              "W",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.spellblade_bonus_physical_base_ad_fraction",
+              "effect.spellblade_window_s",
+              "effect.spellblade_cooldown_s",
+              "effect.structure_damage"
+            ],
+            "rule": "Cast arms next eligible basic attack; separate base AD from total AD and E; shared Spellblade arbitration and structure coefficient not proven."
+          },
+          {
+            "item_id": "item:muramana",
+            "slots": [
+              "P",
+              "Q",
+              "E"
+            ],
+            "fields": [
+              "effect.bonus_ad_max_mana_fraction",
+              "effect.attack_on_champion_physical_max_mana_fraction",
+              "effect.ability_damage_on_champion_physical_max_mana_fraction",
+              "effect.limit"
+            ],
+            "rule": "Mana-to-bonus AD and two physical payloads separate. One activation per attack or ability use on same champion; Q marks not independent uses; P secondary and E event classification unresolved."
+          },
+          {
+            "item_id": "item:fimbulwinter",
+            "slots": [
+              "W",
+              "R"
+            ],
+            "fields": [
+              "effect.bonus_hp_max_mana_fraction",
+              "effect.trigger",
+              "effect.shield_flat",
+              "effect.shield_max_mana_fraction",
+              "effect.shield_increase_if_more_than_one_nearby_enemy_champion_fraction"
+            ],
+            "rule": "Automatic Tear-derived form, not independent purchase. R self slow immunity is not outgoing impairment; only eligible outgoing effect may trigger shield. W guard separate."
+          },
+          {
+            "item_id": "item:death-s-dance",
+            "slots": [
+              "Q",
+              "W",
+              "R"
+            ],
+            "fields": [
+              "effect.incoming_physical_magic_damage_deferred_melee_fraction",
+              "effect.debt_duration_s",
+              "effect.debt_damage_type",
+              "effect.clear_debt_trigger",
+              "effect.heal_bonus_ad_fraction"
+            ],
+            "rule": "Debt payload and takedown cleanup are distinct from Yi R credit and W guard; no chosen mitigation/defer/tick order."
+          },
+          {
+            "item_id": "item:hullbreaker",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.bonus_physical_base_ad_fraction",
+              "effect.bonus_physical_hp_fraction",
+              "effect.structure_base_ad_fraction",
+              "effect.structure_hp_fraction",
+              "effect.health_basis",
+              "effect.counter_and_scaling_order"
+            ],
+            "rule": "Owner max HP basis is a historical publisher reference only; keep fourth accepted attack and structure branch distinct, no assumed P credit."
+          },
+          {
+            "item_id": "item:serpent-s-fang",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "W"
+            ],
+            "fields": [
+              "effect.melee_reduction_fraction_formula",
+              "effect.existing_shield_reduction",
+              "effect.refresh_order"
+            ],
+            "rule": "Use eligible bonus AD and melee branch; existing shield cut versus later shield reduction separate; no recursive application or global order."
+          },
+          {
+            "item_id": "item:sterak-s-gage",
+            "slots": [
+              "P",
+              "Q",
+              "W",
+              "E"
+            ],
+            "fields": [
+              "effect.bonus_ad_base_ad_fraction",
+              "effect.threshold_fraction",
+              "effect.shield_bonus_hp_fraction",
+              "effect.cooldown_s",
+              "effect.empowerment_numeric_details"
+            ],
+            "rule": "Base-AD conversion supplies bonus AD conditionally; W guard, damage threshold and shield order unresolved; reject obsolete extra Fury tenacity."
+          },
+          {
+            "item_id": "item:frozen-heart",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.enemy_champion_radius",
+              "effect.attack_speed_reduction_fraction"
+            ],
+            "rule": "Opponent AS reduction is not movement slow; R slow immunity does not establish immunity to cripple."
+          },
+          {
+            "item_id": "item:randuin-s-omen",
+            "slots": [
+              "P",
+              "Q",
+              "R"
+            ],
+            "fields": [
+              "effect.physical_critical_strike_damage_reduction_fraction",
+              "effect.move_speed_per_stack_fraction",
+              "effect.slow_resistance_per_stack_fraction",
+              "effect.max_stacks"
+            ],
+            "rule": "Only eligible physical critical packets; no automatic mitigation of magic on-hit/E true; no Q special-crit eligibility inference."
+          },
+          {
+            "item_id": "item:thornmail",
+            "slots": [
+              "P",
+              "Q",
+              "W",
+              "E"
+            ],
+            "fields": [
+              "effect.retaliation_magic_flat",
+              "effect.retaliation_magic_bonus_armor_fraction",
+              "effect.retaliation_magic_bonus_hp_fraction",
+              "effect.grievous_wounds_trigger",
+              "effect.retaliation_proc_class_and_order"
+            ],
+            "rule": "Received attack retaliation separate from wounds; W heal can be affected by an eligible wound, not every Q mark or on-hit repeat is a retaliating attack."
+          },
+          {
+            "item_id": "item:ardent-censer",
+            "slots": [
+              "P",
+              "W",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.trigger",
+              "effect.recipients",
+              "effect.attack_speed_fraction",
+              "effect.attack_bonus_magic_flat",
+              "effect.multi_owner_stacking"
+            ],
+            "rule": "W self heal cannot trigger other-ally buff; Yi may receive ally-owned buff; distinct owners and recipients; no stacking assumption."
+          },
+          {
+            "item_id": "item:staff-of-flowing-water",
+            "slots": [
+              "Q",
+              "W",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.bonus_ability_haste",
+              "effect.bonus_ap",
+              "effect.self_eligibility_and_multi_owner_stacking"
+            ],
+            "rule": "Separate ally-provided AP into W and haste into eligible cooldowns; no W self trigger or multi-owner stacking assumption."
+          },
+          {
+            "item_id": "item:echoes-of-helia",
+            "slots": [
+              "P",
+              "Q",
+              "W",
+              "E"
+            ],
+            "fields": [
+              "effect.store_fraction_of_pre_mitigation_damage_to_enemy_champions",
+              "effect.soul_shard_cap_range",
+              "effect.trigger",
+              "effect.self_eligibility_and_exact_level_curve"
+            ],
+            "rule": "Separate owner pre-mitigation storage and ally heal/shield consume; W self-heal not sufficient; exact level curve and ordering open."
+          },
+          {
+            "item_id": "item:harmonic-echo",
+            "slots": [
+              "W"
+            ],
+            "fields": [
+              "effect.radius",
+              "effect.heal_fraction",
+              "effect.shield_fraction",
+              "effect.fallback",
+              "effect.recursion_and_self_eligibility"
+            ],
+            "rule": "Secondary recipient versus original fallback; no recursive heal or self-trigger inference."
+          },
+          {
+            "item_id": "item:runaan-s-hurricane",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "R"
+            ],
+            "fields": [
+              "effect.bolt_ad_fraction",
+              "effect.bolt_on_hit_eligible",
+              "effect.bolt_crit_eligible",
+              "effect.purchase_restriction"
+            ],
+            "rule": "Secondary bolt is separate recipient delivery, not ordinary attack count. Melee purchase eligibility unresolved."
+          },
+          {
+            "item_id": "item:void-staff",
+            "slots": [
+              "P",
+              "Q",
+              "E",
+              "W"
+            ],
+            "fields": [
+              "effect.visible_passive_text",
+              "effect.absence_not_inferred"
+            ],
+            "rule": "Owner confirms stat-only; magic penetration may affect separate magic item packets, AP affects W; no invented passive, no magic penetration on P/Q physical or E true."
+          }
+        ],
+        "policy": "Current owner visible field takes precedence for compatible scope. Prior Yi case text is historical, not a preferred coefficient. Derive the join in place from existing field audit; retain exact field pointers, positive pool membership, candidate roles, historical case pointers and unresolved source limits. Never imply all slots trigger an item or runtime consumption.",
+        "metrics": {
+          "owner_item_fields": 1525,
+          "owner_effect_fields": 898,
+          "owner_pool_routes": 574,
+          "unique_family_refs": 225,
+          "repeat_exceptions": 12,
+          "partial_order_chains": 10,
+          "conditional_edges": 29,
+          "targeted_case_count": 25,
+          "source_limit_fields": 38,
+          "not_fully_answered": 32,
+          "exact_current_admissions": 0,
+          "actual_results": 0
+        },
+        "native_ci": "pending",
+        "external_empirical_deferred": true,
+        "runtime_activation_allowed": false,
+        "release_admitted": false
+      }
     }
   }
 }

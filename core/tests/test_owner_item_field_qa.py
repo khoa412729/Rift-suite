@@ -318,3 +318,34 @@ class OwnerItemFieldQATests(unittest.TestCase):
         self.assertEqual(rows["item:abyssal-mask","effect.damage_source_scope"]["state"],"reference_addressed")
         self.assertEqual(rows["item:duskblade-of-draktharr","effect.range_scaling_basis"]["state"],"community_reference_addressed")
         self.assertFalse(review["runtime_activation_allowed"] or review["release_admitted"])
+
+
+class MasterYiOwnerEquipmentConsolidationTests(unittest.TestCase):
+    def test_full_source_join(self):
+        from tools.owner_item_field_qa import master_yi_overlay
+        from tools.check_research_batch import load
+        source = current()
+        active = load("management/backlog.json")["active_development"]
+        champion = load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json")
+        result = master_yi_overlay(source, active, champion)
+        rows = {r["item_id"]: r for r in result["rows"]}
+        self.assertEqual(len(rows), 177)
+        self.assertEqual(sum(r["historical_catalog_member"] for r in rows.values()), 175)
+        self.assertEqual({i for i,r in rows.items() if not r["historical_catalog_member"]},
+                         {"item:fimbulwinter", "item:mejai-s-soulstealer"})
+        expected = {(r["folder"], r["entity_id"], r["pointer"]) for r in source["rows"]}
+        actual = [(r["folder"], i, r["pointer"]) for i,x in rows.items() for r in x["owner_field_rows"]]
+        self.assertEqual(len(actual), 1525)
+        self.assertEqual(set(actual), expected)
+        self.assertEqual(result["source_limit_count"], 38)
+        self.assertEqual(len(result["internal_pair_refs"]), 10)
+        self.assertEqual(sum(x["targeted_case"] is not None for x in rows.values()), 25)
+        self.assertEqual(result["skill_fields"]["Q"]["base_physical_damage_by_rank"], [20,60,100,140])
+        self.assertEqual(result["skill_fields"]["E"]["bonus_ad_ratio"], .25)
+        self.assertEqual(result["skill_fields"]["R"]["bonus_attack_speed_by_rank"], [.3,.6,.9])
+        self.assertTrue(all(not x["current_admission"] and x["actual_result"] is None for x in rows.values()))
+        self.assertTrue(all(not r["current_admission"] and r["actual_result"] is None for x in rows.values() for r in x["owner_field_rows"]))
+        self.assertTrue(all(not r["candidate_group_ids"] for r in rows["item:void-staff"]["owner_field_rows"] if r["semantic_role"] == "observation_metadata"))
+        self.assertFalse(result["runtime_activation_allowed"] or result["release_admitted"])
+        self.assertEqual(result["shared_item_qa"]["repeat_exceptions"],12)
+        self.assertEqual(result["shared_item_qa"]["partial_order_chains"],10)

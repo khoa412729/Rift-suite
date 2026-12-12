@@ -890,17 +890,81 @@ def current():
     result["duplicate_field_review"] = cross_receipt_duplicate_review(result["rows"])
     return result
 
+
+def master_yi_overlay(result, active, champion):
+    """Read-only Yi reference join; never an executable combat or purchase model."""
+    old = active["master_yi_item_role_depth"]
+    prior = {r["item_id"]: r for r in old["identity_routes"] + old["noncatalog_candidates"]}
+    catalog = {r["entity_id"]: r for r in result["catalog"]}
+    if len(prior) != len(old["identity_routes"]) + len(old["noncatalog_candidates"]) or set(prior) != set(catalog):
+        raise ValueError("Yi/item identity scope mismatch")
+    receipt = active["master_yi_total_documentary_acceptance"]["owner_equipment_consolidation"]
+    limits = active["client_tooltip_intake"]["unified_item_qa"]["source_limit_followup"]["rows"]
+    limit_index = {(r["folder"], r["entity_id"], r["pointer"]): r for r in limits}
+    cases = {r["item_id"]: r for r in receipt["targeted_cases"]}
+    groups = {r["id"]: r for r in old["groups"]}
+    stat_groups = {"ad": "ad", "ap": "ap", "as": "attack_frequency", "crit": "critical",
+        "haste": "cooldown", "hp": "health_defense", "armor": "health_defense", "mr": "health_defense",
+        "mana": "mana", "manaRegen": "mana", "lifesteal": "healing", "healShield": "healing",
+        "ms": "mobility_cc", "msPct": "mobility_cc", "tenacity": "mobility_cc",
+        "armorPenPct": "physical_offense", "flatArmorPen": "physical_offense",
+        "magicPenPct": "magic_item_damage", "flatMagicPen": "magic_item_damage"}
+    fields = defaultdict(list)
+    seen = set()
+    for row in result["rows"]:
+        entity = row["entity_id"]
+        key = (row["folder"], entity, row["pointer"])
+        if key in seen or entity not in catalog:
+            raise ValueError("duplicate or unknown Yi field pointer")
+        seen.add(key)
+        mapped = (row.get("static_stat_route") or {}).get("inherited_stat_key")
+        pools = set(row["pool_refs"])
+        refs = {g["id"] for g in groups.values() if pools.intersection(g["pools"])}
+        if mapped in stat_groups:
+            refs.add(stat_groups[mapped])
+        if row["semantic_role"] in ("observation_metadata", "acquisition_price", "acquisition_or_transformation"):
+            refs = set()
+        fields[entity].append(dict(folder=row["folder"], pointer=row["pointer"],
+            semantic_role=row["semantic_role"], candidate_group_ids=sorted(refs),
+            owner_pool_refs=row["pool_refs"], static_trace_refs=row["exact_trace_refs"],
+            isolated_formula_refs=row.get("isolated_formula_refs", row.get("first_executed_formula_refs", [])),
+            source_limit=limit_index[key]["state"] if key in limit_index else None,
+            current_admission=False, actual_result=None))
+    rows = []
+    for entity, entry in sorted(catalog.items()):
+        case = cases.get(entity)
+        if case and not all((3, entity, pointer) in seen for pointer in case["fields"]):
+            raise ValueError("missing targeted Yi case field: " + entity)
+        prior_groups = set(prior[entity].get("groups", []))
+        owner_groups = {g for row in fields[entity] for g in row["candidate_group_ids"]}
+        rows.append(dict(item_id=entity, historical_catalog_member=entry["historical_catalog_member"],
+            historical_group_ids=sorted(prior_groups), owner_field_group_ids=sorted(owner_groups),
+            owner_field_rows=fields[entity], targeted_case=case,
+            owner_pool_refs=entry["owner_pool_refs"], direct_rule_refs=entry["direct_rule_refs"],
+            current_admission=False, actual_result=None))
+    skill_fields = {r["slot"]: r["fields"] for r in champion["observations"]}
+    if set(skill_fields) != set("PQWER"):
+        raise ValueError("Yi skill receipt missing slot")
+    return dict(scope=receipt["scope"], rows=rows, skill_fields=skill_fields,
+        group_definitions=old["groups"], internal_pair_refs=[r["pair"] for r in active["master_yi_documentary_pairs_item_start"]["pairs"]],
+        source_limit_count=len(limits), shared_item_qa=active["client_tooltip_intake"]["unified_item_qa"]["acceptance"]["counts"],
+        current_admission=False, actual_result=None, runtime_activation_allowed=False, release_admitted=False)
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     choice = p.add_mutually_exclusive_group(required=True)
     choice.add_argument("--summary-only",action="store_true")
     choice.add_argument("--entity")
+    choice.add_argument("--master-yi",action="store_true")
     p.add_argument("--field")
     a = p.parse_args()
-    if a.summary_only and a.field:
+    if (a.summary_only or a.master_yi) and a.field:
         p.error("--field requires --entity")
     result = current()
-    if a.summary_only:
+    if a.master_yi:
+        result = master_yi_overlay(result, load("management/backlog.json")["active_development"],
+            load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json"))
+    elif a.summary_only:
         result = summarize(result)
     else:
         result["rows"] = [r for r in result["rows"] if r["entity_id"] == a.entity and (a.field is None or r["pointer"] == a.field)]
