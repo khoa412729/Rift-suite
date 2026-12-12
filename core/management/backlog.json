@@ -2521,7 +2521,7 @@
       },
       "unified_item_qa": {
         "baseline": "1383451b6710106ca2177aaa02dbd21633436f51",
-        "state": "bounded_item_documentary_qa_and_source_review_candidate",
+        "state": "bounded_item_documentary_scope_finalized",
         "scope": "All three owner receipts as one 177-identity documentary catalog; not shop legality.",
         "helper": "tools/owner_item_field_qa.py#unified_catalog",
         "duplicate_review": "tools/owner_item_field_qa.py#cross_receipt_duplicate_review",
@@ -2576,8 +2576,9 @@
           "receipt_local_fields": 1525
         },
         "remaining": [
-          "38 source-limit fields and two original capture metadata fields remain; no unlinked fields. Preserve unknown purchase legality, stacking and timing.",
-          "Verify candidate exact-SHA native CI; no gameplay or runtime admission."
+          "32 exact documentary questions remain incompletely answered (13 partial, 8 discovery-only, 10 source-limited, 1 source conflict); 6 reference-addressed without current/gameplay admission. All 38 original source-limit fields remain in the original capture coverage classification; two original Void Staff metadata fields are not gameplay gaps. Zero untriaged/unlinked fields.",
+          "Reopen only on materially new compatible evidence or regression. External empirical work remains deferred.",
+          "Suite strategy QA at reviewed SHA still pending at finalization read; do not infer full Suite CI acceptance."
         ],
         "runtime_activation_allowed": false,
         "release_admitted": false,
@@ -2607,7 +2608,7 @@
           "date": "2026-12-12",
           "baseline": "a949974213e80a0d5d98fb99dfabbfc2717cec2c",
           "scope": "Exact 38 residual source limits, standard Wild Rift only; original receipt read coverage remains unchanged. New publisher reference annotations do not assert exact target continuity or gameplay. No new formula/runtime admission.",
-          "state": "bounded_second_pass_review_complete_pending_native_ci",
+          "state": "bounded_source_review_finalized_with_limits",
           "rows": [
             {
               "folder": 3,
@@ -3977,8 +3978,109 @@
             "source_conflict_policy": "Owner capture precedence for visible compatible fields; preserve patch history. No silent conversion or current admission.",
             "next": "Reopen only on materially new compatible documentary evidence or authorized empirical evidence; proceed independent Core queue.",
             "runtime_activation_allowed": false,
-            "release_admitted": false
+            "release_admitted": false,
+            "native_verification": {
+              "tested_commit": "adf94387a49cd1a94148462847f5eee80a8d3fd0",
+              "core_tests_passed": 395,
+              "core_tests_total": 395,
+              "report_drift": false,
+              "workflow_runs": [
+                {
+                  "name": "Suite strategy QA",
+                  "run_id": 48937652270,
+                  "status": "in_progress",
+                  "conclusion": null
+                },
+                {
+                  "name": "Suite Yi Lab QA",
+                  "run_id": 48937652259,
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Suite core QA",
+                  "run_id": 48937652297,
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Suite laboratory QA",
+                  "run_id": 48937652255,
+                  "status": "completed",
+                  "conclusion": "success"
+                }
+              ],
+              "all_four_pass": false
+            }
           }
+        },
+        "acceptance": {
+          "date": "2026-12-12",
+          "owner_direction": "Finalize Items, Items 2 and Items 3 documentary scope.",
+          "state": "accepted_bounded_documentary_scope_with_retained_limits",
+          "tested_commit": "adf94387a49cd1a94148462847f5eee80a8d3fd0",
+          "scope": "Three owner item receipts; exact source field inventory, isolated reference/boundary and static trace, cross-item/rune/spell family references, repeat exceptions, partial-order chains, source review and duplicate cleanup. Not whole Core acceptance.",
+          "verification": {
+            "core_tests_passed": 395,
+            "core_tests_total": 395,
+            "report_drift": false,
+            "workflow_runs": [
+              {
+                "name": "Suite strategy QA",
+                "run_id": 48937652270,
+                "status": "in_progress",
+                "conclusion": null
+              },
+              {
+                "name": "Suite Yi Lab QA",
+                "run_id": 48937652259,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Suite core QA",
+                "run_id": 48937652297,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Suite laboratory QA",
+                "run_id": 48937652255,
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ],
+            "all_four_pass": false
+          },
+          "counts": {
+            "unique_item_identities": 177,
+            "receipt_local_fields": 1525,
+            "effect_fields": 898,
+            "read_or_static_trace": 858,
+            "source_limit_fields_reviewed": 38,
+            "publisher_reference_addressed": 5,
+            "community_reference_addressed": 1,
+            "not_fully_answered": 32,
+            "original_metadata_fields": 2,
+            "untriaged": 0,
+            "unlinked": 0,
+            "pool_routes": 574,
+            "pool_field_refs": 675,
+            "unique_family_refs": 225,
+            "repeat_exceptions": 12,
+            "partial_order_chains": 10,
+            "conditional_edges": 29,
+            "numeric_duplicate_comparisons": 13,
+            "duplicate_pool_labels_removed": 2
+          },
+          "reopen_policy": "Exact new permitted compatible source, owner-supplied evidence or regression only; no routine empirical request or blocked-source retry.",
+          "current_admission": false,
+          "gameplay_verified": false,
+          "runtime_activation_allowed": false,
+          "release_admitted": false,
+          "whole_core_accepted": false,
+          "lab_strategy_freeze_preserved": true,
+          "protected_inputs_unchanged": true
         }
       }
     },
