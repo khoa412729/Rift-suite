@@ -7064,4 +7064,35 @@
       ]
     }
   }
+,
+  "supplemental_item_capture_qa": {
+    "as_of": "2026-12-12",
+    "folder": "Items",
+    "file_id": "1X-6W31fluR2g7gvysGXqL_Cz-nrSfBm6",
+    "name": "Screenshot_2026-12-10-22-16-48-232_com.riotgames.league.wildriftvn.jpg",
+    "bytes": 1188623,
+    "sha256": "036a0f11baec3552075db97896da4b0810541b76ffe1f08fbec0a313533342",
+    "entity_id": "item:blade-of-the-ruined-king",
+    "status": "visually_reviewed_equal_to_existing_direct_attachment",
+    "source_locator": "Highlighted 3100 gold item and right tooltip, title clipped; icon, stats and two effect clauses match direct attachment and Items 3.",
+    "facts_ref": "/direct_owner_attachments/0/facts",
+    "checked_field_keys": [
+      "price",
+      "stats.attack_damage",
+      "stats.attack_speed_bonus",
+      "stats.lifesteal",
+      "effect.target_current_health_ratio_melee",
+      "effect.target_current_health_ratio_ranged",
+      "effect.on_hit_minimum",
+      "effect.on_hit_monster_cap",
+      "effect.trigger_hits",
+      "effect.slow",
+      "effect.duration",
+      "effect.cooldown"
+    ],
+    "items3_receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json",
+    "scope": "Supplementary same-source corroboration; no independent source count, no new factual value, no added projection row. Historical 165-file intake and derived inventory retain original denominator.",
+    "current_admission": false,
+    "gameplay_verified": false
+  }
 }

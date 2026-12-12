@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+from decimal import Decimal
 from collections import defaultdict
 from tools.check_research_batch import load
 from tools.item_rift_scope import current_receipt
@@ -205,11 +206,15 @@ def evaluate_owner_items3_reference(projection, entity, **inputs):
                   "secondary_base_magic_each": first, "missing_secondary_slots": cap-count}
     elif entity == "item:the-collector":
         count, hp = number("previous_executions", integer=True), number("target_remaining_ratio", ratio=True)
-        threshold = arithmetic("offset_linear", [parameter("threshold_per_execute_fraction"),
-                                                  parameter("initial_execute_max_hp_fraction")], [count])
+        growth = parameter("threshold_per_execute_fraction")
+        initial = parameter("initial_execute_max_hp_fraction")
+        # Decimal tooltip ratios have exact strict boundaries (e.g. 0.05 + 10 * 0.001).
+        # Do not use a tolerance that also rejects legitimately lower health.
+        threshold = Decimal(str(initial)) + count * Decimal(str(growth))
         if threshold > 1:
             raise ValueError("threshold outside health ratio; actual cap not shown")
-        result = {"uncapped_documentary_threshold": threshold, "strictly_below_if_no_other_cap": hp < threshold,
+        result = {"uncapped_documentary_threshold": float(threshold),
+                  "strictly_below_if_no_other_cap": Decimal(str(hp)) < threshold,
                   "gold_per_eligible_execute": parameter("additional_gold")}
     elif entity == "item:dusk-and-dawn":
         ad, ap, hp = number("base_ad"), number("ap"), number("bonus_health")

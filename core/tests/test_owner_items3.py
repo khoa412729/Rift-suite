@@ -301,6 +301,14 @@ class OwnerItems3Tests(unittest.TestCase):
                             target_remaining_ratio=.06)["strictly_below_if_no_other_cap"])
         self.assertTrue(ev("the-collector", previous_executions=10,
                            target_remaining_ratio=.055)["strictly_below_if_no_other_cap"])
+        self.assertTrue(ev("the-collector", previous_executions=10,
+                           target_remaining_ratio=.05999999999999999)["strictly_below_if_no_other_cap"])
+        self.assertFalse(ev("the-collector", previous_executions=10,
+                            target_remaining_ratio=.06000000000000001)["strictly_below_if_no_other_cap"])
+        self.assertFalse(ev("the-collector", previous_executions=0,
+                            target_remaining_ratio=.05)["strictly_below_if_no_other_cap"])
+        with self.assertRaises(ValueError):
+            ev("the-collector", previous_executions=951, target_remaining_ratio=.9)
         d = ev("dusk-and-dawn", base_ad=100, ap=100, bonus_health=500)
         self.assertEqual((d["raw_magic"], d["raw_heal"]), (85, 25))
         self.assertIsNone(d["extra_on_hit_dispatch_count"])
@@ -317,3 +325,41 @@ class OwnerItems3Tests(unittest.TestCase):
                        {"target_current_health": 100, "ranged": False, "monster": False, "unknown": 1}):
             with self.assertRaises(ValueError):
                 ev("blade-of-the-ruined-king", **inputs)
+
+
+    def test_three_folder_identity_union_and_supplemental_bork_capture(self):
+        from tools.item_rift_scope import owner_items2_documentary
+        first = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        second = load("evidence/owner_client_tooltip_intake_2026-12-11_items2.json")
+        f = next(x for x in first["folders"] if x["name"] == "Items")
+        extra = first["supplemental_item_capture_qa"]
+        ids = [{x["id"] for x in f["files"]} | {extra["file_id"]},
+               {x["id"] for x in second["files"]},
+               {x["id"] for x in self.intake["files"]}]
+        self.assertEqual([len(x) for x in ids], [23, 136, 220])
+        self.assertEqual(len(set.union(*ids)), 379)
+        self.assertNotIn(extra["file_id"], {x["id"] for x in f["files"]})
+        self.assertFalse(extra["current_admission"] or extra["gameplay_verified"])
+        self.assertEqual(extra["facts_ref"], "/direct_owner_attachments/0/facts")
+        direct = first["direct_owner_attachments"][0]
+        self.assertEqual(extra["entity_id"], direct["entity_id"])
+        self.assertEqual(set(extra["checked_field_keys"]), set(direct["facts"]))
+        a = {first["reconciliation"]["identity_aliases"][x["sample"]["entity_candidate"]]["entity_id"]
+             for x in f["files"]} | {x["entity_id"] for x in first["direct_owner_attachments"]}
+        b = {x["entity_id"] for x in owner_items2_documentary(second, self.records, self.receipt)["rows"]}
+        projection = owner_items3_documentary(self.intake, self.records, self.receipt)
+        c = {x["entity_id"] for x in projection["rows"]}
+        self.assertEqual(a & b, {"item:boots-of-speed"})
+        self.assertEqual(a & c, {"item:blade-of-the-ruined-king"})
+        self.assertFalse(b & c)
+        union = a | b | c
+        self.assertEqual(len(union), 177)
+        self.assertEqual(union - set(self.receipt["catalog_ids"]),
+                         {"item:mejai-s-soulstealer", "item:fimbulwinter"})
+        self.assertFalse(set(self.receipt["catalog_ids"]) - union)
+        row = item_row(projection, direct["entity_id"])
+        comparable = {f["field"]: f["value"] for f in row["fields"] if f["field"] in direct["facts"]}
+        self.assertEqual(len(comparable), 11)
+        self.assertEqual(comparable, {k: direct["facts"][k] for k in comparable})
+        self.assertEqual(direct["facts"]["effect.trigger_hits"], 3)
+        self.assertEqual(row["effect"]["slow_trigger"], "three basic attack or ability hits on enemy champion")
