@@ -2399,6 +2399,7 @@
           "verified_gameplay": 0
         },
         "remaining": [
+          "66 isolated reference cases; remaining 29 identities require explicit review of endpoint, state, qualitative or unresolved applicability; do not equate formula presence with full field utilization.",
           "Source-limited event order, gameplay eligibility and actual model consumption remain distinct from isolated reference arithmetic.",
           "Family overlays reuse existing rule identities; no global precedence selected.",
           "Candidate CI pending; no empirical testing."
@@ -2448,7 +2449,31 @@
             "item:staff-of-flowing-water",
             "item:sunfire-aegis",
             "item:unending-despair",
-            "item:heartsteel"
+            "item:heartsteel",
+            "item:manamune",
+            "item:archangel-s-staff",
+            "item:winter-s-approach",
+            "item:sterak-s-gage",
+            "item:guardian-angel",
+            "item:nashor-s-tooth",
+            "item:wit-s-end",
+            "item:phantom-dancer",
+            "item:rapid-firecannon",
+            "item:runaan-s-hurricane",
+            "item:lich-bane",
+            "item:liandry-s-torment",
+            "item:rabadon-s-deathcap",
+            "item:thornmail",
+            "item:iceborn-gauntlet",
+            "item:stormsurge",
+            "item:knight-s-vow",
+            "item:riftmaker",
+            "item:immortal-shieldbow",
+            "item:maw-of-malmortius",
+            "item:bloodthirster",
+            "item:abyssal-mask",
+            "item:hullbreaker",
+            "item:radiant-virtue"
           ],
           "helper": "tools/owner_items3.py#evaluate_owner_items3_reference",
           "state": "reference_only_candidate",
@@ -2459,12 +2484,12 @@
           "probe_policy": "Synthetic input fixtures in existing conditional rules; derive exact parameter reads per class variant, no persisted coefficient or field duplication."
         },
         "prior_native_ci": {
-          "commit": "4e2e8dc0cf268075746bc4949557346cfd0c9a17",
+          "commit": "8a6326b432730423eb915172bbbe97ec11997d48",
           "verified_at_readback": true,
-          "core": 48923351549,
-          "yi_lab": 48923351539,
-          "laboratory": 48923351551,
-          "strategy": 48923351545
+          "core": 48927895505,
+          "yi_lab": 48927895527,
+          "laboratory": 48927895553,
+          "strategy": 48927895517
         }
       }
     },

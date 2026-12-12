@@ -531,6 +531,127 @@ def evaluate_owner_items3_reference(projection, entity, **inputs):
                   "permanent_hp_gain_if_selected_damage_basis_correct": damage*parameter("permanent_max_hp_gain_fraction_of_damage_dealt"),
                   "charge_radius": parameter("enemy_champion_charge_radius"), "charge_time_s": parameter("charge_time_s"),
                   "per_target_cooldown_s": parameter("per_target_cooldown_s"), "actual_damage_basis": None}
+    elif entity in ("item:manamune", "item:archangel-s-staff", "item:winter-s-approach"):
+        mana, spent = number("max_mana"), number("eligible_mana_spent")
+        output, coefficient = {
+            "item:manamune": ("bonus_ad", "bonus_ad_max_mana_fraction"),
+            "item:archangel-s-staff": ("bonus_ap", "bonus_ap_max_mana_fraction"),
+            "item:winter-s-approach": ("bonus_health", "bonus_hp_max_mana_fraction"),
+        }[entity]
+        result = {output: mana*parameter(coefficient),
+                  "mana_refund_if_eligible": spent*parameter("mana_spent_refund_fraction"),
+                  "charge_cap": parameter("charge_cap"), "max_triggers": parameter("max_triggers"),
+                  "window_s": parameter("window_s"),
+                  "mana_per_eligible_trigger": parameter("mana_per_spend" if entity == "item:archangel-s-staff" else "mana_per_trigger"),
+                  "actual_charge_clock_and_transform_order": None}
+    elif entity == "item:sterak-s-gage":
+        ad, hp = number("base_ad"), number("bonus_health")
+        result = {"bonus_ad": ad*parameter("bonus_ad_base_ad_fraction"),
+                  "raw_shield_if_eligible": hp*parameter("shield_bonus_hp_fraction"),
+                  "threshold_fraction": parameter("threshold_fraction"), "shield_decay_s": parameter("shield_decay_s"),
+                  "cooldown_s": parameter("cooldown_s"), "empowerment_duration_s": parameter("size_and_empowerment_duration_s"),
+                  "lifeline_arbitration_and_decay_curve": None}
+    elif entity == "item:guardian-angel":
+        result = {"raw_health_restored_if_eligible": number("base_health")*parameter("restore_base_health_fraction"),
+                  "raw_mana_restored_if_eligible": number("max_mana")*parameter("restore_max_mana_fraction"),
+                  "stasis_s": parameter("stasis_s"), "cooldown_s": parameter("cooldown_s"),
+                  "lethal_event_order": None}
+    elif entity in ("item:nashor-s-tooth", "item:wit-s-end"):
+        raw = parameter("attack_on_hit_magic_flat")
+        if entity == "item:nashor-s-tooth":
+            raw += number("ap")*parameter("attack_on_hit_ap_fraction")
+        result = {"raw_magic_per_eligible_on_hit": raw, "actual_delivery_count": None}
+    elif entity == "item:phantom-dancer":
+        stacks = min(number("accepted_stacks", integer=True), parameter("max_stacks"))
+        result = {"bonus_attack_speed_fraction": stacks*parameter("attack_speed_per_stack_fraction"),
+                  "bonus_move_speed_fraction": stacks*parameter("move_speed_per_stack_fraction"),
+                  "duration_s": parameter("duration_s"), "refresh_and_credit_order": None}
+    elif entity == "item:rapid-firecannon":
+        result = {"isolated_range_bonus": min(parameter("range_bonus_cap"),
+                  number("attack_range_at_caller_selected_stage")*parameter("energized_range_bonus_fraction")),
+                  "raw_magic_if_eligible": parameter("energized_bonus_magic"), "energized_dispatch_order": None}
+    elif entity == "item:runaan-s-hurricane":
+        ad, targets = number("ad_at_caller_selected_stage"), number("accepted_secondary_targets", integer=True)
+        if targets > parameter("additional_nearby_enemy_targets"):
+            raise ValueError("caller target count exceeds displayed maximum")
+        bolt = ad*parameter("bolt_ad_fraction")
+        result = {"raw_bolt_per_target_before_type_resolution": bolt,
+                  "raw_bolt_total_before_type_resolution": targets*bolt,
+                  "tooltip_crit_eligible": source_value("bolt_crit_eligible"),
+                  "tooltip_on_hit_eligible": source_value("bolt_on_hit_eligible"),
+                  "actual_crit_on_hit_delivery_and_legality": None}
+    elif entity == "item:lich-bane":
+        result = {"raw_magic_nonstructure_spellblade": number("base_ad")*parameter("bonus_magic_base_ad_fraction") +
+                  number("ap")*parameter("bonus_magic_ap_fraction"), "window_s": parameter("window_s"),
+                  "cooldown_s": parameter("cooldown_s"), "structure_damage_and_spellblade_selection": None}
+    elif entity == "item:liandry-s-torment":
+        hp, seconds = number("target_max_health"), number("accepted_champion_combat_seconds")
+        result = {"raw_magic_per_second": hp*parameter("burn_magic_target_max_hp_per_second_fraction"),
+                  "burn_duration_s": parameter("burn_duration_s"),
+                  "nominal_damage_bonus_if_linear_time_basis": min(parameter("damage_increase_cap_fraction"),
+                  seconds*parameter("damage_increase_per_second_in_champion_combat_fraction")),
+                  "displayed_cap_reached_s": parameter("cap_reached_s"), "actual_tick_and_amplification_order": None}
+    elif entity == "item:rabadon-s-deathcap":
+        result = {"isolated_ap_after_amplification": number("ap_at_caller_selected_stage")*(1+parameter("ap_amplification_fraction")),
+                  "actual_ap_composition": None}
+    elif entity == "item:thornmail":
+        result = {"raw_retaliation_magic": parameter("retaliation_magic_flat") +
+                  number("bonus_armor")*parameter("retaliation_magic_bonus_armor_fraction") +
+                  number("bonus_health")*parameter("retaliation_magic_bonus_hp_fraction"),
+                  "wound_fraction": parameter("grievous_wounds_fraction"),
+                  "wound_duration_s": parameter("grievous_wounds_duration_s"), "actual_wound_and_retaliation_order": None}
+    elif entity == "item:iceborn-gauntlet":
+        result = {"raw_physical_nonstructure_spellblade": number("base_ad")*parameter("aoe_physical_base_ad_fraction") +
+                  number("bonus_armor")*parameter("aoe_physical_bonus_armor_fraction"),
+                  "window_s": parameter("window_s"), "cooldown_s": parameter("cooldown_s"),
+                  "zone_duration_s": parameter("frost_zone_duration_s"), "slow_fraction": parameter("slow_fraction"),
+                  "actual_spellblade_selection_and_zone_geometry": None}
+    elif entity == "item:stormsurge":
+        result = {"raw_delayed_magic_if_eligible": parameter("delayed_magic_damage_flat") +
+                  number("ap")*parameter("delayed_magic_damage_ap_fraction"),
+                  "nominal_damage_threshold": number("target_max_health")*parameter("target_max_hp_threshold_fraction"),
+                  "damage_window_s": parameter("damage_window_s"), "delay_s": parameter("delay_s"),
+                  "cooldown_s": parameter("cooldown_s"), "early_death_gold": parameter("early_death_gold"),
+                  "move_speed_fraction": parameter("move_speed_bonus_fraction"), "move_speed_duration_s": parameter("move_speed_duration_s"),
+                  "actual_credit_and_early_death_order": None}
+    elif entity == "item:knight-s-vow":
+        result = {"nominal_redirect_if_eligible": number("eligible_ally_damage_at_caller_selected_stage")*parameter("redirect_ally_damage_fraction"),
+                  "raw_heal_if_eligible": number("eligible_ally_damage_to_champions")*parameter("heal_from_ally_damage_to_champions_fraction"),
+                  "actual_redirect_basis_and_order": None}
+    elif entity == "item:riftmaker":
+        seconds, hp, ranged = number("accepted_champion_combat_seconds"), number("bonus_health"), flag("ranged")
+        result = {"isolated_damage_bonus_fraction": min(parameter("damage_increase_cap_fraction"),
+                  seconds*parameter("damage_increase_per_second_in_enemy_champion_combat_fraction")),
+                  "bonus_ap": hp*parameter("bonus_ap_bonus_hp_fraction"),
+                  "omnivamp_fraction_if_max_eligible": parameter("omnivamp_at_max_ranged_fraction" if ranged else "omnivamp_at_max_melee_fraction"),
+                  "actual_clock_and_amplification_order": None}
+    elif entity == "item:immortal-shieldbow":
+        ranged = flag("ranged")
+        result = {"raw_shield_endpoint_range": endpoints("shield_ranged_range" if ranged else "shield_melee_range"),
+                  "threshold_fraction": parameter("threshold_fraction"), "duration_s": parameter("duration_s"),
+                  "cooldown_s": parameter("cooldown_s"), "lifeline_selection_and_level_curve": None}
+    elif entity == "item:maw-of-malmortius":
+        result = {"raw_magic_shield_endpoint_range": endpoints("magic_shield_range"),
+                  "threshold_fraction": parameter("threshold_fraction"), "duration_s": parameter("shield_duration_s"),
+                  "cooldown_s": parameter("cooldown_s"), "omnivamp_fraction": parameter("omnivamp_fraction"),
+                  "lifeline_selection_and_level_curve": None}
+    elif entity == "item:bloodthirster":
+        result = {"raw_shield_cap_endpoint_range": endpoints("shield_cap_range"), "actual_conversion_and_level_curve": None}
+    elif entity == "item:abyssal-mask":
+        result = {"isolated_magic_damage": number("eligible_magic_damage_at_caller_selected_stage")*(1+parameter("magic_damage_taken_increase_fraction")),
+                  "tooltip_amplification_stacks": source_value("amplification_stacks"),
+                  "radius": parameter("enemy_champion_radius"), "actual_amplification_source_and_order": None}
+    elif entity == "item:hullbreaker":
+        ad, hp, ranged, structure = number("base_ad"), number("health_at_caller_selected_basis"), flag("ranged"), flag("structure")
+        raw = ad*parameter("structure_base_ad_fraction" if structure else "bonus_physical_base_ad_fraction") + hp*parameter("structure_hp_fraction" if structure else "bonus_physical_hp_fraction")
+        result = {"raw_physical_if_eligible": raw*(parameter("ranged_damage_multiplier") if ranged else 1),
+                  "actual_health_bucket_and_counter_order": None}
+    elif entity == "item:radiant-virtue":
+        hp, ranged = number("max_health_at_caller_selected_stage"), flag("ranged")
+        result = {"raw_heal_per_second_if_eligible": hp*parameter("heal_per_second_owner_max_hp_fraction")*(parameter("ranged_owner_heal_multiplier") if ranged else 1),
+                  "nominal_max_hp_increase_fraction": parameter("max_hp_increase_fraction"),
+                  "duration_s": parameter("duration_s"), "radius": parameter("heal_radius"),
+                  "cooldown_s": parameter("cooldown_s"), "actual_hp_sampling_and_tick_order": None}
     else:
         raise ValueError("no isolated owner arithmetic reviewed for entity")
     if supplied:

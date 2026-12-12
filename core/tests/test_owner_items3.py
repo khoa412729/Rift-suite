@@ -462,8 +462,32 @@ class OwnerItems3Tests(unittest.TestCase):
             ("sunfire-aegis", "raw_magic_per_second_endpoint_range", [45.5, 45.5]),
             ("unending-despair", "raw_heal_if_eligible", 250),
             ("heartsteel", "raw_physical", 210),
+            ("manamune", "bonus_ad", 20),
+            ("archangel-s-staff", "bonus_ap", 10),
+            ("winter-s-approach", "bonus_health", 150),
+            ("sterak-s-gage", "raw_shield_if_eligible", 750),
+            ("guardian-angel", "raw_health_restored_if_eligible", 500),
+            ("nashor-s-tooth", "raw_magic_per_eligible_on_hit", 35),
+            ("wit-s-end", "raw_magic_per_eligible_on_hit", 40),
+            ("phantom-dancer", "bonus_attack_speed_fraction", 0.3),
+            ("rapid-firecannon", "isolated_range_bonus", 150),
+            ("runaan-s-hurricane", "raw_bolt_total_before_type_resolution", 110),
+            ("lich-bane", "raw_magic_nonstructure_spellblade", 125),
+            ("liandry-s-torment", "raw_magic_per_second", 40),
+            ("rabadon-s-deathcap", "isolated_ap_after_amplification", 130),
+            ("thornmail", "raw_retaliation_magic", 31),
+            ("iceborn-gauntlet", "raw_physical_nonstructure_spellblade", 125),
+            ("stormsurge", "raw_delayed_magic_if_eligible", 135),
+            ("knight-s-vow", "nominal_redirect_if_eligible", 120),
+            ("riftmaker", "isolated_damage_bonus_fraction", 0.08),
+            ("immortal-shieldbow", "raw_shield_endpoint_range", [380,700]),
+            ("maw-of-malmortius", "raw_magic_shield_endpoint_range", [220,530]),
+            ("bloodthirster", "raw_shield_cap_endpoint_range", [165,345]),
+            ("abyssal-mask", "isolated_magic_damage", 112),
+            ("hullbreaker", "raw_physical_if_eligible", 210),
+            ("radiant-virtue", "raw_heal_per_second_if_eligible", 50),
         ]
-        self.assertEqual(len(cases), 42)
+        self.assertEqual(len(cases), 66)
         self.assertEqual({"item:"+c[0] for c in cases},
                          {r["entity_id"] for r in self.intake["interaction_impact_qa"]["conditional_rules"]})
         for entity, key, expected in cases:

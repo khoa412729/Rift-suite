@@ -28495,6 +28495,330 @@
           "max_health": 2000,
           "caller_selected_damage_dealt": 100
         }
+      },
+      {
+        "entity_id": "item:manamune",
+        "source_pointer": "/observations/1",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Eligible mana conversion; charge/upgrade clock and refund ordering unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_mana": 1000,
+          "eligible_mana_spent": 100
+        }
+      },
+      {
+        "entity_id": "item:archangel-s-staff",
+        "source_pointer": "/observations/62",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Eligible mana conversion; charge/upgrade clock and refund ordering unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_mana": 1000,
+          "eligible_mana_spent": 100
+        }
+      },
+      {
+        "entity_id": "item:winter-s-approach",
+        "source_pointer": "/observations/75",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Eligible mana conversion; trigger count and upgrade ordering unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_mana": 1000,
+          "eligible_mana_spent": 100
+        }
+      },
+      {
+        "entity_id": "item:sterak-s-gage",
+        "source_pointer": "/observations/16",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Lifeline arbitration, shield decay curve and empowerment details unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "base_ad": 100,
+          "bonus_health": 1000
+        }
+      },
+      {
+        "entity_id": "item:guardian-angel",
+        "source_pointer": "/observations/14",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Lethal-event priority, stasis and revival interaction unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "base_health": 1000,
+          "max_mana": 800
+        }
+      },
+      {
+        "entity_id": "item:nashor-s-tooth",
+        "source_pointer": "/observations/34",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Extra delivery and eligibility unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ap": 100
+        }
+      },
+      {
+        "entity_id": "item:wit-s-end",
+        "source_pointer": "/observations/30",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Extra delivery and eligibility unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:phantom-dancer",
+        "source_pointer": "/observations/28",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Caller accepted stack count; refresh and per-event credit unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "accepted_stacks": 10
+        }
+      },
+      {
+        "entity_id": "item:rapid-firecannon",
+        "source_pointer": "/observations/26",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Energized charge, stacking and range sampling unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "attack_range_at_caller_selected_stage": 500
+        }
+      },
+      {
+        "entity_id": "item:runaan-s-hurricane",
+        "source_pointer": "/observations/27",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "No crit/on-hit dispatch, damage type or melee legality inferred.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ad_at_caller_selected_stage": 100,
+          "accepted_secondary_targets": 2
+        }
+      },
+      {
+        "entity_id": "item:lich-bane",
+        "source_pointer": "/observations/56",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Spellblade arbitration and structure modifier unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "base_ad": 100,
+          "ap": 100
+        }
+      },
+      {
+        "entity_id": "item:liandry-s-torment",
+        "source_pointer": "/observations/61",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "No tick cadence, refresh or damage amplification order selected.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "target_max_health": 2000,
+          "accepted_champion_combat_seconds": 5
+        }
+      },
+      {
+        "entity_id": "item:rabadon-s-deathcap",
+        "source_pointer": "/observations/68",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "AP bucket and composition order unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ap_at_caller_selected_stage": 100
+        }
+      },
+      {
+        "entity_id": "item:thornmail",
+        "source_pointer": "/observations/85",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Retaliation eligibility, wound stacking and damage order unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "bonus_armor": 100,
+          "bonus_health": 500
+        }
+      },
+      {
+        "entity_id": "item:iceborn-gauntlet",
+        "source_pointer": "/observations/89",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Spellblade selection, zone geometry and structure modifier unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "base_ad": 100,
+          "bonus_armor": 100
+        }
+      },
+      {
+        "entity_id": "item:stormsurge",
+        "source_pointer": "/observations/53",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Threshold-window credit, early death recipient and actual delay order unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "target_max_health": 2000,
+          "ap": 100
+        }
+      },
+      {
+        "entity_id": "item:knight-s-vow",
+        "source_pointer": "/observations/72",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Redirect basis, recipient mitigation, survival and ordering unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_ally_damage_at_caller_selected_stage": 1000,
+          "eligible_ally_damage_to_champions": 500
+        }
+      },
+      {
+        "entity_id": "item:riftmaker",
+        "source_pointer": "/observations/67",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Combat clock, amplification composition and actual omnivamp eligibility unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "accepted_champion_combat_seconds": 5,
+          "bonus_health": 500,
+          "ranged": false
+        }
+      },
+      {
+        "entity_id": "item:immortal-shieldbow",
+        "source_pointer": "/observations/39",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Lifeline arbitration and level interpolation unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "ranged": false
+        }
+      },
+      {
+        "entity_id": "item:maw-of-malmortius",
+        "source_pointer": "/observations/6",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Lifeline priority and level interpolation unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:bloodthirster",
+        "source_pointer": "/observations/15",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "No level curve, overheal conversion, expiry or shield stacking inferred.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {}
+      },
+      {
+        "entity_id": "item:abyssal-mask",
+        "source_pointer": "/observations/69",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Named nonstack; no source scope, global amp composition or mitigation order inferred.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "eligible_magic_damage_at_caller_selected_stage": 100
+        }
+      },
+      {
+        "entity_id": "item:hullbreaker",
+        "source_pointer": "/observations/12",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Caller selects health bucket; no fourth-attack credit, actual structure eligibility or curve inferred.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "base_ad": 100,
+          "health_at_caller_selected_basis": 1000,
+          "ranged": false,
+          "structure": false
+        }
+      },
+      {
+        "entity_id": "item:radiant-virtue",
+        "source_pointer": "/observations/77",
+        "event": "Explicitly eligible isolated reference; not actual dispatch.",
+        "owner_parameter_rule": "Read exact owner effect fields through evaluate_owner_items3_reference; no copied coefficients.",
+        "conditional_example": "Isolated reference probe only; expected arithmetic checked in regression.",
+        "residual": "Temporary HP sampling, tick order and actual recipients unresolved.",
+        "actual_result": null,
+        "current_admission": false,
+        "qa_probe_inputs": {
+          "max_health_at_caller_selected_stage": 2000,
+          "ranged": false
+        }
       }
     ],
     "metrics": {
@@ -28505,7 +28829,7 @@
         "item_spell_explicit_overlays": 18,
         "multi_explicit_mechanism_review": 8
       },
-      "conditional_rules": 42,
+      "conditional_rules": 66,
       "identities": 95,
       "effect_semantic_routes": 604
     },
