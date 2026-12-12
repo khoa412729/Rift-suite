@@ -439,3 +439,48 @@ class MasterYiOwnerEquipmentConsolidationTests(unittest.TestCase):
         self.assertEqual(sum(r["count"] for r in f["matched_transition_rows"]),81900)
         self.assertFalse(f["current_admission"] or result["runtime_activation_allowed"] or result["release_admitted"])
         self.assertIsNone(f["actual_result"])
+
+    def test_final_documentary_acceptance_and_aliases(self):
+        from tools.check_research_batch import load
+        from tools.owner_item_field_qa import master_yi_overlay
+        a = load("management/backlog.json")["active_development"]
+        champion = load("evidence/owner_client_tooltip_intake_2026-12-12_champions.json")
+        source = current()
+        result = master_yi_overlay(source, a, champion)
+        fields = {(x["folder"], r["item_id"], x["pointer"]):x
+                  for r in result["rows"] for x in r["owner_field_rows"]}
+        aliases = {k:(v["alias_of"]["folder"],k[1],v["alias_of"]["pointer"])
+                   for k,v in fields.items() if v["alias_of"] is not None}
+        expected = {(x["source_fields"][0][0],x["entity_id"],x["source_fields"][0][1]):
+                    (x["source_fields"][1][0],x["entity_id"],x["source_fields"][1][1])
+                    for x in source["duplicate_field_review"] if x["state"] == "agree"}
+        self.assertEqual(aliases,expected)
+        self.assertEqual(len(aliases),13)
+        self.assertFalse(set(aliases) & set(aliases.values()))
+        self.assertEqual(result["reference_field_inventory"],
+                         {"receipt_local_fields":1525,"agreeing_aliases":13,"independent_reference_routes":1512})
+        for k,v in aliases.items():
+            self.assertAlmostEqual(fields[k]["owner_value"],fields[v]["owner_value"])
+        self.assertNotIn("residual_rows",result["residual_and_cross_review"])
+        self.assertEqual(sum(r["residual_review"] is not None for r in result["rows"]),117)
+        self.assertEqual(result["map_metrics"],champion["map_elements_review"]["metrics"])
+        qa = result["final_documentary_acceptance"]
+        self.assertEqual(qa["state"],"bounded_documentary_scope_accepted_at_verified_baseline")
+        self.assertEqual(qa["verified_baseline"],"969dcc0118b8d14be8510585ad91ae5cabe079e5")
+        self.assertEqual(len(qa["verified_ci"]),4)
+        self.assertTrue(all(r["conclusion"]=="success" and r["head_sha"]==qa["verified_baseline"] for r in qa["verified_ci"]))
+        refs = (a["master_yi_ledger_integration"]["added_claim_ids"] +
+                a["master_yi_individual_depth"]["added_claim_ids"] +
+                [i for r in a["master_yi_individual_depth"]["questions"] for i in r["claim_ids"]] +
+                [i for r in a["master_yi_documentary_pairs_item_start"]["pairs"] for i in r["prior_refs"]] +
+                [i for k in ("master_yi_rune_documentary_review","master_yi_spell_documentary_review")
+                 for r in a[k]["rows"] for i in r["historical_rule_ids"]] +
+                champion["map_elements_review"]["yi_claim_ids"])
+        ledger = load("knowledge/research.json")["records"]
+        ids = {r["id"] for r in ledger}
+        self.assertEqual(len(ids),len(ledger))
+        self.assertEqual(len(refs),qa["host_qa"]["reference_occurrences"])
+        self.assertEqual(len(set(refs)),qa["host_qa"]["unique_referenced_claim_ids"])
+        self.assertTrue(set(refs)<=ids)
+        self.assertEqual(qa["metrics"]["not_fully_answered"],32)
+        self.assertFalse(qa["runtime_activation_allowed"] or qa["release_admitted"] or qa["inter_champion_expanded"])

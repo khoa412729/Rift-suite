@@ -21608,7 +21608,7 @@
       "owner_equipment_consolidation": {
         "date": "2026-12-12",
         "baseline": "dafc93fc8422f85cd77e666a91f6f3adeaf74ac8",
-        "state": "integrated_documentary_reference_candidate",
+        "state": "bounded_documentary_scope_accepted_at_verified_baseline",
         "scope": "Master Yi × all 177 owner item identities; standard 5v5 documentary reference, no shop legality, no other champion skills",
         "source_paths": [
           "evidence/owner_client_tooltip_intake_2026-12-12_champions.json",
@@ -22608,7 +22608,7 @@
           "exact_current_admissions": 0,
           "actual_results": 0
         },
-        "native_ci": "pending",
+        "native_ci": "verified_at_969dcc0",
         "external_empirical_deferred": true,
         "runtime_activation_allowed": false,
         "release_admitted": false,
@@ -22922,7 +22922,7 @@
           "remaining": "All 32 not fully answered equipment source questions plus named Yi event/class/order residuals retained; no empirical work or current legality assertion.",
           "runtime_activation_allowed": false,
           "release_admitted": false,
-          "native_ci": "pending"
+          "native_ci": "verified_at_2b13e81"
         },
         "residual_and_cross_review": {
           "date": "2026-12-12",
@@ -24408,7 +24408,99 @@
           "remaining": "Retain 32 incompletely answered item source questions and named Yi event/actor/timing/class limits; reopen on compatible evidence or regression. No other champion abilities.",
           "runtime_activation_allowed": false,
           "release_admitted": false,
-          "native_ci": "pending"
+          "native_ci": "verified_at_969dcc0"
+        },
+        "final_documentary_acceptance": {
+          "date": "2026-12-12",
+          "state": "bounded_documentary_scope_accepted_at_verified_baseline",
+          "verified_baseline": "969dcc0118b8d14be8510585ad91ae5cabe079e5",
+          "verified_ci": [
+            {
+              "name": "Suite core QA",
+              "id": 48940669982,
+              "head_sha": "969dcc0118b8d14be8510585ad91ae5cabe079e5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite Yi Lab QA",
+              "id": 48940669766,
+              "head_sha": "969dcc0118b8d14be8510585ad91ae5cabe079e5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite laboratory QA",
+              "id": 48940669734,
+              "head_sha": "969dcc0118b8d14be8510585ad91ae5cabe079e5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Suite strategy QA",
+              "id": 48940669720,
+              "head_sha": "969dcc0118b8d14be8510585ad91ae5cabe079e5",
+              "conclusion": "success"
+            }
+          ],
+          "verified_test_counts": {
+            "core": 398,
+            "yi_lab": 379,
+            "laboratory_smoke": 9
+          },
+          "scope": "Master Yi individual, internal pairs, owner equipment 177, rune 52, spell 9, map elements, documentary multi-component families; standard 5v5 reference with historical and scope-limited variants separated.",
+          "reference_paths": {
+            "historical_acceptance": "management/backlog.json#active_development.master_yi_total_documentary_acceptance",
+            "owner_skill_and_map": "evidence/owner_client_tooltip_intake_2026-12-12_champions.json",
+            "owner_equipment": "tools/owner_item_field_qa.py#master_yi_overlay",
+            "shared_item_limits": "management/backlog.json#active_development.client_tooltip_intake.unified_item_qa",
+            "owner_topology": "tools/owner_item_field_qa.py#master_yi_family_routing"
+          },
+          "host_qa": {
+            "ledger_unique": 3033,
+            "yi_entity_claims": 69,
+            "reference_occurrences": 249,
+            "unique_referenced_claim_ids": 187,
+            "missing_claim_refs": 0,
+            "acyclic_scenarios": 18,
+            "precedence_edges": 62
+          },
+          "metrics": {
+            "owner_item_identities": 177,
+            "owner_receipt_fields": 1525,
+            "numeric_agreeing_duplicate_pairs": 13,
+            "independent_reference_field_routes_after_aliasing": 1512,
+            "owner_effect_fields": 898,
+            "owner_pool_routes": 574,
+            "unique_family_refs": 225,
+            "individual_skill_slots": 5,
+            "visible_skill_fields": 38,
+            "individual_questions": 15,
+            "internal_pairs": 10,
+            "runes": 52,
+            "spells": 9,
+            "yi_families": 14,
+            "yi_scenarios": 18,
+            "shared_repeat_exceptions": 12,
+            "shared_partial_order_chains": 10,
+            "configuration_reviews": 7,
+            "targeted_cross_contexts": 8,
+            "nominal_historical_triples": 81900,
+            "nominal_owner_candidate_triples": 82836,
+            "map_element_groups": 41,
+            "map_families": 15,
+            "map_receipt_files": 108,
+            "map_visible_field_occurrences": 542,
+            "source_limit_fields": 38,
+            "not_fully_answered": 32,
+            "actual_results": 0,
+            "current_admissions": 0
+          },
+          "cleanup_policy": "Preserve all original receipt-local fields, provenance and historical evidence. Only the 13 explicitly agreeing numeric field pairs become alias routes to the later compatible receipt pointer for documentary navigation, never for current admission. No equality inferred from matching text or numeric coincidence. Deduplicate residual rows in detached projection, reference from identity rows; keep existing on-disk review history. Conflicts remain separate. No runtime coefficient changes.",
+          "remaining": "Retain original individual and map residuals, 32 incompletely answered equipment source questions, P/Q/E event eligibility, cooldown and damage/shield/health sample ordering, actor and target scope, purchase legality and patch continuity. Reopen only on materially new permitted compatible evidence or regression. No client testing required for bounded documentary acceptance.",
+          "next": "Proceed to next individual champion in existing Core roadmap; no champion × champion until roster phase accepted; Lab/Strategy freeze remains active. No new research claims or empirical admission.",
+          "external_empirical_deferred": true,
+          "runtime_activation_allowed": false,
+          "release_admitted": false,
+          "inter_champion_expanded": false,
+          "cleanup_candidate_ci": "pending"
         }
       }
     }

@@ -913,6 +913,28 @@ def master_yi_overlay(result, active, champion):
         "ms": "mobility_cc", "msPct": "mobility_cc", "tenacity": "mobility_cc",
         "armorPenPct": "physical_offense", "flatArmorPen": "physical_offense",
         "magicPenPct": "magic_item_damage", "flatMagicPen": "magic_item_damage"}
+    # Alias only the shared audit's explicit agreeing numeric pairs.
+    # Keep every receipt-local source row; do not collapse differing semantics.
+    aliases = {}
+    raw_index = {(r["folder"], r["entity_id"], r["pointer"]): r for r in result["rows"]}
+    for link in result["duplicate_field_review"]:
+        if link["state"] != "agree":
+            continue
+        entity = link["entity_id"]
+        (f1,p1),(f2,p2) = link["source_fields"]
+        left, right = (f1,entity,p1),(f2,entity,p2)
+        if left == right or left in aliases or right in aliases or left in aliases.values() or right in aliases.values():
+            raise ValueError("overlapping documentary aliases")
+        if left not in raw_index or right not in raw_index or f1 >= f2:
+            raise ValueError("stale documentary alias")
+        lv,rv = raw_index[left]["owner_value"],raw_index[right]["owner_value"]
+        if type(lv) not in (int,float) or type(rv) not in (int,float) or not math.isclose(lv,rv,rel_tol=0,abs_tol=1e-9):
+            raise ValueError("nonagreeing documentary alias")
+        aliases[left] = right
+    if len(limit_index) != len(limits) or not set(limit_index) <= set(raw_index):
+        raise ValueError("duplicate or stale source limit")
+    if len(cases) != len(receipt["targeted_cases"]):
+        raise ValueError("duplicate targeted Yi case")
     fields = defaultdict(list)
     seen = set()
     for row in result["rows"]:
@@ -929,7 +951,9 @@ def master_yi_overlay(result, active, champion):
         if row["semantic_role"] in ("observation_metadata", "acquisition_price", "acquisition_or_transformation"):
             refs = set()
         fields[entity].append(dict(folder=row["folder"], pointer=row["pointer"],
-            semantic_role=row["semantic_role"], owner_value=row["owner_value"], candidate_group_ids=sorted(refs),
+            semantic_role=row["semantic_role"], owner_value=row["owner_value"],
+            alias_of=dict(folder=aliases[key][0], pointer=aliases[key][2]) if key in aliases else None,
+            candidate_group_ids=sorted(refs),
             owner_pool_refs=row["pool_refs"], static_trace_refs=row["exact_trace_refs"],
             isolated_formula_refs=row.get("isolated_formula_refs", row.get("first_executed_formula_refs", [])),
             source_limit=limit_index[key]["state"] if key in limit_index else None,
@@ -954,7 +978,9 @@ def master_yi_overlay(result, active, champion):
         raise ValueError("Yi skill receipt missing slot")
     return dict(scope=receipt["scope"], rows=rows, skill_fields=skill_fields,
         group_definitions=old["groups"], internal_pair_refs=[r["pair"] for r in active["master_yi_documentary_pairs_item_start"]["pairs"]],
-        source_limit_count=len(limits), residual_and_cross_review=review, family_routing=master_yi_family_routing(rows, active) if review else None, mechanism_qa=receipt.get("qa_followup"), shared_item_qa=active["client_tooltip_intake"]["unified_item_qa"]["acceptance"]["counts"],
+        source_limit_count=len(limits), residual_and_cross_review={k:v for k,v in review.items() if k != "residual_rows"} if review else None,
+        reference_field_inventory=dict(receipt_local_fields=len(seen), agreeing_aliases=len(aliases), independent_reference_routes=len(seen)-len(aliases)),
+        final_documentary_acceptance=receipt.get("final_documentary_acceptance"), map_metrics=champion["map_elements_review"]["metrics"], family_routing=master_yi_family_routing(rows, active) if review else None, mechanism_qa=receipt.get("qa_followup"), shared_item_qa=active["client_tooltip_intake"]["unified_item_qa"]["acceptance"]["counts"],
         current_admission=False, actual_result=None, runtime_activation_allowed=False, release_admitted=False)
 
 
@@ -972,8 +998,8 @@ def master_yi_family_routing(rows, active):
     sf["spell:teleport"] = set(teleport["family_ids"])
     if not sf["spell:teleport"] <= {f["id"] for f in families}:
         raise ValueError("unknown Teleport family")
-    historical = {i: {f["id"] for f in families if i in f["item_ids"]}
-                  for i in item_ids if any(r["item_id"] == i and r["historical_catalog_member"] for r in rows)}
+    historical = {r["item_id"]: {f["id"] for f in families if r["item_id"] in f["item_ids"]}
+                  for r in rows if r["historical_catalog_member"]}
     owner = {r["item_id"]: {f["id"] for f in families
               if set(r["owner_field_group_ids"]).intersection(f["item_groups"])} for r in rows}
     def classify(i, r, s):

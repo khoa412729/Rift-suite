@@ -43,3 +43,7 @@ At `e95a4a5616a828b5324b563e1c39553f347e15ca` Yi Lab CI 48938536172 ran 379 test
 
 ## Yi residual equipment and cross-domain review — 2026-12-12
 Prior `2b13e81fbdf937f06ed0748c88d2c55899ab3bcf` all four native workflows passed. Reviewed the appended nested Yi documentary receipt only: 117 residual item dispositions, seven configuration reviews, eight cross-contexts, derived owner-field candidate topology. Existing 16 other adapter inputs and helper code unchanged. Update exact reviewed backlog blob only; no conditional coefficients, R2 pin, simulation/runtime or release changes. Native candidate QA pending.
+
+
+## Bounded Master Yi owner-equipment acceptance — 2026-12-12
+Verified `969dcc0118b8d14be8510585ad91ae5cabe079e5`: Core 398/398, Yi Lab 379/379, all four native workflows passed. Final receipt accepts documentary scope only at this verified baseline, with all source limits retained. Cleanup candidate normalizes explicit agreeing item field aliases and removes duplicated projection rows without copying/deleting evidence. Only nested backlog receipt changed among existing adapter inputs; update its exact reviewed blob. No historical coefficient, pin, UI, consumer simulation, release or gameplay admission changes. New cleanup native CI pending.
