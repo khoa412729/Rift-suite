@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import re
 from decimal import Decimal
 from collections import defaultdict
 from tools.check_research_batch import load
@@ -163,13 +164,38 @@ def evaluate_owner_items3_reference(projection, entity, **inputs):
         raise ValueError("explicit Items 3 conditional rule required")
     supplied = dict(inputs)
     used = {}
-    def parameter(field, group="effect"):
+    def source_value(field, group="effect"):
         pointer = group + "." + field
         matches = [f for f in row["fields"] if f["pointer"] == pointer]
-        if len(matches) != 1 or type(matches[0]["value"]) not in (int, float) or not math.isfinite(matches[0]["value"]):
-            raise ValueError("unique finite owner coefficient required: " + pointer)
+        if len(matches) != 1:
+            raise ValueError("unique owner field required: " + pointer)
         used[pointer] = matches[0]["value"]
         return used[pointer]
+    def parameter(field, group="effect"):
+        value = source_value(field, group)
+        if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+            raise ValueError("nonnegative finite owner coefficient required: " + field)
+        return value
+    def endpoints(field):
+        value = source_value(field)
+        if (not isinstance(value, list) or len(value) != 2
+                or any(type(v) not in (int, float) or not math.isfinite(v) or v < 0 for v in value)
+                or value[0] > value[1]):
+            raise ValueError("ordered owner endpoints required: " + field)
+        return value
+    def capped_affine(field, variable, amount):
+        # Parse only the exact restricted min(cap, base + gain*variable) grammar.
+        # No evaluation of arbitrary source text or inferred alternative coefficients.
+        raw = source_value(field)
+        n = r"(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)"
+        match = re.fullmatch(r"min\(\s*(" + n + r")\s*,\s*(" + n + r")\s*\+\s*("
+                             + n + r")\s*\*\s*" + re.escape(variable) + r"\s*\)", raw) if isinstance(raw, str) else None
+        if not match:
+            raise ValueError("unreviewed owner formula syntax: " + field)
+        cap, base, gain = map(Decimal, match.groups())
+        if not 0 <= base <= cap <= 1 or gain < 0:
+            raise ValueError("invalid owner reduction formula")
+        return float(min(cap, base + gain * Decimal(str(amount))))
     def number(name, integer=False, ratio=False):
         value = supplied.pop(name, None)
         if (type(value) not in (int, float) or not math.isfinite(value) or value < 0
@@ -253,6 +279,146 @@ def evaluate_owner_items3_reference(projection, entity, **inputs):
                   "debt_duration_s": parameter("debt_duration_s"),
                   "raw_heal_if_qualified_death": ad*parameter("heal_bonus_ad_fraction"),
                   "heal_duration_s": parameter("heal_duration_s"), "actual_tick_order": None}
+    elif entity == "item:statikk-shiv":
+        # Each target is classified by the caller. No selection or on-hit recursion.
+        champions = number("champion_targets", integer=True)
+        pve = number("minion_monster_targets", integer=True)
+        lo, hi = endpoints("lightning_targets_range")
+        if not 1 <= champions+pve <= hi:
+            raise ValueError("caller target count outside owner upper bound")
+        result = {"raw_magic_per_champion": parameter("magic_damage"),
+                  "raw_magic_per_minion_monster": parameter("magic_damage_minions_monsters"),
+                  "raw_lightning_magic_total": champions*parameter("magic_damage")+pve*parameter("magic_damage_minions_monsters"),
+                  "displayed_target_capacity_range": [lo, hi],
+                  "extra_charge_per_eligible_attack": parameter("basic_attack_extra_energize_stacks"),
+                  "actual_on_hit_count": None, "actual_target_capacity": None}
+    elif entity in ("item:serpent-s-fang", "item:oceanid-s-trident"):
+        if entity == "item:serpent-s-fang":
+            amount, ranged = number("bonus_ad"), flag("ranged")
+            ratio = capped_affine("ranged_reduction_fraction_formula" if ranged else
+                                  "melee_reduction_fraction_formula", "bonus_AD", amount)
+        else:
+            amount, aoe = number("ap"), flag("aoe")
+            ratio = capped_affine("aoe_shield_reduction_fraction_formula" if aoe else
+                                  "single_target_shield_reduction_fraction_formula", "AP", amount)
+        shield = number("eligible_shield_at_caller_selected_stage")
+        result = {"isolated_reduction_fraction": ratio, "shield_after_this_reduction_only": shield*(1-ratio),
+                  "duration_s": parameter("duration_s"), "combined_or_refresh_policy": None}
+    elif entity == "item:frozen-heart":
+        speed = number("attack_speed_at_caller_selected_stage")
+        result = {"isolated_attack_speed_after_reduction": speed*(1-parameter("attack_speed_reduction_fraction")),
+                  "radius": parameter("enemy_champion_radius"), "aura_arbitration": None}
+    elif entity == "item:warmog-s-armor":
+        raw, bonus_hp, max_hp = number("self_received_heal_or_shield"), number("bonus_health"), number("max_health")
+        elapsed = number("damage_free_seconds")
+        gate = bonus_hp >= parameter("bonus_hp_threshold") and elapsed >= parameter("damage_free_duration_s")
+        result = {"isolated_self_received_amount": raw*(1+parameter("self_heal_shield_increase_fraction")),
+                  "documentary_regen_gate_if_no_other_exception": gate,
+                  "raw_regen_per_second_if_eligible": max_hp*parameter("max_hp_heal_per_second_fraction") if gate else 0,
+                  "wound_and_amplifier_order": None}
+    elif entity == "item:randuin-s-omen":
+        damage = number("eligible_physical_crit_at_caller_selected_stage")
+        stacks = number("stacks", integer=True)
+        cap = parameter("max_stacks")
+        if stacks > cap:
+            raise ValueError("stack count exceeds owner tooltip")
+        result = {"isolated_physical_crit_damage": damage*(1-parameter("physical_critical_strike_damage_reduction_fraction")),
+                  "move_speed_bonus_from_stacks": stacks*parameter("move_speed_per_stack_fraction"),
+                  "slow_resistance_from_stacks": stacks*parameter("slow_resistance_per_stack_fraction"),
+                  "stack_refresh_order": None}
+    elif entity == "item:sundered-sky":
+        ad, missing = number("base_ad"), number("missing_health")
+        result = {"isolated_forced_crit_multiplier": parameter("critical_damage_multiplier"),
+                  "raw_heal": arithmetic("dot", [parameter("heal_base_ad_fraction"), parameter("heal_missing_hp_fraction")], [ad, missing]),
+                  "per_target_cooldown_s": parameter("per_target_cooldown_s"), "crit_modifier_arbitration": None}
+    elif entity in ("item:black-cleaver", "item:bloodletter-s-curse"):
+        n = number("accepted_applications", integer=True)
+        if entity == "item:black-cleaver":
+            ratio = arithmetic("capped_growth", [parameter("armor_reduction_per_stack_fraction"),
+                              parameter("max_armor_reduction_fraction")], [min(n, parameter("max_stacks"))])
+            result = {"isolated_armor_reduction_fraction": ratio}
+        else:
+            result = {"isolated_mr_reduction_fraction": arithmetic("capped_growth",
+                      [parameter("magic_resist_reduction_per_application_fraction"), parameter("maximum_reduction_fraction")], [n])}
+        result.update({"duration_s": parameter("duration_s"), "multi_owner_or_penetration_order": None})
+    elif entity == "item:muramana":
+        mana, ranged = number("max_mana"), flag("ranged")
+        result = {"bonus_ad": mana*parameter("bonus_ad_max_mana_fraction"),
+                  "raw_physical_per_accepted_attack_target": mana*parameter("attack_on_champion_physical_max_mana_fraction"),
+                  "raw_physical_per_accepted_ability_target": mana*parameter("ranged_ability_fraction" if ranged else
+                      "ability_damage_on_champion_physical_max_mana_fraction"),
+                  "dedup_rule": source_value("limit"), "actual_activation_count": None}
+    elif entity == "item:spear-of-shojin":
+        n = number("accepted_stacks", integer=True)
+        cap = parameter("max_stacks")
+        result = {"isolated_damage_bonus_fraction": arithmetic("capped_stacks",
+                      [parameter("champion_ability_and_passive_damage_bonus_per_stack_fraction"), cap], [n]),
+                  "duration_s": parameter("duration_s"), "per_ability_use_stack_cooldown_s": parameter("per_ability_use_stack_cooldown_s"),
+                  "basic_ability_haste": parameter("basic_ability_haste"), "other_amp_order": None}
+    elif entity == "item:trinity-force":
+        ad = number("base_ad")
+        ranged = flag("ranged")
+        result = {"raw_physical_nonstructure_spellblade": ad*parameter("spellblade_bonus_physical_base_ad_fraction"),
+                  "move_speed_flat_on_eligible_hit": parameter("attack_hit_move_speed_flat")*
+                  (parameter("ranged_move_speed_multiplier") if ranged else 1),
+                  "window_s": parameter("spellblade_window_s"), "cooldown_s": parameter("spellblade_cooldown_s"),
+                  "move_speed_duration_s": parameter("move_speed_duration_s"), "structure_damage": None,
+                  "spellblade_selection": None}
+    elif entity == "item:divine-sunderer":
+        hp, ranged = number("target_champion_max_health"), flag("ranged")
+        result = {"raw_physical_vs_champion": hp*parameter("bonus_physical_target_max_hp_ranged_fraction" if ranged else
+                      "bonus_physical_target_max_hp_melee_fraction"),
+                  "raw_heal_if_eligible_champion": hp*parameter("heal_target_max_hp_ranged_fraction" if ranged else
+                      "heal_target_max_hp_melee_fraction"),
+                  "window_s": parameter("window_s"), "cooldown_s": parameter("cooldown_s"),
+                  "floor_and_structure_damage": None, "spellblade_selection": None}
+    elif entity == "item:harmonic-echo":
+        amount, shield = number("eligible_amount_at_caller_selected_stage"), flag("shield")
+        result = {"raw_secondary_or_fallback_amount": amount*parameter("shield_fraction" if shield else "heal_fraction"),
+                  "radius": parameter("radius"), "recipient_rule": source_value("secondary_target"),
+                  "fallback_rule": source_value("fallback"), "actual_recipient": None, "recursive_trigger": None}
+    elif entity == "item:ardent-censer":
+        result = {"isolated_attack_speed_bonus": parameter("attack_speed_fraction"),
+                  "raw_bonus_magic_per_eligible_attack": parameter("attack_bonus_magic_flat"),
+                  "duration_s": parameter("duration_s"), "recipient_rule": source_value("recipients"),
+                  "multi_owner_arbitration": None}
+    elif entity == "item:infinity-edge":
+        damage = number("ordinary_crit_base_damage_at_caller_selected_stage")
+        result = {"ordinary_crit_raw_damage": damage*parameter("critical_damage_multiplier"),
+                  "baseline_ordinary_crit_raw_damage": damage*parameter("baseline_critical_damage_multiplier"),
+                  "forced_crit_arbitration": None}
+    elif entity == "item:kraken-slayer":
+        missing, ranged = number("target_missing_health_fraction", ratio=True), flag("ranged")
+        bounds = endpoints("bonus_physical_ranged_range" if ranged else "bonus_physical_melee_range")
+        factor = 1+missing*parameter("max_damage_increase_fraction")
+        result = {"raw_physical_endpoint_range": [v*factor for v in bounds],
+                  "actual_level_curve": None, "actual_attack_counter": None}
+    elif entity == "item:titanic-hydra":
+        # Primary health basis is not established; caller supplies that quantity separately.
+        primary_hp = number("caller_selected_primary_health_basis")
+        bonus_hp, ranged = number("bonus_health"), flag("ranged")
+        mult = parameter("ranged_damage_multiplier") if ranged else 1
+        result = {"primary_raw_physical_if_selected_basis_correct": mult*arithmetic("affine",
+                  [parameter("primary_bonus_physical_flat"), parameter("primary_bonus_hp_fraction")], [primary_hp]),
+                  "rear_raw_physical_per_eligible_target": mult*arithmetic("affine",
+                  [parameter("rear_wave_physical_flat"), parameter("rear_wave_bonus_hp_fraction")], [bonus_hp]),
+                  "interval_s": parameter("interval_s"), "primary_health_basis": None, "actual_target_order": None}
+    elif entity == "item:imperial-mandate":
+        damage = number("eligible_damage_at_caller_selected_stage")
+        result = {"isolated_amplified_damage": damage*(1+parameter("damage_taken_amplification_fraction")),
+                  "mark_duration_s": parameter("mark_duration_s"),
+                  "crowd_control_ability_haste_bonus": parameter("crowd_control_ability_haste_bonus"),
+                  "eligible_damage_source_and_amp_order": None}
+    elif entity == "item:echoes-of-helia":
+        damage = number("eligible_pre_mitigation_damage")
+        existing = number("existing_stored_shards")
+        cap = number("caller_selected_cap")
+        lo, hi = endpoints("soul_shard_cap_range")
+        if not lo <= cap <= hi or existing > cap:
+            raise ValueError("caller cap or stored shards outside owner bounds")
+        stored = min(cap, existing+damage*parameter("store_fraction_of_pre_mitigation_damage_to_enemy_champions"))
+        result = {"stored_shards_if_eligible": stored, "raw_heal_if_later_eligible_consume": stored,
+                  "actual_level_cap": None, "actual_consume_order": None}
     else:
         raise ValueError("no isolated owner arithmetic reviewed for entity")
     if supplied:

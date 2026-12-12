@@ -59,7 +59,7 @@ BASELINE_BLOBS = {
 }
 HELPERS = {
     "tools/owner_documentary.py": "d94eede32d642a1e63360c3606ac4a473f4c9e9d",
-    "tools/owner_items3.py": "7d0339efcab000ad785c0b4a82169bfe4db2a387",
+    "tools/owner_items3.py": "ee2223cfe9ba68e6a5a11c450c3daf2fb08a06b7",
     "tools/owner_utilization.py": "a11672de62761579e02b1875513b76bfba0dddad",
     "tools/item_rift_scope.py": "65414152719eb411aa2512bd31dd9e2689227fc2",
     "tools/research_lookup.py": "6f4b6ad230bcf8af4943b56cbe7f682b7547c64f",

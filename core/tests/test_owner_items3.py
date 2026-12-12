@@ -414,3 +414,89 @@ class OwnerItems3Tests(unittest.TestCase):
                       if f["sample"]["entity_candidate"] == "Giày Thường / Boots of Speed")
         boots2 = next(o for o in second["observations"] if o["identity_candidate"]["entity_id"] == "item:boots-of-speed")
         self.assertEqual(boots1["movement_speed"], boots2["stats"]["move_speed_flat"])
+
+
+    def test_all_owner_conditional_rules_have_executable_isolated_probes(self):
+        from tools.owner_items3 import evaluate_owner_items3_reference
+        p = owner_items3_documentary(self.intake, self.records, self.receipt)
+        cases = [
+            ("blade-of-the-ruined-king", dict(target_current_health=100, ranged=False, monster=False), "raw_physical_per_eligible_on_hit", 15),
+            ("luden-s-echo", dict(ap=100, secondary_count=4), "primary_raw_total_before_type_resolution", 89),
+            ("the-collector", dict(previous_executions=10, target_remaining_ratio=.06), "uncapped_documentary_threshold", .06),
+            ("dusk-and-dawn", dict(base_ad=100, ap=100, bonus_health=500), "raw_heal", 25),
+            ("fimbulwinter", dict(max_mana=2000, multiple=True, ranged=True), "raw_shield", 189),
+            ("navori-quickblades", dict(remaining_basic_cd=10), "remaining_basic_cd_after_one_eligible_attack", 8.5),
+            ("guinsoo-s-rageblade", dict(stacks=4), "bonus_as_from_stacks", .32),
+            ("death-s-dance", dict(eligible_damage_at_caller_selected_stage=1000, ranged=False, bonus_ad=100), "deferred_damage", 300),
+            ("statikk-shiv", dict(champion_targets=2, minion_monster_targets=3), "raw_lightning_magic_total", 390),
+            ("serpent-s-fang", dict(bonus_ad=400, ranged=False, eligible_shield_at_caller_selected_stage=1000), "shield_after_this_reduction_only", 400),
+            ("oceanid-s-trident", dict(ap=100, aoe=True, eligible_shield_at_caller_selected_stage=1000), "shield_after_this_reduction_only", 700),
+            ("frozen-heart", dict(attack_speed_at_caller_selected_stage=2), "isolated_attack_speed_after_reduction", 1.5),
+            ("warmog-s-armor", dict(self_received_heal_or_shield=100, bonus_health=1250, max_health=2000, damage_free_seconds=5), "raw_regen_per_second_if_eligible", 70),
+            ("randuin-s-omen", dict(eligible_physical_crit_at_caller_selected_stage=100, stacks=4), "isolated_physical_crit_damage", 70),
+            ("sundered-sky", dict(base_ad=100, missing_health=500), "raw_heal", 155),
+            ("black-cleaver", dict(accepted_applications=7), "isolated_armor_reduction_fraction", .30),
+            ("bloodletter-s-curse", dict(accepted_applications=5), "isolated_mr_reduction_fraction", .30),
+            ("muramana", dict(max_mana=2000, ranged=True), "raw_physical_per_accepted_ability_target", 60),
+            ("spear-of-shojin", dict(accepted_stacks=7), "isolated_damage_bonus_fraction", .12),
+            ("trinity-force", dict(base_ad=100, ranged=True), "raw_physical_nonstructure_spellblade", 200),
+            ("divine-sunderer", dict(target_champion_max_health=2000, ranged=True), "raw_heal_if_eligible_champion", 50),
+            ("harmonic-echo", dict(eligible_amount_at_caller_selected_stage=100, shield=True), "raw_secondary_or_fallback_amount", 35),
+            ("ardent-censer", {}, "isolated_attack_speed_bonus", .25),
+            ("infinity-edge", dict(ordinary_crit_base_damage_at_caller_selected_stage=100), "ordinary_crit_raw_damage", 230),
+            ("kraken-slayer", dict(target_missing_health_fraction=1, ranged=True), "raw_physical_endpoint_range", [210, 294]),
+            ("titanic-hydra", dict(caller_selected_primary_health_basis=500, bonus_health=500, ranged=True), "rear_raw_physical_per_eligible_target", 97.5),
+            ("imperial-mandate", dict(eligible_damage_at_caller_selected_stage=100), "isolated_amplified_damage", 107),
+            ("echoes-of-helia", dict(eligible_pre_mitigation_damage=1000, existing_stored_shards=10, caller_selected_cap=80), "stored_shards_if_eligible", 80),
+        ]
+        self.assertEqual(len(cases), 28)
+        self.assertEqual({"item:"+c[0] for c in cases},
+                         {r["entity_id"] for r in self.intake["interaction_impact_qa"]["conditional_rules"]})
+        for entity, inputs, key, expected in cases:
+            with self.subTest(entity=entity):
+                out = evaluate_owner_items3_reference(p, "item:"+entity, **inputs)
+                actual = out["conditional_result"][key]
+                if isinstance(expected, list):
+                    self.assertEqual(actual, expected)
+                else:
+                    self.assertAlmostEqual(actual, expected)
+                self.assertTrue(out["parameter_pointers"])
+                row = item_row(p, "item:"+entity)
+                self.assertTrue(set(out["parameter_pointers"]) <= {f["pointer"] for f in row["fields"]})
+                self.assertIsNone(out["actual_result"])
+                self.assertFalse(out["current_admission"] or out["runtime_activation_allowed"])
+        for entity, inputs in [
+            ("statikk-shiv", dict(champion_targets=8, minion_monster_targets=0)),
+            ("kraken-slayer", dict(target_missing_health_fraction=1.01, ranged=False)),
+            ("echoes-of-helia", dict(eligible_pre_mitigation_damage=1, existing_stored_shards=81, caller_selected_cap=80)),
+            ("randuin-s-omen", dict(eligible_physical_crit_at_caller_selected_stage=100, stacks=5)),
+        ]:
+            with self.assertRaises(ValueError):
+                evaluate_owner_items3_reference(p, "item:"+entity, **inputs)
+
+    def test_isolated_owner_arithmetic_does_not_select_cross_effect_order(self):
+        from tools.owner_items3 import evaluate_owner_items3_reference
+        p = owner_items3_documentary(self.intake, self.records, self.receipt)
+        def ev(entity, **kwargs):
+            return evaluate_owner_items3_reference(p, "item:"+entity, **kwargs)["conditional_result"]
+        s = ev("serpent-s-fang", bonus_ad=0, ranged=False, eligible_shield_at_caller_selected_stage=100)
+        o = ev("oceanid-s-trident", ap=0, aoe=False, eligible_shield_at_caller_selected_stage=100)
+        self.assertAlmostEqual(s["shield_after_this_reduction_only"], 60)
+        self.assertAlmostEqual(o["shield_after_this_reduction_only"], 60)
+        self.assertIsNone(s["combined_or_refresh_policy"])
+        self.assertIsNone(o["combined_or_refresh_policy"])
+        for n, elapsed in ((1249, 5), (1250, 4.99)):
+            self.assertEqual(ev("warmog-s-armor", self_received_heal_or_shield=100, bonus_health=n,
+                                max_health=2000, damage_free_seconds=elapsed)["raw_regen_per_second_if_eligible"], 0)
+        self.assertIsNone(ev("muramana", max_mana=1000, ranged=False)["actual_activation_count"])
+        self.assertIsNone(ev("harmonic-echo", eligible_amount_at_caller_selected_stage=100, shield=False)["recursive_trigger"])
+        self.assertIsNone(ev("infinity-edge", ordinary_crit_base_damage_at_caller_selected_stage=100)["forced_crit_arbitration"])
+        self.assertIsNone(ev("sundered-sky", base_ad=100, missing_health=500)["crit_modifier_arbitration"])
+        # An unsupported expression is rejected, not executed or silently replaced.
+        bad = deepcopy(p)
+        f = next(f for f in item_row(bad, "item:serpent-s-fang")["fields"]
+                 if f["pointer"] == "effect.melee_reduction_fraction_formula")
+        f["value"] = "min(.60,.40+.001*other_AD)"
+        with self.assertRaises(ValueError):
+            evaluate_owner_items3_reference(bad, "item:serpent-s-fang", bonus_ad=100, ranged=False,
+                                           eligible_shield_at_caller_selected_stage=100)
