@@ -2108,6 +2108,30 @@
         "receipt": "knowledge/item_spell_rune_resolution.json#bounded_nonchampion_acceptance",
         "all_source_fields_closed": false,
         "current_admission": false
+      },
+      "owner_field_utilization_qa": {
+        "baseline": "543782ed134afe3beb61479103f6e00c1c6c64db",
+        "prior_ci": [
+          48921936380,
+          48921936340,
+          48921936289,
+          48921936244
+        ],
+        "tool": "python -m tools.owner_item_field_qa --summary-only",
+        "state": "candidate_native_ci_pending",
+        "projected_fields": 1525,
+        "items2_r2": {
+          "agree": 218,
+          "differ": 2,
+          "unmatched": 3
+        },
+        "items3_r2": {
+          "agree": 362,
+          "unmatched": 8
+        },
+        "policy": "Derived field audit, not new facts or runtime reachability; retain source and migration boundaries.",
+        "runtime_activation_allowed": false,
+        "current_admission": false
       }
     },
     "client_tooltip_intake": {

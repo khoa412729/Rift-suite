@@ -1,0 +1,236 @@
+"""Read-only owner item field QA. Derive routes from existing receipts; no new fact store."""
+import argparse
+import json
+import math
+from collections import Counter, defaultdict
+from pathlib import Path
+from tools.check_research_batch import load
+from tools.owner_documentary import project
+from tools.item_rift_scope import current_receipt, owner_items2_documentary
+from tools.owner_items3 import owner_items3_documentary
+from tools.r2_local_reader import read_originals, inherited_index
+
+SOURCES = ("evidence/owner_client_tooltip_intake_2026-12-10.json",
+           "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
+           "evidence/owner_client_tooltip_intake_2026-12-11_items3.json")
+# Explicit aliases to historical pack fields; no assumption of current values.
+STAT_KEYS = dict(max_health="hp", health="hp", attack_damage="ad", ability_haste="haste",
+    max_mana="mana", attack_speed_fraction="as", attack_speed_bonus="as", magic_resistance="mr",
+    lifesteal_fraction="lifesteal", lifesteal="lifesteal", armor_penetration_fraction="armorPenPct",
+    move_speed_fraction="msPct", armor="armor", tenacity_fraction="tenacity",
+    armor_penetration_flat="flatArmorPen", critical_chance_fraction="crit", critical_strike_fraction="crit",
+    critical_strike_chance="crit", ability_power="ap", mana_regen_fraction="manaRegen",
+    mana_regeneration_bonus_fraction="manaRegen", heal_shield_power_fraction="healShield",
+    magic_penetration_flat="flatMagicPen", magic_penetration_fraction="magicPenPct",
+    move_speed_flat="ms", movement_speed="ms", health_regen_fraction=None,
+    adaptive_ad="adaptiveAD", adaptive_ap="adaptiveAP")
+FRACTIONS = {"attack_speed_bonus", "lifesteal", "critical_strike_chance"}
+INVENTORY = set("hp ad ap armor mr mana haste as crit armorPenPct flatArmorPen magicPenPct flatMagicPen healShield ms".split())
+YI = set("ad as hp armor mr ap mana haste lifesteal".split())
+SPECIAL = {
+    "lifesteal": ("laboratory/dev/combat_defense.js", "inventory.bonuses.lifesteal"),
+    "tenacity": ("laboratory/dev/combat_defense.js", "inventory.itemRows.get('tenacity')"),
+    "manaRegen": ("laboratory/dev/combat_resources.js", ".bonuses.manaRegen"),
+    "adaptiveAD": ("laboratory/dev/combat_inventory.js", "context.questAdaptive"),
+    "adaptiveAP": ("laboratory/dev/combat_inventory.js", "context.questAdaptive"),
+}
+ACQUISITION = set("exclusive_tear_items form_of transforms_to purchase_restriction build_editor_addable upgrade_only upgrade_name_vi upgrade_trigger tear_family_limit team_duplicate_active_limit quest_gold".split())
+METADATA = {"visible_passive_text", "absence_not_inferred"}
+LIMITS2 = {"limit", "scope_limit", "threshold_equality"}
+SPATIAL = set("radius range_bonus_cap attack_range_bonus_flat enemy_champion_radius enemy_champion_charge_radius heal_radius area_radius distance_threshold max_at_distance max_radius_at_damage nearby_radius focus_reveal_radius_around_target radius_scales_with_damage zone_size_scales_with_armor energized_range_bonus_fraction".split())
+STATE = set("max_stacks max_stacks_each stack_cap charge_cap max_triggers max_momentum_stacks next_attacks additional_attack_effect_applications extra_on_hit_applications additional_nearby_targets_max additional_nearby_enemy_targets full_stack_every_n_attacks_extra_on_hit lightning_targets_range basic_attack_extra_energize_stacks assist_stacks melee_kill_stacks ranged_kill_stacks death_stack_loss move_speed_threshold_stacks mana_per_spend mana_per_stack mana_per_trigger activation_limit mana_charge_cap mana_charge_gain charges_consumed tribute_charge_cap tribute_condition_visible_gems nearby_minion_death_trigger_when_charges trigger_hits threshold_gain stack_multiplicity".split())
+ECONOMY = set("bonus_gold additional_gold early_death_gold gold_per_interval tribute_gold minion_gold_received_fraction monster_gold_reduction_fraction reduced_minion_and_monster_kill_gold minion_kill_gold_recipient tribute_stack_recipient early_death".split())
+
+def leaves(obj, prefix):
+    for key, value in (obj or {}).items():
+        path = prefix + "." + key
+        if isinstance(value, dict):
+            yield from leaves(value, path)
+        else:
+            yield path, value
+
+def key_name(pointer):
+    return pointer.rsplit(".", 1)[-1]
+
+def role(pointer, value, limited=False):
+    """Route for review, not inferred gameplay semantics or formula eligibility."""
+    key = key_name(pointer)
+    if limited:
+        return "source_limit"
+    if key in METADATA:
+        return "observation_metadata"
+    if key in ACQUISITION:
+        return "acquisition_or_transformation"
+    if key in ECONOMY:
+        return "economy_or_credit"
+    if key in SPATIAL or key == "heal_range" and type(value) in (int, float):
+        return "spatial_targeting"
+    if key in STATE or key.endswith("_stacks"):
+        return "counter_or_state"
+    if key.endswith(("_s", "_seconds")) or key in {"duration", "cooldown", "omnivamp_duration", "affected_by_item_haste"} or "cooldown_reduction" in key:
+        return "timing_or_clock"
+    if "threshold" in key or key.endswith(("_trigger", "_eligible", "_blocks")) or key == "trigger":
+        return "eligibility_or_threshold"
+    if key.endswith("_formula"):
+        return "explicit_formula"
+    if type(value) in (int, float):
+        return "numeric_effect_parameter"
+    if isinstance(value, list) and all(type(x) in (int, float) for x in value):
+        return "numeric_endpoint_or_series"
+    if isinstance(value, (str, bool, list)):
+        return "event_or_semantic_rule"
+    raise ValueError("unreviewed field shape: " + pointer)
+
+def overlaps(a, b):
+    return a == b or a.startswith(b + ".") or b.startswith(a + ".")
+
+def stat_route(key):
+    if key not in STAT_KEYS:
+        raise ValueError("unreviewed owner stat: " + key)
+    mapped = STAT_KEYS[key]
+    if mapped in INVENTORY:
+        dest, anchor = "named_inventory_aggregate", ("laboratory/dev/combat_inventory.js", "const INVENTORY_STAT_KEYS=")
+    elif mapped in SPECIAL:
+        dest, anchor = "named_special_consumer", SPECIAL[mapped]
+    elif mapped == "msPct":
+        dest, anchor = "extra_stat_not_named_movement_model", ("laboratory/dev/combat_inventory.js", "const extraItemStats=")
+    else:
+        dest, anchor = "no_established_inherited_stat_mapping", None
+    return dict(inherited_stat_key=mapped, static_destination=dest, anchor=list(anchor) if anchor else None,
+                yi_optimizer_stat_supported=mapped in YI, yi_optimizer_pool_eligibility_established=False,
+                owner_value_runtime_consumption_established=False)
+
+def compare(entity, pack, index, key, value):
+    loc = index.get(entity)
+    item = pack["items"][loc[1][1]] if loc else None
+    mapped = "gold" if key == "price_gold" else STAT_KEYS[key]
+    prior = (item.get("gold") if key == "price_gold" else item.get("stats", {}).get(mapped)) if item else None
+    factor = 100 if key.endswith("_fraction") or key in FRACTIONS else 1
+    state = ("unmatched" if type(prior) not in (int, float) else
+             "agree" if math.isclose(value*factor, prior, rel_tol=0, abs_tol=1e-9) else "differ")
+    return dict(state=state, historical_patch="7.3g", unit_multiplier=factor,
+                inherited_pointer=loc[1]+(["gold"] if key == "price_gold" else ["stats", mapped]) if state != "unmatched" else None,
+                historical_value=prior if state == "differ" else None, current_admission=False)
+
+def audit(first, second, third, records, receipt, pack, index):
+    p1 = project(first, records)
+    p2 = owner_items2_documentary(second, records, receipt)
+    p3 = owner_items3_documentary(third, records, receipt)
+    rows = []
+    def add(folder, entity, pointer, value, semantic_role, **kw):
+        rows.append(dict(folder=folder, receipt=SOURCES[folder-1], entity_id=entity,
+            pointer=pointer, owner_value=value, semantic_role=semantic_role,
+            owner_value_runtime_consumption_established=False, current_admission=False, actual_result=None, **kw))
+    formulas = defaultdict(list)
+    for f in first["reconciliation"]["conditional_formula_recipes"]:
+        for field in f["fields"]:
+            formulas[f["entity_id"], field].append(f["id"])
+    for row in p1["rows"]:
+        entity = row["entity_id"]
+        if not entity.startswith("item:"):
+            continue
+        raw = {o["raw_field"] for o in row["observations"]}
+        value = row["preferred_documentary_value"]
+        price = raw <= {"price", "price_gold", "displayed_price_gold", "gold"}
+        names = {key_name(k) for k in raw}
+        stat = next(iter(names)) if len(names) == 1 and names <= STAT_KEYS.keys() else None
+        add(1, entity, row["field"], value, "acquisition_price" if price else "base_stat" if stat else role(row["field"], value, value is None),
+            source_ids=sorted({o["capture_id"] for o in row["observations"]}), source_raw_fields=sorted(raw),
+            formula_refs=formulas[entity, row["field"]], exact_trace_refs=[], pool_refs=[], entity_rule_ref=None,
+            static_stat_route=stat_route(stat) if stat else None, evidence_state=row["state"])
+    q2 = second["interaction_impact_qa"]["final_scope_qa"]
+    q3 = third["interaction_impact_qa"]["consumer_audit"]
+    routes2 = {r["entity_id"]: r for r in q2["effect_field_routes"]}
+    rows3 = {r["entity_id"]: r for r in p3["rows"]}
+    for folder, doc, projected, overlay in ((2, second, p2, q2["family_overlay"]), (3, third, p3, q3)):
+        projected_ids = {r["entity_id"] for r in projected["rows"]}
+        pools = defaultdict(list)
+        for route in overlay["pool_routes"]:
+            if route["current_admission"]:
+                raise ValueError("promoted pool route")
+            pools[route["entity_id"]].append(route)
+        rules = {r["entity_id"]: i for i, r in enumerate(doc["interaction_impact_qa"]["conditional_rules"])}
+        for i, o in enumerate(doc["observations"]):
+            entity = o["identity_candidate"]["entity_id"]
+            if entity not in projected_ids:
+                raise ValueError("missing owner projection identity")
+            def pool_refs(pointer):
+                return sorted({r["pool"] for r in pools[entity] if any(overlaps(pointer,f) for f in r["source_pointers"])})
+            common = dict(source_ids=o["source_file_ids"], observation_pointer="/observations/"+str(i), entity_rule_ref=rules.get(entity))
+            for pointer, value in ([("price_gold",o["price_gold"])] if o["price_gold"] is not None else []) + list(leaves(o.get("stats"),"stats")):
+                price = pointer == "price_gold"
+                key = "price_gold" if price else key_name(pointer)
+                add(folder, entity, pointer, value, "acquisition_price" if price else "base_stat",
+                    historical_comparison=compare(entity,pack,index,key,value), pool_refs=pool_refs(pointer),
+                    static_stat_route=None if price else stat_route(key), exact_trace_refs=[], **common)
+            effects = dict(leaves(o.get("effect"),"effect"))
+            review = ({f["pointer"]:f for f in routes2[entity]["effect_fields"]} if folder == 2 else
+                      {f["pointer"]:f for f in rows3[entity]["fields"] if f["pointer"].startswith("effect.")})
+            if set(effects) != set(review):
+                raise ValueError("effect leaf inventory mismatch: "+entity)
+            for pointer,value in effects.items():
+                f = review[pointer]
+                if folder == 2:
+                    traces = f["consumer_trace_indices"]
+                    for t in traces:
+                        tr = q2["source_traces"][t]
+                        if tr["entity_id"] != entity or tr["current_admission"] or not any(overlaps(pointer,p) for p in tr["fields"]):
+                            raise ValueError("stale Items 2 trace")
+                    limited = key_name(pointer) in LIMITS2
+                    states = sorted({q2["source_traces"][t]["state"] for t in traces})
+                else:
+                    traces = f["consumer_trace_ids"]
+                    limited = f.get("semantic_review",{}).get("disposition") == "explicit_source_limit"
+                    states = sorted({t["state"] for t in rows3[entity]["consumer_traces"] if t["id"] in traces})
+                semantic = role(pointer,value,limited)
+                links = pool_refs(pointer)
+                state = ("explicit_source_limit" if limited else "metadata_only" if semantic == "observation_metadata" else
+                    "acquisition_review" if semantic == "acquisition_or_transformation" else "named_static_trace" if traces else
+                    "existing_family_pointer" if links else "entity_rule_only" if entity in rules else "documentary_field_only")
+                add(folder,entity,pointer,value,semantic,exact_trace_refs=traces,trace_states=states,pool_refs=links,
+                    review_state=state,source_limited=limited,**common)
+    ids = [(r["folder"],r["entity_id"],r["pointer"]) for r in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate field audit row")
+    return dict(rows=rows,scope_compatibility_required=True,runtime_activation_allowed=False,current_admission=False,gameplay_verified=False)
+
+def summarize(result):
+    rows = result["rows"]
+    by = {}
+    for f in (1,2,3):
+        group = [r for r in rows if r["folder"] == f]
+        effects = [r for r in group if "review_state" in r]
+        by[str(f)] = dict(fields=len(group), semantic_roles=dict(Counter(r["semantic_role"] for r in group)),
+            effect_fields=len(effects), effect_review_states=dict(Counter(r["review_state"] for r in effects)),
+            untraced_effect_review_states=dict(Counter(r["review_state"] for r in effects if not r["exact_trace_refs"])),
+            historical_comparison=dict(Counter(r["historical_comparison"]["state"] for r in group if "historical_comparison" in r)),
+            stat_destinations=dict(Counter(r["static_stat_route"]["static_destination"] for r in group if r.get("static_stat_route"))))
+    return dict(fields=len(rows),by_folder=by,current_admissions=0,runtime_consumption_established=0,gameplay_verified=False)
+
+def current():
+    docs = [load(p) for p in SOURCES]
+    records = load("knowledge/research.json")["records"]
+    receipt = current_receipt(load("knowledge/consumer_demand.json"))
+    k, pack = read_originals(Path(__file__).resolve().parents[2]/"laboratory",load("baseline/r2_manifest.json"))
+    return audit(*docs,records,receipt,pack,inherited_index(k,pack))
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    choice = p.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--summary-only",action="store_true")
+    choice.add_argument("--entity")
+    p.add_argument("--field")
+    a = p.parse_args()
+    if a.summary_only and a.field:
+        p.error("--field requires --entity")
+    result = current()
+    if a.summary_only:
+        result = summarize(result)
+    else:
+        result["rows"] = [r for r in result["rows"] if r["entity_id"] == a.entity and (a.field is None or r["pointer"] == a.field)]
+        if not result["rows"]:
+            p.error("no exact owner field audit row")
+    print(json.dumps(result,ensure_ascii=False,sort_keys=True,allow_nan=False))
+
+if __name__ == "__main__":
+    main()

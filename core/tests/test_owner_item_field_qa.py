@@ -1,0 +1,63 @@
+import unittest
+from pathlib import Path
+from tools.owner_item_field_qa import current, summarize, stat_route, INVENTORY, YI
+
+class OwnerItemFieldQATests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = current()
+        cls.summary = summarize(cls.result)
+        cls.rows = {(r["folder"],r["entity_id"],r["pointer"]):r for r in cls.result["rows"]}
+
+    def test_field_conservation(self):
+        self.assertEqual(len(self.rows),len(self.result["rows"]))
+        self.assertEqual(len(self.rows),1525)
+        by = self.summary["by_folder"]
+        self.assertEqual([by[str(i)]["fields"] for i in (1,2,3)],[132,407,986])
+        self.assertEqual([by[str(i)]["effect_fields"] for i in (2,3)],[184,616])
+        for folder,traced in ((2,45),(3,278)):
+            effects = [r for r in self.result["rows"] if r["folder"] == folder and "review_state" in r]
+            self.assertEqual(sum(bool(r["exact_trace_refs"]) for r in effects),traced)
+            self.assertEqual(sum(by[str(folder)]["untraced_effect_review_states"].values()),len(effects)-traced)
+        self.assertTrue(all(not r["current_admission"] and r["actual_result"] is None and not r["owner_value_runtime_consumption_established"] for r in self.result["rows"]))
+
+    def test_unit_aware_comparison(self):
+        by = self.summary["by_folder"]
+        self.assertEqual(by["2"]["historical_comparison"],{"agree":218,"differ":2,"unmatched":3})
+        self.assertEqual(by["3"]["historical_comparison"],{"agree":362,"unmatched":8})
+        differ = {(r["entity_id"],r["pointer"],r["owner_value"],r["historical_comparison"]["historical_value"])
+                  for r in self.result["rows"] if r.get("historical_comparison",{}).get("state") == "differ"}
+        self.assertEqual(differ,{("item:fated-ashes","price_gold",800,900),("item:fated-ashes","stats.ability_power",30,40)})
+        self.assertEqual(self.rows[3,"item:infinity-orb","stats.magic_penetration_flat"]["historical_comparison"]["state"],"unmatched")
+
+    def test_roles_and_nested_navigation(self):
+        self.assertEqual(self.rows[2,"item:crimson-lucidity","effect.noxus_move_speed.trigger"]["exact_trace_refs"],[16])
+        self.assertEqual(self.rows[2,"item:bramble-vest","effect.retaliation_magic_damage.base"]["owner_value"],4)
+        self.assertEqual(self.rows[3,"item:runaan-s-hurricane","effect.purchase_restriction"]["semantic_role"],"source_limit")
+        self.assertEqual(self.rows[3,"item:manamune","effect.transforms_to"]["semantic_role"],"acquisition_or_transformation")
+        self.assertEqual(self.rows[3,"item:void-staff","effect.absence_not_inferred"]["semantic_role"],"observation_metadata")
+        self.assertEqual(self.rows[2,"item:redemption","effect.heal_range"]["semantic_role"],"numeric_endpoint_or_series")
+        self.assertEqual(self.rows[3,"item:diadem-of-songs","effect.heal_range"]["semantic_role"],"spatial_targeting")
+        self.assertEqual(stat_route("health_regen_fraction")["static_destination"],"no_established_inherited_stat_mapping")
+        self.assertEqual(stat_route("move_speed_fraction")["static_destination"],"extra_stat_not_named_movement_model")
+        self.assertEqual(stat_route("mana_regen_fraction")["static_destination"],"named_special_consumer")
+        self.assertFalse(stat_route("attack_damage")["yi_optimizer_pool_eligibility_established"])
+        with self.assertRaises(ValueError):
+            stat_route("unreviewed_new_stat")
+
+    def test_stat_anchors(self):
+        root = Path(__file__).resolve().parents[2]
+        inventory = (root/"laboratory/dev/combat_inventory.js").read_text(encoding="utf-8")
+        yi = (root/"yi-lab/yilab/build_optimizer.py").read_text(encoding="utf-8")
+        import re
+        self.assertEqual(set(re.findall(r"'([^']+)'",re.search(r"const INVENTORY_STAT_KEYS=\[([^\]]+)\]",inventory).group(1))),INVENTORY)
+        self.assertEqual(set(re.findall(r'"([^"]+)"',re.search(r"MODELED_STATS = \{([^}]+)\}",yi).group(1))),YI)
+        cache = {}
+        for r in self.result["rows"]:
+            route = r.get("static_stat_route")
+            if route and route["anchor"]:
+                path,anchor = route["anchor"]
+                if path not in cache:
+                    cache[path] = (root/path).read_text(encoding="utf-8")
+                self.assertIn(anchor,cache[path])
+        print("OWNER_ITEM_FIELD_QA",self.summary)
