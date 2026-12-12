@@ -138,3 +138,51 @@ class OwnerItems3Tests(unittest.TestCase):
         # Arithmetic only; no selected dispatch, timing, actor, shield or gameplay result.
         self.assertTrue(all(x["actual_result"] is None and not x["current_admission"]
                             for x in self.intake["interaction_impact_qa"]["conditional_rules"]))
+
+
+    def test_read_in_place_inherited_stat_comparison(self):
+        # This is an explicit unit-aware historical comparison, not model admission.
+        from pathlib import Path
+        from tools.r2_local_reader import read_originals, inherited_index
+        manifest = load("baseline/r2_manifest.json")
+        knowledge, pack = read_originals(Path(__file__).resolve().parents[2] / "laboratory", manifest)
+        index = inherited_index(knowledge, pack)
+        mapping = {
+            "max_health": "hp", "attack_damage": "ad", "ability_haste": "haste",
+            "max_mana": "mana", "attack_speed_fraction": "as", "magic_resistance": "mr",
+            "lifesteal_fraction": "lifesteal", "armor_penetration_fraction": "armorPenPct",
+            "move_speed_fraction": "msPct", "armor": "armor", "tenacity_fraction": "tenacity",
+            "armor_penetration_flat": "flatArmorPen", "critical_chance_fraction": "crit",
+            "ability_power": "ap", "mana_regen_fraction": "manaRegen",
+            "heal_shield_power_fraction": "healShield", "magic_penetration_flat": "flatMagicPen",
+            "magic_penetration_fraction": "magicPenPct",
+        }
+        unmatched = set()
+        price_count = matched = 0
+        for item in self.intake["observations"]:
+            entity = item["identity_candidate"]["entity_id"]
+            loc = index.get(entity)
+            historical = None if loc is None else pack["items"][loc[1][1]]
+            if item["price_gold"] is not None:
+                self.assertIsNotNone(historical, entity)
+                self.assertEqual(item["price_gold"], historical["gold"], entity)
+                price_count += 1
+            for field, value in item["stats"].items():
+                key = mapping.get(field)
+                if historical is None or key not in historical["stats"]:
+                    unmatched.add((entity, field))
+                    continue
+                self.assertAlmostEqual(value * (100 if field.endswith("_fraction") else 1),
+                                       historical["stats"][key], msg=(entity, field))
+                matched += 1
+        self.assertEqual((price_count, matched), (91, 271))
+        self.assertEqual(unmatched, {
+            ("item:infinity-orb", "magic_penetration_flat"),
+            ("item:knight-s-vow", "health_regen_fraction"),
+            ("item:heartsteel", "health_regen_fraction"),
+            ("item:kaenic-rookern", "health_regen_fraction"),
+            ("item:warmog-s-armor", "health_regen_fraction"),
+            ("item:fimbulwinter", "max_health"),
+            ("item:fimbulwinter", "max_mana"),
+            ("item:fimbulwinter", "ability_haste"),
+        })
