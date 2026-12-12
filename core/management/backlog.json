@@ -2521,7 +2521,7 @@
       },
       "unified_item_qa": {
         "baseline": "50fc039e3158c10ebbaaf534996c3caef65bc2c3",
-        "state": "all_items3_identities_reviewed_candidate_pending_ci",
+        "state": "residual_semantic_regression_candidate_pending_ci",
         "scope": "All three owner receipts as one 177-identity documentary catalog; not shop legality.",
         "helper": "tools/owner_item_field_qa.py#unified_catalog",
         "duplicate_review": "tools/owner_item_field_qa.py#cross_receipt_duplicate_review",
@@ -2538,8 +2538,8 @@
           "receipt_local_fields": 1525
         },
         "remaining": [
-          "Read native residual partition; close exact documentary links and supported condition boundaries across all three receipts.",
-          "No source-limit promotion or actual runtime/gameplay claim."
+          "Validate corrected zero-bucket assertion and expanded Items 2 exact trigger/recipient clauses; derive residual pointers.",
+          "Review remaining source limits and exact event/order/predicate references across three receipts; no runtime or gameplay claim."
         ],
         "runtime_activation_allowed": false,
         "release_admitted": false,
@@ -2556,6 +2556,13 @@
           "yi_lab": 48931071440,
           "laboratory": 48931071542,
           "strategy": 48931071465
+        },
+        "prior_failed_native_ci": {
+          "commit": "1e1b8cdaf81f8bf4f7de299e40f1e6c508786370",
+          "core": 48932314085,
+          "tests": 388,
+          "errors": 1,
+          "reason": "Zero documentary_field_only bucket absent from Counter; old test indexed missing key. Candidate stats observed, not accepted."
         }
       }
     },

@@ -78,7 +78,7 @@ class OwnerItemFieldQATests(unittest.TestCase):
         self.assertEqual(sum(bool(r["owner_refs"]) for r in follow["rows"]),8)
         self.assertTrue(all(r["selected_global_order"] is None and r["actual_result"] is None and not r["current_admission"] for r in follow["rows"]))
         self.assertFalse(follow["runtime_activation_allowed"] or follow["release_admitted"])
-        self.assertLess(self.summary["by_folder"]["3"]["untraced_effect_review_states"]["documentary_field_only"],206)
+        self.assertEqual(self.summary["by_folder"]["3"]["untraced_effect_review_states"].get("documentary_field_only",0),0)
 
 
     def test_isolated_formula_exact_field_routes_not_runtime_usage(self):
@@ -197,3 +197,20 @@ class OwnerItemFieldQATests(unittest.TestCase):
         self.assertEqual(self.rows[3,"item:void-staff","effect.visible_passive_text"]["owner_value"],False)
         self.assertTrue(self.rows[3,"item:void-staff","effect.absence_not_inferred"]["owner_value"])
         self.assertFalse(self.rows[3,"item:void-staff","effect.absence_not_inferred"]["isolated_formula_refs"])
+
+    def test_trigger_recipient_and_state_boundaries(self):
+        rows = self.rows
+        for entity,pointer in (("executioner-s-calling","effect.trigger"),
+                               ("oblivion-orb","effect.trigger"),
+                               ("crimson-lucidity","effect.noxus_move_speed.trigger"),
+                               ("redemption","effect.active"),
+                               ("hextech-rocketbelt","effect.additional_rocket_target")):
+            row = rows[2,"item:"+entity,pointer]
+            self.assertTrue(row["boundary_read"])
+            self.assertFalse(row["owner_value_runtime_consumption_established"])
+        self.assertEqual(self.summary["by_folder"]["1"]["field_read_or_static_trace"],96)
+        self.assertEqual(self.summary["by_folder"]["3"]["field_read_or_static_trace"],505)
+        self.assertEqual(self.summary["by_folder"]["3"]["executed_formula_read_fields"],425)
+        self.assertGreater(self.summary["by_folder"]["2"]["field_read_or_static_trace"],150)
+        self.assertEqual(self.summary["by_folder"]["3"]["residual_dispositions"]["source_limit_preserved"],35)
+        self.assertEqual(self.summary["by_folder"]["3"]["residual_dispositions"]["metadata_not_gameplay"],2)

@@ -333,6 +333,50 @@ def items2_boundary_checks(intake):
     probe.assertEqual(e["cooldown_seconds"],30)
     e = effect("fated-ashes")
     probe.assertEqual(e["duration_seconds"],3)
+    # Exact trigger and recipient clauses are documentary checks, not a dispatcher.
+    # In particular, do not treat every damage event, attack or ally as eligible.
+    for name,pointer,expected in (
+        ("executioner-s-calling", "trigger", "physical damage to enemy champion"),
+        ("sheen", "trigger", "ability use; next basic attack within window"),
+        ("recurve-bow", "trigger", "basic attack on hit"),
+        ("kircheis-shard", "trigger", "damage enemy champion"),
+        ("verdant-barrier", "spell_shield", "blocks next enemy ability"),
+        ("haunting-guise", "combat_target", "enemy champion"),
+        ("lost-chapter", "trigger", "level up"),
+        ("hextech-alternator", "trigger", "damaging ability or empowered attack on champion"),
+        ("oblivion-orb", "trigger", "magic damage to enemy champion"),
+        ("fated-ashes", "trigger", "damaging ability"),
+        ("quicksilver-sash", "active", "removes current crowd control; crowd-control immunity"),
+        ("spectre-s-cowl", "trigger", "damage received from enemy champion"),
+        ("warden-s-mail", "trigger", "hit by basic attack"),
+        ("bramble-vest", "trigger", "when attacked"),
+        ("bramble-vest", "grievous_wounds_trigger", "enemy champion hits holder or holder damages that champion"),
+        ("boots-of-mana", "trigger", "basic attack or active ability"),
+        ("crimson-lucidity", "noxus_move_speed.trigger", "heal or shield allied champion, cast ability, or damage enemy with ability"),
+        ("gunmetal-greaves", "trigger", "hit enemy champion"),
+        ("chainlaced-crushers", "trigger", "receive magic damage from champion"),
+        ("armored-advance", "trigger", "receive physical damage from champion"),
+        ("spellslinger-s-shoes", "trigger", "basic attack or active ability"),
+        ("stridebreaker", "active", "short dash; physical damage to nearby enemies"),
+        ("stridebreaker", "passive_trigger", "deal physical damage"),
+        ("goredrinker", "active", "physical damage to nearby enemies; heal per enemy champion hit"),
+        ("mercurial-scimitar", "active", "remove current control debuffs; brief control immunity"),
+        ("galeforce", "active", "dash in specified direction; three projectiles toward lowest-health enemy near destination, prioritize champions"),
+        ("seeker-s-armguard", "active", "stasis: invulnerable and untargetable; cannot move, attack, cast or use items"),
+        ("redemption", "active", "target large area; delayed heal allied units and damage enemy champions; usable after death"),
+        ("hextech-rocketbelt", "active", "forward dash and cone of rockets"),
+        ("hextech-rocketbelt", "additional_rocket_target", "champion or monster hit by more than one rocket"),
+        ("zhonya-s-hourglass", "active", "stasis: invulnerable and untargetable; cannot move, attack, cast or use items"),
+        ("locket-of-the-iron-solari", "active", "shield self and nearby allied champions"),
+        ("gargoyle-stoneplate", "active", "gain shield and increase size, decays"),
+        ("mikael-s-blessing", "active", "cleanse one allied champion; immunity and heal"),
+        ("shurelya-s-battlesong", "active", "increase nearby allies movement speed"),
+        ("immortal-treads", "takedown_stack_target", "champion"),
+    ):
+        value = effect(name)
+        for key in pointer.split("."):
+            value = value[key]
+        probe.assertEqual(value,expected)
     probe.assertEqual(checked, set(rules))
     probe.assertEqual(len(checked), 43)
     return {"routes":set(probe.reads),"checks":probe.checks,"entities":checked}
@@ -672,6 +716,9 @@ def summarize(result):
             field_read_or_static_trace=sum(executed(r) or bool(r.get("boundary_read")) or bool(r["exact_trace_refs"]) for r in effects),
             fields_without_read_or_static_trace=sum(not (executed(r) or r.get("boundary_read") or r["exact_trace_refs"]) for r in effects),
             residual_dispositions=dict(Counter(residual_disposition(r) for r in effects if not (executed(r) or r.get("boundary_read") or r["exact_trace_refs"]))),
+            residual_unlinked_fields=[[r["entity_id"],r["pointer"]] for r in effects
+                if not (executed(r) or r.get("boundary_read") or r["exact_trace_refs"])
+                and residual_disposition(r) in ("field_only_requires_review","entity_rule_without_exact_field_read")],
             isolated_formula_fields=sum(bool(r.get("isolated_formula_refs")) for r in effects),
             isolated_formula_fields_without_static_trace=sum(bool(r.get("isolated_formula_refs")) and not r["exact_trace_refs"] for r in effects), effect_review_states=dict(Counter(r["review_state"] for r in effects if "review_state" in r)),
             untraced_effect_review_states=dict(Counter(r["review_state"] for r in effects if "review_state" in r and not r["exact_trace_refs"])),
