@@ -488,3 +488,55 @@ class MapElementsPhaseTests(unittest.TestCase):
         self.assertEqual(q["metrics"]["source_routes"], sum(len(r["source_routes"]) for r in all_rows))
         self.assertFalse(q["current_admission"])
         self.assertEqual(q["metrics"]["actual_results"], 0)
+
+    def test_map_item_spell_component_source_routes(self):
+        q = self.phase["item_spell_target_review"]
+        owner = {i:load("evidence/owner_client_tooltip_intake_2026-12-11_items%d.json" % i)["observations"] for i in (2,3)}
+        first = next(f["files"] for f in self.owner["folders"] if f["name"]=="Items")
+        spells = next(f["files"] for f in self.owner["folders"] if f["name"]=="Spells")
+        routes = self.phase["material_family_review"]["identity_routes"]
+        inventory = {r["id"]:r for r in q["item_inventory"]}
+        self.assertEqual(set(inventory), {r["id"] for r in routes["items"]})
+        self.assertEqual(len(inventory), len(q["item_inventory"]))
+        for entity,row in inventory.items():
+            self.assertTrue(row["source_routes"])
+            for ref in row["source_routes"]:
+                folder,i = ref["folder"],ref["index"]
+                if folder == 1:
+                    sample = first[i]["sample"]
+                    self.assertEqual(sample["entity_candidate"],ref["entity_candidate"])
+                    self.assertEqual(list(sample["facts"]),ref["fact_keys"])
+                else:
+                    obs = owner[folder][i]
+                    self.assertEqual(obs["identity_candidate"]["entity_id"],entity)
+                    self.assertEqual(list(obs.get("stats",{})),ref["stat_keys"])
+                    self.assertEqual(list(obs.get("effect",{})),ref["effect_keys"])
+            self.assertFalse(row["current_admission"])
+        seen = set()
+        for row in q["item_components"]:
+            ref = row["source"]
+            key = (row["id"],ref["folder"],ref["index"],ref["key"])
+            self.assertNotIn(key,seen)
+            seen.add(key)
+            match = [r for r in inventory[row["id"]]["source_routes"] if r["folder"]==ref["folder"] and r["index"]==ref["index"]]
+            self.assertTrue(match)
+            self.assertIn(ref["key"],match[0].get("effect_keys",match[0].get("fact_keys",[])))
+            self.assertTrue(row["limit"])
+            self.assertFalse(row["current_admission"])
+        for row in q["spell_components"]:
+            sample = spells[row["index"]]["sample"]
+            self.assertEqual(sample["entity_candidate"],row["entity_candidate"])
+            self.assertTrue(set(row["keys"]) <= set(sample["facts"]))
+            self.assertFalse(row["current_admission"])
+        self.assertEqual({r["id"] for r in q["spell_components"]},{r["id"] for r in routes["spells"]})
+        self.assertEqual(q["metrics"]["item_source_routes"],sum(len(r["source_routes"]) for r in inventory.values()))
+        self.assertEqual(q["metrics"]["item_components"],len(seen))
+        self.assertEqual(q["metrics"]["distinct_items_with_selected_components"],len({r["id"] for r in q["item_components"]}))
+        self.assertEqual(q["metrics"]["spell_components"],len(q["spell_components"]))
+        self.assertEqual(q["item_component_projection"]["nominal"],len(seen)*len(self.phase["owner_rows"]))
+        self.assertEqual(sum(q["item_component_projection"]["counts"].values()),q["item_component_projection"]["nominal"])
+        self.assertEqual(q["metrics"]["actual_results"],0)
+        self.assertFalse(q["current_admission"])
+        tele = next(r for r in q["spell_components"] if r["id"]=="spell:teleport")
+        self.assertEqual(tele["kind"],"excluded_mode")
+        self.assertEqual(spells[tele["index"]]["sample"]["facts"]["displayed_maps"],["Đấu Trường"])

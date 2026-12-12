@@ -65,3 +65,5 @@ Reviewed independent map historical-parameter receipt at exact backlog blob `83c
 Reviewed Map integrated QA at exact backlog blob `271c39fe946941862f26b9661a6e8ae35902098c`; prior Yi and ledger unchanged. Compatibility hash only, no model/pin/runtime change. Native QA pending.
 
 Map rune target scope review at backlog blob `af0f9b4aa901d55900890df207dfb2ffaa269381` extends shared documentary query only; existing Yi receipts and ledger unchanged. Exact compatibility hash updated; no model/pin changes. Native QA pending.
+
+Reviewed shared map item/spell target receipt at exact backlog blob `d208fc099c4ccfe09965b4176626ecc48d68b3c8`; no Yi simulation changes, compatibility hash only. Native QA pending.
