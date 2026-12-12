@@ -50,3 +50,6 @@ Verified `969dcc0118b8d14be8510585ad91ae5cabe079e5`: Core 398/398, Yi Lab 379/37
 
 ## Map Elements independent Core phase (2026-12-12)
 Reviewed backlog-only documentary addition and active sequencing override; existing Master Yi acceptance, all historical formulas and protected pins retained. Update exact reviewed backlog blob to `44d0f4333ff6b80e8dcaadeb84058f15c29dd7e4` for compatibility only. No Yi simulator changes or new runtime admission. Native CI pending.
+
+## Map material route compatibility (2026-12-12)
+Reviewed map-only additions and historical references; exact backlog blob `b3802c6244d86e8a3718aecf2e1a32bad6a05c72`. No prior Yi coefficients, models, R2 pins or simulator changes. Native QA pending.

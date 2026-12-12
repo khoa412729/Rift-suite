@@ -975,7 +975,7 @@
     "planning_only": false,
     "status": "map_elements_depth_and_cross_domain_candidate",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Continue individual map depth: unshown stats, rewards, timers, target predicates, corrected ledger with required native refresh, then complete Map × Map and all map pair/triple/four-component families; re-review Yi × Map only after map acceptance. Do not advance remaining champions, Lab/Strategy or inter-champion interactions.",
+    "next": "Resolve remaining identity routes and map field depth; integrate corrected ledger and derived reports with native refresh; complete repeated-effect/order QA and then bounded Map acceptance. Preserve Yi, Lab/Strategy freeze, inter-champion deferral.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -24507,7 +24507,7 @@
     "map_elements_phase": {
       "date": "2026-12-12",
       "baseline": "8bb1263ba4967e909daa343c8fae71b7e8486e26",
-      "state": "source_backed_depth_and_initial_interaction_candidate",
+      "state": "depth_and_material_family_routing_candidate",
       "scope": "Independent standard 5v5 Map Elements, map-only and map × item/rune/spell including all pair/triple/four-domain material families. 41 owner navigation groups are not exhaustive map identity inventory.",
       "source_paths": [
         "evidence/owner_client_tooltip_intake_2026-12-10.json#folders[name=Map Elements]",
@@ -26400,6 +26400,443 @@
           "negative_control": "Do not treat fountain or fruit as allied ability cast.",
           "actual_result": null,
           "current_admission": false
+        },
+        {
+          "id": "crystal_backdoor",
+          "map_groups": [
+            "outer_turret",
+            "inner_turret",
+            "inhibitor_turret",
+            "melee_minion"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "turret_spawn",
+            "crystal_clock",
+            "eligible_crystal_state",
+            "eligible_champion_basic_attack",
+            "crystal_detonation"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "limit": "No minion presence under backdoor blocks detonation; growth may progress while suppressed. Exact same-frame order unresolved.",
+          "negative_control": "No detonation solely on allied minion attack or unattackable turret.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "scuttler_vision_speed",
+          "map_groups": [
+            "scuttler",
+            "brush",
+            "wards_sweeper"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "scuttler_death",
+            "shrine_created",
+            "eligible_ally_crossing",
+            "speed_state"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "Shrine reveal enemy and allied OOC speed distinct; brush/ward vision ownership not merged.",
+          "negative_control": "Shrine cross is not ward placement or enemy champion takedown.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "baron_gaze_debuff",
+          "map_groups": [
+            "baron"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "baron_eligible_hit",
+            "gaze_if_solo",
+            "baron_resist_debuff_stack"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "limit": "Separate 7.0 non-basic Gaze and 7.3 resist reduction attack/ability stack, no global merge.",
+          "negative_control": "No +9 MR to Baron per cursed target.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "red_transfer_champion_death",
+          "map_groups": [
+            "red_normal",
+            "red_evolved",
+            "red_advanced"
+          ],
+          "items": [],
+          "runes": [],
+          "spells": [],
+          "events": [
+            "buff_held",
+            "eligible_owner_death",
+            "killer_transfer"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Separate initial grant, pickup, team phase and transferred instance; duration reset unknown.",
+          "negative_control": "Do not transfer from unrelated death or copy to all allies.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "plant_seed_ward_replacement",
+          "map_groups": [
+            "honeyfruit",
+            "blast_cone",
+            "scryer_bloom",
+            "wards_sweeper"
+          ],
+          "items": [],
+          "runes": [
+            "rune:ixtali-seedjar",
+            "rune:zombie-ward"
+          ],
+          "spells": [],
+          "events": [
+            "eligible_plant_activation",
+            "seed_collection",
+            "slot_replacement",
+            "independent_ward_destruction"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Seed and zombie ward routes distinct; availability/slot restore and selection legality unresolved.",
+          "negative_control": "Plant destruction is not enemy ward destruction.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "legend_clear_credit",
+          "map_groups": [
+            "krugs",
+            "wolves",
+            "raptors",
+            "gromp"
+          ],
+          "items": [],
+          "runes": [
+            "rune:legend-haste",
+            "rune:overgrowth"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "eligible_unit_death",
+            "legend_credit_sample",
+            "nearby_overgrowth_sample",
+            "conditional_camp_clear",
+            "conservation_consume"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "limit": "Per-unit vs camp event, stack weights and credit sampling distinct; no combined count.",
+          "negative_control": "Do not grant Conservation for every Krug child death.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "support_farm_bounty",
+          "map_groups": [
+            "melee_minion",
+            "gromp"
+          ],
+          "items": [
+            "item:relic-shield"
+          ],
+          "runes": [
+            "rune:first-strike"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "eligible_farm_reward",
+            "source_classification",
+            "bounty_input_if_eligible",
+            "out_of_combat_bounty_update"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "Support/Smite legality not asserted; First Strike exclusion vs farm positive/neutral ratio. No tier/rounding assumption.",
+          "negative_control": "Do not put excluded First Strike gold into farm bucket.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "smite_stat_scaling",
+          "map_groups": [
+            "gromp",
+            "baron",
+            "mountain_dragon"
+          ],
+          "items": [
+            "item:riftmaker"
+          ],
+          "runes": [
+            "rune:overgrowth"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "eligible_stat_update",
+            "sample_bonus_stats",
+            "smite_burn_packet"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Use 7.3f burn base and resistance ratio; other coefficients historical unless independently verified. Do not choose conversion order.",
+          "negative_control": "Smite cast true packet not burn; no map stat double counting.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "baron_minion_item_rune",
+          "map_groups": [
+            "baron",
+            "cannon_minion",
+            "super_minion",
+            "outer_turret"
+          ],
+          "items": [
+            "item:sunfire-aegis"
+          ],
+          "runes": [
+            "rune:demolish"
+          ],
+          "spells": [],
+          "events": [
+            "eligible_minion_burn",
+            "target_class_protection",
+            "conditional_item_packet",
+            "independent_turret_attack"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "7.3d protection depends on source and minion class; separate turret damage from wave clear.",
+          "negative_control": "No Demolish increment on burn or minion damage; no Hand of Baron on super.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "honeyfruit_wounds_recovery",
+          "map_groups": [
+            "honeyfruit",
+            "ocean_dragon"
+          ],
+          "items": [
+            "item:warmog-s-armor"
+          ],
+          "runes": [
+            "rune:revitalize"
+          ],
+          "spells": [
+            "spell:ignite"
+          ],
+          "events": [
+            "eligible_pickup",
+            "eligible_wounds_state",
+            "recovery_sample"
+          ],
+          "precedence": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Whether pickup affected by healing modifiers and state sampling unresolved; ignite target champion only.",
+          "negative_control": "Do not ignite plant or assume heal shield power applies to all recovery.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "portal_flash_cooldown",
+          "map_groups": [
+            "portal",
+            "mountain_terrain"
+          ],
+          "items": [
+            "item:crimson-lucidity"
+          ],
+          "runes": [
+            "rune:hextech-flashtraption"
+          ],
+          "spells": [
+            "spell:flash"
+          ],
+          "events": [
+            "eligible_flash_cast",
+            "spell_cooldown_state",
+            "replacement_availability"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Portal channel separate, no universal cooldown reduction or cast cancellation; spell replacement mechanics scoped.",
+          "negative_control": "Portal use not Flash cast or Hexflash charge.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "elder_execute_credit",
+          "map_groups": [
+            "elder",
+            "infernal_dragon"
+          ],
+          "items": [
+            "item:the-collector"
+          ],
+          "runes": [
+            "rune:eyeball-collector"
+          ],
+          "spells": [
+            "spell:ignite"
+          ],
+          "events": [
+            "eligible_champion_damage",
+            "independent_threshold_checks",
+            "conditional_single_death",
+            "eligible_credit"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "Elder and Collector thresholds, rune credit, lethal packet and attribution unresolved; no precedence selected between executes.",
+          "negative_control": "Do not execute Baron with Elder/Collector champion-only branch or award duplicate kill.",
+          "actual_result": null,
+          "current_admission": false
         }
       ],
       "metrics": {
@@ -26410,8 +26847,8 @@
         "historical_monster_stat_classes": 15,
         "additional_map_identity_candidates": 3,
         "source_pages": 8,
-        "scenario_count": 18,
-        "precedence_edges": 42,
+        "scenario_count": 30,
+        "precedence_edges": 73,
         "actual_results": 0,
         "current_admissions": 0
       },
@@ -26419,7 +26856,2919 @@
       "native_ci": "pending",
       "runtime_activation_allowed": false,
       "release_admitted": false,
-      "external_empirical_deferred": true
+      "external_empirical_deferred": true,
+      "material_family_review": {
+        "baseline": "6829b5ddf4d07eccc67db210a1d2cb1de4f14bf6",
+        "prior_ci": [
+          {
+            "name": "Suite laboratory QA",
+            "id": 48944098346,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite core QA",
+            "id": 48944098438,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48944098348,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48944098427,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "state": "first_material_family_routing_candidate",
+        "families": [
+          {
+            "id": "monster_damage",
+            "map_groups": [
+              "gromp",
+              "wolves",
+              "krugs",
+              "raptors",
+              "blue_normal",
+              "blue_evolved",
+              "blue_advanced",
+              "red_normal",
+              "red_evolved",
+              "red_advanced",
+              "scuttler",
+              "baron",
+              "herald",
+              "elder",
+              "infernal_dragon",
+              "mountain_dragon",
+              "ocean_dragon"
+            ],
+            "items": [
+              "item:blade-of-the-ruined-king",
+              "item:sunfire-aegis",
+              "item:bami-s-cinder",
+              "item:hollow-radiance",
+              "item:blackfire-torch",
+              "item:fated-ashes",
+              "item:statikk-shiv",
+              "item:spear-of-shojin",
+              "item:hextech-rocketbelt"
+            ],
+            "runes": [
+              "rune:fleet-footwork"
+            ],
+            "spells": [
+              "spell:smite"
+            ],
+            "rule": "Positive named PvE branches: keep each packet and target class separate.",
+            "limit": "Monster cap and damage basis per item; epic eligibility, ticks and first hit order not universally selected.",
+            "current_admission": false
+          },
+          {
+            "id": "structure_attack",
+            "map_groups": [
+              "outer_turret",
+              "inner_turret",
+              "inhibitor_turret"
+            ],
+            "items": [
+              "item:hullbreaker",
+              "item:trinity-force",
+              "item:sheen",
+              "item:lich-bane",
+              "item:iceborn-gauntlet",
+              "item:titanic-hydra",
+              "item:divine-sunderer"
+            ],
+            "runes": [
+              "rune:demolish"
+            ],
+            "spells": [],
+            "rule": "Structure branch or explicitly unresolved structure coefficient; independent eligible attacks and crystal detonation.",
+            "limit": "Do not extend to Nexus or count secondary packets/minion attacks; shared Spellblade selection guard.",
+            "current_admission": false
+          },
+          {
+            "id": "minion_clear",
+            "map_groups": [
+              "melee_minion",
+              "caster_minion",
+              "cannon_minion",
+              "cannon_vehicle",
+              "super_minion"
+            ],
+            "items": [
+              "item:sunfire-aegis",
+              "item:bami-s-cinder",
+              "item:hollow-radiance",
+              "item:statikk-shiv",
+              "item:boots-of-mana",
+              "item:spellslinger-s-shoes"
+            ],
+            "runes": [
+              "rune:fleet-footwork"
+            ],
+            "spells": [
+              "spell:smite"
+            ],
+            "rule": "Named minion damage/heal or cast target route; siege and super classes separate.",
+            "limit": "Baron and push protection, cap, kill credit and targeting not inferred.",
+            "current_admission": false
+          },
+          {
+            "id": "kill_progress",
+            "map_groups": [
+              "gromp",
+              "wolves",
+              "raptors",
+              "krugs",
+              "scuttler",
+              "baron",
+              "herald",
+              "elder",
+              "infernal_dragon",
+              "mountain_dragon",
+              "ocean_dragon",
+              "melee_minion",
+              "caster_minion",
+              "cannon_minion",
+              "cannon_vehicle",
+              "super_minion"
+            ],
+            "items": [
+              "item:hollow-radiance"
+            ],
+            "runes": [
+              "rune:overgrowth",
+              "rune:eyeball-collector",
+              "rune:legend-haste",
+              "rune:legend-alacrity",
+              "rune:legend-bloodline"
+            ],
+            "spells": [
+              "spell:smite"
+            ],
+            "rule": "Separate unit death, eligible kill, nearby participation, epic takedown and camp clear; rune-specific credit gates.",
+            "limit": "No shared credit rule between Legend variants, Overgrowth, Eyeball, Smite or Desolate; named rule checked independently.",
+            "current_admission": false
+          },
+          {
+            "id": "support_economy",
+            "map_groups": [
+              "melee_minion",
+              "caster_minion",
+              "cannon_minion",
+              "super_minion",
+              "gromp",
+              "wolves",
+              "raptors",
+              "krugs",
+              "wards_sweeper"
+            ],
+            "items": [
+              "item:relic-shield",
+              "item:spectral-sickle",
+              "item:black-mist-scythe",
+              "item:bulwark-of-the-mountain"
+            ],
+            "runes": [],
+            "spells": [
+              "spell:smite"
+            ],
+            "rule": "Support quest, reduced farm reward, ward access and Smite Conservation have different roles and clocks.",
+            "limit": "No legal simultaneous support/jungle selection or uniform bonus gold assumption.",
+            "current_admission": false
+          },
+          {
+            "id": "ward_plant",
+            "map_groups": [
+              "wards_sweeper",
+              "scryer_bloom",
+              "honeyfruit",
+              "blast_cone",
+              "brush"
+            ],
+            "items": [],
+            "runes": [
+              "rune:botanist",
+              "rune:ixtali-seedjar",
+              "rune:zombie-ward"
+            ],
+            "spells": [],
+            "rule": "Plant activation, collectible, trinket replacement, ward destruction and reveal are separate.",
+            "limit": "Botanist rewards per named plant; no ward count, stealth reveal or seed reuse inferred.",
+            "current_admission": false
+          },
+          {
+            "id": "movement",
+            "map_groups": [
+              "wind_zone",
+              "scuttler",
+              "portal",
+              "fountain",
+              "blast_cone",
+              "infernal_terrain",
+              "mountain_terrain",
+              "ocean_terrain"
+            ],
+            "items": [
+              "item:armorcrusher-boots",
+              "item:youmuu-s-ghostblade",
+              "item:dead-man-s-plate",
+              "item:rapid-firecannon",
+              "item:stormrazor",
+              "item:statikk-shiv",
+              "item:shurelya-s-battlesong",
+              "item:stridebreaker",
+              "item:hextech-rocketbelt"
+            ],
+            "runes": [
+              "rune:celerity",
+              "rune:nimbus-cloak",
+              "rune:relentless-hunter",
+              "rune:fleet-footwork",
+              "rune:hextech-flashtraption"
+            ],
+            "spells": [
+              "spell:flash",
+              "spell:ghost",
+              "spell:heal",
+              "spell:teleport"
+            ],
+            "rule": "Movement state, position and cast gates interact but are not identical; no universal additive speed.",
+            "limit": "Terrain geometry, caps, movement-to-charge eligibility and portal cancellation unresolved; Teleport source standard only.",
+            "current_admission": false
+          },
+          {
+            "id": "healing_shield",
+            "map_groups": [
+              "fountain",
+              "honeyfruit",
+              "ocean_dragon",
+              "mountain_dragon"
+            ],
+            "items": [
+              "item:warmog-s-armor",
+              "item:bloodthirster",
+              "item:gargoyle-stoneplate",
+              "item:harmonic-echo",
+              "item:redemption",
+              "item:ardent-censer",
+              "item:staff-of-flowing-water",
+              "item:echoes-of-helia"
+            ],
+            "runes": [
+              "rune:revitalize",
+              "rune:absolute-focus",
+              "rune:last-stand"
+            ],
+            "spells": [
+              "spell:heal",
+              "spell:barrier",
+              "spell:ignite"
+            ],
+            "rule": "Recovery, self versus ally application, shield versus HP restoration, and healing reduction have distinct recipients.",
+            "limit": "Candidate only: map recovery may bypass ally-cast trigger, heal power or vamp; not all listed effects positively trigger.",
+            "current_admission": false
+          },
+          {
+            "id": "incoming_guard",
+            "map_groups": [
+              "outer_turret",
+              "inner_turret",
+              "inhibitor_turret",
+              "nexus",
+              "gromp",
+              "krugs",
+              "wolves",
+              "raptors",
+              "baron",
+              "elder",
+              "blast_cone"
+            ],
+            "items": [
+              "item:sterak-s-gage",
+              "item:immortal-shieldbow",
+              "item:maw-of-malmortius",
+              "item:death-s-dance",
+              "item:guardian-angel",
+              "item:gargoyle-stoneplate",
+              "item:zhonya-s-hourglass",
+              "item:seeker-s-armguard",
+              "item:quicksilver-sash",
+              "item:mercurial-scimitar"
+            ],
+            "runes": [
+              "rune:bone-plating",
+              "rune:nullifying-orb",
+              "rune:perseverance",
+              "rune:second-wind"
+            ],
+            "spells": [
+              "spell:barrier",
+              "spell:cleanse",
+              "spell:exhaust",
+              "spell:smite"
+            ],
+            "rule": "Map incoming damage and displacement against threshold, source class and mitigation predicates; champion-only guards remain negative cases.",
+            "limit": "No tower/monster damage treated as champion damage; no map CC automatically removable; no true damage or shield order assumed.",
+            "current_admission": false
+          },
+          {
+            "id": "cooldown_resource",
+            "map_groups": [
+              "blue_normal",
+              "blue_evolved",
+              "blue_advanced",
+              "fountain",
+              "honeyfruit",
+              "baron"
+            ],
+            "items": [
+              "item:ionian-boots-of-lucidity",
+              "item:crimson-lucidity",
+              "item:navori-quickblades",
+              "item:archangel-s-staff",
+              "item:manamune",
+              "item:tear-of-the-goddess",
+              "item:winter-s-approach",
+              "item:rod-of-ages",
+              "item:whispering-circlet"
+            ],
+            "runes": [
+              "rune:legend-haste",
+              "rune:transcendence",
+              "rune:manaflow-band",
+              "rune:axiom-arcanist"
+            ],
+            "spells": [
+              "spell:smite",
+              "spell:teleport",
+              "spell:flash"
+            ],
+            "rule": "Haste, mana recovery, cast charge and summoner cooldown are separate units; map mana pickup not mana spend.",
+            "limit": "No blue haste application to summoner CD, no refund/charge tick from mere regeneration; spell upgrade separate.",
+            "current_admission": false
+          },
+          {
+            "id": "champion_hit_buffs",
+            "map_groups": [
+              "red_normal",
+              "red_evolved",
+              "red_advanced",
+              "infernal_dragon",
+              "ocean_dragon",
+              "mountain_dragon",
+              "elder"
+            ],
+            "items": [
+              "item:black-cleaver",
+              "item:mortal-reminder",
+              "item:morellonomicon",
+              "item:oblivion-orb",
+              "item:executioner-s-calling",
+              "item:serpent-s-fang",
+              "item:oceanid-s-trident",
+              "item:frozen-heart",
+              "item:abyssal-mask",
+              "item:bloodletter-s-curse",
+              "item:muramana",
+              "item:the-collector"
+            ],
+            "runes": [
+              "rune:cheap-shot",
+              "rune:conqueror",
+              "rune:lethal-tempo",
+              "rune:electrocute",
+              "rune:scorch",
+              "rune:first-strike",
+              "rune:brutal",
+              "rune:triumph"
+            ],
+            "spells": [
+              "spell:exhaust",
+              "spell:ignite",
+              "spell:smite"
+            ],
+            "rule": "Map buff payloads may affect champion combat but source ownership, hit class, execute and modifier gates must be individually established.",
+            "limit": "No extra independent attack from red or soul, no blanket penetration to true damage, no champion kill credit from objective kill.",
+            "current_admission": false
+          },
+          {
+            "id": "map_stat_feedback",
+            "map_groups": [
+              "infernal_dragon",
+              "mountain_dragon",
+              "ocean_dragon",
+              "baron",
+              "blue_normal",
+              "blue_evolved",
+              "blue_advanced"
+            ],
+            "items": [
+              "item:rabadon-s-deathcap",
+              "item:overlord-s-bloodmail",
+              "item:heartsteel",
+              "item:riftmaker",
+              "item:terminus"
+            ],
+            "runes": [
+              "rune:gathering-storm",
+              "rune:absolute-focus",
+              "rune:overgrowth",
+              "rune:unshakeable"
+            ],
+            "spells": [
+              "spell:smite"
+            ],
+            "rule": "Map-granted stats may enter existing formula buckets only when basis established; dragon slayer, soul, Hand of Baron, and rune stacks separate.",
+            "limit": "Temporary stats, bonus vs base, adaptive selection and snapshots unresolved; no multiplicative order selected.",
+            "current_admission": false
+          },
+          {
+            "id": "bounty_gold",
+            "map_groups": [
+              "melee_minion",
+              "caster_minion",
+              "cannon_minion",
+              "cannon_vehicle",
+              "super_minion",
+              "gromp",
+              "wolves",
+              "krugs",
+              "raptors",
+              "scuttler",
+              "baron",
+              "herald",
+              "elder",
+              "outer_turret",
+              "inner_turret",
+              "inhibitor_turret"
+            ],
+            "items": [
+              "item:the-collector",
+              "item:relic-shield",
+              "item:spectral-sickle",
+              "item:black-mist-scythe",
+              "item:bulwark-of-the-mountain"
+            ],
+            "runes": [
+              "rune:first-strike",
+              "rune:botanist"
+            ],
+            "spells": [
+              "spell:smite"
+            ],
+            "rule": "Gold source tag matters; 7.2 excludes First Strike/Collector bonus gold, 7.3h positive/neutral rates separate farm and kill/assist.",
+            "limit": "Do not generalize exclusion to all support or rune gold, infer tiers or integer rounding.",
+            "current_admission": false
+          }
+        ],
+        "identity_routes": {
+          "items": [
+            {
+              "id": "item:abyssal-mask",
+              "source_receipt_row": "item:abyssal-mask",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:aether-wisp",
+              "source_receipt_row": "item:aether-wisp",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:amaranth-s-twinguard",
+              "source_receipt_row": "item:amaranth-s-twinguard",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:amplifying-tome",
+              "source_receipt_row": "item:amplifying-tome",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:archangel-s-staff",
+              "source_receipt_row": "item:archangel-s-staff",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:ardent-censer",
+              "source_receipt_row": "item:ardent-censer",
+              "families": [
+                "healing_shield"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:armorcrusher-boots",
+              "source_receipt_row": "item:armorcrusher-boots",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:armored-advance",
+              "source_receipt_row": "item:armored-advance",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:b-f-sword",
+              "source_receipt_row": "item:b-f-sword",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:bami-s-cinder",
+              "source_receipt_row": "item:bami-s-cinder",
+              "families": [
+                "monster_damage",
+                "minion_clear"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:bandleglass-mirror",
+              "source_receipt_row": "item:bandleglass-mirror",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:banshee-s-veil",
+              "source_receipt_row": "item:banshee-s-veil",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:berserker-s-greaves",
+              "source_receipt_row": "item:berserker-s-greaves",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:black-cleaver",
+              "source_receipt_row": "item:black-cleaver",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:black-mist-scythe",
+              "source_receipt_row": "item:black-mist-scythe",
+              "families": [
+                "support_economy",
+                "bounty_gold"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:blackfire-torch",
+              "source_receipt_row": "item:blackfire-torch",
+              "families": [
+                "monster_damage"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:blade-of-the-ruined-king",
+              "source_receipt_row": "item:blade-of-the-ruined-king",
+              "families": [
+                "monster_damage"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:blasting-wand",
+              "source_receipt_row": "item:blasting-wand",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:bloodletter-s-curse",
+              "source_receipt_row": "item:bloodletter-s-curse",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:bloodthirster",
+              "source_receipt_row": "item:bloodthirster",
+              "families": [
+                "healing_shield"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:boots-of-dynamism",
+              "source_receipt_row": "item:boots-of-dynamism",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:boots-of-mana",
+              "source_receipt_row": "item:boots-of-mana",
+              "families": [
+                "minion_clear"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:boots-of-speed",
+              "source_receipt_row": "item:boots-of-speed",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:bramble-vest",
+              "source_receipt_row": "item:bramble-vest",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:brawler-s-gloves",
+              "source_receipt_row": "item:brawler-s-gloves",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:bulwark-of-the-mountain",
+              "source_receipt_row": "item:bulwark-of-the-mountain",
+              "families": [
+                "support_economy",
+                "bounty_gold"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:catalyst-of-aeons",
+              "source_receipt_row": "item:catalyst-of-aeons",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:caulfield-s-warhammer",
+              "source_receipt_row": "item:caulfield-s-warhammer",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:chain-vest",
+              "source_receipt_row": "item:chain-vest",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:chainlaced-crushers",
+              "source_receipt_row": "item:chainlaced-crushers",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:chempunk-chainsword",
+              "source_receipt_row": "item:chempunk-chainsword",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:cloth-armor",
+              "source_receipt_row": "item:cloth-armor",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:cosmic-drive",
+              "source_receipt_row": "item:cosmic-drive",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:crimson-lucidity",
+              "source_receipt_row": "item:crimson-lucidity",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:cryptbloom",
+              "source_receipt_row": "item:cryptbloom",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:dagger",
+              "source_receipt_row": "item:dagger",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:dawnshroud",
+              "source_receipt_row": "item:dawnshroud",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:dead-man-s-plate",
+              "source_receipt_row": "item:dead-man-s-plate",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:death-s-dance",
+              "source_receipt_row": "item:death-s-dance",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:diadem-of-songs",
+              "source_receipt_row": "item:diadem-of-songs",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:divine-sunderer",
+              "source_receipt_row": "item:divine-sunderer",
+              "families": [
+                "structure_attack"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:dusk-and-dawn",
+              "source_receipt_row": "item:dusk-and-dawn",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:duskblade-of-draktharr",
+              "source_receipt_row": "item:duskblade-of-draktharr",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:echoes-of-helia",
+              "source_receipt_row": "item:echoes-of-helia",
+              "families": [
+                "healing_shield"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:eclipse",
+              "source_receipt_row": "item:eclipse",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:edge-of-night",
+              "source_receipt_row": "item:edge-of-night",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:essence-reaver",
+              "source_receipt_row": "item:essence-reaver",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:executioner-s-calling",
+              "source_receipt_row": "item:executioner-s-calling",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:experimental-hexplate",
+              "source_receipt_row": "item:experimental-hexplate",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:fated-ashes",
+              "source_receipt_row": "item:fated-ashes",
+              "families": [
+                "monster_damage"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:fiendhunter-bolts",
+              "source_receipt_row": "item:fiendhunter-bolts",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:fiendish-codex",
+              "source_receipt_row": "item:fiendish-codex",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:fimbulwinter",
+              "source_receipt_row": "item:fimbulwinter",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:forbidden-idol",
+              "source_receipt_row": "item:forbidden-idol",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:force-of-nature",
+              "source_receipt_row": "item:force-of-nature",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:frozen-heart",
+              "source_receipt_row": "item:frozen-heart",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:galeforce",
+              "source_receipt_row": "item:galeforce",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:gargoyle-stoneplate",
+              "source_receipt_row": "item:gargoyle-stoneplate",
+              "families": [
+                "healing_shield",
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:giant-s-belt",
+              "source_receipt_row": "item:giant-s-belt",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:glacial-shroud",
+              "source_receipt_row": "item:glacial-shroud",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:gluttonous-greaves",
+              "source_receipt_row": "item:gluttonous-greaves",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:goredrinker",
+              "source_receipt_row": "item:goredrinker",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:guardian-angel",
+              "source_receipt_row": "item:guardian-angel",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:guinsoo-s-rageblade",
+              "source_receipt_row": "item:guinsoo-s-rageblade",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:gunmetal-greaves",
+              "source_receipt_row": "item:gunmetal-greaves",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:harmonic-echo",
+              "source_receipt_row": "item:harmonic-echo",
+              "families": [
+                "healing_shield"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:haunting-guise",
+              "source_receipt_row": "item:haunting-guise",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:hearthbound-axe",
+              "source_receipt_row": "item:hearthbound-axe",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:heartsteel",
+              "source_receipt_row": "item:heartsteel",
+              "families": [
+                "map_stat_feedback"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:hexdrinker",
+              "source_receipt_row": "item:hexdrinker",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:hexoptics-c44",
+              "source_receipt_row": "item:hexoptics-c44",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:hextech-alternator",
+              "source_receipt_row": "item:hextech-alternator",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:hextech-rocketbelt",
+              "source_receipt_row": "item:hextech-rocketbelt",
+              "families": [
+                "monster_damage",
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:hollow-radiance",
+              "source_receipt_row": "item:hollow-radiance",
+              "families": [
+                "monster_damage",
+                "minion_clear",
+                "kill_progress"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:horizon-focus",
+              "source_receipt_row": "item:horizon-focus",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:hullbreaker",
+              "source_receipt_row": "item:hullbreaker",
+              "families": [
+                "structure_attack"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:iceborn-gauntlet",
+              "source_receipt_row": "item:iceborn-gauntlet",
+              "families": [
+                "structure_attack"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:immortal-shieldbow",
+              "source_receipt_row": "item:immortal-shieldbow",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:immortal-treads",
+              "source_receipt_row": "item:immortal-treads",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:imperial-mandate",
+              "source_receipt_row": "item:imperial-mandate",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:infinity-edge",
+              "source_receipt_row": "item:infinity-edge",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:infinity-orb",
+              "source_receipt_row": "item:infinity-orb",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:ionian-boots-of-lucidity",
+              "source_receipt_row": "item:ionian-boots-of-lucidity",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:jaurim-s-fist",
+              "source_receipt_row": "item:jaurim-s-fist",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:kaenic-rookern",
+              "source_receipt_row": "item:kaenic-rookern",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:kindlegem",
+              "source_receipt_row": "item:kindlegem",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:kircheis-shard",
+              "source_receipt_row": "item:kircheis-shard",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:knight-s-vow",
+              "source_receipt_row": "item:knight-s-vow",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:kraken-slayer",
+              "source_receipt_row": "item:kraken-slayer",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:last-whisper",
+              "source_receipt_row": "item:last-whisper",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:liandry-s-torment",
+              "source_receipt_row": "item:liandry-s-torment",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:lich-bane",
+              "source_receipt_row": "item:lich-bane",
+              "families": [
+                "structure_attack"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:locket-of-the-iron-solari",
+              "source_receipt_row": "item:locket-of-the-iron-solari",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:long-sword",
+              "source_receipt_row": "item:long-sword",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:lord-dominik-s-regard",
+              "source_receipt_row": "item:lord-dominik-s-regard",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:lost-chapter",
+              "source_receipt_row": "item:lost-chapter",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:luden-s-echo",
+              "source_receipt_row": "item:luden-s-echo",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:malignance",
+              "source_receipt_row": "item:malignance",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:manamune",
+              "source_receipt_row": "item:manamune",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:mantle-of-the-twelfth-hour",
+              "source_receipt_row": "item:mantle-of-the-twelfth-hour",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:maw-of-malmortius",
+              "source_receipt_row": "item:maw-of-malmortius",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:mejai-s-soulstealer",
+              "source_receipt_row": "item:mejai-s-soulstealer",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:mercurial-scimitar",
+              "source_receipt_row": "item:mercurial-scimitar",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:mercury-s-treads",
+              "source_receipt_row": "item:mercury-s-treads",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:mikael-s-blessing",
+              "source_receipt_row": "item:mikael-s-blessing",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:morellonomicon",
+              "source_receipt_row": "item:morellonomicon",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:mortal-reminder",
+              "source_receipt_row": "item:mortal-reminder",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:muramana",
+              "source_receipt_row": "item:muramana",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:nashor-s-tooth",
+              "source_receipt_row": "item:nashor-s-tooth",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:navori-quickblades",
+              "source_receipt_row": "item:navori-quickblades",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:needlessly-large-rod",
+              "source_receipt_row": "item:needlessly-large-rod",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:negatron-cloak",
+              "source_receipt_row": "item:negatron-cloak",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:noonquiver",
+              "source_receipt_row": "item:noonquiver",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:null-magic-mantle",
+              "source_receipt_row": "item:null-magic-mantle",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:oblivion-orb",
+              "source_receipt_row": "item:oblivion-orb",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:oceanid-s-trident",
+              "source_receipt_row": "item:oceanid-s-trident",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:overlord-s-bloodmail",
+              "source_receipt_row": "item:overlord-s-bloodmail",
+              "families": [
+                "map_stat_feedback"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:phage",
+              "source_receipt_row": "item:phage",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:phantom-dancer",
+              "source_receipt_row": "item:phantom-dancer",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:pickaxe",
+              "source_receipt_row": "item:pickaxe",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:plated-steelcaps",
+              "source_receipt_row": "item:plated-steelcaps",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:quicksilver-sash",
+              "source_receipt_row": "item:quicksilver-sash",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:rabadon-s-deathcap",
+              "source_receipt_row": "item:rabadon-s-deathcap",
+              "families": [
+                "map_stat_feedback"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:radiant-virtue",
+              "source_receipt_row": "item:radiant-virtue",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:randuin-s-omen",
+              "source_receipt_row": "item:randuin-s-omen",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:rapid-firecannon",
+              "source_receipt_row": "item:rapid-firecannon",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:recurve-bow",
+              "source_receipt_row": "item:recurve-bow",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:redemption",
+              "source_receipt_row": "item:redemption",
+              "families": [
+                "healing_shield"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:relic-shield",
+              "source_receipt_row": "item:relic-shield",
+              "families": [
+                "support_economy",
+                "bounty_gold"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:riftmaker",
+              "source_receipt_row": "item:riftmaker",
+              "families": [
+                "map_stat_feedback"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:ring-of-revelation",
+              "source_receipt_row": "item:ring-of-revelation",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:rod-of-ages",
+              "source_receipt_row": "item:rod-of-ages",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:ruby-crystal",
+              "source_receipt_row": "item:ruby-crystal",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:runaan-s-hurricane",
+              "source_receipt_row": "item:runaan-s-hurricane",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:rylai-s-crystal-scepter",
+              "source_receipt_row": "item:rylai-s-crystal-scepter",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:seeker-s-armguard",
+              "source_receipt_row": "item:seeker-s-armguard",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:seraph-s-embrace",
+              "source_receipt_row": "item:seraph-s-embrace",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:serpent-s-fang",
+              "source_receipt_row": "item:serpent-s-fang",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:serrated-dirk",
+              "source_receipt_row": "item:serrated-dirk",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:serylda-s-grudge",
+              "source_receipt_row": "item:serylda-s-grudge",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:sheen",
+              "source_receipt_row": "item:sheen",
+              "families": [
+                "structure_attack"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:shurelya-s-battlesong",
+              "source_receipt_row": "item:shurelya-s-battlesong",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:spear-of-shojin",
+              "source_receipt_row": "item:spear-of-shojin",
+              "families": [
+                "monster_damage"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:spectral-sickle",
+              "source_receipt_row": "item:spectral-sickle",
+              "families": [
+                "support_economy",
+                "bounty_gold"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:spectre-s-cowl",
+              "source_receipt_row": "item:spectre-s-cowl",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:spellslinger-s-shoes",
+              "source_receipt_row": "item:spellslinger-s-shoes",
+              "families": [
+                "minion_clear"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:staff-of-flowing-water",
+              "source_receipt_row": "item:staff-of-flowing-water",
+              "families": [
+                "healing_shield"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:statikk-shiv",
+              "source_receipt_row": "item:statikk-shiv",
+              "families": [
+                "monster_damage",
+                "minion_clear",
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:sterak-s-gage",
+              "source_receipt_row": "item:sterak-s-gage",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:stormrazor",
+              "source_receipt_row": "item:stormrazor",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:stormsurge",
+              "source_receipt_row": "item:stormsurge",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:stridebreaker",
+              "source_receipt_row": "item:stridebreaker",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:sundered-sky",
+              "source_receipt_row": "item:sundered-sky",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:sunfire-aegis",
+              "source_receipt_row": "item:sunfire-aegis",
+              "families": [
+                "monster_damage",
+                "minion_clear"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:tear-of-the-goddess",
+              "source_receipt_row": "item:tear-of-the-goddess",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:terminus",
+              "source_receipt_row": "item:terminus",
+              "families": [
+                "map_stat_feedback"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:the-collector",
+              "source_receipt_row": "item:the-collector",
+              "families": [
+                "champion_hit_buffs",
+                "bounty_gold"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:thornmail",
+              "source_receipt_row": "item:thornmail",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:titanic-hydra",
+              "source_receipt_row": "item:titanic-hydra",
+              "families": [
+                "structure_attack"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:trinity-force",
+              "source_receipt_row": "item:trinity-force",
+              "families": [
+                "structure_attack"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:unending-despair",
+              "source_receipt_row": "item:unending-despair",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:vampiric-scepter",
+              "source_receipt_row": "item:vampiric-scepter",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:verdant-barrier",
+              "source_receipt_row": "item:verdant-barrier",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:void-amethyst",
+              "source_receipt_row": "item:void-amethyst",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:void-staff",
+              "source_receipt_row": "item:void-staff",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:warden-s-mail",
+              "source_receipt_row": "item:warden-s-mail",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:warmog-s-armor",
+              "source_receipt_row": "item:warmog-s-armor",
+              "families": [
+                "healing_shield"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:whispering-circlet",
+              "source_receipt_row": "item:whispering-circlet",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:winged-moonplate",
+              "source_receipt_row": "item:winged-moonplate",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:winter-s-approach",
+              "source_receipt_row": "item:winter-s-approach",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:wit-s-end",
+              "source_receipt_row": "item:wit-s-end",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:yordle-trap",
+              "source_receipt_row": "item:yordle-trap",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:youmuu-s-ghostblade",
+              "source_receipt_row": "item:youmuu-s-ghostblade",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "item:yun-tal-wildarrows",
+              "source_receipt_row": "item:yun-tal-wildarrows",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:zeal",
+              "source_receipt_row": "item:zeal",
+              "families": [],
+              "disposition": "generic_visible_stat_route_pending_map_basis",
+              "current_admission": false
+            },
+            {
+              "id": "item:zeke-s-convergence",
+              "source_receipt_row": "item:zeke-s-convergence",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "item:zhonya-s-hourglass",
+              "source_receipt_row": "item:zhonya-s-hourglass",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            }
+          ],
+          "runes": [
+            {
+              "id": "rune:absolute-focus",
+              "source_receipt_row": "rune:absolute-focus",
+              "families": [
+                "healing_shield",
+                "map_stat_feedback"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:aery",
+              "source_receipt_row": "rune:aery",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:arcane-comet",
+              "source_receipt_row": "rune:arcane-comet",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:axiom-arcanist",
+              "source_receipt_row": "rune:axiom-arcanist",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:battle-zeal",
+              "source_receipt_row": "rune:battle-zeal",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:bone-plating",
+              "source_receipt_row": "rune:bone-plating",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:botanist",
+              "source_receipt_row": "rune:botanist",
+              "families": [
+                "ward_plant",
+                "bounty_gold"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:brutal",
+              "source_receipt_row": "rune:brutal",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:celerity",
+              "source_receipt_row": "rune:celerity",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:chain-assault",
+              "source_receipt_row": "rune:chain-assault",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:cheap-shot",
+              "source_receipt_row": "rune:cheap-shot",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:conqueror",
+              "source_receipt_row": "rune:conqueror",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:coup-de-grace",
+              "source_receipt_row": "rune:coup-de-grace",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:courage-of-the-colossus",
+              "source_receipt_row": "rune:courage-of-the-colossus",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:cut-down",
+              "source_receipt_row": "rune:cut-down",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:dark-harvest",
+              "source_receipt_row": "rune:dark-harvest",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:demolish",
+              "source_receipt_row": "rune:demolish",
+              "families": [
+                "structure_attack"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:electrocute",
+              "source_receipt_row": "rune:electrocute",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:empowered-attack",
+              "source_receipt_row": "rune:empowered-attack",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:empowerment",
+              "source_receipt_row": "rune:empowerment",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:eyeball-collector",
+              "source_receipt_row": "rune:eyeball-collector",
+              "families": [
+                "kill_progress"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:first-strike",
+              "source_receipt_row": "rune:first-strike",
+              "families": [
+                "champion_hit_buffs",
+                "bounty_gold"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:fleet-footwork",
+              "source_receipt_row": "rune:fleet-footwork",
+              "families": [
+                "monster_damage",
+                "minion_clear",
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:font-of-life",
+              "source_receipt_row": "rune:font-of-life",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:gathering-storm",
+              "source_receipt_row": "rune:gathering-storm",
+              "families": [
+                "map_stat_feedback"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:grasp-of-the-undying",
+              "source_receipt_row": "rune:grasp-of-the-undying",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:guardian",
+              "source_receipt_row": "rune:guardian",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:hextech-flashtraption",
+              "source_receipt_row": "rune:hextech-flashtraption",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:hubris",
+              "source_receipt_row": "rune:hubris",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:ice-overlord",
+              "source_receipt_row": "rune:ice-overlord",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:ixtali-seedjar",
+              "source_receipt_row": "rune:ixtali-seedjar",
+              "families": [
+                "ward_plant"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:last-stand",
+              "source_receipt_row": "rune:last-stand",
+              "families": [
+                "healing_shield"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:legend-alacrity",
+              "source_receipt_row": "rune:legend-alacrity",
+              "families": [
+                "kill_progress"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:legend-bloodline",
+              "source_receipt_row": "rune:legend-bloodline",
+              "families": [
+                "kill_progress"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:legend-haste",
+              "source_receipt_row": "rune:legend-haste",
+              "families": [
+                "kill_progress",
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:lethal-tempo",
+              "source_receipt_row": "rune:lethal-tempo",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:manaflow-band",
+              "source_receipt_row": "rune:manaflow-band",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:nimbus-cloak",
+              "source_receipt_row": "rune:nimbus-cloak",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:nullifying-orb",
+              "source_receipt_row": "rune:nullifying-orb",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:overgrowth",
+              "source_receipt_row": "rune:overgrowth",
+              "families": [
+                "kill_progress",
+                "map_stat_feedback"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:perseverance",
+              "source_receipt_row": "rune:perseverance",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:phase-rush",
+              "source_receipt_row": "rune:phase-rush",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:relentless-hunter",
+              "source_receipt_row": "rune:relentless-hunter",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:revitalize",
+              "source_receipt_row": "rune:revitalize",
+              "families": [
+                "healing_shield"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:scorch",
+              "source_receipt_row": "rune:scorch",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:second-wind",
+              "source_receipt_row": "rune:second-wind",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:sudden-impact",
+              "source_receipt_row": "rune:sudden-impact",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:transcendence",
+              "source_receipt_row": "rune:transcendence",
+              "families": [
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:triumph",
+              "source_receipt_row": "rune:triumph",
+              "families": [
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:tyrant",
+              "source_receipt_row": "rune:tyrant",
+              "families": [],
+              "disposition": "unassigned_specific_map_predicate_review",
+              "current_admission": false
+            },
+            {
+              "id": "rune:unshakeable",
+              "source_receipt_row": "rune:unshakeable",
+              "families": [
+                "map_stat_feedback"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "rune:zombie-ward",
+              "source_receipt_row": "rune:zombie-ward",
+              "families": [
+                "ward_plant"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            }
+          ],
+          "spells": [
+            {
+              "id": "spell:barrier",
+              "source_receipt_row": "spell:barrier",
+              "families": [
+                "healing_shield",
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "spell:cleanse",
+              "source_receipt_row": "spell:cleanse",
+              "families": [
+                "incoming_guard"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "spell:exhaust",
+              "source_receipt_row": "spell:exhaust",
+              "families": [
+                "incoming_guard",
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "spell:flash",
+              "source_receipt_row": "spell:flash",
+              "families": [
+                "movement",
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "spell:ghost",
+              "source_receipt_row": "spell:ghost",
+              "families": [
+                "movement"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "spell:heal",
+              "source_receipt_row": "spell:heal",
+              "families": [
+                "movement",
+                "healing_shield"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "spell:ignite",
+              "source_receipt_row": "spell:ignite",
+              "families": [
+                "healing_shield",
+                "champion_hit_buffs"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "spell:smite",
+              "source_receipt_row": "spell:smite",
+              "families": [
+                "monster_damage",
+                "minion_clear",
+                "kill_progress",
+                "support_economy",
+                "incoming_guard",
+                "cooldown_resource",
+                "champion_hit_buffs",
+                "map_stat_feedback",
+                "bounty_gold"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            },
+            {
+              "id": "spell:teleport",
+              "source_receipt_row": "spell:teleport",
+              "families": [
+                "movement",
+                "cooldown_resource"
+              ],
+              "disposition": "named_material_or_boundary_candidate",
+              "current_admission": false
+            }
+          ]
+        },
+        "metrics": {
+          "families": 13,
+          "member_incidences": 149,
+          "by_domain": {
+            "items": {
+              "identities": 177,
+              "assigned": 72,
+              "unassigned": 105,
+              "generic_stat_pending": 35
+            },
+            "runes": {
+              "identities": 52,
+              "assigned": 34,
+              "unassigned": 18,
+              "generic_stat_pending": 0
+            },
+            "spells": {
+              "identities": 9,
+              "assigned": 9,
+              "unassigned": 0,
+              "generic_stat_pending": 0
+            }
+          }
+        },
+        "source_policy": "Membership means targeted material candidate or explicit boundary check, not positive gameplay applicability. No Cartesian pair count, unassigned remains open, generic stat-only remains pending.",
+        "remaining": "Review each unassigned identity by actual owner field predicates; expand family routes, actor ownership, repeated effects and formula traces; no closure claimed.",
+        "current_admissions": 0
+      },
+      "depth_followup": {
+        "date": "2026-12-12",
+        "state": "historical_parameter_and_formula_candidate",
+        "findings": [
+          {
+            "patch": "7.2",
+            "section": "Other Adjustments / Botanist",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "soulflowers_under_turrets_removed": true,
+              "botanist_soulflower_bonus_removed": true,
+              "botanist_fruit_gold": 30
+            },
+            "limits": "Do not equate removed Soulflowers with Spirit Flowers or plant seeds; current variant presence not inferred.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.2",
+            "section": "Battlefield Adjustments / Bounty System",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "excluded_gold_examples": [
+                "first-strike",
+                "the-collector"
+              ],
+              "scoreboard_display_above": 100,
+              "update_after_combat": true,
+              "single_takedown_bonus_cap": 700
+            },
+            "limits": "Historical scope, subsequent tiers/coefficients may change; no rounding or generic exclusion.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.2",
+            "section": "Battlefield Tempo Adjustments",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "siege_max_vs_minion_s": 660,
+              "super_max_vs_minion_s": 1140,
+              "turret_max_ad_s": 1140,
+              "turret_max_bonus_ad": 130,
+              "nexus_shield_decay_start_s": 660,
+              "nexus_max_ad_s": 1110,
+              "baron_lane_minion_reduced_vs_minion_end_s": 360,
+              "base_scryer_first_s": 360
+            },
+            "limits": "Keep dated changes separate from newer owner timing and 7.3 revisions.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.2",
+            "section": "Damage Amplification Mechanic Update",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "item_rune_percentage_amp_and_reduction_apply_to_true_damage": true
+            },
+            "limits": "General publisher rule only; individual target gates, executes, special cases and ordering unresolved.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3",
+            "section": "Battlefield / Smite Adjustments",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "burn_base_endpoints": [
+                30,
+                225
+              ],
+              "bonus_ad_ratio": 0.1,
+              "ap_ratio": 0.12,
+              "bonus_armor_ratio": 0.2,
+              "bonus_mr_ratio": 0.2,
+              "bonus_hp_ratio": 0.03,
+              "post_attack_additional_ticks_cap": 2,
+              "heal_per_second_endpoints": [
+                5,
+                35
+              ],
+              "non_epic_outgoing_damage_multiplier": 0.5,
+              "large_monster_kill_heal_endpoints": [
+                100,
+                260
+              ],
+              "large_monster_heal_cap_level": 9,
+              "cast_heal_removed": true,
+              "old_bonus_attack_ability_damage_removed": true
+            },
+            "limits": "Historical base differs from 7.3a prior-value wording; 7.3f changes burn base/resist ratios; no interpolation or actual tick sampling.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3",
+            "section": "Battlefield / Jungle Economy Adjustments",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "monster_gold_scaling_removed": true,
+              "conservation_interval_s": 20,
+              "conservation_cap": 3,
+              "catchup_team_gold_below_ratio": 0.9,
+              "catchup_own_gold_at_most_team_avg_ratio": 0.95,
+              "lane_xp_with_smite_endpoints": [
+                0.3,
+                1
+              ],
+              "lane_xp_reaches_full_minute": 15,
+              "lane_gold_vs_monster_gold_trigger_ratio": 0.4,
+              "lane_penalty_fraction": 0.5,
+              "lane_penalty_removed_minute": 12,
+              "monster_xp_without_smite_endpoints": [
+                0.5,
+                0.8
+              ],
+              "monster_xp_cap_minute": 12,
+              "upgraded_conservation_interval_s": 30,
+              "upgraded_jungle_river_speed_fraction": 0.05,
+              "upgraded_ooc_speed_fraction": 0.1,
+              "upgraded_extra_gold_per_camp": 20
+            },
+            "limits": "Consumption and gold changed later; phase penalty may stack but exact evaluation not selected; no per-minute interpolation.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3",
+            "section": "Battlefield / Jungle Monster Rules",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "summoned_herald_charge_gold": 50,
+              "baron_energy_surge_ad_ratio": 0.3,
+              "baron_corrosive_fluid_ad_ratio": 0.5,
+              "baron_sundering_breath_ad_ratio": 1,
+              "baron_spike_burst_ad_ratio": 0.5
+            },
+            "limits": "Ratios not complete damage formulas; reward recipient and exact base unknown.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3",
+            "section": "Battlefield / Turret Related Adjustments",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "turret_base_armor_mr": 60,
+              "first_turret_bonus_gold": 150,
+              "outer_global_gold_per_player": 50,
+              "inner_inhib_global_gold_per_player": 25,
+              "old_destroy_gold_removed": true,
+              "plate_nearby_enemy_armor_mr": 5,
+              "plate_nearby_radius": 850,
+              "plate_refresh": true
+            },
+            "limits": "7.3a revised base plate resistance/duration; owner guide has separate wording; no present-day merge.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3",
+            "section": "Battlefield / Minion Push Buffs",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "damage_vs_minions_base_ratio": 0.05,
+              "damage_vs_minions_per_lane_turret_advantage_ratio": 0.05,
+              "damage_reduction_displayed_expression": "1 + lane turret advantage * team average level advantage"
+            },
+            "limits": "Reduction units and 7.3d increased value unresolved; positive level and lane-turret advantage gate; do not evaluate unsupported reduction formula.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3",
+            "section": "Runes / Legend Haste",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "haste_per_stack": 1.5,
+              "cap": 15,
+              "trigger_classes": [
+                "takedown",
+                "monster kill",
+                "minion kill"
+              ]
+            },
+            "limits": "No weight or same-family propagation to other Legend variants.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3",
+            "section": "Runes / Demolish",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "accepted_turret_attacks": 3,
+              "melee_base": 85,
+              "melee_max_hp_ratio": 0.28,
+              "ranged_base": 50,
+              "ranged_max_hp_ratio": 0.2,
+              "damage_type": "physical"
+            },
+            "limits": "Only eligible basic attacks on turrets, not Nexus, minions or crystals.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3f",
+            "section": "Systems / Smite and Conservation",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "burn_base_endpoints": [
+                18,
+                158
+              ],
+              "bonus_armor_ratio": 0.2,
+              "bonus_mr_ratio": 0.2,
+              "conservation_gold": 30,
+              "conservation_behind_gold": 55
+            },
+            "limits": "Do not combine 7.3 coefficients into current model without continuity; 7.3f AAA ARAM separate.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3f",
+            "section": "Items / Soulcast",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "bulwark_gold_per_minute": 60,
+              "black_mist_scythe_gold_per_minute": 60
+            },
+            "limits": "Named item minute clock distinct from lane kill, camp reward or bounty.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3h",
+            "section": "Battlefield / Bounty System",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "positive_neutral_farm_gold_per_bounty_gold": 30,
+              "positive_neutral_kill_assist_gold_per_bounty_gold": 4,
+              "tiers_raised_without_values": true
+            },
+            "limits": "No negative-state or rounding selection.",
+            "current_admission": false
+          },
+          {
+            "patch": "7.3h",
+            "section": "Spells / Teleport",
+            "source_id": "riot_global",
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+            "retrieved_at": "2026-12-12",
+            "region": "global",
+            "mode": "standard_balance",
+            "rule": {
+              "cooldown_s": 180
+            },
+            "limits": "Standard publisher spell identity; Arena owner capture remains excluded; exact legal targets/channel unavailable.",
+            "current_admission": false
+          }
+        ],
+        "formula_probes": [
+          {
+            "id": "monster_bonus_attack",
+            "patch": "7.3",
+            "inputs": [
+              "target_current_hp",
+              "ratio"
+            ],
+            "expression": "target_current_hp * ratio",
+            "limits": "ratio .03 named large Krug/Raptor/Wolf or .05 Gromp/Blue/Red; physical, raw; no target HP ordering",
+            "example": {
+              "input": [
+                2000,
+                0.05
+              ],
+              "expected": 100
+            }
+          },
+          {
+            "id": "smite_resist_component",
+            "patch": "7.3f",
+            "inputs": [
+              "bonus_armor",
+              "bonus_mr"
+            ],
+            "expression": ".2 * (bonus_armor + bonus_mr)",
+            "limits": "isolated burn contribution, not full burn or cast",
+            "example": {
+              "input": [
+                100,
+                50
+              ],
+              "expected": 30
+            }
+          },
+          {
+            "id": "baron_resistance_stack",
+            "patch": "7.3",
+            "inputs": [
+              "accepted_stacks"
+            ],
+            "expression": ".5 * min(100, accepted_stacks)",
+            "limits": "separate per-target stack, attack 1/ability 2; refresh/order unresolved",
+            "example": {
+              "input": [
+                120
+              ],
+              "expected": 50
+            }
+          },
+          {
+            "id": "demolish_melee_raw",
+            "patch": "7.3",
+            "inputs": [
+              "owner_max_hp"
+            ],
+            "expression": "85 + .28 * owner_max_hp",
+            "limits": "third eligible turret attack, raw physical only",
+            "example": {
+              "input": [
+                2500
+              ],
+              "expected": 785
+            }
+          },
+          {
+            "id": "demolish_ranged_raw",
+            "patch": "7.3",
+            "inputs": [
+              "owner_max_hp"
+            ],
+            "expression": "50 + .20 * owner_max_hp",
+            "limits": "third eligible turret attack, raw physical only",
+            "example": {
+              "input": [
+                2500
+              ],
+              "expected": 550
+            }
+          },
+          {
+            "id": "crystal_growth_given_endpoints",
+            "patch": "7.3",
+            "inputs": [
+              "eligible_growth_seconds",
+              "min_damage",
+              "max_damage"
+            ],
+            "expression": "min_damage + (max_damage-min_damage) * min(1,max(0,(eligible_growth_seconds-30)/160))",
+            "limits": "caller supplies valid endpoints and eligible growth; no team-level interpolation, spawn gate or melee multiplier",
+            "example": {
+              "input": [
+                110,
+                100,
+                300
+              ],
+              "expected": 200
+            }
+          },
+          {
+            "id": "positive_neutral_bounty_farm_ratio",
+            "patch": "7.3h",
+            "inputs": [
+              "eligible_farm_gold"
+            ],
+            "expression": "eligible_farm_gold / 30",
+            "limits": "pre-rounding contribution only; excluded source tags and combat update separate",
+            "example": {
+              "input": [
+                300
+              ],
+              "expected": 10
+            }
+          },
+          {
+            "id": "positive_neutral_bounty_kill_ratio",
+            "patch": "7.3h",
+            "inputs": [
+              "eligible_kill_assist_gold"
+            ],
+            "expression": "eligible_kill_assist_gold / 4",
+            "limits": "pre-rounding contribution only; exclude takedown bounty itself per prior rule",
+            "example": {
+              "input": [
+                80
+              ],
+              "expected": 20
+            }
+          },
+          {
+            "id": "legend_haste",
+            "patch": "7.3",
+            "inputs": [
+              "accepted_stacks"
+            ],
+            "expression": "min(15,1.5*accepted_stacks)",
+            "limits": "no kill-to-stack weight inference",
+            "example": {
+              "input": [
+                12
+              ],
+              "expected": 15
+            }
+          },
+          {
+            "id": "baron_protection_packet",
+            "patch": "7.3d",
+            "inputs": [
+              "incoming_packet",
+              "selected_reduction"
+            ],
+            "expression": "incoming_packet * (1-selected_reduction)",
+            "limits": "caller-selected source/class reduction, no other layer or time interpolation",
+            "example": {
+              "input": [
+                1000,
+                0.35
+              ],
+              "expected": 650
+            }
+          }
+        ],
+        "prior_candidate_correction": {
+          "soulflower": "Historical 7.0 candidate removed beneath turrets in 7.2; separate from Spirit Flower; no positive current route.",
+          "baron_gaze": "Original 7.0 publisher sections verified misattribution; keep quarantined clause, ledger refresh still required."
+        },
+        "native_ci": "pending"
+      }
     }
   }
 }
