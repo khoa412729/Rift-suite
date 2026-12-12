@@ -2237,7 +2237,23 @@
         ],
         "native_ci": "pending",
         "runtime_activation_allowed": false,
-        "release_admitted": false
+        "release_admitted": false,
+        "downstream_audit": {
+          "receipt_commit": "7d900bb27d3ef74ca2330ddba36e5c21e1a27d00",
+          "metrics": {
+            "stat_price_checks": 223,
+            "states": {
+              "equal": 218,
+              "outside_pinned_catalog": 3,
+              "different": 2
+            },
+            "explicit_interaction_rows": 29,
+            "distinct_targeted_items": 11
+          },
+          "state": "documentary_candidate",
+          "prior_verified_ci": "048a008c7980c08d571cbd7c3a2fe823d10be612",
+          "remaining": "Laboratory and Strategist executable formula dispatch audit beyond shared pinned stat inputs open."
+        }
       }
     },
     "item_pair_resolution": {
