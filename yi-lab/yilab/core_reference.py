@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "core"
-REVIEWED_HEAD = "9c55fb8ac08f3b04f1a89e052af6b42ea3d8ff93"
+REVIEWED_HEAD = "4ed2e04464ffa217575b9e881fd58aa7ecf8f653"
 EQUIPMENT_REVIEWED_HEAD = "de7eee71743b62a790117b6342583d2443c25e9a"
 REFERENCE_TARGET = "7.3h"
 R2_MODEL_PATCH = "7.3g"
@@ -41,9 +41,9 @@ INPUTS = {
 BASELINE_BLOBS = {
     "ledger": "eb8fca45271050612d5efa1b24627c17065cf248",
     "demand": "33ead33fecc7bde6161098264744b24b3f8881aa",
-    "backlog": "d927e0ef0ddf6d3e1cdf3c7fc99e0845a510b0b9",
+    "backlog": "bf90555826491b2b859213237662fd54e30d9f4a",
     "owner": "2dbf47b9b4dfe41b241f0bb015f26f8b3eeef35e",
-    "owner_items2": "240b5f2f12ea229e4733832f8a93fa8fc19677c8",
+    "owner_items2": "21e41174c8b754abe61bcc57841b3b2fb3077d69",
     "owner_items3": "8d313421cc74dee7f05239be06f0a03c60285b8c",
     "sources": "b23fca4a71fdb966f6af138c2d1c4dd220707097",
     "rights": "1cb43d93eda1883a21a60d46108ad2c404ee36a7",
@@ -192,7 +192,14 @@ def _worker(req):
                     row = {"entity_id": e, "name_vi": row["name_vi"],
                            "source_file_ids": row["source_file_ids"],
                            "fields": {k: v for k, v in row["fields"].items() if k == field},
-                           "canonical_value": None, "current_shop_legal": None}
+                           "canonical_value": None, "current_shop_legal": None,
+                           "historical_strict_catalog_member": row["historical_strict_catalog_member"],
+                           "interaction_impact": {
+                               **row["interaction_impact"],
+                               "field_routes": [x for x in row["interaction_impact"]["field_routes"]
+                                                if x["field"] == field],
+                               "conditional_rules": [],
+                           }}
                 equipment["items2"] = row
             if e in owner3_ids:
                 equipment["items3"] = item_row(owner3, e, field)
