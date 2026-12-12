@@ -2326,6 +2326,48 @@
             }
           }
         }
+      },
+      "items3_interaction_impact": {
+        "receipt": "evidence/owner_client_tooltip_intake_2026-12-11_items3.json#interaction_impact_qa/consumer_audit",
+        "baseline": "f82a14fd729cda4535580cdb40ed0dcb10a7d146",
+        "state": "bounded_documentary_candidate",
+        "metrics": {
+          "effect_fields": 616,
+          "partition": {
+            "named_static_trace": 246,
+            "source_limited_no_named_trace": 39,
+            "documentary_only_no_named_trace": 331
+          },
+          "source_trace_rows": 80,
+          "trace_states": {
+            "partial_model": 57,
+            "historical_difference": 3,
+            "older_source_model": 2,
+            "matching_coefficient_partial": 12,
+            "qualitative_only": 6
+          },
+          "owner_pool_routes": 381,
+          "affected_pools": 68,
+          "pool_dispositions": {
+            "owner_field_supports_existing_route": 276,
+            "owner_documentary_candidate_addition": 99,
+            "outside_historical_catalog_candidate_only": 6
+          },
+          "family_route_counts": {
+            "item_item": 140,
+            "item_rune": 46,
+            "item_spell": 28
+          },
+          "current_admissions": 0,
+          "verified_gameplay": 0
+        },
+        "remaining": [
+          "Named static branches are not proof of live runtime use. Untraced fields preserve documentary evidence and explicit source limits. Historical models and source scope are unchanged.",
+          "Family overlays point to existing rules; no pair/triple outcome or global order selected.",
+          "Native CI pending; no empirical tests."
+        ],
+        "runtime_activation_allowed": false,
+        "release_admitted": false
       }
     },
     "item_pair_resolution": {

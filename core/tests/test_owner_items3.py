@@ -186,3 +186,84 @@ class OwnerItems3Tests(unittest.TestCase):
             ("item:fimbulwinter", "max_mana"),
             ("item:fimbulwinter", "ability_haste"),
         })
+
+
+    def test_effect_consumer_audit_partition_and_source_anchors(self):
+        from pathlib import Path
+        from collections import Counter
+        audit = self.intake["interaction_impact_qa"]["consumer_audit"]
+        root = Path(__file__).resolve().parents[2]
+        rows = owner_items3_documentary(self.intake, self.records, self.receipt)["rows"]
+        fields = {(r["entity_id"], f["pointer"]): f for r in rows for f in r["fields"]
+                  if f["pointer"].startswith("effect.")}
+        self.assertEqual(len(fields), 616)
+        traces = {t["id"]: t for t in audit["source_traces"]}
+        self.assertEqual(len(traces), len(audit["source_traces"]))
+        cache = {}
+        for t in traces.values():
+            self.assertFalse(t["current_admission"])
+            path = root / t["path"]
+            if path not in cache:
+                cache[path] = path.read_text(encoding="utf-8")
+            self.assertIn(t["anchor"], cache[path], t["id"])
+            self.assertTrue(t["fields"])
+            self.assertEqual(len(t["fields"]), len(set(t["fields"])))
+            for p in t["fields"]:
+                self.assertIn((t["entity_id"], p), fields)
+        for (eid, pointer), field in fields.items():
+            self.assertEqual(set(field["consumer_trace_ids"]), {
+                t["id"] for t in traces.values() if t["entity_id"] == eid and pointer in t["fields"]})
+        self.assertEqual(Counter(f["consumer_disposition"] for f in fields.values()), audit["metrics"]["partition"])
+        self.assertFalse(audit["runtime_activation_allowed"] or audit["release_admitted"])
+        b = item_row({"rows": rows}, "item:luden-s-echo", "effect.additional_nearby_targets_max")
+        self.assertEqual(b["fields"][0]["value"], 4)
+        self.assertEqual({t["state"] for t in b["consumer_traces"]}, {"partial_model", "historical_difference"})
+
+    def test_items3_positive_family_overlay(self):
+        from collections import Counter
+        audit = self.intake["interaction_impact_qa"]["consumer_audit"]
+        docs = {"item_item": load("knowledge/item_pair_resolution.json"),
+                "item_rune": load("knowledge/item_rune_resolution.json"),
+                "item_spell": load("knowledge/item_spell_resolution.json")}
+        pair = docs["item_item"]
+        pools = {}
+        for key in ("root_rule_expansion", "scaling_context_expansion", "temporal_event_expansion"):
+            for name, data in pair[key]["pools"].items():
+                self.assertNotIn(name, pools)
+                pools[name] = set(data["members"])
+        for row in pair["qa_review"]["owner_documentary_precedence"]:
+            if row["pool"] in pools:
+                pools[row["pool"]].add(row["entity_id"])
+        for row in pair["qa_review"]["pool_membership_repairs"]:
+            if row["operation"] == "add_reference_membership":
+                pools[row["pool"]].add(row["entity_id"])
+            elif row["operation"] == "exclude_from_target_reference_membership":
+                pools[row["pool"]].discard(row["entity_id"])
+        obs = {o["identity_candidate"]["entity_id"]: o for o in self.intake["observations"]}
+        seen = set()
+        for row in audit["pool_routes"]:
+            eid, pool = row["entity_id"], row["pool"]
+            self.assertNotIn((eid, pool), seen)
+            seen.add((eid, pool))
+            self.assertEqual(row["prior_effective_member"], eid in pools[pool])
+            self.assertFalse(row["current_admission"])
+            for pointer in row["source_pointers"]:
+                section, field = pointer.split(".")
+                self.assertIn(field, obs[eid][section])
+            if not obs[eid]["identity_candidate"]["strict_receipt_catalog"]:
+                self.assertEqual(row["disposition"], "outside_historical_catalog_candidate_only")
+        self.assertEqual(len(seen), audit["metrics"]["owner_pool_routes"])
+        self.assertEqual(Counter(r["disposition"] for r in audit["pool_routes"]), audit["metrics"]["pool_dispositions"])
+        for domain, rows in audit["family_routes"].items():
+            self.assertEqual(len(rows), audit["metrics"]["family_route_counts"][domain])
+            self.assertEqual(len(rows), len({r["pointer"] for r in rows}))
+            for row in rows:
+                obj = docs[domain]
+                for part in row["pointer"].split("/")[1:]:
+                    obj = obj[int(part)] if isinstance(obj, list) else obj[part]
+                self.assertEqual(obj["id"], row["family_id"])
+                self.assertTrue(set(row["pools"]) <= set(pools))
+        self.assertNotIn(("item:dusk-and-dawn", "extra_on_hit"), seen)
+        self.assertNotIn(("item:warmog-s-armor", "heal_shield_power"), seen)
+        self.assertIn(("item:infinity-orb", "flat_magic_pen"), seen)
+        self.assertIn(("item:fimbulwinter", "max_mana_to_shield"), seen)

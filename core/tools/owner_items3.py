@@ -51,6 +51,12 @@ def owner_items3_documentary(intake, records, receipt):
         if r["current_admission"] or r["actual_result"] is not None:
             raise ValueError("unsupported Items 3 result")
         conditionals[r["entity_id"]].append(r)
+    audit = impact.get("consumer_audit", {})
+    traces = defaultdict(list)
+    for t in audit.get("source_traces", []):
+        if t["current_admission"]:
+            raise ValueError("promoted Items 3 trace")
+        traces[t["entity_id"]].append(t)
     rows, seen, covered = [], set(), set()
     def verify_refs(eid, field, value, row):
         for group, equal in (("reference_claim_ids_agree", True), ("reference_claim_ids_differ", False)):
@@ -89,6 +95,13 @@ def owner_items3_documentary(intake, records, receipt):
             fields.append({"pointer": pointer, "field": r.get("field"), "value": value, "semantic_review": r})
         if {k for k in pointers if k.startswith("effect.")} != {"effect." + k for k in item.get("effect", {})}:
             raise ValueError("Items 3 effect coverage mismatch")
+        for f in fields:
+            if f["pointer"].startswith("effect."):
+                links = [t["id"] for t in traces[eid] if f["pointer"] in t["fields"]]
+                f["consumer_trace_ids"] = links
+                f["consumer_disposition"] = ("named_static_trace" if links else
+                    "source_limited_no_named_trace" if f.get("semantic_review", {}).get("disposition") == "explicit_source_limit"
+                    else "documentary_only_no_named_trace")
         recipe = item.get("recipe")
         if recipe:
             if recipe["source_file_id"] not in item["source_file_ids"]:
@@ -104,6 +117,7 @@ def owner_items3_documentary(intake, records, receipt):
                "fields": fields, "price_gold": item.get("price_gold"), "stats": item.get("stats", {}),
                "effect": item.get("effect", {}), "recipe": recipe,
                "conditional_rules": conditionals[eid], "interaction_routes": impact["identity_routes"][eid],
+               "consumer_traces": traces[eid],
                "canonical_value": None, "current_shop_legal": None}
         rows.append(row)
     if (seen != set(impact["identity_routes"]) or not set(routes) <= seen or not set(conditionals) <= seen
@@ -113,6 +127,7 @@ def owner_items3_documentary(intake, records, receipt):
             "observed_region": intake["region"], "scope_compatibility_required": True,
             "project_navigation_patch": "7.3h", "rows": rows,
             "inventory": review["counts"], "tear_lineage": review["tear_lineage"],
+            "consumer_audit_metrics": audit.get("metrics"),
             "canonical_admission": False, "gameplay_verified": False,
             "runtime_activation_allowed": False, "release_admitted": False}
 
@@ -125,6 +140,8 @@ def item_row(projection, entity, field=None):
             "historical_strict_catalog_member": row["historical_strict_catalog_member"],
             "source_file_ids": row["source_file_ids"],
             "fields": [x for x in row["fields"] if field in (x["pointer"], x["field"])],
+            "consumer_traces": [t for t in row["consumer_traces"] if any(
+                field in (f["pointer"], f["field"]) and t["id"] in f.get("consumer_trace_ids", []) for f in row["fields"])],
             "canonical_value": None, "current_shop_legal": None}
 
 def main():
