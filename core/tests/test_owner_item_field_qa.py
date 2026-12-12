@@ -278,3 +278,19 @@ class OwnerItemFieldQATests(unittest.TestCase):
                         self.assertIn(key+":"+rule[identity],row["multi_field_refs"])
                         count += 1
         self.assertEqual(count,137)
+
+    def test_source_limit_followup_exact_inventory(self):
+        from tools.check_research_batch import load
+        from collections import Counter
+        review = load("management/backlog.json")["active_development"]["client_tooltip_intake"]["unified_item_qa"]["source_limit_followup"]
+        expected = {(int(f), e, p) for f, group in self.summary["by_folder"].items() for e, p, state in group["residual_fields"] if state == "source_limit_preserved"}
+        rows = review["rows"]
+        self.assertEqual(len(rows), 38)
+        self.assertEqual({(r["folder"], r["entity_id"], r["pointer"]) for r in rows}, expected)
+        self.assertEqual(dict(Counter(r["state"] for r in rows)), review["counts"])
+        for r in rows:
+            self.assertFalse(r["current_admission"] or r["gameplay_verified"])
+            if r["state"] == "reference_addressed":
+                self.assertEqual(r["source_id"], "riot_global")
+                self.assertTrue(r["source_locator"].startswith("https://wildrift.leagueoflegends.com/"))
+                self.assertTrue(r["finding"])
