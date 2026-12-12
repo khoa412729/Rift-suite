@@ -100,3 +100,24 @@ class OwnerDocumentaryTests(unittest.TestCase):
         self.assertEqual(calculate(fs["electrocute_range"], [100,200]), [80,230])
         self.assertAlmostEqual(calculate(fs["lethal_tempo_melee_as"], [7]), .36)
         self.assertEqual(calculate(fs["support_tribute_gold_relic"], [3]), 195)
+
+
+    def test_starter_and_support_owner_formula_boundaries(self):
+        from tools.owner_utilization import build, calculate
+        from tools.check_research_batch import load
+        intake = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        fs = {f["id"]: f for f in build(self.result, intake,
+                                        load("knowledge/rune_spell_resolution.json"))["formula_recipes"]}
+        # Caller supplies already eligible triggers/intervals; no timing simulation.
+        tear = fs["tear_mana_growth"]
+        self.assertEqual([calculate(tear, [n]) for n in (0, 139, 140, 141)], [0, 695, 700, 700])
+        self.assertEqual(calculate(fs["tear_mana_refund"], [100]), 10)
+        for entity in ("bulwark-of-the-mountain", "black-mist-scythe"):
+            for kind, increment, cap in (("health", 25, 250), ("ad", 2, 20), ("ap", 4, 40)):
+                formula = fs[entity + "_" + kind]
+                self.assertEqual([calculate(formula, [n]) for n in (0, 9, 10, 11)], [0, 9*increment, cap, cap])
+                self.assertIn("not simultaneous", formula["conditions"])
+        for entity in ("relic", "sickle"):
+            formula = fs["support_tribute_gold_" + entity]
+            self.assertEqual([calculate(formula, [n]) for n in (0, 1, 3)], [0, 65, 195])
+            self.assertIn("no charge generation", formula["conditions"])

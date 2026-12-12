@@ -363,3 +363,54 @@ class OwnerItems3Tests(unittest.TestCase):
         self.assertEqual(comparable, {k: direct["facts"][k] for k in comparable})
         self.assertEqual(direct["facts"]["effect.trigger_hits"], 3)
         self.assertEqual(row["effect"]["slow_trigger"], "three basic attack or ability hits on enemy champion")
+
+
+    def test_cross_folder_recipe_graph_and_visible_price_consistency(self):
+        # Use only observed selected-item prices and explicit recipe candidates.
+        # Neither acyclicity nor a nonnegative balance proves shop legality.
+        first = load("evidence/owner_client_tooltip_intake_2026-12-10.json")
+        second = load("evidence/owner_client_tooltip_intake_2026-12-11_items2.json")
+        prices, graph = {}, {}
+        def price(eid, value):
+            if value is None:
+                return
+            self.assertIs(type(value), int)
+            self.assertGreater(value, 0)
+            if eid in prices:
+                self.assertEqual(prices[eid], value)
+            prices[eid] = value
+        for f in next(x for x in first["folders"] if x["name"] == "Items")["files"]:
+            sample = f["sample"]
+            eid = first["reconciliation"]["identity_aliases"][sample["entity_candidate"]]["entity_id"]
+            facts = sample["facts"]
+            price(eid, facts.get("price_gold", facts.get("displayed_price_gold", facts.get("gold"))))
+        for a in first["direct_owner_attachments"]:
+            price(a["entity_id"], a["facts"]["price"])
+        for doc in (second, self.intake):
+            for o in doc["observations"]:
+                eid = o["identity_candidate"]["entity_id"]
+                price(eid, o.get("price_gold"))
+                if o.get("recipe"):
+                    self.assertNotIn(eid, graph)
+                    graph[eid] = [c["entity_id_candidate"] for c in o["recipe"]["component_identity_candidates"]]
+        self.assertEqual(len(graph), 152)
+        self.assertEqual(sum(map(len, graph.values())), 321)
+        done, active = set(), set()
+        def visit(eid):
+            self.assertNotIn(eid, active, "recipe cycle")
+            if eid in done:
+                return
+            active.add(eid)
+            for component in graph.get(eid, ()):
+                self.assertIn(component, prices)
+                visit(component)
+            active.remove(eid)
+            done.add(eid)
+        for eid, components in graph.items():
+            visit(eid)
+            if eid in prices and components:
+                self.assertLessEqual(sum(prices[c] for c in components), prices[eid])
+        boots1 = next(f["sample"]["facts"] for f in next(x for x in first["folders"] if x["name"] == "Items")["files"]
+                      if f["sample"]["entity_candidate"] == "Giày Thường / Boots of Speed")
+        boots2 = next(o for o in second["observations"] if o["identity_candidate"]["entity_id"] == "item:boots-of-speed")
+        self.assertEqual(boots1["movement_speed"], boots2["stats"]["move_speed_flat"])
