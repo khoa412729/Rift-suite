@@ -119,11 +119,306 @@ def resolve_pointer(doc, pointer):
         doc = doc[int(key)] if isinstance(doc, list) else doc[key]
     return doc
 
+
+class _BoundaryChecks:
+    """Reference-only checks; collect distinct source fields actually read."""
+    def __init__(self):
+        self.reads = set()
+        self.checks = 0
+
+    def _verify(self, valid, actual, expected):
+        if not valid:
+            raise ValueError("owner documentary boundary mismatch: %r != %r" % (actual,expected))
+        self.checks += 1
+
+    def assertEqual(self, actual, expected):
+        self._verify(actual == expected,actual,expected)
+
+    def assertAlmostEqual(self, actual, expected):
+        self._verify(math.isclose(actual,expected,rel_tol=0,abs_tol=1e-7),actual,expected)
+
+    def assertFalse(self, actual):
+        self._verify(not actual,actual,False)
+
+    def assertIsNone(self, actual):
+        self._verify(actual is None,actual,None)
+
+    def assertIn(self, member, actual):
+        self._verify(member in actual,member,actual)
+
+
+class _FieldReader:
+    def __init__(self, data, entity, prefix, reads):
+        self.data,self.entity,self.prefix,self.reads = data,entity,prefix,reads
+
+    def __getitem__(self, key):
+        value = self.data[key]
+        pointer = self.prefix+"."+key if self.prefix else key
+        if isinstance(value,dict):
+            return _FieldReader(value,self.entity,pointer,self.reads)
+        self.reads.add((self.entity,pointer))
+        return value
+
+
+def items2_boundary_checks(intake):
+    """Reuse the existing 43 conditional-rule regression cases, not a runtime engine.
+
+    Reads include coefficients, endpoints and semantic boundaries. A field read
+    does not imply a formula output, automatic eligibility or actual dispatch.
+    """
+    # Tests use existing owner facts; no duplicate runtime formula tables.
+    obs = {x["identity_candidate"]["entity_id"]: x for x in intake["observations"]}
+    rules = {r["entity_id"]: r for r in intake["interaction_impact_qa"]["conditional_rules"]}
+    checked = set()
+    probe = _BoundaryChecks()
+    def item(name):
+        eid = "item:" + name
+        row = obs[eid]
+        rule = rules[eid]
+        probe.assertEqual(intake["observations"][int(rule["source_pointer"].split("/")[-1])], row)
+        probe.assertFalse(rule["current_admission"])
+        probe.assertIsNone(rule["actual_result"])
+        checked.add(eid)
+        return _FieldReader(row,eid,"",probe.reads)
+    def effect(name):
+        return item(name)["effect"]
+    probe.assertEqual(100*effect("sheen")["bonus_physical_damage_base_ad_ratio"], 100)
+    probe.assertEqual(2*effect("recurve-bow")["bonus_physical_damage"], 30)
+    k = effect("kircheis-shard")
+    probe.assertEqual(max(0, k["cooldown_seconds"]-30*k["cooldown_reduction_per_attack_seconds"]), 0)
+    for n in ("executioner-s-calling", "oblivion-orb", "bramble-vest"):
+        e = effect(n)
+        probe.assertAlmostEqual(100*(1-e["grievous_wounds_fraction"]), 60)
+        probe.assertEqual(e["duration_seconds"], 3)
+        if n == "bramble-vest":
+            f = e["retaliation_magic_damage"]
+            probe.assertAlmostEqual(f["base"]+100*f["bonus_armor_ratio"], 10)
+    probe.assertAlmostEqual(2*(1-effect("warden-s-mail")["attacker_attack_speed_reduction_fraction"]), 1.7)
+    e = effect("haunting-guise")
+    probe.assertAlmostEqual(min(e["damage_amp_cap_fraction"], 4*e["damage_amp_step_fraction"]), .06)
+    probe.assertEqual(effect("verdant-barrier")["cooldown_seconds"], 65)
+    probe.assertAlmostEqual(item("mercury-s-treads")["stats"]["tenacity_fraction"], .3)
+    for n in ("berserker-s-greaves", "gunmetal-greaves"):
+        probe.assertEqual(3*effect(n)["health_restored_per_basic_attack_hit"], 15)
+    for n, expected in (("ionian-boots-of-lucidity", 85), ("crimson-lucidity", 80)):
+        probe.assertAlmostEqual(100*(1-effect(n)["summoner_spell_cooldown_reduction_fraction"]), expected)
+    probe.assertEqual(100*(1-effect("plated-steelcaps")["champion_basic_attack_damage_reduction_fraction"]), 90)
+    for n, kind in (("armored-advance", "physical"), ("chainlaced-crushers", "magic")):
+        e = effect(n)
+        probe.assertEqual([v+2000*e[kind+"_shield_max_hp_ratio"] for v in e[kind+"_shield_base_range"]], [120, 240])
+        probe.assertEqual((e["duration_seconds"], e["cooldown_seconds"]), (5, 12))
+    for n in ("boots-of-mana", "spellslinger-s-shoes"):
+        probe.assertEqual(effect(n)["bonus_true_damage_to_minions"], 18)
+    probe.assertEqual(effect("armorcrusher-boots")["out_of_combat_move_speed_flat"], 20)
+    for n in ("immortal-treads", "gluttonous-greaves"):
+        e = effect(n)
+        probe.assertAlmostEqual(e["base_omnivamp_fraction"]+
+            min(e["additional_omnivamp_cap_fraction"], 11*e["omnivamp_per_champion_takedown_fraction"]), .10)
+        if n == "immortal-treads":
+            probe.assertEqual(e["threshold_equality"], "unknown")
+            probe.assertAlmostEqual(100*(1+e["below_half_health_healing_effectiveness_fraction"]), 112)
+    for n, cd in (("seeker-s-armguard", 150), ("zhonya-s-hourglass", 90)):
+        e = effect(n)
+        probe.assertEqual((e["duration_seconds"], e["cooldown_seconds"]), (2.5, cd))
+    for n in ("quicksilver-sash", "mercurial-scimitar"):
+        e = effect(n)
+        probe.assertEqual((e["immunity_seconds"], e["post_immunity_duration_seconds"]), (.25, 1.5))
+        probe.assertEqual(set(e["unusable_during"]), {"airborne", "knockback"})
+    e = effect("mikael-s-blessing")
+    probe.assertEqual(set(e["excluded_control"]), {"airborne", "suppression"})
+    probe.assertEqual(e["heal_range"], [150,250])
+    e = effect("redemption")
+    probe.assertEqual((e["delay_seconds"], 2000*e["true_damage_target_max_health_ratio"]), (2.5,200))
+    probe.assertEqual(e["heal_level_basis"], "allied unit level")
+    e = effect("locket-of-the-iron-solari")
+    probe.assertEqual([v*(1-e["repeated_other_locket_shield_reduction_fraction"]) for v in e["shield_range"]], [125,185])
+    probe.assertEqual(e["repeat_window_seconds"], 20)
+    e = effect("gargoyle-stoneplate")
+    probe.assertEqual(e["shield_base"]+500*e["shield_bonus_health_ratio"], 550)
+    e = effect("goredrinker")
+    probe.assertEqual(100*e["damage_base_ad_ratio"], 175)
+    probe.assertEqual(2*(150*e["heal_ad_ratio"]+500*e["heal_missing_health_ratio"]), 160)
+    e = effect("stridebreaker")
+    probe.assertEqual(100*e["physical_damage_ad_ratio"], 100)
+    e = effect("galeforce")
+    probe.assertEqual([v+100*e["bonus_ad_ratio"] for v in e["physical_damage_base_range"]], [75,160])
+    probe.assertIn("per projectile or total", e["limit"])
+    e = effect("hextech-rocketbelt")
+    first = e["magic_damage_base"]+100*e["ap_ratio"]
+    probe.assertAlmostEqual(first*(1+2*e["additional_rocket_damage_multiplier"]), 150)
+    probe.assertAlmostEqual(effect("shurelya-s-battlesong")["move_speed_fraction"], .3)
+    e = effect("mejai-s-soulstealer")
+    probe.assertEqual(min(e["stack_cap"], 29+e["melee_kill_stacks"])*e["ap_per_stack"], 150)
+    probe.assertEqual(max(0, 9-e["death_stack_loss"]), 0)
+    probe.assertEqual(effect("hextech-alternator")["bonus_magic_damage_range"], [25,60])
+    e = effect("fated-ashes")
+    probe.assertEqual((e["bonus_magic_damage_displayed"], e["bonus_magic_damage_to_monsters_displayed"]), (5,15))
+    probe.assertIn("tick cadence", e["limit"])
+    e = effect("catalyst-of-aeons")
+    probe.assertEqual(100*e["mana_restore_damage_from_enemy_champion_ratio"], 15)
+    probe.assertEqual(min(e["health_restore_cap_per_event"], 100*e["health_restore_mana_spent_ratio"]), 15)
+    e = effect("bami-s-cinder")
+    probe.assertAlmostEqual(e["nearby_enemy_magic_damage_per_second_range"][1]*e["minion_monster_damage_multiplier"], 23)
+    e = effect("phage")
+    probe.assertFalse(e["stacks"])
+    probe.assertEqual(e["attack_hit_move_speed_flat"]*e["ranged_multiplier"], 10)
+    probe.assertAlmostEqual(100*(1+effect("spectre-s-cowl")["health_regeneration_increase_fraction"]), 250)
+    probe.assertEqual(2000*effect("lost-chapter")["mana_restore_max_mana_ratio"], 400)
+    # Additional eligible-event arithmetic and boundaries from the same receipt.
+    e = effect("crimson-lucidity")["noxus_move_speed"]
+    probe.assertAlmostEqual(100*(1+e["melee_fraction"]),110)
+    probe.assertAlmostEqual(100*(1+e["ranged_fraction"]),108)
+    probe.assertEqual((e["duration_seconds"],e["per_ability_cooldown_seconds"]),(4,4))
+    e = effect("gunmetal-greaves")
+    probe.assertAlmostEqual(100*(1+e["melee_move_speed_fraction"]),110)
+    probe.assertAlmostEqual(100*(1+e["ranged_move_speed_fraction"]),107)
+    probe.assertEqual(e["decay_seconds"],2)
+    for n in ("boots-of-mana","spellslinger-s-shoes"):
+        e = effect(n)
+        probe.assertAlmostEqual(100*(1+e["manaless_base_health_regeneration_bonus_fraction"]),150)
+    e = effect("immortal-treads")
+    probe.assertAlmostEqual(100*(1+e["above_half_health_damage_amp_fraction"]),105)
+    probe.assertEqual(e["health_threshold_fraction"],.5)
+    probe.assertEqual(e["above_threshold_condition"],"strictly greater than 50% HP")
+    probe.assertEqual(e["below_threshold_condition"],"strictly less than 50% HP")
+    for n in ("gluttonous-greaves","immortal-treads"):
+        e = effect(n)
+        probe.assertEqual((e["adaptive_attack_damage"],e["adaptive_ability_power"]),(12,20))
+    e = effect("mejai-s-soulstealer")
+    probe.assertEqual(min(e["stack_cap"],29+e["ranged_kill_stacks"])*e["ap_per_stack"],150)
+    probe.assertEqual(min(e["stack_cap"],29+e["assist_stacks"])*e["ap_per_stack"],150)
+    probe.assertAlmostEqual(100*(1+e["bonus_move_speed_fraction"]) if 10>=e["move_speed_threshold_stacks"] else 100,110)
+    e = effect("sheen")
+    probe.assertEqual((e["window_seconds"],e["cooldown_seconds"]),(10,1.5))
+    probe.assertEqual(e["structure_damage_reduced"],True)
+    e = effect("kircheis-shard")
+    probe.assertEqual(e["bonus_magic_damage"],40)
+    e = effect("haunting-guise")
+    probe.assertEqual(e["step_seconds"],1)
+    e = effect("lost-chapter")
+    probe.assertEqual(e["duration_seconds"],3)
+    e = effect("hextech-alternator")
+    probe.assertEqual(e["cooldown_seconds"],20)
+    e = effect("spectre-s-cowl")
+    probe.assertEqual(e["duration_seconds"],10)
+    e = effect("warden-s-mail")
+    probe.assertEqual(e["duration_seconds"],1.5)
+    for n in ("quicksilver-sash","mercurial-scimitar"):
+        e = effect(n)
+        probe.assertAlmostEqual(e["post_immunity_tenacity_fraction"],.3)
+        probe.assertAlmostEqual(e["post_immunity_slow_resistance_fraction"],.3)
+        probe.assertEqual(e["cooldown_seconds"],60)
+    e = effect("stridebreaker")
+    probe.assertAlmostEqual(e["slow_fraction"],.4)
+    probe.assertEqual((e["slow_seconds"],e["cooldown_seconds"],e["passive_move_speed_flat"],e["passive_duration_seconds"]),(3,25,20,2))
+    e = effect("goredrinker")
+    probe.assertAlmostEqual(e["omnivamp_fraction"],.08)
+    probe.assertEqual(e["cooldown_seconds"],12)
+    e = effect("redemption")
+    probe.assertEqual(e["heal_range"],[150,350])
+    probe.assertEqual(e["cooldown_seconds"],60)
+    e = effect("locket-of-the-iron-solari")
+    probe.assertEqual((e["duration_seconds"],e["cooldown_seconds"]),(2.5,60))
+    e = effect("gargoyle-stoneplate")
+    probe.assertEqual((e["decay_seconds"],e["cooldown_seconds"]),(2.5,60))
+    e = effect("mikael-s-blessing")
+    probe.assertEqual((e["immunity_seconds"],e["cooldown_seconds"]),(.2,75))
+    e = effect("shurelya-s-battlesong")
+    probe.assertEqual((e["duration_seconds"],e["cooldown_seconds"]),(4,60))
+    e = effect("phage")
+    probe.assertEqual(e["duration_seconds"],2)
+    e = effect("galeforce")
+    probe.assertEqual(e["cooldown_seconds"],60)
+    e = effect("hextech-rocketbelt")
+    probe.assertEqual(e["cooldown_seconds"],30)
+    e = effect("fated-ashes")
+    probe.assertEqual(e["duration_seconds"],3)
+    probe.assertEqual(checked, set(rules))
+    probe.assertEqual(len(checked), 43)
+    return {"routes":set(probe.reads),"checks":probe.checks,"entities":checked}
+
+
+def first_reference_usage(projection, intake):
+    """Execute existing owner formula recipes; no second set of coefficients."""
+    from tools.owner_utilization import build, calculate
+    recipes = [f for f in build(projection,intake,{"component_reference_index":[],"pairs":[]})["formula_recipes"]
+               if f["entity_id"].startswith("item:")]
+    routes = defaultdict(set)
+    outputs = {}
+    cases = 0
+    for recipe in recipes:
+        op = recipe["operation"]
+        if op not in ("bounded_hit","linear","capped_growth"):
+            raise ValueError("new first-receipt item formula requires probe review")
+        ident = recipe["id"]
+        if ident in outputs or recipe["current_admission"]:
+            raise ValueError("duplicate or promoted first-receipt formula")
+        values = []
+        for amount in (0,1,2000):
+            for monster in ((False,True) if op == "bounded_hit" else (False,)):
+                result = calculate(recipe,[amount],monster=monster)
+                if type(result) not in (int,float) or not math.isfinite(result):
+                    raise ValueError("invalid first-receipt formula output")
+                values.append(result)
+                cases += 1
+        outputs[ident] = values
+        for p in recipe["parameters"]:
+            routes[recipe["entity_id"],p["field"]].add(ident)
+    return {"routes":{k:sorted(v) for k,v in routes.items()},"cases":cases,"outputs":outputs}
+
+
+def first_boundary_checks(projection):
+    """Support economy, charge and movement/ward conditions from existing rows."""
+    probe = _BoundaryChecks()
+    def read(name,raw):
+        entity = "item:"+name
+        matches = [r for r in projection["rows"] if r["entity_id"]==entity and
+                   any(o["raw_field"]==raw for o in r["observations"])]
+        if len(matches)!=1 or matches[0]["preferred_documentary_value"] is None:
+            raise ValueError("unresolved first-receipt boundary: "+entity+" "+raw)
+        row = matches[0]
+        probe.reads.add((entity,row["field"]))
+        return row["preferred_documentary_value"]
+    def eq(name,raw,expected):
+        probe.assertEqual(read(name,raw),expected)
+    n = "tear-of-the-goddess"
+    for raw,expected in (("mana_charge_gain",5),("mana_charge_cap",700),("activation_limit",3),
+                         ("activation_window_seconds",10),("tear_family_limit",1)):
+        eq(n,raw,expected)
+    for n in ("relic-shield","spectral-sickle"):
+        for raw,expected in (("team_duplicate_active_limit",1),("tribute_charge_interval_seconds",30),
+            ("tribute_charge_cap",3),("charges_consumed",1),("tribute_requires_nearby_ally",True),
+            ("nearby_minion_death_trigger_when_charges",3),("quest_gold",750),
+            ("minion_kill_gold_recipient","nearest ally"),("tribute_stack_recipient","nearest ally"),
+            ("revealed_ward_bonus_damage",1),("ward_bonus_damage_target","revealed enemy green ward")):
+            eq(n,raw,expected)
+        probe.assertAlmostEqual(100*read(n,"minion_gold_received_fraction"),50)
+        probe.assertAlmostEqual(100*(1-read(n,"monster_gold_reduction_fraction")),50)
+        eq(n,"heal_health_endpoints",[20,80])
+        eq(n,"minion_execute_health_below_ratio",.65)
+    for n in ("bulwark-of-the-mountain","black-mist-scythe"):
+        for raw,expected in (("interval_seconds",60),("gold_per_interval",60),("upgrade_only",True),
+            ("build_editor_addable",False),("growth_ad_ap_mutually_exclusive_adaptive",True),
+            ("revealed_ward_bonus_damage",2),("distance_threshold",2500),
+            ("partner_speed_requires_moving_toward_partner",True)):
+            eq(n,raw,expected)
+        probe.assertAlmostEqual(100*(1+read(n,"out_of_combat_move_speed_toward_perfect_partner")),110)
+        probe.assertAlmostEqual(100*(1+read(n,"move_speed_beyond_threshold")),130)
+    n = "blade-of-the-ruined-king"
+    for raw,expected in (("effect.trigger_hits",3),("effect.duration",1.5),("effect.cooldown",30)):
+        eq(n,raw,expected)
+    probe.assertAlmostEqual(read(n,"effect.slow"),.3)
+    return {"routes":set(probe.reads),"checks":probe.checks}
+
+
 def audit(first, second, third, records, receipt, pack, index, static_closure, multi):
     p1 = project(first, records)
     p2 = owner_items2_documentary(second, records, receipt)
     p3 = owner_items3_documentary(third, records, receipt)
     formula_usage = reference_field_usage(p3)
+    first_usage = first_reference_usage(p1,first)
+    first_checks = first_boundary_checks(p1)
+    second_checks = items2_boundary_checks(second)
     rows = []
     def add(folder, entity, pointer, value, semantic_role, **kw):
         rows.append(dict(folder=folder, receipt=SOURCES[folder-1], entity_id=entity,
@@ -144,7 +439,10 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
         stat = next(iter(names)) if len(names) == 1 and names <= STAT_KEYS.keys() else None
         add(1, entity, row["field"], value, "acquisition_price" if price else "base_stat" if stat else role(row["field"], value, value is None),
             source_ids=sorted({o["capture_id"] for o in row["observations"]}), source_raw_fields=sorted(raw),
-            formula_refs=formulas[entity, row["field"]], exact_trace_refs=[], pool_refs=[], entity_rule_ref=None,
+            formula_refs=formulas[entity, row["field"]],
+            first_executed_formula_refs=first_usage["routes"].get((entity,row["field"]),[]),
+            boundary_read=(entity,row["field"]) in first_checks["routes"],
+            exact_trace_refs=[], pool_refs=[], entity_rule_ref=None,
             static_stat_route=stat_route(stat) if stat else None, evidence_state=row["state"],
             **({"historical_comparison": compare(entity, pack, index, "price_gold" if price else stat, value)}
                if (price or stat) and type(value) in (int, float) else {}))
@@ -191,7 +489,8 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
                 key = "price_gold" if price else key_name(pointer)
                 add(folder, entity, pointer, value, "acquisition_price" if price else "base_stat",
                     historical_comparison=compare(entity,pack,index,key,value), pool_refs=pool_refs(pointer),
-                    static_stat_route=None if price else stat_route(key), exact_trace_refs=[], **common)
+                    static_stat_route=None if price else stat_route(key), exact_trace_refs=[],
+                    boundary_read=folder==2 and (entity,pointer) in second_checks["routes"], **common)
             effects = dict(leaves(o.get("effect"),"effect"))
             review = ({f["pointer"]:f for f in routes2[entity]["effect_fields"]} if folder == 2 else
                       {f["pointer"]:f for f in rows3[entity]["fields"] if f["pointer"].startswith("effect.")})
@@ -237,11 +536,21 @@ def audit(first, second, third, records, receipt, pack, index, static_closure, m
                     "isolated_formula_field" if formula_refs else "entity_rule_only" if entity in rules else "existing_documentary_reference" if refs else "documentary_field_only")
                 add(folder,entity,pointer,value,semantic,exact_trace_refs=traces,trace_states=states,pool_refs=links,
                     review_state=state,source_limited=limited,documentary_refs=sorted(set(refs)),
-                    multi_field_refs=sorted(set(cross_refs)),isolated_formula_refs=formula_refs,**common)
+                    multi_field_refs=sorted(set(cross_refs)),isolated_formula_refs=formula_refs,
+                    boundary_read=folder==2 and (entity,pointer) in second_checks["routes"],**common)
     ids = [(r["folder"],r["entity_id"],r["pointer"]) for r in rows]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate field audit row")
-    return dict(rows=rows,reference_probe_cases=formula_usage["probe_cases"],scope_compatibility_required=True,runtime_activation_allowed=False,current_admission=False,gameplay_verified=False)
+    actual2 = {(r["entity_id"],r["pointer"]) for r in rows if r["folder"]==2 and r.get("boundary_read")}
+    if actual2 != second_checks["routes"]:
+        raise ValueError("Items 2 boundary read outside field inventory")
+    actual1 = {(r["entity_id"],r["pointer"]) for r in rows if r["folder"]==1 and r.get("boundary_read")}
+    if actual1 != first_checks["routes"]:
+        raise ValueError("Items boundary read outside field inventory")
+    return dict(rows=rows,reference_probe_cases=formula_usage["probe_cases"],
+        first_formula_probe_cases=first_usage["cases"],first_formula_outputs=first_usage["outputs"],
+        first_boundary_checks=first_checks["checks"],second_boundary_checks=second_checks["checks"],
+        scope_compatibility_required=True,runtime_activation_allowed=False,current_admission=False,gameplay_verified=False)
 
 
 def unified_catalog(rows, receipt, pair, rune, spell, multi):
@@ -326,15 +635,24 @@ def summarize(result):
     by = {}
     for f in (1,2,3):
         group = [r for r in rows if r["folder"] == f]
-        effects = [r for r in group if "review_state" in r]
+        effects = [r for r in group if r["semantic_role"] not in ("base_stat","acquisition_price")] if f==1 else [r for r in group if "review_state" in r]
+        # Distinct dimensions: executed formula reads, boundary fixture reads and static anchors.
+        executed = lambda r: bool(r.get("first_executed_formula_refs") or r.get("isolated_formula_refs"))
         by[str(f)] = dict(fields=len(group), semantic_roles=dict(Counter(r["semantic_role"] for r in group)),
-            effect_fields=len(effects), isolated_formula_fields=sum(bool(r.get("isolated_formula_refs")) for r in effects),
-            isolated_formula_fields_without_static_trace=sum(bool(r.get("isolated_formula_refs")) and not r["exact_trace_refs"] for r in effects), effect_review_states=dict(Counter(r["review_state"] for r in effects)),
-            untraced_effect_review_states=dict(Counter(r["review_state"] for r in effects if not r["exact_trace_refs"])),
+            effect_fields=len(effects),
+            executed_formula_read_fields=sum(executed(r) for r in effects),
+            boundary_read_fields=sum(bool(r.get("boundary_read")) for r in effects),
+            field_read_or_static_trace=sum(executed(r) or bool(r.get("boundary_read")) or bool(r["exact_trace_refs"]) for r in effects),
+            fields_without_read_or_static_trace=sum(not (executed(r) or r.get("boundary_read") or r["exact_trace_refs"]) for r in effects),
+            isolated_formula_fields=sum(bool(r.get("isolated_formula_refs")) for r in effects),
+            isolated_formula_fields_without_static_trace=sum(bool(r.get("isolated_formula_refs")) and not r["exact_trace_refs"] for r in effects), effect_review_states=dict(Counter(r["review_state"] for r in effects if "review_state" in r)),
+            untraced_effect_review_states=dict(Counter(r["review_state"] for r in effects if "review_state" in r and not r["exact_trace_refs"])),
             historical_comparison=dict(Counter(r["historical_comparison"]["state"] for r in group if "historical_comparison" in r)),
             stat_destinations=dict(Counter(r["static_stat_route"]["static_destination"] for r in group if r.get("static_stat_route"))))
     catalog = result["catalog"]
     return dict(fields=len(rows),by_folder=by,reference_probe_cases=result["reference_probe_cases"],
+        first_formula_probe_cases=result["first_formula_probe_cases"],first_boundary_checks=result["first_boundary_checks"],
+        second_boundary_checks=result["second_boundary_checks"],
         unified_catalog=dict(identities=len(catalog), historical_members=sum(r["historical_catalog_member"] for r in catalog),
             receipt_identity_counts={str(f):sum(f in r["folders"] for r in catalog) for f in (1,2,3)},
             shared_identities=[r["entity_id"] for r in catalog if len(r["folders"])>1],
@@ -374,6 +692,7 @@ def main():
         result = summarize(result)
     else:
         result["rows"] = [r for r in result["rows"] if r["entity_id"] == a.entity and (a.field is None or r["pointer"] == a.field)]
+        result.pop("first_formula_outputs",None)
         result["catalog"] = [r for r in result["catalog"] if r["entity_id"] == a.entity]
         result["duplicate_field_review"] = [r for r in result["duplicate_field_review"] if r["entity_id"] == a.entity]
         if not result["rows"]:

@@ -2484,17 +2484,20 @@
           "probe_policy": "Synthetic input fixtures in existing conditional rules; derive exact parameter reads per class variant, no persisted coefficient or field duplication."
         },
         "prior_native_ci": {
-          "commit": "7a0d1f6f23be204489be8692b0952a60547e4ea0",
+          "commit": "73868930486c0e9b77b2a43c5fd143a078cb8c9d",
           "verified_at_readback": true,
-          "core": 48929653691,
-          "yi_lab": 48929653701,
-          "laboratory": 48929653679,
-          "strategy": 48929653657
+          "core": 48930508996,
+          "yi_lab": 48930508990,
+          "laboratory": 48930508997,
+          "strategy": {
+            "id": 48930509090,
+            "status": "in_progress"
+          }
         }
       },
       "unified_item_qa": {
-        "baseline": "7a0d1f6f23be204489be8692b0952a60547e4ea0",
-        "state": "integrated_documentary_candidate_pending_native_ci",
+        "baseline": "73868930486c0e9b77b2a43c5fd143a078cb8c9d",
+        "state": "integrated_field_read_candidate_pending_native_ci",
         "scope": "All three owner receipts as one 177-identity documentary catalog; not shop legality.",
         "helper": "tools/owner_item_field_qa.py#unified_catalog",
         "duplicate_review": "tools/owner_item_field_qa.py#cross_receipt_duplicate_review",
@@ -2511,11 +2514,18 @@
           "receipt_local_fields": 1525
         },
         "remaining": [
-          "Verify native integrated regression, including cross-tier boundaries; finish per-field and rule/exception residuals across all three receipts.",
-          "No full runtime reachability, live eligibility, stacking or global event-order assertion."
+          "Confirm native field-read metrics for all three receipts; prioritize residual fields without executable or static links.",
+          "Items 2 boundary checks are not an independent model evaluator; do not count them as formula usage.",
+          "No actual trigger arbitration, gameplay validation or runtime reachability."
         ],
         "runtime_activation_allowed": false,
-        "release_admitted": false
+        "release_admitted": false,
+        "field_read_review": {
+          "helper": "tools/owner_item_field_qa.py",
+          "first": "Execute 12 existing owner item formulas and separate source-boundary checks; exact projection pointers, not runtime.",
+          "second": "Reuse and expand the existing 43-rule boundary regression; exact nested source field reads, not an independent evaluator.",
+          "third": "Keep isolated formula reads separate from static trace and source limitations."
+        }
       }
     },
     "item_pair_resolution": {

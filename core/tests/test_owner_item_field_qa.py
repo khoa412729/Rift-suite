@@ -163,3 +163,27 @@ class OwnerItemFieldQATests(unittest.TestCase):
         self.assertAlmostEqual(v(2,"haunting-guise","effect.damage_amp_cap_fraction"),.06)
         self.assertAlmostEqual(v(3,"liandry-s-torment","effect.damage_increase_cap_fraction"),.06)
         self.assertAlmostEqual(v(3,"riftmaker","effect.damage_increase_cap_fraction"),.08)
+
+    def test_three_folder_field_read_measurement(self):
+        rows = self.rows
+        by = self.summary["by_folder"]
+        self.assertEqual(by["1"]["effect_fields"],98)
+        self.assertEqual(self.summary["first_formula_probe_cases"],42)
+        self.assertEqual(len(self.result["first_formula_outputs"]),12)
+        self.assertEqual(by["1"]["executed_formula_read_fields"],21)
+        self.assertGreater(by["1"]["boundary_read_fields"],40)
+        self.assertEqual(self.result["first_formula_outputs"]["bork_raw_on_hit_melee"],[15,15,15,15,180,100])
+        self.assertEqual(self.result["first_formula_outputs"]["tear_mana_growth"],[0,5,700])
+        self.assertEqual(rows[1,"item:tear-of-the-goddess","effect.mana_per_stack"]["first_executed_formula_refs"],["tear_mana_growth"])
+        self.assertTrue(rows[1,"item:tear-of-the-goddess","effect.mana_per_stack"]["boundary_read"])
+        self.assertTrue(rows[2,"item:bramble-vest","effect.retaliation_magic_damage.base"]["boundary_read"])
+        self.assertTrue(rows[2,"item:crimson-lucidity","effect.noxus_move_speed.ranged_fraction"]["boundary_read"])
+        self.assertTrue(rows[2,"item:galeforce","effect.limit"]["boundary_read"])
+        self.assertFalse(rows[2,"item:galeforce","effect.limit"]["isolated_formula_refs"])
+        self.assertGreater(by["2"]["boundary_read_fields"],100)
+        self.assertEqual(by["2"]["executed_formula_read_fields"],0)
+        self.assertEqual(by["3"]["executed_formula_read_fields"],298)
+        self.assertEqual(by["3"]["field_read_or_static_trace"],405)
+        for f in ("1","2","3"):
+            self.assertEqual(by[f]["field_read_or_static_trace"]+by[f]["fields_without_read_or_static_trace"],by[f]["effect_fields"])
+        self.assertTrue(all(not r["owner_value_runtime_consumption_established"] for r in self.result["rows"]))
