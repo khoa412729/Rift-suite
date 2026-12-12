@@ -126,3 +126,55 @@ class MapElementsPhaseTests(unittest.TestCase):
             self.assertFalse(finding["current_admission"])
             self.assertTrue(finding["limits"] and finding["source_locator"].startswith("https://wildrift.leagueoflegends.com/"))
 
+    def test_residual_identity_partition_and_source_routes(self):
+        review = self.phase["residual_identity_review"]
+        earlier = self.phase["material_family_review"]["identity_routes"]
+        missing = {(k,r["id"]) for k in ("items","runes") for r in earlier[k] if not r["families"]}
+        groups = {g["id"]:g for g in review["groups"]}
+        self.assertEqual(len(groups), review["metrics"]["groups"])
+        self.assertEqual(len(groups), len(review["groups"]))
+        self.assertEqual(len(review["rows"]), len(missing))
+        self.assertEqual({(r["domain"],r["id"]) for r in review["rows"]}, missing)
+        self.assertEqual({(g["domain"],i) for g in groups.values() for i in g["identities"]}, missing)
+        self.assertEqual(sum(len(g["identities"]) for g in groups.values()), len(missing))
+        owner = {2:load("evidence/owner_client_tooltip_intake_2026-12-11_items2.json")["observations"],
+                 3:load("evidence/owner_client_tooltip_intake_2026-12-11_items3.json")["observations"]}
+        claims = {r["id"] for r in load("knowledge/research.json")["records"]}
+        maps = {r["id"] for r in self.phase["owner_rows"]}
+        for g in groups.values():
+            self.assertTrue(g["map_groups"] and set(g["map_groups"]) <= maps)
+            self.assertTrue(g["rule"] and g["limit"])
+            self.assertFalse(g["current_admission"])
+        for row in review["rows"]:
+            group = groups[row["group"]]
+            self.assertIn(row["id"],group["identities"])
+            self.assertEqual(row["kind"],group["kind"])
+            self.assertEqual(row["domain"],group["domain"])
+            self.assertEqual(row["prior_reference_id"],row["id"])
+            self.assertFalse(row["current_admission"])
+            self.assertTrue(set(row["historical_claim_refs"]) <= claims)
+            for loc in row["owner_observation_routes"]:
+                obs = owner[loc["folder"]][loc["observation_index"]]
+                self.assertEqual(obs["identity_candidate"]["entity_id"],row["id"])
+                self.assertEqual(loc["stat_keys"],list(obs.get("stats",{})))
+                self.assertEqual(loc["effect_keys"],list(obs.get("effect",{})))
+        metrics = review["metrics"]
+        self.assertEqual(metrics["reviewed_residuals"],len(missing))
+        self.assertEqual(metrics["owner_observation_routes"],sum(len(r["owner_observation_routes"]) for r in review["rows"]))
+        self.assertEqual(metrics["distinct_rune_claim_refs"],len({c for r in review["rows"] for c in r["historical_claim_refs"]}))
+        self.assertEqual(metrics["union_identity_review"], {k:len(v) for k,v in earlier.items()})
+        self.assertEqual(metrics["untriaged"],0)
+        self.assertEqual(metrics["current_admissions"],0)
+        self.assertEqual(metrics["actual_results"],0)
+
+    def test_source_correction_guards(self):
+        review = self.phase["residual_identity_review"]
+        for row in review["source_corrections"]:
+            self.assertFalse(row["current_admission"] or row["ledger_corrected"])
+            self.assertEqual(row["mode"],"standard_balance")
+        # Dated 7.3 expression, not selected current reduction.
+        damage = lambda turret_advantage, level_advantage: (.05+.05*turret_advantage)*level_advantage
+        self.assertAlmostEqual(damage(2,3),.45)
+        self.assertAlmostEqual(damage(2,0),0)
+        self.assertNotEqual(damage(2,3),damage(2,1))
+

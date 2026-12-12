@@ -975,7 +975,7 @@
     "planning_only": false,
     "status": "map_elements_depth_and_cross_domain_candidate",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Resolve remaining identity routes and map field depth; integrate corrected ledger and derived reports with native refresh; complete repeated-effect/order QA and then bounded Map acceptance. Preserve Yi, Lab/Strategy freeze, inter-champion deferral.",
+    "next": "Deepen all 41 independent map groups; trace actual map target/actor predicates and remaining source limits, then expand per-family joint interaction coverage, source-correct ledger/refresh and total QA. Identity routing complete only; do not close interactions or advance champions.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -24507,7 +24507,7 @@
     "map_elements_phase": {
       "date": "2026-12-12",
       "baseline": "8bb1263ba4967e909daa343c8fae71b7e8486e26",
-      "state": "depth_and_material_family_routing_candidate",
+      "state": "all_identity_triaged_material_depth_open",
       "scope": "Independent standard 5v5 Map Elements, map-only and map × item/rune/spell including all pair/triple/four-domain material families. 41 owner navigation groups are not exhaustive map identity inventory.",
       "source_paths": [
         "evidence/owner_client_tooltip_intake_2026-12-10.json#folders[name=Map Elements]",
@@ -26837,6 +26837,394 @@
           "negative_control": "Do not execute Baron with Elder/Collector champion-only branch or award duplicate kill.",
           "actual_result": null,
           "current_admission": false
+        },
+        {
+          "id": "pve_extra_onhit",
+          "map_groups": [
+            "gromp",
+            "baron"
+          ],
+          "items": [
+            "item:guinsoo-s-rageblade",
+            "item:blade-of-the-ruined-king",
+            "item:nashor-s-tooth"
+          ],
+          "runes": [
+            "rune:legend-alacrity"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "eligible_basic_attack",
+            "primary_onhit_sample",
+            "conditional_extra_onhit",
+            "independent_smite_cast"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "limit": "Extra delivery count only when eligible; separate HP samples and cap per BORK application; no chosen order between item and Smite.",
+          "negative_control": "No additional attack count or Smite charge from extra on-hit.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "pve_crit_recovery",
+          "map_groups": [
+            "gromp",
+            "melee_minion"
+          ],
+          "items": [
+            "item:infinity-edge",
+            "item:gunmetal-greaves"
+          ],
+          "runes": [
+            "rune:fleet-footwork"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "eligible_attack",
+            "critical_packet_if_eligible",
+            "attack_heal_sample",
+            "independent_kill_heal"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "limit": "Crit eligibility, postmitigation lifesteal and flat heal separately; Smite large kill heal not attack heal.",
+          "negative_control": "No heal from unqualified ward/structure hits or cast merely because it deals damage.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_spellblade_repeat",
+          "map_groups": [
+            "outer_turret"
+          ],
+          "items": [
+            "item:dusk-and-dawn"
+          ],
+          "runes": [
+            "rune:demolish"
+          ],
+          "spells": [],
+          "events": [
+            "ability_cast",
+            "spellblade_armed",
+            "eligible_turret_attack",
+            "spellblade_packet",
+            "conditional_extra_onhit",
+            "demolish_counter_sample"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "limit": "Structure reduction unspecified; extra on-hit is not basic attack. No ordering chosen between Demolish and Spellblade.",
+          "negative_control": "Do not count delayed application as a second Demolish attack.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_nonchampion_incoming",
+          "map_groups": [
+            "baron",
+            "gromp",
+            "outer_turret"
+          ],
+          "items": [
+            "item:armored-advance",
+            "item:chainlaced-crushers",
+            "item:force-of-nature"
+          ],
+          "runes": [
+            "rune:bone-plating",
+            "rune:nullifying-orb"
+          ],
+          "spells": [
+            "spell:barrier"
+          ],
+          "events": [
+            "map_owned_incoming_packet",
+            "source_class_check",
+            "champion_gate_rejected",
+            "independent_barrier_cast"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Alternative boots; no legal simultaneous selection claim. Source gate only, not immunity; general stats distinct.",
+          "negative_control": "No champion damage stack/shield trigger from pure map source.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "monster_retaliation",
+          "map_groups": [
+            "gromp",
+            "wolves"
+          ],
+          "items": [
+            "item:thornmail",
+            "item:warden-s-mail"
+          ],
+          "runes": [],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "monster_basic_attack",
+            "independent_received_attack_checks",
+            "conditional_retaliation_or_cripple"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Exact PvE eligibility of retaliation/AS debuff unresolved, Smite incoming reduction independent.",
+          "negative_control": "Wounds champion-only; retaliation does not recursively become received basic attack.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_ally_recipient",
+          "map_groups": [
+            "honeyfruit",
+            "ocean_dragon",
+            "mountain_dragon"
+          ],
+          "items": [
+            "item:ardent-censer",
+            "item:diadem-of-songs",
+            "item:locket-of-the-iron-solari"
+          ],
+          "runes": [
+            "rune:guardian",
+            "rune:font-of-life"
+          ],
+          "spells": [
+            "spell:heal"
+          ],
+          "events": [
+            "map_recovery_or_shield",
+            "independent_ally_cast",
+            "recipient_specific_gate",
+            "conditional_item_rune_payload"
+          ],
+          "precedence": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "Map self-recovery not same as ally ability; Diadem recent ally and champion combat predicates; repeated Locket recipient clock separate.",
+          "negative_control": "No automatic Ardent/Font/Guardian proc from map healing.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_cc_source",
+          "map_groups": [
+            "blast_cone",
+            "red_normal",
+            "baron"
+          ],
+          "items": [
+            "item:fimbulwinter",
+            "item:dawnshroud"
+          ],
+          "runes": [
+            "rune:courage-of-the-colossus",
+            "rune:ice-overlord"
+          ],
+          "spells": [
+            "spell:cleanse"
+          ],
+          "events": [
+            "map_cc_event",
+            "classify_actor_and_cc",
+            "conditional_eligible_proc"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "No attribution of blast displacement to champion attack without evidence; slow not immobilization; Cleanse exclusions separate.",
+          "negative_control": "No automatic outgoing champion immobilization credit from received Gaze.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_vision_distance",
+          "map_groups": [
+            "brush",
+            "scryer_bloom",
+            "wards_sweeper"
+          ],
+          "items": [
+            "item:horizon-focus"
+          ],
+          "runes": [
+            "rune:sudden-impact",
+            "rune:zombie-ward"
+          ],
+          "spells": [
+            "spell:flash"
+          ],
+          "events": [
+            "map_reveal",
+            "independent_movement_event",
+            "eligible_champion_damage",
+            "conditional_proc"
+          ],
+          "precedence": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "Reveal, ability range, legal displacement and champion hit gates separate; ward destruction distinct.",
+          "negative_control": "No Horizon proc solely from pollen or Zombie Ward from plant destruction.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_kill_credit_negative",
+          "map_groups": [
+            "baron",
+            "elder"
+          ],
+          "items": [
+            "item:mejai-s-soulstealer",
+            "item:the-collector"
+          ],
+          "runes": [
+            "rune:hubris",
+            "rune:eyeball-collector"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "eligible_smite_cast",
+            "conditional_epic_death",
+            "credit_classification",
+            "conditional_rune_item_update"
+          ],
+          "precedence": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "limit": "Eyeball epic predicate distinct from champion-only item/rune stacks. Objective last hit no universal takedown credit.",
+          "negative_control": "No Mejai/Hubris champion stack or Collector execute on epic monster.",
+          "actual_result": null,
+          "current_admission": false
+        },
+        {
+          "id": "map_resource_clock",
+          "map_groups": [
+            "blue_normal",
+            "honeyfruit",
+            "fountain"
+          ],
+          "items": [
+            "item:catalyst-of-aeons",
+            "item:lost-chapter",
+            "item:seraph-s-embrace"
+          ],
+          "runes": [
+            "rune:legend-haste"
+          ],
+          "spells": [
+            "spell:smite"
+          ],
+          "events": [
+            "map_mana_recovery",
+            "independent_level_up_or_spend",
+            "eligible_resource_effect"
+          ],
+          "precedence": [
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": "Alternative resource pathways and mana shield threshold; no assumed ordering. Lost Chapter level-up independent of map pickup.",
+          "negative_control": "Mana regeneration is not mana expenditure or champion damage.",
+          "actual_result": null,
+          "current_admission": false
         }
       ],
       "metrics": {
@@ -26847,8 +27235,8 @@
         "historical_monster_stat_classes": 15,
         "additional_map_identity_candidates": 3,
         "source_pages": 8,
-        "scenario_count": 30,
-        "precedence_edges": 73,
+        "scenario_count": 40,
+        "precedence_edges": 96,
         "actual_results": 0,
         "current_admissions": 0
       },
@@ -29768,6 +30156,3370 @@
           "baron_gaze": "Original 7.0 publisher sections verified misattribution; keep quarantined clause, ledger refresh still required."
         },
         "native_ci": "pending"
+      },
+      "residual_identity_review": {
+        "baseline": "99a67a1fffd89a8191d038085e289af4c078582a",
+        "state": "bounded_identity_triage_candidate_not_interaction_acceptance",
+        "prior_ci": [
+          {
+            "name": "Suite core QA",
+            "id": 48944713487,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite Yi Lab QA",
+            "id": 48944713480,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite laboratory QA",
+            "id": 48944713492,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Suite strategy QA",
+            "id": 48944713488,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "groups": [
+          {
+            "id": "attack_delivery",
+            "domain": "items",
+            "identities": [
+              "item:guinsoo-s-rageblade",
+              "item:nashor-s-tooth",
+              "item:wit-s-end",
+              "item:recurve-bow",
+              "item:kraken-slayer",
+              "item:runaan-s-hurricane",
+              "item:infinity-edge",
+              "item:fiendhunter-bolts",
+              "item:yun-tal-wildarrows",
+              "item:hexoptics-c44"
+            ],
+            "map_groups": [
+              "gromp",
+              "wolves",
+              "raptors",
+              "krugs",
+              "baron",
+              "herald",
+              "melee_minion",
+              "cannon_minion",
+              "outer_turret"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Ordinary attacks, critical damage, extra on-hit and secondary bolts, counter progress and attack distance are separate; Yun Tal Flurry and Hexoptics death-range branch require champion context.",
+            "limit": "No assumed ward, plant, turret or epic on-hit/crit eligibility; no extra attack counter for Guinsoo/Runaan delivery; Nashor bonus AP basis historical 7.3, current wording not resolved.",
+            "current_admission": false
+          },
+          {
+            "id": "ability_delivery",
+            "domain": "items",
+            "identities": [
+              "item:liandry-s-torment",
+              "item:luden-s-echo",
+              "item:infinity-orb",
+              "item:rylai-s-crystal-scepter",
+              "item:serylda-s-grudge"
+            ],
+            "map_groups": [
+              "gromp",
+              "baron",
+              "herald",
+              "melee_minion",
+              "caster_minion"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Damage, low-HP state, burn, area target selection and outgoing slow separate; Liandry combat ramp requires champion combat.",
+            "limit": "No assumed boss slow, minion proc dedup, critical double-count or damage eligibility from generic enemy label.",
+            "current_admission": false
+          },
+          {
+            "id": "structure_spellblade",
+            "domain": "items",
+            "identities": [
+              "item:dusk-and-dawn",
+              "item:essence-reaver"
+            ],
+            "map_groups": [
+              "outer_turret",
+              "inner_turret",
+              "inhibitor_turret",
+              "nexus"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Dusk and Dawn explicitly reduced structure damage; Essence Reaver next attack and mana restore require eligible payload.",
+            "limit": "No shared structure reduction coefficient or application of extra on-hit/heal to structures unless supported; no independent Spellblade stacking.",
+            "current_admission": false
+          },
+          {
+            "id": "attack_recovery",
+            "domain": "items",
+            "identities": [
+              "item:berserker-s-greaves",
+              "item:gunmetal-greaves",
+              "item:gluttonous-greaves",
+              "item:immortal-treads",
+              "item:goredrinker"
+            ],
+            "map_groups": [
+              "gromp",
+              "wolves",
+              "baron",
+              "melee_minion",
+              "honeyfruit",
+              "fountain"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Flat attack heal, lifesteal, omnivamp, active enemy damage and champion-hit recovery are distinct; Gluttonous/Immortal takedown stacks champion only.",
+            "limit": "No heal per Smite, crystal or extra delivery without eligibility; no Goredrinker heal for neutral target; map heal not vamp.",
+            "current_admission": false
+          },
+          {
+            "id": "received_attack",
+            "domain": "items",
+            "identities": [
+              "item:bramble-vest",
+              "item:thornmail",
+              "item:warden-s-mail",
+              "item:randuin-s-omen"
+            ],
+            "map_groups": [
+              "gromp",
+              "wolves",
+              "raptors",
+              "krugs",
+              "baron",
+              "outer_turret",
+              "nexus",
+              "melee_minion"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Received attack retaliation, attacker AS debuff and physical critical reduction are independent; wounds require champion predicate.",
+            "limit": "No assumption of map actor proc eligibility, attack slow immunity, reflection recursion or ward retaliation; no wound from neutral alone.",
+            "current_admission": false
+          },
+          {
+            "id": "incoming_shield",
+            "domain": "items",
+            "identities": [
+              "item:banshee-s-veil",
+              "item:edge-of-night",
+              "item:verdant-barrier",
+              "item:kaenic-rookern",
+              "item:mantle-of-the-twelfth-hour",
+              "item:seraph-s-embrace"
+            ],
+            "map_groups": [
+              "baron",
+              "elder",
+              "outer_turret",
+              "nexus",
+              "blast_cone"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Separate next enemy ability, magic-free clock, health threshold, shield and deferred healing; Kaenic no-magic clock is not generic damage-free clock.",
+            "limit": "Map skill source class and spell-shield eligibility unknown; temporary HP and incoming threshold ordering unresolved.",
+            "current_admission": false
+          },
+          {
+            "id": "champion_incoming",
+            "domain": "items",
+            "identities": [
+              "item:amaranth-s-twinguard",
+              "item:armored-advance",
+              "item:chainlaced-crushers",
+              "item:force-of-nature",
+              "item:plated-steelcaps",
+              "item:spectre-s-cowl",
+              "item:unending-despair"
+            ],
+            "map_groups": [
+              "gromp",
+              "baron",
+              "outer_turret",
+              "nexus",
+              "elder"
+            ],
+            "kind": "champion_gate_boundary",
+            "rule": "Nonchampion attack/damage alone cannot meet explicit enemy champion basic attack/damage/combat predicate.",
+            "limit": "Owner stat bonuses still apply where supported; Baron Gaze and monster attack not champion cast. Force of Nature historical 7.3 magic-damage wording versus owner ability-damage wording kept distinct.",
+            "current_admission": false
+          },
+          {
+            "id": "champion_outgoing",
+            "domain": "items",
+            "identities": [
+              "item:chempunk-chainsword",
+              "item:cosmic-drive",
+              "item:duskblade-of-draktharr",
+              "item:eclipse",
+              "item:fimbulwinter",
+              "item:haunting-guise",
+              "item:hextech-alternator",
+              "item:imperial-mandate",
+              "item:lord-dominik-s-regard",
+              "item:malignance",
+              "item:phantom-dancer",
+              "item:stormsurge",
+              "item:sundered-sky",
+              "item:yordle-trap"
+            ],
+            "map_groups": [
+              "red_normal",
+              "red_evolved",
+              "red_advanced",
+              "infernal_dragon",
+              "mountain_dragon",
+              "ocean_dragon",
+              "elder",
+              "baron"
+            ],
+            "kind": "champion_gate_boundary",
+            "rule": "Pure map-object hit does not meet champion-target gate; map-derived packet on champion still needs valid actor, event, damage type and credit.",
+            "limit": "No map hit inferred to grant champion stack, threshold, heal, shield or kill. Ultimate cast distinct from damage.",
+            "current_admission": false
+          },
+          {
+            "id": "ally_recipient",
+            "domain": "items",
+            "identities": [
+              "item:cryptbloom",
+              "item:dawnshroud",
+              "item:diadem-of-songs",
+              "item:knight-s-vow",
+              "item:locket-of-the-iron-solari",
+              "item:mikael-s-blessing",
+              "item:radiant-virtue",
+              "item:zeke-s-convergence"
+            ],
+            "map_groups": [
+              "fountain",
+              "honeyfruit",
+              "blast_cone",
+              "baron",
+              "ocean_dragon",
+              "mountain_dragon"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Recipient-specific heals/shields, CC, ally damage redirect and ultimate-cast fields can overlap map state only with eligible actors.",
+            "limit": "Map pickup/fountain not owner ally-targeted cast; plant displacement not automatically eligible immobilization; no allied monster recipient by analogy.",
+            "current_admission": false
+          },
+          {
+            "id": "resource_cast",
+            "domain": "items",
+            "identities": [
+              "item:catalyst-of-aeons",
+              "item:lost-chapter"
+            ],
+            "map_groups": [
+              "blue_normal",
+              "blue_evolved",
+              "blue_advanced",
+              "fountain",
+              "honeyfruit",
+              "melee_minion",
+              "gromp"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Mana recovery by level-up, mana-spend healing and received champion damage remain separate from map restoration.",
+            "limit": "Minion/monster XP may change level only through accepted level-up; no direct mana-spend trigger from recovery.",
+            "current_admission": false
+          },
+          {
+            "id": "movement_cast",
+            "domain": "items",
+            "identities": [
+              "item:experimental-hexplate",
+              "item:galeforce",
+              "item:phage",
+              "item:horizon-focus"
+            ],
+            "map_groups": [
+              "portal",
+              "wind_zone",
+              "scuttler",
+              "mountain_terrain",
+              "brush",
+              "outer_turret"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Ultimate cast, active dash, hit-based speed and distance-gated champion reveal are separate movement and combat states.",
+            "limit": "Gate traversal not ultimate cast or damaging ability; projectile prioritization, legal terrain destination and map hit speed trigger remain bounded.",
+            "current_admission": false
+          },
+          {
+            "id": "attack_cooldown",
+            "domain": "items",
+            "identities": [
+              "item:kircheis-shard"
+            ],
+            "map_groups": [
+              "gromp",
+              "wolves",
+              "melee_minion",
+              "outer_turret"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Champion damage proc distinct from ordinary attack cooldown reduction.",
+            "limit": "No magic proc on monster; exact eligibility of nonchampion attacks for cooldown refund remains open.",
+            "current_admission": false
+          },
+          {
+            "id": "kill_credit",
+            "domain": "items",
+            "identities": [
+              "item:mejai-s-soulstealer"
+            ],
+            "map_groups": [
+              "gromp",
+              "baron",
+              "herald",
+              "elder"
+            ],
+            "kind": "champion_gate_boundary",
+            "rule": "Champion kill/assist stack, death loss and AP/speed threshold not objective last-hit event.",
+            "limit": "No objective stack absent champion credit; candidate purchase legality unresolved.",
+            "current_admission": false
+          },
+          {
+            "id": "stat_only",
+            "domain": "items",
+            "identities": [
+              "item:void-staff"
+            ],
+            "map_groups": [
+              "gromp",
+              "baron",
+              "melee_minion",
+              "outer_turret"
+            ],
+            "kind": "generic_stat_boundary",
+            "rule": "Owner confirms no passive; magic penetration and AP are generic stat routes.",
+            "limit": "No invented proc; structure damage and PvE magic-resist penetration require target-specific support.",
+            "current_admission": false
+          },
+          {
+            "id": "visible_stats",
+            "domain": "items",
+            "identities": [
+              "item:aether-wisp",
+              "item:amplifying-tome",
+              "item:b-f-sword",
+              "item:bandleglass-mirror",
+              "item:blasting-wand",
+              "item:boots-of-dynamism",
+              "item:boots-of-speed",
+              "item:brawler-s-gloves",
+              "item:caulfield-s-warhammer",
+              "item:chain-vest",
+              "item:cloth-armor",
+              "item:dagger",
+              "item:fiendish-codex",
+              "item:forbidden-idol",
+              "item:giant-s-belt",
+              "item:glacial-shroud",
+              "item:hearthbound-axe",
+              "item:hexdrinker",
+              "item:jaurim-s-fist",
+              "item:kindlegem",
+              "item:last-whisper",
+              "item:long-sword",
+              "item:mercury-s-treads",
+              "item:needlessly-large-rod",
+              "item:negatron-cloak",
+              "item:noonquiver",
+              "item:null-magic-mantle",
+              "item:pickaxe",
+              "item:ring-of-revelation",
+              "item:ruby-crystal",
+              "item:serrated-dirk",
+              "item:vampiric-scepter",
+              "item:void-amethyst",
+              "item:winged-moonplate",
+              "item:zeal"
+            ],
+            "map_groups": [
+              "gromp",
+              "baron",
+              "melee_minion",
+              "outer_turret",
+              "fountain",
+              "honeyfruit",
+              "blue_normal"
+            ],
+            "kind": "generic_stat_boundary",
+            "rule": "Use source-visible item stats through shared stat buckets, no item-specific map event asserted.",
+            "limit": "No inference that every stat affects every map object; damage type, target armor/MR, vamp eligibility, speed cap, tenacity, heal/shield and resource basis require supported formula; missing passive text not proof of absence except explicit owner correction.",
+            "current_admission": false
+          },
+          {
+            "id": "champion_damage_runes",
+            "domain": "runes",
+            "identities": [
+              "rune:aery",
+              "rune:arcane-comet",
+              "rune:battle-zeal",
+              "rune:chain-assault",
+              "rune:coup-de-grace",
+              "rune:cut-down",
+              "rune:dark-harvest",
+              "rune:empowered-attack",
+              "rune:empowerment",
+              "rune:grasp-of-the-undying",
+              "rune:hubris",
+              "rune:phase-rush",
+              "rune:tyrant"
+            ],
+            "map_groups": [
+              "red_normal",
+              "red_evolved",
+              "red_advanced",
+              "infernal_dragon",
+              "ocean_dragon",
+              "elder",
+              "baron"
+            ],
+            "kind": "champion_gate_or_scope_boundary",
+            "rule": "Explicit champion hit/combat/death branches stay champion-gated; generic enemy wording and Aery/Grasp secondary delivery require exact predicate review.",
+            "limit": "No positive PvE proc by analogy; Grasp combat preparation separate from champion hit, Aery ally shield separate, execute thresholds and true damage eligibility not presumed.",
+            "current_admission": false
+          },
+          {
+            "id": "cc_runes",
+            "domain": "runes",
+            "identities": [
+              "rune:courage-of-the-colossus",
+              "rune:ice-overlord"
+            ],
+            "map_groups": [
+              "blast_cone",
+              "red_normal",
+              "baron"
+            ],
+            "kind": "champion_gate_boundary",
+            "rule": "Outgoing champion immobilization required; plant knockback ownership, red slow and incoming Gaze not identical.",
+            "limit": "Slow not immobilization; no outgoing champion credit from map-owned displacement.",
+            "current_admission": false
+          },
+          {
+            "id": "ally_runes",
+            "domain": "runes",
+            "identities": [
+              "rune:font-of-life",
+              "rune:guardian"
+            ],
+            "map_groups": [
+              "honeyfruit",
+              "fountain",
+              "mountain_dragon",
+              "ocean_dragon"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Champion-hit or recipient/ally protection predicates; map healing and ally-targeted ability not identical.",
+            "limit": "No Font or Guardian trigger from fruit pickup alone; retain full-health, nearby and threshold limitations.",
+            "current_admission": false
+          },
+          {
+            "id": "movement_runes",
+            "domain": "runes",
+            "identities": [
+              "rune:sudden-impact"
+            ],
+            "map_groups": [
+              "portal",
+              "blast_cone",
+              "mountain_terrain",
+              "brush"
+            ],
+            "kind": "conditional_target_review",
+            "rule": "Map displacement/teleport/vision state distinct from eligible movement-class event followed by champion damage.",
+            "limit": "No automatic trigger from portal or blast cone, no enemy vision loss equated to stealth exit.",
+            "current_admission": false
+          }
+        ],
+        "rows": [
+          {
+            "id": "item:guinsoo-s-rageblade",
+            "domain": "items",
+            "group": "attack_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:guinsoo-s-rageblade",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 36,
+                "stat_keys": [
+                  "attack_damage",
+                  "attack_speed_fraction",
+                  "ability_power"
+                ],
+                "effect_keys": [
+                  "attack_on_hit_magic_flat",
+                  "basic_attack_speed_per_stack_fraction",
+                  "max_stacks",
+                  "max_stack_attack_speed_fraction",
+                  "full_stack_every_n_attacks_extra_on_hit",
+                  "extra_on_hit_applications",
+                  "stack_duration_and_counter_order"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:nashor-s-tooth",
+            "domain": "items",
+            "group": "attack_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:nashor-s-tooth",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 34,
+                "stat_keys": [
+                  "attack_speed_fraction",
+                  "ability_power",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "attack_on_hit_magic_flat",
+                  "attack_on_hit_ap_fraction"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:wit-s-end",
+            "domain": "items",
+            "group": "attack_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:wit-s-end",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 30,
+                "stat_keys": [
+                  "attack_speed_fraction",
+                  "magic_resistance",
+                  "tenacity_fraction"
+                ],
+                "effect_keys": [
+                  "attack_on_hit_magic_flat"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:recurve-bow",
+            "domain": "items",
+            "group": "attack_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:recurve-bow",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 13,
+                "stat_keys": [
+                  "attack_speed_fraction"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "bonus_physical_damage"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:kraken-slayer",
+            "domain": "items",
+            "group": "attack_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:kraken-slayer",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 33,
+                "stat_keys": [
+                  "attack_damage",
+                  "attack_speed_fraction",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "bonus_physical_melee_range",
+                  "bonus_physical_ranged_range",
+                  "damage_multiplier_formula",
+                  "max_damage_increase_fraction",
+                  "base_range_scaling"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:runaan-s-hurricane",
+            "domain": "items",
+            "group": "attack_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:runaan-s-hurricane",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 27,
+                "stat_keys": [
+                  "critical_chance_fraction",
+                  "attack_speed_fraction",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "additional_nearby_enemy_targets",
+                  "bolt_ad_fraction",
+                  "bolt_crit_eligible",
+                  "bolt_on_hit_eligible",
+                  "purchase_restriction",
+                  "damage_type"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:infinity-edge",
+            "domain": "items",
+            "group": "attack_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:infinity-edge",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 43,
+                "stat_keys": [
+                  "attack_damage",
+                  "critical_chance_fraction"
+                ],
+                "effect_keys": [
+                  "critical_damage_multiplier",
+                  "baseline_critical_damage_multiplier"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:fiendhunter-bolts",
+            "domain": "items",
+            "group": "attack_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:fiendhunter-bolts",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 25,
+                "stat_keys": [
+                  "critical_chance_fraction",
+                  "attack_speed_fraction",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": [
+                  "ultimate_ability_haste",
+                  "trigger",
+                  "next_attacks",
+                  "window_s",
+                  "bonus_attack_speed_fraction",
+                  "guaranteed_crit_normal_crit_damage_multiplier",
+                  "natural_crit_bonus_true_damage_fraction",
+                  "natural_crit_damage_basis",
+                  "cooldown_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:yun-tal-wildarrows",
+            "domain": "items",
+            "group": "attack_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:yun-tal-wildarrows",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 35,
+                "stat_keys": [
+                  "attack_damage",
+                  "attack_speed_fraction"
+                ],
+                "effect_keys": [
+                  "per_attack_permanent_crit_melee_fraction",
+                  "per_attack_permanent_crit_ranged_fraction",
+                  "permanent_crit_cap_fraction",
+                  "flurry_trigger",
+                  "flurry_attack_speed_fraction",
+                  "flurry_duration_s",
+                  "flurry_cooldown_s",
+                  "basic_attack_cooldown_reduction_s",
+                  "critical_basic_attack_cooldown_reduction_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:hexoptics-c44",
+            "domain": "items",
+            "group": "attack_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:hexoptics-c44",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 32,
+                "stat_keys": [
+                  "attack_damage",
+                  "critical_chance_fraction"
+                ],
+                "effect_keys": [
+                  "attack_damage_amplification_fraction_range",
+                  "max_at_distance",
+                  "range_bonus_trigger",
+                  "credit_window_s",
+                  "attack_range_bonus_flat",
+                  "duration_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:liandry-s-torment",
+            "domain": "items",
+            "group": "ability_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:liandry-s-torment",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 61,
+                "stat_keys": [
+                  "max_health",
+                  "ability_power"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "burn_magic_target_max_hp_per_second_fraction",
+                  "burn_duration_s",
+                  "damage_increase_per_second_in_champion_combat_fraction",
+                  "damage_increase_cap_fraction",
+                  "cap_reached_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:luden-s-echo",
+            "domain": "items",
+            "group": "ability_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:luden-s-echo",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 55,
+                "stat_keys": [
+                  "ability_power",
+                  "max_mana",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "magic_damage_flat",
+                  "magic_damage_ap_fraction",
+                  "additional_nearby_targets_max",
+                  "cooldown_s",
+                  "primary_extra_damage_per_missing_secondary_flat",
+                  "primary_extra_damage_per_missing_secondary_ap_fraction",
+                  "damage_type_of_extra"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:infinity-orb",
+            "domain": "items",
+            "group": "ability_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:infinity-orb",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 66,
+                "stat_keys": [
+                  "ability_power",
+                  "magic_penetration_flat"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "target_health_threshold_fraction",
+                  "additional_critical_damage_fraction",
+                  "interaction_with_normal_crit"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:rylai-s-crystal-scepter",
+            "domain": "items",
+            "group": "ability_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:rylai-s-crystal-scepter",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 50,
+                "stat_keys": [
+                  "max_health",
+                  "ability_power"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "slow_fraction",
+                  "slow_duration_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:serylda-s-grudge",
+            "domain": "items",
+            "group": "ability_delivery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:serylda-s-grudge",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 10,
+                "stat_keys": [
+                  "attack_damage",
+                  "armor_penetration_fraction",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "target_hp_below_fraction",
+                  "slow_fraction",
+                  "slow_duration_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:dusk-and-dawn",
+            "domain": "items",
+            "group": "structure_spellblade",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:dusk-and-dawn",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 65,
+                "stat_keys": [
+                  "max_health",
+                  "attack_speed_fraction",
+                  "ability_power",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "bonus_magic_base_ad_fraction",
+                  "bonus_magic_ap_fraction",
+                  "self_heal_bonus_hp_fraction",
+                  "self_heal_ap_fraction",
+                  "additional_attack_effect_applications",
+                  "extra_application_delay",
+                  "cooldown_s",
+                  "structure_damage",
+                  "extra_application_classification"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:essence-reaver",
+            "domain": "items",
+            "group": "structure_spellblade",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:essence-reaver",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 38,
+                "stat_keys": [
+                  "attack_damage",
+                  "critical_chance_fraction",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "spellblade_trigger",
+                  "spellblade_window_s",
+                  "spellblade_base_ad_fraction",
+                  "spellblade_flat_per_crit_percentage_point",
+                  "spellblade_flat_cap",
+                  "mana_restore_fraction_of_spellblade_damage",
+                  "cooldown_s",
+                  "damage_basis_before_after_mitigation"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:berserker-s-greaves",
+            "domain": "items",
+            "group": "attack_recovery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:berserker-s-greaves",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 44,
+                "stat_keys": [
+                  "attack_speed_fraction",
+                  "move_speed_flat"
+                ],
+                "effect_keys": [
+                  "health_restored_per_basic_attack_hit"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:gunmetal-greaves",
+            "domain": "items",
+            "group": "attack_recovery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:gunmetal-greaves",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 50,
+                "stat_keys": [
+                  "attack_speed_fraction",
+                  "move_speed_flat",
+                  "lifesteal_fraction"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "melee_move_speed_fraction",
+                  "ranged_move_speed_fraction",
+                  "decay_seconds",
+                  "health_restored_per_basic_attack_hit"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:gluttonous-greaves",
+            "domain": "items",
+            "group": "attack_recovery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:gluttonous-greaves",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 42,
+                "stat_keys": [
+                  "move_speed_flat"
+                ],
+                "effect_keys": [
+                  "adaptive_attack_damage",
+                  "adaptive_ability_power",
+                  "base_omnivamp_fraction",
+                  "omnivamp_per_champion_takedown_fraction",
+                  "additional_omnivamp_cap_fraction"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:immortal-treads",
+            "domain": "items",
+            "group": "attack_recovery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:immortal-treads",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 68,
+                "stat_keys": [
+                  "move_speed_flat"
+                ],
+                "effect_keys": [
+                  "adaptive_attack_damage",
+                  "adaptive_ability_power",
+                  "base_omnivamp_fraction",
+                  "omnivamp_per_champion_takedown_fraction",
+                  "additional_omnivamp_cap_fraction",
+                  "above_half_health_damage_amp_fraction",
+                  "below_half_health_healing_effectiveness_fraction",
+                  "health_threshold_fraction",
+                  "threshold_equality",
+                  "above_threshold_condition",
+                  "below_threshold_condition",
+                  "takedown_stack_target"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:goredrinker",
+            "domain": "items",
+            "group": "attack_recovery",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:goredrinker",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 56,
+                "stat_keys": [
+                  "max_health",
+                  "attack_damage",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "omnivamp_fraction",
+                  "active",
+                  "damage_base_ad_ratio",
+                  "heal_ad_ratio",
+                  "heal_missing_health_ratio",
+                  "cooldown_seconds"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:bramble-vest",
+            "domain": "items",
+            "group": "received_attack",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:bramble-vest",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 37,
+                "stat_keys": [
+                  "armor"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "retaliation_magic_damage",
+                  "grievous_wounds_fraction",
+                  "duration_seconds",
+                  "grievous_wounds_trigger"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:thornmail",
+            "domain": "items",
+            "group": "received_attack",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:thornmail",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 85,
+                "stat_keys": [
+                  "max_health",
+                  "armor"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "retaliation_magic_flat",
+                  "retaliation_magic_bonus_armor_fraction",
+                  "retaliation_magic_bonus_hp_fraction",
+                  "grievous_wounds_fraction",
+                  "grievous_wounds_duration_s",
+                  "grievous_wounds_trigger",
+                  "retaliation_proc_class_and_order"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:warden-s-mail",
+            "domain": "items",
+            "group": "received_attack",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:warden-s-mail",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 35,
+                "stat_keys": [
+                  "armor"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "attacker_attack_speed_reduction_fraction",
+                  "duration_seconds"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:randuin-s-omen",
+            "domain": "items",
+            "group": "received_attack",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:randuin-s-omen",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 80,
+                "stat_keys": [
+                  "max_health",
+                  "armor"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "move_speed_per_stack_fraction",
+                  "slow_resistance_per_stack_fraction",
+                  "max_stacks",
+                  "physical_critical_strike_damage_reduction_fraction",
+                  "stack_duration_and_refresh"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:banshee-s-veil",
+            "domain": "items",
+            "group": "incoming_shield",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:banshee-s-veil",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 58,
+                "stat_keys": [
+                  "ability_power",
+                  "magic_resistance"
+                ],
+                "effect_keys": [
+                  "spell_shield_blocks",
+                  "cooldown_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:edge-of-night",
+            "domain": "items",
+            "group": "incoming_shield",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:edge-of-night",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 23,
+                "stat_keys": [
+                  "max_health",
+                  "attack_damage",
+                  "armor_penetration_flat"
+                ],
+                "effect_keys": [
+                  "spell_shield_blocks",
+                  "cooldown_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:verdant-barrier",
+            "domain": "items",
+            "group": "incoming_shield",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:verdant-barrier",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 16,
+                "stat_keys": [
+                  "ability_power",
+                  "magic_resistance"
+                ],
+                "effect_keys": [
+                  "spell_shield",
+                  "cooldown_seconds"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:kaenic-rookern",
+            "domain": "items",
+            "group": "incoming_shield",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:kaenic-rookern",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 84,
+                "stat_keys": [
+                  "max_health",
+                  "health_regen_fraction",
+                  "magic_resistance"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "magic_damage_free_duration_s",
+                  "magic_shield_flat_range",
+                  "magic_shield_max_hp_fraction",
+                  "flat_range_scaling_and_refresh"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:mantle-of-the-twelfth-hour",
+            "domain": "items",
+            "group": "incoming_shield",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:mantle-of-the-twelfth-hour",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 74,
+                "stat_keys": [
+                  "max_health",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "threshold_fraction",
+                  "temporary_max_hp_tooltip",
+                  "duration_s",
+                  "move_speed_bonus_fraction",
+                  "tenacity_bonus_fraction",
+                  "size_bonus_fraction",
+                  "heal_level_flat_range",
+                  "heal_bonus_armor_fraction",
+                  "heal_bonus_mr_fraction",
+                  "heal_hp_fraction",
+                  "heal_hp_basis",
+                  "cooldown_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:seraph-s-embrace",
+            "domain": "items",
+            "group": "incoming_shield",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:seraph-s-embrace",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 63,
+                "stat_keys": [
+                  "ability_power",
+                  "max_mana",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "bonus_ap_max_mana_fraction",
+                  "mana_spent_refund_fraction",
+                  "trigger",
+                  "threshold_fraction",
+                  "shield_max_mana_fraction",
+                  "shield_duration_s",
+                  "cooldown_s",
+                  "exclusive_tear_items",
+                  "form_of"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:amaranth-s-twinguard",
+            "domain": "items",
+            "group": "champion_incoming",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:amaranth-s-twinguard",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 90,
+                "stat_keys": [
+                  "max_health",
+                  "armor",
+                  "magic_resistance"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "stack_interval_s",
+                  "max_stacks",
+                  "full_stack_size_fraction",
+                  "full_stack_tenacity_fraction",
+                  "full_stack_bonus_armor_increase_fraction",
+                  "full_stack_bonus_mr_increase_fraction",
+                  "duration",
+                  "combat_exit_delay"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:armored-advance",
+            "domain": "items",
+            "group": "champion_incoming",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:armored-advance",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 52,
+                "stat_keys": [
+                  "max_health",
+                  "armor",
+                  "move_speed_flat"
+                ],
+                "effect_keys": [
+                  "champion_basic_attack_damage_reduction_fraction",
+                  "trigger",
+                  "physical_shield_base_range",
+                  "physical_shield_max_hp_ratio",
+                  "duration_seconds",
+                  "cooldown_seconds"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:chainlaced-crushers",
+            "domain": "items",
+            "group": "champion_incoming",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:chainlaced-crushers",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 51,
+                "stat_keys": [
+                  "max_health",
+                  "magic_resistance",
+                  "tenacity_fraction",
+                  "move_speed_flat"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "magic_shield_base_range",
+                  "magic_shield_max_hp_ratio",
+                  "duration_seconds",
+                  "cooldown_seconds"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:force-of-nature",
+            "domain": "items",
+            "group": "champion_incoming",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:force-of-nature",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 82,
+                "stat_keys": [
+                  "max_health",
+                  "magic_resistance",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "stack_duration_s",
+                  "max_stacks",
+                  "refresh_trigger",
+                  "full_stack_move_speed_fraction",
+                  "full_stack_bonus_magic_resistance",
+                  "stack_multiplicity"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:plated-steelcaps",
+            "domain": "items",
+            "group": "champion_incoming",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:plated-steelcaps",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 46,
+                "stat_keys": [
+                  "max_health",
+                  "armor",
+                  "move_speed_flat"
+                ],
+                "effect_keys": [
+                  "champion_basic_attack_damage_reduction_fraction"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:spectre-s-cowl",
+            "domain": "items",
+            "group": "champion_incoming",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:spectre-s-cowl",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 34,
+                "stat_keys": [
+                  "max_health",
+                  "magic_resistance"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "health_regeneration_increase_fraction",
+                  "duration_seconds"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:unending-despair",
+            "domain": "items",
+            "group": "champion_incoming",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:unending-despair",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 88,
+                "stat_keys": [
+                  "max_health",
+                  "armor",
+                  "magic_resistance",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "interval_s",
+                  "magic_damage_owner_max_hp_fraction",
+                  "target",
+                  "heal_fraction_of_damage_dealt",
+                  "affected_by_item_haste",
+                  "range_and_heal_basis"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:chempunk-chainsword",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:chempunk-chainsword",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 0,
+                "stat_keys": [
+                  "max_health",
+                  "attack_damage",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "grievous_wounds_fraction",
+                  "duration_s",
+                  "trigger"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:cosmic-drive",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:cosmic-drive",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 64,
+                "stat_keys": [
+                  "max_health",
+                  "ability_power",
+                  "ability_haste",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "move_speed_flat",
+                  "duration_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:duskblade-of-draktharr",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:duskblade-of-draktharr",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 22,
+                "stat_keys": [
+                  "attack_damage",
+                  "armor_penetration_flat",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "bonus_physical_range",
+                  "slow_fraction",
+                  "slow_duration_s",
+                  "cooldown_s",
+                  "takedown_refreshes_cooldown",
+                  "range_scaling_basis"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:eclipse",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:eclipse",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 3,
+                "stat_keys": [
+                  "attack_damage",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "window_s",
+                  "physical_target_max_hp_fraction",
+                  "ranged_fraction",
+                  "shield_flat",
+                  "shield_bonus_ad_fraction",
+                  "ranged_shield_flat",
+                  "ranged_shield_bonus_ad_fraction",
+                  "shield_duration_s",
+                  "cooldown_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:fimbulwinter",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:fimbulwinter",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 76,
+                "stat_keys": [
+                  "max_health",
+                  "max_mana",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "bonus_hp_max_mana_fraction",
+                  "mana_spent_refund_fraction",
+                  "trigger",
+                  "shield_flat",
+                  "shield_max_mana_fraction",
+                  "shield_duration_s",
+                  "shield_increase_if_more_than_one_nearby_enemy_champion_fraction",
+                  "ranged_shield_multiplier",
+                  "cooldown_s",
+                  "form_of",
+                  "nearby_radius"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:haunting-guise",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:haunting-guise",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 18,
+                "stat_keys": [
+                  "max_health",
+                  "ability_power"
+                ],
+                "effect_keys": [
+                  "combat_target",
+                  "damage_amp_step_fraction",
+                  "step_seconds",
+                  "damage_amp_cap_fraction"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:hextech-alternator",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:hextech-alternator",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 20,
+                "stat_keys": [
+                  "ability_power"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "bonus_magic_damage_range",
+                  "cooldown_seconds"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:imperial-mandate",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:imperial-mandate",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 48,
+                "stat_keys": [
+                  "ability_power",
+                  "mana_regen_fraction",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "crowd_control_ability_haste_bonus",
+                  "trigger",
+                  "mark_duration_s",
+                  "damage_taken_amplification_fraction",
+                  "eligible_damage_sources_and_stack_order"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:lord-dominik-s-regard",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:lord-dominik-s-regard",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 42,
+                "stat_keys": [
+                  "attack_damage",
+                  "armor_penetration_fraction",
+                  "critical_chance_fraction"
+                ],
+                "effect_keys": [
+                  "damage_bonus_against_enemy_champion_based_on_target_bonus_hp",
+                  "max_damage_bonus_fraction",
+                  "target_bonus_hp_at_max",
+                  "interpolation_and_damage_classes"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:malignance",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:malignance",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 52,
+                "stat_keys": [
+                  "ability_power",
+                  "max_mana",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "ultimate_ability_haste",
+                  "trigger",
+                  "ground_burn_duration_s",
+                  "magic_damage_flat",
+                  "magic_damage_ap_fraction",
+                  "magic_resistance_reduction_flat",
+                  "radius_scales_with_damage",
+                  "max_radius_at_damage",
+                  "damage_tick_cadence_and_radius_value"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:phantom-dancer",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:phantom-dancer",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 28,
+                "stat_keys": [
+                  "critical_chance_fraction",
+                  "attack_speed_fraction",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "attack_speed_per_stack_fraction",
+                  "move_speed_per_stack_fraction",
+                  "duration_s",
+                  "max_stacks",
+                  "refresh_policy"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:stormsurge",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:stormsurge",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 53,
+                "stat_keys": [
+                  "ability_power",
+                  "magic_penetration_flat",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "target_max_hp_threshold_fraction",
+                  "damage_window_s",
+                  "move_speed_bonus_fraction",
+                  "move_speed_duration_s",
+                  "cooldown_s",
+                  "delayed_magic_damage_flat",
+                  "delayed_magic_damage_ap_fraction",
+                  "delay_s",
+                  "early_death",
+                  "early_death_gold"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:sundered-sky",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:sundered-sky",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 4,
+                "stat_keys": [
+                  "max_health",
+                  "attack_damage",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "critical_damage_multiplier",
+                  "per_target_cooldown_s",
+                  "heal_base_ad_fraction",
+                  "heal_missing_hp_fraction"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:yordle-trap",
+            "domain": "items",
+            "group": "champion_outgoing",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:yordle-trap",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 71,
+                "stat_keys": [
+                  "max_health",
+                  "armor",
+                  "magic_resistance",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "duration_melee_s",
+                  "duration_ranged_s",
+                  "owner_move_speed_flat",
+                  "owner_and_nearby_allies_attack_speed_melee_fraction",
+                  "owner_and_nearby_allies_attack_speed_ranged_fraction",
+                  "bonus_gold",
+                  "bonus_gold_trigger"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:cryptbloom",
+            "domain": "items",
+            "group": "ally_recipient",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:cryptbloom",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 59,
+                "stat_keys": [
+                  "ability_power",
+                  "magic_penetration_fraction",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "credit_window_s",
+                  "heal_allies_from_enemy_corpse_flat",
+                  "heal_ap_fraction",
+                  "cooldown_s",
+                  "area_radius"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:dawnshroud",
+            "domain": "items",
+            "group": "ally_recipient",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:dawnshroud",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 78,
+                "stat_keys": [
+                  "max_health",
+                  "armor",
+                  "magic_resistance"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "radius",
+                  "reveal_nearby_enemy_champions_duration_s",
+                  "magic_damage_flat",
+                  "magic_damage_bonus_hp_fraction",
+                  "armor_mr_increase_fraction",
+                  "cooldown_s",
+                  "resistance_increase_basis_and_duration"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:diadem-of-songs",
+            "domain": "items",
+            "group": "ally_recipient",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:diadem-of-songs",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 45,
+                "stat_keys": [
+                  "max_health",
+                  "max_mana",
+                  "mana_regen_fraction",
+                  "heal_shield_power_fraction"
+                ],
+                "effect_keys": [
+                  "bonus_heal_shield_power_tooltip",
+                  "ability_mana_spent_refund_fraction",
+                  "trigger",
+                  "recent_ally_window_s",
+                  "heal_interval_s",
+                  "heal_target",
+                  "heal_range",
+                  "heal_max_mana_fraction",
+                  "form_of",
+                  "self_target_and_tick_order"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:knight-s-vow",
+            "domain": "items",
+            "group": "ally_recipient",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:knight-s-vow",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 72,
+                "stat_keys": [
+                  "max_health",
+                  "health_regen_fraction",
+                  "armor",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "redirect_ally_damage_fraction",
+                  "heal_from_ally_damage_to_champions_fraction",
+                  "designation",
+                  "damage_redirect_basis_and_order"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:locket-of-the-iron-solari",
+            "domain": "items",
+            "group": "ally_recipient",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:locket-of-the-iron-solari",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 63,
+                "stat_keys": [
+                  "max_health",
+                  "armor",
+                  "magic_resistance",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "active",
+                  "shield_range",
+                  "duration_seconds",
+                  "cooldown_seconds",
+                  "repeated_other_locket_shield_reduction_fraction",
+                  "repeat_window_seconds",
+                  "scope_limit"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:mikael-s-blessing",
+            "domain": "items",
+            "group": "ally_recipient",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:mikael-s-blessing",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 65,
+                "stat_keys": [
+                  "max_health",
+                  "mana_regeneration_bonus_fraction",
+                  "ability_haste",
+                  "heal_shield_power_fraction"
+                ],
+                "effect_keys": [
+                  "active",
+                  "excluded_control",
+                  "immunity_seconds",
+                  "heal_range",
+                  "cooldown_seconds"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:radiant-virtue",
+            "domain": "items",
+            "group": "ally_recipient",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:radiant-virtue",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 77,
+                "stat_keys": [
+                  "max_health",
+                  "armor",
+                  "magic_resistance",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "max_hp_increase_fraction",
+                  "duration_s",
+                  "heal_target",
+                  "heal_radius",
+                  "heal_per_second_owner_max_hp_fraction",
+                  "ranged_owner_heal_multiplier",
+                  "cooldown_s",
+                  "temporary_hp_sampling"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:zeke-s-convergence",
+            "domain": "items",
+            "group": "ally_recipient",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:zeke-s-convergence",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 70,
+                "stat_keys": [
+                  "max_health",
+                  "armor",
+                  "magic_resistance",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "ultimate_ability_haste",
+                  "trigger",
+                  "storm_duration_s",
+                  "total_magic_damage",
+                  "radius",
+                  "slow_fraction",
+                  "max_delay_if_no_enemy_s",
+                  "cooldown_s",
+                  "delayed_start"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:catalyst-of-aeons",
+            "domain": "items",
+            "group": "resource_cast",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:catalyst-of-aeons",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 21,
+                "stat_keys": [
+                  "max_health",
+                  "max_mana"
+                ],
+                "effect_keys": [
+                  "mana_restore_damage_from_enemy_champion_ratio",
+                  "health_restore_mana_spent_ratio",
+                  "health_restore_cap_per_event"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:lost-chapter",
+            "domain": "items",
+            "group": "resource_cast",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:lost-chapter",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 19,
+                "stat_keys": [
+                  "ability_power",
+                  "max_mana",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "mana_restore_max_mana_ratio",
+                  "duration_seconds"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:experimental-hexplate",
+            "domain": "items",
+            "group": "movement_cast",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:experimental-hexplate",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 5,
+                "stat_keys": [
+                  "max_health",
+                  "attack_damage",
+                  "attack_speed_fraction"
+                ],
+                "effect_keys": [
+                  "ultimate_ability_haste",
+                  "trigger",
+                  "bonus_attack_speed_fraction",
+                  "bonus_move_speed_fraction",
+                  "duration_s",
+                  "cooldown_s"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:galeforce",
+            "domain": "items",
+            "group": "movement_cast",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:galeforce",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 58,
+                "stat_keys": [
+                  "attack_damage",
+                  "critical_strike_fraction",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": [
+                  "active",
+                  "physical_damage_base_range",
+                  "bonus_ad_ratio",
+                  "cooldown_seconds",
+                  "limit"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:phage",
+            "domain": "items",
+            "group": "movement_cast",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:phage",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 5,
+                "stat_keys": [
+                  "max_health",
+                  "attack_damage"
+                ],
+                "effect_keys": [
+                  "attack_hit_move_speed_flat",
+                  "duration_seconds",
+                  "stacks",
+                  "ranged_multiplier"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:horizon-focus",
+            "domain": "items",
+            "group": "movement_cast",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:horizon-focus",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 51,
+                "stat_keys": [
+                  "ability_power",
+                  "ability_haste"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "distance_threshold",
+                  "reveal_duration_s",
+                  "damage_amplification_fraction",
+                  "focus_reveal_radius_around_target",
+                  "focus_reveal_duration_s",
+                  "focus_cooldown_s",
+                  "amplification_source_and_exact_distance_boundary"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:kircheis-shard",
+            "domain": "items",
+            "group": "attack_cooldown",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "item:kircheis-shard",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 14,
+                "stat_keys": [
+                  "attack_speed_fraction"
+                ],
+                "effect_keys": [
+                  "trigger",
+                  "bonus_magic_damage",
+                  "cooldown_seconds",
+                  "cooldown_reduction_per_attack_seconds"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:mejai-s-soulstealer",
+            "domain": "items",
+            "group": "kill_credit",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "item:mejai-s-soulstealer",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 15,
+                "stat_keys": [
+                  "max_health",
+                  "ability_power"
+                ],
+                "effect_keys": [
+                  "stack_cap",
+                  "melee_kill_stacks",
+                  "ranged_kill_stacks",
+                  "assist_stacks",
+                  "death_stack_loss",
+                  "ap_per_stack",
+                  "move_speed_threshold_stacks",
+                  "bonus_move_speed_fraction"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:void-staff",
+            "domain": "items",
+            "group": "stat_only",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:void-staff",
+            "owner_observation_routes": [
+              {
+                "folder": 3,
+                "observation_index": 60,
+                "stat_keys": [
+                  "ability_power",
+                  "magic_penetration_fraction"
+                ],
+                "effect_keys": [
+                  "visible_passive_text",
+                  "absence_not_inferred"
+                ]
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:aether-wisp",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:aether-wisp",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 24,
+                "stat_keys": [
+                  "ability_power",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:amplifying-tome",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:amplifying-tome",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:b-f-sword",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:b-f-sword",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 10,
+                "stat_keys": [
+                  "attack_damage"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:bandleglass-mirror",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:bandleglass-mirror",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 27,
+                "stat_keys": [
+                  "ability_power",
+                  "mana_regeneration_bonus_fraction",
+                  "ability_haste"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:blasting-wand",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:blasting-wand",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 28,
+                "stat_keys": [
+                  "ability_power"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:boots-of-dynamism",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:boots-of-dynamism",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 48,
+                "stat_keys": [
+                  "attack_damage",
+                  "armor_penetration_flat",
+                  "move_speed_flat"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:boots-of-speed",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:boots-of-speed",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 67,
+                "stat_keys": [
+                  "move_speed_flat"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:brawler-s-gloves",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:brawler-s-gloves",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:caulfield-s-warhammer",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:caulfield-s-warhammer",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 0,
+                "stat_keys": [
+                  "attack_damage",
+                  "ability_haste"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:chain-vest",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:chain-vest",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 41,
+                "stat_keys": [
+                  "armor"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:cloth-armor",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:cloth-armor",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:dagger",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:dagger",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:fiendish-codex",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:fiendish-codex",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 26,
+                "stat_keys": [
+                  "ability_power",
+                  "ability_haste"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:forbidden-idol",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:forbidden-idol",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 30,
+                "stat_keys": [
+                  "mana_regeneration_bonus_fraction",
+                  "heal_shield_power_fraction"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:giant-s-belt",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:giant-s-belt",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 38,
+                "stat_keys": [
+                  "max_health"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:glacial-shroud",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:glacial-shroud",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 36,
+                "stat_keys": [
+                  "armor",
+                  "max_mana",
+                  "ability_haste"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:hearthbound-axe",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:hearthbound-axe",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 4,
+                "stat_keys": [
+                  "attack_damage",
+                  "attack_speed_fraction"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:hexdrinker",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:hexdrinker",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 1,
+                "stat_keys": [
+                  "attack_damage",
+                  "magic_resistance"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:jaurim-s-fist",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:jaurim-s-fist",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 32,
+                "stat_keys": [
+                  "max_health",
+                  "attack_damage"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:kindlegem",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:kindlegem",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 22,
+                "stat_keys": [
+                  "max_health",
+                  "ability_haste"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:last-whisper",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:last-whisper",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 2,
+                "stat_keys": [
+                  "attack_damage",
+                  "armor_penetration_fraction"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:long-sword",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:long-sword",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:mercury-s-treads",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:mercury-s-treads",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 45,
+                "stat_keys": [
+                  "max_health",
+                  "magic_resistance",
+                  "tenacity_fraction",
+                  "move_speed_flat"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:needlessly-large-rod",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:needlessly-large-rod",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 17,
+                "stat_keys": [
+                  "ability_power"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:negatron-cloak",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:negatron-cloak",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 39,
+                "stat_keys": [
+                  "magic_resistance"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:noonquiver",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:noonquiver",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 12,
+                "stat_keys": [
+                  "attack_damage",
+                  "critical_strike_fraction"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:null-magic-mantle",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:null-magic-mantle",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:pickaxe",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:pickaxe",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 8,
+                "stat_keys": [
+                  "attack_damage"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:ring-of-revelation",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:ring-of-revelation",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:ruby-crystal",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:ruby-crystal",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:serrated-dirk",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:serrated-dirk",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 9,
+                "stat_keys": [
+                  "attack_damage",
+                  "armor_penetration_flat"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:vampiric-scepter",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:vampiric-scepter",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 3,
+                "stat_keys": [
+                  "attack_damage",
+                  "lifesteal_fraction"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:void-amethyst",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:void-amethyst",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 23,
+                "stat_keys": [
+                  "ability_power",
+                  "magic_penetration_fraction"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:winged-moonplate",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:winged-moonplate",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 40,
+                "stat_keys": [
+                  "max_health",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "item:zeal",
+            "domain": "items",
+            "group": "visible_stats",
+            "kind": "generic_stat_boundary",
+            "prior_reference_id": "item:zeal",
+            "owner_observation_routes": [
+              {
+                "folder": 2,
+                "observation_index": 11,
+                "stat_keys": [
+                  "critical_strike_fraction",
+                  "attack_speed_fraction",
+                  "move_speed_fraction"
+                ],
+                "effect_keys": []
+              }
+            ],
+            "historical_claim_refs": [],
+            "current_admission": false
+          },
+          {
+            "id": "rune:aery",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:aery",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "parameter-7.3b-rune-aery-effect-rule-20261209",
+              "runes2-7.2-rune-aery-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:arcane-comet",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:arcane-comet",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "parameter-7.2-rune-arcane-comet-effect-rule-20261209",
+              "runes2-5.1-rune-arcane-comet-effect-rule-20261209",
+              "runes2-6.0-rune-arcane-comet-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:battle-zeal",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:battle-zeal",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "runes1-7.1-battle-zeal-effect-rule-20261209",
+              "runes1-7.2-battle-zeal-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:chain-assault",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:chain-assault",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "runes1-6.3a-chain-assault-effect-rule-20261209",
+              "runes1-7.2-chain-assault-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:coup-de-grace",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:coup-de-grace",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "breadth-4.3-rune-coup-de-grace-effect-rule-20261209",
+              "breadth-5.2a-rune-coup-de-grace-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:cut-down",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:cut-down",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "breadth-7.2-rune-cut-down-effect-rule-20261209",
+              "breadth2-7.1-rune-cut-down-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:dark-harvest",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:dark-harvest",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "parameter-7.2-rune-dark-harvest-effect-rule-20261209",
+              "runes1-6.3a-dark-harvest-effect-rule-20261209",
+              "runes2-6.3c-rune-dark-harvest-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:empowered-attack",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:empowered-attack",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "breadth-4.3-rune-empowered-attack-effect-rule-20261209",
+              "runes2-5.1-rune-empowered-attack-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:empowerment",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:empowerment",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "breadth2-7.1-rune-empowerment-effect-rule-20261209",
+              "breadth2-7.2-rune-empowerment-effect-rule-20261209",
+              "breadth2-5.1-rune-empowerment-effect-rule-20261209",
+              "runes3-6.0d-rune-empowerment-effect-rule-20261209",
+              "runes6-5.1a-empowerment-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:grasp-of-the-undying",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:grasp-of-the-undying",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "parameter-7.3b-rune-grasp-of-the-undying-effect-rule-20261209",
+              "wide5-3.3-rune-grasp-of-the-undying-effect-rule-20261209",
+              "runes2-7.2-rune-grasp-of-the-undying-effect-rule-20261209",
+              "runes2-6.0-rune-grasp-of-the-undying-effect-rule-20261209",
+              "runes3-3.2-rune-grasp-of-the-undying-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:hubris",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:hubris",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "runes1-7.1-hubris-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:phase-rush",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:phase-rush",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "runes1-7.2-phase-rush-effect-rule-20261209",
+              "runes1-3.5-phase-rush-effect-rule-20261209",
+              "runes3-2.3-rune-phase-rush-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:tyrant",
+            "domain": "runes",
+            "group": "champion_damage_runes",
+            "kind": "champion_gate_or_scope_boundary",
+            "prior_reference_id": "rune:tyrant",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "runes1-6.3a-tyrant-effect-rule-20261209",
+              "runes1-7.2-tyrant-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:courage-of-the-colossus",
+            "domain": "runes",
+            "group": "cc_runes",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "rune:courage-of-the-colossus",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "breadth-7.2-rune-courage-of-the-colossus-effect-rule-20261209",
+              "runes1-4.3-courage-of-the-colossus-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:ice-overlord",
+            "domain": "runes",
+            "group": "cc_runes",
+            "kind": "champion_gate_boundary",
+            "prior_reference_id": "rune:ice-overlord",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "runes1-7.1-ice-overlord-effect-rule-20261209",
+              "runes1-7.2-ice-overlord-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:font-of-life",
+            "domain": "runes",
+            "group": "ally_runes",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "rune:font-of-life",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "breadth-7.2-rune-font-of-life-effect-rule-20261209",
+              "breadth2-7.1-rune-font-of-life-effect-rule-20261209",
+              "runes3-2.3-rune-font-of-life-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:guardian",
+            "domain": "runes",
+            "group": "ally_runes",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "rune:guardian",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "runes1-7.1-guardian-effect-rule-20261209",
+              "runes1-7.2-guardian-effect-rule-20261209"
+            ],
+            "current_admission": false
+          },
+          {
+            "id": "rune:sudden-impact",
+            "domain": "runes",
+            "group": "movement_runes",
+            "kind": "conditional_target_review",
+            "prior_reference_id": "rune:sudden-impact",
+            "owner_observation_routes": [],
+            "historical_claim_refs": [
+              "runes1-7.2-sudden-impact-effect-rule-20261209",
+              "runes1-6.0-sudden-impact-effect-rule-20261209",
+              "runes2-3.5-rune-sudden-impact-effect-rule-20261209"
+            ],
+            "current_admission": false
+          }
+        ],
+        "metrics": {
+          "groups": 19,
+          "reviewed_residuals": 123,
+          "items": 105,
+          "runes": 18,
+          "by_kind": {
+            "conditional_target_review": 50,
+            "champion_gate_boundary": 24,
+            "generic_stat_boundary": 36,
+            "champion_gate_or_scope_boundary": 13
+          },
+          "owner_observation_routes": 97,
+          "distinct_rune_claim_refs": 46,
+          "union_identity_review": {
+            "items": 177,
+            "runes": 52,
+            "spells": 9
+          },
+          "untriaged": 0,
+          "actual_results": 0,
+          "current_admissions": 0
+        },
+        "source_corrections": [
+          {
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+            "patch": "7.0",
+            "section": "Baron Nashor; Abyssal Mask/Unmake",
+            "finding": "Solo-nearby Baron damage applies movement and outgoing-to-Baron reduction; basic attacks excluded, reduction depends on remaining Baron HP. +9 MR per cursed champion belongs to Abyssal Mask, not Baron. No exact curve.",
+            "supersedes_for_map_use": "wide4-7.0-mechanic-baron-gaze-effect-rule-20261209",
+            "ledger_corrected": false,
+            "retrieved_at": "2026-12-12",
+            "source_id": "riot_global",
+            "region": "global",
+            "mode": "standard_balance",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "patch": "7.3",
+            "section": "Minion Push Buffs",
+            "finding": "Requires team total-level lead and lane turret advantage. Published bonus damage ratio is (0.05 + 0.05 * turret_advantage) * team_average_level_advantage. Prior staged expression omitted final factor. Reduction expression unit unresolved; 7.3d subsequently increases reduction without new number.",
+            "supersedes_for_map_use": "depth_followup.findings[Minion Push Buffs].rule.damage_vs_minions_base_ratio/per_lane_turret_advantage_ratio",
+            "ledger_corrected": false,
+            "retrieved_at": "2026-12-12",
+            "source_id": "riot_global",
+            "region": "global",
+            "mode": "standard_balance",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+            "patch": "7.3",
+            "section": "Force of Nature; Nashor's Tooth; Lifesteal",
+            "finding": "Historical Force of Nature stack trigger is incoming champion magic damage, not generic ability damage; retain owner ability wording conflict. Nashor historical coefficient explicitly bonus AP, owner wording ambiguous. Lifesteal covers basic attacks, on-hit, abilities treated as attacks; do not infer all abilities, plant/ward/structure eligibility or raw damage basis.",
+            "ledger_corrected": false,
+            "retrieved_at": "2026-12-12",
+            "source_id": "riot_global",
+            "region": "global",
+            "mode": "standard_balance",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+            "patch": "7.3h",
+            "section": "Items; Spells; Battlefield",
+            "finding": "BORK melee 9% and Fated Ashes 800 gold/30 AP corroborate owner documentary references; standard Teleport 180s and positive/neutral bounty ratios 30 and 4 confirmed. AAA ARAM section excluded.",
+            "ledger_corrected": false,
+            "retrieved_at": "2026-12-12",
+            "source_id": "riot_global",
+            "region": "global",
+            "mode": "standard_balance",
+            "current_admission": false
+          },
+          {
+            "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+            "patch": "7.3d",
+            "section": "Gameplay/Minions",
+            "finding": "Minion Push Advantage damage reduction increased, no numeric replacement. Prior 7.3 damage ratio remains dated only; do not derive new reduction.",
+            "ledger_corrected": false,
+            "retrieved_at": "2026-12-12",
+            "source_id": "riot_global",
+            "region": "global",
+            "mode": "standard_balance",
+            "current_admission": false
+          }
+        ],
+        "remaining": "All previously unassigned identities have a named conditional, champion-gate or generic stat disposition. This does not establish all pair/target eligibility. Verify generic stat basis, unresolved item/rune event details, all 41 independent group depth questions and full material combinations; ledger corrections require native refresh. No exact-current or actual result admission."
       }
     }
   }

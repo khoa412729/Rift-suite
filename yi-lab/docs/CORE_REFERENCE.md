@@ -53,3 +53,6 @@ Reviewed backlog-only documentary addition and active sequencing override; exist
 
 ## Map material route compatibility (2026-12-12)
 Reviewed map-only additions and historical references; exact backlog blob `b3802c6244d86e8a3718aecf2e1a32bad6a05c72`. No prior Yi coefficients, models, R2 pins or simulator changes. Native QA pending.
+
+## Map residual review compatibility (2026-12-12)
+Reviewed independent Map residual identity and target predicate receipts; exact backlog blob `db1e929922b5e6e59f561ca8311f51c841a28363`. No Yi coefficient, simulation, protected R2 pin or runtime change. Native QA pending.
