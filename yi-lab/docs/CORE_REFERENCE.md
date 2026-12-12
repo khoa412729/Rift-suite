@@ -56,3 +56,6 @@ Reviewed map-only additions and historical references; exact backlog blob `b3802
 
 ## Map residual review compatibility (2026-12-12)
 Reviewed independent Map residual identity and target predicate receipts; exact backlog blob `db1e929922b5e6e59f561ca8311f51c841a28363`. No Yi coefficient, simulation, protected R2 pin or runtime change. Native QA pending.
+
+## Map field QA and Baron historical source correction (2026-12-12)
+Reviewed exact backlog blob `1a8137cc0ad10e8cadb4940cc4b8363273b3ad9d` and ledger blob `3d2ae32e698a1431c9f5f6b963e484cfb6155422`: stable 7.0 Baron Gaze claim corrected, no other claim identity/scope or Yi model coefficient changes. Historical reference only, no protected pin, runtime or release change. Native QA pending.

@@ -30654,11 +30654,12 @@
       "domain": "mechanic",
       "field": "effect.rule",
       "value": {
-        "trigger": "Only one champion near Baron",
+        "trigger": "Baron Nashor damages the sole nearby champion",
         "conditions": [
-          "Damage applies curse; per cursed enemy champion."
+          "Only one champion is near Baron Nashor.",
+          "Baron basic attacks do not apply Gaze."
         ],
-        "effect": "Reduces target speed and damage to Baron; Baron gains 9 MR per cursed champion."
+        "effect": "Gaze lowers the champion's movement speed and damage dealt to Baron. The damage reduction varies with Baron's remaining health percentage."
       },
       "unit": "rule",
       "patch": "7.0",
@@ -30670,7 +30671,7 @@
       "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
       "retrieved_at": "2026-12-09",
       "upstream_identity": "riot",
-      "limitations": "Selected factual reference; no patch carry-forward, exact Ranked scope, complete executable semantics, canonical admission or client verification."
+      "limitations": "Selected factual reference; no patch carry-forward, exact Ranked scope, complete executable semantics, canonical admission or client verification. Source correction 2026-12-12: removed the unrelated Abyssal Mask Unmake bonus magic-resistance clause. Exact range, magnitude, curve and current continuity not established."
     },
     {
       "id": "wide4-7.0-game_rule-solo-lane-experience-rule-20261209",

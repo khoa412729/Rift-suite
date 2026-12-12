@@ -178,3 +178,62 @@ class MapElementsPhaseTests(unittest.TestCase):
         self.assertAlmostEqual(damage(2,0),0)
         self.assertNotEqual(damage(2,3),damage(2,1))
 
+    def test_map_field_route_conservation_and_navigation_dedup(self):
+        review = self.phase["field_depth_qa"]
+        files = next(f["files"] for f in self.owner["folders"] if f["name"]=="Map Elements")
+        groups = {r["id"]:r["source_indices"] for r in self.phase["owner_rows"]}
+        expected = {(g,n,k) for g,indices in groups.items() for n in indices for k in files[n]["sample"]["facts"]}
+        actual = []
+        keys = []
+        variants = 0
+        aliases = 0
+        role_counts = {}
+        for row in review["field_routes"]:
+            g,k = row["group"],row["key"]
+            keys.append((g,k))
+            role_counts[row["role"]] = role_counts.get(row["role"],0)+1
+            self.assertFalse(row["current_admission"])
+            values = []
+            for route in row["variant_routes"]:
+                n = route["primary_index"]
+                value = files[n]["sample"]["facts"][k]
+                self.assertNotIn(value,values)
+                values.append(value)
+                variants += 1
+                aliases += len(route["matching_indices"])
+                for i in [n]+route["matching_indices"]:
+                    self.assertIn(i,groups[g])
+                    self.assertEqual(files[i]["sample"]["facts"][k],value)
+                    actual.append((g,i,k))
+            self.assertEqual(row["state"]=="different_wording_keep_both",len(values)>1)
+        self.assertEqual(set(actual),expected)
+        self.assertEqual(len(actual),len(expected))
+        self.assertEqual(len(keys),len(set(keys)))
+        metrics = review["metrics"]
+        self.assertEqual((len(actual),len(keys),variants,aliases),(metrics["source_occurrences"],metrics["group_local_keys"],metrics["distinct_value_routes"],metrics["redundant_navigation_occurrences"]))
+        self.assertEqual(role_counts,metrics["roles"])
+        self.assertEqual({(r["group"],r["key"]) for r in review["field_routes"] if len(r["variant_routes"])>1},{("honeyfruit","destroy_trigger"),("ocean_dragon","soul_trigger")})
+
+    def test_map_depth_clusters_and_gaze_correction(self):
+        review = self.phase["field_depth_qa"]
+        groups = [g for row in review["clusters"] for g in row["groups"]]
+        self.assertEqual(len(groups),len(set(groups)))
+        self.assertEqual(set(groups),{r["id"] for r in self.phase["owner_rows"]})
+        self.assertEqual(len(review["clusters"]),review["metrics"]["clusters"])
+        ledger = load("knowledge/research.json")["records"]
+        index = {r["id"]:r for r in ledger}
+        for row in review["clusters"]:
+            self.assertTrue(row["open"] and row["finding"])
+            self.assertTrue(set(row["refs"]) <= set(index))
+            self.assertFalse(row["current_admission"])
+        correction = self.phase["ledger_source_correction"]
+        claim = index[correction["claim_id"]]
+        self.assertEqual(len(ledger),correction["ledger_records"])
+        self.assertEqual(claim["patch"],"7.0")
+        self.assertEqual(claim["source_locator"],correction["source_locator"])
+        self.assertNotIn("9 MR",claim["value"]["effect"])
+        self.assertIn("basic attacks do not apply Gaze"," ".join(claim["value"]["conditions"]))
+        self.assertIn("remaining health percentage",claim["value"]["effect"])
+        self.assertIn("9 MR",correction["prior_value"]["effect"])
+        self.assertFalse(correction["current_admission"])
+
