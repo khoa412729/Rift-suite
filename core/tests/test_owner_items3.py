@@ -45,3 +45,96 @@ class OwnerItems3Tests(unittest.TestCase):
                 data["reconciliation"]["effect_semantic_review"]["routes"][0]["owner_value"] = "tampered"
             with self.assertRaises(ValueError):
                 owner_items3_documentary(data, self.records, self.receipt)
+
+
+    def test_each_visible_field_is_routed_once(self):
+        projection = owner_items3_documentary(self.intake, self.records, self.receipt)
+        rows = {r["entity_id"]: r for r in projection["rows"]}
+        counts = {"price_gold": 0, "stats": 0, "effect": 0}
+        unpriced = set()
+        for observation in self.intake["observations"]:
+            entity = observation["identity_candidate"]["entity_id"]
+            expected = {}
+            if observation["price_gold"] is not None:
+                expected["price_gold"] = observation["price_gold"]
+            else:
+                unpriced.add(entity)
+            for group in ("stats", "effect"):
+                expected.update({group + "." + k: v for k, v in observation[group].items()})
+            fields = rows[entity]["fields"]
+            actual = {f["pointer"]: f["value"] for f in fields}
+            self.assertEqual(len(actual), len(fields), entity)
+            self.assertEqual(actual, expected, entity)
+            for pointer in actual:
+                counts[pointer.split(".")[0]] += 1
+        self.assertEqual(counts, {"price_gold": 91, "stats": 279, "effect": 616})
+        self.assertEqual(unpriced, {x["result"] for x in projection["tear_lineage"]})
+        self.assertTrue(all(not x["separate_purchase"] for x in projection["tear_lineage"]))
+
+    def test_changed_numeric_routes_resolve_without_duplicate_parameters(self):
+        projection = owner_items3_documentary(self.intake, self.records, self.receipt)
+        fields = {(r["entity_id"], f["pointer"]): f for r in projection["rows"] for f in r["fields"]}
+        routes = self.intake["interaction_impact_qa"]["field_routes"]
+        keys = [(r["entity_id"], r["pointer"]) for r in routes]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(len(keys), 188)
+        for route in routes:
+            field = fields[route["entity_id"], route["pointer"]]
+            self.assertEqual(route["owner_value"], field["value"])
+            self.assertEqual(route["field"], field["field"])
+
+    def test_direct_interaction_incidence_matches_existing_rule_identity(self):
+        pairs = load("knowledge/item_pair_resolution.json")["relations"]
+        runes = load("knowledge/item_rune_resolution.json")["findings"]
+        spells = load("knowledge/item_spell_resolution.json")["targeted_overlays"]
+        multi = load("knowledge/item_spell_rune_resolution.json")["mechanism_review"]
+        indexes = {
+            "item_item_explicit_relations": {x["id"]: {x["producer"], x["consumer"]} for x in pairs},
+            "item_rune_explicit_findings": {x["id"]: {x["item"]} for x in runes},
+            "item_spell_explicit_overlays": {x["id"]: {x["item"]} for x in spells},
+            "multi_explicit_mechanism_review": {"|".join((x["item"], x["rune"], x["spell"])): {x["item"]} for x in multi},
+        }
+        routes = self.intake["interaction_impact_qa"]["identity_routes"]
+        observed = {}
+        for kind, index in indexes.items():
+            incidence, unique = 0, set()
+            for entity, row in routes.items():
+                ids = row[kind]
+                self.assertEqual(len(ids), len(set(ids)), (entity, kind))
+                self.assertEqual(set(ids), {k for k, owners in index.items() if entity in owners}, (entity, kind))
+                incidence += len(ids)
+                unique.update(ids)
+            observed[kind] = (incidence, len(unique))
+        self.assertEqual(observed, {
+            "item_item_explicit_relations": (89, 45),
+            "item_rune_explicit_findings": (32, 32),
+            "item_spell_explicit_overlays": (18, 18),
+            "multi_explicit_mechanism_review": (8, 8),
+        })
+
+    def test_owner_numeric_examples_use_visible_fields_not_historical_constants(self):
+        rows = {o["identity_candidate"]["entity_id"]: o["effect"] for o in self.intake["observations"]}
+        b = rows["item:blade-of-the-ruined-king"]
+        self.assertEqual(max(b["min_damage"], 1000*b["melee_fraction"]), 90)
+        self.assertEqual(min(b["monster_cap"], max(b["min_damage"], 2000*b["melee_fraction"])), 100)
+        g = rows["item:guinsoo-s-rageblade"]
+        self.assertAlmostEqual(g["max_stacks"]*g["basic_attack_speed_per_stack_fraction"], g["max_stack_attack_speed_fraction"])
+        self.assertEqual(g["full_stack_every_n_attacks_extra_on_hit"], 3)
+        l = rows["item:luden-s-echo"]
+        primary = l["magic_damage_flat"] + 100*l["magic_damage_ap_fraction"]
+        missing = l["primary_extra_damage_per_missing_secondary_flat"] + 100*l["primary_extra_damage_per_missing_secondary_ap_fraction"]
+        self.assertAlmostEqual(primary + l["additional_nearby_targets_max"]*missing, 184.6)
+        self.assertAlmostEqual(primary, 89)
+        d = rows["item:dusk-and-dawn"]
+        self.assertAlmostEqual(100*d["bonus_magic_base_ad_fraction"] + 100*d["bonus_magic_ap_fraction"], 85)
+        self.assertAlmostEqual(500*d["self_heal_bonus_hp_fraction"] + 100*d["self_heal_ap_fraction"], 25)
+        n = rows["item:navori-quickblades"]
+        self.assertAlmostEqual(10*(1-n["remaining_basic_ability_cooldown_reduction_fraction"]), 8.5)
+        dd = rows["item:death-s-dance"]
+        self.assertEqual(1000*dd["incoming_physical_magic_damage_deferred_melee_fraction"], 300)
+        self.assertEqual(1000*dd["incoming_physical_magic_damage_deferred_ranged_fraction"], 120)
+        w = rows["item:warmog-s-armor"]
+        self.assertAlmostEqual(100*(1+w["self_heal_shield_increase_fraction"]), 130)
+        # Arithmetic only; no selected dispatch, timing, actor, shield or gameplay result.
+        self.assertTrue(all(x["actual_result"] is None and not x["current_admission"]
+                            for x in self.intake["interaction_impact_qa"]["conditional_rules"]))
