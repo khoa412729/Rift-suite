@@ -56126,6 +56126,1060 @@
         "remaining": "Exact applicability, 32 previously incomplete item source questions, source-specific scope/refresh and unresolved map/actor timing remain; no global result or whole-Core acceptance.",
         "native_ci": "pending",
         "current_admission": false
+      },
+      "map_actor_formula_followup": {
+        "date": "2026-12-17",
+        "baseline": "c1687f905ed2e0c541192dec34b233f25ac8dc8e",
+        "state": "conditional_documentary_qa_candidate",
+        "verified_baseline_ci": {
+          "core": 48952607825,
+          "yi_lab": 48952608041,
+          "laboratory": 48952607948,
+          "strategy": 48952607916,
+          "conclusion": "success"
+        },
+        "map_cases": [
+          {
+            "id": "blue_normal_to_later_identity",
+            "pairs": [
+              [
+                "blue_normal",
+                "blue_evolved"
+              ],
+              [
+                "blue_normal",
+                "blue_advanced"
+              ],
+              [
+                "blue_evolved",
+                "blue_advanced"
+              ]
+            ],
+            "refs": [
+              "blue_normal/active_until_minute",
+              "blue_evolved/evolution_minute",
+              "blue_advanced/evolution_minute",
+              "blue_normal/buff_duration_s",
+              "blue_evolved/buff_duration_s",
+              "blue_advanced/buff_duration_s"
+            ],
+            "actors": [
+              "camp_instance",
+              "buff_holder"
+            ],
+            "events": [
+              "classify_match_clock",
+              "select_displayed_camp_phase",
+              "record_existing_buff_instance"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ]
+            ],
+            "negative_control": "Do not reset a held buff on a phase change merely because the camp changes form.",
+            "limit": "Camp form selection and held buff lifetime are separate; exact boundary tick and surviving camp conversion remain unresolved.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "red_phase_and_slow_instance",
+            "pairs": [
+              [
+                "red_normal",
+                "red_evolved"
+              ],
+              [
+                "red_normal",
+                "red_advanced"
+              ],
+              [
+                "red_evolved",
+                "red_advanced"
+              ]
+            ],
+            "refs": [
+              "red_normal/active_until_minute",
+              "red_evolved/evolution_minute",
+              "red_advanced/evolution_minute",
+              "red_normal/slow_duration_s",
+              "red_advanced/slow_duration_s",
+              "red_advanced/recipient"
+            ],
+            "actors": [
+              "camp_instance",
+              "buff_holder",
+              "attack_target"
+            ],
+            "events": [
+              "classify_match_clock",
+              "select_camp_phase",
+              "eligible_basic_attack",
+              "slow_instance"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "negative_control": "Do not turn a camp evolution into an attack or refresh of a target slow.",
+            "limit": "The target slow clock is not the held buff clock; repeat application and phase transition arbitration remain open.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "turret_reveal_vs_camouflage",
+            "pairs": [
+              [
+                "wards_sweeper",
+                "outer_turret"
+              ],
+              [
+                "wards_sweeper",
+                "inner_turret"
+              ],
+              [
+                "wards_sweeper",
+                "inhibitor_turret"
+              ],
+              [
+                "wards_sweeper",
+                "nexus"
+              ],
+              [
+                "brush",
+                "nexus"
+              ]
+            ],
+            "refs": [
+              "wards_sweeper/control_ward_reveals_nearby_camouflaged_champions",
+              "outer_turret/reveals_hidden_nearby",
+              "inner_turret/reveals_enemies_nearby",
+              "inhibitor_turret/reveals_hidden_nearby",
+              "nexus/reveals_hidden_nearby",
+              "brush/revealed_if_enemy_has_vision_inside"
+            ],
+            "actors": [
+              "structure_team",
+              "ward_owner",
+              "hidden_champion"
+            ],
+            "events": [
+              "structure_visibility_predicate",
+              "ward_visibility_predicate",
+              "brush_visibility_predicate",
+              "classify_observer"
+            ],
+            "precedence": [],
+            "negative_control": "Do not equate camouflage detection, brush visibility and all hidden targets.",
+            "limit": "Separate source, observer and range predicates; no priority or combined radius selected.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "plant_reveal_and_structure_observer",
+            "pairs": [
+              [
+                "scryer_bloom",
+                "outer_turret"
+              ],
+              [
+                "scryer_bloom",
+                "inner_turret"
+              ],
+              [
+                "scryer_bloom",
+                "inhibitor_turret"
+              ],
+              [
+                "scryer_bloom",
+                "nexus"
+              ]
+            ],
+            "refs": [
+              "scryer_bloom/enemy_champion_reveal_s",
+              "scryer_bloom/pollen_cone_in_facing_direction",
+              "outer_turret/reveals_hidden_nearby",
+              "inner_turret/reveals_enemies_nearby",
+              "inhibitor_turret/reveals_hidden_nearby",
+              "nexus/reveals_hidden_nearby"
+            ],
+            "actors": [
+              "plant_attacker",
+              "structure_team",
+              "revealed_champion"
+            ],
+            "events": [
+              "plant_hit",
+              "cone_reveal",
+              "structure_reveal_predicate"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ]
+            ],
+            "negative_control": "Plant reveal expiry does not prove structure reveal expiry.",
+            "limit": "Observer/team, target identity, and simultaneous reveal precedence not specified.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "red_holder_and_elder_target",
+            "pairs": [
+              [
+                "red_normal",
+                "elder"
+              ],
+              [
+                "red_evolved",
+                "elder"
+              ]
+            ],
+            "refs": [
+              "red_normal/trigger",
+              "red_evolved/trigger",
+              "elder/true_damage_per_second_on_damage",
+              "elder/enemy_champion_execute_below_health_ratio"
+            ],
+            "actors": [
+              "buff_holder",
+              "enemy_champion",
+              "nonchampion_target"
+            ],
+            "events": [
+              "classify_basic_attack",
+              "red_candidate",
+              "classify_damage_event",
+              "elder_candidate",
+              "execute_target_gate"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "negative_control": "Do not promote a monster or structure to an enemy champion for Elder execution.",
+            "limit": "No claim that red ticks independently trigger Elder, or that burn/execute occurs in a selected order.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "dragon_defense_and_red_damage",
+            "pairs": [
+              [
+                "mountain_dragon",
+                "red_normal"
+              ],
+              [
+                "mountain_dragon",
+                "red_evolved"
+              ],
+              [
+                "mountain_dragon",
+                "red_advanced"
+              ],
+              [
+                "ocean_dragon",
+                "red_normal"
+              ],
+              [
+                "ocean_dragon",
+                "red_evolved"
+              ],
+              [
+                "ocean_dragon",
+                "red_advanced"
+              ]
+            ],
+            "refs": [
+              "mountain_dragon/soul_no_enemy_champion_or_turret_damage_window_s",
+              "ocean_dragon/slayer_heal_interval_s",
+              "red_normal/trigger",
+              "red_evolved/trigger",
+              "red_advanced/trigger"
+            ],
+            "actors": [
+              "buff_holder",
+              "dragon_beneficiary",
+              "damage_source"
+            ],
+            "events": [
+              "qualifying_damage_source",
+              "shield_rearm_gate",
+              "heal_interval",
+              "red_basic_attack_gate"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ]
+            ],
+            "negative_control": "A red-buff tick is not by itself proof of a specific shield reset or Ocean healing cancellation.",
+            "limit": "Red damage attribution, heal timing and shield absorption remain independent.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "herald_versus_turret_plate_actor",
+            "pairs": [
+              [
+                "herald",
+                "inner_turret"
+              ],
+              [
+                "herald",
+                "inhibitor_turret"
+              ]
+            ],
+            "refs": [
+              "herald/summoned_herald_moves_and_charges_nearest_enemy_turret",
+              "inner_turret/first_champion_attack_on_crystal_detonates",
+              "inhibitor_turret/first_champion_attack_on_crystallized_turret_detonates",
+              "inner_turret/plate_reward_recipients",
+              "inhibitor_turret/plate_reward_recipients"
+            ],
+            "actors": [
+              "summoned_herald",
+              "summoner",
+              "nearby_ally",
+              "target_turret"
+            ],
+            "events": [
+              "herald_charge_candidate",
+              "classify_actor",
+              "champion_crystal_gate",
+              "plate_reward_recipient_gate"
+            ],
+            "precedence": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "negative_control": "Do not use a summon charge as proof of a champion basic attack.",
+            "limit": "Charge damage, crystal eligibility and reward attribution remain separate.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "baron_wave_to_inner_structures",
+            "pairs": [
+              [
+                "baron",
+                "inner_turret"
+              ],
+              [
+                "baron",
+                "inhibitor_turret"
+              ],
+              [
+                "baron",
+                "nexus"
+              ]
+            ],
+            "refs": [
+              "baron/empowers_minions_near_allied_champion",
+              "inner_turret/no_enemy_minions_in_range_damage_taken_reduction",
+              "inhibitor_turret/no_enemy_minion_damage_taken_reduction",
+              "nexus/no_enemy_minions_in_range_damage_taken_reduction"
+            ],
+            "actors": [
+              "buff_holder",
+              "allied_minion",
+              "enemy_structure"
+            ],
+            "events": [
+              "minion_proximity_to_holder",
+              "empowerment_candidate",
+              "enemy_minion_range_at_structure",
+              "structure_guard_gate"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "negative_control": "Do not use Baron ownership as proof that a minion is in structure range.",
+            "limit": "No selected empowerment damage or order of guard and damage modifiers.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "terrain_and_movement_channels",
+            "pairs": [
+              [
+                "ocean_terrain",
+                "portal"
+              ],
+              [
+                "infernal_terrain",
+                "portal"
+              ],
+              [
+                "ocean_terrain",
+                "wind_zone"
+              ],
+              [
+                "infernal_terrain",
+                "wind_zone"
+              ],
+              [
+                "mountain_terrain",
+                "wind_zone"
+              ]
+            ],
+            "refs": [
+              "ocean_terrain/adds_brush_at_key_locations",
+              "infernal_terrain/destroys_terrain_around",
+              "mountain_terrain/creates_terrain",
+              "portal/activation",
+              "wind_zone/movement_speed_bonus_when_moving_with_wind"
+            ],
+            "actors": [
+              "moving_champion",
+              "portal_pair",
+              "terrain_instance"
+            ],
+            "events": [
+              "terrain_state",
+              "portal_activation_gate",
+              "wind_direction_gate"
+            ],
+            "precedence": [],
+            "negative_control": "Do not infer traversability, wind path or portal range from terrain change alone.",
+            "limit": "Terrain geometry and movement channel interaction not specified.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "fountain_and_structure_movement_boundaries",
+            "pairs": [
+              [
+                "fountain",
+                "inhibitor_turret"
+              ],
+              [
+                "fountain",
+                "inner_turret"
+              ],
+              [
+                "fountain",
+                "outer_turret"
+              ],
+              [
+                "fountain",
+                "nexus"
+              ]
+            ],
+            "refs": [
+              "fountain/movement_speed_area",
+              "fountain/recall_bonus_duration_s",
+              "inhibitor_turret/champion_aggro_trigger",
+              "inner_turret/champion_aggro_trigger",
+              "outer_turret/champion_aggro_trigger",
+              "nexus/champion_aggro_trigger"
+            ],
+            "actors": [
+              "returning_champion",
+              "structure_team"
+            ],
+            "events": [
+              "return_to_fountain",
+              "movement_area_gate",
+              "enemy_structure_aggro_gate"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ]
+            ],
+            "negative_control": "Do not extend the fountain speed area to every structure or infer invulnerability.",
+            "limit": "Structure ownership, distance and match-time movement branch separate.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "scuttler_vs_ordinary_camp_clock",
+            "pairs": [
+              [
+                "scuttler",
+                "gromp"
+              ],
+              [
+                "scuttler",
+                "wolves"
+              ],
+              [
+                "scuttler",
+                "raptors"
+              ],
+              [
+                "scuttler",
+                "krugs"
+              ]
+            ],
+            "refs": [
+              "scuttler/respawn_s",
+              "scuttler/subsequent_spawn_after_both_initial_killed",
+              "gromp/respawn_s",
+              "wolves/respawn_s",
+              "raptors/respawn_s",
+              "krugs/respawn_s"
+            ],
+            "actors": [
+              "river_monster",
+              "camp_instance",
+              "clear_actor"
+            ],
+            "events": [
+              "initial_river_pair_clear",
+              "river_respawn_candidate",
+              "ordinary_camp_clear",
+              "ordinary_camp_respawn_candidate"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "negative_control": "Do not let an ordinary camp clear satisfy the two initial river kills.",
+            "limit": "Distinct instance clocks; precise split camp clear event remains unresolved.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "super_wave_and_turret_guard",
+            "pairs": [
+              [
+                "super_minion",
+                "inner_turret"
+              ],
+              [
+                "super_minion",
+                "outer_turret"
+              ],
+              [
+                "super_minion",
+                "cannon_minion"
+              ]
+            ],
+            "refs": [
+              "super_minion/spawns_with_next_wave_in_that_lane",
+              "inhibitor_turret/super_minions_stop_after_inhibitor_respawn",
+              "inner_turret/no_enemy_minions_in_range_damage_taken_reduction",
+              "outer_turret/no_enemy_minions_in_range_damage_taken_reduction",
+              "cannon_minion/respawn_s"
+            ],
+            "actors": [
+              "lane_wave",
+              "inhibitor_state",
+              "defending_structure"
+            ],
+            "events": [
+              "inhibitor_state_sample",
+              "next_lane_wave_candidate",
+              "minion_range_at_structure",
+              "guard_gate"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "negative_control": "Do not despawn existing super minions merely from a stop-spawn rule.",
+            "limit": "Lane and existing unit lifetime separate; same-tick spawn/respawn ordering unknown.",
+            "actual_result": null,
+            "current_admission": false
+          }
+        ],
+        "configuration_cases": [
+          {
+            "id": "summon_structure_champion_gates",
+            "map_refs": [
+              "herald/summoned_herald_moves_and_charges_nearest_enemy_turret",
+              "outer_turret/first_champion_attack_on_crystal_detonates"
+            ],
+            "components": [
+              {
+                "domain": "item",
+                "index": 72,
+                "id": "item:lich-bane",
+                "key": "structure_damage"
+              },
+              {
+                "domain": "rune",
+                "index": 16,
+                "id": "rune:demolish",
+                "key": "trigger"
+              },
+              {
+                "domain": "spell",
+                "index": 3,
+                "id": "spell:exhaust",
+                "key": "target"
+              }
+            ],
+            "actors": [
+              "summoned_herald",
+              "summoner",
+              "enemy_champion",
+              "turret"
+            ],
+            "events": [
+              "classify_attack_actor",
+              "classify_target",
+              "spellblade_structure_gate",
+              "demolish_champion_attack_gate",
+              "exhaust_champion_target_gate"
+            ],
+            "precedence": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ]
+            ],
+            "negative_control": "Herald charge does not itself prove owner's qualifying attack; turret is not an enemy champion.",
+            "limit": "No common trigger count, no exact damage or ordering between gates.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "split_camp_credit_distinct",
+            "map_refs": [
+              "krugs/splits_into_two_smaller_units_on_death_until_minimum_size",
+              "krugs/respawn_s"
+            ],
+            "components": [
+              {
+                "domain": "item",
+                "index": 78,
+                "id": "item:relic-shield",
+                "key": "monster_gold_reduction_fraction"
+              },
+              {
+                "domain": "rune",
+                "index": 39,
+                "id": "rune:overgrowth",
+                "key": "nearby_minion_or_monster_kills_per_stack"
+              },
+              {
+                "domain": "spell",
+                "index": 8,
+                "id": "spell:smite",
+                "key": "hunter_resource_consumption_per_camp_clear"
+              }
+            ],
+            "actors": [
+              "camp_unit",
+              "camp_instance",
+              "smite_owner",
+              "nearby_rune_owner",
+              "support_owner"
+            ],
+            "events": [
+              "unit_death",
+              "classify_nearby_credit",
+              "classify_camp_clear",
+              "resource_consumption_gate",
+              "support_gold_gate"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "negative_control": "One split unit death does not prove camp clear; nearby credit not last hit.",
+            "limit": "No selected stack weight, gold arbitration or exact clear trigger.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "heal_source_and_antiheal_recipient",
+            "map_refs": [
+              "honeyfruit/fruit_restores_health_and_mana",
+              "ocean_dragon/slayer_heal_interval_s",
+              "mountain_dragon/soul_no_enemy_champion_or_turret_damage_window_s"
+            ],
+            "components": [
+              {
+                "domain": "item",
+                "index": 91,
+                "id": "item:ardent-censer",
+                "key": "trigger"
+              },
+              {
+                "domain": "rune",
+                "index": 43,
+                "id": "rune:revitalize",
+                "key": "heal_shield_power"
+              },
+              {
+                "domain": "spell",
+                "index": 1,
+                "id": "spell:heal",
+                "key": "previous_heal_received_multiplier"
+              },
+              {
+                "domain": "spell",
+                "index": 6,
+                "id": "spell:ignite",
+                "key": "grievous_wounds_heal_reduction"
+              }
+            ],
+            "actors": [
+              "plant_consumer",
+              "dragon_beneficiary",
+              "heal_caster",
+              "ignite_caster",
+              "recipient"
+            ],
+            "events": [
+              "classify_recovery_source",
+              "recipient_gate",
+              "heal_history_gate",
+              "wounds_gate",
+              "shield_gate"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                4
+              ]
+            ],
+            "negative_control": "Do not count fruit or Ocean recovery as a cast of Heal or as an allied-caster trigger.",
+            "limit": "Modifiers, same-tick order and recipient-specific application remain open.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "epic_death_and_champion_credit",
+            "map_refs": [
+              "elder/enemy_champion_execute_below_health_ratio",
+              "elder/buff_recipients",
+              "baron/buff_duration_s"
+            ],
+            "components": [
+              {
+                "domain": "item",
+                "index": 33,
+                "id": "item:cryptbloom",
+                "key": "trigger"
+              },
+              {
+                "domain": "rune",
+                "index": 48,
+                "id": "rune:triumph",
+                "key": "trigger"
+              },
+              {
+                "domain": "spell",
+                "index": 9,
+                "id": "spell:smite",
+                "key": "upgraded_champion_true_damage"
+              }
+            ],
+            "actors": [
+              "epic_killer",
+              "allied_buff_holder",
+              "enemy_champion",
+              "epic_monster"
+            ],
+            "events": [
+              "classify_death_target",
+              "epic_reward_gate",
+              "champion_takedown_gate",
+              "smite_target_branch"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "negative_control": "Epic death alone is not champion takedown or the champion branch of Smite.",
+            "limit": "Buff owner and subsequent damage actor separate; no attribution or execute order selected.",
+            "actual_result": null,
+            "current_admission": false
+          },
+          {
+            "id": "shield_gate_and_plant_displacement",
+            "map_refs": [
+              "blast_cone/knocks_units_away",
+              "mountain_dragon/soul_no_enemy_champion_or_turret_damage_window_s"
+            ],
+            "components": [
+              {
+                "domain": "item",
+                "index": 18,
+                "id": "item:serpent-s-fang",
+                "key": "trigger"
+              },
+              {
+                "domain": "rune",
+                "index": 43,
+                "id": "rune:revitalize",
+                "key": "heal_shield_power"
+              },
+              {
+                "domain": "spell",
+                "index": 2,
+                "id": "spell:barrier",
+                "key": "shield_duration_s"
+              },
+              {
+                "domain": "spell",
+                "index": 4,
+                "id": "spell:cleanse",
+                "key": "removes_crowd_control"
+              }
+            ],
+            "actors": [
+              "plant_attacker",
+              "displaced_champion",
+              "shield_owner",
+              "anti_shield_owner"
+            ],
+            "events": [
+              "classify_displacement",
+              "cleanse_class_gate",
+              "shield_source_gate",
+              "anti_shield_target_gate"
+            ],
+            "precedence": [
+              [
+                0,
+                1
+              ]
+            ],
+            "negative_control": "Displacement alone does not prove champion damage, shield break, or Cleanse eligibility.",
+            "limit": "No assumed knockback removal, damage or shielding order.",
+            "actual_result": null,
+            "current_admission": false
+          }
+        ],
+        "formula_probes": [
+          {
+            "id": "nexus_nominal_stack_bonus",
+            "refs": [
+              "nexus/damage_increase_fraction_per_stack_displayed",
+              "nexus/max_stacks"
+            ],
+            "inputs": [
+              7
+            ],
+            "expected": 2,
+            "limit": "Increment fraction only; no damage packet or first-stack convention.",
+            "current_admission": false
+          },
+          {
+            "id": "inner_nominal_stack_bonus",
+            "refs": [
+              "inner_turret/damage_increase_per_stack_displayed",
+              "inner_turret/max_stacks"
+            ],
+            "inputs": [
+              6
+            ],
+            "expected": 2,
+            "limit": "Increment fraction only; no attack sequence.",
+            "current_admission": false
+          },
+          {
+            "id": "inhibitor_nominal_stack_bonus",
+            "refs": [
+              "inhibitor_turret/damage_increase_per_stack_displayed",
+              "inhibitor_turret/max_stacks"
+            ],
+            "inputs": [
+              2
+            ],
+            "expected": 1,
+            "limit": "Increment fraction only; no attack sequence.",
+            "current_admission": false
+          },
+          {
+            "id": "elder_execute_strict_boundary",
+            "refs": [
+              "elder/enemy_champion_execute_below_health_ratio"
+            ],
+            "inputs": [
+              149,
+              150,
+              151,
+              1000
+            ],
+            "expected": [
+              true,
+              false,
+              false
+            ],
+            "limit": "Below threshold on supplied champion health, eligibility not actual execution.",
+            "current_admission": false
+          },
+          {
+            "id": "fountain_separate_expiry",
+            "refs": [
+              "fountain/initial_bonus_duration_s",
+              "fountain/recall_bonus_duration_s"
+            ],
+            "inputs": [
+              0,
+              120
+            ],
+            "expected": [
+              10,
+              128
+            ],
+            "limit": "Independent supplied start times; no movement stacking or area selection.",
+            "current_admission": false
+          },
+          {
+            "id": "scryer_reveal_separate_expiry",
+            "refs": [
+              "scryer_bloom/enemy_champion_reveal_s",
+              "scryer_bloom/other_units_reveal_s_detail"
+            ],
+            "inputs": [
+              100
+            ],
+            "expected": [
+              103,
+              112
+            ],
+            "limit": "Timed ordinary-unit branch only; trap and green ward until-destroyed wording separate.",
+            "current_admission": false
+          },
+          {
+            "id": "red_slow_and_holder_expiry",
+            "refs": [
+              "red_normal/buff_duration_s",
+              "red_normal/slow_duration_s"
+            ],
+            "inputs": [
+              20,
+              100
+            ],
+            "expected": [
+              110,
+              103
+            ],
+            "limit": "Independent supplied grant and eligible attack times; no expiry cancellation or refresh.",
+            "current_admission": false
+          },
+          {
+            "id": "inhibitor_respawn_interior",
+            "refs": [
+              "inhibitor_turret/inhibitor_respawn_tiers"
+            ],
+            "inputs": [
+              12,
+              15,
+              18.5,
+              20
+            ],
+            "expected": [
+              16,
+              20,
+              24.5,
+              null
+            ],
+            "limit": "Interior examples only; exact threshold equality and actual scheduling not asserted.",
+            "current_admission": false
+          }
+        ],
+        "metrics": {
+          "nominal": 820,
+          "prior_contexts": 153,
+          "additional_contexts": 37,
+          "total_contexts": 190,
+          "remaining_without_context": 630,
+          "partition": {
+            "named_context": 190,
+            "cross_family_unreviewed": 447,
+            "guide_only_unreviewed": 140,
+            "same_family_unreviewed": 43
+          },
+          "map_cases": 12,
+          "configuration_cases": 5,
+          "formula_probes": 8,
+          "formula_unique_map_keys": 14,
+          "actual_results": 0,
+          "current_admissions": 0
+        },
+        "remaining": "32 incomplete item source questions retained. Exact applicability, simultaneous event arbitration, unresolved map/actor timing, field-to-formula coverage and whole-Core acceptance remain open. No empirical work, runtime, pin, consumer implementation or release changes.",
+        "native_ci": "pending",
+        "current_admission": false
       }
     }
   }

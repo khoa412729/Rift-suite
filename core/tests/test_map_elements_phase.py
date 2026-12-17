@@ -732,3 +732,111 @@ class MapElementsPhaseTests(unittest.TestCase):
             self.assertTrue(r["limit"])
             self.assertIsNone(r["actual_result"])
             self.assertFalse(r["current_admission"])
+
+
+    def test_map_actor_formula_followup_pair_and_configuration_routes(self):
+        from itertools import combinations
+        from collections import Counter
+        q = self.phase["map_actor_formula_followup"]
+        groups = [r["id"] for r in self.phase["owner_rows"]]
+        pair = lambda a,b: tuple(sorted((a,b)))
+        prior = {pair(a,b) for r in self.phase["interaction_cases"] for a,b in combinations(r["map_groups"],2)}
+        prior.update(pair(a,b) for r in self.phase["deep_interaction_followup"]["map_pair_review"]["cases"] for a,b in r["pairs"])
+        prior.update(pair(a,b) for r in self.phase["deep_component_readthrough"]["map_cases"] for a,b in r["pairs"])
+        routes = {r["group"]+"/"+r["key"]:r for r in self.phase["field_depth_qa"]["field_routes"]}
+        files = next(f["files"] for f in self.owner["folders"] if f["name"]=="Map Elements")
+        def read(ref):
+            r = routes[ref]
+            self.assertEqual(len(r["variant_routes"]),1)
+            return files[r["variant_routes"][0]["primary_index"]]["sample"]["facts"][r["key"]]
+        new = set()
+        ids = set()
+        for r in q["map_cases"]:
+            self.assertNotIn(r["id"],ids)
+            ids.add(r["id"])
+            for a,b in r["pairs"]:
+                self.assertIn(a,groups)
+                self.assertIn(b,groups)
+                self.assertNotEqual(a,b)
+                new.add(pair(a,b))
+            for ref in r["refs"]:
+                read(ref)
+        m = q["metrics"]
+        covered = prior | new
+        fam = {g:k for k,gs in self.phase["deep_interaction_followup"]["map_pair_review"]["families"].items() for g in gs}
+        counts = Counter()
+        for a,b in combinations(groups,2):
+            state = ("named_context" if pair(a,b) in covered else "guide_only_unreviewed" if "guide" in (fam[a],fam[b]) else "same_family_unreviewed" if fam[a]==fam[b] else "cross_family_unreviewed")
+            counts[state] += 1
+        self.assertEqual(dict(counts),m["partition"])
+        self.assertEqual(sum(counts.values()),m["nominal"])
+        self.assertEqual((len(prior),len(new-prior),len(covered),m["nominal"]-len(covered)),(m["prior_contexts"],m["additional_contexts"],m["total_contexts"],m["remaining_without_context"]))
+        components = {"item":self.phase["item_spell_target_review"]["item_components"],"rune":self.phase["rune_target_review"]["primary_components"],"spell":self.phase["item_spell_target_review"]["spell_components"]}
+        items = next(f["files"] for f in self.owner["folders"] if f["name"]=="Items")
+        runes = next(f["files"] for f in self.owner["folders"] if f["name"]=="Runes")
+        spells = next(f["files"] for f in self.owner["folders"] if f["name"]=="Spells")
+        obs = {n:load("evidence/owner_client_tooltip_intake_2026-12-11_items%d.json"%n)["observations"] for n in (2,3)}
+        for r in q["configuration_cases"]:
+            self.assertNotIn(r["id"],ids)
+            ids.add(r["id"])
+            self.assertEqual({c["domain"] for c in r["components"]},set(components))
+            for ref in r["map_refs"]:
+                read(ref)
+            for c in r["components"]:
+                row = components[c["domain"]][c["index"]]
+                self.assertEqual(row["id"],c["id"])
+                self.assertFalse(row["current_admission"])
+                if c["domain"]=="item":
+                    ptr = row["source"]
+                    self.assertEqual(ptr["key"],c["key"])
+                    facts = items[ptr["index"]]["sample"]["facts"] if ptr["folder"]==1 else obs[ptr["folder"]][ptr["index"]]["effect"]
+                    self.assertIn(c["key"],facts)
+                elif c["domain"]=="rune":
+                    for ptr in [p for p in row["source_routes"] if p["key"]==c["key"]]:
+                        self.assertIn(c["key"],runes[ptr["file_index"]]["sample"]["entities"][ptr["entity_index"]]["facts"])
+                    self.assertIn(c["key"],[p["key"] for p in row["source_routes"]])
+                else:
+                    self.assertIn(c["key"],row["keys"])
+                    self.assertIn(c["key"],spells[row["index"]]["sample"]["facts"])
+        for r in q["map_cases"]+q["configuration_cases"]:
+            self.assertTrue(r["actors"] and r["negative_control"] and r["limit"])
+            self.assertTrue(all(0<=a<b<len(r["events"]) for a,b in r["precedence"]))
+            self.assertIsNone(r["actual_result"])
+            self.assertFalse(r["current_admission"])
+        self.assertEqual((len(q["map_cases"]),len(q["configuration_cases"])),(m["map_cases"],m["configuration_cases"]))
+        self.assertEqual((m["actual_results"],m["current_admissions"]),(0,0))
+
+    def test_map_actor_formula_followup_original_values(self):
+        q = self.phase["map_actor_formula_followup"]
+        routes = {r["group"]+"/"+r["key"]:r for r in self.phase["field_depth_qa"]["field_routes"]}
+        files = next(f["files"] for f in self.owner["folders"] if f["name"]=="Map Elements")
+        def read(ref):
+            r = routes[ref]
+            self.assertEqual(len(r["variant_routes"]),1)
+            return files[r["variant_routes"][0]["primary_index"]]["sample"]["facts"][r["key"]]
+        def respawn(p,x):
+            tiers = p[0]
+            self.assertLess(x[0],tiers[0]["destroyed_before_minute"])
+            for i in (1,2):
+                lo,hi = tiers[i]["destroyed_between_minutes"]
+                self.assertTrue(lo<x[i]<hi)
+            self.assertGreater(x[3],tiers[3]["destroyed_after_minute"])
+            self.assertFalse(tiers[3]["respawn"])
+            return [x[i]+tiers[i]["respawn_minutes"] for i in range(3)]+[None]
+        stack = lambda p,x: min(x[0],p[1])*p[0]
+        clocks = lambda p,x: [a+b for a,b in zip(p,x)]
+        formulas = {"nexus_nominal_stack_bonus":stack,"inner_nominal_stack_bonus":stack,"inhibitor_nominal_stack_bonus":stack,
+                    "elder_execute_strict_boundary":lambda p,x:[v/x[3]<p[0] for v in x[:3]],
+                    "fountain_separate_expiry":clocks,"red_slow_and_holder_expiry":clocks,
+                    "scryer_reveal_separate_expiry":lambda p,x:[x[0]+v for v in p],
+                    "inhibitor_respawn_interior":respawn}
+        rows = q["formula_probes"]
+        self.assertEqual(set(formulas),{r["id"] for r in rows})
+        self.assertEqual(len(rows),len(formulas))
+        refs = set()
+        for r in rows:
+            refs.update(r["refs"])
+            self.assertEqual(formulas[r["id"]]([read(k) for k in r["refs"]],r["inputs"]),r["expected"])
+            self.assertTrue(r["limit"])
+            self.assertFalse(r["current_admission"])
+        self.assertEqual((len(rows),len(refs)),(q["metrics"]["formula_probes"],q["metrics"]["formula_unique_map_keys"]))
