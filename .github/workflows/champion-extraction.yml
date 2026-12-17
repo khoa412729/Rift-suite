@@ -2,7 +2,7 @@ name: Rift champion extraction runtime
 on:
   push:
     branches: [dev/prematch-decision-intelligence]
-    paths: ['core/tools/champion_extract.py', 'core/tests/test_champion_extract.py', '.github/workflows/champion-extraction.yml']
+    paths: ['core/tools/champion_extract.py', 'core/tests/test_champion_extract.py', 'core/tests/test_champion_pipeline.py', 'core/tools/champion_drive_bridge.py', 'core/tools/champion_semantic.py', '.github/workflows/champion-extraction.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
           python -m pip install Pillow==11.3.0
       - name: Unit tests
         working-directory: core
-        run: python -m unittest discover -s tests -p test_champion_extract.py -v
+        run: python -m unittest discover -s tests -p 'test_champion*.py' -v
       - name: Real OCR of synthetic Vietnamese tooltip
         run: |
           python - <<'PY'

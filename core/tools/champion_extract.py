@@ -154,7 +154,7 @@ def run(source, out, workers=4, language="vie+eng", executable="tesseract", time
     out.mkdir(parents=True, exist_ok=True)
     # Outputs stay in the caller's private workspace. Cache invalidates on source/profile/engine changes.
     version = subprocess.check_output([executable, "--version"], text=True, errors="replace").splitlines()[0]
-    settings = json.dumps([SCHEMA, PROFILES, language, version], sort_keys=True)
+    settings = json.dumps([SCHEMA, PROFILES, language, version, hashlib.sha256(Path(__file__).read_bytes()).hexdigest()], sort_keys=True)
     records = []
     unique = {}
     for path, data in sources(source):
@@ -185,9 +185,13 @@ def run(source, out, workers=4, language="vie+eng", executable="tesseract", time
         return key, val, False
     results, hits = {}, 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        for key, val, cached in pool.map(work, unique.items()):
+        futures = [pool.submit(work, item) for item in unique.items()]
+        for i, future in enumerate(concurrent.futures.as_completed(futures), 1):
+            key, val, cached = future.result()
             results[key] = val
             hits += int(cached)
+            if i % 25 == 0 or i == len(futures):
+                print(f"OCR {i}/{len(futures)} unique jobs; cache_hits={hits}", flush=True)
     groups = {}
     for r in records:
         v = results[r["cache_key"]]
