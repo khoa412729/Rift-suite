@@ -90,14 +90,26 @@ def parse_tsv(text):
             "median_confidence": round(statistics.median(confidences), 2) if confidences else 0,
             "word_count": len(confidences)}
 
+def detect_panel_start(image):
+    # Long vertical separator survives the champion-dependent artwork.
+    w0,h0=image.size
+    im=image.convert("L").resize((1000,max(100,round(h0*1000/w0))))
+    w,h=im.size; p=im.load()
+    scores=[(statistics.median(abs(p[x+2,y]-p[x-2,y]) for y in range(int(.15*h),int(.85*h),3)),x/w)
+            for x in range(int(.47*w),int(.59*w))]
+    score,start=max(scores)
+    return (start,score) if score>=20 else (.56,score)
+
 def ocr(data, panel, language, executable, timeout):
     from PIL import Image, ImageOps, ImageEnhance
     with Image.open(io.BytesIO(data)) as src:
         image = ImageOps.exif_transpose(src).convert("RGB")
     width, height = image.size
     attempts = []
+    panel_start, divider_score = detect_panel_start(image)
     # Keep the raw text and coordinates from each profile; never invent numeric values.
     for profile, rect in PROFILES.items():
+        rect = (panel_start + .006 if profile == "panel" else max(.47,panel_start-.006), rect[1], rect[2], rect[3])
         crop = tuple(round(x * (width if i % 2 == 0 else height)) for i, x in enumerate(rect))
         frame = ImageOps.grayscale(image.crop(crop))
         frame = ImageOps.autocontrast(frame, cutoff=1)
@@ -133,7 +145,7 @@ def ocr(data, panel, language, executable, timeout):
     if len(set(numeric_sets)) > 1:
         flags.append("ocr_numeric_disagreement")
     return {"selected": chosen["profile"], "attempts": attempts, "flags": flags,
-            "source_image_size": [width, height]}
+            "source_image_size": [width, height], "panel_start": panel_start, "divider_score": divider_score}
 
 def inventory(records):
     by = {}

@@ -10,6 +10,14 @@ class ChampionExtractTests(unittest.TestCase):
         self.assertEqual(ce.capture_identity("Champions/Master Yi/09_R_stats.jpg")["slot"], "R")
         self.assertEqual(ce.capture_identity("Jayce/Hammer_Q_description.jpg")["form"], "hammer")
         self.assertIsNone(ce.capture_identity("Nidalee/unknown.jpg")["slot"])
+    def test_adaptive_panel_divider(self):
+        from PIL import Image, ImageDraw
+        for split in (0.502,0.559):
+            image=Image.new("RGB",(1000,460),(80,80,80))
+            d=ImageDraw.Draw(image)
+            d.rectangle((round(split*1000),0,999,459),fill=(20,20,20))
+            d.line((round(split*1000),0,round(split*1000),459),fill=(210,210,210),width=2)
+            self.assertAlmostEqual(ce.detect_panel_start(image)[0],split,delta=.005)
     def test_reject_plain_text_output(self):
         with self.assertRaises(ValueError):
             ce.parse_tsv("Hồi chiêu 17 16 15 14")
