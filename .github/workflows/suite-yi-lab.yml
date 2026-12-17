@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['yi-lab/**', 'laboratory/core/**', '.github/workflows/suite-yi-lab.yml', 'migration/yi-lab-result.json']
+    paths: ['yi-lab/**', 'laboratory/core/**', 'core/**', '.github/workflows/suite-yi-lab.yml', 'migration/yi-lab-result.json']
   pull_request:
     branches: [main]
-    paths: ['yi-lab/**', 'laboratory/core/**', '.github/workflows/suite-yi-lab.yml', 'migration/yi-lab-result.json']
+    paths: ['yi-lab/**', 'laboratory/core/**', 'core/**', '.github/workflows/suite-yi-lab.yml', 'migration/yi-lab-result.json']
 permissions:
   contents: read
 jobs:
@@ -26,7 +26,8 @@ jobs:
           import hashlib, json
           from pathlib import Path
           root=Path('..').resolve()
-          catalog=json.loads(Path('data/catalog.json').read_text())
+          from yilab.historical_r2 import load_catalog
+          catalog=load_catalog()
           expected={
             'laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json':'daeb85e3e815c2e2d6a00bb7e3261c692064c8ee',
             'laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json':'d598bc6e42be09d8cea9180dc71e65e4395b72d9',

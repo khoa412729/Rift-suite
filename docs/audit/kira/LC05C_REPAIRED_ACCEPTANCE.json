@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "SCOPED_ENGINEERING_ACCEPTANCE_INTEGRATED_ARTIFACT_POST_COMMIT_VERIFICATION_REQUIRED",
+  "baselineMain": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+  "auditHead": "c8caf8669f17767886fbebab73cf455aed41e06e",
+  "originalCandidateCommit": "f3231f70c2873a8dd91292073a6da9d8216f8013",
+  "testedSourceCommit": "05388bf7ac5f1b74ef6524e7ba7abbbd085e5c93",
+  "preIntegrationHead": "7824204042d383bce7e28bb5b0c25bcf54035651",
+  "baselineHtmlSha256": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+  "candidate": {
+    "sha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+    "bytes": 1295835,
+    "gitBlob": "e767291d8ef43f8c88bdd1f5ca609fc5bb8fb1b2"
+  },
+  "fullRegression": {
+    "run": 48097184358,
+    "job": 147586399964,
+    "conclusion": "success",
+    "all44JobSteps": "success including housekeeping, not 44 independent tests",
+    "artifactId": 16184453860,
+    "zipSha256": "e738f1eb060b3f2ee59d841f266ceab86e4eb3006d31e18d14fd40558ff9a4f5",
+    "zipCRC": "PASS 34 entries",
+    "candidateDownloadedSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+    "rankingAssertions": 25953,
+    "rankingLists": 195,
+    "rankingRows": 8586,
+    "rankingDiffContexts": 0,
+    "stressChecks": 49457,
+    "stressSeeds": [
+      17,
+      73,
+      110,
+      2026,
+      271828
+    ],
+    "stressFailures": 0,
+    "rosterChecks": 4717,
+    "champions": 143,
+    "cells": 2288,
+    "claims": 279,
+    "sourceReviewedClaims": 262,
+    "cellsWithScopedReview": 261,
+    "remainingNoBaselineOrReview": 631,
+    "interactionPairs": 587,
+    "pairChecks": 17191,
+    "depthSpecialistChecks": 2750,
+    "nativeFileChecks": 11,
+    "nativeFailedOrBlocked": [],
+    "editorial": "24/24",
+    "holdout": "15/18",
+    "diagnostics": "0/8",
+    "reportSha256": {
+      "ranking": "631a4212087a18149ebedbcedd54e17d56b89f1485de697cc1db1220d34bea6f",
+      "roster": "d3f27b6ed717cc5d120760b776747a604cf1870a499d5ee92e99f88ae5ef44c2",
+      "pairs": "d13f71ecbd7a5616452f575c5e678c10af6c126c2a51cd611c373914cd867607",
+      "depth": "bf37326b49d323328e1d306957d07a566722c8b019e50a1e2d83b139d8875cf6",
+      "native": "020cadeae8f753302f08c874f999a1eec66dd59aebd16ccd94d22ceddab56403",
+      "stress": "ffda56c3bdd922b35765307ce2444743cbb97db5d6d57a7ccab977a089db0bd6",
+      "editorial": "49c17c07a07af55154dac09d49e8e79f5c5e87e8e03975c09b2b4a5bc7ae6082",
+      "holdout": "15fb7109b9069c361df349969065718d2e22c87be38ed3e95841815917682872",
+      "diagnostics": "3fda940b4f3ae7020a9ddc4f1cd4659f5eed76c1ec61e98615d8bc21bbc3f2fd"
+    },
+    "historicalFixtureScope": "Frozen historical comparison steps remain separately scoped, not claimed as tests of every current candidate path."
+  },
+  "compact": {
+    "run": 48097184482,
+    "job": 147586398212,
+    "artifactId": 16185155994,
+    "zipSha256": "6eefa3273979f5c7e6caf63bc0446a9dd9e2fd7f8777f6607d51122130a08f57",
+    "zipCRC": "PASS 42 entries",
+    "comparisonSha256": "3d8e5485aa14c3ea97ba525a6f46e9ef3bb91d43810c11007b63047c37b38203",
+    "exactSnapshots": "36/36",
+    "uiSetupChecks": "65/65",
+    "pairedScenarios": "6/6",
+    "mobileQuickBoardY": [
+      1573,
+      372
+    ],
+    "mobileSDraftBoardY": [
+      1674,
+      482
+    ],
+    "fullHeightNoIncrease": true,
+    "visualReview": "Inspected before/after mobile first viewport screenshots for Quick, S-draft, Build and Plan, and original overview contact sheet. Board and rune prominence confirmed; no general usability certification."
+  },
+  "paired": {
+    "run": 48097184268,
+    "job": 147586397358,
+    "artifactId": 16185165044,
+    "zipSha256": "926d58cc667849947a8260317d299d9858bed0e0da6ad2fb826cf7cf062309fb",
+    "zipCRC": "PASS 11 entries",
+    "reportSha256": "7008902065b590cba986c16e487e91f7c7a04c676041ee187befd521c209f708",
+    "checks": 218,
+    "breakpointTransitions": 24,
+    "viewports": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "nativeParity": "PASS exact state and export between baseline and candidate",
+    "readingOrder": "Scoped PASS narrow viewport 320/390; independent desktop columns retained; not general WCAG acceptance."
+  },
+  "manifest": {
+    "run": 48098226176,
+    "job": 147590085941,
+    "artifactId": 16184616329,
+    "zipSha256": "0e9aeb45b9261b229c4e07adadc43564da7b2bdf5ab038625ab5ed1e19243be7",
+    "zipCRC": "PASS 2 entries",
+    "path": "strategy/manifest.current.json",
+    "sha256": "de218934216839cddce540543130e6e30f14e122037aaa192a1de1a5bdd9222e",
+    "gitBlob": "c4a68873bd9bc7bc2d29b21bbdfacd767b53fbcb",
+    "entries": 22,
+    "historicalManifestBlob": "0081d082ef7d564e422daf603a76bb04f8631424",
+    "scope": "Current artifact and build/validation inputs. Original manifest immutable. No overwrite of historical QA reports."
+  },
+  "integration": "Atomic attachment of exact CI-generated artifact and byte-identical current manifest; source and protected inputs unchanged; compact QA reuses pinned main baseline and checks tracked candidate. Separate read-only post-commit verification. Pre-admission full and paired workflows are historical scoped rehearsals tied to original pre-sync checkout; rerun historical refs, not the integrated checkout.",
+  "retainedFailures": [
+    48074480621,
+    48075000261
+  ],
+  "remaining": [
+    "physical iOS/iPadOS Safari and Android device validation",
+    "source rights/governance blockers",
+    "H02 Galio H04 Braum H05 Kog'Maw and eight diagnostic failures",
+    "actual human prematch workflow timing, product acceptance and empirical validation",
+    "LC-06 bounded mechanism mapping; LC-07 release-readiness review"
+  ],
+  "rollback": "Ordinary revert of integration commit restores tracked baseline HTML and prior manifest state; separately revert source commits only if needed. No force push/merge. Keep all evidence and branch history.",
+  "releaseGatesChanged": false,
+  "mainMerged": false
+}

@@ -9,7 +9,7 @@ class PatchHistoryTests(unittest.TestCase):
         self.ledger=load("knowledge/research.json")
         self.report=load("patches/reported_changes.json")
     def test_full_calendar(self):
-        self.assertEqual(check(self.calendar,self.history,self.ledger,self.report)["versions"],8)
+        self.assertEqual(check(self.calendar,self.history,self.ledger,self.report)["versions"],9)
     def test_bad_link(self):
         self.calendar["versions"][1]["previous_publication"]="7.3g"
         with self.assertRaises(ValueError): check_calendar(self.calendar,self.ledger)

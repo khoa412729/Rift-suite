@@ -89,8 +89,52 @@ with sync_playwright() as w:
             for tab in ('draft','build','play'):
                 p.evaluate("t=>{S.tab=t;render()}",tab);el=p.locator('[data-context-windows1c]')
                 ck(el.count()==1 and all(z['text'] in el.text_content() for z in result['rows']),side+' '+n+' '+tab+' all scoped trade-offs')
+    # DI pilot: observe actual existing prematch outputs, not an invented
+    # target-selection baseline. Ability readiness is not supplied by draft.
+    di_rows=[]
+    for side in ('B','R'):
+        other='R' if side=='B' else 'B'
+        for name,role in [('Jax',0),('Rammus',1),('Nasus',0),('Malphite',0),(None,None)]:
+            picks={side+'2':{'n':'Master Yi','r':1}}
+            if name is not None:
+                picks[other+str(role+1)]={'n':name,'r':role}
+            state={'mode':'quick','side':side,'role':1,'depth':0,'picks':picks}
+            row=p.evaluate("""x=>{S=validateState({...cp(DEFAULT),...x});reindex();
+                if(JSON.stringify(S.picks)!==JSON.stringify(x.picks))throw Error('fixture not retained');
+                const d=stratDecision108(), foes=d.c.enemyNames||d.c.e;
+                return {enemies:foes.filter(Boolean),specialist:specialistWindows1c(d.c),
+                    threats:d.q.threats,mission:d.q.mission,fight:d.q.late,
+                    legacy:foes.filter(Boolean).flatMap(n=>interaction(n,d.c.n)),
+                    counters:foes.filter(Boolean).map(n=>[n,counter(n,d.c.n)]),
+                    brief:stratBrief()};}""",state)
+            ck(row['enemies']==([name] if name else []),'DI actual enemy scope '+side+' '+str(name))
+            for z in row['specialist']:
+                ck(z['rankEffect']=='none' and z['progress']=='unknown' and z['text'] in row['brief'],
+                   'DI existing uncertainty and brief '+side+' '+str(name))
+            if name in ('Jax','Rammus'):
+                ck(any(z['id']=='1c-context-specialist-yi-hit-cycle' for z in row['specialist']),
+                   'DI existing hit-cycle disclosure '+side+' '+name)
+            if name=='Nasus':
+                ck(any(z['id']=='1c-context-specialist-yi-wither' for z in row['specialist']),
+                   'DI existing wither uncertainty '+side)
+            if name is None:
+                ck(not row['specialist'] and not row['threats'],'DI unknown enemy abstention '+side)
+            di_rows.append({'side':side,'enemy':name,**{k:v for k,v in row.items() if k!='brief'}})
+    print("DI_YI_STRATEGY " + json.dumps({'rows':di_rows,'scope':'actual prematch output; no live readiness or target-selection policy'},ensure_ascii=False,sort_keys=True))
+    from qa_di_pilot import run as run_di_pilot
+    di_pilot=run_di_pilot(p)
+    ck(di_pilot['matchedCases']==46 and di_pilot['draftContexts']==8,'DI four-pilot conditional shadow')
+    print("DI_SHADOW " + json.dumps(di_pilot,ensure_ascii=False,sort_keys=True))
+    from qa_di_pilot import run_prematch
+    prematch_review=run_prematch(p)
+    ck(prematch_review['observations']==120,'DI prematch-only review policy')
+    print("DI_PREMATCH " + json.dumps({k:v for k,v in prematch_review.items() if k!='rows'},sort_keys=True))
+    from qa_di_preview import run as run_di_preview
+    di_preview=run_di_preview(browser,new,Path('qa/completion'))
+    ck(di_preview['cases']==60 and di_preview['rankParity'],'DI separate offline preview')
+    print("DI_PREVIEW " + json.dumps(di_preview,ensure_ascii=False,sort_keys=True))
     ck(not errors and not requests,'offline no page errors')
     browser.close()
-report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'batchFClaims':39,'batchGClaims':len(newclaims)-65,'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests}
+report={'sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'checks':len(checks),'newScopedClaims':len(newclaims),'batchFClaims':39,'batchGClaims':len(newclaims)-65,'remainingNoBaselineOrReview':new_missing,'specialistTemplates':len(post['contextRules']['specialists']),'scope':'Scoped source review and qualitative decision support; no numeric calibration or live combat certification.','pageErrors':errors,'httpRequests':requests,'prematchReview':prematch_review}
 Path('/tmp/depth-specialist.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(report,ensure_ascii=False))

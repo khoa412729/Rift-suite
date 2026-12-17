@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "ORIGINAL_COMPACT_CANDIDATE_ENGINEERING_PASS_INTEGRATION_HELD_MOBILE_READING_ORDER",
+  "candidateSourceCommit": "f3231f70c2873a8dd91292073a6da9d8216f8013",
+  "fullRegression": {
+    "testedCommit": "da72abf21e8606a735d7de82db2f1613c372fb76",
+    "run": 48095290442,
+    "job": 147579626211,
+    "conclusion": "success",
+    "artifactId": 16183873511,
+    "zipSha256": "b117aa89dfaa69b285ad515f1c9ac0f7c001285f387cba0b2fb2e9a583057e42",
+    "zipCRC": "PASS all 34 entries",
+    "downloadedHtmlHash": "85ac46e0cf6fc978f576e9a0a8b1fad4704c2001d4f9e925ec1412916849f3ed",
+    "baselineHtmlHash": "971519221a25b647468d95418c4ac007facd32097252c0636f9737725b1e49c6",
+    "results": {
+      "protectedHashes": 7,
+      "rankingAssertions": 25953,
+      "rankingLists": 195,
+      "rankingRows": 8586,
+      "rankingDiffContexts": 0,
+      "rosterChecks": 4717,
+      "rosterChampions": 143,
+      "knowledgeCells": 2288,
+      "claims": 279,
+      "sourceReviewedClaims": 262,
+      "cellsWithScopedReview": 261,
+      "remainingNoBaselineOrReview": 631,
+      "interactionPairs": 587,
+      "pairChecks": 17191,
+      "depthSpecialistChecks": 2750,
+      "superbatchChecks": 459,
+      "nativeFileChecks": 11,
+      "nativeFailedOrBlocked": [],
+      "editorial": "24/24",
+      "holdout": "15/18",
+      "diagnostics": "0/8",
+      "stress": "five seeds, no failures"
+    },
+    "historicalFrozenTests": "Successful separately pinned historical comparisons, not all current candidate hash."
+  },
+  "paired": {
+    "testedCommit": "552d741d063ace34fcfdc6eff8ba82983f674da2",
+    "run": 48095930142,
+    "job": 147581900841,
+    "artifactId": 16183647353,
+    "zipSha256": "aa6190865f7ea9d63c64c2cf629b502f380c08836731201fdc80b5fdd9c953bc",
+    "zipCRC": "PASS all 11 entries",
+    "reportSha256": "450248adf4e42a4d14fb12331463f473c7d8296dd600a029521d47d7ed4dc955",
+    "checks": 192,
+    "parity": "PASS exact state and exported JSON, actual file origin",
+    "readingOrder": "OPEN: candidate newly differs on 320/390, baseline mobile DOM and visual order agree; desktop independent columns unchanged",
+    "focus": "Measured fixture had no visible focusable controls in Threats; not comprehensive keyboard/screenreader validation."
+  },
+  "repair": {
+    "status": "LOCAL_SCRATCH_REHEARSAL_PASS_CI_REQUIRED",
+    "expectedHtmlSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+    "bytes": 1295835,
+    "scope": "Move one Threats section DOM on mobile render/breakpoint transition, restore same section on desktop; remove CSS-only ordering. No duplicate panels, scoring, state, claims or source authority changes.",
+    "localChecks": "Chromium 144 set_content with injected storage (file origin blocked by administrator). Exact state/decision/brief, panel text/coordinates and document height parity against original compact candidate at 320/390/768/1280. Six responsive breakpoint transitions passed. No blanket accessibility claim.",
+    "acceptance": "Fresh deterministic build and hash; repeat entire native suite plus compact 36 snapshots and paired interaction checks, mobile meaningful DOM order and breakpoint identity, state, decision, focus and overflow controls. Do not integrate until all applicable gates and evidence pass.",
+    "rollback": "Revert this corrective commit only, retaining original accepted scoped compact source and failed reading-order evidence; keep tracked baseline HTML."
+  },
+  "remaining": [
+    "physical devices",
+    "source rights/governance",
+    "H02 Galio, H04 Braum, H05 Kog'Maw",
+    "eight known diagnostic failures",
+    "no empirical or actual product acceptance",
+    "manifest reconciliation and generated HTML admission after new hash QA"
+  ]
+}

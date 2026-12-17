@@ -1,0 +1,191 @@
+{
+  "status": "PASS_COMPONENT_ONLY",
+  "sourceBlob": "bb8c9179f1e99cbffcf8bf237d828003c9ddb297",
+  "node": "v22.16.0",
+  "clientVerified": false,
+  "scope": "W rank 4; supplied landed-hit times, raw magic damage only; no full combat simulation",
+  "rows": [
+    {
+      "id": "higher_hp_two_hits",
+      "hp": 4000,
+      "ap": 0,
+      "times": [
+        1,
+        2
+      ],
+      "expected": 360,
+      "observed": 360,
+      "packets": [
+        {
+          "t": 1,
+          "raw": 180
+        },
+        {
+          "t": 2,
+          "raw": 180
+        }
+      ]
+    },
+    {
+      "id": "lower_hp_six_hits",
+      "hp": 2000,
+      "ap": 0,
+      "times": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": 540,
+      "observed": 540,
+      "packets": [
+        {
+          "t": 1,
+          "raw": 90
+        },
+        {
+          "t": 2,
+          "raw": 90
+        },
+        {
+          "t": 3,
+          "raw": 90
+        },
+        {
+          "t": 4,
+          "raw": 90
+        },
+        {
+          "t": 5,
+          "raw": 90
+        },
+        {
+          "t": 6,
+          "raw": 90
+        }
+      ]
+    },
+    {
+      "id": "lower_hp_four_hits",
+      "hp": 2000,
+      "ap": 0,
+      "times": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": 360,
+      "observed": 360,
+      "packets": [
+        {
+          "t": 1,
+          "raw": 90
+        },
+        {
+          "t": 2,
+          "raw": 90
+        },
+        {
+          "t": 3,
+          "raw": 90
+        },
+        {
+          "t": 4,
+          "raw": 90
+        }
+      ]
+    },
+    {
+      "id": "higher_hp_two_hits_ap100",
+      "hp": 4000,
+      "ap": 100,
+      "times": [
+        1,
+        2
+      ],
+      "expected": 440,
+      "observed": 440,
+      "packets": [
+        {
+          "t": 1,
+          "raw": 220
+        },
+        {
+          "t": 2,
+          "raw": 220
+        }
+      ]
+    },
+    {
+      "id": "lower_hp_six_hits_ap100",
+      "hp": 2000,
+      "ap": 100,
+      "times": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": 660,
+      "observed": 660,
+      "packets": [
+        {
+          "t": 1,
+          "raw": 110
+        },
+        {
+          "t": 2,
+          "raw": 110
+        },
+        {
+          "t": 3,
+          "raw": 110
+        },
+        {
+          "t": 4,
+          "raw": 110
+        },
+        {
+          "t": 5,
+          "raw": 110
+        },
+        {
+          "t": 6,
+          "raw": 110
+        }
+      ]
+    },
+    {
+      "id": "no_eligible_hits",
+      "hp": 4000,
+      "ap": 0,
+      "times": [],
+      "expected": 0,
+      "observed": 0,
+      "packets": []
+    },
+    {
+      "id": "expiry_boundary",
+      "hp": 4000,
+      "ap": 0,
+      "times": [
+        7.999,
+        8,
+        8.001
+      ],
+      "expected": 180,
+      "observed": 180,
+      "packets": [
+        {
+          "t": 7.999,
+          "raw": 180
+        }
+      ]
+    }
+  ]
+}

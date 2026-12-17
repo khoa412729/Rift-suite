@@ -1,0 +1,2740 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-12",
+  "baseline": "5143bf09ef1c746f1e65b889856f66951955406d",
+  "source_id": "client_observations",
+  "kind": "owner_supplied_client_ui_reference_intake",
+  "folder_path": "Rift Suite/Champions",
+  "language": "vi-VN",
+  "patch": null,
+  "region": null,
+  "mode": null,
+  "project_target_patch": "7.3h",
+  "owner_scope": "Owner identifies these screenshots as Master Yi skill information available in client; numeric patch and exact gameplay mode are not visible. Prior owner documentary priority applies; no new patch confirmation inferred.",
+  "policy": "Use visible fields as preferred documentary reference for matching scope; retain historical and community evidence for unshown fields. Public repository: original private Drive URLs/IDs and image bytes intentionally omitted; filenames and byte counts identify originals in owner's folder. No gameplay tests, runtime or canonical admission.",
+  "counts": {
+    "files": 9,
+    "visually_reviewed": 9,
+    "pending": 0,
+    "champions": 1,
+    "slots": 5,
+    "descriptions": 5,
+    "rank_tables": 4,
+    "gameplay_tests": 0,
+    "canonical_admissions": 0
+  },
+  "files": [
+    {
+      "capture_id": "yi-client-1",
+      "name": "Screenshot_2026-12-12-00-00-45-383_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1252104,
+      "panel": "P description",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-2",
+      "name": "Screenshot_2026-12-12-00-00-49-186_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1340532,
+      "panel": "Q description",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-3",
+      "name": "Screenshot_2026-12-12-00-00-51-348_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1287426,
+      "panel": "Q rank table",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-4",
+      "name": "Screenshot_2026-12-12-00-00-55-843_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1305721,
+      "panel": "W description",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-5",
+      "name": "Screenshot_2026-12-12-00-00-57-674_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1270138,
+      "panel": "W rank table",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-6",
+      "name": "Screenshot_2026-12-12-00-00-59-862_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1301110,
+      "panel": "E description",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-7",
+      "name": "Screenshot_2026-12-12-00-01-01-503_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1269612,
+      "panel": "E rank table",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-8",
+      "name": "Screenshot_2026-12-12-00-01-03-375_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1325254,
+      "panel": "R description",
+      "status": "visually_reviewed"
+    },
+    {
+      "capture_id": "yi-client-9",
+      "name": "Screenshot_2026-12-12-00-01-04-998_com.riotgames.league.wildriftvn.jpg",
+      "bytes": 1278297,
+      "panel": "R rank table",
+      "status": "visually_reviewed"
+    }
+  ],
+  "observations": [
+    {
+      "entity_id": "ability:master-yi-p",
+      "slot": "P",
+      "name_vi": "Chém Đôi",
+      "capture_ids": [
+        "yi-client-1"
+      ],
+      "fields": {
+        "attack_ordinal": 4,
+        "displayed_physical_damage": 81,
+        "displayed_ad_ratio": 1.5
+      },
+      "interpretation": "Combined double-strike wording; do not infer secondary packet value, stack expiry, target selection, crit or on-hit multiplicity."
+    },
+    {
+      "entity_id": "ability:master-yi-q",
+      "slot": "Q",
+      "name_vi": "Tuyệt Kỹ Alpha",
+      "capture_ids": [
+        "yi-client-2",
+        "yi-client-3"
+      ],
+      "fields": {
+        "cooldown_seconds_by_rank": [
+          17,
+          16,
+          15,
+          14
+        ],
+        "resource_cost_by_rank": [
+          55,
+          60,
+          65,
+          70
+        ],
+        "base_physical_damage_by_rank": [
+          20,
+          60,
+          100,
+          140
+        ],
+        "ad_ratio": 0.6,
+        "displayed_rank1_damage": 53,
+        "max_enemies": 4,
+        "untargetable": true,
+        "repeat_damage_fraction": 0.25,
+        "basic_attack_cooldown_reduction_seconds": 1,
+        "bonus_monster_minion_damage_by_rank": [
+          105,
+          135,
+          165,
+          195
+        ],
+        "can_crit": true,
+        "extra_crit_damage_fraction": 0.6
+      },
+      "interpretation": "Repeat prior target when no other target; resource cost row displayed without explicit resource name. No selected landing, duration, event refund multiplicity, damage grouping, or crit/PvE/repeat ordering."
+    },
+    {
+      "entity_id": "ability:master-yi-w",
+      "slot": "W",
+      "name_vi": "Thiền",
+      "capture_ids": [
+        "yi-client-4",
+        "yi-client-5"
+      ],
+      "fields": {
+        "displayed_cooldown_seconds": 25,
+        "channel_seconds": 4,
+        "healing_per_second_base_by_rank": [
+          40,
+          60,
+          80,
+          100
+        ],
+        "ap_ratio": 0.25,
+        "damage_reduction_by_rank": [
+          0.55,
+          0.6,
+          0.65,
+          0.7
+        ],
+        "opening_seconds": 0.5,
+        "opening_reduction": 0.9,
+        "healing_increases_at_low_health": true,
+        "displayed_low_health_healing_limit_percent": 100
+      },
+      "interpretation": "Tooltip low-health phrase refers to a 100% healing limit; exact multiplier/basis, curve and ticks not established by translation alone. No mana cost row, turret or true-damage exception, attack reset or E/R pause visible."
+    },
+    {
+      "entity_id": "ability:master-yi-e",
+      "slot": "E",
+      "name_vi": "Võ Thuật Wuju",
+      "capture_ids": [
+        "yi-client-6",
+        "yi-client-7"
+      ],
+      "fields": {
+        "cooldown_seconds_by_rank": [
+          17,
+          16,
+          15,
+          14
+        ],
+        "ready_passive_ad_ratio": 0.08,
+        "displayed_passive_ad": 5,
+        "active_seconds": 5,
+        "bonus_true_damage_base_by_rank": [
+          30,
+          35,
+          40,
+          45
+        ],
+        "bonus_ad_ratio": 0.25
+      },
+      "interpretation": "Passive AD when cooldown ready; attacks deal additional true damage while active. No inference of active-period passive retention, no-cost status, cooldown start or event multiplicity."
+    },
+    {
+      "entity_id": "ability:master-yi-r",
+      "slot": "R",
+      "name_vi": "Chiến Binh Sơn Cước",
+      "capture_ids": [
+        "yi-client-8",
+        "yi-client-9"
+      ],
+      "fields": {
+        "cooldown_seconds_by_rank": [
+          70,
+          65,
+          60
+        ],
+        "bonus_movement_speed_by_rank": [
+          0.35,
+          0.45,
+          0.55
+        ],
+        "bonus_attack_speed_by_rank": [
+          0.3,
+          0.6,
+          0.9
+        ],
+        "active_seconds": 7,
+        "slow_immunity": true,
+        "takedown_w_cooldown_reduction": 0.9,
+        "takedown_other_basic_cooldown_reduction": 0.7,
+        "takedown_duration_extension_seconds": 7
+      },
+      "interpretation": "Tooltip describes seven-second additional duration; no timer cap, refresh ordering, remaining-vs-total cooldown basis, rank-zero behavior or cripple exception inferred."
+    }
+  ],
+  "existing_research": {
+    "backlog_path": "core/management/backlog.json",
+    "prior_key": "master_yi_individual_depth",
+    "retained_acceptance_key": "master_yi_total_documentary_acceptance",
+    "affected_questions": {
+      "P": [
+        0,
+        1,
+        2
+      ],
+      "Q": [
+        0,
+        1,
+        2
+      ],
+      "W": [
+        0,
+        1,
+        2
+      ],
+      "E": [
+        0,
+        1,
+        2
+      ],
+      "R": [
+        0,
+        1,
+        2
+      ]
+    },
+    "disposition": "Reopen documentary comparison on new evidence only; prior acceptance remains historical. Existing 15 residuals remain visible; do not mark interaction results resolved. Base stats/growth not shown. No derived ledger or consumer changes in this intake."
+  },
+  "external_discovery": [
+    {
+      "source_id": "riot_global",
+      "url": "https://wildrift.leagueoflegends.com/en-sg/champions/master-yi/",
+      "purpose": "Official unversioned ability identity and announced rules; existing source route."
+    },
+    {
+      "source_id": "liquipedia_wr",
+      "url": "https://liquipedia.net/wildrift/Master_Yi",
+      "purpose": "Discovery leads for stack duration, attack timer reset and W/E/R pause; respect access review, no direct bypass or claim admission."
+    },
+    {
+      "source_id": "leagueoflegends_wiki",
+      "url": "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+      "purpose": "Search discovery for stack expiry and E active passive retention; registered robots-blocked status, no page retrieval or admission."
+    },
+    {
+      "source_id": "wildriftfire",
+      "url": "https://www.wildriftfire.com/guide/master-yi",
+      "purpose": "Site-labeled 7.3h editorial cross-check, not proof of current mechanics."
+    }
+  ],
+  "external_discovery_status": "Search result locators only; no new external factual rows or full-page review claimed.",
+  "runtime_activation_allowed": false,
+  "release_admitted": false,
+  "reconciliation": {
+    "schema": 1,
+    "baseline": "f02a7087821893f4a3dc276fb5ca1af5499e42b7",
+    "date": "2026-12-12",
+    "state": "bounded_field_and_intra_pair_documentary_comparison_complete",
+    "metrics": {
+      "visible_field_count": 38,
+      "by_kind": {
+        "rule": 12,
+        "display_only": 3,
+        "numeric": 21,
+        "ambiguous": 1,
+        "owner_only": 1
+      },
+      "individual_questions": 15,
+      "intra_pairs": 10,
+      "full_publisher_sections_reviewed": 2,
+      "new_ledger_claims": 0,
+      "exact_current_admissions": 0,
+      "verified_gameplay": 0
+    },
+    "fields": [
+      {
+        "slot": "P",
+        "owner_field": "attack_ordinal",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-01-20261211"
+        ],
+        "note": "Prior publisher rule lacks count; owner supplies four.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "P",
+        "owner_field": "displayed_physical_damage",
+        "kind": "display_only",
+        "prior_claim_ids": [],
+        "note": "Rounded sample; no inferred base stat.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "P",
+        "owner_field": "displayed_ad_ratio",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-16-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "cooldown_seconds_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-cd",
+          "yi-first-yi-doc-18-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "resource_cost_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-cost"
+        ],
+        "note": "UI cost, resource identity not explicit.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "base_physical_damage_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-base",
+          "yi-first-yi-doc-19-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "ad_ratio",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-11-20261211",
+          "yi-depth-29-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "displayed_rank1_damage",
+        "kind": "display_only",
+        "prior_claim_ids": [],
+        "note": "Rounded sample; no inferred base stat.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "max_enemies",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-targets",
+          "yi-first-yi-doc-06-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "untargetable",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-03-20261211"
+        ],
+        "note": "Not general damage immunity.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "repeat_damage_fraction",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-repeat",
+          "yi-first-yi-doc-07-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "basic_attack_cooldown_reduction_seconds",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-reduction",
+          "yi-first-yi-doc-08-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "bonus_monster_minion_damage_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-bonus-monster-minion",
+          "yi-first-yi-doc-20-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "can_crit",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-09-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "Q",
+        "owner_field": "extra_crit_damage_fraction",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "pocket-yi-q-crit",
+          "yi-first-yi-doc-09-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "displayed_cooldown_seconds",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-17-20261211"
+        ],
+        "note": "Displayed rank only; rank invariance not inferred.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "channel_seconds",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-19-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "healing_per_second_base_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-20-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "ap_ratio",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-21-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "damage_reduction_by_rank",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-depth-22-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "opening_seconds",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-12-20261211",
+          "yi-first-yi-doc-15-20261211",
+          "yi-depth-22-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "opening_reduction",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-12-20261211",
+          "yi-depth-22-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "healing_increases_at_low_health",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-depth-22-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "W",
+        "owner_field": "displayed_low_health_healing_limit_percent",
+        "kind": "ambiguous",
+        "prior_claim_ids": [
+          "yi-depth-22-20261211"
+        ],
+        "note": "Existing Pocket interprets as up to double baseline; UI wording alone does not select exact curve or multiplier.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "cooldown_seconds_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-23-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "ready_passive_ad_ratio",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-depth-09-20261211",
+          "yi-depth-25-20261211"
+        ],
+        "note": "Ready wording supported; active retention and AD basis unresolved.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "displayed_passive_ad",
+        "kind": "display_only",
+        "prior_claim_ids": [],
+        "note": "Rounded sample; no inferred base stat.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "active_seconds",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-24-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "bonus_true_damage_base_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "wide3-7.0-ability-master-yi-e-damage-base-by-rank-20261209"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "E",
+        "owner_field": "bonus_ad_ratio",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "wide3-7.0-ability-master-yi-e-damage-bonus-ad-ratio-20261209"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "cooldown_seconds_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-26-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "bonus_movement_speed_by_rank",
+        "kind": "owner_only",
+        "prior_claim_ids": [],
+        "note": "No exact matching typed ledger row; owner documentary value only.",
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "bonus_attack_speed_by_rank",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-11-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "active_seconds",
+        "kind": "numeric",
+        "prior_claim_ids": [
+          "yi-depth-28-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "slow_immunity",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-02-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "takedown_w_cooldown_reduction",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-14-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "takedown_other_basic_cooldown_reduction",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-14-20261211"
+        ],
+        "note": null,
+        "canonical_admission": false
+      },
+      {
+        "slot": "R",
+        "owner_field": "takedown_duration_extension_seconds",
+        "kind": "rule",
+        "prior_claim_ids": [
+          "yi-first-yi-doc-02-20261211",
+          "yi-depth-28-20261211"
+        ],
+        "note": "Existing duration and extension rules are related but not an independent exact extension-length match; owner states seven seconds; cap/order unknown.",
+        "canonical_admission": false
+      }
+    ],
+    "questions": [
+      {
+        "slot": "P",
+        "question_index": 0,
+        "prior_state": "reference_addressed",
+        "residual": "stack expiry, sequence with secondary stack retention and current scope",
+        "owner_fields": [
+          "attack_ordinal",
+          "displayed_physical_damage",
+          "displayed_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "P",
+        "question_index": 1,
+        "prior_state": "source_limited",
+        "residual": "exact retarget eligibility and priority",
+        "owner_fields": [
+          "attack_ordinal",
+          "displayed_physical_damage",
+          "displayed_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "P",
+        "question_index": 2,
+        "prior_state": "source_limited",
+        "residual": "separate on-attack/on-hit/crit/refund and reset ordering",
+        "owner_fields": [
+          "attack_ordinal",
+          "displayed_physical_damage",
+          "displayed_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "Q",
+        "question_index": 0,
+        "prior_state": "reference_addressed",
+        "residual": "landing, persistent damage and CC exceptions",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "resource_cost_by_rank",
+          "base_physical_damage_by_rank",
+          "ad_ratio",
+          "displayed_rank1_damage",
+          "max_enemies",
+          "untargetable",
+          "repeat_damage_fraction",
+          "basic_attack_cooldown_reduction_seconds",
+          "bonus_monster_minion_damage_by_rank",
+          "can_crit",
+          "extra_crit_damage_fraction"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "Q",
+        "question_index": 1,
+        "prior_state": "source_limited",
+        "residual": "event identity and timing",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "resource_cost_by_rank",
+          "base_physical_damage_by_rank",
+          "ad_ratio",
+          "displayed_rank1_damage",
+          "max_enemies",
+          "untargetable",
+          "repeat_damage_fraction",
+          "basic_attack_cooldown_reduction_seconds",
+          "bonus_monster_minion_damage_by_rank",
+          "can_crit",
+          "extra_crit_damage_fraction"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "Q",
+        "question_index": 2,
+        "prior_state": "reference_addressed",
+        "residual": "exact grouping and hit-time stat sampling",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "resource_cost_by_rank",
+          "base_physical_damage_by_rank",
+          "ad_ratio",
+          "displayed_rank1_damage",
+          "max_enemies",
+          "untargetable",
+          "repeat_damage_fraction",
+          "basic_attack_cooldown_reduction_seconds",
+          "bonus_monster_minion_damage_by_rank",
+          "can_crit",
+          "extra_crit_damage_fraction"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "W",
+        "question_index": 0,
+        "prior_state": "reference_addressed",
+        "residual": "curve and discrete tick phase",
+        "owner_fields": [
+          "displayed_cooldown_seconds",
+          "channel_seconds",
+          "healing_per_second_base_by_rank",
+          "ap_ratio",
+          "damage_reduction_by_rank",
+          "opening_seconds",
+          "opening_reduction",
+          "healing_increases_at_low_health",
+          "displayed_low_health_healing_limit_percent"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "W",
+        "question_index": 1,
+        "prior_state": "reference_addressed",
+        "residual": "turret, true damage and mitigation ordering",
+        "owner_fields": [
+          "displayed_cooldown_seconds",
+          "channel_seconds",
+          "healing_per_second_base_by_rank",
+          "ap_ratio",
+          "damage_reduction_by_rank",
+          "opening_seconds",
+          "opening_reduction",
+          "healing_increases_at_low_health",
+          "displayed_low_health_healing_limit_percent"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "W",
+        "question_index": 2,
+        "prior_state": "source_limited",
+        "residual": "attack reset timing and pause semantics",
+        "owner_fields": [
+          "displayed_cooldown_seconds",
+          "channel_seconds",
+          "healing_per_second_base_by_rank",
+          "ap_ratio",
+          "damage_reduction_by_rank",
+          "opening_seconds",
+          "opening_reduction",
+          "healing_increases_at_low_health",
+          "displayed_low_health_healing_limit_percent"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "E",
+        "question_index": 0,
+        "prior_state": "reference_addressed",
+        "residual": "resource cost, stat accounting and active eligibility",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "ready_passive_ad_ratio",
+          "displayed_passive_ad",
+          "active_seconds",
+          "bonus_true_damage_base_by_rank",
+          "bonus_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "E",
+        "question_index": 1,
+        "prior_state": "reference_addressed",
+        "residual": "Double Strike/event eligibility, exact cadence",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "ready_passive_ad_ratio",
+          "displayed_passive_ad",
+          "active_seconds",
+          "bonus_true_damage_base_by_rank",
+          "bonus_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "E",
+        "question_index": 2,
+        "prior_state": "source_limited",
+        "residual": "modifier and cooldown ordering",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "ready_passive_ad_ratio",
+          "displayed_passive_ad",
+          "active_seconds",
+          "bonus_true_damage_base_by_rank",
+          "bonus_ad_ratio"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "R",
+        "question_index": 0,
+        "prior_state": "reference_addressed",
+        "residual": "refresh vs additive extension and exact stat ordering",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "bonus_movement_speed_by_rank",
+          "bonus_attack_speed_by_rank",
+          "active_seconds",
+          "slow_immunity",
+          "takedown_w_cooldown_reduction",
+          "takedown_other_basic_cooldown_reduction",
+          "takedown_duration_extension_seconds"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "R",
+        "question_index": 1,
+        "prior_state": "reference_addressed",
+        "residual": "rank-zero eligibility, remaining-vs-total and rounding",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "bonus_movement_speed_by_rank",
+          "bonus_attack_speed_by_rank",
+          "active_seconds",
+          "slow_immunity",
+          "takedown_w_cooldown_reduction",
+          "takedown_other_basic_cooldown_reduction",
+          "takedown_duration_extension_seconds"
+        ],
+        "actual_result": null
+      },
+      {
+        "slot": "R",
+        "question_index": 2,
+        "prior_state": "source_limited",
+        "residual": "slow subclass and existing debuff treatment",
+        "owner_fields": [
+          "cooldown_seconds_by_rank",
+          "bonus_movement_speed_by_rank",
+          "bonus_attack_speed_by_rank",
+          "active_seconds",
+          "slow_immunity",
+          "takedown_w_cooldown_reduction",
+          "takedown_other_basic_cooldown_reduction",
+          "takedown_duration_extension_seconds"
+        ],
+        "actual_result": null
+      }
+    ],
+    "pairs": [
+      {
+        "pair": "P+Q",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "P.attack_ordinal",
+          "Q.basic_attack_cooldown_reduction_seconds"
+        ],
+        "residual": "P secondary eligibility, refund at expiry, Q marks vs attack class",
+        "actual_result": null
+      },
+      {
+        "pair": "P+W",
+        "prior_state": "source_limited",
+        "owner_inputs": [
+          "P.attack_ordinal",
+          "W.channel_seconds"
+        ],
+        "residual": "W reset, stack expiration/refresh during channel, interruption boundary",
+        "actual_result": null
+      },
+      {
+        "pair": "P+E",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "P.displayed_ad_ratio",
+          "E.bonus_true_damage_base_by_rank",
+          "E.bonus_ad_ratio"
+        ],
+        "residual": "Secondary E eligibility, stat sampling, retarget, attack reset and ordering",
+        "actual_result": null
+      },
+      {
+        "pair": "P+R",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "P.attack_ordinal",
+          "R.bonus_attack_speed_by_rank"
+        ],
+        "residual": "Secondary carry, AS cap, timer reset, expiry",
+        "actual_result": null
+      },
+      {
+        "pair": "Q+W",
+        "prior_state": "source_limited",
+        "owner_inputs": [
+          "Q.untargetable",
+          "W.opening_seconds",
+          "W.opening_reduction"
+        ],
+        "residual": "Cast legality, existing DoT, damage timing, whether guard survives Q initiation",
+        "actual_result": null
+      },
+      {
+        "pair": "Q+E",
+        "prior_state": "source_limited",
+        "owner_inputs": [
+          "Q.base_physical_damage_by_rank",
+          "Q.ad_ratio",
+          "Q.repeat_damage_fraction",
+          "E.bonus_true_damage_base_by_rank"
+        ],
+        "residual": "E activation during Q, E timer during Q, AD passive snapshot, E on-hit eligibility",
+        "actual_result": null
+      },
+      {
+        "pair": "Q+R",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "Q.basic_attack_cooldown_reduction_seconds",
+          "R.takedown_other_basic_cooldown_reduction"
+        ],
+        "residual": "Cooldown start, remaining-vs-total wording, order, R rank eligibility, Q/R cast during Q",
+        "actual_result": null
+      },
+      {
+        "pair": "W+E",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "W.channel_seconds",
+          "E.active_seconds"
+        ],
+        "residual": "Pause boundaries, interruption, E cast legality and passive AD state",
+        "actual_result": null
+      },
+      {
+        "pair": "W+R",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "W.channel_seconds",
+          "R.active_seconds",
+          "R.takedown_w_cooldown_reduction",
+          "R.takedown_duration_extension_seconds"
+        ],
+        "residual": "Pause plus extension ordering, W cooldown start/rounding, R rank eligibility",
+        "actual_result": null
+      },
+      {
+        "pair": "E+R",
+        "prior_state": "conditional_reference",
+        "owner_inputs": [
+          "E.active_seconds",
+          "E.bonus_ad_ratio",
+          "R.bonus_attack_speed_by_rank",
+          "R.takedown_other_basic_cooldown_reduction"
+        ],
+        "residual": "AD basis, active/off-cooldown overlap, R extension/cap, E reset timing",
+        "actual_result": null
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/",
+        "patch": "5.1",
+        "access": "full_section_reviewed",
+        "result": "E explicitly resets attacks; W can cast between attacks, not explicitly reset. F12–F14 retained.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1b/",
+        "patch": "5.1b",
+        "access": "full_section_reviewed",
+        "result": "Opening W reduction persists after interruption; F15 retained.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-0c/",
+        "patch": "7.0c",
+        "access": "search_excerpt_only",
+        "result": "Existing Q coefficients match; Riot names Guinsoo synergy, not event multiplicity.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "wrpocket",
+        "url": "https://wrpocket.app/en/champions/master-yi",
+        "patch": null,
+        "access": "direct_unavailable",
+        "result": "No new claims.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "wildriftfire",
+        "url": "https://www.wildriftfire.com/guide/master-yi",
+        "patch": "search label 7.3h",
+        "access": "opened_without_relevant_text",
+        "result": "No new claims.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "leagueoflegends_wiki",
+        "url": "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+        "patch": null,
+        "access": "discovery_only_registered_robots_blocked",
+        "result": "Dynamic heal lead remains unadmitted.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "liquipedia_wr",
+        "url": "https://liquipedia.net/wildrift/Master_Yi",
+        "patch": null,
+        "access": "discovery_only_registered_direct_403",
+        "result": "No bypass or admission.",
+        "retrieved_at": "2026-12-12"
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "patch": "7.3",
+        "access": "direct_unavailable",
+        "result": "Retain existing HP growth and AS references.",
+        "retrieved_at": "2026-12-12"
+      }
+    ],
+    "stats": {
+      "existing_claim_ids": [
+        "7.3-master-yi-as-1",
+        "7.3-master-yi-as-2",
+        "7.3-master-yi-as-3",
+        "7.3-master-yi-as-4",
+        "pocket-yi-health-growth",
+        "yi-depth-01-20261211",
+        "yi-depth-02-20261211",
+        "yi-depth-03-20261211",
+        "yi-depth-04-20261211",
+        "yi-depth-05-20261211",
+        "yi-depth-06-20261211",
+        "yi-depth-07-20261211",
+        "yi-depth-08-20261211"
+      ],
+      "unshown": [
+        "base and growth AD beyond recorded base",
+        "base armor and MR",
+        "mana and growth",
+        "HP/mana regeneration",
+        "attack range and movement speed"
+      ],
+      "new_reference_count": 0
+    },
+    "downstream_review": {
+      "item": "Q basic-attack refund does not establish Guinsoo/Navori secondary eligibility. E bonus AD true packet does not inherit P physical multiplier.",
+      "rune": "No new stack dedup or true-damage eligibility.",
+      "spell": "No new cast-window or damage-order evidence.",
+      "multi_component": "Owner inputs strengthened, no actual event order or loadout selected."
+    },
+    "scope": "Same-field owner preference, patch/region/mode unknown. Historical differences retained; no canonical admission."
+  },
+  "stat_depth_followup": {
+    "schema": 1,
+    "date": "2026-12-12",
+    "baseline": "4a6d6ffe56e8e875d64760c4d25e891d9b896039",
+    "scope": "Individual Yi stat source comparison, no exact-current admission; no copied source tables or new runtime.",
+    "source_reviews": [
+      {
+        "source_id": "wildriftfire",
+        "url": "https://www.wildriftfire.com/guide/master-yi",
+        "locator": "Level 1 Master Yi Stats; ability sections",
+        "source_patch": "site label 7.3h",
+        "access": "indexed excerpt reviewed; direct page did not expose content",
+        "result": "Eight R2 level-one stat fields agree; displayed AS 0.82 differs from Riot formula. W and R costs agree with existing Pocket references; W opening guard and E reset also agree with historical Riot. No zero E cost inference.",
+        "rights": "restricted; comparison only, no table replication or ledger ingestion"
+      },
+      {
+        "source_id": "wrpocket",
+        "url": "https://wrpocket.app/champions/master-yi",
+        "locator": "Analysis > Where the stats sit, Lv15 nothing equipped; patch history",
+        "source_patch": "page patch history includes 7.3; exact stat snapshot patch unspecified",
+        "access": "indexed table excerpt reviewed; direct open unavailable",
+        "result": "Five exact endpoints; two regen endpoints and AS match rounded derived figures; displayed AD 105 differs from raw inherited 104.4 and nearest integer 104. No rounding policy inferred.",
+        "rights": "unresolved; bounded comparison, no raw table export"
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3/",
+        "locator": "Attack Speed system explanation; Master Yi base stats",
+        "source_patch": "7.3",
+        "access": "indexed publisher section reviewed",
+        "result": "Per-level AS bonus is weighted by 0.7+0.04*level; AD growth is base AD, not bonus AD. Existing four Yi AS claims and HP growth reference retained."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-closed-beta-patch-notes/",
+        "locator": "Master Yi [Nerf] > Base Stats",
+        "source_patch": "closed beta",
+        "access": "indexed publisher section reviewed",
+        "result": "Historical AD growth 3.6 replaces 4.55; matches R2 coefficient, no current continuity inference."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-1-1/",
+        "locator": "Mana adjustments > Base mana adjustments > Master Yi",
+        "source_patch": "1.1",
+        "access": "indexed publisher section reviewed",
+        "result": "Historical base mana regeneration 12 replaces 15; agrees with R2 display value, source does not state interval in cited line."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-2-4a/",
+        "locator": "Master Yi > Highlander",
+        "source_patch": "2.4a",
+        "access": "indexed publisher section reviewed",
+        "result": "Historical movement speed rank ratios 35/45/55% match owner R table; no current continuity inference."
+      },
+      {
+        "source_id": null,
+        "url": "https://wildriftcore.com/en/champions/master-yi/",
+        "locator": "Stats per level; stated wiki data July 9 2026",
+        "source_patch": "site label 7.3f, underlying data predates 7.3",
+        "access": "discovery excerpt only; unregistered source",
+        "result": "Do not adopt linear interpolation or label as updated data: HP growth still 120; AS growth 2.2% conflicts with Riot 1.8%. No source admission or raw data ingestion."
+      }
+    ],
+    "historical_new_reference_candidates": [
+      {
+        "field": "stats.attack_damage_growth",
+        "value": 3.6,
+        "patch": "closed beta",
+        "source_review_index": 3,
+        "admission": "receipt_only"
+      },
+      {
+        "field": "stats.base_mana_regeneration",
+        "value": 12,
+        "patch": "1.1",
+        "source_review_index": 4,
+        "admission": "receipt_only",
+        "unit_limit": "interval unspecified in source line"
+      },
+      {
+        "field": "R.bonus_movement_speed_by_rank",
+        "value": [
+          0.35,
+          0.45,
+          0.55
+        ],
+        "patch": "2.4a",
+        "source_review_index": 5,
+        "admission": "receipt_only"
+      }
+    ],
+    "r2_read_in_place": {
+      "pack_blob": "daeb85e3e815c2e2d6a00bb7e3261c692064c8ee",
+      "stat_path": "stats.Master Yi",
+      "growth_path": "growth",
+      "level1_exact_matches": [
+        "hp",
+        "hpRegen",
+        "mana",
+        "manaRegen",
+        "armor",
+        "mr",
+        "ms",
+        "ad"
+      ],
+      "level15_exact_matches": [
+        "hp",
+        "armor",
+        "mr",
+        "ms",
+        "mana"
+      ],
+      "level15_rounded_matches": [
+        "hpRegen",
+        "manaRegen",
+        "attack_speed"
+      ],
+      "differences": [
+        {
+          "field": "attack_speed",
+          "level": 1,
+          "source_display": 0.82,
+          "derived": 0.80122,
+          "disposition": "do not select provider display over historical Riot formula"
+        },
+        {
+          "field": "ad",
+          "level": 15,
+          "source_display": 105,
+          "derived": 104.4,
+          "disposition": "unresolved rounding or provider model difference"
+        }
+      ]
+    },
+    "conditional_model": {
+      "as_claim_ids": [
+        "7.3-master-yi-as-1",
+        "7.3-master-yi-as-2",
+        "7.3-master-yi-as-3",
+        "7.3-master-yi-as-4"
+      ],
+      "hp_claim_ids": [
+        "yi-depth-01-20261211",
+        "yi-depth-05-20261211"
+      ],
+      "formula": "G(L)=sum_{k=2..L}(0.7+0.04*(k-1)); inherited weights use current level before increment. AS=base+ratio*(base_bonus+per_level*G+external_bonus), clamp only under documented 7.3 cap and eligible context; checkpoints use no external bonus. HP checkpoints use R2 weighted stat growth; publisher AS statement does not independently establish every stat growth schedule.",
+      "checkpoints": [
+        {
+          "level": 1,
+          "growth_weight": 0,
+          "health": 630,
+          "attack_speed": 0.80122
+        },
+        {
+          "level": 2,
+          "growth_weight": 0.74,
+          "health": 726.2,
+          "attack_speed": 0.810264
+        },
+        {
+          "level": 5,
+          "growth_weight": 3.2,
+          "health": 1046,
+          "attack_speed": 0.84033
+        },
+        {
+          "level": 9,
+          "growth_weight": 7.04,
+          "health": 1545.2,
+          "attack_speed": 0.887263
+        },
+        {
+          "level": 13,
+          "growth_weight": 11.52,
+          "health": 2127.6,
+          "attack_speed": 0.942017
+        },
+        {
+          "level": 15,
+          "growth_weight": 14,
+          "health": 2450,
+          "attack_speed": 0.972328
+        }
+      ],
+      "ad_boundary": "Base AD growth must not be included in bonus AD for E. Ready E passive AD basis and active retention remain separate unresolved rules.",
+      "conditions": "Unmodified historical stat scenario; no items/runes/abilities; no actual in-game test or runtime selection."
+    },
+    "remaining": [
+      "Attack range 175 discovery only, registered permitted source not established",
+      "HP/mana regen growth and base mana/MR/armor currently inherited plus endpoint crosscheck, not independent exact growth proof",
+      "Exact rounding and stat sampling, E AD state, W reset/timer pauses, P secondary eligibility unresolved"
+    ],
+    "metrics": {
+      "level1_fields_matched": 8,
+      "level15_exact": 5,
+      "level15_rounded": 3,
+      "display_discrepancies": 2,
+      "conditional_checkpoints": 6,
+      "new_historical_reference_candidates": 3,
+      "new_ledger_claims": 0,
+      "exact_current_admissions": 0,
+      "verified_gameplay": 0
+    },
+    "ci_blocker": {
+      "baseline": "4a6d6ffe56e8e875d64760c4d25e891d9b896039",
+      "run_id": 48849103395,
+      "observed": "Yi Lab fails closed because Core helper tools/item_rift_scope.py revision changed. Requires explicit adapter compatibility review before repinning; no pin update or gate weakening here."
+    }
+  },
+  "mechanic_source_followup": {
+    "schema": 1,
+    "date": "2026-12-12",
+    "baseline": "048a008c7980c08d571cbd7c3a2fe823d10be612",
+    "state": "bounded_documentary_discovery_followup_complete",
+    "source": {
+      "source_id": "riftpatchnotes",
+      "url": "https://www.riftpatchnotes.com/champion/master-yi",
+      "about": "https://www.riftpatchnotes.com/about",
+      "retrieved_at": "2026-12-12",
+      "access": "public Wild Rift page opened and reviewed",
+      "patch": null,
+      "mode": null,
+      "upstream": "ability text possibly wiki-derived; patch history Riot-derived; no independence assumed",
+      "rights": "registry unresolved; existing scope patch discovery only; minimal independently expressed candidate notes, no ledger ingestion or redistribution of source descriptions",
+      "version_guard": "Same page has HP growth 120 and AS growth 2.2%, superseded by Riot 7.3; do not infer whole-page continuity."
+    },
+    "rechecked": [
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/",
+        "finding": "Historical Q repeat, PvE bonus and special crit confirmed; not exact PvE grouping or mark phase."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "finding": "HP growth 130 and AS growth .018; retains existing ledger references."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-2/",
+        "finding": "No Yi movement-speed statement found in retrieved version; archive historical lead not promoted."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-3/",
+        "finding": "No Yi cooldown series found in retrieved version; archive historical lead not promoted."
+      }
+    ],
+    "candidates": [
+      {
+        "id": "p_hold",
+        "slot": "P",
+        "locator": "44–45",
+        "finding": "4s refreshed hold, threshold three stacks before empowered attack",
+        "classification": "prior_discovery_strengthened",
+        "pairs": [
+          "P+Q",
+          "P+W",
+          "P+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "p_secondary",
+        "slot": "P",
+        "locator": "45–48",
+        "finding": "Secondary hit: .5 total AD; on-hit/on-attack and crit candidate; lethal-primary retarget",
+        "classification": "prior_discovery_strengthened",
+        "pairs": [
+          "P+Q",
+          "P+E",
+          "P+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "q_clock",
+        "slot": "Q",
+        "locator": "58–70",
+        "finding": "One-second marking phase; rear landing; first and repeat marks have different delivery times",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "Q+W",
+          "Q+E",
+          "Q+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "q_pve",
+        "slot": "Q",
+        "locator": "63–74",
+        "finding": "Repeat multiplier applies to combined PvE damage; special crit branch and on-hit refund candidate",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "P+Q",
+          "Q+E",
+          "Q+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "w_heal",
+        "slot": "W",
+        "locator": "83–91",
+        "finding": "Half-second ticks; heal multiplier 1+missing-health fraction",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "P+W",
+          "Q+W"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "w_turret",
+        "slot": "W",
+        "locator": "93–96",
+        "finding": "Turret mitigation half normal; opening 45% is conditional inference",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "Q+W"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "w_reset",
+        "slot": "W",
+        "locator": "98",
+        "finding": "Basic attack timer reset",
+        "classification": "prior_discovery_strengthened",
+        "pairs": [
+          "P+W",
+          "W+E"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "w_pause",
+        "slot": "W",
+        "locator": "98",
+        "finding": "Pauses E/R active durations, not established cooldown pause",
+        "classification": "prior_discovery_strengthened",
+        "pairs": [
+          "W+E",
+          "W+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "e_ad",
+        "slot": "E",
+        "locator": "104–109",
+        "finding": "Passive persists during E active; 8% total AD basis; conflicts with narrower tooltip wording",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "P+E",
+          "Q+E",
+          "W+E",
+          "E+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "r_cooldown",
+        "slot": "R",
+        "locator": "119",
+        "finding": "Reductions apply to current remaining cooldown",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "Q+R",
+          "W+R",
+          "E+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "r_cripple",
+        "slot": "R",
+        "locator": "124–126",
+        "finding": "Cleanses slows and cripples; temporary immunity to both",
+        "classification": "new_specific_candidate",
+        "pairs": [
+          "P+R",
+          "E+R"
+        ],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      },
+      {
+        "id": "attack_range",
+        "slot": "stats",
+        "locator": "153–155",
+        "finding": "175 range; geometry and patch continuity unknown",
+        "classification": "prior_discovery_strengthened",
+        "pairs": [],
+        "admission": "discovery_candidate_only",
+        "actual_result": null,
+        "canonical_admission": false
+      }
+    ],
+    "conditional_examples": [
+      {
+        "id": "q_pve_repeat",
+        "candidate_ids": [
+          "q_pve"
+        ],
+        "conditions": "Rank 1, zero AD, four marks same monster, no crit; if repeat scales both base and bonus.",
+        "inputs": {
+          "base": 20,
+          "pve": 105,
+          "repeat": 0.25,
+          "marks": 4
+        },
+        "result": 218.75,
+        "alternative_if_pve_full": 455,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "w_dynamic_heal",
+        "candidate_ids": [
+          "w_heal"
+        ],
+        "conditions": "Rank 1, zero AP, one tick at fixed 50% missing health; no other modifier.",
+        "inputs": {
+          "base_per_second": 40,
+          "tick_seconds": 0.5,
+          "missing_health_fraction": 0.5
+        },
+        "result": 30,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "w_turret_open",
+        "candidate_ids": [
+          "w_turret"
+        ],
+        "conditions": "100 incoming damage already adjusted for prior mitigation; if opening guard also halved against turret.",
+        "inputs": {
+          "incoming": 100,
+          "opening_reduction": 0.9,
+          "turret_factor": 0.5
+        },
+        "result": 55.00000000000001,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "r_remaining",
+        "candidate_ids": [
+          "r_cooldown"
+        ],
+        "conditions": "Remaining W=20s, Q=10s, single eligible champion takedown; remaining-cooldown candidate.",
+        "inputs": {
+          "w": 20,
+          "q": 10
+        },
+        "result": {
+          "w": 2,
+          "q": 3
+        },
+        "actual_result": null,
+        "applied_to_model": false
+      }
+    ],
+    "remaining": "All original 15 question residuals and ten pair residuals remain; candidates narrow hypotheses, not measured outcomes. No remaining positive source paths asserted exhausted beyond selected reads. Do not repeatedly reread blocked wikis. New primary or permitted versioned evidence can reopen. Next individual champion under existing roadmap, unless new Yi source or regression.",
+    "metrics": {
+      "candidate_groups": 12,
+      "new_specific_candidate_groups": 7,
+      "prior_discovery_groups_strengthened": 5,
+      "internal_pairs_linked": 10,
+      "conditional_examples": 4,
+      "ledger_added": 0,
+      "exact_current_admissions": 0,
+      "verified_gameplay": 0
+    },
+    "ci_acceptance": {
+      "head": "048a008c7980c08d571cbd7c3a2fe823d10be612",
+      "workflows": [
+        {
+          "name": "Core",
+          "run_id": 48853557436,
+          "conclusion": "success"
+        },
+        {
+          "name": "Yi Lab",
+          "run_id": 48853557406,
+          "conclusion": "success"
+        },
+        {
+          "name": "Laboratory",
+          "run_id": 48853557823,
+          "conclusion": "success"
+        },
+        {
+          "name": "Strategist",
+          "run_id": 48853557408,
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "map_elements_review": {
+    "schema": 1,
+    "date": "2026-12-12",
+    "baseline": "1f381bbcef17f512cfaefd45ab6412d0c6b62e34",
+    "scope": "Summoner's Rift map elements from owner guide; no champion × champion expansion. Source labels grouped for navigation, not unique proven game entities. Owner same-field preference, no numeric patch displayed.",
+    "source": {
+      "receipt": "evidence/owner_client_tooltip_intake_2026-12-10.json",
+      "folder": "Map Elements",
+      "blob_at_review": "2dbf47b9b4dfe41b241f0bb015f26f8b3eeef35e",
+      "locator": "zero-based index in folders[name=Map Elements].files; original sample facts read in place",
+      "drive_verification": "108/108 metadata IDs, filenames and byte sizes matched; no new file or mismatch; existing visual extraction reused, no new visual read"
+    },
+    "yi_claim_ids": [
+      "yi-first-yi-doc-02-20261211",
+      "yi-first-yi-doc-03-20261211",
+      "yi-first-yi-doc-08-20261211",
+      "yi-first-yi-doc-12-20261211",
+      "yi-first-yi-doc-14-20261211",
+      "yi-first-yi-doc-15-20261211",
+      "yi-depth-22-20261211"
+    ],
+    "families": {
+      "structure": {
+        "slots": {
+          "P": "Attack-based structure damage; secondary packet/stack effect unknown.",
+          "Q": "No confirmed structure targeting; Q on nearby enemy and aggro/projectile ordering separate.",
+          "W": "Incoming mitigation; turret-specific reduction candidate, Nexus not assumed equal.",
+          "E": "Structure true-damage eligibility unknown; no automatic on-hit transfer.",
+          "R": "AS influences eligible attacks; structure destruction does not satisfy champion takedown."
+        },
+        "claim_ids": [
+          "7.3-turret-melee",
+          "7.3d-turret-sequence",
+          "7.3a-plate-resist",
+          "7.3a-plate-duration",
+          "accel-7.3-mechanic-crystalline-overgrowth-effect-rule-20261209"
+        ]
+      },
+      "monster": {
+        "slots": {
+          "P": "Ordinary neutral attacks, second-hit retarget pending.",
+          "Q": "PvE rank bonus; repeat grouping and target snapshot pending.",
+          "W": "Incoming monster packet mitigation and healing; sample timing pending.",
+          "E": "Conditional eligible attack true packet; not automatically each Q mark.",
+          "R": "AS/MS influence clear; neutral kill not champion takedown."
+        },
+        "claim_ids": [
+          "7.3-monster-level-rule",
+          "7.3b-crimson-raptor-hp",
+          "7.3b-raptor-hp",
+          "spells1-7.3-smite-effect-rule-20261209"
+        ]
+      },
+      "epic": {
+        "slots": {
+          "P": "Attack and event identity; objective special weakpoint eligibility separate.",
+          "Q": "PvE packet and objective geometry; do not infer invulnerability to existing effect.",
+          "W": "Mitigation of incoming damage separate from outgoing debuff.",
+          "E": "Eligible attack packet; objective-specific modifiers not inferred.",
+          "R": "Attack/move speed; objective kill not champion takedown."
+        },
+        "claim_ids": [
+          "7.3-baron-health",
+          "7.3-baron-armor",
+          "7.3-baron-mr",
+          "7.3-elder-health",
+          "wide4-7.0-mechanic-baron-gaze-effect-rule-20261209"
+        ]
+      },
+      "monster_shrine": {
+        "inherit": [
+          "monster",
+          "vision_movement"
+        ],
+        "slots": {
+          "P": "Monster family",
+          "Q": "Monster family",
+          "W": "Monster family",
+          "E": "Monster family",
+          "R": "Shrine speed + R speed; no neutral kill reset."
+        },
+        "claim_ids": [
+          "wide5-2.1-mechanic-rift-scuttler-spawn-effect-rule-20261209"
+        ]
+      },
+      "blue_buff": {
+        "inherit": [
+          "monster"
+        ],
+        "slots": {
+          "P": "Monster family",
+          "Q": "Haste and 1s attack refund order",
+          "W": "Haste and mana cost",
+          "E": "Haste and active vs cooldown duration",
+          "R": "Haste vs takedown reduction; buff acquisition alone no reset"
+        },
+        "claim_ids": [
+          "wide5-3.2-mechanic-crest-of-insight-effect-rule-20261209"
+        ]
+      },
+      "red_buff": {
+        "inherit": [
+          "monster"
+        ],
+        "slots": {
+          "P": "Secondary red burn dispatch/refresh unresolved",
+          "Q": "No automatic on-hit/burn from Q marks",
+          "W": "Incoming burn vs mitigation; true damage not assumed mitigated",
+          "E": "Independent true damage sources",
+          "R": "Slow immunity distinct from damage, champion transfer distinct from neutral kill"
+        },
+        "claim_ids": [
+          "breadth-7.1g-mechanic-crest-of-cinders-effect-rule-20261209",
+          "breadth-3.2-mechanic-crest-of-cinders-effect-rule-20261209"
+        ]
+      },
+      "minion": {
+        "slots": {
+          "P": "Primary/secondary eligibility and lethal retarget.",
+          "Q": "PvE bonus; repeat grouping.",
+          "W": "Mitigation of minion incoming damage.",
+          "E": "Eligible attack true damage; Baron protection type unknown.",
+          "R": "AS/MS, no minion kill reset."
+        },
+        "claim_ids": [
+          "7.3-minion-champion-dmg",
+          "7.3-super-minion-hp",
+          "7.3d-baron-melee-caster",
+          "7.3d-baron-cannon"
+        ]
+      },
+      "dragon_soul": {
+        "inherit": [
+          "epic"
+        ],
+        "slots": {
+          "P": "Champion-hit soul trigger, dedup pending.",
+          "Q": "PvE attack against dragon vs champion-hit soul trigger separate.",
+          "W": "Healing/shield and mitigation sampling",
+          "E": "AD contribution to bonus AD, separate damage packet",
+          "R": "No objective kill reset; stats and speed effects separately"
+        },
+        "claim_ids": []
+      },
+      "elder": {
+        "inherit": [
+          "epic"
+        ],
+        "slots": {
+          "P": "Burn trigger/refresh and lethal secondary order",
+          "Q": "Mark vs burn trigger count",
+          "W": "Incoming burn/execute vs W not inferred",
+          "E": "Independent true packets",
+          "R": "Champion execute attribution before cooldown/extension, no epic kill reset"
+        },
+        "claim_ids": [
+          "7.3-elder-health",
+          "7.3-elder-level"
+        ]
+      },
+      "plant_recovery": {
+        "slots": {
+          "P": "Attack-trigger counts unknown",
+          "Q": "Plant target/refund not confirmed",
+          "W": "Pickup recovery vs dynamic W tick",
+          "E": "Plant durability is not HP damage",
+          "R": "Slow immunity candidate; no plant kill reset"
+        },
+        "claim_ids": []
+      },
+      "ward": {
+        "slots": {
+          "P": "Durability/attack counter not damage coefficient",
+          "Q": "Legal target and refund unknown",
+          "W": "No direct ward damage interaction; timing may affect clear",
+          "E": "Do not apply true packet to ward durability",
+          "R": "AS may affect legal attacks; no ward kill reset"
+        },
+        "claim_ids": [
+          "wide5-3.2-map-control-ward-rule-20261209",
+          "wide4-7.2-map-vision-score-rule-20261209"
+        ]
+      },
+      "vision_movement": {
+        "slots": {
+          "P": "No distinct damage proc from terrain",
+          "Q": "Visibility, eligible target, landing and terrain graph",
+          "W": "Stationary channel vs position changes",
+          "E": "No terrain-specific coefficient evidenced",
+          "R": "Movement modifiers and slow class; geometry not immunity"
+        },
+        "claim_ids": []
+      },
+      "portal_displacement": {
+        "slots": {
+          "P": "Only attack-activated plant branch; portal use not attack",
+          "Q": "Cast/landing relative to displacement/portal channel",
+          "W": "Channel interruption and opening guard",
+          "E": "Duration and attack eligibility during relocation",
+          "R": "No knockback immunity from slow immunity; duration clock unresolved"
+        },
+        "claim_ids": []
+      },
+      "recovery_movement": {
+        "slots": {
+          "P": "No direct attack trigger",
+          "Q": "Resource availability and movement access",
+          "W": "Independent recovery and missing-health sampling",
+          "E": "No direct coefficient from fountain",
+          "R": "Homeguard + MS stacking and duration"
+        },
+        "claim_ids": []
+      },
+      "timeline": {
+        "slots": {
+          "P": "No direct skill event from timeline",
+          "Q": "Target availability only",
+          "W": "No phase-triggered healing assumed",
+          "E": "No phase-triggered stat change assumed",
+          "R": "No phase-triggered cooldown or extension assumed"
+        },
+        "claim_ids": []
+      }
+    },
+    "elements": [
+      {
+        "id": "fountain",
+        "source_indices": [
+          0,
+          1
+        ],
+        "source_labels": [
+          "Bệ Đá Cổ / Fountain"
+        ],
+        "family": "recovery_movement",
+        "field_occurrences": 12,
+        "review": "Fountain recovery and homeguard: W healing is separate; R movement speed combines only under supported MS rule; recall channel/exit timing and heal sampling unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "nexus",
+        "source_indices": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "source_labels": [
+          "Nhà Chính / Nexus",
+          "Nexus / Nhà Chính"
+        ],
+        "family": "structure",
+        "field_occurrences": 19,
+        "review": "Separate Nexus attack ramp, shield decay, no-minion defense, regen thresholds and 50% armor penetration; do not reuse turret ramp or crystal mechanic.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "inhibitor_turret",
+        "source_indices": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_labels": [
+          "Trụ Nhà Lính / Inhibitor turret"
+        ],
+        "family": "structure",
+        "field_occurrences": 46,
+        "review": "Plate defense, backdoor, crystal and inhibitor respawn; super minions stop after respawn. Do not infer Q targetability/E true packet on structures.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "inner_turret",
+        "source_indices": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "source_labels": [
+          "Trụ Trong / Inner turret"
+        ],
+        "family": "structure",
+        "field_occurrences": 44,
+        "review": "120 gold plate; attackable/outer prerequisite for crystals; distinguish incoming aggro and outgoing Yi damage; plate timer owner differs from 7.3a history.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "outer_turret",
+        "source_indices": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "source_labels": [
+          "Trụ Ngoài / Outer turret"
+        ],
+        "family": "structure",
+        "field_occurrences": 60,
+        "review": "140 plate base; weakening 5–7 min; conditional anti-dive extra damage and crystal gate. No use of 300% bonus as final multiplier without resolving wording.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "honeyfruit",
+        "source_indices": [
+          32,
+          33,
+          34
+        ],
+        "source_labels": [
+          "Quả Hồi Phục / Honeyfruit"
+        ],
+        "family": "plant_recovery",
+        "field_occurrences": 17,
+        "review": "Mature basic-attack activation then pickup heal/mana and slow; R slow immunity candidate, W heal sampling and plant attack P/Q refund unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "gromp",
+        "source_indices": [
+          35
+        ],
+        "source_labels": [
+          "Cóc Thành Tinh / Gromp"
+        ],
+        "family": "monster",
+        "field_occurrences": 3,
+        "review": "Camp and incoming current-HP bonus attack candidate; Smite and Q PvE bonus independent.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "wolves",
+        "source_indices": [
+          36
+        ],
+        "source_labels": [
+          "Sói Hai Đầu"
+        ],
+        "family": "monster",
+        "field_occurrences": 3,
+        "review": "Multi-target camp: Q mark allocation, kill-retarget P and small-unit death timing.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "blue_normal",
+        "source_indices": [
+          37,
+          38
+        ],
+        "source_labels": [
+          "Khổng Lồ Đá Xanh"
+        ],
+        "family": "blue_buff",
+        "field_occurrences": 9,
+        "review": "15 haste, mana recovery and duration/transfer; do not infer Q refund before haste or restoration interval from old exact coefficients.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "blue_evolved",
+        "source_indices": [
+          39,
+          40
+        ],
+        "source_labels": [
+          "Khổng Lồ Đá Xanh Cường Hóa"
+        ],
+        "family": "blue_buff",
+        "field_occurrences": 10,
+        "review": "6-min variant; ally pickup only under jungler-kill condition, pickup deadline and transfer ownership separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "blue_advanced",
+        "source_indices": [
+          41,
+          42
+        ],
+        "source_labels": [
+          "Khổng Lồ Đá Xanh Tiến Hóa"
+        ],
+        "family": "blue_buff",
+        "field_occurrences": 10,
+        "review": "11-min variant; killer and living teammates; per-recipient buff instance and death transfer distinct.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "baron",
+        "source_indices": [
+          43
+        ],
+        "source_labels": [
+          "Baron Nashor"
+        ],
+        "family": "epic",
+        "field_occurrences": 4,
+        "review": "Baron HP and MR/armor historical ranges; solo Gaze, Hand of Baron stats, recall and minion empowerment; exact damage reduction curve, R vs Gaze slow, E/Smite true damage and re-target unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "herald",
+        "source_indices": [
+          44,
+          45,
+          46
+        ],
+        "source_labels": [
+          "Sứ Giả Khe Nứt"
+        ],
+        "family": "epic",
+        "field_occurrences": 12,
+        "review": "Back-eye true damage requires eligible hit; Q landing/damage timing and P secondary eligibility unknown. Summoned Herald is separate unit; 7.0 charge once then weakened.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "brush",
+        "source_indices": [
+          47
+        ],
+        "source_labels": [
+          "Bụi Cỏ"
+        ],
+        "family": "vision_movement",
+        "field_occurrences": 2,
+        "review": "Vision can gate Q target selection; untargetable is not invisibility. Existing selected Q target after visibility lost unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "wind_zone",
+        "source_indices": [
+          48
+        ],
+        "source_labels": [
+          "Phong Vực"
+        ],
+        "family": "vision_movement",
+        "field_occurrences": 3,
+        "review": "Directional speed and 2–6 min phase; historical 7.0 loss on reverse direction or enemy champion combat, R speed stacking unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "wards_sweeper",
+        "source_indices": [
+          49,
+          50
+        ],
+        "source_labels": [
+          "Mắt Xanh / Máy Quét Oracle / Mắt Kiểm Soát"
+        ],
+        "family": "ward",
+        "field_occurrences": 9,
+        "review": "Ward attack count versus damage packet; ward detection, Q targetability, P stack/refund and E eligibility not inferred. Oracle and control ward scopes separate.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "raptors",
+        "source_indices": [
+          51,
+          52
+        ],
+        "source_labels": [
+          "Chim Biến Dị Đầu Đàn"
+        ],
+        "family": "monster",
+        "field_occurrences": 5,
+        "review": "Multi-target Q distribution and pack damage; leader/small raptor distinct historical stats.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "red_normal",
+        "source_indices": [
+          53,
+          54
+        ],
+        "source_labels": [
+          "Yêu Quái Gai Đỏ"
+        ],
+        "family": "red_buff",
+        "field_occurrences": 11,
+        "review": "Basic attack slow melee 20% / ranged 6%, 3s; true burn separate from E. P double hit refresh/dedup unknown; R slow immunity does not imply burn immunity.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "red_evolved",
+        "source_indices": [
+          55,
+          56,
+          57
+        ],
+        "source_labels": [
+          "Yêu Quái Gai Đỏ Cường Hóa"
+        ],
+        "family": "red_buff",
+        "field_occurrences": 15,
+        "review": "6-min variant: pickup per ally; same visible attack trigger; don't sum duplicate buffs.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "red_advanced",
+        "source_indices": [
+          58,
+          59
+        ],
+        "source_labels": [
+          "Yêu Quái Gai Đỏ Tiến Hóa"
+        ],
+        "family": "red_buff",
+        "field_occurrences": 13,
+        "review": "11-min variant: living team recipients, separate owner/timer; transfer on champion kill not neutral monster death.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "portal",
+        "source_indices": [
+          60,
+          61
+        ],
+        "source_labels": [
+          "Cổng"
+        ],
+        "family": "portal_displacement",
+        "field_occurrences": 11,
+        "review": "Channel, charge/recharge and relocation; Q cast and W channel interruption, R timer progression and landing legal position not resolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "blast_cone",
+        "source_indices": [
+          62,
+          63
+        ],
+        "source_labels": [
+          "Hạt Thông Nổ"
+        ],
+        "family": "portal_displacement",
+        "field_occurrences": 10,
+        "review": "Mature plant basic attack triggers displacement; R slow immunity not displacement immunity; Q untargetable does not prove knockback avoidance; P secondary ordering unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "krugs",
+        "source_indices": [
+          64,
+          65
+        ],
+        "source_labels": [
+          "Quái Đá Cổ Đại"
+        ],
+        "family": "monster",
+        "field_occurrences": 5,
+        "review": "Split into smaller units on death; Q selection snapshot and mark redirection, P retarget and kill attribution must not assume newly spawned units eligible.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "infernal_dragon",
+        "source_indices": [
+          66,
+          67,
+          68,
+          69
+        ],
+        "source_labels": [
+          "Rồng Lửa"
+        ],
+        "family": "dragon_soul",
+        "field_occurrences": 23,
+        "review": "AD/AP 4% slayer; soul separate adaptive AoE on champion hit. AD basis and application to E bonus AD, Q multi-mark dedup and proc sampling unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mountain_dragon",
+        "source_indices": [
+          70,
+          71,
+          72,
+          73
+        ],
+        "source_labels": [
+          "Rồng Đất"
+        ],
+        "family": "dragon_soul",
+        "field_occurrences": 18,
+        "review": "Resistance 4+3% displayed, shield 350 after 5s qualifying quiet; W mitigation vs shield ordering and whether Q targetability pauses incoming damage unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ocean_dragon",
+        "source_indices": [
+          74,
+          75,
+          76,
+          77
+        ],
+        "source_labels": [
+          "Rồng Nước"
+        ],
+        "family": "dragon_soul",
+        "field_occurrences": 24,
+        "review": "Slayer heal 2% vs 2.8% conflicting; soul separate heal over 4s, 6s CD, champion-hit gate; W dynamic heal and simultaneous tick sampling unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "elder",
+        "source_indices": [
+          78,
+          79,
+          80
+        ],
+        "source_labels": [
+          "Rồng Ngàn Tuổi"
+        ],
+        "family": "elder",
+        "field_occurrences": 16,
+        "review": "150 true DPS for 3s and 15% enemy champion execute; not PvE execute. E and Elder packets separate, lethal attribution and R qualifying champion takedown order unknown.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "scuttler",
+        "source_indices": [
+          81,
+          82
+        ],
+        "source_labels": [
+          "Cua Kỳ Cục"
+        ],
+        "family": "monster_shrine",
+        "field_occurrences": 10,
+        "review": "Neutral monster plus separate shrine; out-of-combat 40% speed for 2s; vision/reveal and R speed interaction; no R takedown for neutral kill.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "scryer_bloom",
+        "source_indices": [
+          83,
+          84,
+          85,
+          86
+        ],
+        "source_labels": [
+          "Hoa Soi Sáng"
+        ],
+        "family": "ward",
+        "field_occurrences": 23,
+        "review": "Mature attack releases facing cone; reveal enemy champion 3s; ward/trap duration conflict. Q access depends on legal target and vision, not automatic cast.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "melee_minion",
+        "source_indices": [
+          87,
+          88,
+          89
+        ],
+        "source_labels": [
+          "Lính Cận Chiến"
+        ],
+        "family": "minion",
+        "field_occurrences": 12,
+        "review": "Q PvE bonus; P/E ordinary target eligibility, minion death not R champion takedown; minion speed affects Q available marks.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "caster_minion",
+        "source_indices": [
+          90,
+          91,
+          92
+        ],
+        "source_labels": [
+          "Lính Phù Thủy"
+        ],
+        "family": "minion",
+        "field_occurrences": 12,
+        "review": "Medium vs long range text conflict; no numeric range. Q selection and kill attribution as melee minion.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "cannon_minion",
+        "source_indices": [
+          93,
+          94,
+          95
+        ],
+        "source_labels": [
+          "Lính Bắn Pháo"
+        ],
+        "family": "minion",
+        "field_occurrences": 16,
+        "review": "50s first spawn; conflicting heading preserved; do not merge with vehicle at 675s.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "super_minion",
+        "source_indices": [
+          96,
+          97
+        ],
+        "source_labels": [
+          "Lính Siêu Cấp"
+        ],
+        "family": "minion",
+        "field_occurrences": 10,
+        "review": "Inhibitor spawn/stop conditions; Baron protection excludes super in some source-specific rules.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "cannon_vehicle",
+        "source_indices": [
+          98,
+          99,
+          100
+        ],
+        "source_labels": [
+          "Xe Pháo"
+        ],
+        "family": "minion",
+        "field_occurrences": 15,
+        "review": "675s first spawn; separate identity candidate despite shared heading; exact attack packet and Baron class matching unresolved.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "infernal_terrain",
+        "source_indices": [
+          101
+        ],
+        "source_labels": [
+          "Địa hình Rồng Lửa"
+        ],
+        "family": "vision_movement",
+        "field_occurrences": 2,
+        "review": "Removed walls and extra cones change Q approach/landing graph, not proof Q may cross any wall.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mountain_terrain",
+        "source_indices": [
+          102
+        ],
+        "source_labels": [
+          "Địa hình Rồng Đất"
+        ],
+        "family": "vision_movement",
+        "field_occurrences": 1,
+        "review": "New walls near objectives; Q reach, landing and path fallback require geometry and target eligibility.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "ocean_terrain",
+        "source_indices": [
+          103
+        ],
+        "source_labels": [
+          "Địa hình Rồng Nước"
+        ],
+        "family": "vision_movement",
+        "field_occurrences": 2,
+        "review": "Extra brush and fruit; use existing vision and plant family, not distinct proc.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "early_timeline",
+        "source_indices": [
+          104
+        ],
+        "source_labels": [
+          "Dẫn Nhịp Trận Đấu — đầu trận"
+        ],
+        "family": "timeline",
+        "field_occurrences": 8,
+        "review": "Guide phases/advice not combat predicates; preserve Nexus win condition.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "mid_timeline",
+        "source_indices": [
+          105
+        ],
+        "source_labels": [
+          "Dẫn Nhịp Trận Đấu — giữa trận"
+        ],
+        "family": "timeline",
+        "field_occurrences": 7,
+        "review": "6-min buff/Herald/dragon and 7:30 portal; strategic objective activation at 365s distinct from spawn.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "late_timeline",
+        "source_indices": [
+          106
+        ],
+        "source_labels": [
+          "Dẫn Nhịp Trận Đấu — cuối trận"
+        ],
+        "family": "timeline",
+        "field_occurrences": 6,
+        "review": "Baron/buff evolution at 660, cannon vehicle 675, Nexus shield break 900; not automatic ability reset.",
+        "actual_result": null,
+        "current_admission": false
+      },
+      {
+        "id": "end_timeline",
+        "source_indices": [
+          107
+        ],
+        "source_labels": [
+          "Dẫn Nhịp Trận Đấu — giai đoạn cuối trận"
+        ],
+        "family": "timeline",
+        "field_occurrences": 4,
+        "review": "Elder 1140 vs 1130 conflict; 1500 turret burning separate from Yi ability clock.",
+        "actual_result": null,
+        "current_admission": false
+      }
+    ],
+    "conditional_probes": [
+      {
+        "id": "q_pve_rank1",
+        "element": "gromp",
+        "formula": "20+0.6*AD+105 before mitigation, single mark",
+        "inputs": {
+          "ad": 100
+        },
+        "expected": 185,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "e_attack_rank4",
+        "element": "baron",
+        "formula": "45+0.25*bonusAD for one eligible attack before objective-specific modifiers",
+        "inputs": {
+          "bonus_ad": 100
+        },
+        "expected": 70,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "outer_no_minions",
+        "element": "outer_turret",
+        "formula": "100*1.2*(1-.75), if both independent factors apply to same eligible packet",
+        "inputs": {
+          "packet": 100
+        },
+        "expected": 30,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "herald_eye",
+        "element": "herald",
+        "formula": "10000*.05 if qualifying rear-eye hit",
+        "inputs": {
+          "max_hp": 10000
+        },
+        "expected": 500,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "blue_haste",
+        "element": "blue_normal",
+        "formula": "17/(1+.15) if only 15 haste; no refund yet",
+        "inputs": {
+          "cooldown": 17
+        },
+        "expected": 14.782608695652176,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "ocean_conflict",
+        "element": "ocean_dragon",
+        "formula": "1000*.02 vs 1000*.028 per displayed interval; no selected branch",
+        "inputs": {
+          "missing_hp": 1000
+        },
+        "expected": [
+          20,
+          28
+        ],
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "elder_threshold",
+        "element": "elder",
+        "formula": "0.15*2000; strict below threshold, enemy champion only",
+        "inputs": {
+          "target_max_hp": 2000
+        },
+        "expected": 300,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "turret_guard",
+        "element": "outer_turret",
+        "formula": "100*(1-.9*.5) if historical candidate turret half-reduction applies to opening guard",
+        "inputs": {
+          "incoming": 100
+        },
+        "expected": 55,
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "baron_minion",
+        "element": "melee_minion",
+        "formula": "100*(1-.55) vs 100*(1-.75) for documented 7.3d class endpoints only",
+        "inputs": {
+          "incoming": 100
+        },
+        "expected": [
+          45,
+          25
+        ],
+        "actual_result": null,
+        "applied_to_model": false
+      },
+      {
+        "id": "nonchampion_kill",
+        "element": "krugs",
+        "formula": "R takedown qualification false for neutral death alone",
+        "inputs": {
+          "victim_kind": "neutral_monster"
+        },
+        "expected": false,
+        "actual_result": null,
+        "applied_to_model": false
+      }
+    ],
+    "source_review": [
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/",
+        "locator": "Battlefield Adjustments, Baron Nashor, Rift Herald, Wind Zone, Gates, Jungle Spirit",
+        "access": "full relevant sections reviewed",
+        "patch": "7.0",
+        "result": "Solo Baron Gaze, ordinary Baron attacks excluded from Gaze, rear weakpoint, one charge then weakened, directional wind and phase-specific portal capacity; historical only."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
+        "access": "indexed excerpt; full page unavailable",
+        "patch": "7.3",
+        "result": "Smite burn scaling and Gromp/red/blue current HP attack candidate; no exact new admission."
+      },
+      {
+        "source_id": "riot_global",
+        "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+        "access": "indexed excerpt; full page unavailable",
+        "patch": "7.3d",
+        "result": "Existing turret and Baron minion references retained."
+      }
+    ],
+    "source_conflicts": [
+      {
+        "claim_id": "wide4-7.0-mechanic-baron-gaze-effect-rule-20261209",
+        "state": "source_misattribution_detected_do_not_use_mr_clause",
+        "detail": "7.0 Baron section supports solo Gaze damage and slow, variable with Baron's health; +9 MR per cursed champion belongs to separate Abyssal Mask section, not Baron. Existing historical ledger preserved pending explicit correction/derived refresh. Reject MR clause in this review."
+      },
+      {
+        "state": "historical_scope_difference",
+        "detail": "7.0 Gates distinguish two-charge base-jungle phase and single-user late-game gates; owner generic panel has two simultaneous users; do not apply universally."
+      }
+    ],
+    "extra_discovery": [
+      "7.0 Spirit Flowers and turret Soulflowers and Jungle Vision Spirit are historical map candidates absent from reviewed owner folder labels; do not count as current available. Exact current presence and Yi plant attack eligibility open."
+    ],
+    "remaining": [
+      "No direct evidence for targetability of structures/wards/plants or P/E proc dispatch, Q retargeting or projectile persistence, W turret/Nexus damage boundary, R Gaze slow and displacement, kill credit ordering, exact map geometry.",
+      "Map guide lacks full neutral stats and current scene mechanics; no current completeness claim. Source conflict corrections need ledger/derived report QA; no mutation of ledger in this batch.",
+      "Do not use source-bound conditional probes as runtime rules. Follow up on item/rune/spell × map with actual material routes, not Cartesian expansion."
+    ],
+    "metrics": {
+      "drive_files_matched": 108,
+      "receipt_files_routed": 108,
+      "visible_field_occurrences": 542,
+      "element_groups": 41,
+      "families": 15,
+      "skill_family_slots": 75,
+      "conditional_probes": 10,
+      "existing_owner_conflicts": 5,
+      "additional_source_conflicts": 2,
+      "ledger_added": 0,
+      "current_admissions": 0,
+      "verified_gameplay": 0
+    },
+    "runtime_activation_allowed": false,
+    "release_admitted": false
+  }
+}

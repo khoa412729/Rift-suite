@@ -11,7 +11,7 @@ def require(ok,msg):
 def check_calendar(calendar,ledger):
     require(calendar["schema"]==1 and calendar["as_of"]==ledger["as_of"],"calendar metadata")
     rows=calendar["versions"]
-    require([r["id"] for r in rows]==["7.3","7.3a","7.3b","7.3c","7.3d","7.3e","7.3f","7.3g"],"incomplete 7.3 publication series")
+    require([r["id"] for r in rows]==["7.3","7.3a","7.3b","7.3c","7.3d","7.3e","7.3f","7.3g","7.3h"],"incomplete 7.3 publication series")
     require(calendar["baseline_pin"]=="7.3g","baseline changed")
     claims={r["id"]:r for r in ledger["records"]}
     for i,r in enumerate(rows):

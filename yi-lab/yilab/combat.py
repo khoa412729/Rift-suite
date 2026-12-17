@@ -3,12 +3,11 @@ from copy import deepcopy
 from dataclasses import dataclass, field, fields
 from math import ceil, isfinite, prod
 from functools import wraps
-from .mechanics import YiState, UnsupportedMechanic, nonnegative, r_attack_speed_bonus
+from .mechanics import (YiState, UnsupportedMechanic, finite, nonnegative, r_attack_speed_bonus,
+                        Q_MARK_COUNT, W_CHANNEL_MS, W_TICK_MS, W_GUARD_MS, W_MAX_TICKS)
 
-def finite(value, name):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
-        raise ValueError(name)
-    return value
+BUFF_KINDS = ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity")
+
 
 def resistance_multiplier(resistance):
     r = finite(resistance, "resistance")
@@ -292,11 +291,41 @@ class Proc:
     trigger: str
     damage: Damage
     cooldown_ms: int = 0
+    current_hp_ratio: float | None = None
+    minimum: float = 0
+    monster_cap: float | None = None
+    hp_sample: str = "post_base"
+    attack_speed_per_stack: float = 0
+    stack_cap: int = 0
     def __post_init__(self):
         if not isinstance(self.name,str) or not self.name or self.trigger not in ("on_attack","on_hit"):
             raise ValueError("proc identity")
         if not isinstance(self.damage,Damage) or type(self.cooldown_ms) is not int or self.cooldown_ms < 0:
             raise ValueError("proc configuration")
+        nonnegative(self.attack_speed_per_stack,"proc stack attack speed")
+        if type(self.stack_cap) is not int or not 0<=self.stack_cap<=100 or bool(self.stack_cap)!=bool(self.attack_speed_per_stack):
+            raise ValueError("proc attack speed stack configuration")
+        nonnegative(self.attack_speed_per_stack*self.stack_cap,"proc stack maximum")
+        if self.hp_sample not in ("pre_base", "post_base"):
+            raise ValueError("proc HP sample")
+        if self.current_hp_ratio is None:
+            if self.minimum != 0 or self.monster_cap is not None or self.hp_sample != "post_base":
+                raise ValueError("HP proc parameters require a ratio")
+        else:
+            if nonnegative(self.current_hp_ratio, "current HP ratio") > 1 or self.damage != Damage():
+                raise ValueError("bounded HP proc requires zero fixed packet and ratio <= 1")
+            nonnegative(self.minimum, "minimum")
+            if self.monster_cap is not None:
+                nonnegative(self.monster_cap, "monster cap")
+
+    def packet(self, target, hp_before):
+        if self.current_hp_ratio is None:
+            return self.damage
+        hp = hp_before if self.hp_sample == "pre_base" else target.hp
+        value = max(self.minimum, hp * self.current_hp_ratio)
+        if target.kind == "monster" and self.monster_cap is not None:
+            value = min(self.monster_cap, value)
+        return Damage(physical=value)
 
 def checkpoint(c):
     """Capture mutable state without copying append-only histories."""
@@ -306,7 +335,7 @@ def checkpoint(c):
     if c.self_target is not None:
         targets.append(c.self_target)
     states=[(t,deepcopy(vars(t))) for t in targets]
-    adapter=(c.next_attack,c._cursor,dict(c._proc_ready),c.policy,dict(c._buffs),dict(c._ally_hits))
+    adapter=(c.next_attack,c._cursor,dict(c._proc_ready),c.policy,dict(c._buffs),dict(c._ally_hits),dict(c._proc_stacks))
     return state,states,len(yi.events),len(c.trace),adapter
 
 def restore(c, saved):
@@ -316,7 +345,7 @@ def restore(c, saved):
     del c.trace[n_trace:]
     for t,s in states:
         vars(t).clear(); vars(t).update(s)
-    c.next_attack,c._cursor,c._proc_ready,c.policy,c._buffs,c._ally_hits=adapter
+    c.next_attack,c._cursor,c._proc_ready,c.policy,c._buffs,c._ally_hits,c._proc_stacks=adapter
 
 def atomic(action):
     @wraps(action)
@@ -344,6 +373,7 @@ class Combat:
     trace: list = field(default_factory=list,init=False)
     _cursor: int = field(default=0,init=False)
     _proc_ready: dict = field(default_factory=dict,init=False)
+    _proc_stacks: dict = field(default_factory=dict,init=False)
     _buffs: dict = field(default_factory=dict,init=False)
     _ally_hits: dict = field(default_factory=dict,init=False)
 
@@ -393,7 +423,7 @@ class Combat:
         self._alive()
         if not self.policy.extended_yi:
             raise UnsupportedMechanic("ally buffs require extended profile")
-        if not isinstance(name,str) or not name or kind not in ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity") or type(duration) is not int or duration<=0:
+        if not isinstance(name,str) or not name or kind not in BUFF_KINDS or type(duration) is not int or duration<=0:
             raise ValueError("buff configuration")
         nonnegative(amount,"buff amount")
         if kind=="tenacity" and amount>1:
@@ -473,19 +503,19 @@ class Combat:
         if not isinstance(y.q_marks,dict) or not isinstance(y.q_profile_damage,dict):
             raise ValueError("Q state")
         if y.q_marks:
-            if y.q_until<=y.now or any(k not in self.targets or type(v) is not int or v<1 for k,v in y.q_marks.items()) or sum(y.q_marks.values())!=4:
+            if y.q_until<=y.now or any(k not in self.targets or type(v) is not int or v<1 for k,v in y.q_marks.items()) or sum(y.q_marks.values())!=Q_MARK_COUNT:
                 raise ValueError("pending Q state")
         elif y.q_until>y.now:
             raise ValueError("Q window without pending marks")
         if y.q_profile_damage and set(y.q_profile_damage)!=set(y.q_marks):
             raise ValueError("Q profile state")
         for value in y.q_profile_damage.values(): nonnegative(value,"Q profile")
-        if type(y.w_pause_effects) is not bool or y.w_ticks>8:
+        if type(y.w_pause_effects) is not bool or y.w_ticks>W_MAX_TICKS:
             raise ValueError("W counter or pause state")
         if y.w_started is not None:
             if (type(y.w_started) is not int or not 0<=y.w_started<=y.now<y.w_until
-                    or y.w_until!=y.w_started+4000 or y.w_guard_until!=y.w_started+500
-                    or y.w_ticks!=(y.now-y.w_started)//500 or y.w_ticks>=8 or y.q_marks):
+                    or y.w_until!=y.w_started+W_CHANNEL_MS or y.w_guard_until!=y.w_started+W_GUARD_MS
+                    or y.w_ticks!=(y.now-y.w_started)//W_TICK_MS or y.w_ticks>=W_MAX_TICKS or y.q_marks):
                 raise ValueError("W channel state")
         elif y.w_pause_effects:
             raise ValueError("W pause without channel")
@@ -503,7 +533,7 @@ class Combat:
         if not isinstance(self._buffs,dict):
             raise ValueError("buff state")
         for name,entry in self._buffs.items():
-            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=3 or type(entry[0]) is not int or entry[0]<=y.now or entry[1] not in ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity"):
+            if not isinstance(name,str) or not name or not isinstance(entry,tuple) or len(entry)!=3 or type(entry[0]) is not int or entry[0]<=y.now or entry[1] not in BUFF_KINDS:
                 raise ValueError("buff state")
             nonnegative(entry[2],"buff amount")
             if entry[1]=="tenacity" and entry[2]>1: raise ValueError("tenacity fraction")
@@ -512,6 +542,12 @@ class Combat:
             nonnegative(self._bonus(kind,y.now),"buff total")
         if not isinstance(self._proc_ready,dict) or not set(self._proc_ready)<={p.name for p in self.procs} or any(type(v) is not int or v<0 for v in self._proc_ready.values()):
             raise ValueError("proc cooldown state")
+        caps={p.name:p.stack_cap for p in self.procs if p.stack_cap}
+        if not isinstance(self._proc_stacks,dict) or any(k not in caps or type(v) is not int or not 1<=v<=caps[k] for k,v in self._proc_stacks.items()):
+            raise ValueError("proc stack state")
+
+    def _recipient(self, target):
+        return self.self_target if target is None else self._target(target)
 
     def _target(self, name):
         if not isinstance(name,str) or name not in self.targets or self.targets[name].hp <= 0:
@@ -576,6 +612,7 @@ class Combat:
                 crit=crit_secondary if secondary else crit_primary
                 multiplier=self.policy.crit_multiplier if crit else 1
                 # Base damage first; proc damage in declared order. No recursive proc.
+                hp_before = self.targets[target].hp
                 self._damage(event.time_ms,target,Damage(physical=p["physical"]*multiplier,true=p["true"]),"P" if secondary else "AA",lifesteal_eligible=True,source_kind="secondary_auto" if secondary else "primary_auto")
                 for proc in self.procs:
                     if self.targets[target].hp <= 0:
@@ -585,7 +622,15 @@ class Combat:
                     if event.time_ms < self._proc_ready.get(proc.name,0):
                         continue
                     self._proc_ready[proc.name]=event.time_ms+proc.cooldown_ms
-                    self._damage(event.time_ms,target,proc.damage,proc.name,source_kind="synthetic_proc")
+                    self._damage(event.time_ms,target,proc.packet(self.targets[target], hp_before),proc.name,source_kind="synthetic_proc")
+                    if proc.stack_cap:
+                        old=self._proc_stacks.get(proc.name,0)
+                        count=min(proc.stack_cap,old+1)
+                        self._proc_stacks[proc.name]=count
+                        if count!=old:
+                            self.trace.append({"time_ms":event.time_ms,"kind":"proc_as_stack",
+                                               "source":proc.name,"stacks":count,"bonus_as":count*proc.attack_speed_per_stack,
+                                               "status":"scenario_model"})
                 for name,(expires,trigger,packet,charges) in sorted(self._ally_hits.items()):
                     if self.targets[target].hp<=0:
                         break
@@ -701,7 +746,7 @@ class Combat:
 
     @atomic
     def grant_timed_shield(self,target,name,amount,duration,kind="all",blocks_control=False):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or type(duration) is not int or duration<=0:
             raise ValueError("recipient or duration")
         if any(s.name==name for s in t.timed_shields):
@@ -721,7 +766,7 @@ class Combat:
 
     @atomic
     def grant_resistance_buff(self,target,name,kind,amount,duration):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or not isinstance(name,str) or not name or name in t.resistance_buffs or kind not in ("armor","mr") or type(duration) is not int or duration<=0:
             raise ValueError("resistance buff configuration")
         nonnegative(amount,"resistance bonus")
@@ -739,7 +784,7 @@ class Combat:
 
     @atomic
     def grant_spell_shield(self,target,duration):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or type(duration) is not int or duration<=0 or t.spell_shield_until>self.yi.now:
             raise ValueError("spell shield configuration")
         t.spell_shield_until=self.yi.now+duration
@@ -747,7 +792,7 @@ class Combat:
 
     @atomic
     def grant_directional(self,target,duration,reduction,source_side=None):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or type(duration) is not int or duration<=0 or source_side not in (None,"front","rear") or t.directional(self.yi.now):
             raise ValueError("directional configuration")
         if nonnegative(reduction,"directional reduction")>1:
@@ -759,7 +804,7 @@ class Combat:
 
     @atomic
     def directional_side(self,target,source_side):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or source_side not in ("front","rear") or not t.directional(self.yi.now):
             raise ValueError("directional side configuration")
         t.directional_guard=(*t.directional_guard[:2],source_side)
@@ -778,7 +823,7 @@ class Combat:
 
     @atomic
     def grant_defense(self,target,kind,duration,floor=None):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or kind not in ("untargetable","damage_immunity","death_floor") or type(duration) is not int or duration<=0:
             raise ValueError("defense configuration")
         if t.defense(kind,self.yi.now):
@@ -799,7 +844,7 @@ class Combat:
 
     @atomic
     def grant_attack_guard(self,target,kind,duration):
-        t=self.self_target if target is None else self._target(target)
+        t=self._recipient(target)
         if t is None or t.hp<=0 or kind not in ("dodge","block") or type(duration) is not int or duration<=0:
             raise ValueError("attack guard configuration")
         if t.attack_guards.get(kind,0)>self.yi.now:
@@ -810,7 +855,10 @@ class Combat:
 
     def effective_attack_speed(self):
         bonus = r_attack_speed_bonus(self.yi.r_rank) * self.policy.attack_speed_ratio if self.yi.r_active else 0
-        return min(self.policy.attack_speed_cap,self.policy.attack_speed+bonus+self._bonus("attack_speed",self.yi.now)*self.policy.attack_speed_ratio)
+        speed=self.policy.attack_speed+bonus+self._bonus("attack_speed",self.yi.now)*self.policy.attack_speed_ratio
+        if self._proc_stacks:
+            speed+=sum(self._proc_stacks.get(p.name,0)*p.attack_speed_per_stack for p in self.procs)*self.policy.attack_speed_ratio
+        return min(self.policy.attack_speed_cap,speed)
 
     @atomic
     def auto(self,target,*,crit_primary=False,crit_secondary=False,retarget=None,blind=False):

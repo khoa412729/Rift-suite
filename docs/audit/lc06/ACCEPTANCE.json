@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "status": "STRUCTURAL_PILOT_PASS_NOT_SEMANTIC_ACCEPTANCE",
+  "baseline": "1f0072dcad62a8fb1f8d6892aaa13c12cd2cca20",
+  "testedCommit": "ff5127cd181c7b4885e494de0a808a087cfacf28",
+  "run": 48111918311,
+  "job": 147638956461,
+  "jobConclusion": "success",
+  "artifact": {
+    "id": 16189674290,
+    "digest": "sha256:5d844939ed8d7685d09e0dc1cf291bdba533ca224f414f1286d575cd8f118cd1",
+    "digestSource": "GitHub metadata; ZIP not independently downloaded"
+  },
+  "mappingSha256": "0d6ff2359e68641a0343ebbb31ff5fb11e76a9a39ae1336cb9e2d6712d443d0f",
+  "atoms": 11,
+  "roles": 13,
+  "negativeFixtures": 6,
+  "deterministicReport": true,
+  "strategyTreeUnchanged": true,
+  "unresolved": [
+    "target_mark_damage",
+    "blink_exception"
+  ],
+  "limitations": [
+    "Manual interpretation of existing claims; no independent source or native game verification",
+    "Not exhaustive champion knowledge mapping",
+    "No full product regression rerun; product tree unchanged",
+    "No holdout or diagnostic closure"
+  ],
+  "rollback": "Ordinary revert of pilot commits in reverse order; preserve branch history and CI evidence; no force push",
+  "mainMerged": false,
+  "releaseGatesChanged": false,
+  "next": "LC-07 product acceptance review; semantic review of pilot before any runtime admission"
+}

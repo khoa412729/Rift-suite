@@ -1,5 +1,7 @@
 # Rift Laboratory — development contract
 
+**Active freeze — owner direction 2026-12-12.** Follow the [Suite active development plan](../docs/ACTIVE_DEVELOPMENT_PLAN.md) and [root AGENTS.md](../AGENTS.md). Suspend this module's knowledge, model, heuristic, feature and UI updates until current Core expansion/documentary QA is accepted and the coordinated integration/migration batch is authorized. Preserve current implementation, evidence, pins, fixtures and mandatory read-only QA/CI. No runtime or scoring change, release or gate waiver. This overrides older execution scheduling only.
+
 - Scope: Laboratory only. Do not modify Rift Strategist or Rift Strategy.
 - Current checkpoint: v1.1 Finalization Candidate, release BLOCKED. Read the Context Transfer Document and `quality/requirements.json`, `quality/debt.json`, `quality/sources.json`, `quality/pins.json` and `qa/quality/release_gate.json` before implementing changes.
 - Preserve Core R2 and Ranked 7.3g, and the Foundation baseline. Do not change pinned inputs without explicit authorization. Preserve engine behavior except for an explicitly scoped, tested change.

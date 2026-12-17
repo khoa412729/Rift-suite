@@ -2,7 +2,7 @@
 
 Rift Core là kho dữ liệu và kiến thức dùng chung cho Rift Strategist, Rift Laboratory và Yi Lab. Mục tiêu là tập hợp thông tin từ Riot/Tencent, nguồn cộng đồng, dữ liệu mở và thực nghiệm trong game; lưu rõ nguồn, phiên bản, điều kiện và độ tin cậy của từng thông tin.
 
-**Trạng thái:** M0 — Khởi động dự án. Danh mục 17 nguồn đã được đăng ký; chưa thu thập hoặc xác minh toàn bộ dữ liệu. Ranked 7.3g / Core R2 là baseline kế thừa, không phải cam kết về patch mới nhất.
+**Trạng thái:** Core-first — ưu tiên phát triển hiện tại. 19 nguồn đăng ký, 458 bản ghi nghiên cứu theo kiểm kê 30/11; chưa xác minh toàn bộ dữ liệu. C0 là batch tiếp theo. Ranked 7.3g / Core R2 là baseline kế thừa, không phải cam kết về patch mới nhất.
 
 ## Điều hướng
 - [Kế hoạch phát triển](docs/ROADMAP.md)

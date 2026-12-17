@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "status": "PASS_TECHNICAL_SCOPE_NOT_RELEASE",
+  "candidateCommit": "6bc50d8bb9cc3a7b172968241e0e97824f2fa648",
+  "sourceRepairCommit": "6253749440ae3699ec9b7d75ead482f8627c3e4d",
+  "candidateArtifact": {
+    "path": "strategy/Rift_Strategist_v1c_internal.html",
+    "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0",
+    "blob": "734739f7b663f98284ad04d69544b275322ad104",
+    "bytes": 1295941
+  },
+  "baseline": {
+    "commit": "a4f65627eea3a15aaf256de515060dc0f9e9b970",
+    "artifactSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+    "run": 48141354169,
+    "job": 147743555957,
+    "scenarios": 5,
+    "actions": 141,
+    "assertions": 56
+  },
+  "qualification": {
+    "run": 48145844356,
+    "job": 147759461791,
+    "conclusion": "success",
+    "scenarios": 5,
+    "actions": 141,
+    "assertions": 56,
+    "artifact": 16207963036,
+    "artifactDigest": "sha256:db780c7e11cb178aa0e65d81ce636d91a8df6ba39ec94d4144dfa108a701094b",
+    "matchedBaseline": {
+      "scenarios": 4,
+      "actions": 107,
+      "assertions": 40
+    },
+    "comparison": {
+      "partialGamePlan": {
+        "viewport": "390x844",
+        "wordsBefore": 945,
+        "wordsAfter": 928,
+        "heightBeforePx": 3896,
+        "heightAfterPx": 3825
+      },
+      "guidedFullHeightPx": [
+        3930,
+        3930
+      ],
+      "sDraftHeightPx": [
+        2159,
+        2159
+      ],
+      "otherMatchedTextsAndCopyBriefingFunctionOutput": "EXACT",
+      "humanTiming": "NOT_MEASURED"
+    }
+  },
+  "fullRegression": {
+    "run": 48145917905,
+    "job": 147759724914,
+    "conclusion": "success",
+    "workflowSteps": {
+      "success": 43,
+      "total": 43,
+      "includesSetupAndCleanup": true
+    },
+    "pullRequest": 4,
+    "syntheticMergeCommit": "b0bbccf94907060e3b51db8a23117fefe614b91a",
+    "identicalCandidateAndMergeTree": "080d8f3480324011e5080245a0a942a29316d284",
+    "artifact": 16207633700,
+    "artifactBytes": 2303246,
+    "artifactDigest": "sha256:d34ef2db32aace1cd9a4238b2e396edc34f3f6cc8e0ec351ccfe40e9fa3f6614",
+    "strategyReports": {
+      "original": {
+        "pass": 24,
+        "total": 24,
+        "qualityStatus": "HYPOTHESES_MET_NOT_EMPIRICAL"
+      },
+      "holdout": {
+        "pass": 15,
+        "total": 18,
+        "qualityStatus": "NOT_MET",
+        "unchangedFailures": [
+          "H02",
+          "H04",
+          "H05"
+        ]
+      },
+      "diagnostic": {
+        "pass": 0,
+        "total": 8,
+        "qualityStatus": "NOT_MET"
+      }
+    },
+    "note": "Report-only strategy failures are not regression workflow failures or empirical validation."
+  },
+  "identity": {
+    "canonicalDeterministicBuild": "PASS",
+    "manifestEntriesBlobAndSizeVerified": 22,
+    "releaseGateBlobUnchanged": "92e7be6eb356b2f4fc37e614fbf4ae5226fb19ce",
+    "protectedData": "UNCHANGED",
+    "scoring": "UNCHANGED",
+    "saveSchema": 91
+  },
+  "rollback": {
+    "method": "Off-ref Git tree rehearsal restoring exact baseline product blobs; not an executed git revert or ref change.",
+    "tree": "9b342a055132286a3220408299fc1143cec479e5",
+    "restoredBlobs": {
+      "source": "ba70541f095ccd161a4537dd68edc90dccce6462",
+      "html": "e767291d8ef43f8c88bdd1f5ca609fc5bb8fb1b2",
+      "manifest": "c4a68873bd9bc7bc2d29b21bbdfacd767b53fbcb"
+    },
+    "residualStrategyDifferences": 0,
+    "operationalRollback": "Revert scoped product and additive qualification workflow/script changes coherently on development branch if authorized; preserve evidence and old candidate."
+  },
+  "evidenceBoundary": "CI job logs read directly. Artifact digest metadata and full regression upload log checked, not independently downloaded ZIP bytes. Local browser unavailable; native CI provides browser execution. No real-device, human timing, empirical or independent strategic validation."
+}

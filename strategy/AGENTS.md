@@ -1,5 +1,7 @@
 # Rift Strategist development contract
 
+**Active freeze — owner direction 2026-12-12.** Follow the [Suite active development plan](../docs/ACTIVE_DEVELOPMENT_PLAN.md) and [root AGENTS.md](../AGENTS.md). Suspend this module's knowledge, model, heuristic, feature and UI updates until current Core expansion/documentary QA is accepted and the coordinated integration/migration batch is authorized. Preserve current implementation, evidence, pins, fixtures and mandatory read-only QA/CI. No runtime or scoring change, release or gate waiver. This overrides older execution scheduling only.
+
 ## Scope and baseline
 - Product: actionable Wild Rift decision support, limited to Draft, Build and Game Plan. No simulator, research UI, statistical exploration or cross-runtime dependency.
 - Current milestone: v1c Intelligence & Architecture Consolidation, internal checkpoint; no official v1c release yet. Frozen v1b DQ is the comparison baseline.

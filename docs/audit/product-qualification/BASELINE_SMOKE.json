@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "artifactSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+  "source": {
+    "artifactId": 16184453860,
+    "run": 48097184358,
+    "zipSha256": "e738f1eb060b3f2ee59d841f266ceab86e4eb3006d31e18d14fd40558ff9a4f5",
+    "crc": "PASS 34 entries"
+  },
+  "status": "PASS_ANALYTICAL_ONLY",
+  "browser": "Chromium 144.0.7559.96",
+  "viewport": [
+    390,
+    844
+  ],
+  "origin": "set_content_storage_shim",
+  "nativeFileError": "ERR_BLOCKED_BY_ADMINISTRATOR",
+  "priorAttempt": {
+    "status": "FAIL_OR_BLOCKED",
+    "failure": "about:blank navigation interrupted by chrome-error navigation after failed file navigation",
+    "repair": "Close failed page and create new page before fallback; no product change"
+  },
+  "fixture": {
+    "mode": "quick",
+    "side": "B",
+    "role": "Jungle",
+    "picks": [
+      [
+        "B1",
+        "Garen"
+      ],
+      [
+        "R1",
+        "Jax"
+      ],
+      [
+        "B2",
+        "Master Yi"
+      ],
+      [
+        "R2",
+        "Rammus"
+      ],
+      [
+        "B3",
+        "Ahri"
+      ],
+      [
+        "R3",
+        "Galio"
+      ],
+      [
+        "B4",
+        "Jinx"
+      ],
+      [
+        "R4",
+        "Ashe"
+      ],
+      [
+        "B5",
+        "Lulu"
+      ],
+      [
+        "R5",
+        "Braum"
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "name": "quick board",
+      "pass": true
+    },
+    {
+      "name": "pick B1",
+      "pass": true
+    },
+    {
+      "name": "pick R1",
+      "pass": true
+    },
+    {
+      "name": "pick B2",
+      "pass": true
+    },
+    {
+      "name": "pick R2",
+      "pass": true
+    },
+    {
+      "name": "pick B3",
+      "pass": true
+    },
+    {
+      "name": "pick R3",
+      "pass": true
+    },
+    {
+      "name": "pick B4",
+      "pass": true
+    },
+    {
+      "name": "pick R4",
+      "pass": true
+    },
+    {
+      "name": "pick B5",
+      "pass": true
+    },
+    {
+      "name": "pick R5",
+      "pass": true
+    },
+    {
+      "name": "build view contains Master Yi",
+      "pass": true
+    },
+    {
+      "name": "game plan view contains Master Yi",
+      "pass": true
+    },
+    {
+      "name": "export nonempty JSON object",
+      "pass": true
+    },
+    {
+      "name": "no JavaScript errors",
+      "pass": true
+    },
+    {
+      "name": "no HTTP requests",
+      "pass": true
+    }
+  ],
+  "actions": 34,
+  "automatedSeconds": 1.657,
+  "errors": [],
+  "httpRequests": [],
+  "limitations": [
+    "One synthetic role-fixed Quick scenario, actual DOM controls used, no injected draft state",
+    "Export parse only; not complete save contract or import roundtrip",
+    "Build/plan text presence only, not semantic correctness",
+    "Automated time excludes file load and fallback; not human/touch timing",
+    "No raw UI excerpts persisted; no fresh client, source rights or native mobile evidence"
+  ],
+  "reproduction": "baseline_smoke.py --allow-analytical-fallback for restricted environment; default requires native file origin. Current local run used same checks and fixture; CI not yet executed."
+}

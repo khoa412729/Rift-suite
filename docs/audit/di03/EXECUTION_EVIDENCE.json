@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "status": "SCOPED_MODEL_TEST_PASS_DI_EXIT_OPEN",
+  "observedOn": "2026-12-09",
+  "baseline": "7257dc1051b157d0cb7e5c81730649e3b9ac1230",
+  "testedCommit": "1939ce0194c95c67c0c745ab35589b44428b3c63",
+  "testedTree": "5b95c1fec962fd480e408aff854f69c4c1a9165c",
+  "testedPullRequestMerge": "fc8145a0219461dc6011369082bc9a389059b117",
+  "mergeTreeIdentical": true,
+  "pullRequest": 5,
+  "strategy": {
+    "unchangedTree": "0c4b3fb36a5e06151c6dd8ec456148ae91c52643",
+    "artifactSha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0",
+    "firstCI": {
+      "run": 48150565916,
+      "job": 147776258219,
+      "commit": "691e8447224b954c86a50874eed5f5032f043000",
+      "conclusion": "success",
+      "benchmarks": [
+        {
+          "fixtureSha256": "acf6e6b69f91e43b9fd1ffc17babe38066dfad130015512f6ae6c37e40538aae",
+          "caseCount": 24,
+          "summary": {
+            "v1b": {
+              "PASS": 22,
+              "NA": 2
+            },
+            "v1c": {
+              "PASS": 24
+            }
+          },
+          "qualityStatus": "HYPOTHESES_MET_NOT_EMPIRICAL",
+          "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0"
+        },
+        {
+          "fixtureSha256": "0090c7a13840866a95be3623300f78b837390aeb755edd1eacaaddd82cfe2c54",
+          "caseCount": 18,
+          "summary": {
+            "v1b": {
+              "PASS": 11,
+              "FAIL": 4,
+              "NA": 3
+            },
+            "v1c": {
+              "PASS": 15,
+              "FAIL": 3
+            }
+          },
+          "qualityStatus": "NOT_MET",
+          "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0"
+        },
+        {
+          "fixtureSha256": "5af17df43fa51f4e8babc5dc922e1e144cdbc176245a3ff51075f5354f5b7b28",
+          "caseCount": 8,
+          "summary": {
+            "v1b": {
+              "FAIL": 8
+            },
+            "v1c": {
+              "FAIL": 8
+            }
+          },
+          "qualityStatus": "NOT_MET",
+          "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0"
+        }
+      ]
+    },
+    "secondCI": {
+      "run": 48151154892,
+      "jobs": [
+        {
+          "id": 147778326822,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": 43,
+          "successfulSteps": 43,
+          "failedSteps": []
+        }
+      ]
+    }
+  },
+  "yiLab": {
+    "run": 48151154934,
+    "job": 147778326298,
+    "conclusion": "success",
+    "tests": 339,
+    "releaseGate": "BLOCKED",
+    "fixture": "yi-lab/tests/test_di_access_sensitivity.py",
+    "observed": {
+      "client_verified": false,
+      "rows": [
+        {
+          "input_sha256": "1eaf1e2d19f44ae5463348dda8878096bcd28c5abcc79a238f2ca8b1cc24ab95",
+          "landed_primary_hits": 1,
+          "modeled_damage": 240,
+          "move_out_ms": null,
+          "q_ready_at_ms": 16000,
+          "q_refund_ms": 1000,
+          "result_sha256": "855bd20cec0a6f4fbbf7fcfeb349aa50a518faf9c7173a711646d780c45ff88e"
+        },
+        {
+          "input_sha256": "aafb0d8465370c645d8b9c7374a561770e9d40c63bdc8257929736701552007f",
+          "landed_primary_hits": 0,
+          "modeled_damage": 140,
+          "move_out_ms": 1299,
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "05809bc949af24deaca47a271b7e03b684361b06397df51a3d581e7224f3deaf"
+        },
+        {
+          "input_sha256": "813a44c3f525a44481a7f01a0de11b12de6d102e1f4f9d38567d6cedf793887c",
+          "landed_primary_hits": 1,
+          "modeled_damage": 240,
+          "move_out_ms": 1300,
+          "q_ready_at_ms": 16000,
+          "q_refund_ms": 1000,
+          "result_sha256": "855bd20cec0a6f4fbbf7fcfeb349aa50a518faf9c7173a711646d780c45ff88e"
+        },
+        {
+          "input_sha256": "e7a82e9a5c8fc41f650446bfa7cfb4277ed2285d5a4c119da8fcd1b19967c2b7",
+          "landed_primary_hits": 1,
+          "modeled_damage": 240,
+          "move_out_ms": 1301,
+          "q_ready_at_ms": 16000,
+          "q_refund_ms": 1000,
+          "result_sha256": "855bd20cec0a6f4fbbf7fcfeb349aa50a518faf9c7173a711646d780c45ff88e"
+        }
+      ],
+      "status": "scenario_model",
+      "units": {
+        "damage": "modeled HP",
+        "time": "ms"
+      }
+    },
+    "scope": "Synthetic scenario with explicit initial Q, attack at 1000 ms, fixed target and movement timing; scheduled events before same-timestamp command. No observed client behavior or empirical strategic effect."
+  },
+  "supplementalReadiness": {
+    "roster": {
+      "publicRoster": 144,
+      "internalRoster": 143,
+      "onlyPublic": "Rek'Sai",
+      "source": "https://wildrift.leagueoflegends.com/en-us/champions/",
+      "clientUnlock": "unverified"
+    },
+    "runes": {
+      "minorNamesInR2": 39,
+      "layoutComparison": {
+        "strategyBlob": "6ea483014b278bd3f3f883235082e6e1c6d9f3b7",
+        "laboratoryBlob": "111b3b19bfc67dd3ec2de35b719e19078cd5c4cb",
+        "difference": {
+          "rune": "Nimbus Cloak",
+          "strategy": "Sorcery:3",
+          "laboratory": "Resolve:3"
+        },
+        "disposition": "unresolved source conflict; no legality change before native client confirmation"
+      }
+    },
+    "meta": "CN Master+ remains regional; no suitable independent current Global evidence admitted"
+  },
+  "rollback": {
+    "method": "Off-ref exact tree rehearsal: restore baseline plan and remove four newly introduced paths",
+    "restoredTree": "fd34e663222292f772273e024d770da3bc6e3ff1",
+    "matchesBaseline": true,
+    "liveRefChangedByRollback": false
+  },
+  "boundaries": {
+    "rootChanges": [
+      "docs",
+      "yi-lab"
+    ],
+    "coreLaboratoryStrategyUnchanged": true,
+    "scoringChanged": false,
+    "pinsChanged": false,
+    "gatesChanged": false,
+    "releaseAuthorized": false,
+    "mainMerge": false
+  },
+  "remaining": [
+    "DI-01 native roster/item/rune legality and Global meta/rights evidence",
+    "DI-02 independent scoped semantic and client validation, including four pilot counterexamples",
+    "DI-03 mechanism-specific quantitative validity and transfer to decision contexts",
+    "DI-04 shadow comparison awaits supported alternative, DI-05 independent acceptance, DI-06 owner authorization"
+  ]
+}

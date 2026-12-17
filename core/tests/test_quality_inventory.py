@@ -22,6 +22,13 @@ class InventoryTests(unittest.TestCase):
         r=next(r for r in self.ledger["records"] if r["id"]=="7.3g-irelia-ad")
         r["source_locator"]=r["source_locator"].replace("7-3g","7-3f")
         with self.assertRaises(ValueError): audit_check(self.audit,self.ledger,self.fields)
+    def test_verified_70_slug_only_matches_7_0(self):
+        from tools.quality_inventory import compute
+        row=next(r for r in self.ledger["records"] if r["id"]=="wide3-7.0-ability-morgana-r-damage-initial-base-by-rank-20261209")
+        compute(dict(self.ledger,records=[row]),self.fields,self.audit["source_hosts"])
+        for patch in ("7.1","7.0a"):
+            with self.assertRaises(ValueError):
+                compute(dict(self.ledger,records=[dict(row,patch=patch)]),self.fields,self.audit["source_hosts"])
     def test_count_drift(self):
         self.audit["records"]+=1
         with self.assertRaises(ValueError): audit_check(self.audit,self.ledger,self.fields)

@@ -1,6 +1,5 @@
 """Replayable, isolated, patch-pinned scenario entrypoint, not a client oracle."""
 import argparse
-import hashlib
 import json
 from copy import deepcopy
 from dataclasses import fields
@@ -8,11 +7,9 @@ from pathlib import Path
 from .combat import Combat, Damage, Modifiers, Policy, Proc, Target
 from .mechanics import YiState, PATCH
 from .timing import TimedCombat, transaction
+from .serialization import canonical, digest
 
 PROFILES={"legacy":(False,False),"documented":(True,False),"extended":(True,True)}
-
-def canonical(value):
-    return json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False,ensure_ascii=False)
 
 def keys(obj,required,optional=()):
     if not isinstance(obj,dict) or not set(required)<=set(obj) or not set(obj)<=set(required)|set(optional):
@@ -42,8 +39,9 @@ def _build(spec):
         raise ValueError("targets or actions")
     procs=[]
     for p in spec.get("procs",[]):
-        keys(p,("name","trigger","damage"),("cooldown_ms",))
-        procs.append(Proc(p["name"],p["trigger"],construct(Damage,p["damage"]),p.get("cooldown_ms",0)))
+        keys(p,("name","trigger","damage"),("cooldown_ms","current_hp_ratio","minimum","monster_cap","hp_sample","attack_speed_per_stack","stack_cap"))
+        procs.append(Proc(p["name"],p["trigger"],construct(Damage,p["damage"]),
+                          **{k:v for k,v in p.items() if k not in ("name","trigger","damage")}))
     c=Combat(construct(YiState,spec["yi"]),{k:construct(Target,v) for k,v in sorted(spec["targets"].items())},
              Policy(documented_yi=documented,extended_yi=extended,**policy),tuple(procs),
              construct(Target,spec["self_target"]) if spec.get("self_target") is not None else None,
@@ -161,9 +159,9 @@ def run_scenario(spec):
     name=spec["profile"]
     result=session.snapshot()
     return {"schema":1,"game":"Wild Rift","patch":PATCH,"mode":"ranked","profile":name,
-            "input_sha256":hashlib.sha256(canonical(spec).encode()).hexdigest(),
+            "input_sha256":digest(spec),
             "status":"scenario_model","client_verified":False,"result":result,
-            "result_sha256":hashlib.sha256(canonical(result).encode()).hexdigest()}
+            "result_sha256":digest(result)}
 
 def main():
     p=argparse.ArgumentParser()

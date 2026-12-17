@@ -4,7 +4,7 @@
   "status": "partial_rights_review_not_ingested",
   "baseline_context": "Ranked 7.3g inherited; not a claim of live patch completeness",
   "policy": {
-    "source_selection": "Use publisher statements for announced changes, reproducible client evidence for observed behavior, community sources for discovery and cross-checking. No universal source rank overrides field-specific evidence.",
+    "source_selection": "Use publisher statements for announced changes, reproducible client evidence for observed behavior, community sources for discovery and cross-checking. No universal source rank overrides field-specific evidence. For internal same-scope documentary field selection, owner-supplied client captures and explicit owner corrections take priority over publisher, community and inherited references (owner direction 2026-12-10); retain historical and unresolved contrary records. A tooltip cannot establish measured behavior or unseen fields.",
     "record_required": [
       "entity_id",
       "field",
@@ -63,7 +63,7 @@
       "url": null,
       "upstream_family": "client_observation",
       "scope": "Tooltips, recorded practice/custom-game tests, timings and interactions",
-      "limitations": "Requires patch, region, mode, setup, raw evidence and reproduction; no observations imported.",
+      "limitations": "Owner-supplied UI reference captures registered separately in evidence/owner_client_tooltip_intake_2026-12-10.json; current patch as of 2026-12-10 confirmed by owner. Visible fields only, mode and numeric patch labels may be absent. Independent review and reproduction required for empirical promotion; no canonical admission.",
       "status": "candidate",
       "ingestion": "not_started",
       "rights_review": "conditional",

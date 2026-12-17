@@ -1,5 +1,5 @@
 """Source-linked formula helpers; explicit scenario policies, not client evidence."""
-from .mechanics import rank_value, nonnegative, q_raw, w_minimum_tick
+from .mechanics import Q_REPEAT_WEIGHT, rank_value, nonnegative, q_raw, w_minimum_tick
 
 def q_documented(rank,total_ad,marks=1,*,target_kind="champion",critical_marks=()):
     if target_kind not in ("champion","monster","minion"):
@@ -10,7 +10,7 @@ def q_documented(rank,total_ad,marks=1,*,target_kind="champion",critical_marks=(
     base=q_raw(rank,total_ad)
     bonus=rank_value((105,135,165,195),rank) if target_kind!="champion" else 0
     # Scenario policy: crit applies to champion/base component, not PvE bonus.
-    return sum((1 if i==0 else .25)*(base*(1.6 if i in critical_marks else 1)+bonus) for i in range(marks))
+    return sum((1 if i==0 else Q_REPEAT_WEIGHT)*(base*(1.6 if i in critical_marks else 1)+bonus) for i in range(marks))
 
 def w_scaled_tick(rank,ap,*,hp,max_hp):
     nonnegative(hp,"hp"); nonnegative(max_hp,"max_hp")

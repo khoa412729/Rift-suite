@@ -1,0 +1,62 @@
+name: Prematch product qualification smoke
+on:
+  push:
+    branches: [dev/prematch-product-qualification]
+    paths:
+      - 'strategy/**'
+      - 'docs/audit/product-qualification/**'
+      - '.github/workflows/prematch-product-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  actual-ui-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install browser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y chromium-browser || true
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          if [ ! -x /usr/bin/chromium ]; then
+            sudo ln -s "$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" /usr/bin/chromium
+          fi
+      - name: Protected inputs, deterministic build and baseline identity
+        run: |
+          python strategy/scripts/verify_foundation.py
+          python strategy/v1c/product_boundary.py
+          python strategy/v1c/validate_research.py
+          python strategy/v1c/qa_schema.py
+          git show a4f65627eea3a15aaf256de515060dc0f9e9b970:strategy/Rift_Strategist_v1c_internal.html > /tmp/qual-baseline.html
+          echo 'b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161  /tmp/qual-baseline.html' | sha256sum -c -
+          python strategy/v1c/build.py /tmp/qual-build.html
+          python strategy/v1c/build.py /tmp/qual-rebuild.html
+          cmp /tmp/qual-build.html /tmp/qual-rebuild.html
+          cmp /tmp/qual-build.html strategy/Rift_Strategist_v1c_internal.html
+          echo '9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0  strategy/Rift_Strategist_v1c_internal.html' | sha256sum -c -
+      - name: Native file-origin actual UI smoke
+        run: python docs/audit/product-qualification/baseline_smoke.py strategy/Rift_Strategist_v1c_internal.html /tmp/product-smoke.json
+      - name: Extended native UI qualification
+        if: always()
+        run: |
+          python docs/audit/product-qualification/extended_ui.py /tmp/qual-baseline.html /tmp/product-before.json
+          python docs/audit/product-qualification/extended_ui.py strategy/Rift_Strategist_v1c_internal.html /tmp/product-extended.json --expected-sha256 9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0
+          python docs/audit/product-qualification/compare_ui.py /tmp/product-before.json /tmp/product-extended.json /tmp/product-comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: product-qualification-smoke
+          path: |
+            /tmp/product-smoke.json
+            /tmp/product-extended.json
+            /tmp/product-before.json
+            /tmp/product-comparison.json
+          if-no-files-found: error

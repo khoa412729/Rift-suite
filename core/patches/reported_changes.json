@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-11",
   "scope": "selected publisher-reported changes; not exhaustive patch history or client measurements",
   "changes": [
     {
@@ -3911,6 +3911,58 @@
       "before": 0.15,
       "after": 0.175,
       "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3h-bork-melee",
+      "claim_id": "7.3h-bork-melee",
+      "entity_id": "item:blade-of-the-ruined-king",
+      "field": "effect.target_current_health_ratio_melee",
+      "unit": "ratio",
+      "patch": "7.3h",
+      "mode": "standard_balance",
+      "before": 0.08,
+      "after": 0.09,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3h-fated-ashes-price",
+      "claim_id": "7.3h-fated-ashes-price",
+      "entity_id": "item:fated-ashes",
+      "field": "price",
+      "unit": "gold",
+      "patch": "7.3h",
+      "mode": "standard_balance",
+      "before": 900,
+      "after": 800,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3h-fated-ashes-ap",
+      "claim_id": "7.3h-fated-ashes-ap",
+      "entity_id": "item:fated-ashes",
+      "field": "stats.ability_power",
+      "unit": "ability_power",
+      "patch": "7.3h",
+      "mode": "standard_balance",
+      "before": 40,
+      "after": 30,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "before_basis": "Publisher-reported preceding value; not independently dated."
+    },
+    {
+      "id": "7.3h-teleport-cooldown",
+      "claim_id": "7.3h-teleport-cooldown",
+      "entity_id": "spell:teleport",
+      "field": "cooldown",
+      "unit": "seconds",
+      "patch": "7.3h",
+      "mode": "standard_balance",
+      "before": 150,
+      "after": 180,
+      "source_locator": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
       "before_basis": "Publisher-reported preceding value; not independently dated."
     }
   ]

@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "head": "a4f65627eea3a15aaf256de515060dc0f9e9b970",
+  "run": 48141354169,
+  "job": 147743555957,
+  "conclusion": "success",
+  "artifact": {
+    "id": 16204473076,
+    "digest": "sha256:8677ac180a6c00483410d9b9dfdce914d24f30889a75beccae7aa533f3d59184",
+    "digestScope": "GitHub metadata; archive bytes not independently downloaded"
+  },
+  "smoke": {
+    "artifactSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+    "scope": "one scripted Quick scenario, not human or strategic validation",
+    "fixture": {
+      "side": "B",
+      "role": "Jungle",
+      "picks": [
+        [
+          "B1",
+          "Garen"
+        ],
+        [
+          "R1",
+          "Jax"
+        ],
+        [
+          "B2",
+          "Master Yi"
+        ],
+        [
+          "R2",
+          "Rammus"
+        ],
+        [
+          "B3",
+          "Ahri"
+        ],
+        [
+          "R3",
+          "Galio"
+        ],
+        [
+          "B4",
+          "Jinx"
+        ],
+        [
+          "R4",
+          "Ashe"
+        ],
+        [
+          "B5",
+          "Lulu"
+        ],
+        [
+          "R5",
+          "Braum"
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "name": "quick board",
+        "pass": true
+      },
+      {
+        "name": "pick B1",
+        "pass": true
+      },
+      {
+        "name": "pick R1",
+        "pass": true
+      },
+      {
+        "name": "pick B2",
+        "pass": true
+      },
+      {
+        "name": "pick R2",
+        "pass": true
+      },
+      {
+        "name": "pick B3",
+        "pass": true
+      },
+      {
+        "name": "pick R3",
+        "pass": true
+      },
+      {
+        "name": "pick B4",
+        "pass": true
+      },
+      {
+        "name": "pick R4",
+        "pass": true
+      },
+      {
+        "name": "pick B5",
+        "pass": true
+      },
+      {
+        "name": "pick R5",
+        "pass": true
+      },
+      {
+        "name": "build view contains Master Yi",
+        "pass": true
+      },
+      {
+        "name": "game plan view contains Master Yi",
+        "pass": true
+      },
+      {
+        "name": "export nonempty JSON object",
+        "pass": true
+      },
+      {
+        "name": "no JavaScript errors",
+        "pass": true
+      },
+      {
+        "name": "no HTTP requests",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "httpRequests": [],
+    "actions": 34,
+    "browser": "158.0.8127.0",
+    "origin": "file",
+    "automatedSeconds": 1.926,
+    "status": "PASS_SCOPED"
+  },
+  "extended": [
+    {
+      "name": "quick_partial",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 21,
+      "checks": [
+        {
+          "name": "B1 Garen",
+          "pass": true
+        },
+        {
+          "name": "R1 Jax",
+          "pass": true
+        },
+        {
+          "name": "R2 Rammus",
+          "pass": true
+        },
+        {
+          "name": "R3 Galio",
+          "pass": true
+        },
+        {
+          "name": "R1 Malphite",
+          "pass": true
+        },
+        {
+          "name": "B2 Master Yi",
+          "pass": true
+        },
+        {
+          "name": "own champion across views",
+          "pass": true
+        },
+        {
+          "name": "no page errors",
+          "pass": true
+        },
+        {
+          "name": "no HTTP requests",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "httpRequests": [],
+      "origin": "file",
+      "status": "PASS_SCOPED",
+      "automatedSeconds": 0.991
+    },
+    {
+      "name": "guided_full",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 24,
+      "checks": [
+        {
+          "name": "B2 Master Yi",
+          "pass": true
+        },
+        {
+          "name": "B1 Garen",
+          "pass": true
+        },
+        {
+          "name": "R1 Jax",
+          "pass": true
+        },
+        {
+          "name": "R2 Rammus",
+          "pass": true
+        },
+        {
+          "name": "B3 Ahri",
+          "pass": true
+        },
+        {
+          "name": "R3 Galio",
+          "pass": true
+        },
+        {
+          "name": "B4 Jinx",
+          "pass": true
+        },
+        {
+          "name": "R4 Ashe",
+          "pass": true
+        },
+        {
+          "name": "B5 Lulu",
+          "pass": true
+        },
+        {
+          "name": "R5 Braum",
+          "pass": true
+        },
+        {
+          "name": "all slots filled",
+          "pass": true
+        },
+        {
+          "name": "no page errors",
+          "pass": true
+        },
+        {
+          "name": "no HTTP requests",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "httpRequests": [],
+      "origin": "file",
+      "status": "PASS_SCOPED",
+      "automatedSeconds": 1.114
+    },
+    {
+      "name": "sdraft",
+      "viewport": [
+        1280,
+        800
+      ],
+      "actions": 43,
+      "checks": [
+        {
+          "name": "ban visible",
+          "pass": true
+        },
+        {
+          "name": "unban",
+          "pass": true
+        },
+        {
+          "name": "own pick",
+          "pass": true
+        },
+        {
+          "name": "9 picks",
+          "pass": true
+        },
+        {
+          "name": "8 picks",
+          "pass": true
+        },
+        {
+          "name": "10 picks",
+          "pass": true
+        },
+        {
+          "name": "no page errors",
+          "pass": true
+        },
+        {
+          "name": "no HTTP requests",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "httpRequests": [],
+      "origin": "file",
+      "status": "PASS_SCOPED",
+      "automatedSeconds": 3.909
+    },
+    {
+      "name": "pool_save",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 19,
+      "checks": [
+        {
+          "name": "B2 Master Yi",
+          "pass": true
+        },
+        {
+          "name": "save schema 91",
+          "pass": true
+        },
+        {
+          "name": "pool saved",
+          "pass": true
+        },
+        {
+          "name": "pick saved",
+          "pass": true
+        },
+        {
+          "name": "pick cleared",
+          "pass": true
+        },
+        {
+          "name": "B2 Master Yi",
+          "pass": true
+        },
+        {
+          "name": "draft resume available",
+          "pass": true
+        },
+        {
+          "name": "B2 Master Yi",
+          "pass": true
+        },
+        {
+          "name": "no page errors",
+          "pass": true
+        },
+        {
+          "name": "no HTTP requests",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "httpRequests": [],
+      "origin": "file",
+      "status": "PASS_SCOPED",
+      "automatedSeconds": 1.446
+    }
+  ],
+  "totals": {
+    "scenarios": 5,
+    "actions": 141,
+    "assertions": 56
+  },
+  "limits": "Native file-origin log readback; full view text is in CI artifact, not in log. Reading burden from Q1_ANALYTICAL.json (shim); not human timing or real mobile."
+}

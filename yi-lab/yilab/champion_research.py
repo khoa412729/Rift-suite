@@ -2,11 +2,13 @@
 import argparse
 import json
 from collections import Counter
-from .__main__ import load_catalog,candidates
+from .__main__ import candidates
+from .historical_r2 import load_inventory
 from .client_evidence import ROOT,read_json,require
 
 def load():
-    return load_catalog(),read_json(ROOT/"data/champion_metadata.json"),read_json(ROOT/"data/champion_research.json")
+    catalog, metadata = load_inventory()
+    return catalog, metadata, read_json(ROOT/"data/champion_research.json")
 
 def index(catalog,metadata,research):
     for obj in (metadata,research):
@@ -37,9 +39,10 @@ def index(catalog,metadata,research):
     return records,curated
 
 def rows(catalog,metadata,research):
-    records,curated=index(catalog,metadata,research)
-    for row in candidates(catalog):
-        if row["kind"]!="champion_ability": continue
+    yield from _rows(catalog, *index(catalog,metadata,research))
+
+def _rows(catalog,records,curated):
+    for row in candidates(catalog, champion_only=True):
         key=(row["target"],row["target_slot"])
         r=records[key]; seed=curated.get(key)
         tags=sorted({"component:"+c["kind"] for c in r["components"] if isinstance(c.get("kind"),str)})
@@ -55,13 +58,13 @@ def rows(catalog,metadata,research):
                "outcome":None,"client_verified":False}
 
 def summary(catalog,metadata,research):
-    records,_=index(catalog,metadata,research)
-    rr=list(rows(catalog,metadata,research))
+    records,curated=index(catalog,metadata,research)
+    counts=Counter(row["research_status"] for row in _rows(catalog,records,curated))
     return {"patch":catalog["patch"],"champions":len(catalog["champions"]),"slots":len(records),
             "metadata_by_status":dict(Counter(x["metadata_status"] for x in records.values())),
             "slots_with_structured_tags":sum(bool(r["components"] or r["fields"].get("cc")) for r in records.values()),
             "name_mismatches":sum(x["name_match"] is False for x in records.values()),
-            "champion_candidates":len(rr),"research_by_status":dict(Counter(x["research_status"] for x in rr)),
+            "champion_candidates":sum(counts.values()),"research_by_status":dict(counts),
             "outcomes_known":0,"client_verified":0}
 
 def main():

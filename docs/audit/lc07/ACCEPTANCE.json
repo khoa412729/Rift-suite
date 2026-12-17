@@ -1,0 +1,31 @@
+{
+  "status": "SCOPED_READINESS_REVIEW_COMPLETE_RELEASE_BLOCKED",
+  "testedCommit": "aacae71bdc3bdacd9b87e834352f32ee36dea5d5",
+  "run": 48121261288,
+  "job": 147672153284,
+  "conclusion": "success",
+  "artifactId": 16194567603,
+  "artifactDigest": "sha256:d77bafd616ff4802e1d8b29e52c701f2b98f2426ff950d2021e01f24f90c8548",
+  "digestScope": "GitHub metadata only",
+  "freshChecks": [
+    "evidence identity",
+    "all atom and role review coverage",
+    "gate status equality",
+    "strategy tree equality",
+    "LC06 evidence tree equality",
+    "HTML and manifest SHA256",
+    "research validator",
+    "schema QA",
+    "deterministic build byte parity"
+  ],
+  "productSha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+  "historicalRegressionRun": 48097184358,
+  "fullBrowserRegressionRerun": false,
+  "productAcceptance": false,
+  "releaseAuthorized": false,
+  "mainMerged": false,
+  "scoringChanged": false,
+  "releaseGatesChanged": false,
+  "rollback": "Revert LC07 commits in reverse order; no force push; preserve evidence",
+  "next": "Owner target device and champion pool confirmation, human timed acceptance and rights review; separate evidence-backed benchmark remediation"
+}

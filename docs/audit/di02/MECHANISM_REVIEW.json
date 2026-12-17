@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "status": "REFERENCE_CROSSCHECK_PARTIAL_NOT_SEMANTIC_ACCEPTANCE",
+  "baseline": "691e8447224b954c86a50874eed5f5032f043000",
+  "reviewedOn": "2026-12-09",
+  "inputs": {
+    "lc06": "a3ef500e0034b35646642d832bb189f95e6299f8",
+    "claims": "073c9864ea3b1e2b36cabdf42dd239095210d19e",
+    "interactionRules": "c592d62498d680c81cac42e50287518ce1b9f793"
+  },
+  "rows": [
+    {
+      "champion": "Galio",
+      "source": "https://wiki.leagueoflegends.com/en-us/WR%3AGalio",
+      "crossReference": "https://www.wildriftfire.com/guide/galio",
+      "scope": "Wild Rift community; reference-only; exact patch and upstream independence not established",
+      "atoms": [
+        "galio-w-shield",
+        "galio-w-reduction",
+        "galio-r-shield"
+      ],
+      "claimIds": [
+        "review-73g-galio-field-durability",
+        "review-73g-depth-galio-hero"
+      ],
+      "supported": "Magic-specific passive shield versus charging mitigation of physical and magic damage; ally-area ultimate shielding is a separate target and timing.",
+      "unknown": "Exact trigger/cooldown, shield formula, charging exceptions, current client behavior.",
+      "positive": "Eligible incoming magic damage with shield available; valid allied landing context for ally shielding.",
+      "negative": "Physical-only damage cannot be credited to magic shield; R is not unconditional self shield.",
+      "counterexample": "Mixed physical and magic damage during charge: mitigation may apply even if shield contributes only to magic.",
+      "decision": "Draft/Game Plan: conditional magic defense and ally follow, no universal counter weight."
+    },
+    {
+      "champion": "Braum",
+      "source": "https://liquipedia.net/wildrift/Braum",
+      "crossReference": "https://www.wildriftfire.com/guide/braum",
+      "scope": "Wild Rift community search excerpts; exact patch, reuse rights and independent upstream unproven",
+      "atoms": [
+        "braum-r-airborne",
+        "braum-r-slow",
+        "braum-w-leap",
+        "braum-w-defense"
+      ],
+      "claimIds": [
+        "review-73g-braum-field-crowdcontrol",
+        "review-73g-depth-braum-ally-leap",
+        "inherited-provider-braum"
+      ],
+      "supported": "E direction-dependent interception and first-hit protection described separately from W ally movement and R control.",
+      "unknown": "Projectile exceptions, specific interactions with blink/unstoppable, hit ordering and first-hit classification. E candidate not established by existing W/R claim; no new atom admitted.",
+      "positive": "Eligible projectile crossing correctly oriented active shield.",
+      "negative": "Shield not active or facing wrong direction; W does not establish interception.",
+      "counterexample": "Nonprojectile access or control-immune movement may bypass a projectile defense; R conditional knockup is not a universal dash gate.",
+      "decision": "Draft/Game Plan: distinguish carry defense versus access denial, do not equate all dive with projectile delivery."
+    },
+    {
+      "champion": "Kog'Maw",
+      "source": "https://wiki.leagueoflegends.com/en-us/WR%3AKog%27Maw",
+      "crossReference": "https://www.wildriftfire.com/guide/kogmaw",
+      "scope": "Wild Rift community; source coefficient conflict or notation uncertainty; qualitative only",
+      "atoms": [
+        "kog-w-damage",
+        "kog-w-range"
+      ],
+      "claimIds": [
+        "review-73g-kogmaw-field-damage"
+      ],
+      "supported": "Active W extends range and adds max-health magic on-hit; eligible attack required.",
+      "unknown": "AP coefficient differs in inspected source notation; exact formula, target cap and Q interaction need patch/client reconciliation.",
+      "positive": "W active, target accessible, landed eligible attack.",
+      "negative": "No landed attack or W inactive: no W-specific hit contribution.",
+      "counterexample": "High target HP plus Jax dodge or unsafe access may yield less delivered damage than lower HP accessible target. Target marking not established.",
+      "decision": "Draft/Build/Game Plan: distinguish per-hit anti-frontline property from access, uptime and magic resistance."
+    },
+    {
+      "champion": "Master Yi",
+      "source": "https://wildrift.leagueoflegends.com/en-gb/champions/master-yi/",
+      "crossReference": "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+      "scope": "Official qualitative active R, community current description; exact reset and attack eligibility unverified in client",
+      "atoms": [],
+      "claimIds": [
+        "review-73g-master-yi-delivery",
+        "review-73g-depth-f-yi-alpha",
+        "review-73g-depth-f-yi-alpha-cooldown",
+        "review-73g-depth-f-yi-highlander"
+      ],
+      "supported": "R slows immunity and duration extension on takedown; attacks and takedown may contribute to basic cooldown cycle per community description and existing model.",
+      "unknown": "Actual AS-slow component under R, reset coefficients and eligibility, untargetable exceptions; historical patch changes preclude inferring current values.",
+      "positive": "Landed eligible attack during Q cooldown; learned R and actual champion takedown.",
+      "negative": "Out-of-range or denied attack; no takedown; no hard-CC immunity claim.",
+      "counterexample": "Yi Lab assumes suppression of attack-speed slow with active R while existing Strat specialist explicitly leaves Wither AS slow unverified. Model is not source truth.",
+      "decision": "Game Plan: conditional attack delivery and reset timing; no blanket immunity or guaranteed resets."
+    }
+  ],
+  "checks": [
+    "pilot roster",
+    "atom references Galio",
+    "claim references Galio",
+    "conditional controls Galio",
+    "atom references Braum",
+    "claim references Braum",
+    "conditional controls Braum",
+    "atom references Kog'Maw",
+    "claim references Kog'Maw",
+    "conditional controls Kog'Maw",
+    "atom references Master Yi",
+    "claim references Master Yi",
+    "conditional controls Master Yi",
+    "historical unresolved retained",
+    "reuse existing specialist rules",
+    "branch unchanged before commit"
+  ],
+  "limitations": [
+    "Reference links and original minimal factual summaries only. Search excerpts inspected; no raw source text ingested or redistributed.",
+    "No upstream independence established; not E3/E4 promotion. Positive/negative/counterexample controls are predeclared review hypotheses, not executed champion mechanics.",
+    "PC League pages excluded; 7.3g AAA ARAM modifiers excluded from Ranked.",
+    "No new runtime mapping or scoring. DI-03 narrow synthetic research only."
+  ],
+  "analyticalSlice": {
+    "path": "yi-lab/tests/test_di_access_sensitivity.py",
+    "api": "existing run_scenario and trace_metrics.extract",
+    "scope": "Generic Master Yi modeled Q cycle, target access change before/at/after attack impact; no actual champion duel or empirical inference",
+    "status": "CI_REQUIRED",
+    "units": "milliseconds, modeled HP damage, landed hit count",
+    "predeclared": "At the modeled 1300ms impact, events resolve before explicit input; move out of range at 1299 prevents hit and Q refund, at 1300 or 1301 does not. Compare with no move. Report input/result hashes and exact output. Assumptions: synthetic target, zero movement until specified, default 1.0 attacks/s and 0.3 windup, no R or procs, supplied AD values; not real-game timing."
+  }
+}

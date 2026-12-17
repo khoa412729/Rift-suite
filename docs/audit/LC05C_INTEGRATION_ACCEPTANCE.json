@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "status": "LC05C_SCOPED_ENGINEERING_INTEGRATION_ACCEPTED",
+  "integrationCommit": "87babd32b9afdd499c0fecf46d7de64752bc7696",
+  "testedSourceCommit": "05388bf7ac5f1b74ef6524e7ba7abbbd085e5c93",
+  "artifact": {
+    "path": "strategy/Rift_Strategist_v1c_internal.html",
+    "gitBlob": "e767291d8ef43f8c88bdd1f5ca609fc5bb8fb1b2",
+    "sha256": "b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161",
+    "bytes": 1295835
+  },
+  "manifest": {
+    "path": "strategy/manifest.current.json",
+    "sha256": "de218934216839cddce540543130e6e30f14e122037aaa192a1de1a5bdd9222e",
+    "entriesVerified": 22,
+    "historicalBlobPreserved": "0081d082ef7d564e422daf603a76bb04f8631424"
+  },
+  "postIntegration": {
+    "run": 48098840723,
+    "job": 147592281652,
+    "conclusion": "success",
+    "verified": "Official deterministic build matches tracked HTML byte-for-byte; seven protected hashes and 22 current manifest entries verified. Exact source and test inputs unchanged."
+  },
+  "additionalCompactRerun": {
+    "run": 48098840535,
+    "job": 147592281552,
+    "observedStatus": "completed",
+    "conclusion": "success",
+    "previousExactArtifactRun": 48097184482,
+    "previousExactArtifactResult": "36/36 parity, 65/65 UI checks, 6/6 paired scenarios PASS",
+    "note": "Post-sync rerun adds confidence in pinned baseline workflow routing; do not infer unfinished run result."
+  },
+  "scope": "Engineering acceptance for internal candidate only; not source-rights approval, native mobile device certification, empirical validation or actual product acceptance.",
+  "fullEvidence": "docs/audit/kira/LC05C_REPAIRED_ACCEPTANCE.json",
+  "main": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+  "audit": "c8caf8669f17767886fbebab73cf455aed41e06e",
+  "mainMerged": false,
+  "releaseGatesChanged": false,
+  "rollback": "Revert integration commit by ordinary Git commit; preserve source and all CI evidence; if reverting source separately use historical f3231f7 candidate and main baseline as exact identities.",
+  "next": "LC-06 bounded atomic mechanism mapping pilot, no scoring/knowledge-level changes; LC-07 product acceptance and release-readiness review."
+}

@@ -1,6 +1,7 @@
 import copy
 import json
 import unittest
+from datetime import date, timedelta
 from tools.check_knowledge import ROOT, validate, compare, validate_ledger
 
 class KnowledgeTests(unittest.TestCase):
@@ -50,7 +51,7 @@ class KnowledgeTests(unittest.TestCase):
             validate_ledger(self.ledger, self.registry)
 
     def test_future_retrieval(self):
-        self.record["retrieved_at"] = "2026-12-01"
+        self.record["retrieved_at"] = (date.fromisoformat(self.ledger["as_of"]) + timedelta(days=1)).isoformat()
         with self.assertRaises(ValueError):
             validate_ledger(self.ledger, self.registry)
 

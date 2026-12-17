@@ -59,13 +59,133 @@ def check_audit(k,p,audit,manifest):
     require(all(result[key]==audit[key] for key in result),"structural audit drift")
     return {"original_integrity":"PASS","structural_audit":"PASS","evidence":"inherited","canonical_release":"BLOCKED",**result}
 
+
+# On-demand research access: only metadata and a single numeric value; never export raw R2.
+def _slug(name):
+    import re
+    return re.sub(r"[^a-z0-9]+","-",name.lower()).strip("-")
+
+def inherited_index(k,p):
+    """Index immutable source locations in memory, not a persisted data copy."""
+    index={}
+    def add(entity,blob_index,path):
+        require(entity not in index,"ambiguous normalized R2 identity: "+entity)
+        index[entity]=(blob_index,path)
+    for ci,c in enumerate(k["champions"]):
+        name=c["name"]
+        add("champion:"+_slug(name),0,["champions",ci])
+        require({a["slot"] for a in c["abilities"]}==set("PQWER"),"unexpected ability slots")
+        for ai,a in enumerate(c["abilities"]):
+            add("ability:"+_slug(name)+"-"+a["slot"].lower(),0,["champions",ci,"abilities",ai])
+    for domain,section in (("item","items"),("rune","runes")):
+        for name in p[section]:
+            add(domain+":"+_slug(name),1,[section,name])
+    for section in ("combat","economy1043","mechanisms1044","purchaseAudit1041"):
+        add("r2_section:"+section.lower(),1,[section])
+    return index
+
+def _resolve(obj,path):
+    for key in path:
+        obj=obj[key]
+    return obj
+
+def inherited_query(k,p,manifest,entity,field,*,_index=None):
+    """Exact identity and field lookup; inherited scope never becomes canonical.
+    A numeric scalar or rank series can be read internally; text/compound values
+    expose only their exact source pointer and shape. No fallback to other entities.
+    """
+    idx=inherited_index(k,p) if _index is None else _index
+    result={"entity_id":entity,"field":field,"evidence":"inherited","baseline_patch":manifest["patch"],
+            "scope":"ranked_inherited_unverified","canonical_value":None,"runtime_activation_allowed":False}
+    if entity not in idx:
+        return dict(result,state="unknown_identity")
+    i,path=idx[entity]
+    obj=_resolve((k,p)[i],path)
+    if entity.startswith("champion:") and field.startswith("stats."):
+        name=obj["name"]
+        if name not in p["stats"]:
+            return dict(result,state="unknown_field")
+        i,path,obj=1,["stats",name],p["stats"][name]
+        field=field.split(".",1)[1]
+    elif entity.startswith("ability:"):
+        if field.startswith("scaling.components."):
+            parts=field.split(".")
+            if len(parts) not in (4,5) or not parts[2].isdigit():
+                return dict(result,state="unknown_field")
+            components=obj.get("scaling",{}).get("components",[])
+            n=int(parts[2])
+            if n>=len(components):
+                return dict(result,state="unknown_field")
+            component=components[n]
+            result.update(component_patch=component.get("patch"),component_status=component.get("status"),
+                          component_kind=component.get("kind"))
+            path=path+["scaling","components",n]
+            obj=component
+            if len(parts)==4 and parts[3] in ("base","condition","status","kind","patch"):
+                field=parts[3]
+            elif len(parts)==5 and parts[3]=="terms":
+                path=path+["terms"]
+                obj=component.get("terms",{})
+                field=parts[4]
+            else:
+                return dict(result,state="unknown_field")
+        elif field not in ("cooldown","cost","range","cc","duration","scaling","execution","status"):
+            return dict(result,state="unknown_field")
+    elif entity.startswith("item:"):
+        if field.startswith("stats.") and field.count(".")==1:
+            path=path+["stats"]
+            obj=obj.get("stats",{})
+            field=field.split(".",1)[1]
+        elif field not in ("gold","stats","effect","recipe","category","status"):
+            return dict(result,state="unknown_field")
+    elif entity.startswith("rune:"):
+        if field!="reference":
+            return dict(result,state="unknown_field")
+        obj={"reference":obj}
+    elif entity.startswith("r2_section:") and field in ("sources","assumptions"):
+        return dict(result,state="unknown_field")
+    if not isinstance(obj,dict) or field not in obj:
+        return dict(result,state="unknown_field")
+    raw=obj[field]
+    pointer=path if entity.startswith("rune:") else path+[field]
+    status=None
+    if isinstance(raw,dict) and "value" in raw and "status" in raw:
+        status=raw["status"]
+        raw=raw["value"]
+        pointer=pointer+["value"]
+    known=raw is not None and status!="unknown" and raw!=[] and raw!={}
+    if entity.startswith("item:") and raw == "":
+        known=False
+    if isinstance(raw,dict) and raw.get("status")=="unknown":
+        known=False
+    def numeric(v):
+        return type(v) in (int,float)
+    scalar=raw if known and (numeric(raw) or isinstance(raw,list) and raw and all(numeric(x) for x in raw)) else None
+    return dict(result,state="inherited_reference" if known else "unknown_value",
+                source_blob=manifest["files"][i]["blob"],source_path=manifest["files"][i]["path"],locator=pointer,
+                inherited_status=status,value_shape=shape(raw),numeric_value=scalar)
+
+def inherited_summary(k,p,manifest):
+    from collections import Counter
+    index=inherited_index(k,p)
+    return {"entities_by_domain":dict(Counter(x.split(":")[0] for x in index)),
+            "baseline_blobs":[f["blob"] for f in manifest["files"]],"evidence":"inherited",
+            "release":"BLOCKED","canonical_values":0,"raw_copy":False}
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("source_root",type=Path,help="existing authorized Rift-Laboratory checkout")
+    parser.add_argument("--entity")
+    parser.add_argument("--field")
+    parser.add_argument("--inherited-summary",action="store_true")
     args=parser.parse_args()
+    if bool(args.entity)!=bool(args.field) or (args.inherited_summary and args.entity):
+        parser.error("use --entity with --field, or --inherited-summary")
     manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
     audit=json.loads((ROOT/"baseline/r2_structural_audit.json").read_text(encoding="utf-8"))
     k,p=read_originals(args.source_root,manifest)
-    print(json.dumps(check_audit(k,p,audit,manifest),sort_keys=True))
+    check_audit(k,p,audit,manifest)
+    result=inherited_query(k,p,manifest,args.entity,args.field) if args.entity else inherited_summary(k,p,manifest) if args.inherited_summary else check_audit(k,p,audit,manifest)
+    print(json.dumps(result,sort_keys=True))
 if __name__=="__main__":
     main()

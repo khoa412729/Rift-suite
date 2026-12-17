@@ -8,6 +8,7 @@ import json
 import math
 import re
 from pathlib import Path
+from .serialization import canonical
 
 ROOT=Path(__file__).resolve().parents[1]
 HEX=re.compile(r"[0-9a-f]{64}")
@@ -17,6 +18,11 @@ def require(condition,message):
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+def group_key(row):
+    """Exact condition identity shared by intake and review."""
+    return (row["measurement"],row["setup"],row["client_build"],
+            canonical(row["conditions"], ensure_ascii=True))
 
 def validate(bundle,protocol,root):
     require(isinstance(bundle,dict) and bundle.get("schema")==1,"bundle schema")
@@ -57,7 +63,7 @@ def validate(bundle,protocol,root):
         require(actual==digest,"attachment digest mismatch")
         require(digest not in digests,"attachment reused; independent repetitions require distinct recordings")
         digests.add(digest)
-        key=(metric,row["setup"],row["client_build"],json.dumps(row["conditions"],sort_keys=True,allow_nan=False))
+        key=group_key(row)
         group=groups.setdefault(key,set())
         require(row["repetition"] not in group,"duplicate repetition")
         group.add(row["repetition"])

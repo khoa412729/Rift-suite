@@ -4,7 +4,7 @@ from dataclasses import replace
 from fractions import Fraction
 from functools import wraps
 from math import ceil
-from .combat import Combat, checkpoint, restore
+from .combat import BUFF_KINDS, Combat, checkpoint, restore
 from .mechanics import nonnegative, UnsupportedMechanic
 
 # Scenario policies; forced motion and cast-specific exceptions are not simulated.
@@ -13,6 +13,18 @@ CAST_DISABLED=frozenset(("hard","stun","airborne","polymorph","silence"))
 CHANNEL_INTERRUPTS=CAST_DISABLED
 CONTROL_KINDS=ATTACK_DISABLED|CAST_DISABLED|frozenset(("root","blind","attack_speed_slow","movement_slow"))
 TENACITY_ELIGIBLE=CONTROL_KINDS-frozenset(("hard","airborne"))
+
+def _validate_schedule(interval,ticks,message):
+    if type(interval) is not int or interval<=0 or type(ticks) is not int or not 1<=ticks<=1000:
+        raise ValueError(message)
+
+
+def _consume_tick(schedules,name,due,interval,left,*payload):
+    if left==1:
+        del schedules[name]
+    else:
+        schedules[name]=(due+interval,interval,left-1,*payload)
+
 
 def transaction(method):
     @wraps(method)
@@ -128,7 +140,7 @@ class TimedCombat:
         c._alive()
         if not c.policy.extended_yi:
             raise UnsupportedMechanic("zone requires extended profile")
-        if not isinstance(name,str) or not name or name in self._zones or kind not in ("ad","ap","attack_speed","movement_speed","damage_amp","attack_range","tenacity") or type(duration) is not int or duration<=0:
+        if not isinstance(name,str) or not name or name in self._zones or kind not in BUFF_KINDS or type(duration) is not int or duration<=0:
             raise ValueError("zone configuration")
         nonnegative(amount,"zone buff amount")
         if kind=="tenacity" and amount>1:
@@ -159,8 +171,7 @@ class TimedCombat:
         if c.self_target is None or not isinstance(name,str) or not name or name in self._heals:
             raise ValueError("periodic heal recipient or identity")
         nonnegative(amount,"periodic heal amount")
-        if type(interval) is not int or interval<=0 or type(ticks) is not int or not 1<=ticks<=1000:
-            raise ValueError("periodic heal interval or tick count")
+        _validate_schedule(interval,ticks,"periodic heal interval or tick count")
         self._heals[name]=(c.yi.now+interval,interval,ticks,amount)
         c.trace.append({"time_ms":c.yi.now,"kind":"periodic_heal_start","name":name,"interval":interval,"ticks":ticks,"status":"scenario_model"})
 
@@ -175,27 +186,29 @@ class TimedCombat:
             if c.self_target is None: raise ValueError("Yi health state required")
         else:
             c._target(target)
-        if type(interval) is not int or interval<=0 or type(ticks) is not int or not 1<=ticks<=1000:
-            raise ValueError("periodic damage interval or ticks")
+        _validate_schedule(interval,ticks,"periodic damage interval or ticks")
         self._dots[name]=(c.yi.now+interval,interval,ticks,target,packet)
         c.trace.append({"time_ms":c.yi.now,"kind":"periodic_damage_start","name":name,"target":target,"ticks":ticks,"interval":interval,"status":"scenario_model"})
 
-    def _cancel_defeated_dots(self,end):
+    def _dot_recipient_defeated(self,target):
         c=self._c
+        recipient=c.self_target if target is None else c.targets[target]
+        return recipient.hp<=0 or (c.self_target is not None and c.self_target.hp<=0)
+
+    def _cancel_dot(self,name,end):
+        del self._dots[name]
+        self._c.trace.append({"time_ms":end,"kind":"periodic_damage_cancel","name":name,"reason":"defeated","status":"scenario_model"})
+
+    def _cancel_defeated_dots(self,end):
         for name,entry in sorted(self._dots.items()):
-            target=entry[3]
-            recipient=c.self_target if target is None else c.targets[target]
-            if recipient.hp<=0 or (c.self_target is not None and c.self_target.hp<=0):
-                del self._dots[name]
-                c.trace.append({"time_ms":end,"kind":"periodic_damage_cancel","name":name,"reason":"defeated","status":"scenario_model"})
+            if self._dot_recipient_defeated(entry[3]):
+                self._cancel_dot(name,end)
 
     def _resolve_periodic_damage(self,end):
         c=self._c
         for name,(due,interval,left,target,packet) in sorted(self._dots.items()):
-            recipient=c.self_target if target is None else c.targets[target]
-            if recipient.hp<=0 or (c.self_target is not None and c.self_target.hp<=0 and target is not None):
-                del self._dots[name]
-                c.trace.append({"time_ms":end,"kind":"periodic_damage_cancel","name":name,"reason":"defeated","status":"scenario_model"})
+            if self._dot_recipient_defeated(target):
+                self._cancel_dot(name,end)
                 continue
             if due!=end: continue
             if target is None:
@@ -203,10 +216,7 @@ class TimedCombat:
                 c.incoming(packet,origin="periodic",targeting="persistent",hit_kind="ability")
             else:
                 c.periodic_hit(target,packet,name)
-            if left==1:
-                del self._dots[name]
-            else:
-                self._dots[name]=(due+interval,interval,left-1,target,packet)
+            _consume_tick(self._dots,name,due,interval,left,target,packet)
             if c.self_target is not None and c.self_target.hp<=0:
                 self._cancel("defeated")
         self._cancel_defeated_dots(end)
@@ -220,10 +230,7 @@ class TimedCombat:
                 continue
             if due!=end: continue
             c.ally_heal(amount,source="ally_periodic:"+name)
-            if left==1:
-                del self._heals[name]
-            else:
-                self._heals[name]=(due+interval,interval,left-1,amount)
+            _consume_tick(self._heals,name,due,interval,left,amount)
 
     @transaction
     def cleanse(self,kinds):

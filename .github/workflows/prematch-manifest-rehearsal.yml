@@ -1,0 +1,57 @@
+name: LC-05C current manifest rehearsal
+on:
+  push:
+    branches: [dev/prematch-lc05b-compact]
+    paths: ['.github/workflows/prematch-manifest-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  manifest:
+    if: github.ref == 'refs/heads/dev/prematch-lc05b-compact'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source identity and build official output
+        run: |
+          set -euo pipefail
+          git diff --exit-code 05388bf7ac5f1b74ef6524e7ba7abbbd085e5c93 -- strategy/
+          python strategy/scripts/verify_foundation.py
+          test "$(git rev-parse HEAD:strategy/manifest.json)" = 0081d082ef7d564e422daf603a76bb04f8631424
+          mkdir -p "$RUNNER_TEMP/lc05c-manifest"
+          python strategy/v1c/build.py "$RUNNER_TEMP/lc05c-manifest/Rift_Strategist_v1c_internal.html"
+          echo 'b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161  '"$RUNNER_TEMP/lc05c-manifest/Rift_Strategist_v1c_internal.html" | sha256sum -c -
+      - name: Create current artifact and build-input manifest in scratch
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          root=Path('strategy')
+          out=Path(os.environ['RUNNER_TEMP'])/'lc05c-manifest'
+          paths=sorted([str(p.relative_to(root)) for p in (root/'v1c/src').iterdir() if p.is_file()]+['v1c/research/'+n for n in ('ontology.json','claims.json','interaction_rules.json')]+['v1c/'+n for n in ('build.py','layout.json','validate_research.py','mechanism_engine.py','product_boundary.py','product_scope.json')]+['scripts/verify_foundation.py'])
+          files={}
+          for n in paths+['Rift_Strategist_v1c_internal.html']:
+              p=(out/n) if n=='Rift_Strategist_v1c_internal.html' else (root/n)
+              b=p.read_bytes()
+              sha=hashlib.sha256(b).hexdigest()
+              gitblob=subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
+              files[n]={'bytes':len(b),'sha256':sha,'gitBlob':gitblob}
+          assert files['Rift_Strategist_v1c_internal.html']=={'bytes':1295835,'sha256':'b64c30a435af20f850189abbe3970085cd6d69ba7c76ad5c9e8fe40849612161','gitBlob':'e767291d8ef43f8c88bdd1f5ca609fc5bb8fb1b2'}
+          m={'schema':1,'status':'INTERNAL_CHECKPOINT_NOT_RELEASE','scope':'Current standalone artifact and exact runtime build/validation inputs, not historical import inventory, release acceptance or source rights certification.','sourceCommit':'05388bf7ac5f1b74ef6524e7ba7abbbd085e5c93','artifact':'Rift_Strategist_v1c_internal.html','buildCommand':'python v1c/build.py Rift_Strategist_v1c_internal.html','historicalManifest':{'path':'manifest.json','gitBlob':'0081d082ef7d564e422daf603a76bb04f8631424','policy':'immutable import snapshot; see docs/REPOSITORY_MIGRATION.md'},'files':files}
+          body=json.dumps(m,ensure_ascii=False,indent=2)+'\n'
+          (out/'manifest.current.json').write_text(body,encoding='utf-8')
+          print('LC05C_MANIFEST='+json.dumps(m,ensure_ascii=False,separators=(',',':')))
+          print('LC05C_MANIFEST_SHA256='+hashlib.sha256(body.encode()).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lc05c-manifest-${{ github.sha }}
+          path: ${{ runner.temp }}/lc05c-manifest/
+          if-no-files-found: warn

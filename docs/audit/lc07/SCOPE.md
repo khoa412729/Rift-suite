@@ -1,0 +1,3 @@
+# LC-07 readiness scope
+Baseline 531686181f5877e5e7b0ee89877054d662c14482; product baseline LC05C 1f0072dcad62a8fb1f8d6892aaa13c12cd2cca20.
+Audit only: reconcile existing exact artifact evidence, review every pilot atom and role against recorded claims, verify unchanged product tree and gate ledger, rerun feasible deterministic checks. Preserve original fixtures and gate statuses. No release or runtime admission. Human timing, actual target devices, rights and empirical evidence remain external blockers. Rollback ordinary revert of LC07 commits only; no force push or merge. Acceptance is a readiness assessment, not product acceptance.

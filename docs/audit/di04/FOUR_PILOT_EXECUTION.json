@@ -1,0 +1,2319 @@
+{
+  "schema": 1,
+  "status": "FOUR_PILOT_CONDITIONAL_SHADOW_QA_PASS_NOT_RANK_ACCEPTANCE",
+  "baseline": "7b3ee0fc0ed51beed98327b04cc3dec121a718cc",
+  "testedCommit": "8f6f2f60c281e8b35ba21bb0a899c75310ae7245",
+  "testedTree": "42d48fadc44e30b3edf2f7a165c2d48ac738ae1d",
+  "mergeCommit": "16d81922ef0d97452799c19e2e970cc08ee33647",
+  "mergeTreeIdentical": true,
+  "priorCandidate": {
+    "commit": "10ec2dcc20736ceb55ed3d3bcd7d84598f93bdf7",
+    "strategyRun": 48202261547,
+    "labRun": 48202261560,
+    "yiRun": 48202261680,
+    "matchedCases": 42,
+    "truthControls": 896,
+    "allConclusions": "success"
+  },
+  "strategy": {
+    "run": 48202729474,
+    "job": 147958885677,
+    "conclusion": "success",
+    "steps": 43,
+    "shadow": {
+      "clientVerified": false,
+      "draftContexts": 8,
+      "matchedCases": 46,
+      "rankEffect": "none",
+      "rows": [
+        {
+          "atoms": [
+            "galio-w-shield",
+            "galio-w-reduction",
+            "galio-r-shield"
+          ],
+          "baseline": {
+            "archetype": "tank",
+            "fight": "Primary engage: tạo không gian, mở khi có tầm nhìn và đồng đội trong tầm follow-up; counter-engage nếu cần.",
+            "mission": "Primary engage: tạo không gian, mở khi có tầm nhìn và đồng đội trong tầm follow-up; counter-engage nếu cần.",
+            "order": [
+              "Rod of Ages",
+              "Plated Steelcaps",
+              "Infinity Orb",
+              "Sunfire Aegis",
+              "Unending Despair",
+              "Amaranth's Twinguard"
+            ],
+            "own": "Galio",
+            "picks": {
+              "B3": {
+                "n": "Galio",
+                "r": 2
+              },
+              "R1": {
+                "n": "Gwen",
+                "r": 0
+              },
+              "R2": {
+                "n": "Evelynn",
+                "r": 1
+              }
+            },
+            "specialist": [
+              {
+                "claimIds": [
+                  "review-73g-galio-field-durability",
+                  "review-73g-depth-gwen-thousand-heal",
+                  "review-73g-depth-evelynn-caress"
+                ],
+                "evidenceLevel": "E2",
+                "id": "1c-context-specialist-magic",
+                "inputLevel": "E3",
+                "names": [
+                  "Gwen",
+                  "Evelynn"
+                ],
+                "progress": "unknown",
+                "rankEffect": "none",
+                "selection": "conditional",
+                "side": "enemy",
+                "sourceUrls": [
+                  "https://www.wildriftfire.com/guide/galio",
+                  "https://www.wildriftfire.com/guide/gwen",
+                  "https://www.wildriftfire.com/guide/evelynn"
+                ],
+                "text": "Galio có công cụ phòng thủ phép phù hợp với nguồn sát thương đã biết từ Gwen, Evelynn. Đây là lợi thế cơ chế có điều kiện; không coi toàn bộ sát thương của họ là phép, không bỏ qua sát thương chuẩn, kháng phép bị giảm hoặc thời điểm W/R.",
+                "type": "specialist"
+              }
+            ],
+            "threats": [
+              {
+                "cd": "17/16/15/14s",
+                "n": "Gwen",
+                "name": "Hallowed Mist",
+                "slot": "W",
+                "specific": true,
+                "tags": [
+                  "counter"
+                ],
+                "tip": "Không phí kỹ năng từ ngoài vùng sương.",
+                "v": 8
+              },
+              {
+                "cd": "90/75/60s",
+                "n": "Evelynn",
+                "name": "LAST CARESS",
+                "slot": "R",
+                "specific": true,
+                "tags": [
+                  "dive"
+                ],
+                "tip": "Đi cùng đồng đội, giữ tầm nhìn phát hiện; lùi khi thấp máu.",
+                "v": 2
+              }
+            ]
+          },
+          "cases": [
+            {
+              "candidate": [
+                {
+                  "advice": "Có thể tính khiên W tự thân vào phần sát thương phép đủ điều kiện.",
+                  "id": "self_magic_shield",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không tính giảm sát thương khi gồng W cho gói này.",
+                  "id": "charge_reduction",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính khiên phép R cho mục tiêu/gói này.",
+                  "id": "ally_r_shield",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleReduction": true,
+                "packet": "magic",
+                "rShield": false,
+                "recipient": "self",
+                "wCharging": false,
+                "wShield": true
+              },
+              "id": "self_magic"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính khiên W tự thân cho gói sát thương/mục tiêu này.",
+                  "id": "self_magic_shield",
+                  "status": "no"
+                },
+                {
+                  "advice": "Xét giảm sát thương khi đang gồng W; tách tỷ lệ vật lý và phép.",
+                  "id": "charge_reduction",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không tính khiên phép R cho mục tiêu/gói này.",
+                  "id": "ally_r_shield",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleReduction": true,
+                "packet": "physical",
+                "rShield": false,
+                "recipient": "self",
+                "wCharging": true,
+                "wShield": true
+              },
+              "id": "self_physical_charge"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính khiên W tự thân cho gói sát thương/mục tiêu này.",
+                  "id": "self_magic_shield",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính giảm sát thương khi gồng W cho gói này.",
+                  "id": "charge_reduction",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính khiên phép R cho mục tiêu/gói này.",
+                  "id": "ally_r_shield",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleReduction": false,
+                "packet": "true",
+                "rShield": false,
+                "recipient": "self",
+                "wCharging": true,
+                "wShield": true
+              },
+              "id": "self_true"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính khiên W tự thân cho gói sát thương/mục tiêu này.",
+                  "id": "self_magic_shield",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính giảm sát thương khi gồng W cho gói này.",
+                  "id": "charge_reduction",
+                  "status": "no"
+                },
+                {
+                  "advice": "Xét khiên phép R trên đồng minh đủ điều kiện, không gộp với W tự thân.",
+                  "id": "ally_r_shield",
+                  "status": "yes"
+                }
+              ],
+              "facts": {
+                "eligibleReduction": true,
+                "packet": "magic",
+                "rShield": true,
+                "recipient": "ally",
+                "wCharging": false,
+                "wShield": true
+              },
+              "id": "ally_magic"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Kiểm tra loại sát thương, mục tiêu và khiên W; không tính chắc chắn.",
+                  "id": "self_magic_shield",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra trạng thái gồng, CC và loại sát thương trước khi dựa vào W.",
+                  "id": "charge_reduction",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra đồng minh có thực sự nhận khiên R đúng thời điểm.",
+                  "id": "ally_r_shield",
+                  "status": "unknown"
+                }
+              ],
+              "facts": {},
+              "id": "unknown"
+            }
+          ],
+          "champion": "Galio",
+          "runtimeUnchanged": true,
+          "side": "B",
+          "source": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-6-2b/"
+        },
+        {
+          "atoms": [
+            "galio-w-shield",
+            "galio-w-reduction",
+            "galio-r-shield"
+          ],
+          "baseline": {
+            "archetype": "tank",
+            "fight": "Primary engage: tạo không gian, mở khi có tầm nhìn và đồng đội trong tầm follow-up; counter-engage nếu cần.",
+            "mission": "Primary engage: tạo không gian, mở khi có tầm nhìn và đồng đội trong tầm follow-up; counter-engage nếu cần.",
+            "order": [
+              "Rod of Ages",
+              "Plated Steelcaps",
+              "Infinity Orb",
+              "Sunfire Aegis",
+              "Unending Despair",
+              "Amaranth's Twinguard"
+            ],
+            "own": "Galio",
+            "picks": {
+              "B1": {
+                "n": "Gwen",
+                "r": 0
+              },
+              "B2": {
+                "n": "Evelynn",
+                "r": 1
+              },
+              "R3": {
+                "n": "Galio",
+                "r": 2
+              }
+            },
+            "specialist": [
+              {
+                "claimIds": [
+                  "review-73g-galio-field-durability",
+                  "review-73g-depth-gwen-thousand-heal",
+                  "review-73g-depth-evelynn-caress"
+                ],
+                "evidenceLevel": "E2",
+                "id": "1c-context-specialist-magic",
+                "inputLevel": "E3",
+                "names": [
+                  "Gwen",
+                  "Evelynn"
+                ],
+                "progress": "unknown",
+                "rankEffect": "none",
+                "selection": "conditional",
+                "side": "enemy",
+                "sourceUrls": [
+                  "https://www.wildriftfire.com/guide/galio",
+                  "https://www.wildriftfire.com/guide/gwen",
+                  "https://www.wildriftfire.com/guide/evelynn"
+                ],
+                "text": "Galio có công cụ phòng thủ phép phù hợp với nguồn sát thương đã biết từ Gwen, Evelynn. Đây là lợi thế cơ chế có điều kiện; không coi toàn bộ sát thương của họ là phép, không bỏ qua sát thương chuẩn, kháng phép bị giảm hoặc thời điểm W/R.",
+                "type": "specialist"
+              }
+            ],
+            "threats": [
+              {
+                "cd": "17/16/15/14s",
+                "n": "Gwen",
+                "name": "Hallowed Mist",
+                "slot": "W",
+                "specific": true,
+                "tags": [
+                  "counter"
+                ],
+                "tip": "Không phí kỹ năng từ ngoài vùng sương.",
+                "v": 8
+              },
+              {
+                "cd": "90/75/60s",
+                "n": "Evelynn",
+                "name": "LAST CARESS",
+                "slot": "R",
+                "specific": true,
+                "tags": [
+                  "dive"
+                ],
+                "tip": "Đi cùng đồng đội, giữ tầm nhìn phát hiện; lùi khi thấp máu.",
+                "v": 2
+              }
+            ]
+          },
+          "cases": [
+            {
+              "candidate": [
+                {
+                  "advice": "Có thể tính khiên W tự thân vào phần sát thương phép đủ điều kiện.",
+                  "id": "self_magic_shield",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không tính giảm sát thương khi gồng W cho gói này.",
+                  "id": "charge_reduction",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính khiên phép R cho mục tiêu/gói này.",
+                  "id": "ally_r_shield",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleReduction": true,
+                "packet": "magic",
+                "rShield": false,
+                "recipient": "self",
+                "wCharging": false,
+                "wShield": true
+              },
+              "id": "self_magic"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính khiên W tự thân cho gói sát thương/mục tiêu này.",
+                  "id": "self_magic_shield",
+                  "status": "no"
+                },
+                {
+                  "advice": "Xét giảm sát thương khi đang gồng W; tách tỷ lệ vật lý và phép.",
+                  "id": "charge_reduction",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không tính khiên phép R cho mục tiêu/gói này.",
+                  "id": "ally_r_shield",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleReduction": true,
+                "packet": "physical",
+                "rShield": false,
+                "recipient": "self",
+                "wCharging": true,
+                "wShield": true
+              },
+              "id": "self_physical_charge"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính khiên W tự thân cho gói sát thương/mục tiêu này.",
+                  "id": "self_magic_shield",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính giảm sát thương khi gồng W cho gói này.",
+                  "id": "charge_reduction",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính khiên phép R cho mục tiêu/gói này.",
+                  "id": "ally_r_shield",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleReduction": false,
+                "packet": "true",
+                "rShield": false,
+                "recipient": "self",
+                "wCharging": true,
+                "wShield": true
+              },
+              "id": "self_true"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính khiên W tự thân cho gói sát thương/mục tiêu này.",
+                  "id": "self_magic_shield",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính giảm sát thương khi gồng W cho gói này.",
+                  "id": "charge_reduction",
+                  "status": "no"
+                },
+                {
+                  "advice": "Xét khiên phép R trên đồng minh đủ điều kiện, không gộp với W tự thân.",
+                  "id": "ally_r_shield",
+                  "status": "yes"
+                }
+              ],
+              "facts": {
+                "eligibleReduction": true,
+                "packet": "magic",
+                "rShield": true,
+                "recipient": "ally",
+                "wCharging": false,
+                "wShield": true
+              },
+              "id": "ally_magic"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Kiểm tra loại sát thương, mục tiêu và khiên W; không tính chắc chắn.",
+                  "id": "self_magic_shield",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra trạng thái gồng, CC và loại sát thương trước khi dựa vào W.",
+                  "id": "charge_reduction",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra đồng minh có thực sự nhận khiên R đúng thời điểm.",
+                  "id": "ally_r_shield",
+                  "status": "unknown"
+                }
+              ],
+              "facts": {},
+              "id": "unknown"
+            }
+          ],
+          "champion": "Galio",
+          "runtimeUnchanged": true,
+          "side": "R",
+          "source": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-6-2b/"
+        },
+        {
+          "atoms": [
+            "braum-w-leap",
+            "braum-w-defense",
+            "braum-r-airborne",
+            "braum-r-slow"
+          ],
+          "baseline": {
+            "archetype": "tanksp",
+            "fight": "Defensive frontline: đứng giữa threat và carry, giữ công cụ phản ứng và counter-engage. Ưu tiên bảo vệ Jinx. Chỉ tiến khi đồng đội theo kịp.",
+            "mission": "Defensive frontline: đứng giữa threat và carry, giữ công cụ phản ứng và counter-engage.",
+            "order": [
+              "Bulwark of the Mountain",
+              "Knight's Vow",
+              "Plated Steelcaps",
+              "Locket of the Iron Solari",
+              "Radiant Virtue",
+              "Dawnshroud"
+            ],
+            "own": "Braum",
+            "picks": {
+              "B4": {
+                "n": "Jinx",
+                "r": 3
+              },
+              "B5": {
+                "n": "Braum",
+                "r": 4
+              },
+              "R1": {
+                "n": "Camille",
+                "r": 0
+              },
+              "R2": {
+                "n": "Nocturne",
+                "r": 1
+              },
+              "R4": {
+                "n": "Ashe",
+                "r": 3
+              }
+            },
+            "specialist": [
+              {
+                "claimIds": [
+                  "review-73g-braum-field-crowdcontrol",
+                  "review-73g-camille-field-crowdcontrol",
+                  "review-73g-nocturne-access"
+                ],
+                "evidenceLevel": "E2",
+                "id": "1c-context-specialist-peel",
+                "inputLevel": "E3",
+                "names": [
+                  "Camille",
+                  "Nocturne"
+                ],
+                "progress": "unknown",
+                "rankEffect": "none",
+                "selection": "conditional",
+                "side": "enemy",
+                "sourceUrls": [
+                  "https://www.wildriftfire.com/guide/braum",
+                  "https://www.wildriftfire.com/guide/camille",
+                  "https://www.wildriftfire.com/guide/nocturne"
+                ],
+                "text": "Braum có thể giữ vị trí cạnh carry và dành W/R để phản mở trước Camille, Nocturne. Kiểm tra điểm vào và trạng thái khống chế thực tế; không mặc định E chặn dive, R ngắt mọi dash hay carry đã an toàn.",
+                "type": "specialist"
+              }
+            ],
+            "threats": [
+              {
+                "cd": "80/70/60s",
+                "n": "Ashe",
+                "name": "Enchanted Crystal Arrow",
+                "slot": "R",
+                "specific": true,
+                "tags": [
+                  "lockdown",
+                  "poke"
+                ],
+                "tip": "Né đường R; tránh chase dài qua slow.",
+                "v": 8
+              },
+              {
+                "cd": "90/80/70s",
+                "n": "Camille",
+                "name": "The Hextech Ultimatum",
+                "slot": "R",
+                "specific": true,
+                "tags": [
+                  "dive"
+                ],
+                "tip": "Không cô lập khi Camille có thể khóa mục tiêu.",
+                "v": 2
+              },
+              {
+                "cd": "120/100/80s",
+                "n": "Nocturne",
+                "name": "Paranoia",
+                "slot": "R",
+                "specific": true,
+                "tags": [
+                  "dive"
+                ],
+                "tip": "Không đứng lẻ khi R còn.",
+                "v": 2
+              }
+            ]
+          },
+          "cases": [
+            {
+              "candidate": [
+                {
+                  "advice": "Cân nhắc đứng chắn projectile đủ điều kiện; không suy ra mọi hiệu ứng phụ bị chặn.",
+                  "id": "interception",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Xét phần giáp/kháng phép thực sự còn hiệu lực trên đồng minh sau khi đáp.",
+                  "id": "w_ally_defense",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+                  "id": "r_interrupt",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính phần khống chế sau đáp trong tình huống này.",
+                  "id": "r_post_arrival",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "arrived": true,
+                "eActive": true,
+                "eligibleHit": false,
+                "eligibleProjectile": true,
+                "enemyArrived": false,
+                "interruptible": true,
+                "intersectsFacingShield": true,
+                "postArrivalControlEligible": false,
+                "rCastEligible": true,
+                "validAlly": true,
+                "wDefenseActive": true
+              },
+              "id": "projectile"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+                  "id": "interception",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính buff W nếu chưa đáp, mục tiêu không hợp lệ hoặc buff đã hết.",
+                  "id": "w_ally_defense",
+                  "status": "no"
+                },
+                {
+                  "advice": "Cân nhắc ngắt lần tiếp cận nếu R trúng đúng cửa sổ có thể ngắt.",
+                  "id": "r_interrupt",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không tính phần khống chế sau đáp trong tình huống này.",
+                  "id": "r_post_arrival",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "arrived": false,
+                "eActive": true,
+                "eligibleHit": true,
+                "eligibleProjectile": true,
+                "enemyArrived": false,
+                "interruptible": true,
+                "intersectsFacingShield": false,
+                "postArrivalControlEligible": false,
+                "rCastEligible": true,
+                "validAlly": true,
+                "wDefenseActive": false
+              },
+              "id": "wrong_direction"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+                  "id": "interception",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính buff W nếu chưa đáp, mục tiêu không hợp lệ hoặc buff đã hết.",
+                  "id": "w_ally_defense",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+                  "id": "r_interrupt",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính phần khống chế sau đáp trong tình huống này.",
+                  "id": "r_post_arrival",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "arrived": false,
+                "eActive": true,
+                "eligibleHit": true,
+                "eligibleProjectile": false,
+                "enemyArrived": false,
+                "interruptible": false,
+                "intersectsFacingShield": true,
+                "postArrivalControlEligible": false,
+                "rCastEligible": true,
+                "validAlly": true,
+                "wDefenseActive": false
+              },
+              "id": "nonprojectile_uninterruptible"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+                  "id": "interception",
+                  "status": "no"
+                },
+                {
+                  "advice": "Xét phần giáp/kháng phép thực sự còn hiệu lực trên đồng minh sau khi đáp.",
+                  "id": "w_ally_defense",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+                  "id": "r_interrupt",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính phần khống chế sau đáp trong tình huống này.",
+                  "id": "r_post_arrival",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "arrived": true,
+                "eActive": false,
+                "eligibleProjectile": true,
+                "enemyArrived": false,
+                "intersectsFacingShield": true,
+                "postArrivalControlEligible": false,
+                "rCastEligible": false,
+                "validAlly": true,
+                "wDefenseActive": true
+              },
+              "id": "e_expired"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Kiểm tra projectile, hướng khiên, vị trí và E còn hiệu lực; không mặc định chặn dive.",
+                  "id": "interception",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra đồng minh đã nhận buff W và buff còn hiệu lực hay không.",
+                  "id": "w_ally_defense",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra R trúng đúng cửa sổ và lần tiếp cận có thể bị ngắt.",
+                  "id": "r_interrupt",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra đối thủ đã đáp và có thể chịu khống chế; không suy ra từ danh tính.",
+                  "id": "r_post_arrival",
+                  "status": "unknown"
+                }
+              ],
+              "facts": {},
+              "id": "unknown"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+                  "id": "interception",
+                  "status": "no"
+                },
+                {
+                  "advice": "Xét phần giáp/kháng phép thực sự còn hiệu lực trên đồng minh sau khi đáp.",
+                  "id": "w_ally_defense",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+                  "id": "r_interrupt",
+                  "status": "no"
+                },
+                {
+                  "advice": "Xét R để khống chế sau khi đối thủ đáp, nếu mục tiêu đủ điều kiện.",
+                  "id": "r_post_arrival",
+                  "status": "yes"
+                }
+              ],
+              "facts": {
+                "arrived": true,
+                "eActive": true,
+                "eligibleHit": true,
+                "eligibleProjectile": false,
+                "enemyArrived": true,
+                "interruptible": false,
+                "intersectsFacingShield": false,
+                "postArrivalControlEligible": true,
+                "rCastEligible": true,
+                "validAlly": true,
+                "wDefenseActive": true
+              },
+              "id": "after_uninterruptible_arrival"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+                  "id": "interception",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính buff W nếu chưa đáp, mục tiêu không hợp lệ hoặc buff đã hết.",
+                  "id": "w_ally_defense",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+                  "id": "r_interrupt",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính phần khống chế sau đáp trong tình huống này.",
+                  "id": "r_post_arrival",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "arrived": true,
+                "eActive": false,
+                "enemyArrived": true,
+                "postArrivalControlEligible": true,
+                "rCastEligible": false,
+                "validAlly": true,
+                "wDefenseActive": false
+              },
+              "id": "w_buff_expired"
+            }
+          ],
+          "champion": "Braum",
+          "runtimeUnchanged": true,
+          "side": "B",
+          "source": "https://www.wildriftfire.com/guide/braum"
+        },
+        {
+          "atoms": [
+            "braum-w-leap",
+            "braum-w-defense",
+            "braum-r-airborne",
+            "braum-r-slow"
+          ],
+          "baseline": {
+            "archetype": "tanksp",
+            "fight": "Defensive frontline: đứng giữa threat và carry, giữ công cụ phản ứng và counter-engage. Ưu tiên bảo vệ Jinx. Chỉ tiến khi đồng đội theo kịp.",
+            "mission": "Defensive frontline: đứng giữa threat và carry, giữ công cụ phản ứng và counter-engage.",
+            "order": [
+              "Bulwark of the Mountain",
+              "Knight's Vow",
+              "Plated Steelcaps",
+              "Locket of the Iron Solari",
+              "Radiant Virtue",
+              "Dawnshroud"
+            ],
+            "own": "Braum",
+            "picks": {
+              "B1": {
+                "n": "Camille",
+                "r": 0
+              },
+              "B2": {
+                "n": "Nocturne",
+                "r": 1
+              },
+              "B4": {
+                "n": "Ashe",
+                "r": 3
+              },
+              "R4": {
+                "n": "Jinx",
+                "r": 3
+              },
+              "R5": {
+                "n": "Braum",
+                "r": 4
+              }
+            },
+            "specialist": [
+              {
+                "claimIds": [
+                  "review-73g-braum-field-crowdcontrol",
+                  "review-73g-camille-field-crowdcontrol",
+                  "review-73g-nocturne-access"
+                ],
+                "evidenceLevel": "E2",
+                "id": "1c-context-specialist-peel",
+                "inputLevel": "E3",
+                "names": [
+                  "Camille",
+                  "Nocturne"
+                ],
+                "progress": "unknown",
+                "rankEffect": "none",
+                "selection": "conditional",
+                "side": "enemy",
+                "sourceUrls": [
+                  "https://www.wildriftfire.com/guide/braum",
+                  "https://www.wildriftfire.com/guide/camille",
+                  "https://www.wildriftfire.com/guide/nocturne"
+                ],
+                "text": "Braum có thể giữ vị trí cạnh carry và dành W/R để phản mở trước Camille, Nocturne. Kiểm tra điểm vào và trạng thái khống chế thực tế; không mặc định E chặn dive, R ngắt mọi dash hay carry đã an toàn.",
+                "type": "specialist"
+              }
+            ],
+            "threats": [
+              {
+                "cd": "80/70/60s",
+                "n": "Ashe",
+                "name": "Enchanted Crystal Arrow",
+                "slot": "R",
+                "specific": true,
+                "tags": [
+                  "lockdown",
+                  "poke"
+                ],
+                "tip": "Né đường R; tránh chase dài qua slow.",
+                "v": 8
+              },
+              {
+                "cd": "90/80/70s",
+                "n": "Camille",
+                "name": "The Hextech Ultimatum",
+                "slot": "R",
+                "specific": true,
+                "tags": [
+                  "dive"
+                ],
+                "tip": "Không cô lập khi Camille có thể khóa mục tiêu.",
+                "v": 2
+              },
+              {
+                "cd": "120/100/80s",
+                "n": "Nocturne",
+                "name": "Paranoia",
+                "slot": "R",
+                "specific": true,
+                "tags": [
+                  "dive"
+                ],
+                "tip": "Không đứng lẻ khi R còn.",
+                "v": 2
+              }
+            ]
+          },
+          "cases": [
+            {
+              "candidate": [
+                {
+                  "advice": "Cân nhắc đứng chắn projectile đủ điều kiện; không suy ra mọi hiệu ứng phụ bị chặn.",
+                  "id": "interception",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Xét phần giáp/kháng phép thực sự còn hiệu lực trên đồng minh sau khi đáp.",
+                  "id": "w_ally_defense",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+                  "id": "r_interrupt",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính phần khống chế sau đáp trong tình huống này.",
+                  "id": "r_post_arrival",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "arrived": true,
+                "eActive": true,
+                "eligibleHit": false,
+                "eligibleProjectile": true,
+                "enemyArrived": false,
+                "interruptible": true,
+                "intersectsFacingShield": true,
+                "postArrivalControlEligible": false,
+                "rCastEligible": true,
+                "validAlly": true,
+                "wDefenseActive": true
+              },
+              "id": "projectile"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+                  "id": "interception",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính buff W nếu chưa đáp, mục tiêu không hợp lệ hoặc buff đã hết.",
+                  "id": "w_ally_defense",
+                  "status": "no"
+                },
+                {
+                  "advice": "Cân nhắc ngắt lần tiếp cận nếu R trúng đúng cửa sổ có thể ngắt.",
+                  "id": "r_interrupt",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không tính phần khống chế sau đáp trong tình huống này.",
+                  "id": "r_post_arrival",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "arrived": false,
+                "eActive": true,
+                "eligibleHit": true,
+                "eligibleProjectile": true,
+                "enemyArrived": false,
+                "interruptible": true,
+                "intersectsFacingShield": false,
+                "postArrivalControlEligible": false,
+                "rCastEligible": true,
+                "validAlly": true,
+                "wDefenseActive": false
+              },
+              "id": "wrong_direction"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+                  "id": "interception",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính buff W nếu chưa đáp, mục tiêu không hợp lệ hoặc buff đã hết.",
+                  "id": "w_ally_defense",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+                  "id": "r_interrupt",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính phần khống chế sau đáp trong tình huống này.",
+                  "id": "r_post_arrival",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "arrived": false,
+                "eActive": true,
+                "eligibleHit": true,
+                "eligibleProjectile": false,
+                "enemyArrived": false,
+                "interruptible": false,
+                "intersectsFacingShield": true,
+                "postArrivalControlEligible": false,
+                "rCastEligible": true,
+                "validAlly": true,
+                "wDefenseActive": false
+              },
+              "id": "nonprojectile_uninterruptible"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+                  "id": "interception",
+                  "status": "no"
+                },
+                {
+                  "advice": "Xét phần giáp/kháng phép thực sự còn hiệu lực trên đồng minh sau khi đáp.",
+                  "id": "w_ally_defense",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+                  "id": "r_interrupt",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính phần khống chế sau đáp trong tình huống này.",
+                  "id": "r_post_arrival",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "arrived": true,
+                "eActive": false,
+                "eligibleProjectile": true,
+                "enemyArrived": false,
+                "intersectsFacingShield": true,
+                "postArrivalControlEligible": false,
+                "rCastEligible": false,
+                "validAlly": true,
+                "wDefenseActive": true
+              },
+              "id": "e_expired"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Kiểm tra projectile, hướng khiên, vị trí và E còn hiệu lực; không mặc định chặn dive.",
+                  "id": "interception",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra đồng minh đã nhận buff W và buff còn hiệu lực hay không.",
+                  "id": "w_ally_defense",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra R trúng đúng cửa sổ và lần tiếp cận có thể bị ngắt.",
+                  "id": "r_interrupt",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra đối thủ đã đáp và có thể chịu khống chế; không suy ra từ danh tính.",
+                  "id": "r_post_arrival",
+                  "status": "unknown"
+                }
+              ],
+              "facts": {},
+              "id": "unknown"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+                  "id": "interception",
+                  "status": "no"
+                },
+                {
+                  "advice": "Xét phần giáp/kháng phép thực sự còn hiệu lực trên đồng minh sau khi đáp.",
+                  "id": "w_ally_defense",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+                  "id": "r_interrupt",
+                  "status": "no"
+                },
+                {
+                  "advice": "Xét R để khống chế sau khi đối thủ đáp, nếu mục tiêu đủ điều kiện.",
+                  "id": "r_post_arrival",
+                  "status": "yes"
+                }
+              ],
+              "facts": {
+                "arrived": true,
+                "eActive": true,
+                "eligibleHit": true,
+                "eligibleProjectile": false,
+                "enemyArrived": true,
+                "interruptible": false,
+                "intersectsFacingShield": false,
+                "postArrivalControlEligible": true,
+                "rCastEligible": true,
+                "validAlly": true,
+                "wDefenseActive": true
+              },
+              "id": "after_uninterruptible_arrival"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính E là công cụ chặn đường tiếp cận này; giữ công cụ phản mở khác.",
+                  "id": "interception",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính buff W nếu chưa đáp, mục tiêu không hợp lệ hoặc buff đã hết.",
+                  "id": "w_ally_defense",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không dựa vào việc R ngắt lần tiếp cận này; vẫn xét phản mở sau khi địch đáp.",
+                  "id": "r_interrupt",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không tính phần khống chế sau đáp trong tình huống này.",
+                  "id": "r_post_arrival",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "arrived": true,
+                "eActive": false,
+                "enemyArrived": true,
+                "postArrivalControlEligible": true,
+                "rCastEligible": false,
+                "validAlly": true,
+                "wDefenseActive": false
+              },
+              "id": "w_buff_expired"
+            }
+          ],
+          "champion": "Braum",
+          "runtimeUnchanged": true,
+          "side": "R",
+          "source": "https://www.wildriftfire.com/guide/braum"
+        },
+        {
+          "atoms": [
+            "kog-w-damage",
+            "kog-w-range"
+          ],
+          "baseline": {
+            "archetype": "onhit",
+            "fight": "Duy trì DPS vào mục tiêu an toàn gần nhất. Giữ khoảng cách có thể nhận hỗ trợ từ Lulu.  Không đổi vị trí an toàn chỉ để chase carry.",
+            "mission": "Duy trì DPS lên mục tiêu an toàn; không vượt tuyến trước để chase.",
+            "order": [
+              "Blade of the Ruined King",
+              "Berserker's Greaves",
+              "Guinsoo's Rageblade",
+              "Kraken Slayer",
+              "Terminus",
+              "Guardian Angel"
+            ],
+            "own": "Kog'Maw",
+            "picks": {
+              "B4": {
+                "n": "Kog'Maw",
+                "r": 3
+              },
+              "B5": {
+                "n": "Lulu",
+                "r": 4
+              },
+              "R1": {
+                "n": "Ornn",
+                "r": 0
+              },
+              "R2": {
+                "n": "Rammus",
+                "r": 1
+              },
+              "R5": {
+                "n": "Nautilus",
+                "r": 4
+              }
+            },
+            "specialist": [
+              {
+                "claimIds": [
+                  "review-73g-kogmaw-field-damage",
+                  "review-73g-depth-ornn-stat-scaling",
+                  "review-73g-rammus-field-durability"
+                ],
+                "evidenceLevel": "E2",
+                "id": "1c-context-specialist-frontline",
+                "inputLevel": "E3",
+                "names": [
+                  "Ornn",
+                  "Rammus"
+                ],
+                "progress": "unknown",
+                "rankEffect": "none",
+                "selection": "conditional",
+                "side": "enemy",
+                "sourceUrls": [
+                  "https://www.wildriftfire.com/guide/kogmaw",
+                  "https://www.wildriftfire.com/guide/ornn",
+                  "https://www.wildriftfire.com/guide/rammus"
+                ],
+                "text": "Kog'Maw có sát thương theo máu tối đa từ W trước mục tiêu chống chịu như Ornn, Rammus; cần tầm đánh, W còn sẵn và cửa sổ DPS. Không suy ra sát thương chuẩn hay vượt mọi kháng phép, khiên và cơ chế phản đòn.",
+                "type": "specialist"
+              },
+              {
+                "claimIds": [
+                  "review-73g-kogmaw-field-damage",
+                  "review-73g-rammus-field-durability"
+                ],
+                "evidenceLevel": "E2",
+                "id": "1c-context-specialist-retaliation",
+                "inputLevel": "E3",
+                "names": [
+                  "Rammus"
+                ],
+                "progress": "unknown",
+                "rankEffect": "none",
+                "selection": "conditional",
+                "side": "enemy",
+                "sourceUrls": [
+                  "https://www.wildriftfire.com/guide/kogmaw",
+                  "https://www.wildriftfire.com/guide/rammus"
+                ],
+                "text": "Kog'Maw phải cân lợi thế đánh frontline với cơ chế phản hoặc từ chối đòn của Rammus. Kiểm tra trạng thái cụ thể, ưu tiên mục tiêu an toàn hoặc chờ cửa sổ; không xóa counter chỉ vì địch nhiều máu.",
+                "type": "specialist"
+              }
+            ],
+            "threats": [
+              {
+                "cd": "13/13/12/12s",
+                "n": "Rammus",
+                "name": "Frenzying Taunt",
+                "slot": "E",
+                "specific": true,
+                "tags": [
+                  "counter",
+                  "lockdown"
+                ],
+                "tip": "Taunt + W phản auto; đợi hết hoặc đổi mục tiêu.",
+                "v": 19
+              },
+              {
+                "cd": "70/60/50s",
+                "n": "Nautilus",
+                "name": "Depth Charge",
+                "slot": "R",
+                "specific": true,
+                "tags": [
+                  "lockdown",
+                  "peel"
+                ],
+                "tip": "R chỉ định; tránh đứng chồng đường hất tung.",
+                "v": 9
+              },
+              {
+                "cd": "13/12/11/10s",
+                "n": "Ornn",
+                "name": "Searing Charge",
+                "slot": "E",
+                "specific": true,
+                "tags": [
+                  "peel"
+                ],
+                "tip": "Không đứng sát pillar/tường; đợi R qua rồi mới ép giao tranh.",
+                "v": 1
+              }
+            ]
+          },
+          "cases": [
+            {
+              "candidate": [
+                {
+                  "advice": "Tính phần W trên đòn đủ điều kiện; so sánh số đòn trúng và kháng phép, không chỉ HP mục tiêu.",
+                  "id": "w_delivery",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không gán chi phí phản đòn đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": true,
+                "retaliationActive": false,
+                "targetAccessible": true,
+                "wActive": true
+              },
+              "id": "delivered"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính sát thương W từ đòn không tới mục tiêu hoặc ngoài cửa sổ W.",
+                  "id": "w_delivery",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán chi phí phản đòn đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": false,
+                "retaliationActive": true,
+                "targetAccessible": true,
+                "wActive": true
+              },
+              "id": "denied"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Tính phần W trên đòn đủ điều kiện; so sánh số đòn trúng và kháng phép, không chỉ HP mục tiêu.",
+                  "id": "w_delivery",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Tách sát thương nhận lại khỏi lượng sát thương gây ra; không đồng nhất phản đòn với né đòn.",
+                  "id": "retaliation_cost",
+                  "status": "yes"
+                }
+              ],
+              "facts": {
+                "eligibleHit": true,
+                "retaliationActive": true,
+                "targetAccessible": true,
+                "wActive": true
+              },
+              "id": "reflection"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính sát thương W từ đòn không tới mục tiêu hoặc ngoài cửa sổ W.",
+                  "id": "w_delivery",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán chi phí phản đòn đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": false,
+                "targetAccessible": false,
+                "wActive": true
+              },
+              "id": "out_of_range"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính sát thương W từ đòn không tới mục tiêu hoặc ngoài cửa sổ W.",
+                  "id": "w_delivery",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán chi phí phản đòn đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": true,
+                "retaliationActive": false,
+                "targetAccessible": true,
+                "wActive": false
+              },
+              "id": "w_expired"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Kiểm tra W, tầm và khả năng đánh trúng trước khi coi lợi thế chống frontline là thực hiện được.",
+                  "id": "w_delivery",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra phản đòn và khả năng sống sót.",
+                  "id": "retaliation_cost",
+                  "status": "unknown"
+                }
+              ],
+              "facts": {},
+              "id": "unknown"
+            }
+          ],
+          "champion": "Kog'Maw",
+          "runtimeUnchanged": true,
+          "side": "B",
+          "source": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-1f/"
+        },
+        {
+          "atoms": [
+            "kog-w-damage",
+            "kog-w-range"
+          ],
+          "baseline": {
+            "archetype": "onhit",
+            "fight": "Duy trì DPS vào mục tiêu an toàn gần nhất. Giữ khoảng cách có thể nhận hỗ trợ từ Lulu.  Không đổi vị trí an toàn chỉ để chase carry.",
+            "mission": "Duy trì DPS lên mục tiêu an toàn; không vượt tuyến trước để chase.",
+            "order": [
+              "Blade of the Ruined King",
+              "Berserker's Greaves",
+              "Guinsoo's Rageblade",
+              "Kraken Slayer",
+              "Terminus",
+              "Guardian Angel"
+            ],
+            "own": "Kog'Maw",
+            "picks": {
+              "B1": {
+                "n": "Ornn",
+                "r": 0
+              },
+              "B2": {
+                "n": "Rammus",
+                "r": 1
+              },
+              "B5": {
+                "n": "Nautilus",
+                "r": 4
+              },
+              "R4": {
+                "n": "Kog'Maw",
+                "r": 3
+              },
+              "R5": {
+                "n": "Lulu",
+                "r": 4
+              }
+            },
+            "specialist": [
+              {
+                "claimIds": [
+                  "review-73g-kogmaw-field-damage",
+                  "review-73g-depth-ornn-stat-scaling",
+                  "review-73g-rammus-field-durability"
+                ],
+                "evidenceLevel": "E2",
+                "id": "1c-context-specialist-frontline",
+                "inputLevel": "E3",
+                "names": [
+                  "Ornn",
+                  "Rammus"
+                ],
+                "progress": "unknown",
+                "rankEffect": "none",
+                "selection": "conditional",
+                "side": "enemy",
+                "sourceUrls": [
+                  "https://www.wildriftfire.com/guide/kogmaw",
+                  "https://www.wildriftfire.com/guide/ornn",
+                  "https://www.wildriftfire.com/guide/rammus"
+                ],
+                "text": "Kog'Maw có sát thương theo máu tối đa từ W trước mục tiêu chống chịu như Ornn, Rammus; cần tầm đánh, W còn sẵn và cửa sổ DPS. Không suy ra sát thương chuẩn hay vượt mọi kháng phép, khiên và cơ chế phản đòn.",
+                "type": "specialist"
+              },
+              {
+                "claimIds": [
+                  "review-73g-kogmaw-field-damage",
+                  "review-73g-rammus-field-durability"
+                ],
+                "evidenceLevel": "E2",
+                "id": "1c-context-specialist-retaliation",
+                "inputLevel": "E3",
+                "names": [
+                  "Rammus"
+                ],
+                "progress": "unknown",
+                "rankEffect": "none",
+                "selection": "conditional",
+                "side": "enemy",
+                "sourceUrls": [
+                  "https://www.wildriftfire.com/guide/kogmaw",
+                  "https://www.wildriftfire.com/guide/rammus"
+                ],
+                "text": "Kog'Maw phải cân lợi thế đánh frontline với cơ chế phản hoặc từ chối đòn của Rammus. Kiểm tra trạng thái cụ thể, ưu tiên mục tiêu an toàn hoặc chờ cửa sổ; không xóa counter chỉ vì địch nhiều máu.",
+                "type": "specialist"
+              }
+            ],
+            "threats": [
+              {
+                "cd": "13/13/12/12s",
+                "n": "Rammus",
+                "name": "Frenzying Taunt",
+                "slot": "E",
+                "specific": true,
+                "tags": [
+                  "counter",
+                  "lockdown"
+                ],
+                "tip": "Taunt + W phản auto; đợi hết hoặc đổi mục tiêu.",
+                "v": 19
+              },
+              {
+                "cd": "70/60/50s",
+                "n": "Nautilus",
+                "name": "Depth Charge",
+                "slot": "R",
+                "specific": true,
+                "tags": [
+                  "lockdown",
+                  "peel"
+                ],
+                "tip": "R chỉ định; tránh đứng chồng đường hất tung.",
+                "v": 9
+              },
+              {
+                "cd": "13/12/11/10s",
+                "n": "Ornn",
+                "name": "Searing Charge",
+                "slot": "E",
+                "specific": true,
+                "tags": [
+                  "peel"
+                ],
+                "tip": "Không đứng sát pillar/tường; đợi R qua rồi mới ép giao tranh.",
+                "v": 1
+              }
+            ]
+          },
+          "cases": [
+            {
+              "candidate": [
+                {
+                  "advice": "Tính phần W trên đòn đủ điều kiện; so sánh số đòn trúng và kháng phép, không chỉ HP mục tiêu.",
+                  "id": "w_delivery",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không gán chi phí phản đòn đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": true,
+                "retaliationActive": false,
+                "targetAccessible": true,
+                "wActive": true
+              },
+              "id": "delivered"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính sát thương W từ đòn không tới mục tiêu hoặc ngoài cửa sổ W.",
+                  "id": "w_delivery",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán chi phí phản đòn đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": false,
+                "retaliationActive": true,
+                "targetAccessible": true,
+                "wActive": true
+              },
+              "id": "denied"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Tính phần W trên đòn đủ điều kiện; so sánh số đòn trúng và kháng phép, không chỉ HP mục tiêu.",
+                  "id": "w_delivery",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Tách sát thương nhận lại khỏi lượng sát thương gây ra; không đồng nhất phản đòn với né đòn.",
+                  "id": "retaliation_cost",
+                  "status": "yes"
+                }
+              ],
+              "facts": {
+                "eligibleHit": true,
+                "retaliationActive": true,
+                "targetAccessible": true,
+                "wActive": true
+              },
+              "id": "reflection"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính sát thương W từ đòn không tới mục tiêu hoặc ngoài cửa sổ W.",
+                  "id": "w_delivery",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán chi phí phản đòn đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": false,
+                "targetAccessible": false,
+                "wActive": true
+              },
+              "id": "out_of_range"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không tính sát thương W từ đòn không tới mục tiêu hoặc ngoài cửa sổ W.",
+                  "id": "w_delivery",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán chi phí phản đòn đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": true,
+                "retaliationActive": false,
+                "targetAccessible": true,
+                "wActive": false
+              },
+              "id": "w_expired"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Kiểm tra W, tầm và khả năng đánh trúng trước khi coi lợi thế chống frontline là thực hiện được.",
+                  "id": "w_delivery",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra phản đòn và khả năng sống sót.",
+                  "id": "retaliation_cost",
+                  "status": "unknown"
+                }
+              ],
+              "facts": {},
+              "id": "unknown"
+            }
+          ],
+          "champion": "Kog'Maw",
+          "runtimeUnchanged": true,
+          "side": "R",
+          "source": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-1f/"
+        },
+        {
+          "atoms": [
+            "jax-e-dodge"
+          ],
+          "baseline": {
+            "archetype": "onhit",
+            "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+            "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+            "order": [
+              "Kraken Slayer",
+              "Berserker's Greaves",
+              "Guinsoo's Rageblade",
+              "Blade of the Ruined King",
+              "Terminus",
+              "Death's Dance"
+            ],
+            "own": "Master Yi",
+            "picks": {
+              "B2": {
+                "n": "Master Yi",
+                "r": 1
+              },
+              "R1": {
+                "n": "Jax",
+                "r": 0
+              },
+              "R2": {
+                "n": "Rammus",
+                "r": 1
+              }
+            },
+            "specialist": [
+              {
+                "claimIds": [
+                  "review-73g-depth-f-yi-alpha-cooldown",
+                  "review-73g-jax-delivery",
+                  "review-73g-rammus-field-durability"
+                ],
+                "evidenceLevel": "E2",
+                "id": "1c-context-specialist-yi-hit-cycle",
+                "inputLevel": "E3",
+                "names": [
+                  "Jax",
+                  "Rammus"
+                ],
+                "progress": "unknown",
+                "rankEffect": "none",
+                "selection": "conditional",
+                "side": "enemy",
+                "sourceUrls": [
+                  "https://www.wildriftfire.com/guide/master-yi",
+                  "https://www.wildriftfire.com/guide/jax",
+                  "https://www.wildriftfire.com/guide/rammus"
+                ],
+                "text": "Yi cần nhịp đòn đủ điều kiện và takedown cho hồi chiêu. Trước Jax, Rammus, kiểm tra đòn bị né/chặn/mù hoặc phản sát thương; không suy ra hoàn Q, tiêu đòn hay hồi chiêu chính xác nếu đòn bị từ chối.",
+                "type": "specialist"
+              }
+            ],
+            "threats": [
+              {
+                "cd": "13/13/12/12s",
+                "n": "Rammus",
+                "name": "Frenzying Taunt",
+                "slot": "E",
+                "specific": true,
+                "tags": [
+                  "counter",
+                  "lockdown"
+                ],
+                "tip": "Taunt + W phản auto; đợi hết hoặc đổi mục tiêu.",
+                "v": 22
+              },
+              {
+                "cd": "12/11/9/8s",
+                "n": "Jax",
+                "name": "Counter Strike",
+                "slot": "E",
+                "specific": true,
+                "tags": [
+                  "counter"
+                ],
+                "tip": "Chờ né auto và stun hết.",
+                "v": 12
+              }
+            ]
+          },
+          "cases": [
+            {
+              "candidate": [
+                {
+                  "advice": "Không kỳ vọng hoàn Q từ hành động thiếu điều kiện.",
+                  "id": "q_refund",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán phản sát thương đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                },
+                {
+                  "advice": "Cân nhắc đổi mục tiêu nếu thực sự an toàn và tiếp cận được.",
+                  "id": "alternate",
+                  "status": "yes"
+                }
+              ],
+              "facts": {
+                "alternativeAccessible": true,
+                "alternativeEligible": true,
+                "alternativeSafe": true,
+                "eligibleHit": false,
+                "primaryDenied": true,
+                "qCooling": true,
+                "retaliationActive": false,
+                "targetAccessible": true
+              },
+              "id": "denied_safe_alt"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không kỳ vọng hoàn Q từ hành động thiếu điều kiện.",
+                  "id": "q_refund",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán phản sát thương đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không đề xuất đổi mục tiêu chỉ vì có tướng counter.",
+                  "id": "alternate",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "alternativeAccessible": false,
+                "eligibleHit": false,
+                "primaryDenied": true,
+                "qCooling": true,
+                "targetAccessible": true
+              },
+              "id": "denied_no_alt"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Xét hồi Q từ đòn đủ điều kiện; không gán hoàn chiêu chính xác khi chưa xác thực client.",
+                  "id": "q_refund",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Đòn có thể trúng và hỗ trợ nhịp Q nhưng phải xét máu nhận lại.",
+                  "id": "retaliation_cost",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không đề xuất đổi mục tiêu chỉ vì có tướng counter.",
+                  "id": "alternate",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": true,
+                "primaryDenied": false,
+                "qCooling": true,
+                "retaliationActive": true,
+                "targetAccessible": true
+              },
+              "id": "reflection"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không kỳ vọng hoàn Q từ hành động thiếu điều kiện.",
+                  "id": "q_refund",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán phản sát thương đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không đề xuất đổi mục tiêu chỉ vì có tướng counter.",
+                  "id": "alternate",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": true,
+                "primaryDenied": false,
+                "qCooling": false,
+                "retaliationActive": false,
+                "targetAccessible": true
+              },
+              "id": "ready_q"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Kiểm tra Q đang hồi, khả năng tiếp cận và đòn đủ điều kiện.",
+                  "id": "q_refund",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra cửa sổ phản đòn và lượng máu an toàn.",
+                  "id": "retaliation_cost",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Chưa đủ thông tin để chọn mục tiêu thay thế; chỉ nêu điều kiện.",
+                  "id": "alternate",
+                  "status": "unknown"
+                }
+              ],
+              "facts": {},
+              "id": "unknown"
+            }
+          ],
+          "champion": "Master Yi",
+          "runtimeUnchanged": true,
+          "side": "B",
+          "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/"
+        },
+        {
+          "atoms": [
+            "jax-e-dodge"
+          ],
+          "baseline": {
+            "archetype": "onhit",
+            "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+            "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+            "order": [
+              "Kraken Slayer",
+              "Berserker's Greaves",
+              "Guinsoo's Rageblade",
+              "Blade of the Ruined King",
+              "Terminus",
+              "Death's Dance"
+            ],
+            "own": "Master Yi",
+            "picks": {
+              "B1": {
+                "n": "Jax",
+                "r": 0
+              },
+              "B2": {
+                "n": "Rammus",
+                "r": 1
+              },
+              "R2": {
+                "n": "Master Yi",
+                "r": 1
+              }
+            },
+            "specialist": [
+              {
+                "claimIds": [
+                  "review-73g-depth-f-yi-alpha-cooldown",
+                  "review-73g-jax-delivery",
+                  "review-73g-rammus-field-durability"
+                ],
+                "evidenceLevel": "E2",
+                "id": "1c-context-specialist-yi-hit-cycle",
+                "inputLevel": "E3",
+                "names": [
+                  "Jax",
+                  "Rammus"
+                ],
+                "progress": "unknown",
+                "rankEffect": "none",
+                "selection": "conditional",
+                "side": "enemy",
+                "sourceUrls": [
+                  "https://www.wildriftfire.com/guide/master-yi",
+                  "https://www.wildriftfire.com/guide/jax",
+                  "https://www.wildriftfire.com/guide/rammus"
+                ],
+                "text": "Yi cần nhịp đòn đủ điều kiện và takedown cho hồi chiêu. Trước Jax, Rammus, kiểm tra đòn bị né/chặn/mù hoặc phản sát thương; không suy ra hoàn Q, tiêu đòn hay hồi chiêu chính xác nếu đòn bị từ chối.",
+                "type": "specialist"
+              }
+            ],
+            "threats": [
+              {
+                "cd": "13/13/12/12s",
+                "n": "Rammus",
+                "name": "Frenzying Taunt",
+                "slot": "E",
+                "specific": true,
+                "tags": [
+                  "counter",
+                  "lockdown"
+                ],
+                "tip": "Taunt + W phản auto; đợi hết hoặc đổi mục tiêu.",
+                "v": 22
+              },
+              {
+                "cd": "12/11/9/8s",
+                "n": "Jax",
+                "name": "Counter Strike",
+                "slot": "E",
+                "specific": true,
+                "tags": [
+                  "counter"
+                ],
+                "tip": "Chờ né auto và stun hết.",
+                "v": 12
+              }
+            ]
+          },
+          "cases": [
+            {
+              "candidate": [
+                {
+                  "advice": "Không kỳ vọng hoàn Q từ hành động thiếu điều kiện.",
+                  "id": "q_refund",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán phản sát thương đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                },
+                {
+                  "advice": "Cân nhắc đổi mục tiêu nếu thực sự an toàn và tiếp cận được.",
+                  "id": "alternate",
+                  "status": "yes"
+                }
+              ],
+              "facts": {
+                "alternativeAccessible": true,
+                "alternativeEligible": true,
+                "alternativeSafe": true,
+                "eligibleHit": false,
+                "primaryDenied": true,
+                "qCooling": true,
+                "retaliationActive": false,
+                "targetAccessible": true
+              },
+              "id": "denied_safe_alt"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không kỳ vọng hoàn Q từ hành động thiếu điều kiện.",
+                  "id": "q_refund",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán phản sát thương đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không đề xuất đổi mục tiêu chỉ vì có tướng counter.",
+                  "id": "alternate",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "alternativeAccessible": false,
+                "eligibleHit": false,
+                "primaryDenied": true,
+                "qCooling": true,
+                "targetAccessible": true
+              },
+              "id": "denied_no_alt"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Xét hồi Q từ đòn đủ điều kiện; không gán hoàn chiêu chính xác khi chưa xác thực client.",
+                  "id": "q_refund",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Đòn có thể trúng và hỗ trợ nhịp Q nhưng phải xét máu nhận lại.",
+                  "id": "retaliation_cost",
+                  "status": "yes"
+                },
+                {
+                  "advice": "Không đề xuất đổi mục tiêu chỉ vì có tướng counter.",
+                  "id": "alternate",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": true,
+                "primaryDenied": false,
+                "qCooling": true,
+                "retaliationActive": true,
+                "targetAccessible": true
+              },
+              "id": "reflection"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Không kỳ vọng hoàn Q từ hành động thiếu điều kiện.",
+                  "id": "q_refund",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không gán phản sát thương đã nêu cho hành động này.",
+                  "id": "retaliation_cost",
+                  "status": "no"
+                },
+                {
+                  "advice": "Không đề xuất đổi mục tiêu chỉ vì có tướng counter.",
+                  "id": "alternate",
+                  "status": "no"
+                }
+              ],
+              "facts": {
+                "eligibleHit": true,
+                "primaryDenied": false,
+                "qCooling": false,
+                "retaliationActive": false,
+                "targetAccessible": true
+              },
+              "id": "ready_q"
+            },
+            {
+              "candidate": [
+                {
+                  "advice": "Kiểm tra Q đang hồi, khả năng tiếp cận và đòn đủ điều kiện.",
+                  "id": "q_refund",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Kiểm tra cửa sổ phản đòn và lượng máu an toàn.",
+                  "id": "retaliation_cost",
+                  "status": "unknown"
+                },
+                {
+                  "advice": "Chưa đủ thông tin để chọn mục tiêu thay thế; chỉ nêu điều kiện.",
+                  "id": "alternate",
+                  "status": "unknown"
+                }
+              ],
+              "facts": {},
+              "id": "unknown"
+            }
+          ],
+          "champion": "Master Yi",
+          "runtimeUnchanged": true,
+          "side": "R",
+          "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/"
+        }
+      ],
+      "scope": "Supplied hypothetical facts, not observed readiness; software controls only; baseline already includes conditional advice; no superiority score",
+      "status": "CONDITIONAL_SHADOW_QA_ONLY",
+      "truthControls": 960
+    },
+    "benchmarks": [
+      {
+        "caseCount": 24,
+        "fixtureSha256": "acf6e6b69f91e43b9fd1ffc17babe38066dfad130015512f6ae6c37e40538aae",
+        "summary": {
+          "PASS": 24
+        },
+        "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0",
+        "qualityStatus": "HYPOTHESES_MET_NOT_EMPIRICAL"
+      },
+      {
+        "caseCount": 18,
+        "fixtureSha256": "0090c7a13840866a95be3623300f78b837390aeb755edd1eacaaddd82cfe2c54",
+        "summary": {
+          "PASS": 15,
+          "FAIL": 3
+        },
+        "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0",
+        "qualityStatus": "NOT_MET"
+      },
+      {
+        "caseCount": 8,
+        "fixtureSha256": "5af17df43fa51f4e8babc5dc922e1e144cdbc176245a3ff51075f5354f5b7b28",
+        "summary": {
+          "FAIL": 8
+        },
+        "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0",
+        "qualityStatus": "NOT_MET"
+      }
+    ]
+  },
+  "laboratory": {
+    "run": 48202729631,
+    "job": 147958886613,
+    "conclusion": "success",
+    "suites": [
+      "consolidation",
+      "completion",
+      "manual_stress",
+      "focused",
+      "finalization",
+      "inherited"
+    ],
+    "runtimeSha256": "2c347d7a22e2440bebba6f6349834ee1d0abed37b4a5881b941472d9195a5b36",
+    "releaseGate": "BLOCKED",
+    "finalizationChecks": 111,
+    "artifact": {
+      "id": 16236617381,
+      "sha256": "ac68b8c2475d377dfbad998e2f7a64c92ceb3444942a778b8fefa4037de92db5",
+      "downloadedAndVerified": true,
+      "finalizationJsonSha256": "3b1cda9b94a45c06fca11641ef5e1f6af1a4920cd3f56e01db8cd72139c9eee4",
+      "defenseCanonicalSha256": "33cc10b4b66b012d8aeb36bddff8b259f97b669889b25cfade7981df1253ec20",
+      "priorArtifact": 16235683980,
+      "priorSha256": "826d3786718a16039b727b7254dcbeeaf28438018399bf44c4dd653aea502239",
+      "defenseExactlyEqual": true
+    },
+    "observedHpLoss": {
+      "status": "GENERIC_DEFENSE_MODEL_ONLY",
+      "clientVerified": false,
+      "shieldAmount": 50,
+      "damagePacket": 300,
+      "reductionPct": 25,
+      "resistanceBase": 100,
+      "resistanceRaised": 120,
+      "rows": {
+        "magic": {
+          "baseline": 211.19324181626186,
+          "typed": 161.19324181626186,
+          "expired": 211.19324181626186,
+          "reduced": 158.3949313621964
+        },
+        "physical": {
+          "baseline": 188.4422110552764,
+          "typed": 188.4422110552764,
+          "expired": 188.4422110552764,
+          "reduced": 141.3316582914573
+        },
+        "true": {
+          "baseline": 300,
+          "typed": 300,
+          "expired": 300,
+          "reduced": 300
+        }
+      },
+      "resist": [
+        {
+          "kind": "physical",
+          "baseline": 150,
+          "raised": 136.36363636363635
+        },
+        {
+          "kind": "magic",
+          "baseline": 150,
+          "raised": 136.36363636363635
+        },
+        {
+          "kind": "true",
+          "baseline": 300,
+          "raised": 300
+        }
+      ]
+    }
+  },
+  "yiLab": {
+    "run": 48202729444,
+    "job": 147958885513,
+    "conclusion": "success",
+    "observedLogLines": [
+      "2026-12-09T01:12:02.5334298Z \u001b[36;1mprint('R2 local source pins PASS')\u001b[0m",
+      "2026-12-09T01:12:03.0551134Z R2 local source pins PASS",
+      "2026-12-09T01:12:05.2125656Z Ran 340 tests in 1.611s",
+      "2026-12-09T01:12:05.3944552Z   \"decision\": \"BLOCKED\","
+    ]
+  },
+  "rollback": {
+    "offRefTree": "297fb484f011f842ecc72ccbc3d4a65445eba107",
+    "exact": true,
+    "liveRevert": false
+  },
+  "protected": {
+    "main": "61f4dca16caa202c73925f9608a6fe8a0a3ca0e1",
+    "qualification": "3f72a5bbf94ec1567177036c99556d6d770928d8",
+    "strategySourceBlobTree": "a1a99b2a9b5fbf71b980a8510eb808a92ffddd88",
+    "researchTree": "254e7bb7287e43fc9653849cc0fe7d9419a45ac7",
+    "strategyHtmlBlob": "734739f7b663f98284ad04d69544b275322ad104",
+    "releaseGatesBlob": "92e7be6eb356b2f4fc37e614fbf4ae5226fb19ce",
+    "labCoreTree": "3ba551a4e30eb32f2efb8a63534a0200ab99f33b",
+    "labSourceTree": "48ebd2f1e979e2183359c7719c6d1f775d218c51",
+    "workflowTree": "57f107ec00241a639f709ae7e2058a1963a9f82d",
+    "noProductRuntimeOrScoreChange": true
+  },
+  "disposition": {
+    "decision": "Do not admit into production or claim rank improvement. Current baseline already includes nuanced conditional advice; hypothetical supplied readiness is not observable prematch. Compare independent usefulness before exposing more text. H02/H04/H05 remain failed; no arbitrary compensating score.",
+    "nimbus": "Existing owner-authorized Sorcery row 3 override in Laboratory build means provisional runtime agrees with Strategist; historical pinned Resolve/source disagreement remains. No additional change.",
+    "external": [
+      "7.3g client evidence: Galio typed shield and charge interruption; Braum directional eligible interception, W buff duration and R interruption versus postarrival; Kog W coefficient and eligible hits; Yi Q refund and dodge/retaliation/slow behavior.",
+      "Independent strategic evaluation on the same information available prematch and owner workflow acceptance; source rights and approval before any production admission."
+    ]
+  }
+}

@@ -8,7 +8,66 @@
       "parent": null,
       "status": "inherited_baseline",
       "date": null
+    },
+    {
+      "id": "7.3h",
+      "parent": "7.3g",
+      "status": "announced",
+      "date": "2026-12-09"
     }
   ],
-  "changes": []
+  "changes": [
+    {
+      "from_patch": "7.3g",
+      "to_patch": "7.3h",
+      "entity_id": "item:blade-of-the-ruined-king",
+      "domain": "item",
+      "field": "effect.target_current_health_ratio_melee",
+      "unit": "ratio",
+      "region": "global",
+      "mode": "standard_balance",
+      "before": 0.08,
+      "after": 0.09,
+      "claim_id": "7.3h-bork-melee"
+    },
+    {
+      "from_patch": "7.3g",
+      "to_patch": "7.3h",
+      "entity_id": "item:fated-ashes",
+      "domain": "item",
+      "field": "price",
+      "unit": "gold",
+      "region": "global",
+      "mode": "standard_balance",
+      "before": 900,
+      "after": 800,
+      "claim_id": "7.3h-fated-ashes-price"
+    },
+    {
+      "from_patch": "7.3g",
+      "to_patch": "7.3h",
+      "entity_id": "item:fated-ashes",
+      "domain": "item",
+      "field": "stats.ability_power",
+      "unit": "ability_power",
+      "region": "global",
+      "mode": "standard_balance",
+      "before": 40,
+      "after": 30,
+      "claim_id": "7.3h-fated-ashes-ap"
+    },
+    {
+      "from_patch": "7.3g",
+      "to_patch": "7.3h",
+      "entity_id": "spell:teleport",
+      "domain": "spell",
+      "field": "cooldown",
+      "unit": "seconds",
+      "region": "global",
+      "mode": "standard_balance",
+      "before": 150,
+      "after": 180,
+      "claim_id": "7.3h-teleport-cooldown"
+    }
+  ]
 }

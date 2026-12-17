@@ -1,0 +1,750 @@
+{
+  "schema": 1,
+  "status": "YI_PAIRED_MODEL_PASS_KOG_COMPONENT_PASS_DI_EXIT_OPEN",
+  "baseline": "1ae8c64234ab922f17311d55801d7ef0ef8b2ddf",
+  "testedCommit": "2283e78adc38d86f8cbd5346fb482ed81253fd07",
+  "testedTree": "20ec14d5c67039b5110617fdd1fdf95851bb04ad",
+  "mergeCommit": "dd1e490daebed02b208362d58f9ed151780789b9",
+  "mergeTreeIdentical": true,
+  "pullRequest": 5,
+  "yiLab": {
+    "run": 48193762589,
+    "job": 147928046062,
+    "conclusion": "success",
+    "tests": 340,
+    "releaseGate": "BLOCKED",
+    "observed": {
+      "client_verified": false,
+      "rows": [
+        {
+          "case": "guard_active",
+          "choice": "a",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 0,
+          "input_sha256": "12c4a8a2ccfd9f2bdaaca330d14231cdc5abdb2c5cdeadb085b1db9c23ae1498",
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "e045bf8272f68f6ad4edd3439446541199e3928985d2d03683cd962bd76e8ead",
+          "status": "scenario_model"
+        },
+        {
+          "case": "guard_active",
+          "choice": "b",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 100,
+          "input_sha256": "ed57ae382160ece9a3fa9471334e4ce28edf006c36438d5bbdbba07884e5cf79",
+          "q_ready_at_ms": 16000,
+          "q_refund_ms": 1000,
+          "result_sha256": "21b6e62a7ba0121335c1b581821efa8536e4dc792d24539be7345685182f1393",
+          "status": "scenario_model"
+        },
+        {
+          "case": "guard_active",
+          "choice": "wait",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 0,
+          "input_sha256": "6022dbd270dde2db5f46a0ca702f47471dff7c6ce3a7bfe0c4a2c64153f9354c",
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "a69c0a9fbc47931121581ac4d9dbdf0646ee8cc4ce48fa1289c5ae5a3539af2a",
+          "status": "scenario_model"
+        },
+        {
+          "case": "guard_expiry",
+          "choice": "a",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 100,
+          "input_sha256": "570f08135aac03d84bff59cd5198c6bfdfb39cfceda18ef666defa3d964e697a",
+          "q_ready_at_ms": 16000,
+          "q_refund_ms": 1000,
+          "result_sha256": "40b35eb6b84cb99c9194fe7166905542dd73827108038ee252ae21d6b22fd040",
+          "status": "scenario_model"
+        },
+        {
+          "case": "guard_expiry",
+          "choice": "b",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 100,
+          "input_sha256": "fabad89a1f242d2a6f1986aac6b325a7936ca09acd844147f9f0b5c64ab66d7c",
+          "q_ready_at_ms": 16000,
+          "q_refund_ms": 1000,
+          "result_sha256": "41c5ee99de6de42f6896eab7ea47001080c9dbeb7becdf6d4e63c68460c7d308",
+          "status": "scenario_model"
+        },
+        {
+          "case": "guard_expiry",
+          "choice": "wait",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 0,
+          "input_sha256": "cb75b47013fe3726cdebca2e52e148f5fe1f52fe2b24a6dda3047d1a7b003b41",
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "c17efc5ca8128c305f00ddd41bcaf3a2ba75b3557d364aad7f09c4bb6f2633d0",
+          "status": "scenario_model"
+        },
+        {
+          "case": "no_guard",
+          "choice": "a",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 100,
+          "input_sha256": "328871e5be391cac9d1958166ddd66009aa41aac3b221dc9ca9063e60d692131",
+          "q_ready_at_ms": 16000,
+          "q_refund_ms": 1000,
+          "result_sha256": "4579e3c3ce7ded567e87e0b035ca3a48a4c13c710bebb02feb5c3462ed301f15",
+          "status": "scenario_model"
+        },
+        {
+          "case": "no_guard",
+          "choice": "b",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 100,
+          "input_sha256": "377e0caa87620cde1bbc485d83e23861b07a19404aaca2e331550b0a82fcb2a5",
+          "q_ready_at_ms": 16000,
+          "q_refund_ms": 1000,
+          "result_sha256": "209d54841de629cef299ea1b3ce7decdc77c8af2f430da05741704609cca9232",
+          "status": "scenario_model"
+        },
+        {
+          "case": "no_guard",
+          "choice": "wait",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 0,
+          "input_sha256": "de4942ffb9d142ae62db8964fb330349064bde56c5dc22f99cce979a72bb63b4",
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "d6222437c7b3c9f13852749c6131ff3b7149b2ad4e1213353b46ae5e3549cac9",
+          "status": "scenario_model"
+        },
+        {
+          "case": "retaliation",
+          "choice": "a",
+          "incoming_hp_damage": 50,
+          "incremental_damage": 100,
+          "input_sha256": "f34d4e70d786f0e350332084be17380356a3ac3658b63908b9f751f12e4ab26c",
+          "q_ready_at_ms": 16000,
+          "q_refund_ms": 1000,
+          "result_sha256": "06a670739fc1faa8b83e618d431a8870884757d86b983a03c876906af3816c6e",
+          "status": "scenario_model"
+        },
+        {
+          "case": "retaliation",
+          "choice": "b",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 100,
+          "input_sha256": "234d098482bcd107e295641b3570ec07de3e343ce5739ee55c23f83b4e12f6f5",
+          "q_ready_at_ms": 16000,
+          "q_refund_ms": 1000,
+          "result_sha256": "994911d90bff2d47f1286d3ef5414f1a09ce15dd174d9668d41d8dc8d2df7a9b",
+          "status": "scenario_model"
+        },
+        {
+          "case": "retaliation",
+          "choice": "wait",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 0,
+          "input_sha256": "01ab40848f8fba2c402876c05eb231740930285427307831da38f51e416438be",
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "3514e288d22c3ba06bfe4d4c218796a14feb74ba67bfa3744ae9e5e658b04a0e",
+          "status": "scenario_model"
+        },
+        {
+          "case": "both_guarded",
+          "choice": "a",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 0,
+          "input_sha256": "0c867635012c70ae695b7833e28d9c1d037217eb03a20192a05c13e9911147cf",
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "df0e6a61b093c571431e5e09d1a420cf9a021939474e9c727262d1fc08b7fe00",
+          "status": "scenario_model"
+        },
+        {
+          "case": "both_guarded",
+          "choice": "b",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 0,
+          "input_sha256": "05b4fb01a30bef63bd7324a8577dd47f6a108b680e87cf630d95da0000869705",
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "46f68700a36003121129d0550d90c68051ae9376ee9a3b88db9ba101158cfc65",
+          "status": "scenario_model"
+        },
+        {
+          "case": "both_guarded",
+          "choice": "wait",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 0,
+          "input_sha256": "989eb3822e656222f83e88df140f8f3d0a541846d0c27077d7049d13731b273c",
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "d6181fad201a8932ea46162aa8393be8d21bcab1866ea44ebae326fa662a2a0f",
+          "status": "scenario_model"
+        },
+        {
+          "case": "alternate_out_of_range",
+          "choice": "a",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 0,
+          "input_sha256": "5ab12a3c3de61e5276b892e724944946627c087a7a89a810896b6a92e185dc2e",
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "e045bf8272f68f6ad4edd3439446541199e3928985d2d03683cd962bd76e8ead",
+          "status": "scenario_model"
+        },
+        {
+          "case": "alternate_out_of_range",
+          "choice": "b",
+          "status": "invalid_action"
+        },
+        {
+          "case": "alternate_out_of_range",
+          "choice": "wait",
+          "incoming_hp_damage": 0,
+          "incremental_damage": 0,
+          "input_sha256": "851fd9e7da193483fc88fbe2ba8fc2ef5a061c8bc8e99d4b230a1c78552b70ca",
+          "q_ready_at_ms": 17000,
+          "q_refund_ms": 0,
+          "result_sha256": "8d1323db23d67fbcf71264bb266d2b39c0f44799ccb0af1256a1489a1bb11b81",
+          "status": "scenario_model"
+        }
+      ]
+    }
+  },
+  "strategy": {
+    "run": 48193762552,
+    "job": 147928045320,
+    "conclusion": "success",
+    "steps": 43,
+    "depthChecks": 2774,
+    "benchmarks": [
+      {
+        "caseCount": 24,
+        "fixtureSha256": "acf6e6b69f91e43b9fd1ffc17babe38066dfad130015512f6ae6c37e40538aae",
+        "summary": {
+          "PASS": 24
+        },
+        "qualityStatus": "HYPOTHESES_MET_NOT_EMPIRICAL",
+        "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0"
+      },
+      {
+        "caseCount": 18,
+        "fixtureSha256": "0090c7a13840866a95be3623300f78b837390aeb755edd1eacaaddd82cfe2c54",
+        "summary": {
+          "PASS": 15,
+          "FAIL": 3
+        },
+        "qualityStatus": "NOT_MET",
+        "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0"
+      },
+      {
+        "caseCount": 8,
+        "fixtureSha256": "5af17df43fa51f4e8babc5dc922e1e144cdbc176245a3ff51075f5354f5b7b28",
+        "summary": {
+          "FAIL": 8
+        },
+        "qualityStatus": "NOT_MET",
+        "sha256": "9fc8d7570b14cc01e29df1d472498e27a4697c4eb0d2d515e5957b9437f4b3a0"
+      }
+    ],
+    "observed": {
+      "rows": [
+        {
+          "counters": [
+            [
+              "Jax",
+              6
+            ]
+          ],
+          "enemies": [
+            "Jax"
+          ],
+          "enemy": "Jax",
+          "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+          "legacy": [
+            {
+              "from": "Jax",
+              "play": "Không dồn auto trong E; giữ khoảng cách.",
+              "to": "Master Yi",
+              "v": 6,
+              "why": "E né đòn đánh trong cửa sổ Counter Strike."
+            }
+          ],
+          "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+          "side": "B",
+          "specialist": [
+            {
+              "claimIds": [
+                "review-73g-depth-f-yi-alpha-cooldown",
+                "review-73g-jax-delivery"
+              ],
+              "evidenceLevel": "E2",
+              "id": "1c-context-specialist-yi-hit-cycle",
+              "inputLevel": "E3",
+              "names": [
+                "Jax"
+              ],
+              "progress": "unknown",
+              "rankEffect": "none",
+              "selection": "conditional",
+              "side": "enemy",
+              "sourceUrls": [
+                "https://www.wildriftfire.com/guide/master-yi",
+                "https://www.wildriftfire.com/guide/jax"
+              ],
+              "text": "Yi cần nhịp đòn đủ điều kiện và takedown cho hồi chiêu. Trước Jax, kiểm tra đòn bị né/chặn/mù hoặc phản sát thương; không suy ra hoàn Q, tiêu đòn hay hồi chiêu chính xác nếu đòn bị từ chối.",
+              "type": "specialist"
+            }
+          ],
+          "threats": [
+            {
+              "cd": "12/11/9/8s",
+              "n": "Jax",
+              "name": "Counter Strike",
+              "slot": "E",
+              "specific": true,
+              "tags": [
+                "counter"
+              ],
+              "tip": "Chờ né auto và stun hết.",
+              "v": 12
+            }
+          ]
+        },
+        {
+          "counters": [
+            [
+              "Rammus",
+              7
+            ]
+          ],
+          "enemies": [
+            "Rammus"
+          ],
+          "enemy": "Rammus",
+          "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+          "legacy": [
+            {
+              "from": "Rammus",
+              "play": "Đợi W/E, đổi mục tiêu; true damage không bị giảm bởi giáp.",
+              "to": "Master Yi",
+              "v": 7,
+              "why": "Phản sát thương và giáp khi W hoạt động; taunt giữ mục tiêu trong tầm."
+            }
+          ],
+          "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+          "side": "B",
+          "specialist": [
+            {
+              "claimIds": [
+                "review-73g-depth-f-yi-alpha-cooldown",
+                "review-73g-rammus-field-durability"
+              ],
+              "evidenceLevel": "E2",
+              "id": "1c-context-specialist-yi-hit-cycle",
+              "inputLevel": "E3",
+              "names": [
+                "Rammus"
+              ],
+              "progress": "unknown",
+              "rankEffect": "none",
+              "selection": "conditional",
+              "side": "enemy",
+              "sourceUrls": [
+                "https://www.wildriftfire.com/guide/master-yi",
+                "https://www.wildriftfire.com/guide/rammus"
+              ],
+              "text": "Yi cần nhịp đòn đủ điều kiện và takedown cho hồi chiêu. Trước Rammus, kiểm tra đòn bị né/chặn/mù hoặc phản sát thương; không suy ra hoàn Q, tiêu đòn hay hồi chiêu chính xác nếu đòn bị từ chối.",
+              "type": "specialist"
+            }
+          ],
+          "threats": [
+            {
+              "cd": "13/13/12/12s",
+              "n": "Rammus",
+              "name": "Frenzying Taunt",
+              "slot": "E",
+              "specific": true,
+              "tags": [
+                "counter",
+                "lockdown"
+              ],
+              "tip": "Taunt + W phản auto; đợi hết hoặc đổi mục tiêu.",
+              "v": 22
+            }
+          ]
+        },
+        {
+          "counters": [
+            [
+              "Nasus",
+              0
+            ]
+          ],
+          "enemies": [
+            "Nasus"
+          ],
+          "enemy": "Nasus",
+          "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+          "legacy": [],
+          "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+          "side": "B",
+          "specialist": [
+            {
+              "claimIds": [
+                "review-73g-depth-f-yi-highlander",
+                "review-73g-depth-f-nasus-wither"
+              ],
+              "evidenceLevel": "E2",
+              "id": "1c-context-specialist-yi-wither",
+              "inputLevel": "E3",
+              "names": [
+                "Nasus"
+              ],
+              "progress": "unknown",
+              "rankEffect": "none",
+              "selection": "conditional",
+              "side": "enemy",
+              "sourceUrls": [
+                "https://www.wildriftfire.com/guide/master-yi",
+                "https://www.wildriftfire.com/guide/nasus"
+              ],
+              "text": "Yi có miễn slow di chuyển trong Highlander trước Nasus, nhưng Wither còn tác động tốc đánh. Chưa xác minh chính xác cách xử lý thành phần giảm tốc đánh khi R đang bật; không coi miễn slow là miễn toàn bộ W.",
+              "type": "specialist"
+            }
+          ],
+          "threats": [
+            {
+              "cd": "14/13/12/11s",
+              "n": "Nasus",
+              "name": "Wither",
+              "slot": "W",
+              "specific": true,
+              "tags": [],
+              "tip": "Kite khi có thể, giảm giá trị Wither bằng disengage; tránh cho farm miễn phí.",
+              "v": 0
+            }
+          ]
+        },
+        {
+          "counters": [
+            [
+              "Malphite",
+              4
+            ]
+          ],
+          "enemies": [
+            "Malphite"
+          ],
+          "enemy": "Malphite",
+          "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+          "legacy": [
+            {
+              "from": "Malphite",
+              "play": "Miễn slow/AS slow của Yi khi R hoạt động là ngoại lệ.",
+              "to": "Master Yi",
+              "v": 4,
+              "why": "Giáp và giảm tốc đánh làm giảm DPS vật lý."
+            }
+          ],
+          "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+          "side": "B",
+          "specialist": [],
+          "threats": [
+            {
+              "cd": "85/80/75s",
+              "n": "Malphite",
+              "name": "Unstoppable Force",
+              "slot": "R",
+              "specific": true,
+              "tags": [
+                "counter",
+                "lockdown",
+                "dive"
+              ],
+              "tip": "Giãn đội hình; giữ công cụ phòng thủ cho engage.",
+              "v": 15
+            }
+          ]
+        },
+        {
+          "counters": [],
+          "enemies": [],
+          "enemy": null,
+          "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+          "legacy": [],
+          "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+          "side": "B",
+          "specialist": [],
+          "threats": []
+        },
+        {
+          "counters": [
+            [
+              "Jax",
+              6
+            ]
+          ],
+          "enemies": [
+            "Jax"
+          ],
+          "enemy": "Jax",
+          "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+          "legacy": [
+            {
+              "from": "Jax",
+              "play": "Không dồn auto trong E; giữ khoảng cách.",
+              "to": "Master Yi",
+              "v": 6,
+              "why": "E né đòn đánh trong cửa sổ Counter Strike."
+            }
+          ],
+          "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+          "side": "R",
+          "specialist": [
+            {
+              "claimIds": [
+                "review-73g-depth-f-yi-alpha-cooldown",
+                "review-73g-jax-delivery"
+              ],
+              "evidenceLevel": "E2",
+              "id": "1c-context-specialist-yi-hit-cycle",
+              "inputLevel": "E3",
+              "names": [
+                "Jax"
+              ],
+              "progress": "unknown",
+              "rankEffect": "none",
+              "selection": "conditional",
+              "side": "enemy",
+              "sourceUrls": [
+                "https://www.wildriftfire.com/guide/master-yi",
+                "https://www.wildriftfire.com/guide/jax"
+              ],
+              "text": "Yi cần nhịp đòn đủ điều kiện và takedown cho hồi chiêu. Trước Jax, kiểm tra đòn bị né/chặn/mù hoặc phản sát thương; không suy ra hoàn Q, tiêu đòn hay hồi chiêu chính xác nếu đòn bị từ chối.",
+              "type": "specialist"
+            }
+          ],
+          "threats": [
+            {
+              "cd": "12/11/9/8s",
+              "n": "Jax",
+              "name": "Counter Strike",
+              "slot": "E",
+              "specific": true,
+              "tags": [
+                "counter"
+              ],
+              "tip": "Chờ né auto và stun hết.",
+              "v": 12
+            }
+          ]
+        },
+        {
+          "counters": [
+            [
+              "Rammus",
+              7
+            ]
+          ],
+          "enemies": [
+            "Rammus"
+          ],
+          "enemy": "Rammus",
+          "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+          "legacy": [
+            {
+              "from": "Rammus",
+              "play": "Đợi W/E, đổi mục tiêu; true damage không bị giảm bởi giáp.",
+              "to": "Master Yi",
+              "v": 7,
+              "why": "Phản sát thương và giáp khi W hoạt động; taunt giữ mục tiêu trong tầm."
+            }
+          ],
+          "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+          "side": "R",
+          "specialist": [
+            {
+              "claimIds": [
+                "review-73g-depth-f-yi-alpha-cooldown",
+                "review-73g-rammus-field-durability"
+              ],
+              "evidenceLevel": "E2",
+              "id": "1c-context-specialist-yi-hit-cycle",
+              "inputLevel": "E3",
+              "names": [
+                "Rammus"
+              ],
+              "progress": "unknown",
+              "rankEffect": "none",
+              "selection": "conditional",
+              "side": "enemy",
+              "sourceUrls": [
+                "https://www.wildriftfire.com/guide/master-yi",
+                "https://www.wildriftfire.com/guide/rammus"
+              ],
+              "text": "Yi cần nhịp đòn đủ điều kiện và takedown cho hồi chiêu. Trước Rammus, kiểm tra đòn bị né/chặn/mù hoặc phản sát thương; không suy ra hoàn Q, tiêu đòn hay hồi chiêu chính xác nếu đòn bị từ chối.",
+              "type": "specialist"
+            }
+          ],
+          "threats": [
+            {
+              "cd": "13/13/12/12s",
+              "n": "Rammus",
+              "name": "Frenzying Taunt",
+              "slot": "E",
+              "specific": true,
+              "tags": [
+                "counter",
+                "lockdown"
+              ],
+              "tip": "Taunt + W phản auto; đợi hết hoặc đổi mục tiêu.",
+              "v": 22
+            }
+          ]
+        },
+        {
+          "counters": [
+            [
+              "Nasus",
+              0
+            ]
+          ],
+          "enemies": [
+            "Nasus"
+          ],
+          "enemy": "Nasus",
+          "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+          "legacy": [],
+          "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+          "side": "R",
+          "specialist": [
+            {
+              "claimIds": [
+                "review-73g-depth-f-yi-highlander",
+                "review-73g-depth-f-nasus-wither"
+              ],
+              "evidenceLevel": "E2",
+              "id": "1c-context-specialist-yi-wither",
+              "inputLevel": "E3",
+              "names": [
+                "Nasus"
+              ],
+              "progress": "unknown",
+              "rankEffect": "none",
+              "selection": "conditional",
+              "side": "enemy",
+              "sourceUrls": [
+                "https://www.wildriftfire.com/guide/master-yi",
+                "https://www.wildriftfire.com/guide/nasus"
+              ],
+              "text": "Yi có miễn slow di chuyển trong Highlander trước Nasus, nhưng Wither còn tác động tốc đánh. Chưa xác minh chính xác cách xử lý thành phần giảm tốc đánh khi R đang bật; không coi miễn slow là miễn toàn bộ W.",
+              "type": "specialist"
+            }
+          ],
+          "threats": [
+            {
+              "cd": "14/13/12/11s",
+              "n": "Nasus",
+              "name": "Wither",
+              "slot": "W",
+              "specific": true,
+              "tags": [],
+              "tip": "Kite khi có thể, giảm giá trị Wither bằng disengage; tránh cho farm miễn phí.",
+              "v": 0
+            }
+          ]
+        },
+        {
+          "counters": [
+            [
+              "Malphite",
+              4
+            ]
+          ],
+          "enemies": [
+            "Malphite"
+          ],
+          "enemy": "Malphite",
+          "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+          "legacy": [
+            {
+              "from": "Malphite",
+              "play": "Miễn slow/AS slow của Yi khi R hoạt động là ngoại lệ.",
+              "to": "Master Yi",
+              "v": 4,
+              "why": "Giáp và giảm tốc đánh làm giảm DPS vật lý."
+            }
+          ],
+          "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+          "side": "R",
+          "specialist": [],
+          "threats": [
+            {
+              "cd": "85/80/75s",
+              "n": "Malphite",
+              "name": "Unstoppable Force",
+              "slot": "R",
+              "specific": true,
+              "tags": [
+                "counter",
+                "lockdown",
+                "dive"
+              ],
+              "tip": "Giãn đội hình; giữ công cụ phòng thủ cho engage.",
+              "v": 15
+            }
+          ]
+        },
+        {
+          "counters": [],
+          "enemies": [],
+          "enemy": null,
+          "fight": "Vào sau khi lockdown nguy hiểm đã dùng; đánh mục tiêu tiếp cận được để lấy reset. Chờ đồng đội có thể theo kịp. Không làm tanker mở giao tranh.",
+          "legacy": [],
+          "mission": "Reset carry: vào sau cửa sổ lockdown, tìm takedown đầu tiên; không làm tanker mở giao tranh.",
+          "side": "R",
+          "specialist": [],
+          "threats": []
+        }
+      ],
+      "scope": "actual prematch output; no live readiness or target-selection policy"
+    },
+    "artifactUnchanged": true
+  },
+  "kog": {
+    "status": "HOST_COMPONENT_PASS_NOT_CI",
+    "script": "kog_delivery_probe.cjs",
+    "result": "KOG_COMPONENT_RESULT.json",
+    "scriptBlob": "de3a3ed51cfd4099f6ab1f06203786ae2a1806f1",
+    "resultBlob": "c9846533a7a9fbb8b7bd62977620b31338c155b4",
+    "sourceBlob": "bb8c9179f1e99cbffcf8bf237d828003c9ddb297",
+    "cases": 7,
+    "clientVerified": false
+  },
+  "findings": [
+    "Actual Strategist advice already recommends accessible targets after lockdown. No automatic target selection baseline exists; do not fabricate improvement over it.",
+    "Jax and Rammus have different threat tips but same specialist template grouping denial/retaliation. Paired synthetic action comparisons support distinguishing those effects, not a global ranking or actual champion duel.",
+    "Nasus legacy counter is zero while specialist flags Wither; Malphite legacy AS-slow exception stronger than specialist uncertainty for Nasus. Preserve current scores; require client evidence to resolve.",
+    "Kog'Maw component delivery sensitivity is a bounded transfer; no complete mechanism validation or full Lab run."
+  ],
+  "rollback": {
+    "method": "off-ref restoration of baseline plan, prior QA and deletion of two additive pilot files",
+    "tree": "85fd8f7030f5e720f6598aad97dcba696b9560e5",
+    "exact": true,
+    "liveRevert": false
+  },
+  "remaining": [
+    "Actual 7.3g client tests for eligible Q refund, Jax E vs Q and basic attacks, Rammus retaliation, AS-slow exceptions; no independent reviewer evidence.",
+    "Kog'Maw coefficient and applied-hit/mitigation validation; Galio/Braum scoped mechanisms still open.",
+    "DI-04 rank shadow admission, DI-05 independent comparison, DI-06 explicit owner approval remain blocked."
+  ],
+  "constraints": {
+    "scoringUnchanged": true,
+    "runtimeUnchanged": true,
+    "sourcePinsUnchanged": true,
+    "protectedDataUnchanged": true,
+    "releaseGatesUnchanged": true,
+    "mainMerged": false
+  }
+}
