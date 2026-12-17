@@ -75,3 +75,22 @@ class RiftRuntimeTests(unittest.TestCase):
             result=runtime.execute({},{},"head",path,{"a":fn})
             self.assertEqual(result["jobs"]["a"]["result"]["value"],1)
             self.assertEqual(len(calls),2)
+
+
+    def test_runtime_candidate_append_and_no_repeat(self):
+        from copy import deepcopy
+        from tools import rift_candidate as candidate
+        section=candidate.plan(self.data,self.hashes,"test")
+        if section is None:
+            self.assertTrue(candidate.validate_integrated(self.data) or not runtime.numeric_probes(self.data)["probes"])
+            return
+        raw=(runtime.ROOT/runtime.INPUTS[0]).read_bytes()
+        changed=candidate.append_section(raw,section)
+        data=deepcopy(self.data)
+        data[runtime.INPUTS[0]]=json.loads(changed)
+        self.assertTrue(candidate.validate_integrated(data))
+        self.assertIsNone(candidate.plan(data,self.hashes,"test"))
+        self.assertEqual(runtime.numeric_probes(data)["additional_read"],0)
+        runtime.phase(data)[candidate.SECTION]["rows"][0]["output"]=-999
+        with self.assertRaises(ValueError):
+            candidate.validate_integrated(data)

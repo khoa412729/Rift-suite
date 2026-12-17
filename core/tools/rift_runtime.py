@@ -19,7 +19,7 @@ INPUTS = ("management/backlog.json",
           "evidence/owner_client_tooltip_intake_2026-12-10.json",
           "evidence/owner_client_tooltip_intake_2026-12-11_items2.json",
           "evidence/owner_client_tooltip_intake_2026-12-11_items3.json")
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 # Explicitly reviewed conditional operations, not a generic expression evaluator.
 # Values are always read from original captures; no copied coefficients.
 RULES = [
@@ -412,6 +412,7 @@ def numeric_probes(data):
     prior = {(r["folder"],r["index"],k)
              for rows in (deep["item_formula_probes"]["rows"],p["numeric_residual_formula_followup"]["rows"])
              for r in rows for k in r["keys"]}
+    prior.update(tuple(loc) for row in p.get("runtime_numeric_followup",{}).get("rows",[]) for loc in row["pointers"])
     unused = set(residual)-prior
     by_identity = {}
     for loc in sorted(unused):
@@ -443,7 +444,7 @@ def numeric_probes(data):
     return {"numeric_universe":len(residual),"prior_read":len(set(residual)&prior),
             "additional_read":len(seen),"remaining":len(queue),"probes":results,
             "unexecuted_rules":review,"queue":queue,
-            "limit":"Distinct from the two previous deep probe sets only; may overlap other Core formulas or static traces. Candidate arithmetic, not gameplay."}
+            "limit":"Distinct from previous deep and integrated runtime probe sets only; may overlap other Core formulas or static traces. Candidate arithmetic, not gameplay."}
 
 def source_queue(data):
     rows = data[INPUTS[0]]["active_development"]["client_tooltip_intake"]["unified_item_qa"]["source_limit_followup"]["rows"]
