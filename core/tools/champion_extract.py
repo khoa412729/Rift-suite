@@ -108,16 +108,20 @@ def ocr(data, panel, language, executable, timeout):
     attempts = []
     panel_start, divider_score = detect_panel_start(image)
     # Keep the raw text and coordinates from each profile; never invent numeric values.
-    for profile, rect in PROFILES.items():
-        rect = (panel_start + .006 if profile == "panel" else max(.47,panel_start-.006), rect[1], rect[2], rect[3])
+    profiles = list(PROFILES.items()) + [("short_top", (.56,.055,.955,.36))]
+    for profile, rect in profiles:
+        if profile == "short_top" and (panel == "stats" or any(a["median_confidence"] >= 75 and a["word_count"] >= 8 for a in attempts)):
+            continue
+        rect = (panel_start + .006 if profile != "wide" else max(.47,panel_start-.006), rect[1], rect[2], rect[3])
         crop = tuple(round(x * (width if i % 2 == 0 else height)) for i, x in enumerate(rect))
         frame = ImageOps.grayscale(image.crop(crop))
         frame = ImageOps.autocontrast(frame, cutoff=1)
         if profile == "wide":
             frame = ImageEnhance.Contrast(frame).enhance(1.6)
-        if frame.width < 1200:
-            scale = 1200 / frame.width
-            frame = frame.resize((1200, round(frame.height * scale)))
+        minimum_width = 1600 if profile == "short_top" else 1200
+        if frame.width < minimum_width:
+            scale = minimum_width / frame.width
+            frame = frame.resize((minimum_width, round(frame.height * scale)))
         # Text is predominantly light on dark. Invert to suit standard OCR layout.
         frame = ImageOps.invert(frame)
         with tempfile.TemporaryDirectory() as td:
@@ -125,7 +129,7 @@ def ocr(data, panel, language, executable, timeout):
             frame.save(path)
             env = dict(os.environ, OMP_THREAD_LIMIT="1")
             proc = subprocess.run([executable, str(path), "stdout", "-l", language, "--psm",
-                                   "6" if panel == "stats" else "11", "-c", "tessedit_create_tsv=1"],
+                                   "6" if panel == "stats" or profile == "short_top" else "11", "-c", "tessedit_create_tsv=1"],
                                   capture_output=True, text=True, encoding="utf-8",
                                   errors="replace", env=env, timeout=timeout)
             if proc.returncode:
@@ -137,6 +141,8 @@ def ocr(data, panel, language, executable, timeout):
         raise ValueError("both OCR profiles returned no words")
     chosen = max(attempts, key=lambda x: x["median_confidence"] * min(1, x["word_count"] / 18))
     flags = []
+    if chosen["profile"] == "short_top":
+        flags.append("partial_crop_candidate")
     if chosen["median_confidence"] < 75 or chosen["word_count"] < 8:
         flags.append("low_confidence_or_sparse")
     if panel == "stats" and not any(l["numeric_tokens"] for l in chosen["lines"]):
