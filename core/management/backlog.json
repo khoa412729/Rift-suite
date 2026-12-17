@@ -57180,6 +57180,520 @@
         "remaining": "32 incomplete item source questions retained. Exact applicability, simultaneous event arbitration, unresolved map/actor timing, field-to-formula coverage and whole-Core acceptance remain open. No empirical work, runtime, pin, consumer implementation or release changes.",
         "native_ci": "pending",
         "current_admission": false
+      },
+      "numeric_residual_formula_followup": {
+        "date": "2026-12-17",
+        "baseline": "5e93225c65e50e7edb560d358899d958b0db32e3",
+        "state": "residual_numeric_reference_qa_candidate",
+        "verified_baseline_ci": {
+          "core": 50059760428,
+          "yi_lab": 50059760357,
+          "laboratory": "in_progress",
+          "strategy": "in_progress"
+        },
+        "rows": [
+          {
+            "id": "abyssal_target_magic_candidate",
+            "folder": 3,
+            "index": 69,
+            "keys": [
+              "magic_damage_taken_increase_fraction"
+            ],
+            "inputs": [
+              200
+            ],
+            "expected": 224,
+            "limit": "Given eligible magic packet and one active debuff; no resist, source, or multi-owner order.",
+            "current_admission": false
+          },
+          {
+            "id": "twinguard_full_bonus_buckets",
+            "folder": 3,
+            "index": 90,
+            "keys": [
+              "full_stack_bonus_armor_increase_fraction",
+              "full_stack_bonus_mr_increase_fraction",
+              "full_stack_tenacity_fraction",
+              "full_stack_size_fraction"
+            ],
+            "inputs": [
+              80,
+              50
+            ],
+            "expected": [
+              24,
+              15,
+              0.2,
+              0.2
+            ],
+            "limit": "Increment to supplied bonus resistance buckets at full stacks; no combined tenacity or champion combat claim.",
+            "current_admission": false
+          },
+          {
+            "id": "ardent_separate_grants",
+            "folder": 3,
+            "index": 92,
+            "keys": [
+              "attack_speed_fraction",
+              "attack_bonus_magic_flat"
+            ],
+            "inputs": [
+              0.8,
+              3
+            ],
+            "expected": [
+              0.2,
+              75
+            ],
+            "limit": "Illustrative attack-speed base and three eligible hits; no stacked owner buffs, on-hit multiplication or final attack speed.",
+            "current_admission": false
+          },
+          {
+            "id": "armor_boot_shield_endpoints",
+            "folder": 2,
+            "index": 52,
+            "keys": [
+              "physical_shield_base_range",
+              "physical_shield_max_hp_ratio"
+            ],
+            "inputs": [
+              2000
+            ],
+            "expected": [
+              120,
+              240
+            ],
+            "limit": "Endpoint arithmetic only; level interpolation, incoming source and sampling unknown.",
+            "current_admission": false
+          },
+          {
+            "id": "magic_boot_shield_endpoints",
+            "folder": 2,
+            "index": 51,
+            "keys": [
+              "magic_shield_base_range",
+              "magic_shield_max_hp_ratio"
+            ],
+            "inputs": [
+              2000
+            ],
+            "expected": [
+              120,
+              240
+            ],
+            "limit": "Endpoint arithmetic only; level interpolation, incoming source and sampling unknown.",
+            "current_admission": false
+          },
+          {
+            "id": "cleaver_separate_speed_branches",
+            "folder": 3,
+            "index": 7,
+            "keys": [
+              "move_speed_on_physical_damage_flat",
+              "move_speed_toward_5_stack_champion_flat",
+              "ranged_move_speed_multiplier"
+            ],
+            "inputs": [],
+            "expected": [
+              20,
+              40,
+              10,
+              20
+            ],
+            "limit": "Each branch separately; do not add or select simultaneous branch.",
+            "current_admission": false
+          },
+          {
+            "id": "botrk_raw_floor_branches",
+            "folder": 3,
+            "index": 9,
+            "keys": [
+              "basic_attack_on_hit_physical_current_hp_fraction",
+              "melee_fraction",
+              "min_damage"
+            ],
+            "inputs": [
+              100,
+              1000
+            ],
+            "expected": [
+              15,
+              15,
+              60,
+              90
+            ],
+            "limit": "Supplied current health, separate displayed general/melee branches; no monster cap, mitigation or attack eligibility.",
+            "current_admission": false
+          },
+          {
+            "id": "blackfire_raw_tick_branches",
+            "folder": 3,
+            "index": 54,
+            "keys": [
+              "burn_magic_per_second_flat",
+              "burn_magic_per_second_ap_fraction",
+              "monster_burn_magic_per_second_ap_fraction"
+            ],
+            "inputs": [
+              200
+            ],
+            "expected": [
+              24,
+              4
+            ],
+            "limit": "Base ordinary tick and explicitly separate monster AP component, no inferred monster total or stacking.",
+            "current_admission": false
+          },
+          {
+            "id": "dusk_dawn_damage_heal_separate",
+            "folder": 3,
+            "index": 65,
+            "keys": [
+              "bonus_magic_base_ad_fraction",
+              "bonus_magic_ap_fraction",
+              "self_heal_bonus_hp_fraction",
+              "self_heal_ap_fraction",
+              "additional_attack_effect_applications"
+            ],
+            "inputs": [
+              100,
+              200,
+              500
+            ],
+            "expected": [
+              95,
+              35,
+              1
+            ],
+            "limit": "Distinct raw damage, self heal and additional effect count; do not repeat own Spellblade or assign structure multiplier.",
+            "current_admission": false
+          },
+          {
+            "id": "fimbulwinter_given_target_count",
+            "folder": 3,
+            "index": 76,
+            "keys": [
+              "shield_flat",
+              "shield_max_mana_fraction",
+              "shield_increase_if_more_than_one_nearby_enemy_champion_fraction",
+              "ranged_shield_multiplier",
+              "bonus_hp_max_mana_fraction",
+              "mana_spent_refund_fraction"
+            ],
+            "inputs": [
+              1000,
+              80
+            ],
+            "expected": [
+              165,
+              297,
+              82.5,
+              148.5,
+              150,
+              12
+            ],
+            "limit": "Inputs supply eligibility and count branch; no nearby radius or timing assumption.",
+            "current_admission": false
+          },
+          {
+            "id": "force_nature_full_increment",
+            "folder": 3,
+            "index": 82,
+            "keys": [
+              "full_stack_move_speed_fraction",
+              "full_stack_bonus_magic_resistance"
+            ],
+            "inputs": [
+              350
+            ],
+            "expected": [
+              21,
+              70
+            ],
+            "limit": "Nominal speed increment and flat MR, no speed soft cap or same-event full-stack activation.",
+            "current_admission": false
+          },
+          {
+            "id": "horizon_given_eligible_distance",
+            "folder": 3,
+            "index": 51,
+            "keys": [
+              "distance_threshold",
+              "damage_amplification_fraction"
+            ],
+            "inputs": [
+              599,
+              600,
+              601,
+              100
+            ],
+            "expected": [
+              100,
+              110,
+              110
+            ],
+            "limit": "Conditional displayed threshold on supplied distance; source-specific distance origin and first-hit amplification unresolved.",
+            "current_admission": false
+          },
+          {
+            "id": "hullbreaker_raw_target_branches",
+            "folder": 3,
+            "index": 12,
+            "keys": [
+              "bonus_physical_base_ad_fraction",
+              "bonus_physical_hp_fraction",
+              "structure_hp_fraction",
+              "ranged_damage_multiplier"
+            ],
+            "inputs": [
+              100,
+              2000
+            ],
+            "expected": [
+              260,
+              340,
+              104,
+              136
+            ],
+            "limit": "Supplied owner max HP per bounded historical reference, no counter ordering or final structure damage.",
+            "current_admission": false
+          },
+          {
+            "id": "immortal_treads_nominal_omnivamp",
+            "folder": 2,
+            "index": 68,
+            "keys": [
+              "base_omnivamp_fraction",
+              "omnivamp_per_champion_takedown_fraction",
+              "additional_omnivamp_cap_fraction"
+            ],
+            "inputs": [
+              3,
+              20
+            ],
+            "expected": [
+              0.065,
+              0.1
+            ],
+            "limit": "Conditional credited takedown count; no game reward or eligible damage class.",
+            "current_admission": false
+          },
+          {
+            "id": "liandry_raw_burn",
+            "folder": 3,
+            "index": 61,
+            "keys": [
+              "burn_magic_target_max_hp_per_second_fraction"
+            ],
+            "inputs": [
+              2500
+            ],
+            "expected": 50,
+            "limit": "Single eligible raw tick; no monster cap, duration or damage amplification order.",
+            "current_admission": false
+          },
+          {
+            "id": "malignance_raw_and_flat_reduction",
+            "folder": 3,
+            "index": 52,
+            "keys": [
+              "magic_damage_flat",
+              "magic_damage_ap_fraction",
+              "magic_resistance_reduction_flat"
+            ],
+            "inputs": [
+              200,
+              80
+            ],
+            "expected": [
+              70,
+              70
+            ],
+            "limit": "Independent raw damage and nominal flat MR change on supplied target; no ordering.",
+            "current_admission": false
+          },
+          {
+            "id": "muramana_mana_stat_and_refund",
+            "folder": 3,
+            "index": 2,
+            "keys": [
+              "bonus_ad_max_mana_fraction",
+              "mana_spent_refund_fraction"
+            ],
+            "inputs": [
+              1200,
+              100
+            ],
+            "expected": [
+              24,
+              15
+            ],
+            "limit": "Max mana and eligible spend supplied; no same-event sampling or Shock packet.",
+            "current_admission": false
+          },
+          {
+            "id": "riftmaker_nominal_full_stack",
+            "folder": 3,
+            "index": 67,
+            "keys": [
+              "damage_increase_cap_fraction",
+              "omnivamp_at_max_melee_fraction",
+              "omnivamp_at_max_ranged_fraction",
+              "bonus_ap_bonus_hp_fraction"
+            ],
+            "inputs": [
+              250,
+              500
+            ],
+            "expected": [
+              270,
+              0.1,
+              0.06,
+              10
+            ],
+            "limit": "Separate full-stack packet candidate, omnivamp rates and AP increment; no actual heal or stacking.",
+            "current_admission": false
+          },
+          {
+            "id": "stormsurge_separate_gate_and_raw",
+            "folder": 3,
+            "index": 53,
+            "keys": [
+              "target_max_hp_threshold_fraction",
+              "delayed_magic_damage_flat",
+              "delayed_magic_damage_ap_fraction",
+              "delay_s"
+            ],
+            "inputs": [
+              2000,
+              200,
+              100
+            ],
+            "expected": [
+              500,
+              145,
+              102
+            ],
+            "limit": "Threshold amount, raw delayed payload and nominal deadline; no threshold window arbitration.",
+            "current_admission": false
+          },
+          {
+            "id": "collector_nominal_threshold_growth",
+            "folder": 3,
+            "index": 24,
+            "keys": [
+              "initial_execute_max_hp_fraction",
+              "threshold_per_execute_fraction"
+            ],
+            "inputs": [
+              4,
+              2000
+            ],
+            "expected": 108,
+            "limit": "Supplied prior qualifying executes; no claim of cap, event ordering or execute on nonchampion.",
+            "current_admission": false
+          },
+          {
+            "id": "unending_despair_given_damage",
+            "folder": 3,
+            "index": 88,
+            "keys": [
+              "magic_damage_owner_max_hp_fraction",
+              "heal_fraction_of_damage_dealt"
+            ],
+            "inputs": [
+              3000,
+              40
+            ],
+            "expected": [
+              90,
+              100
+            ],
+            "limit": "Raw outgoing packet and separately supplied damage dealt for heal; no pre/post basis inference.",
+            "current_admission": false
+          },
+          {
+            "id": "trinity_separate_hit_grants",
+            "folder": 3,
+            "index": 19,
+            "keys": [
+              "attack_hit_move_speed_flat",
+              "ranged_move_speed_multiplier",
+              "spellblade_bonus_physical_base_ad_fraction"
+            ],
+            "inputs": [
+              100
+            ],
+            "expected": [
+              20,
+              10,
+              200
+            ],
+            "limit": "Conditional flat speed branches and raw Spellblade; no reduced structure coefficient.",
+            "current_admission": false
+          },
+          {
+            "id": "rocketbelt_raw_single_extra",
+            "folder": 2,
+            "index": 61,
+            "keys": [
+              "magic_damage_base",
+              "ap_ratio",
+              "additional_rocket_damage_multiplier"
+            ],
+            "inputs": [
+              200
+            ],
+            "expected": [
+              140,
+              14
+            ],
+            "limit": "One main and one extra nominal raw packet; no collision, target selection or total hit count.",
+            "current_admission": false
+          }
+        ],
+        "source_rechecks": [
+          {
+            "entity": "item:dusk-and-dawn",
+            "url": "https://wildrifter.com/en/items/dusk-and-dawn",
+            "scope": "7.3h-labelled community page; translated JP wiki",
+            "disposition": "no_exact_structure_multiplier; source redistribution restricted, no facts imported",
+            "current_admission": false
+          },
+          {
+            "entity": "item:sunfire-aegis",
+            "url": "https://wrpocket.app/en/items/sunfire-aegis",
+            "scope": "community effect and dated 7.3 history",
+            "disposition": "level-dependent endpoints only; no interpolation or breakpoints; existing owner values unchanged",
+            "current_admission": false
+          },
+          {
+            "entity": "item:trinity-force",
+            "url": "https://wiki.leagueoflegends.com/en-us/WR%3ATrinity_Force",
+            "scope": "search preview only; direct read inaccessible",
+            "disposition": "no evidence promotion",
+            "current_admission": false
+          },
+          {
+            "entity": "item:lich-bane",
+            "url": "https://liquipedia.net/wildrift/Lich_Bane",
+            "scope": "search preview only; direct read inaccessible",
+            "disposition": "no evidence promotion",
+            "current_admission": false
+          }
+        ],
+        "metrics": {
+          "probes": 23,
+          "additional_exact_numeric_pointers": 66,
+          "numeric_residual_universe": 210,
+          "previously_in_deep_formula_probes": 57,
+          "remaining_outside_these_two_probe_sets": 87,
+          "actual_results": 0,
+          "current_admissions": 0
+        },
+        "limit": "Exact residual pointer coverage of these two documentary probe sets only; may overlap existing Core reference recipes or static traces. No claim of global coverage increase, runtime implementation, exact gameplay or closure of 32 incomplete source questions.",
+        "native_ci": "pending",
+        "current_admission": false
       }
     }
   }

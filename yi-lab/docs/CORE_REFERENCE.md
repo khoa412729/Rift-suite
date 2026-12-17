@@ -74,3 +74,6 @@ Reviewed deep residual readthrough and map/owner conditional QA, exact backlog b
 
 
 Reviewed Map actor/formula follow-up at exact backlog blob `89e37dbb0fe7f78be5ef54d0e2191ab246b2c62a`; documentary compatibility hash only, no model coefficient, protected pin, runtime or release change. Candidate native QA pending.
+
+
+Reviewed numeric residual formula follow-up at exact backlog blob `91cbfd85854980dbe7ecfac98ef1facb6c05517b`; documentary compatibility hash only, no model coefficient, protected pin or runtime change. Candidate native QA pending.

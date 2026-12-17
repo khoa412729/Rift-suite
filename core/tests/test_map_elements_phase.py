@@ -840,3 +840,72 @@ class MapElementsPhaseTests(unittest.TestCase):
             self.assertTrue(r["limit"])
             self.assertFalse(r["current_admission"])
         self.assertEqual((len(rows),len(refs)),(q["metrics"]["formula_probes"],q["metrics"]["formula_unique_map_keys"]))
+
+
+    def test_numeric_residual_formula_followup_exact_reads(self):
+        q = self.phase["numeric_residual_formula_followup"]
+        d = self.phase["deep_component_readthrough"]
+        residual = {(r["folder"],r["index"],k):r["id"] for r in d["item_residual_readthrough"]["rows"] for k in r["categories"].get("numeric_parameter",[])}
+        previous = {(r["folder"],r["index"],k) for r in d["item_formula_probes"]["rows"] for k in r["keys"]}
+        items = next(f["files"] for f in self.owner["folders"] if f["name"]=="Items")
+        obs = {n:load("evidence/owner_client_tooltip_intake_2026-12-11_items%d.json"%n)["observations"] for n in (2,3)}
+        shield = lambda p,x:[v+x[0]*p[1] for v in p[0]]
+        def winter(p,x):
+            a = p[0]+p[1]*x[0]
+            b = a*(1+p[2])
+            return [a,b,a*p[3],b*p[3],p[4]*x[0],p[5]*x[1]]
+        def hull(p,x):
+            a,b = p[0]*x[0]+p[1]*x[1],p[0]*x[0]+p[2]*x[1]
+            return [a,b,a*p[3],b*p[3]]
+        formulas = {
+            "abyssal_target_magic_candidate":lambda p,x:x[0]*(1+p[0]),
+            "twinguard_full_bonus_buckets":lambda p,x:[x[0]*p[0],x[1]*p[1],p[2],p[3]],
+            "ardent_separate_grants":lambda p,x:[x[0]*p[0],x[1]*p[1]],
+            "armor_boot_shield_endpoints":shield,"magic_boot_shield_endpoints":shield,
+            "cleaver_separate_speed_branches":lambda p,x:[p[0],p[1],p[0]*p[2],p[1]*p[2]],
+            "botrk_raw_floor_branches":lambda p,x:[max(v*k,p[2]) for v in x for k in p[:2]],
+            "blackfire_raw_tick_branches":lambda p,x:[p[0]+p[1]*x[0],p[2]*x[0]],
+            "dusk_dawn_damage_heal_separate":lambda p,x:[p[0]*x[0]+p[1]*x[1],p[2]*x[2]+p[3]*x[1],p[4]],
+            "fimbulwinter_given_target_count":winter,
+            "force_nature_full_increment":lambda p,x:[p[0]*x[0],p[1]],
+            "horizon_given_eligible_distance":lambda p,x:[x[3]*(1+(p[1] if v>=p[0] else 0)) for v in x[:3]],
+            "hullbreaker_raw_target_branches":hull,
+            "immortal_treads_nominal_omnivamp":lambda p,x:[p[0]+min(v*p[1],p[2]) for v in x],
+            "liandry_raw_burn":lambda p,x:p[0]*x[0],
+            "malignance_raw_and_flat_reduction":lambda p,x:[p[0]+p[1]*x[0],x[1]-p[2]],
+            "muramana_mana_stat_and_refund":lambda p,x:[p[0]*x[0],p[1]*x[1]],
+            "riftmaker_nominal_full_stack":lambda p,x:[x[0]*(1+p[0]),p[1],p[2],p[3]*x[1]],
+            "stormsurge_separate_gate_and_raw":lambda p,x:[x[0]*p[0],p[1]+p[2]*x[1],x[2]+p[3]],
+            "collector_nominal_threshold_growth":lambda p,x:(p[0]+p[1]*x[0])*x[1],
+            "unending_despair_given_damage":lambda p,x:[p[0]*x[0],p[1]*x[1]],
+            "trinity_separate_hit_grants":lambda p,x:[p[0],p[0]*p[1],p[2]*x[0]],
+            "rocketbelt_raw_single_extra":lambda p,x:[p[0]+p[1]*x[0],(p[0]+p[1]*x[0])*p[2]],
+        }
+        seen = set()
+        self.assertEqual(set(formulas),{r["id"] for r in q["rows"]})
+        self.assertEqual(len(formulas),len(q["rows"]))
+        for r in q["rows"]:
+            n,i = r["folder"],r["index"]
+            facts = items[i]["sample"]["facts"] if n==1 else obs[n][i]["effect"]
+            for k in r["keys"]:
+                ptr = (n,i,k)
+                self.assertIn(ptr,residual)
+                self.assertNotIn(ptr,previous|seen)
+                seen.add(ptr)
+            val = formulas[r["id"]]([facts[k] for k in r["keys"]],r["inputs"])
+            if isinstance(val,list):
+                self.assertEqual(len(val),len(r["expected"]))
+                for a,b in zip(val,r["expected"]):
+                    self.assertAlmostEqual(a,b)
+            else:
+                self.assertAlmostEqual(val,r["expected"])
+            self.assertTrue(r["limit"])
+            self.assertFalse(r["current_admission"])
+        m = q["metrics"]
+        self.assertEqual(len(q["rows"]),m["probes"])
+        self.assertEqual(len(seen),m["additional_exact_numeric_pointers"])
+        self.assertEqual(len(residual),m["numeric_residual_universe"])
+        self.assertEqual(len(previous & set(residual)),m["previously_in_deep_formula_probes"])
+        self.assertEqual(len(set(residual)-previous-seen),m["remaining_outside_these_two_probe_sets"])
+        self.assertEqual((m["actual_results"],m["current_admissions"]),(0,0))
+        self.assertTrue(all(not r["current_admission"] for r in q["source_rechecks"]))
