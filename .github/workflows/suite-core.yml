@@ -20,6 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: python -m tools.rift_runtime --out out/rift-runtime.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rift-runtime-receipt
+          path: core/out/rift-runtime.json
       - run: python -m unittest discover -s tests -v
       - run: python tools/check_baseline.py
       - run: python tools/check_knowledge.py
