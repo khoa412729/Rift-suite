@@ -10,6 +10,9 @@ class ChampionExtractTests(unittest.TestCase):
         self.assertEqual(ce.capture_identity("Champions/Master Yi/09_R_stats.jpg")["slot"], "R")
         self.assertEqual(ce.capture_identity("Jayce/Hammer_Q_description.jpg")["form"], "hammer")
         self.assertIsNone(ce.capture_identity("Nidalee/unknown.jpg")["slot"])
+    def test_reject_plain_text_output(self):
+        with self.assertRaises(ValueError):
+            ce.parse_tsv("Hồi chiêu 17 16 15 14")
     def test_numeric_tokens_preserved(self):
         header = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
         row = "5\t1\t1\t1\t1\t1\t10\t20\t30\t40\t93.2\t7,5\n"

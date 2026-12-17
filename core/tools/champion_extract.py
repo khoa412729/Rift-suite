@@ -64,7 +64,10 @@ def sources(path):
 
 def parse_tsv(text):
     groups = {}
-    for row in csv.DictReader(io.StringIO(text), delimiter="\t", quoting=csv.QUOTE_NONE):
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")), delimiter="\t", quoting=csv.QUOTE_NONE)
+    if not {"level", "conf", "text", "left", "top", "width", "height"}.issubset(reader.fieldnames or []):
+        raise ValueError("Tesseract returned no valid TSV header")
+    for row in reader:
         if row.get("level") != "5" or not (row.get("text") or "").strip():
             continue
         try:
@@ -110,7 +113,7 @@ def ocr(data, panel, language, executable, timeout):
             frame.save(path)
             env = dict(os.environ, OMP_THREAD_LIMIT="1")
             proc = subprocess.run([executable, str(path), "stdout", "-l", language, "--psm",
-                                   "6" if panel == "stats" else "11", "tsv"],
+                                   "6" if panel == "stats" else "11", "-c", "tessedit_create_tsv=1"],
                                   capture_output=True, text=True, encoding="utf-8",
                                   errors="replace", env=env, timeout=timeout)
             if proc.returncode:
@@ -118,6 +121,8 @@ def ocr(data, panel, language, executable, timeout):
         result = parse_tsv(proc.stdout)
         result.update({"profile": profile, "crop_original": crop, "ocr_image_size": list(frame.size)})
         attempts.append(result)
+    if not any(a["word_count"] for a in attempts):
+        raise ValueError("both OCR profiles returned no words")
     chosen = max(attempts, key=lambda x: x["median_confidence"] * min(1, x["word_count"] / 18))
     flags = []
     if chosen["median_confidence"] < 75 or chosen["word_count"] < 8:
