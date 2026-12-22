@@ -17,6 +17,55 @@ function crc32(buf) {
   for (const b of buf) c=(c>>>8)^table[(c^b)&255];
   return (~c)>>>0;
 }
+
+// Census of plain, directly readable JSON records and recognizable file signatures.
+// Do not interpret opaque data or copy content. A candidate is not validated gameplay.
+function plainEvidence(content, name, result) {
+  const head=content.subarray(0,16);
+  const sig=head.toString('ascii');
+  const kind=sig.startsWith('FBAU')?'FBAU':sig.startsWith('UnityFS')?'UnityFS':sig.startsWith('UnityRaw')?'UnityRaw':sig.startsWith('UnityWeb')?'UnityWeb':head.subarray(0,4).toString('hex')==='1b4c7561'?'Lua':head.subarray(0,4).toString('hex')==='89504e47'?'PNG':head.subarray(0,4).toString('hex')==='504b0304'?'ZIP':head.subarray(0,4).toString('hex')==='7f454c46'?'ELF':sig.startsWith('SQLite format 3')?'SQLite':head.subarray(0,2).toString('hex')==='1f8b'?'gzip':'other';
+  result.signatures[kind]=(result.signatures[kind]||0)+1;
+  if(kind==='Lua'){
+    const v=head.length>=5?'0x'+head[4].toString(16).padStart(2,'0'):'short';
+    result.luaVersions[v]=(result.luaVersions[v]||0)+1;
+    const f=head.length>=6?'0x'+head[5].toString(16).padStart(2,'0'):'short';
+    const pair=v+'/'+f;
+    result.luaVersionFormats[pair]=(result.luaVersionFormats[pair]||0)+1;
+  }
+  // Only attempt JSON for entries with a matching extension or plaintext leading token.
+  let i=content.subarray(0,3).toString('hex')==='efbbbf'?3:0;
+  while(i<content.length && [9,10,13,32].includes(content[i]))i++;
+  if(content[i]!==0x7b&&content[i]!==0x5b&&!name.toLowerCase().endsWith('.json'))return;
+  let value;
+  try {value=JSON.parse(content.toString('utf8').replace(/^\uFEFF/,''));}
+  catch {result.jsonParseFailures++;if(name.toLowerCase().endsWith('.json'))result.jsonExtensionFailures++;return;}
+  result.jsonFiles++;
+  const pending=[value];let candidates=0;
+  const norm=k=>k.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const fields=new Set(['hp','health','maxhealth','basehp','basehealth','attackdamage','ad','abilitypower','ap','armor','magicresistance','mr','mana','cooldown','resourcecost','attackrange','attackspeed','damageratio','damage','movespeed','movement speed'.replace(' ','')]);
+  const identities=new Set(['id','hero','heroid','champion','championid','skillid','spellid','itemid','runeid','name','internalname','key']);
+  const entitySpecific=new Set(['heroid','championid','skillid','spellid','itemid','runeid']);
+  const numeric=v=>typeof v==='number'&&Number.isFinite(v)||Array.isArray(v)&&v.length>0&&v.every(x=>typeof x==='number'&&Number.isFinite(x));
+  while(pending.length){
+    const v=pending.pop();
+    if(!v||typeof v!=='object')continue;
+    if(Array.isArray(v)){for(const x of v)if(x&&typeof x==='object')pending.push(x);continue;}
+    result.jsonObjects++;
+    let identified=false,specific=false;const matched=[];
+    for(const [k,x] of Object.entries(v)){
+      const key=norm(k);
+      if(identities.has(key)&&(typeof x==='string'||typeof x==='number'))identified=true;
+      if(entitySpecific.has(key)&&(typeof x==='string'||typeof x==='number'))specific=true;
+      if(fields.has(key)&&numeric(x))matched.push(key);
+      if(x&&typeof x==='object')pending.push(x);
+    }
+    // This is intentionally a broad evidence filter, not proof of domain or correctness.
+    if(identified&&matched.length){candidates++;result.candidateObjects++;if(specific)result.specificCandidateObjects++;
+      for(const k of matched)result.candidateFields[k]=(result.candidateFields[k]||0)+1;}
+  }
+  if(candidates)result.candidateFiles.push({name,candidates});
+}
+
 function inspect(apk) {
   const fd=fs.openSync(apk,'r');
   function read(off,len) {
@@ -51,7 +100,7 @@ function inspect(apk) {
     }
     const prefix='assets/assetpack/', byName=new Map(entries.map(x=>[x.name,x]));
     const meta=new Map(), wanted=new Set(['PADSet.json','filelist.bytes','Res/LVDATA.bytes','Res/LCData.bytes','Res/LUAData.bytes'].map(x=>prefix+x));
-    const out={apk:path.basename(apk),archiveBytes:size,entries:count,crcPassed:0,uncompressedBytes:0,fbau:0,luaBytecode:0,errors:[],vfsHeaders:[]};
+    const out={apk:path.basename(apk),archiveBytes:size,entries:count,crcPassed:0,uncompressedBytes:0,fbau:0,luaBytecode:0,errors:[],vfsHeaders:[],plainEvidence:{signatures:{},luaVersions:{},luaVersionFormats:{},jsonFiles:0,jsonParseFailures:0,jsonExtensionFailures:0,jsonObjects:0,candidateObjects:0,specificCandidateObjects:0,candidateFields:{},candidateFiles:[]}};
     for(const x of entries){
       try {
         if(x.flags&1) throw Error('ZIP entry encrypted');
@@ -62,6 +111,7 @@ function inspect(apk) {
         if(!content) throw Error('unsupported ZIP compression method');
         if(content.length!==x.size || crc32(content)!==x.crc) throw Error('length or CRC mismatch');
         out.crcPassed++;out.uncompressedBytes+=content.length;
+        plainEvidence(content,x.name,out.plainEvidence);
         if(content.subarray(0,4).toString()==='FBAU')out.fbau++;
         if(content.subarray(0,4).toString('hex')==='1b4c7561')out.luaBytecode++;
         if(wanted.has(x.name))meta.set(x.name,content.toString('utf8'));
