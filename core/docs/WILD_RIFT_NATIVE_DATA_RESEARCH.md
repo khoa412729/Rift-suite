@@ -64,3 +64,32 @@ This checkpoint does not change canonical data, runtime activation, simulation, 
 ## 2026-12-23 follow-up
 
 Six reference forks reviewed and their available structured data/indexes compared. See [fork reference audit](WILD_RIFT_FORK_REFERENCE_AUDIT.md) and `core/tools/fork_reference_audit.mjs`. This supplements native-client investigation without replacing the verified device baseline or authorizing product work.
+
+## 2026-12-23 live continuation — plaintext census and cross-branch reconciliation
+
+POCO was online, native Node available, and installed package versionCode 7281364 matched the prior research device baseline. The same three installed APKs were read directly with the updated inventory tool. Both runs finished with 3,092/3,092 CRC passes, identical aggregate byte and manifest counts and zero archive errors. Ordinary runtime shell did not expose ADB in PATH; OBB was empty and the app-specific shared media/data paths were not visible through that runtime. This is a scoped live observation, not a conclusion that the resources are absent from the phone. No security settings were changed.
+
+New observations (archive entries only; signatures are based on the first bytes, not full parsers):
+
+| Metric | base | arm64 split | PAD split | total |
+|---|---:|---:|---:|---:|
+| FBAU | 0 | 0 | 1,431 | 1,431 |
+| PNG | 355 | 0 | 0 | 355 |
+| ELF | 0 | 46 | 0 | 46 |
+| Lua signature | 0 | 0 | 22 | 22 |
+| Other/unclassified | 1,199 | 10 | 29 | 1,238 |
+| Parsed JSON | 7 | 0 | 2 | 9 |
+| JSON parse attempts failed | 4 | 0 | 0 | 4 |
+| Failed attempts with .json suffix | 2 | 0 | 0 | 2 |
+| JSON objects traversed | 77 | 0 | 3 | 80 |
+| Numeric gameplay-field + identity candidates | 0 | 0 | 0 | 0 |
+
+No UnityFS, UnityRaw, UnityWeb, ZIP, gzip or SQLite leading signatures in this census. All 22 Lua-signature entries have header version/format pair 0x53/0x01; the [upstream Lua 5.3 format field](https://www.lua.org/source/5.3/lundump.h.html) is 0, so this does not establish standard-loader compatibility. The candidate scan finds named numeric fields (including nonempty numeric arrays) co-located with an identity field in plain JSON objects only; it cannot rule out other schemas or non-JSON formats. Four failed parse attempts are not necessarily JSON; two had a .json suffix. No contents or numeric values from game assets exported.
+
+Tool: `core/tools/native_client_inventory.mjs`; code commit `bc8fd4a9a34198bda0fe3fc6a070a48adfe70f87`. Local syntax check succeeded. One synthetic ZIP fixture containing a JSON object with numeric HP and fractional cooldown, nested nonnumeric/empty/mixed arrays, a malformed JSON entry, a synthetic Lua 0x53/0x01 header and an opaque FBAU header passed 11 assertions (CRC, error count, parsed/failed counts, traversed objects, candidate fields and header recognition). No game assets or raw binary data stored. Two real on-device runs succeeded; the last included the Lua format byte and JSON extension-failure counts.
+
+### Reconcile separate native research branch
+
+Do not treat the prior unlocated-VFS count as current project-wide status. Independently discovered [draft PR #6](https://github.com/khoa412729/Rift-suite/pull/6), head `5b09a0570b14e04afde5c93a593b2230f6564854`, with [device evidence](https://github.com/khoa412729/Rift-suite/blob/5b09a0570b14e04afde5c93a593b2230f6564854/core/research/native-data/README.md). The PR records successful authorized device observations: all 2,057/2,057 APK VFS references reconciled, 2,058/2,058 external index references, 2,646 VFS files across three storage groups, 21,741 supplemental .bytes bundles, resource version 7.3.103.224, and VFS header relationships across all 2,646 files. The PR's exact-head Suite core QA workflow concluded SUCCESS (GitHub readback on this turn). These are existing PR observations, not a claim that this turn independently repeated private storage reads. It records zero validated gameplay records. No merge, runtime activation, raw proprietary file export or canonical data changes in this turn.
+
+Current unresolved question: a readable, authorized source of validated numerical gameplay values, with patch/region provenance and independent public or in-game verification. Do not infer numerical data from file names or code symbols. The APK-only plaintext census and the PR's supplemental storage/header census answer different scope questions; use both records when resuming.
