@@ -720,6 +720,27 @@
         }
       ],
       "blocker": "Full product gate, source-rights clearance and source ownership transfer remain outstanding."
+    },
+    {
+      "id": "RC-021",
+      "milestone": "Native Data Research & Exploration",
+      "priority": "P1",
+      "status": "in_progress",
+      "title": "Nghiên cứu dữ liệu gốc của client Android",
+      "acceptance": "Đối chiếu chỉ mục với kho cho phép và tái tạo báo cáo JSON. Với mỗi giá trị gameplay ứng viên, ghi định danh nguồn, phạm vi phiên bản và bằng chứng đối chiếu trong game trước khi đề xuất cho Core.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "file": "research/native-data/poco-7.3.0.2813.json",
+          "check": "POCO client 7.3.0.2813: 2,057/2,057 APK index IDs and 2,058/2,058 downloaded index IDs located. JSON prototype ran against installed client."
+        },
+        {
+          "file": "research/native-data/README.md",
+          "check": "Format observations, public references, sampling limits and integration mapping."
+        }
+      ],
+      "blocker": "Gameplay payload layout and field semantics remain unverified. No native gameplay value is available for client comparison.",
+      "next_action": "Identify a readable gameplay field, preserve source location and units, then compare it under recorded client conditions."
     }
   ]
 }
