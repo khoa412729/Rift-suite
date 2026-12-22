@@ -84,3 +84,7 @@ Input keys and immutable blob SHAs:
 Tree read heads: Stats `f16afa9b03f37afa9420008b7b507eef3a4e4667`, Data Engine `f8d61c2d9e06ea46fd1fa4cac5212716d21638d4`, Forge `c42ff10d4b64bb402735e58ed5eaebd8d59c5327`. These identify the source trees as returned by the GitHub tree endpoint. The previous native-client research checkpoint remains unchanged. No copy of raw datasets or existing proprietary assets committed.
 
 Next research: compare individual patch/region-labeled observations against the existing Suite research claims and actual VN client UI; preserve exact decimals and distinguish modeled effects from mere tooltip facts. This does not resolve the VFS/FBAU extraction question.
+
+## Round 3
+
+[Lineage and opportunity audit](WILD_RIFT_FORK_LINEAGE_AUDIT.md) traces the original pinned Wildrift Stats blobs, compares selected patch facts against R2, and counts candidate missing formula slots.
