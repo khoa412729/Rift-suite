@@ -60,3 +60,7 @@ Target-specific shared-storage locations and a bounded VFS/IFS filename scan did
 4. Public sources may help verify fields, but do not substitute League PC data or call regional differences client-native facts.
 
 This checkpoint does not change canonical data, runtime activation, simulation, scoring, release eligibility or the existing Core backlog. Repository contains aggregate measurements and original research code only; no raw game files or account/host identifiers.
+
+## 2026-12-23 follow-up
+
+Six reference forks reviewed and their available structured data/indexes compared. See [fork reference audit](WILD_RIFT_FORK_REFERENCE_AUDIT.md) and `core/tools/fork_reference_audit.mjs`. This supplements native-client investigation without replacing the verified device baseline or authorizing product work.
