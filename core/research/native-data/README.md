@@ -11,6 +11,7 @@
 | `DynamicDownload/Res/LVisi` | 1.456 | 1.455 | 588 |
 
 - Cả 588 ID chung giữa hai kho DynamicDownload đều có kích thước khác nhau. Kiểm tra SHA-256 12 cặp theo thứ tự tên cũng cho 12 cặp khác nhau. Tệp duy nhất có trong APK là 1.000.412 byte, bản có cùng tên dưới `files/Res/LData` là 1.009.692 byte. Khi truy vết nguồn, giữ cả vị trí và định danh của nội dung.
+- `DynamicDownload/Res/AB` có 21.741 tệp `.bytes` với tên duy nhất. Không có tên trùng basename trong PADSet hoặc trùng ID của VFS APK sau khi đổi hậu tố. Cả 16 mẫu rải đều theo thứ tự tên có chữ ký `FBAU` ở đầu tệp. `DynamicDownload/Res/Hotfix` có một tệp `.bytes` dài 8.960 byte. Khi đọc toàn bộ tệp đó, không thấy dấu mở JSON đầu tệp hay các dấu `FBAU`, `UnityFS`, `HeroData`, `SkillData`, `ItemData`, `SpellData`, `Cooldown` hoặc `Hitbox`.
 - Android 16, package `com.riotgames.league.wildriftvn`, `versionName=7.3.0.2813`, `versionCode=7281364`. `VerInfo.bytes` báo phiên bản tài nguyên `7.3.0.0` trong APK và `7.3.103.224` trong kho ngoài. LCData giống từng byte theo SHA-256. LVDATA ngoài giữ đủ 1.455 ID cũ và thêm 1 ID. Quan hệ giữa các phiên bản này và nhãn patch cân bằng công khai chưa được xác minh.
 - Embedded Desktop Commander kết nối POCO, Node.js 24.23.0 chạy trên Android, POCO Agent báo `5.2.11-poco` và listener `RUNNING`. Embedded Shell có UID 2000 và đọc được hai kho DynamicDownload. Debian AVF SSH chạy trên aarch64, Python 3.11.2, ADB trong Debian thấy một thiết bị ở trạng thái `device` và xác nhận lại package version. Native ADB báo `false` ở lần kiểm tra đầu. OBB trống trong phạm vi shell quan sát được. Thư mục cache riêng của PixUI bị từ chối truy cập.
 - Baseline là `44d3284859f1ae93213c066e2fa377e14e2dda87`. Dùng kết quả CRC và giải nén 3.092 tệp đã có. Lượt này chỉ đọc danh sách ZIP và các mục đích danh, phần đầu của mẫu, chỉ mục nhỏ, kích thước và SHA-256. [Báo cáo JSON từ prototype](poco-7.3.0.2813.json)
@@ -30,6 +31,8 @@
 Toàn bộ 2.646 tệp VFS có giá trị ở byte 4 chia 16 dư 4. Hai byte thấp của word đầu là `0x0301` ở 1.190 tệp LData và `0x0201` ở 1.456 tệp LVisi. Các quan hệ này được quan sát trên phiên bản hiện tại.
 
 Trong 8 mẫu VFS mỗi kho DynamicDownload và 8 mẫu `.bytes` dưới `files/Res`, không tìm thấy `HeroData`, `SkillData`, `ItemData`, `SpellData`, `Cooldown`, `Hitbox`, `Scaling` hay `Vayne` ở dạng ASCII hoặc UTF-16LE trong tối đa 32 KiB đầu của mỗi tệp. Với 14 mẫu VFS có offset nằm đủ trong phần đã đọc, không thấy chữ ký UnityFS, PNG, Lua hoặc FBAU tại đúng offset. Cách biểu diễn dữ liệu bên trong còn chưa xác định.
+
+Lượt dò chuỗi toàn tệp qua Embedded Shell hết thời gian ở DynamicDownload/LData. Lượt kiểm tra tiếp theo qua ADB đã đọc tối đa 4 KiB đầu của từng tệp trong cả hai kho VFS tải bổ sung (1.189 + 1.456). Không có mẫu nào khớp `HeroData`, `SkillData`, `ItemData`, `SpellData`, `RuneData`, `MonsterData`, `MinionData`, `TurretData`, `Cooldown` hoặc `Hitbox` ở dạng ASCII hay UTF-16LE trong phạm vi đó.
 
 ## Tài liệu và công cụ công khai
 
