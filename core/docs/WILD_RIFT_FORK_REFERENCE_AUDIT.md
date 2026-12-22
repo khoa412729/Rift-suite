@@ -55,3 +55,7 @@ Examples: Ambessa base armor 43 vs 45, growth 4.5 vs 4.61, base MR 36 vs 38; Yas
 ## Next evidence
 
 The existing locally authorized APK inventory remains the native-client baseline. Reuse the fork reference audit to compare future snapshots and distinguish identifier, schema, patch, region, and evidence type. The unresolved native-client question remains locating additional accessible VFS/IFS samples and obtaining a verified numeric record from a readable data source. None of these six source reviews proves complete VFS decoding, and no device was connected or changed during this audit.
+
+## Round 2
+
+See [deep fork audit](WILD_RIFT_FORK_DEEP_AUDIT.md) for the active-vs-legacy distinction, cooldown precision pattern, patch-mapping limits and ranked history.
