@@ -16,3 +16,6 @@ Owner authorized this redacted research export. It contains no screenshots, orig
 - 144/144 champion coverage, 1,304/1,304 source records, 1,823/1,823 stat rows retained; all source references resolve.
 - Preserve the 176 unresolved rows and unknown patch/region/mode until source review and QA.
 - Do not alter R2 pins, feed this candidate export to products, merge other research branches or change release state. 
+
+## Follow-up — 2026-12-24
+[QA of all 176 unconfirmed candidates](qa-176/README.md): none represents a distinct new stat row. The QA overlay rejects all 176 duplicate/fragment/noise candidates, leaving 1,647 retained research candidates, and corrects one Ryze Q preferred vector. Historical export files and row IDs remain immutable; apply the QA overlay before reuse. This is not canonical gameplay validation.
