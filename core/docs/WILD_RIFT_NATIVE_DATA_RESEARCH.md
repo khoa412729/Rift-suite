@@ -100,3 +100,41 @@ Current unresolved question: a readable, authorized source of validated numerica
 The previous live probe used the native app shell (UID 10333) rather than the existing Embedded Shell entrypoint. The latter is available via the already installed POCO runtime and reported UID 2000. No permission or debugging settings changed. Direct live directory census: Res/LData 1 VFS, DynamicDownload/Res/LData 1,189 VFS, DynamicDownload/Res/LVisi 1,456 VFS, DynamicDownload/Res/AB 21,741 .bytes. This independently establishes access through the existing Embedded Shell to the same Android external-storage resource directories.
 
 Re-executed the PR #6 inspect.cjs implementation (only the output was narrowed to aggregate observations; no file modification) via POCO Node v24.23.0. Exit 0, process runtime 5.60s. Package 7.3.0.2813 / 7281364, APK resource 7.3.0.0 and external resource 7.3.103.224. APK VFS index 2,057/2,057 matched; downloaded index 2,058/2,058 matched; one added LV ID, none removed. All 25/25 sampled VFS headers matched prior size/offset relationships. This directly reproduces the earlier PR's coverage and sampled header result; its all-file header census was not rerun. No Debian ADB reconnection was needed, and its current state was not assessed. Gameplay records remain empty/unverified. No change to original game files, raw asset export, main, or deployment.
+
+
+## 2026-12-23 — resource identifier census on POCO
+
+Live package version `7.3.0.2813` / versionCode 7281364; downloaded resource version `7.3.103.224`. Existing Embedded Shell was available. All observations below come from installed, readable files on POCO; the reference roster (144 entries, Stats abilities.json blob `18c4590900f17d12c5f1b98fde56227d93aaba60`) was used solely for matching names. These are resource-name candidates, not validated gameplay records or a guarantee that all champions are playable in the current game mode.
+
+| Live scan scope | Files completed | Bytes read or selected | Observations |
+|---|---:|---:|---|
+| PAD1 packaged entries, archive CRC and FBAU strings | 1,482/1,482 | see initial CRC baseline | 1,431 FBAU; 43 reference champions, 63 distinct matched _skill tokens in 9 files; exact Senna sample reproduced |
+| Supplemental AB, files <= 262,144 bytes, full strings scan | 10,348/10,348 | 595,242,070 | 136 actor labels, 128 _skill labels, 141 union; 24.77s |
+| Remaining supplemental AB, first 65,536 bytes | 11,393/11,393 | 746,651,648 | 128 actor labels, 141 _skill labels; combined earlier scope 143 reference champions; 24.64s |
+| **All supplemental AB, first min(file size, 65,536) bytes, both _skill and _spell** | **21,741/21,741** | **1,075,261,721** | **144/144 reference champions with skill/spell token candidates**, 140 with exact actor label, 1,927 distinct per-champion matched tokens, 2,025 champion/file pairs; 42.66s |
+| Three external VFS stores, complete strings scan (minimum printable length 8) | 2,646/2,646 | 316,108,628 | No matched actor or skill names or selected gameplay keywords; 7.807s. No encryption inference. |
+| Other external Res/DynamicDownload/Res files, excluding AB, LData, LVisi, Audio, fixed literal search | 164/164 | 261,811,269 total file bytes, grep may stop at first hit | Three files with schema-like keywords, seven with parameter-like keywords, zero search errors |
+
+The full-medium AB exploratory pass was stopped after 1,252 completed files because grep prefilter throughput was low; its partial counts are excluded from the complete header census. The broad full-strings scan of the 164 other external resource files timed out for its first batch of 152 and completed the remaining 12; a subsequent fixed-literal search completed across all 164, covering the named searches only. The 21,741 supplemental bundles total 21,116,805,702 file bytes. This is NOT a complete byte-level scan of that 19.67 GiB corpus.
+
+Recognition improved by matching `actors/h_<name>`, `<name>_skill...`, and `<name>_spell...`; aliases observed as `jarvan` (Jarvan IV), `mundo` (Dr. Mundo), among others. Examples of the additional spell convention from the live all-header census:
+
+- Sylas: 6 matching files, 9 candidate tokens; `sylas_spella03_chain01_ps`.
+- Rell: 9 matching files, 17 candidate tokens; `rell_spell01_fire01_003`.
+- Yunara: 6 matching files, 8 candidate tokens; `yunara_spella04_fire01_df005`.
+
+These strings describe resource identifiers and may contain truncated/spurious suffixes in binary strings; they do not establish ability identifiers, number of distinct gameplay abilities or numeric field values. Matches must not become canonical Core facts automatically.
+
+### Schema/parameter triage
+
+Three fixed-literal hits outside AB/VFS:
+
+- `Res/059caf18c820a78f87205e66126904e9.bytes`, 9,380,397 bytes, FBAU header; matched `HeroAttrCounter`.
+- `Res/39059887ca8ab4ff39690c22cc19eca8.bytes`, 1,522,833 bytes, other leading signature; matched numerous UI/service-like identifiers such as `UIRankHeroDataPanel` and `HeroSkinSelectorItemData`.
+- `Res/c18ff7b44dea760b48262195f479caa8.bytes`, 2,439,967 bytes, FBAU header; matched `HeroData`-like string.
+
+Two AB cooldown-hit samples had readable identifiers `coolDown_011` and `CoolDown`. The external filelist.json parsed as an object with filelist and predownload keys. No typed gameplay record or value recovered. These are candidate locations only, and the UI/service names illustrate why raw string matches need semantic verification.
+
+### Reproduction
+
+`core/tools/native_resource_string_census.cjs` is the read-only 64 KiB prefix census, saved at commit `193479ecf89cc23cf2e1a1ca795c7c0efe0e4d62`. Pass a JSON array of reference champion slugs via environment variable RIFT_ROSTER_JSON; optional positional arguments select maximum and minimum file sizes in bytes. For example, with RIFT_ROSTER_JSON set using a locally available reference roster, run `node core/tools/native_resource_string_census.cjs` in the enrolled POCO Node runtime. The saved parameterized variant was smoke-tested live on 6,112 files <=32 KiB, 73,074,005 selected bytes, zero failed files, 7.305s. No raw asset export, file modification, access-control change, product integration, or main branch merge.
