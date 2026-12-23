@@ -1,0 +1,33 @@
+source_ref,champion,skill,flags,body_chars,lines,exact_common_lines
+SRC-0013,Ahri,Q,low_exact_line_agreement_visual_checked,126,2,0
+SRC-0109,Blitzcrank,E,low_exact_line_agreement_visual_checked,103,2,0
+SRC-0112,Blitzcrank,Q,low_exact_line_agreement_visual_checked,111,2,0
+SRC-0136,Caitlyn,E,low_exact_line_agreement_visual_checked,125,2,0
+SRC-0166,Corki,Q,low_exact_line_agreement_visual_checked,113,2,0
+SRC-0235,Fiddlesticks,E,low_exact_line_agreement_visual_checked,182,3,0
+SRC-0256,Fizz,Q,low_exact_line_agreement_visual_checked,125,2,0
+SRC-0377,Jax,W,low_exact_line_agreement_visual_checked,133,3,0
+SRC-0386,Jayce,Hammer_E,low_exact_line_agreement_visual_checked,163,3,0
+SRC-0478,Kayn,Q,low_exact_line_agreement_visual_checked,287,5,1
+SRC-0514,Kog'Maw,Q,low_exact_line_agreement_visual_checked,141,2,0
+SRC-0518,Kog'Maw,W,low_exact_line_agreement_visual_checked,162,3,0
+SRC-0532,Leona,Q,low_exact_line_agreement_visual_checked,113,2,0
+SRC-0565,Lulu,E,low_exact_line_agreement_visual_checked,190,5,1
+SRC-0583,Malphite,P,low_exact_line_agreement_visual_checked,88,2,0
+SRC-0628,Miss Fortune,E,low_exact_line_agreement_visual_checked,152,2,0
+SRC-0691,Nidalee,Cougar_E,low_exact_line_agreement_visual_checked,90,2,0
+SRC-0697,Nidalee,Human_Q,low_exact_line_agreement_visual_checked,129,2,0
+SRC-0740,Olaf,P,low_exact_line_agreement_visual_checked,164,3,0
+SRC-0810,Rek'Sai,E,form_completeness_unverified_burrowed,180,3,2
+SRC-0813,Rek'Sai,Q,form_completeness_unverified_burrowed,344,7,7
+SRC-0817,Rek'Sai,W,form_completeness_unverified_burrowed,370,8,8
+SRC-0853,Riven,W,low_exact_line_agreement_visual_checked,102,2,0
+SRC-1037,Teemo,P,low_exact_line_agreement_visual_checked,119,2,0
+SRC-1058,Tristana,R,low_exact_line_agreement_visual_checked,117,2,0
+SRC-1067,Tryndamere,R,low_exact_line_agreement_visual_checked,82,2,0
+SRC-1107,Vayne,E,low_exact_line_agreement_visual_checked,181,3,0
+SRC-1110,Vayne,Q,low_exact_line_agreement_visual_checked,194,4,0
+SRC-1119,Veigar,Q,low_exact_line_agreement_visual_checked,123,2,0
+SRC-1141,Vex,W,low_exact_line_agreement_visual_checked,168,3,0
+SRC-1208,Xin Zhao,P,low_exact_line_agreement_visual_checked,92,2,0
+SRC-1299,Zyra,Q,low_exact_line_agreement_visual_checked,106,2,0

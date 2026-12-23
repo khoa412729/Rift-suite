@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "checks": {
+    "rank_count": true,
+    "unique_rank_ids": true,
+    "physical_grid_unique": true,
+    "rank_sources": true,
+    "rank_values_and_labels": true,
+    "skill_count": true,
+    "unique_skill_key": true,
+    "skill_source_format": true,
+    "skill_rank_count": true,
+    "all_descriptions_read": true,
+    "rank_clauses_count": true,
+    "all_clause_ids_unique": true,
+    "clause_records_resolve": true,
+    "linked_clauses_resolve": true,
+    "rank_panel_absence": true,
+    "duplicate_rejections": true,
+    "patch_delta_count": true,
+    "patch_comparison": true,
+    "visual_mechanic_records": true,
+    "crosswalk_inherited": true,
+    "no_private_media_or_drive_urls": true
+  },
+  "passed": 21,
+  "scope": "Structural QA only; not gameplay/CI certification."
+}

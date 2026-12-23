@@ -19,3 +19,6 @@ Owner authorized this redacted research export. It contains no screenshots, orig
 
 ## Follow-up — 2026-12-24
 [QA of all 176 unconfirmed candidates](qa-176/README.md): none represents a distinct new stat row. The QA overlay rejects all 176 duplicate/fragment/noise candidates, leaving 1,647 retained research candidates, and corrects one Ryze Q preferred vector. Historical export files and row IDs remain immutable; apply the QA overlay before reuse. This is not canonical gameplay validation.
+
+## Full QA — 2026-12-24
+[Full evidence QA and effective research dataset](qa-full/README.md): 1,643 effective physical rank rows, 727 indexed descriptions, 52 version-separated official changes, structural validation 21/21 PASS. Use this overlay instead of the historical candidate files. No canonical Core or runtime promotion.

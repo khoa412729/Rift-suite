@@ -1,0 +1,6 @@
+row_id,champion,skill,historical_value,effective_value,reason
+ROW-0047,Alistar,Q,"15,5|12|10,5|9","13,5|12|10,5|9",visual_source_correction
+ROW-0480,Hwei,E,"1|1,125|1,25|1,37","1|1,125|1,25|1,375",visual_source_correction
+ROW-0570,Jayce,Hammer_E,150|275|400|25|650,150|275|400|525|650,visual_source_correction
+ROW-1213,Ryze,Q,"20%|27,5%|35%|42,59","20%|27,5%|35%|42,5%",visual_source_correction
+ROW-1728,Yunara,E,"45%|52,5%|60%|67,59","45%|52,5%|60%|67,5%",visual_source_correction

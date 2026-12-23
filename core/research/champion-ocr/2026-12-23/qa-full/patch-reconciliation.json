@@ -1,0 +1,1011 @@
+{
+  "scope": "Only exact semantically mapped rank table values or OCR header; do not infer that unrelated fields are current. Header reads are OCR candidates. Date and match pattern support 7.3h-era evidence, not exact build or mode certification.",
+  "counts": {
+    "matches_publisher_new": 10,
+    "no_unambiguous_rank_or_header_mapping": 37,
+    "matches_publisher_old": 5
+  },
+  "patch_changes": [
+    {
+      "patch": "7.3h",
+      "champion": "Tryndamere",
+      "ability_or_stat": "Q",
+      "field": "cooldown",
+      "old": 12,
+      "new": 10.5,
+      "unit": "s",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": "SRC-1065#header_cooldown",
+      "captured_value": 10.5,
+      "captured_relation": "matches_publisher_new"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Tryndamere",
+      "ability_or_stat": "E",
+      "field": "fury_per_enemy_hit",
+      "old": 2,
+      "new": 4,
+      "unit": "fury",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Fizz",
+      "ability_or_stat": "base",
+      "field": "armor",
+      "old": 30,
+      "new": 34,
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Fizz",
+      "ability_or_stat": "W",
+      "field": "cooldown",
+      "old": [
+        10,
+        9.5,
+        9,
+        8.5
+      ],
+      "new": [
+        8,
+        7,
+        6,
+        5
+      ],
+      "unit": "s",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": "ROW-0374",
+      "captured_value": [
+        8.0,
+        7.0,
+        6.0,
+        5.0
+      ],
+      "captured_relation": "matches_publisher_new"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Fizz",
+      "ability_or_stat": "R",
+      "field": "base_damage_distance_min",
+      "old": [
+        150,
+        250,
+        350
+      ],
+      "new": [
+        175,
+        275,
+        375
+      ],
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": "ROW-0372",
+      "captured_value": [
+        175.0,
+        275.0,
+        375.0
+      ],
+      "captured_relation": "matches_publisher_new"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Fizz",
+      "ability_or_stat": "R",
+      "field": "base_damage_distance_max",
+      "old": [
+        300,
+        400,
+        500
+      ],
+      "new": [
+        350,
+        450,
+        550
+      ],
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": "ROW-0373",
+      "captured_value": [
+        350.0,
+        450.0,
+        550.0
+      ],
+      "captured_relation": "matches_publisher_new"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Viego",
+      "ability_or_stat": "base",
+      "field": "ad",
+      "old": 60,
+      "new": 64,
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Lulu",
+      "ability_or_stat": "Q",
+      "field": "base_damage",
+      "old": [
+        50,
+        85,
+        120,
+        155
+      ],
+      "new": [
+        60,
+        105,
+        150,
+        195
+      ],
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": "ROW-0800",
+      "captured_value": [
+        60.0,
+        105.0,
+        150.0,
+        195.0
+      ],
+      "captured_relation": "matches_publisher_new"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Lulu",
+      "ability_or_stat": "Q",
+      "field": "ap_ratio",
+      "old": 0.3,
+      "new": 0.5,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Lulu",
+      "ability_or_stat": "W",
+      "field": "projectile_speed",
+      "old": 12,
+      "new": 16,
+      "unit": "publisher units",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Lulu",
+      "ability_or_stat": "E",
+      "field": "cooldown",
+      "old": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "new": [
+        10,
+        9.5,
+        9,
+        8.5
+      ],
+      "unit": "s",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": "ROW-0795",
+      "captured_value": [
+        10.0,
+        9.5,
+        9.0,
+        8.5
+      ],
+      "captured_relation": "matches_publisher_new"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Tristana",
+      "ability_or_stat": "base",
+      "field": "attack_range",
+      "old": 5.45,
+      "new": 5.75,
+      "unit": "publisher units",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Tristana",
+      "ability_or_stat": "growth",
+      "field": "ad",
+      "old": 5,
+      "new": 4.5,
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Yunara",
+      "ability_or_stat": "P",
+      "field": "bonus_damage_on_crit",
+      "old": 0.08,
+      "new": 0.1,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Yunara",
+      "ability_or_stat": "Q",
+      "field": "attack_speed_bonus",
+      "old": [
+        0.25,
+        0.35,
+        0.45,
+        0.55
+      ],
+      "new": [
+        0.3,
+        0.4,
+        0.5,
+        0.6
+      ],
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": "ROW-1731",
+      "captured_value": [
+        0.3,
+        0.4,
+        0.5,
+        0.6
+      ],
+      "captured_relation": "matches_publisher_new"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Nasus",
+      "ability_or_stat": "Q",
+      "field": "stacks",
+      "old": 5,
+      "new": 6,
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Hwei",
+      "ability_or_stat": "base",
+      "field": "hp",
+      "old": 630,
+      "new": 600,
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Hwei",
+      "ability_or_stat": "base",
+      "field": "mana_regen",
+      "old": 12,
+      "new": 10,
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Vladimir",
+      "ability_or_stat": "base",
+      "field": "armor",
+      "old": 37,
+      "new": 34,
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Vladimir",
+      "ability_or_stat": "E",
+      "field": "max_hp_damage_ratio",
+      "old": 0.03,
+      "new": 0.02,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Nocturne",
+      "ability_or_stat": "base",
+      "field": "ad",
+      "old": 54,
+      "new": 56,
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Nocturne",
+      "ability_or_stat": "growth",
+      "field": "ad",
+      "old": 5,
+      "new": 4,
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Nocturne",
+      "ability_or_stat": "W",
+      "field": "slow",
+      "old": [
+        0.2,
+        0.25,
+        0.3,
+        0.35
+      ],
+      "new": [
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "unit": "ratio",
+      "qualification": "slot per publisher named heading; confirm client applicability",
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Nocturne",
+      "ability_or_stat": "R",
+      "field": "bonus_ad_ratio",
+      "old": 1.2,
+      "new": 1.1,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "base",
+      "field": "movement_speed",
+      "old": 3.45,
+      "new": 3.5,
+      "unit": "publisher units",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "growth",
+      "field": "attack_speed",
+      "old": 0.1,
+      "new": 0.2,
+      "unit": "publisher units",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "P",
+      "field": "heal_level_range",
+      "old": [
+        0.09,
+        0.18
+      ],
+      "new": [
+        0.1,
+        0.21
+      ],
+      "unit": "ratio",
+      "qualification": "level dependent; no interpolation asserted",
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "P",
+      "field": "fury_decay_out_of_combat",
+      "old": 5,
+      "new": 10,
+      "unit": "s",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "Q_unburrowed",
+      "field": "cooldown",
+      "old": [
+        4,
+        3.5,
+        3,
+        2.5
+      ],
+      "new": [
+        3.5,
+        3,
+        2.5,
+        2
+      ],
+      "unit": "s",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": "ROW-1136",
+      "captured_value": [
+        3.5,
+        3.0,
+        2.5,
+        2.0
+      ],
+      "captured_relation": "matches_publisher_new"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "Q_unburrowed",
+      "field": "attack_speed_bonus",
+      "old": 0.35,
+      "new": 0.4,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "Q_burrowed",
+      "field": "base_damage",
+      "old": [
+        55,
+        90,
+        125,
+        160
+      ],
+      "new": [
+        55,
+        95,
+        135,
+        175
+      ],
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "Q_burrowed",
+      "field": "bonus_ad_ratio",
+      "old": 0.25,
+      "new": 0.3,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "R",
+      "field": "base_damage",
+      "old": [
+        150,
+        250,
+        350
+      ],
+      "new": [
+        175,
+        275,
+        375
+      ],
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": "ROW-1140",
+      "captured_value": [
+        175.0,
+        275.0,
+        375.0
+      ],
+      "captured_relation": "matches_publisher_new"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "R",
+      "field": "bonus_ad_ratio",
+      "old": 1,
+      "new": 1.1,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3h",
+      "champion": "Rek'Sai",
+      "ability_or_stat": "R",
+      "field": "target_max_hp_ratio",
+      "old": [
+        0.15,
+        0.175,
+        0.2
+      ],
+      "new": [
+        0.15,
+        0.2,
+        0.25
+      ],
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "captured_ref": "ROW-1139",
+      "captured_value": [
+        0.15,
+        0.2,
+        0.25
+      ],
+      "captured_relation": "matches_publisher_new"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Fizz",
+      "ability_or_stat": "P",
+      "field": "damage_multiplier_monsters",
+      "old": 1,
+      "new": 0.85,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Ezreal",
+      "ability_or_stat": "Q",
+      "field": "total_ad_ratio",
+      "old": 1.35,
+      "new": 1.25,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Ezreal",
+      "ability_or_stat": "Q",
+      "field": "ap_ratio",
+      "old": 0.3,
+      "new": 0.4,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Ezreal",
+      "ability_or_stat": "W",
+      "field": "cooldown",
+      "old": 10,
+      "new": 7,
+      "unit": "s",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": "SRC-0229#header_cooldown",
+      "captured_value": 10.0,
+      "captured_relation": "matches_publisher_old"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Ezreal",
+      "ability_or_stat": "W",
+      "field": "bonus_ad_ratio",
+      "old": 0.6,
+      "new": 0.85,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Ezreal",
+      "ability_or_stat": "W",
+      "field": "ap_ratio",
+      "old": [
+        0.75,
+        0.8,
+        0.85,
+        0.9
+      ],
+      "new": [
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": "ROW-0332",
+      "captured_value": [
+        0.75,
+        0.8,
+        0.85,
+        0.9
+      ],
+      "captured_relation": "matches_publisher_old"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Kayle",
+      "ability_or_stat": "P",
+      "field": "attack_range_from_level_5",
+      "old": 525,
+      "new": 550,
+      "unit": "publisher units",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Kayle",
+      "ability_or_stat": "P",
+      "field": "attack_range_from_level_13",
+      "old": 575,
+      "new": 600,
+      "unit": "publisher units",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Milio",
+      "ability_or_stat": "E",
+      "field": "shield_ap_ratio",
+      "old": 0.3,
+      "new": 0.4,
+      "unit": "ratio",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Ziggs",
+      "ability_or_stat": "growth",
+      "field": "armor",
+      "old": 4,
+      "new": 5,
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Seraphine",
+      "ability_or_stat": "Q",
+      "field": "cooldown",
+      "old": [
+        11,
+        9,
+        7,
+        5
+      ],
+      "new": [
+        9,
+        8,
+        7,
+        6
+      ],
+      "unit": "s",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": "ROW-1246",
+      "captured_value": [
+        11.0,
+        9.0,
+        7.0,
+        5.0
+      ],
+      "captured_relation": "matches_publisher_old"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Seraphine",
+      "ability_or_stat": "Q",
+      "field": "base_damage",
+      "old": [
+        60,
+        75,
+        90,
+        105
+      ],
+      "new": [
+        60,
+        85,
+        110,
+        135
+      ],
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": "ROW-1248",
+      "captured_value": [
+        60.0,
+        75.0,
+        90.0,
+        105.0
+      ],
+      "captured_relation": "matches_publisher_old"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Seraphine",
+      "ability_or_stat": "E",
+      "field": "slow_duration",
+      "old": 1,
+      "new": 1.2,
+      "unit": "s",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Alistar",
+      "ability_or_stat": "base",
+      "field": "movement_speed",
+      "old": 3.4,
+      "new": 3.45,
+      "unit": "publisher units",
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Alistar",
+      "ability_or_stat": "P",
+      "field": "self_healing_level_range",
+      "old": [
+        27,
+        160
+      ],
+      "new": [
+        30,
+        226
+      ],
+      "unit": null,
+      "qualification": "level dependent; no interpolation asserted",
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Alistar",
+      "ability_or_stat": "P",
+      "field": "ally_healing_level_range",
+      "old": [
+        54,
+        320
+      ],
+      "new": [
+        45,
+        339
+      ],
+      "unit": null,
+      "qualification": "level dependent; no interpolation asserted",
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": null,
+      "captured_value": null,
+      "captured_relation": "no_unambiguous_rank_or_header_mapping"
+    },
+    {
+      "patch": "7.3i",
+      "champion": "Diana",
+      "ability_or_stat": "W",
+      "field": "base_shield",
+      "old": [
+        50,
+        70,
+        90,
+        110
+      ],
+      "new": [
+        50,
+        80,
+        110,
+        140
+      ],
+      "unit": null,
+      "qualification": null,
+      "status": "publisher_announced_not_client_verified",
+      "source": "https://wildrift.leagueoflegends.com/en-sg/news/game-updates/wild-rift-patch-notes-7-3i/",
+      "captured_ref": "ROW-0270",
+      "captured_value": [
+        50.0,
+        70.0,
+        90.0,
+        110.0
+      ],
+      "captured_relation": "matches_publisher_old"
+    }
+  ]
+}

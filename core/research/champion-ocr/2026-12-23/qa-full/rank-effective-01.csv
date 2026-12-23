@@ -1,0 +1,401 @@
+row_id,source_ref,champion,skill,physical_row,label_vi,field_family,rank_values,rank_count,numeric_review,ocr_agreement,label_review,source_scope
+ROW-0001,SRC-0002,Aatrox,E,1,Hồi Chiêu,cooldown,8|7|6|5,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0002,SRC-0002,Aatrox,E,2,Tỷ Lệ Sát Thương,damage,19%|21%|23%|25%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0003,SRC-0005,Aatrox,Q,1,Hồi Chiêu,cooldown,12|10|8|6,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0004,SRC-0005,Aatrox,Q,2,Sát Thương Cơ Bản,damage,10|40|70|100,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0005,SRC-0005,Aatrox,Q,3,SMCK,attack_damage,75%|80%|85%|90%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0006,SRC-0007,Aatrox,R,1,Hồi Chiêu,cooldown,75|65|55,3,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0007,SRC-0007,Aatrox,R,2,SMCK cộng thêm,attack_damage,30%|40%|50%,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0008,SRC-0007,Aatrox,R,3,Hồi Máu,healing,25%|35%|45%,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0009,SRC-0007,Aatrox,R,4,TĐDC,move_speed,60%|75%|90%,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0010,SRC-0009,Aatrox,W,1,Hồi Chiêu,cooldown,15|14|13|12,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0011,SRC-0009,Aatrox,W,2,Sát Thương Cơ Bản,damage,25|40|55|70,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0012,SRC-0011,Ahri,E,1,Sát Thương Cơ Bản,damage,60|100|140|180,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0013,SRC-0011,Ahri,E,2,Thời Gian Mê Hoặc,duration,"1,4|1,6|1,8|2",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0014,SRC-0014,Ahri,Q,1,Tiêu Hao,resource_cost,65|70|75|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0015,SRC-0014,Ahri,Q,2,Sát Thương Cơ Bản,damage,40|75|110|145,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0016,SRC-0016,Ahri,R,1,Hồi Chiêu,cooldown,75|65|55,3,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0017,SRC-0016,Ahri,R,2,Sát Thương Cơ Bản,damage,60|90|120,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0018,SRC-0018,Ahri,W,1,Hồi Chiêu,cooldown,8|7|6|5,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0019,SRC-0018,Ahri,W,2,Sát Thương Cơ Bản,damage,45|80|115|150,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0020,SRC-0020,Akali,E,1,Hồi Chiêu,cooldown,15|13|11|9,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0021,SRC-0020,Akali,E,2,Sát Thương Cơ Bản,damage,30|60|90|120,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0022,SRC-0020,Akali,E,3,Sát Thương Lần Hai,damage,60|125|190|255,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0023,SRC-0023,Akali,Q,1,Tiêu Hao,resource_cost,105|90|75|60,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0024,SRC-0023,Akali,Q,2,Sát Thương Cơ Bản,damage,35|70|105|140,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0025,SRC-0025,Akali,R,1,Hồi Chiêu,cooldown,85|65|45,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0026,SRC-0025,Akali,R,2,Sát Thương Cơ Bản,damage,80|200|320,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0027,SRC-0025,Akali,R,3,Sát Thương Lần Hai,damage,70|140|210,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0028,SRC-0027,Akali,W,1,Hồi Chiêu,cooldown,18|17|16|15,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0029,SRC-0027,Akali,W,2,Thời Gian,duration,"5,5|6|6,5|7",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0030,SRC-0027,Akali,W,3,TĐDC,move_speed,35%|40%|45%|50%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0031,SRC-0029,Akshan,E,1,Hồi Chiêu,cooldown,18|16|14|12,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0032,SRC-0029,Akshan,E,2,Sát Thương Cơ Bản,damage,30|70|110|150,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0033,SRC-0032,Akshan,Q,1,Hồi Chiêu,cooldown,8|7|6|5,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0034,SRC-0032,Akshan,Q,2,Tiêu Hao,resource_cost,50|60|70|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0035,SRC-0032,Akshan,Q,3,Sát Thương Cơ Bản,damage,60|110|160|210,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0036,SRC-0032,Akshan,Q,4,Sát Thương Lên Lính,damage,50%|60%|70%|80%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0037,SRC-0034,Akshan,R,1,Hồi Chiêu,cooldown,65|60|55,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0038,SRC-0034,Akshan,R,2,Đạn,count,5|6|7,3,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0039,SRC-0034,Akshan,R,3,Sát Thương Tối Thiểu,damage,25|35|45,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0040,SRC-0034,Akshan,R,4,Sát Thương Tối Đa,damage,75|105|135,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0041,SRC-0036,Akshan,W,1,Hồi Chiêu,cooldown,14|10|6|2,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0042,SRC-0036,Akshan,W,2,TĐDC,move_speed,80%|90%|100%|110%,4,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0044,SRC-0038,Alistar,E,1,Hồi Chiêu,cooldown,"11,5|11|10,5|10",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0045,SRC-0038,Alistar,E,2,Tiêu Hao,resource_cost,50|60|70|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0046,SRC-0038,Alistar,E,3,Sát Thương Cơ Bản,damage,100|150|200|250,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0047,SRC-0041,Alistar,Q,1,Hồi Chiêu,cooldown,"13,5|12|10,5|9",4,visual_corrected,0,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0048,SRC-0041,Alistar,Q,2,Tiêu Hao,resource_cost,65|70|75|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0049,SRC-0041,Alistar,Q,3,Sát Thương Cơ Bản,damage,60|110|160|210,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0050,SRC-0043,Alistar,R,1,Hồi Chiêu,cooldown,75|65|55,3,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0051,SRC-0043,Alistar,R,2,Giảm Sát Thương,damage_reduction,55%|65%|75%,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0053,SRC-0045,Alistar,W,1,Hồi Chiêu,cooldown,"13,5|12|10,5|9",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0055,SRC-0045,Alistar,W,2,Tiêu Hao,resource_cost,65|70|75|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0057,SRC-0045,Alistar,W,3,Sát Thương Cơ Bản,damage,50|120|190|260,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0058,SRC-0047,Ambessa,E,1,Hồi Chiêu,cooldown,12|11|10|9,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0059,SRC-0047,Ambessa,E,2,Sát Thương Cơ Bản,damage,40|80|120|160,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0060,SRC-0047,Ambessa,E,3,SMCK,attack_damage,50%|55%|60%|65%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0061,SRC-0050,Ambessa,Q,1,Hồi Chiêu,cooldown,12|11|10|9,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0062,SRC-0050,Ambessa,Q,2,Sát Thương Cơ Bản,damage,30|40|50|60,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0063,SRC-0050,Ambessa,Q,3,Sát Thương Cường Hóa,damage,60|80|100|120,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0064,SRC-0050,Ambessa,Q,4,Sát Thương Cơ Bản,damage,35|50|65|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0065,SRC-0050,Ambessa,Q,5,Sát Thương Cường Hóa,damage,70|100|130|160,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0066,SRC-0050,Ambessa,Q,6,Đòn Quét Xảo Quyệt: Sát Thương Đao Xích Long Khuyên|Máu Tối Đa Của Mục Tiêu,health,"2%|2,5%|3%|3,5%",4,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0067,SRC-0050,Ambessa,Q,7,Đòn Quét Xảo Quyệt: Sát Thương Vùng Rìa|Máu Tối Đa Của Mục Tiêu,health,4%|5%|6%|7%,4,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0068,SRC-0050,Ambessa,Q,8,Cú Đập Phân Tách: Mục Tiêu Đầu Tiên|Máu Tối Đa Của Mục Tiêu,health,4%|5%|6%|7%,4,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0069,SRC-0050,Ambessa,Q,9,Cú Đập Phân Tách: Các Mục Tiêu Khác|Máu Tối Đa Của Mục Tiêu,health,"2%|2,5%|3%|3,5%",4,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0070,SRC-0052,Ambessa,R,1,Hồi Chiêu,cooldown,80|70|60,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0071,SRC-0052,Ambessa,R,2,Xuyên Giáp,armor,10%|20%|30%,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0072,SRC-0052,Ambessa,R,3,Giảm Sát Thương,damage_reduction,10%|20%|30%,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0073,SRC-0052,Ambessa,R,4,Sát Thương Cơ Bản,damage,200|300|400,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0074,SRC-0052,Ambessa,R,5,Hút Máu Từ Kỹ Năng,healing,"12,5%|15%|17,5%",3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0075,SRC-0054,Ambessa,W,1,Hồi Chiêu,cooldown,17|16|15|14,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0076,SRC-0054,Ambessa,W,2,Sát Thương Cơ Bản,damage,70|100|130|160,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0077,SRC-0054,Ambessa,W,3,Sát thương cường hóa,damage,105|150|195|240,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0078,SRC-0056,Amumu,E,1,Hồi Chiêu,cooldown,9|8|7|6,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0079,SRC-0056,Amumu,E,2,Giảm Sát Thương,damage_reduction,1|3|5|7,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0080,SRC-0056,Amumu,E,3,Sát Thương Cơ Bản,damage,90|120|150|180,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0081,SRC-0059,Amumu,Q,1,Tiêu Hao,resource_cost,35|40|45|50,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0082,SRC-0059,Amumu,Q,2,Sát Thương Cơ Bản,damage,60|95|130|165,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0083,SRC-0059,Amumu,Q,3,Thời Gian Tích Trữ,duration,"13|12,5|12|11,5",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0084,SRC-0061,Amumu,R,1,Hồi Chiêu,cooldown,105|95|85,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0085,SRC-0061,Amumu,R,2,Sát Thương Cơ Bản,damage,150|250|350,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0086,SRC-0063,Amumu,W,1,Tiêu Hao,resource_cost,10|11|12|13,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0087,SRC-0063,Amumu,W,2,Sát Thương Cơ Bản,damage,25|30|35|40,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0088,SRC-0063,Amumu,W,3,% Sát Thương,damage,"1,2%|1,5%|1,8%|2,1%",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0089,SRC-0065,Annie,E,1,Lá Chắn,shield,50|100|150|200,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0090,SRC-0065,Annie,E,2,TĐDC,move_speed,25%|30%|35%|40%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0091,SRC-0068,Annie,Q,1,Tiêu Hao,resource_cost,50|55|60|65,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0092,SRC-0068,Annie,Q,2,Sát Thương Cơ Bản,damage,80|130|180|230,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0094,SRC-0070,Annie,R,1,Hồi Chiêu,cooldown,70|65|60,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0095,SRC-0070,Annie,R,2,Sát Thương Cơ Bản,damage,130|230|330,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0096,SRC-0070,Annie,R,3,Sát Thương Trên Đòn Đánh,damage,70|100|130,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0097,SRC-0070,Annie,R,4,Sát Thương Lần Hai,damage,110|150|190,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0099,SRC-0072,Annie,W,1,Tiêu Hao,resource_cost,70|80|90|100,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0100,SRC-0072,Annie,W,2,Sát Thương Cơ Bản,damage,70|130|190|250,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0101,SRC-0074,Ashe,E,1,Hồi Chiêu,cooldown,45|40|35|30,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0104,SRC-0077,Ashe,Q,1,SMCK,attack_damage,115%|120%|125%|130%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0105,SRC-0077,Ashe,Q,2,TĐĐ,attack_speed,20%|30%|40%|50%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0107,SRC-0079,Ashe,R,1,Hồi Chiêu,cooldown,80|70|60,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0108,SRC-0079,Ashe,R,2,Sát Thương Cơ Bản,damage,200|350|500,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0110,SRC-0081,Ashe,W,1,Hồi Chiêu,cooldown,15|12|9|6,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0112,SRC-0081,Ashe,W,2,Tiêu Hao,resource_cost,65|60|55|50,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0114,SRC-0081,Ashe,W,3,Sát Thương Cơ Bản,damage,70|110|150|190,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0115,SRC-0081,Ashe,W,4,Mũi Tên,count,5|7|9|11,4,visual_confirmed,1,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0116,SRC-0083,Aurelion Sol,E,1,Tiêu Hao,resource_cost,80|85|90|95,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0117,SRC-0083,Aurelion Sol,E,2,Sát Thương Cơ Bản,damage,"20|27,5|35|42,5",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0118,SRC-0086,Aurelion Sol,Q,1,Tiêu Hao,resource_cost,10|12|14|16,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0119,SRC-0086,Aurelion Sol,Q,2,Sát Thương Cơ Bản,damage,58|73|88|103,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0120,SRC-0086,Aurelion Sol,Q,3,Sát Thương Cơ Bản,damage,70|80|90|100,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0121,SRC-0088,Aurelion Sol,R,1,Hồi Chiêu,cooldown,85|80|75,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0122,SRC-0088,Aurelion Sol,R,2,Sát Thương Cơ Bản,damage,150|250|350,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0123,SRC-0088,Aurelion Sol,R,3,Sát Thương Cơ Bản,damage,188|313|438,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0124,SRC-0088,Aurelion Sol,R,4,Sát Thương Cơ Bản,damage,150|250|350,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0125,SRC-0090,Aurelion Sol,W,1,Hồi Chiêu,cooldown,18|17|16|15,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0126,SRC-0090,Aurelion Sol,W,2,Sát Thương Cộng Thêm,damage,115%|120%|125%|130%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0127,SRC-0092,Aurora,E,1,Hồi Chiêu,cooldown,13|12|11|10,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0128,SRC-0092,Aurora,E,2,Sát Thương Cơ Bản,damage,80|130|180|230,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0129,SRC-0095,Aurora,Q,1,Hồi Chiêu,cooldown,"8|7,5|7|6,5",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0130,SRC-0095,Aurora,Q,2,Sát Thương Cơ Bản,damage,40|70|100|130,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0131,SRC-0097,Aurora,R,1,Hồi Chiêu,cooldown,100|90|80,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0132,SRC-0097,Aurora,R,2,Sát Thương Cơ Bản,damage,150|250|350,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0133,SRC-0097,Aurora,R,3,Thời Gian,duration,"2,5|3,25|4",3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0134,SRC-0097,Aurora,R,4,Thời gian làm chậm khu vực hội tụ linh giới,duration,"1,5|1,75|2",3,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0135,SRC-0099,Aurora,W,1,Hồi Chiêu,cooldown,21|20|19|18,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0136,SRC-0099,Aurora,W,2,Thời Gian,duration,"1|1,2|1,4|1,6",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0137,SRC-0099,Aurora,W,3,TĐDC,move_speed,25%|30%|35%|40%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0139,SRC-0101,Bard,E,1,Hồi Chiêu,cooldown,"19|17,5|16|14,5",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0140,SRC-0104,Bard,Q,1,Hồi Chiêu,cooldown,10|9|8|7,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0141,SRC-0104,Bard,Q,2,Sát Thương Cơ Bản,damage,80|130|180|230,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0142,SRC-0104,Bard,Q,3,Thời Gian,duration,"1,1|1,3|1,5|1,7",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0143,SRC-0106,Bard,R,1,Hồi Chiêu,cooldown,75|65|55,3,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0145,SRC-0108,Bard,W,1,Hồi Chiêu,cooldown,"15|14,5|14|13,5",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0147,SRC-0108,Bard,W,2,TĐDC,move_speed,"22,5%|25%|27,5%|30%",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0149,SRC-0108,Bard,W,3,Hồi Máu,healing,50|80|110|140,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0150,SRC-0110,Blitzcrank,E,1,Hồi Chiêu,cooldown,8|7|6|5,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0151,SRC-0110,Blitzcrank,E,2,Sát Thương Chí Mạng,damage,180%|200%|220%|240%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0152,SRC-0113,Blitzcrank,Q,1,Hồi Chiêu,cooldown,18|17|16|15,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0153,SRC-0113,Blitzcrank,Q,2,Sát Thương Cơ Bản,damage,110|175|240|305,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0154,SRC-0115,Blitzcrank,R,1,Hồi Chiêu,cooldown,55|35|15,3,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0155,SRC-0115,Blitzcrank,R,2,Sát Thương Nội Tại,damage,40|80|120,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0156,SRC-0115,Blitzcrank,R,3,Sát Thương Kích Hoạt,damage,275|400|525,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0158,SRC-0117,Blitzcrank,W,1,TĐDC,move_speed,35%|40%|45%|50%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0160,SRC-0117,Blitzcrank,W,2,TĐDC,move_speed,140%|150%|160%|170%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0162,SRC-0119,Brand,E,1,Hồi Chiêu,cooldown,11|10|9|8,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0164,SRC-0119,Brand,E,2,Tiêu Hao,resource_cost,65|70|75|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0165,SRC-0119,Brand,E,3,Sát Thương Cơ Bản,damage,60|90|120|150,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0166,SRC-0122,Brand,Q,1,Hồi Chiêu,cooldown,"7,5|7|6,5|6",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0167,SRC-0122,Brand,Q,2,Sát Thương Cơ Bản,damage,80|120|160|200,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0171,SRC-0124,Brand,R,1,Hồi Chiêu,cooldown,70|65|60,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0172,SRC-0124,Brand,R,2,Sát Thương Cơ Bản,damage,100|200|300,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0173,SRC-0124,Brand,R,3,Làm Chậm,slow,30%|40%|50%,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0174,SRC-0126,Brand,W,1,Hồi Chiêu,cooldown,"9,5|9|8,5|8",4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0175,SRC-0126,Brand,W,2,Tiêu Hao,resource_cost,65|75|85|95,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0177,SRC-0126,Brand,W,3,Sát Thương Cơ Bản,damage,70|120|170|220,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0180,SRC-0128,Braum,E,1,Hồi Chiêu,cooldown,16|14|12|10,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0181,SRC-0128,Braum,E,2,Tiêu Hao,resource_cost,35|40|45|50,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0182,SRC-0128,Braum,E,3,Giảm Sát Thương,damage_reduction,35%|40%|45%|50%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0183,SRC-0131,Braum,Q,1,Hồi Chiêu,cooldown,9|8|7|6,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0184,SRC-0131,Braum,Q,2,Tiêu Hao,resource_cost,40|45|50|55,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0186,SRC-0131,Braum,Q,3,Sát Thương Cơ Bản,damage,60|120|180|240,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0187,SRC-0133,Braum,R,1,Hồi Chiêu,cooldown,75|70|65,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0188,SRC-0133,Braum,R,2,Sát Thương Cơ Bản,damage,150|250|350,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0189,SRC-0133,Braum,R,3,Làm Chậm,slow,40%|50%|60%,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0190,SRC-0133,Braum,R,4,Thời Gian Hất Tung,duration,"1|1,25|1,5",3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0191,SRC-0135,Braum,W,1,Hồi Chiêu,cooldown,11|10|9|8,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0192,SRC-0135,Braum,W,2,Tiêu Hao,resource_cost,55|60|65|70,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0193,SRC-0135,Braum,W,3,Chống Chịu,damage_reduction,10|15|20|25,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0194,SRC-0135,Braum,W,4,Tỷ Lệ Giáp,armor,10%|12%|14%|16%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0195,SRC-0135,Braum,W,5,Tỷ Lệ Xuyên Kháng Phép,magic_resist,10%|12%|14%|16%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0196,SRC-0137,Caitlyn,E,1,Hồi Chiêu,cooldown,16|14|12|10,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0197,SRC-0137,Caitlyn,E,2,Sát Thương Cơ Bản,damage,70|120|170|220,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0198,SRC-0140,Caitlyn,Q,1,Hồi Chiêu,cooldown,9|8|7|6,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0199,SRC-0140,Caitlyn,Q,2,Tiêu Hao,resource_cost,50|60|70|80,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0200,SRC-0140,Caitlyn,Q,3,Sát Thương Cơ Bản,damage,50|100|150|200,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0201,SRC-0140,Caitlyn,Q,4,SMCK,attack_damage,125%|145%|165%|185%,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0202,SRC-0142,Caitlyn,R,1,Hồi Chiêu,cooldown,65|55|45,3,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0203,SRC-0142,Caitlyn,R,2,Sát Thương Cơ Bản,damage,250|450|650,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0204,SRC-0142,Caitlyn,R,3,Tầm sử dụng,range,1750|2250|2750,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0205,SRC-0144,Caitlyn,W,1,Bẫy,count,2|3|4|5,4,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0206,SRC-0144,Caitlyn,W,2,Thời Gian Tích Trữ,duration,25|20|15|10,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0207,SRC-0144,Caitlyn,W,3,Sát Thương Cơ Bản,damage,40|90|140|190,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0208,SRC-0146,Camille,E,1,Hồi Chiêu,cooldown,22|20|18|16,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0209,SRC-0146,Camille,E,2,Sát Thương Cơ Bản,damage,60|110|160|210,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0210,SRC-0146,Camille,E,3,TĐĐ,attack_speed,50%|60%|70%|80%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0211,SRC-0149,Camille,Q,1,Hồi Chiêu,cooldown,9|8|7|6,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0212,SRC-0149,Camille,Q,2,SMCK,attack_damage,130%|140%|150%|160%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0213,SRC-0151,Camille,R,1,Hồi Chiêu,cooldown,90|80|70,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0214,SRC-0151,Camille,R,2,Sát Thương % Máu,damage,15%|20%|25%,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0215,SRC-0151,Camille,R,3,Thời Gian Tồn Tại,duration,"2|2,5|3",3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0216,SRC-0153,Camille,W,1,Hồi Chiêu,cooldown,15|13|11|9,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0217,SRC-0153,Camille,W,2,Sát Thương Cơ Bản,damage,100|130|160|190,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0218,SRC-0153,Camille,W,3,Sát Thương % Máu,damage,3%|5%|7%|9%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0219,SRC-0155,Cho'Gath,E,1,Hồi Chiêu,cooldown,7|6|5|4,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0220,SRC-0155,Cho'Gath,E,2,Sát Thương Cơ Bản,damage,20|45|70|95,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0221,SRC-0155,Cho'Gath,E,3,Sát Thương Máu Tối Đa,damage,"2,3%|2,7%|3,1%|3,5%",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0222,SRC-0155,Cho'Gath,E,4,Làm Chậm,slow,30%|35%|40%|45%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0223,SRC-0158,Cho'Gath,Q,1,Sát Thương Cơ Bản,damage,80|135|190|245,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0224,SRC-0160,Cho'Gath,R,1,Hồi Chiêu,cooldown,70|60|50,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0225,SRC-0160,Cho'Gath,R,2,Sát Thương Cơ Bản,damage,300|450|600,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0227,SRC-0160,Cho'Gath,R,3,Máu Tối Đa,health,80|120|160,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0228,SRC-0160,Cho'Gath,R,4,Tầm Đánh,range,"4,7|6,2|7,7",3,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0229,SRC-0162,Cho'Gath,W,1,Hồi Chiêu,cooldown,12|11|10|9,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0230,SRC-0162,Cho'Gath,W,2,Tiêu Hao,resource_cost,70|80|90|100,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0231,SRC-0162,Cho'Gath,W,3,Sát Thương Cơ Bản,damage,80|130|180|230,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0232,SRC-0162,Cho'Gath,W,4,Thời Gian Câm Lặng,duration,"1,4|1,6|1,8|2",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0233,SRC-0164,Corki,E,1,Tiêu Hao,resource_cost,50|60|70|80,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0234,SRC-0164,Corki,E,2,Sát Thương Cơ Bản,damage,80|140|200|260,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0235,SRC-0164,Corki,E,3,Giảm Chống Chịu,damage_reduction,12|14|16|18,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0238,SRC-0167,Corki,Q,1,Hồi Chiêu,cooldown,9|8|7|6,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0239,SRC-0167,Corki,Q,2,Tiêu Hao,resource_cost,60|65|70|75,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0240,SRC-0167,Corki,Q,3,Sát Thương Cơ Bản,damage,60|120|180|240,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0241,SRC-0169,Corki,R,1,Sát Thương Cơ Bản,damage,70|140|210,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0242,SRC-0169,Corki,R,2,Sát Thương Cường Hóa,damage,140|210|280,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0243,SRC-0171,Corki,W,1,Hồi Chiêu,cooldown,18|16|14|12,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0244,SRC-0171,Corki,W,2,Tiêu Hao,resource_cost,80|85|90|95,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0245,SRC-0171,Corki,W,3,Sát Thương Cơ Bản,damage,150|250|350|450,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0246,SRC-0173,Darius,E,1,Hồi Chiêu,cooldown,18|16|14|12,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0247,SRC-0173,Darius,E,2,Xuyên Giáp,armor,15%|22%|29%|36%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0248,SRC-0176,Darius,Q,1,Hồi Chiêu,cooldown,"9,5|8|6,5|5",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0249,SRC-0176,Darius,Q,2,Tiêu Hao,resource_cost,35|40|45|50,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0250,SRC-0176,Darius,Q,3,Sát Thương Cơ Bản,damage,50|90|130|170,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0251,SRC-0176,Darius,Q,4,SMCK,attack_damage,100%|115%|130%|145%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0253,SRC-0178,Darius,R,1,Hồi Chiêu,cooldown,70|65|60,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0254,SRC-0178,Darius,R,2,Tiêu Hao,resource_cost,100|100|0,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0256,SRC-0178,Darius,R,3,Sát Thương Cơ Bản,damage,125|250|375,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0257,SRC-0180,Darius,W,1,SMCK,attack_damage,30%|40%|50%|60%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0259,SRC-0182,Diana,E,1,Hồi Chiêu,cooldown,18|16|14|12,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0260,SRC-0182,Diana,E,2,Sát Thương Cơ Bản,damage,40|80|120|160,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0261,SRC-0185,Diana,Q,1,Hồi Chiêu,cooldown,8|7|6|5,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0262,SRC-0185,Diana,Q,2,Tiêu Hao,resource_cost,50|55|60|65,4,visual_confirmed,0,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0263,SRC-0185,Diana,Q,3,Sát Thương Cơ Bản,damage,60|105|150|195,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0264,SRC-0187,Diana,R,1,Hồi Chiêu,cooldown,70|65|60,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0265,SRC-0187,Diana,R,2,Sát Thương Cơ Bản,damage,100|160|220,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0266,SRC-0187,Diana,R,3,Sát Thương Cơ Bản,damage,200|320|440,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0267,SRC-0189,Diana,W,1,Hồi Chiêu,cooldown,"13|11,5|10|8,5",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0269,SRC-0189,Diana,W,2,Sát Thương Cơ Bản,damage,20|35|50|65,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0270,SRC-0189,Diana,W,3,Lá Chắn,shield,50|70|90|110,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0271,SRC-0191,Dr. Mundo,E,1,Hồi Chiêu,cooldown,"8|7,5|7|6,5",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0272,SRC-0191,Dr. Mundo,E,2,Tiêu Hao,resource_cost,10|20|30|40,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0273,SRC-0191,Dr. Mundo,E,3,SMCK,attack_damage,15|20|25|30,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0274,SRC-0191,Dr. Mundo,E,4,SMCK Cộng Thêm,attack_damage,30|40|50|60,4,visual_confirmed,1,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0275,SRC-0191,Dr. Mundo,E,5,Sát Thương Cơ Bản,damage,5|20|35|50,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0276,SRC-0194,Dr. Mundo,Q,1,Sát Thương % Máu,damage,20%|23%|26%|29%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0277,SRC-0194,Dr. Mundo,Q,2,Sát Thương Tối Thiểu,damage,90|160|230|300,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0278,SRC-0194,Dr. Mundo,Q,3,Sát Thương Tối Đa Lên Quái Rừng,damage,250|350|450|550,4,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0279,SRC-0196,Dr. Mundo,R,1,Hồi Chiêu,cooldown,70|65|60,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0280,SRC-0196,Dr. Mundo,R,2,Tỷ Lệ Máu Cộng Thêm,health,"4%|5,5%|7%",3,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0281,SRC-0196,Dr. Mundo,R,3,TĐDC,move_speed,15%|25%|35%,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0282,SRC-0196,Dr. Mundo,R,4,Tỷ Lệ Máu Tối Đa,health,15%|35%|55%,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0283,SRC-0196,Dr. Mundo,R,5,Máu,health,25%|30%|35%,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0284,SRC-0198,Dr. Mundo,W,1,Hồi Chiêu,cooldown,13|12|11|10,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0285,SRC-0198,Dr. Mundo,W,2,Sát Thương Cơ Bản,damage,20|40|60|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0287,SRC-0198,Dr. Mundo,W,3,Hồi Máu,healing,30%|35%|40%|45%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0288,SRC-0200,Draven,E,1,Hồi Chiêu,cooldown,15|14|13|12,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0289,SRC-0200,Draven,E,2,Sát Thương Cơ Bản,damage,75|120|165|210,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0290,SRC-0200,Draven,E,3,Làm Chậm,slow,25%|30%|35%|40%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0291,SRC-0203,Draven,Q,1,Hồi Chiêu,cooldown,10|9|8|7,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0292,SRC-0203,Draven,Q,2,Sát Thương Cơ Bản,damage,45|50|55|60,4,visual_confirmed,0,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0293,SRC-0203,Draven,Q,3,Tỷ lệ SMCK cộng thêm,attack_damage,90%|100%|110%|120%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0295,SRC-0205,Draven,R,1,Hồi Chiêu,cooldown,70|65|60,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0296,SRC-0205,Draven,R,2,Sát Thương Cơ Bản,damage,200|300|400,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0297,SRC-0207,Draven,W,1,Tiêu Hao,resource_cost,40|35|30|25,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0298,SRC-0207,Draven,W,2,TĐĐ,attack_speed,25%|30%|35%|40%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0299,SRC-0207,Draven,W,3,TĐDC,move_speed,50%|55%|60%|65%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0300,SRC-0209,Ekko,E,1,Hồi Chiêu,cooldown,"9,5|8,5|7,5|6,5",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0301,SRC-0209,Ekko,E,2,Tiêu Hao,resource_cost,45|50|55|60,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0302,SRC-0209,Ekko,E,3,Sát Thương Cơ Bản,damage,60|90|120|150,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0303,SRC-0212,Ekko,Q,1,Hồi Chiêu,cooldown,"8|7,5|7|6,5",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0304,SRC-0212,Ekko,Q,2,Tiêu Hao,resource_cost,50|60|70|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0305,SRC-0212,Ekko,Q,3,Sát Thương Lần Đầu,damage,90|110|130|150,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0306,SRC-0212,Ekko,Q,4,Sát Thương Lần Hai,damage,70|105|140|175,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0307,SRC-0212,Ekko,Q,5,Làm Chậm,slow,30%|40%|50%|60%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0308,SRC-0214,Ekko,R,1,Hồi Chiêu,cooldown,80|60|40,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0309,SRC-0214,Ekko,R,2,Hồi Máu,healing,150|200|250,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0310,SRC-0214,Ekko,R,3,Sát Thương Cơ Bản,damage,200|350|500,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0311,SRC-0216,Ekko,W,1,Hồi Chiêu,cooldown,20|18|16|14,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0312,SRC-0216,Ekko,W,2,Tiêu Hao,resource_cost,35|40|45|50,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0313,SRC-0216,Ekko,W,3,Lá Chắn,shield,70|100|130|160,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0315,SRC-0218,Evelynn,E,1,Tiêu Hao,resource_cost,45|50|55|60,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0316,SRC-0218,Evelynn,E,2,Sát Thương Cơ Bản,damage,55|75|95|115,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0317,SRC-0221,Evelynn,Q,1,Tiêu Hao,resource_cost,30|35|40|45,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0318,SRC-0221,Evelynn,Q,2,Sát Thương Cơ Bản,damage,"40|47,5|55|62,5",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0319,SRC-0221,Evelynn,Q,3,Sát Thương Lên Lính,damage,40%|50%|60%|70%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0320,SRC-0223,Evelynn,R,1,Hồi Chiêu,cooldown,90|75|60,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0321,SRC-0223,Evelynn,R,2,Sát Thương Cơ Bản,damage,150|260|370,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0322,SRC-0225,Evelynn,W,1,Hồi Chiêu,cooldown,14|13|12|11,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0323,SRC-0225,Evelynn,W,2,Tiêu Hao,resource_cost,70|80|90|100,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0324,SRC-0225,Evelynn,W,3,Thời Gian Làm Chậm,duration,"1|1,25|1,5|1,75",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0325,SRC-0225,Evelynn,W,4,Thời Gian Mê Hoặc,duration,"1|1,25|1,5|1,75",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0326,SRC-0225,Evelynn,W,5,Giảm Kháng Phép,magic_resist,20%|24%|28%|32%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0327,SRC-0225,Evelynn,W,6,Sát Thương Cộng Thêm,damage,300|350|400|450,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0328,SRC-0228,Ezreal,Q,1,Hồi Chiêu,cooldown,"5,5|5|4,5|4",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0329,SRC-0228,Ezreal,Q,2,Tiêu Hao,resource_cost,30|35|40|45,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0330,SRC-0228,Ezreal,Q,3,Sát Thương Cơ Bản,damage,25|55|85|115,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0331,SRC-0230,Ezreal,W,1,Sát Thương Cơ Bản,damage,80|155|230|305,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0332,SRC-0230,Ezreal,W,2,Tỷ Lệ SMPT,ability_power,75%|80%|85%|90%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0333,SRC-0230,Ezreal,W,3,Hồi Phục Năng Lượng,resource,60|70|80|90,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0334,SRC-0232,Ezreal,E,1,Hồi Chiêu,cooldown,"24|20,5|17|13,5",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0335,SRC-0232,Ezreal,E,2,Sát Thương Cơ Bản,damage,80|145|210|275,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0336,SRC-0234,Ezreal,R,1,Hồi Chiêu,cooldown,80|70|60,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0338,SRC-0234,Ezreal,R,2,Sát Thương Cơ Bản,damage,300|500|700,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0339,SRC-0236,Fiddlesticks,E,1,Hồi Chiêu,cooldown,9|8|7|6,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0340,SRC-0236,Fiddlesticks,E,2,Sát Thương Cơ Bản,damage,70|120|170|220,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0341,SRC-0236,Fiddlesticks,E,3,Làm Chậm,slow,35%|40%|45%|50%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0342,SRC-0239,Fiddlesticks,Q,1,Hồi Chiêu,cooldown,"13,5|13|12,5|12",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0343,SRC-0239,Fiddlesticks,Q,2,% Máu Hiện Tại,health,4%|5%|6%|7%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0344,SRC-0239,Fiddlesticks,Q,3,Sát Thương Tối Thiểu,damage,45|70|95|120,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0345,SRC-0239,Fiddlesticks,Q,4,Thời Gian Hoảng Sợ,duration,"1,2|1,4|1,6|1,8",4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0347,SRC-0241,Fiddlesticks,R,1,Hồi Chiêu,cooldown,100|80|60,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0348,SRC-0241,Fiddlesticks,R,2,Sát Thương Cơ Bản,damage,30|50|70,3,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0349,SRC-0243,Fiddlesticks,W,1,Hồi Chiêu,cooldown,11|10|9|8,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0350,SRC-0243,Fiddlesticks,W,2,Sát Thương Cơ Bản,damage,60|90|120|150,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0351,SRC-0243,Fiddlesticks,W,3,Hồi Máu,healing,40%|45%|50%|55%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0352,SRC-0243,Fiddlesticks,W,4,Sát Thương Cộng Thêm,damage,"10%|11,5%|13%|14,5%",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0353,SRC-0245,Fiora,E,1,Hồi Chiêu,cooldown,11|9|7|5,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0354,SRC-0245,Fiora,E,2,Tiêu Hao,resource_cost,30|35|40|45,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0355,SRC-0245,Fiora,E,3,Sát Thương Chí Mạng,damage,170%|180%|190%|200%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0356,SRC-0248,Fiora,Q,1,Hồi Chiêu,cooldown,12|10|8|6,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0357,SRC-0248,Fiora,Q,2,Tiêu Hao,resource_cost,20|25|30|35,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0358,SRC-0248,Fiora,Q,3,Sát Thương Cơ Bản,damage,75|85|95|105,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0359,SRC-0248,Fiora,Q,4,Tỷ lệ SMCK cộng thêm,attack_damage,110%|115%|120%|125%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0360,SRC-0250,Fiora,R,1,Hồi Chiêu,cooldown,70|60|50,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0361,SRC-0250,Fiora,R,2,Hồi Máu,healing,80|110|140,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0362,SRC-0250,Fiora,R,3,Giảm thời gian để làm lộ diện Điểm Yếu,duration,"0,25|0,5|0,75",3,independent_ocr_consensus,3,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0363,SRC-0252,Fiora,W,1,Hồi Chiêu,cooldown,18|16|14|12,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0364,SRC-0252,Fiora,W,2,Sát Thương Cơ Bản,damage,120|170|220|270,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0365,SRC-0254,Fizz,E,1,Hồi Chiêu,cooldown,16|14|12|10,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0366,SRC-0254,Fizz,E,2,Tiêu Hao,resource_cost,85|90|95|100,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0367,SRC-0254,Fizz,E,3,Sát Thương Cơ Bản,damage,80|150|220|290,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0368,SRC-0254,Fizz,E,4,Làm Chậm,slow,40%|45%|50%|55%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0369,SRC-0257,Fizz,Q,1,Hồi Chiêu,cooldown,"8|7,5|7|6,5",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0370,SRC-0257,Fizz,Q,2,Sát Thương Cơ Bản,damage,20|40|60|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0371,SRC-0259,Fizz,R,1,Hồi Chiêu,cooldown,85|70|55,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0372,SRC-0259,Fizz,R,2,Sát Thương Tối Thiểu,damage,175|275|375,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0373,SRC-0259,Fizz,R,3,Sát Thương Tối Đa,damage,350|450|550,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0374,SRC-0261,Fizz,W,1,Hồi Chiêu,cooldown,8|7|6|5,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0375,SRC-0261,Fizz,W,2,Tiêu Hao,resource_cost,30|40|50|60,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0376,SRC-0261,Fizz,W,3,Sát Thương Lần Đầu,damage,50|75|100|125,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0377,SRC-0261,Fizz,W,4,Sát Thương Cộng Thêm,damage,10|15|20|25,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0378,SRC-0263,Galio,E,1,Hồi Chiêu,cooldown,10|9|8|7,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0380,SRC-0263,Galio,E,2,Sát Thương Cơ Bản,damage,90|140|190|240,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0382,SRC-0266,Galio,Q,1,Hồi Chiêu,cooldown,"11,5|10|8,5|7",4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0383,SRC-0266,Galio,Q,2,Sát Thương Cơ Bản,damage,70|115|160|205,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0384,SRC-0268,Galio,R,1,Hồi Chiêu,cooldown,90|80|70,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0385,SRC-0268,Galio,R,2,Sát Thương Cơ Bản,damage,150|250|350,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0386,SRC-0270,Galio,W,1,Hồi Chiêu,cooldown,18|17|16|15,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0387,SRC-0270,Galio,W,2,Sát Thương Cơ Bản,damage,40|80|120|160,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0388,SRC-0270,Galio,W,3,Giảm Sát Thương Phép,damage_reduction,25%|30%|35%|40%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0389,SRC-0270,Galio,W,4,Giảm Sát Thương Vật Lý,damage_reduction,"12,5%|15%|17,5%|20%",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0390,SRC-0270,Galio,W,5,Lá Chắn,shield,8%|12%|16%|20%,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0392,SRC-0272,Garen,E,1,Sát Thương Cơ Bản,damage,10|13|16|19,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0393,SRC-0272,Garen,E,2,SMCK,attack_damage,30%|36%|42%|48%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0394,SRC-0275,Garen,Q,1,Hồi Chiêu,cooldown,"9|8,5|8|7,5",4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0395,SRC-0275,Garen,Q,2,Sát Thương Cơ Bản,damage,40|80|120|160,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0396,SRC-0275,Garen,Q,3,Thời Gian,duration,"2|2,5|3|3,5",4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0397,SRC-0277,Garen,R,1,Hồi Chiêu,cooldown,70|65|60,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0398,SRC-0277,Garen,R,2,Sát Thương Cơ Bản,damage,150|250|350,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0399,SRC-0279,Garen,W,1,Hồi Chiêu,cooldown,18|16|14|12,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0400,SRC-0279,Garen,W,2,Lá Chắn,shield,65|95|125|155,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0401,SRC-0281,Gnar,E,1,Hồi Chiêu,cooldown,21|18|15|12,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0402,SRC-0281,Gnar,E,2,Sát Thương Nhún Nhảy,damage,50|95|140|185,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0403,SRC-0281,Gnar,E,3,Sát Thương Nghiền Nát,damage,80|125|170|215,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0404,SRC-0284,Gnar,Q,1,Hồi Chiêu,cooldown,16|14|12|10,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0405,SRC-0284,Gnar,Q,2,Sát Thương Boomerang,damage,5|55|105|155,4,visual_confirmed,1,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0406,SRC-0284,Gnar,Q,3,Làm Chậm,slow,20%|25%|30%|35%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0407,SRC-0284,Gnar,Q,4,Sát Thương Ném Đá,damage,40|95|150|205,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0408,SRC-0284,Gnar,Q,5,Làm Chậm Ném Đá,slow,35%|40%|45%|50%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0409,SRC-0286,Gnar,R,1,Hồi Chiêu,cooldown,60|45|30,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0410,SRC-0286,Gnar,R,2,TĐDC,move_speed,35%|50%|65%,3,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0411,SRC-0286,Gnar,R,3,Sát Thương Cơ Bản,damage,200|300|400,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0412,SRC-0286,Gnar,R,4,Thời Gian Làm Chậm,duration,"1,25|1,5|1,75",3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0413,SRC-0286,Gnar,R,5,Thời Gian Choáng,duration,"1,25|1,5|1,75",3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0414,SRC-0288,Gnar,W,1,Hồi Chiêu,cooldown,20|19|18|17,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0415,SRC-0288,Gnar,W,2,Sát Thương Phấn Khích,damage,10|20|30|40,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0416,SRC-0288,Gnar,W,3,Máu Tối Đa Của Mục Tiêu,health,7%|9%|11%|13%,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0417,SRC-0288,Gnar,W,4,TĐĐ,attack_speed,35%|40%|45%|50%,4,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0418,SRC-0288,Gnar,W,5,Sát Thương Đập Phá,damage,45|85|125|165,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0419,SRC-0290,Gragas,E,1,Hồi Chiêu,cooldown,15|14|13|12,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0421,SRC-0290,Gragas,E,2,Sát Thương Cơ Bản,damage,70|135|200|265,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0422,SRC-0293,Gragas,Q,1,Hồi Chiêu,cooldown,9|8|7|6,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0423,SRC-0293,Gragas,Q,2,Tiêu Hao,resource_cost,65|70|75|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0424,SRC-0293,Gragas,Q,3,Sát Thương Cơ Bản,damage,65|120|175|230,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0425,SRC-0293,Gragas,Q,4,Làm Chậm,slow,30%|35%|40%|45%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0426,SRC-0295,Gragas,R,1,Hồi Chiêu,cooldown,85|70|55,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0427,SRC-0295,Gragas,R,2,Sát Thương Cơ Bản,damage,200|300|400,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0428,SRC-0297,Gragas,W,1,Giảm Sát Thương,damage_reduction,11%|13%|15%|17%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0429,SRC-0297,Gragas,W,2,Sát Thương Cơ Bản,damage,35|70|105|140,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0430,SRC-0299,Graves,E,1,Giáp,armor,13|18|23|28,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0432,SRC-0302,Graves,Q,1,Hồi Chiêu,cooldown,10|9|8|7,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0433,SRC-0302,Graves,Q,2,Tiêu Hao,resource_cost,65|70|75|80,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0434,SRC-0302,Graves,Q,3,Sát Thương Lần Đầu,damage,70|90|110|130,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0435,SRC-0302,Graves,Q,4,Sát Thương Lần Hai,damage,80|130|180|230,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0436,SRC-0302,Graves,Q,5,Tỷ lệ SMCK cộng thêm thứ 2,attack_damage,110%|130%|150%|170%,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0437,SRC-0304,Graves,R,1,Hồi Chiêu,cooldown,75|60|45,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0438,SRC-0304,Graves,R,2,Sát Thương Cơ Bản,damage,300|450|600,3,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0439,SRC-0304,Graves,R,3,Sát Thương Lần Hai,damage,200|320|440,3,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0440,SRC-0306,Graves,W,1,Hồi Chiêu,cooldown,20|18|16|14,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0441,SRC-0306,Graves,W,2,Tiêu Hao,resource_cost,75|80|85|90,4,independent_ocr_consensus,2,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0442,SRC-0306,Graves,W,3,Sát Thương Cơ Bản,damage,60|125|190|255,4,independent_ocr_consensus,3,normalized_ocr_agreement,captured_tooltip_not_current_patch
+ROW-0444,SRC-0308,Gwen,E,1,Hồi Chiêu,cooldown,"13,5|12|10,5|9",4,independent_ocr_consensus,3,visual_reviewed,captured_tooltip_not_current_patch
+ROW-0445,SRC-0308,Gwen,E,2,TĐĐ,attack_speed,20%|40%|60%|80%,4,independent_ocr_consensus,2,visual_reviewed,captured_tooltip_not_current_patch

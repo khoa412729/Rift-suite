@@ -1,0 +1,251 @@
+champion,skill,description_ref,stats_refs,stats_status,rank_rows,body_lines,body_chars,exact_common_lines,ocr_pass_count,parsed_clauses,mechanic_tags,numeric_token_count,tooltip_header_cooldown_candidate,quality_flags,visual_review,status
+Kassadin,P,SRC-0450,,no_table_supplied,0,2,138,2,2,1,champion|condition|cooldown|damage_magic|duration|enemy|shield|vision,5,,,,ocr_index_not_mechanically_verified
+Kassadin,Q,SRC-0451,SRC-0452,table_supplied,3,2,112,1,2,1,damage_magic|duration|enemy|projectile|silence,4,10,,,ocr_index_not_mechanically_verified
+Kassadin,R,SRC-0453,SRC-0454,table_supplied,2,4,226,4,2,2,damage_magic|damage_unspecified|duration|enemy|resource|stack,8,5,,,ocr_index_not_mechanically_verified
+Kassadin,W,SRC-0455,SRC-0456,table_supplied,1,5,252,5,2,2,basic_attack|champion|condition|cooldown|damage_magic|duration|range|resource,8,10,,,ocr_index_not_mechanically_verified
+Katarina,E,SRC-0457,SRC-0458,table_supplied,2,3,176,3,2,2,cooldown|damage_magic|duration|enemy|projectile,4,11,,,ocr_index_not_mechanically_verified
+Katarina,P,SRC-0459,,no_table_supplied,0,4,259,4,2,2,champion|condition|damage_magic|damage_unspecified|duration|enemy|projectile,6,,,,ocr_index_not_mechanically_verified
+Katarina,Q,SRC-0460,SRC-0461,table_supplied,2,5,243,5,3,3,champion|damage_magic|duration|projectile,4,10,,tail_corrected,ocr_index_not_mechanically_verified
+Katarina,R,SRC-0462,SRC-0463,table_supplied,2,7,363,7,2,4,champion|condition|damage_magic|duration|enemy|heal,9,60,,,ocr_index_not_mechanically_verified
+Katarina,W,SRC-0464,SRC-0465,table_supplied,2,1,59,1,3,1,move_speed|projectile,2,14,,,ocr_index_not_mechanically_verified
+Kayle,E,SRC-0466,SRC-0467,table_supplied,3,8,327,7,2,4,active|basic_attack|condition|damage_magic|damage_unspecified|enemy|missing_hp|monster|passive,9,8,,,ocr_index_not_mechanically_verified
+Kayle,P,SRC-0468,,no_table_supplied,0,8,414,8,2,7,attack_speed|basic_attack|condition|damage_unspecified|duration|move_speed|passive|range|stack,12,,,,ocr_index_not_mechanically_verified
+Kayle,Q,SRC-0469,SRC-0470,table_supplied,4,3,178,3,2,2,armor|damage_magic|duration|enemy|mr|slow,8,11,,,ocr_index_not_mechanically_verified
+Kayle,R,SRC-0471,SRC-0472,table_supplied,3,3,173,3,2,1,ally|area|champion|damage_magic|duration|enemy|invulnerability,5,100,,,ocr_index_not_mechanically_verified
+Kayle,W,SRC-0473,SRC-0474,table_supplied,3,2,124,2,2,1,ally|champion|duration|heal|move_speed|self,8,14,,,ocr_index_not_mechanically_verified
+Kayn,E,SRC-0475,SRC-0476,table_supplied,3,7,403,7,2,5,champion|condition|cooldown|duration|enemy|heal|move_speed|slow|terrain,8,18,,,ocr_index_not_mechanically_verified
+Kayn,P,SRC-0477,,no_table_supplied,0,10,579,9,2,5,basic_attack|champion|condition|damage_magic|damage_unspecified|duration|enemy|heal,5,,,,ocr_index_not_mechanically_verified
+Kayn,Q,SRC-0478,SRC-0479,table_supplied,4,5,287,1,3,3,champion|damage_physical|dash|max_hp|minion|monster,10,"6,5",low_exact_line_agreement_visual_checked,low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Kayn,R,SRC-0480,SRC-0481,table_supplied,2,9,500,9,3,5,active|champion|condition|cooldown|damage_physical|duration|enemy|heal|max_hp|range|recast|untargetable,10,80,,tail_corrected,ocr_index_not_mechanically_verified
+Kayn,W,SRC-0482,SRC-0483,table_supplied,3,6,325,6,2,3,area|condition|damage_physical|duration|enemy|knockup|projectile|range|slow,6,12,,,ocr_index_not_mechanically_verified
+Kennen,E,SRC-0484,SRC-0485,table_supplied,4,8,402,8,2,5,attack_speed|condition|damage_magic|damage_unspecified|duration|enemy|minion|move_speed|projectile|resource,10,"7,5",,,ocr_index_not_mechanically_verified
+Kennen,P,SRC-0486,,no_table_supplied,0,5,257,5,2,3,condition|duration|enemy|resource|stun,6,,,,ocr_index_not_mechanically_verified
+Kennen,Q,SRC-0487,SRC-0488,table_supplied,3,2,89,1,3,1,damage_magic|enemy,4,7,,,ocr_index_not_mechanically_verified
+Kennen,R,SRC-0489,SRC-0490,table_supplied,3,5,277,5,2,3,armor|condition|damage_magic|damage_unspecified|duration|enemy|mr|self|summon,9,80,,,ocr_index_not_mechanically_verified
+Kennen,W,SRC-0491,SRC-0492,table_supplied,4,4,257,3,2,2,active|damage_magic|passive,9,12,,,ocr_index_not_mechanically_verified
+Kha'Zix,E,SRC-0493,SRC-0494,table_supplied,2,3,161,2,3,3,champion|condition|cooldown|damage_physical|dash,4,18,,,ocr_index_not_mechanically_verified
+Kha'Zix,P,SRC-0495,,no_table_supplied,0,3,195,3,2,2,basic_attack|champion|condition|damage_magic|duration|enemy|slow|vision,5,,,,ocr_index_not_mechanically_verified
+Kha'Zix,Q,SRC-0496,SRC-0497,table_supplied,2,6,341,6,2,4,ally|condition|cooldown|damage_physical|damage_unspecified|range|structure,6,5,,,ocr_index_not_mechanically_verified
+Kha'Zix,R,SRC-0498,SRC-0499,table_supplied,1,6,364,6,2,4,active|duration|move_speed|passive|stealth,6,75,,,ocr_index_not_mechanically_verified
+Kha'Zix,W,SRC-0500,SRC-0501,table_supplied,3,4,232,4,2,3,area|condition|damage_physical|duration|range|resource|slow|vision,9,9,,,ocr_index_not_mechanically_verified
+Kindred,E,SRC-0502,SRC-0503,table_supplied,2,10,545,9,2,5,basic_attack|champion|damage_physical|damage_unspecified|duration|enemy|missing_hp|monster|slow|stack,17,13,,,ocr_index_not_mechanically_verified
+Kindred,P,SRC-0504,,no_table_supplied,0,22,1077,22,3,10,active|attack_speed|champion|condition|current_hp|damage_unspecified|duration|enemy|missing_hp|monster|range|stack|vision,15,,,bottom_panel_complete_visual,ocr_index_not_mechanically_verified
+Kindred,Q,SRC-0505,SRC-0506,table_supplied,2,5,294,5,2,2,attack_speed|condition|cooldown|damage_physical|duration|enemy|projectile|stack,9,9,,,ocr_index_not_mechanically_verified
+Kindred,R,SRC-0507,SRC-0508,table_supplied,2,8,454,7,2,4,area|champion|condition|damage_unspecified|duration|execute|heal|immunity|per_target|stealth|structure,4,105,,,ocr_index_not_mechanically_verified
+Kindred,W,SRC-0509,SRC-0510,table_supplied,2,12,678,12,2,8,active|area|basic_attack|champion|condition|current_hp|damage_magic|damage_unspecified|duration|heal|missing_hp|monster|passive|slow|stack,12,17,,,ocr_index_not_mechanically_verified
+Kog'Maw,E,SRC-0511,SRC-0512,table_supplied,3,3,161,3,2,2,damage_magic|duration|enemy|slow,5,11,,,ocr_index_not_mechanically_verified
+Kog'Maw,P,SRC-0513,,no_table_supplied,0,4,276,4,2,3,condition|damage_true|duration|enemy|move_speed|projectile|resource,6,,,,ocr_index_not_mechanically_verified
+Kog'Maw,Q,SRC-0514,SRC-0515,table_supplied,3,2,141,0,3,1,armor|damage_magic|duration|mr,6,6,low_exact_line_agreement_visual_checked,low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Kog'Maw,R,SRC-0516,SRC-0517,table_supplied,4,13,645,11,2,7,active|area|attack_speed|condition|damage_magic|damage_unspecified|duration|enemy|missing_hp|passive|range|resource|vision,20,2,,,ocr_index_not_mechanically_verified
+Kog'Maw,W,SRC-0518,SRC-0519,table_supplied,2,3,162,0,3,2,basic_attack|champion|damage_magic|damage_unspecified|duration|max_hp|minion|monster|range,6,16,low_exact_line_agreement_visual_checked,low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Lee Sin,E,SRC-0520,SRC-0521,table_supplied,2,5,250,5,2,3,active|damage_magic|duration|enemy|projectile|slow|vision,7,8,,,ocr_index_not_mechanically_verified
+Lee Sin,P,SRC-0522,,no_table_supplied,0,3,187,2,2,2,attack_speed|basic_attack|duration|resource,6,,,,ocr_index_not_mechanically_verified
+Lee Sin,Q,SRC-0523,SRC-0524,table_supplied,2,6,374,6,2,3,condition|damage_physical|duration|enemy|missing_hp|vision,10,8,,,ocr_index_not_mechanically_verified
+Lee Sin,R,SRC-0525,SRC-0526,table_supplied,3,6,316,6,2,3,champion|damage_physical|damage_unspecified|duration|enemy|gold|knockup|monster,10,70,,,ocr_index_not_mechanically_verified
+Lee Sin,W,SRC-0527,SRC-0528,table_supplied,5,7,395,7,2,5,basic_attack|condition|cooldown|damage_magic|damage_unspecified|duration|enemy|heal|on_hit|self|shield,11,15,,,ocr_index_not_mechanically_verified
+Leona,E,SRC-0529,SRC-0530,table_supplied,2,3,173,3,2,2,champion|damage_magic|dash|duration|enemy|root,4,12,,,ocr_index_not_mechanically_verified
+Leona,P,SRC-0531,,no_table_supplied,0,3,169,2,2,2,ally|champion|damage_magic|duration|enemy,3,,,,ocr_index_not_mechanically_verified
+Leona,Q,SRC-0532,SRC-0533,table_supplied,2,2,113,0,3,1,basic_attack|damage_magic|duration|enemy|stun,4,5,low_exact_line_agreement_visual_checked,low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Leona,R,SRC-0534,SRC-0535,table_supplied,2,3,167,3,2,2,area|damage_magic|duration|enemy|slow|stun|summon,5,55,,,ocr_index_not_mechanically_verified
+Leona,W,SRC-0536,SRC-0537,table_supplied,3,5,247,5,2,3,area|armor|condition|damage_magic|duration|enemy|mr,11,13,,,ocr_index_not_mechanically_verified
+Lillia,E,SRC-0538,SRC-0539,table_supplied,1,4,229,4,2,2,condition|damage_magic|duration|enemy|resource|slow|terrain|vision,5,15,,,ocr_index_not_mechanically_verified
+Lillia,P,SRC-0540,,no_table_supplied,0,10,498,8,2,4,champion|condition|damage_magic|damage_unspecified|duration|heal|max_hp|monster|per_target,14,,,,ocr_index_not_mechanically_verified
+Lillia,Q,SRC-0541,SRC-0542,table_supplied,4,6,311,5,2,3,active|damage_magic|damage_true|damage_unspecified|duration|enemy|monster|move_speed|passive|stack,11,"5,5",,,ocr_index_not_mechanically_verified
+Lillia,R,SRC-0543,SRC-0544,table_supplied,3,6,378,5,2,4,champion|condition|damage_magic|damage_unspecified|duration|enemy|slow,3,100,,,ocr_index_not_mechanically_verified
+Lillia,W,SRC-0545,SRC-0546,table_supplied,3,3,166,3,2,2,damage_magic|enemy|minion,6,14,,,ocr_index_not_mechanically_verified
+Lissandra,E,SRC-0547,SRC-0548,table_supplied,2,5,291,5,2,3,active|condition|damage_magic|enemy|recast|teleport,3,20,,,ocr_index_not_mechanically_verified
+Lissandra,P,SRC-0549,,no_table_supplied,0,4,249,3,2,2,ally|champion|condition|damage_magic|duration|enemy|resource|slow,5,,,,ocr_index_not_mechanically_verified
+Lissandra,Q,SRC-0550,SRC-0551,table_supplied,3,4,216,4,2,2,champion|condition|damage_magic|damage_unspecified|duration|enemy|slow,5,7,,,ocr_index_not_mechanically_verified
+Lissandra,R,SRC-0552,SRC-0553,table_supplied,4,10,591,10,2,6,active|champion|condition|damage_magic|duration|enemy|heal|missing_hp|self|slow|stun|summon,13,80,,,ocr_index_not_mechanically_verified
+Lissandra,W,SRC-0554,SRC-0555,table_supplied,3,2,109,2,2,1,damage_magic|duration|enemy|root,4,11,,,ocr_index_not_mechanically_verified
+Lucian,E,SRC-0556,SRC-0557,table_supplied,2,3,142,2,2,2,champion|condition|cooldown|dash|duration|enemy,2,"20,5",,,ocr_index_not_mechanically_verified
+Lucian,P,SRC-0558,,no_table_supplied,0,9,521,9,2,4,ally|basic_attack|champion|condition|crit|damage_magic|damage_physical|duration|enemy|heal|minion|on_hit|shield|stack|structure,10,,,,ocr_index_not_mechanically_verified
+Lucian,Q,SRC-0559,SRC-0560,table_supplied,3,2,126,2,2,1,damage_physical|enemy,3,"9,5",,,ocr_index_not_mechanically_verified
+Lucian,R,SRC-0561,SRC-0562,table_supplied,2,8,389,7,2,6,active|condition|crit|damage_physical|damage_unspecified|duration|enemy|minion|recast,9,70,,,ocr_index_not_mechanically_verified
+Lucian,W,SRC-0563,SRC-0564,table_supplied,3,6,361,6,2,3,active|ally|champion|condition|damage_magic|damage_unspecified|duration|enemy|move_speed|projectile|resource|vision,6,13,,,ocr_index_not_mechanically_verified
+Lulu,E,SRC-0565,SRC-0566,table_supplied,4,5,190,1,3,3,ally|damage_magic|damage_unspecified|duration|enemy|shield|vision,8,10,low_exact_line_agreement_visual_checked,low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Lulu,P,SRC-0567,,no_table_supplied,0,5,298,5,2,3,ally|champion|channel|condition|damage_magic|enemy|vision,4,,,,ocr_index_not_mechanically_verified
+Lulu,Q,SRC-0568,SRC-0569,table_supplied,2,4,221,4,2,2,damage_magic|duration|enemy|projectile|slow,6,7,,,ocr_index_not_mechanically_verified
+Lulu,R,SRC-0570,SRC-0571,table_supplied,2,3,208,3,2,2,ally|area|bonus_hp|champion|duration|enemy|slow,6,80,,,ocr_index_not_mechanically_verified
+Lulu,W,SRC-0572,SRC-0573,table_supplied,4,9,429,9,3,5,ally|attack_speed|champion|channel|condition|crowd_control|duration|enemy|move_speed|vision,8,17,,tail_corrected,ocr_index_not_mechanically_verified
+Lux,E,SRC-0574,SRC-0575,table_supplied,4,3,192,3,2,2,condition|damage_magic|duration|enemy|resource|slow,6,"9,5",,,ocr_index_not_mechanically_verified
+Lux,P,SRC-0576,,no_table_supplied,0,3,207,3,2,2,basic_attack|damage_magic|damage_unspecified|duration|enemy,4,,,,ocr_index_not_mechanically_verified
+Lux,Q,SRC-0577,SRC-0578,table_supplied,2,5,290,5,2,3,champion|damage_magic|damage_unspecified|duration|enemy|minion|monster|projectile|root,6,9,,,ocr_index_not_mechanically_verified
+Lux,R,SRC-0579,SRC-0580,table_supplied,2,2,113,2,2,1,damage_magic|enemy,3,55,,,ocr_index_not_mechanically_verified
+Lux,W,SRC-0581,SRC-0582,table_supplied,3,5,285,5,2,2,ally|champion|condition|damage_unspecified|duration|shield,7,12,,,ocr_index_not_mechanically_verified
+Malphite,P,SRC-0583,,no_table_supplied,0,2,88,0,3,1,condition|damage_unspecified|duration|shield,3,,low_exact_line_agreement_visual_checked,low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Malphite,Q,SRC-0584,SRC-0585,table_supplied,3,2,136,2,2,1,damage_magic|duration|move_speed|slow,7,8,,,ocr_index_not_mechanically_verified
+Malphite,W,SRC-0586,SRC-0587,table_supplied,4,4,230,3,2,3,active|armor|basic_attack|damage_physical|duration|passive,10,10,,,ocr_index_not_mechanically_verified
+Malphite,E,SRC-0588,SRC-0589,table_supplied,3,2,135,1,3,1,area|attack_speed|damage_magic|duration|enemy,5,7,,,ocr_index_not_mechanically_verified
+Malphite,R,SRC-0590,SRC-0591,table_supplied,2,2,115,2,2,1,damage_magic|dash|duration|enemy|knockup,4,85,,,ocr_index_not_mechanically_verified
+Maokai,E,SRC-0592,SRC-0593,table_supplied,1,11,624,10,2,5,active|condition|damage_magic|damage_unspecified|duration|enemy|minion|monster|resource|slow,17,14,,,ocr_index_not_mechanically_verified
+Maokai,P,SRC-0594,,no_table_supplied,0,3,170,2,2,2,basic_attack|champion|cooldown|duration|enemy|heal,4,,,,ocr_index_not_mechanically_verified
+Maokai,Q,SRC-0595,SRC-0596,table_supplied,3,4,239,3,2,3,amplification|damage_magic|damage_unspecified|duration|enemy|knockback|max_hp|monster|resource|slow,6,8,,,ocr_index_not_mechanically_verified
+Maokai,R,SRC-0597,SRC-0598,table_supplied,3,7,423,7,2,4,champion|damage_magic|duration|enemy|move_speed|per_target|projectile|range|root|summon,6,80,,,ocr_index_not_mechanically_verified
+Maokai,W,SRC-0599,SRC-0600,table_supplied,3,4,221,3,2,3,champion|condition|damage_magic|damage_unspecified|dash|duration|enemy|monster|root|untargetable,5,14,,,ocr_index_not_mechanically_verified
+Master Yi,P,SRC-0601,,no_table_supplied,0,1,64,0,2,1,basic_attack|damage_physical|on_hit,3,,,,ocr_index_not_mechanically_verified
+Master Yi,Q,SRC-0602,SRC-0603,table_supplied,4,6,354,6,2,5,basic_attack|condition|cooldown|crit|damage_physical|damage_unspecified|duration|enemy|minion|monster|untargetable,8,17,,,ocr_index_not_mechanically_verified
+Master Yi,W,SRC-0604,SRC-0605,table_supplied,2,5,256,5,2,2,channel|damage_reduction|damage_unspecified|duration|heal,8,25,,,ocr_index_not_mechanically_verified
+Master Yi,E,SRC-0606,SRC-0607,table_supplied,2,4,166,4,2,2,active|ad_explicit|basic_attack|condition|cooldown|damage_true|duration|passive,6,17,,,ocr_index_not_mechanically_verified
+Master Yi,R,SRC-0608,SRC-0609,table_supplied,3,5,297,5,2,3,active|attack_speed|cooldown|duration|immunity|move_speed|passive|slow,6,70,,,ocr_index_not_mechanically_verified
+Mel,E,SRC-0610,SRC-0611,table_supplied,5,7,429,6,2,4,area|condition|damage_magic|damage_unspecified|duration|enemy|minion|projectile|resource|root|slow,11,"11,5",,,ocr_index_not_mechanically_verified
+Mel,P,SRC-0612,,no_table_supplied,0,14,626,13,2,4,basic_attack|condition|current_hp|damage_magic|damage_unspecified|duration|minion|resource|shield|stack|structure,15,,,,ocr_index_not_mechanically_verified
+Mel,Q,SRC-0613,SRC-0614,table_supplied,5,4,214,4,2,3,area|condition|damage_magic|damage_unspecified|minion|resource,8,9,,,ocr_index_not_mechanically_verified
+Mel,R,SRC-0615,SRC-0616,table_supplied,5,9,431,8,2,1,active|amplification|champion|condition|damage_magic|enemy|passive|resource|stack,12,95,,,ocr_index_not_mechanically_verified
+Mel,W,SRC-0617,SRC-0618,table_supplied,3,10,499,10,2,5,area|champion|damage_magic|damage_unspecified|duration|enemy|move_speed|mr|projectile|self|structure,4,38,,,ocr_index_not_mechanically_verified
+Milio,E,SRC-0619,SRC-0620,table_supplied,3,4,260,4,2,3,ally|champion|damage_unspecified|duration|move_speed|self|shield|stack|structure,8,"0,5",,,ocr_index_not_mechanically_verified
+Milio,P,SRC-0621,,no_table_supplied,0,5,288,5,2,2,active|ad_explicit|ally|basic_attack|champion|condition|damage_magic|damage_unspecified|duration|stack,6,,,,ocr_index_not_mechanically_verified
+Milio,Q,SRC-0622,SRC-0623,table_supplied,2,5,329,5,2,4,area|champion|damage_magic|duration|enemy|knockback|minion|monster|range|resource|slow,7,10,,,ocr_index_not_mechanically_verified
+Milio,R,SRC-0624,SRC-0625,table_supplied,2,6,343,6,2,3,ally|area|champion|crowd_control|duration|immunity|knockback|knockup,5,100,,,ocr_index_not_mechanically_verified
+Milio,W,SRC-0626,SRC-0627,table_supplied,3,12,746,12,2,7,active|ally|champion|condition|duration|heal|range|recast|self,10,24,,,ocr_index_not_mechanically_verified
+Miss Fortune,E,SRC-0628,SRC-0629,table_supplied,4,2,152,0,3,1,area|damage_magic|duration|enemy|projectile|slow,8,"14,5",low_exact_line_agreement_visual_checked,tail_corrected|low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Miss Fortune,P,SRC-0630,,no_table_supplied,0,4,208,2,2,1,amplification|basic_attack|champion|condition|damage_unspecified|enemy|monster|stack,8,,,,ocr_index_not_mechanically_verified
+Miss Fortune,Q,SRC-0631,SRC-0632,table_supplied,2,5,247,5,2,3,active|basic_attack|crit|damage_physical|damage_unspecified|enemy|on_hit|projectile,8,6,,,ocr_index_not_mechanically_verified
+Miss Fortune,R,SRC-0633,SRC-0634,table_supplied,3,5,254,5,2,4,active|channel|crit|damage_physical|damage_unspecified|duration|recast,8,70,,,ocr_index_not_mechanically_verified
+Miss Fortune,W,SRC-0635,SRC-0636,table_supplied,2,5,339,5,2,4,active|attack_speed|basic_attack|cooldown|damage_unspecified|duration|move_speed|passive|stack,7,12,,,ocr_index_not_mechanically_verified
+Mordekaiser,E,SRC-0637,SRC-0638,table_supplied,2,2,99,1,2,1,damage_magic|duration|enemy|slow,5,15,,,ocr_index_not_mechanically_verified
+Mordekaiser,P,SRC-0639,,no_table_supplied,0,11,632,9,2,7,basic_attack|champion|condition|cooldown|damage_magic|damage_unspecified|duration|enemy|max_hp|monster|move_speed|mr|resource|self|stack,14,,,,ocr_index_not_mechanically_verified
+Mordekaiser,Q,SRC-0640,SRC-0641,table_supplied,3,4,219,3,2,2,condition|damage_magic|enemy,12,7,,,ocr_index_not_mechanically_verified
+Mordekaiser,R,SRC-0642,SRC-0643,table_supplied,1,8,336,7,2,2,champion|condition|duration|enemy|resurrection,2,105,,,ocr_index_not_mechanically_verified
+Mordekaiser,W,SRC-0644,SRC-0645,table_supplied,2,7,354,7,3,5,active|champion|damage_unspecified|duration|passive|recast|shield|stack|structure,7,12,,tail_checked,ocr_index_not_mechanically_verified
+Morgana,E,SRC-0646,SRC-0647,table_supplied,2,3,151,1,3,1,ally|champion|crowd_control|damage_magic|duration|shield,6,13,,,ocr_index_not_mechanically_verified
+Morgana,P,SRC-0648,,no_table_supplied,0,2,91,2,3,1,champion|damage_unspecified|heal|minion|monster,1,,,,ocr_index_not_mechanically_verified
+Morgana,Q,SRC-0649,SRC-0650,table_supplied,3,2,126,1,3,1,damage_magic|duration|enemy|projectile|resource|root,5,9,,,ocr_index_not_mechanically_verified
+Morgana,R,SRC-0651,SRC-0652,table_supplied,4,8,400,8,2,3,area|condition|damage_magic|duration|enemy|minion|move_speed|range|resource|slow|stun|vision,11,75,,,ocr_index_not_mechanically_verified
+Morgana,W,SRC-0653,SRC-0654,table_supplied,2,6,296,6,2,3,active|area|condition|cooldown|damage_magic|damage_unspecified|duration|enemy|minion|missing_hp|monster|range,8,,,,ocr_index_not_mechanically_verified
+Nami,E,SRC-0655,SRC-0656,table_supplied,3,3,147,2,2,1,ally|basic_attack|champion|damage_magic|duration|slow,9,11,,,ocr_index_not_mechanically_verified
+Nami,P,SRC-0657,,no_table_supplied,0,2,114,1,3,1,ally|champion|duration|move_speed,4,,,,ocr_index_not_mechanically_verified
+Nami,Q,SRC-0658,SRC-0659,table_supplied,2,2,85,1,3,1,damage_magic|duration|knockup,4,12,,,ocr_index_not_mechanically_verified
+Nami,R,SRC-0660,SRC-0661,table_supplied,3,6,290,6,2,3,ally|area|champion|damage_magic|duration|enemy|knockup|projectile|range|slow|summon,7,75,,,ocr_index_not_mechanically_verified
+Nami,W,SRC-0662,SRC-0663,table_supplied,3,5,271,5,2,4,ally|champion|condition|damage_magic|damage_unspecified|enemy|heal|per_target,11,10,,,ocr_index_not_mechanically_verified
+Nasus,E,SRC-0664,SRC-0665,table_supplied,4,3,168,3,2,2,armor|damage_magic|duration|minion,9,12,,,ocr_index_not_mechanically_verified
+Nasus,P,SRC-0666,,no_table_supplied,0,1,20,0,3,1,heal,2,,,short_panel_complete_visual,ocr_index_not_mechanically_verified
+Nasus,Q,SRC-0667,SRC-0668,table_supplied,2,5,243,5,2,3,basic_attack|champion|condition|damage_physical|damage_unspecified|duration|minion|monster,6,7,,,ocr_index_not_mechanically_verified
+Nasus,R,SRC-0669,SRC-0670,table_supplied,5,5,286,5,2,3,armor|champion|condition|cooldown|damage_magic|damage_unspecified|duration|enemy|max_hp|minion|mr,7,90,,,ocr_index_not_mechanically_verified
+Nasus,W,SRC-0671,SRC-0672,table_supplied,3,2,123,1,2,2,attack_speed|duration|enemy|move_speed,4,14,,,ocr_index_not_mechanically_verified
+Nautilus,E,SRC-0673,SRC-0674,table_supplied,4,4,203,4,2,3,condition|damage_magic|damage_unspecified|duration|enemy|monster|projectile|slow,7,"6,5",,,ocr_index_not_mechanically_verified
+Nautilus,P,SRC-0675,,no_table_supplied,0,4,160,2,2,2,active|basic_attack|damage_physical|duration|root,4,,,,ocr_index_not_mechanically_verified
+Nautilus,Q,SRC-0676,SRC-0677,table_supplied,2,5,274,5,2,2,condition|cooldown|damage_magic|duration|enemy|resource|terrain,4,12,,,ocr_index_not_mechanically_verified
+Nautilus,R,SRC-0678,SRC-0679,table_supplied,4,4,273,3,2,2,champion|damage_magic|duration|enemy|knockup|stun,7,70,,,ocr_index_not_mechanically_verified
+Nautilus,W,SRC-0680,SRC-0681,table_supplied,3,5,240,5,2,3,basic_attack|damage_magic|damage_unspecified|duration|monster|shield,8,11,,,ocr_index_not_mechanically_verified
+Ngộ Không,E,SRC-0682,SRC-0683,table_supplied,2,4,229,3,2,2,attack_speed|condition|damage_physical|duration|enemy|per_target|summon,6,8,,,ocr_index_not_mechanically_verified
+Ngộ Không,P,SRC-0684,,no_table_supplied,0,3,189,2,2,2,armor|champion|condition|damage_unspecified|duration|enemy|heal|max_hp|stack,5,,,,ocr_index_not_mechanically_verified
+Ngộ Không,Q,SRC-0685,SRC-0686,table_supplied,4,8,481,8,2,5,active|amplification|basic_attack|condition|cooldown|damage_physical|damage_unspecified|duration|on_hit|passive|range|resource,5,8,,,ocr_index_not_mechanically_verified
+Ngộ Không,R,SRC-0687,SRC-0688,table_supplied,2,4,237,4,2,4,active|damage_physical|duration|enemy|knockup|max_hp|move_speed|recast,6,80,,,ocr_index_not_mechanically_verified
+Ngộ Không,W,SRC-0689,SRC-0690,table_supplied,4,8,449,7,2,4,active|condition|damage_unspecified|dash|duration|enemy|passive|resource,4,14,,,ocr_index_not_mechanically_verified
+Nidalee,Cougar_E,SRC-0691,,no_table_supplied,0,2,90,0,3,1,damage_magic|enemy,4,5,low_exact_line_agreement_visual_checked,low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Nidalee,Cougar_Q,SRC-0692,,no_table_supplied,0,3,179,1,3,2,basic_attack|condition|damage_magic|damage_unspecified|enemy|missing_hp,7,5,,,ocr_index_not_mechanically_verified
+Nidalee,Cougar_W,SRC-0693,,no_table_supplied,0,4,249,2,3,2,area|cooldown|damage_magic|duration|enemy|form|range,6,5,,,ocr_index_not_mechanically_verified
+Nidalee,Human_E,SRC-0694,SRC-0695,table_supplied,4,3,166,1,3,1,attack_speed|duration|heal|missing_hp,8,12,,,ocr_index_not_mechanically_verified
+Nidalee,Human_P,SRC-0696,,no_table_supplied,0,9,535,8,2,6,champion|condition|duration|enemy|monster|move_speed|stack|vision,8,,,,ocr_index_not_mechanically_verified
+Nidalee,Human_Q,SRC-0697,SRC-0698,table_supplied,3,2,129,0,3,1,damage_magic,6,5,low_exact_line_agreement_visual_checked,low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Nidalee,Human_R,SRC-0699,,no_table_supplied,0,10,480,9,2,3,active|amplification|armor|champion|condition|cooldown|damage_unspecified|duration|form|mr,3,3,,,ocr_index_not_mechanically_verified
+Nidalee,Human_W,SRC-0700,SRC-0701,table_supplied,3,3,182,2,3,2,active|condition|damage_magic|duration|enemy|stealth|vision,7,12,,,ocr_index_not_mechanically_verified
+Nilah,E,SRC-0702,SRC-0703,table_supplied,2,7,430,7,2,6,basic_attack|champion|condition|cooldown|damage_physical|dash|duration|enemy|per_target,6,18,,,ocr_index_not_mechanically_verified
+Nilah,P,SRC-0704,,no_table_supplied,0,4,225,4,2,3,basic_attack|champion|crit|damage_unspecified|duration|form|heal|monster|self|shield,2,,,,ocr_index_not_mechanically_verified
+Nilah,Q,SRC-0705,SRC-0706,table_supplied,2,12,748,11,2,7,active|amplification|area|armor|attack_speed|basic_attack|champion|condition|crit|damage_physical|damage_unspecified|dash|duration|enemy|form|monster|passive|range,12,4,,,ocr_index_not_mechanically_verified
+Nilah,R,SRC-0707,SRC-0708,table_supplied,3,7,444,6,2,4,ally|champion|condition|damage_physical|damage_unspecified|duration|enemy|heal|self|shield|slow,14,80,,,ocr_index_not_mechanically_verified
+Nilah,W,SRC-0709,SRC-0710,table_supplied,3,6,392,6,2,2,ally|basic_attack|champion|condition|damage_magic|duration|immunity|move_speed|self|structure,4,21,,,ocr_index_not_mechanically_verified
+Nocturne,E,SRC-0711,SRC-0712,table_supplied,4,6,318,6,2,3,active|area|condition|damage_magic|duration|enemy|fear|move_speed|passive|range|slow,7,14,,,ocr_index_not_mechanically_verified
+Nocturne,P,SRC-0713,,no_table_supplied,0,8,501,8,2,4,basic_attack|champion|condition|cooldown|crit|damage_physical|damage_unspecified|duration|enemy|heal|minion|monster|per_target|structure,10,12,,,ocr_index_not_mechanically_verified
+Nocturne,Q,SRC-0714,SRC-0715,table_supplied,4,6,304,6,2,3,ad_explicit|champion|condition|damage_physical|duration|enemy|monster|move_speed,6,7,,,ocr_index_not_mechanically_verified
+Nocturne,R,SRC-0716,SRC-0717,table_supplied,2,6,315,6,2,4,active|ally|champion|condition|damage_physical|dash|duration|enemy|recast|vision,4,120,,,ocr_index_not_mechanically_verified
+Nocturne,W,SRC-0718,SRC-0719,table_supplied,3,5,286,5,2,3,active|attack_speed|condition|duration|enemy|passive|shield|slow,6,18,,,ocr_index_not_mechanically_verified
+Norra,E,SRC-0720,SRC-0721,table_supplied,2,11,487,11,2,6,active|condition|damage_magic|damage_unspecified|duration|enemy|minion|monster|passive|resource|slow|summon|teleport,8,12,,,ocr_index_not_mechanically_verified
+Norra,P,SRC-0722,,no_table_supplied,0,7,352,7,2,3,active|champion|condition|cooldown|damage_magic|duration|enemy|resource,8,21,,,ocr_index_not_mechanically_verified
+Norra,Q,SRC-0723,SRC-0724,table_supplied,3,17,946,16,2,6,active|area|champion|channel|condition|damage_magic|damage_unspecified|duration|enemy|max_hp|passive|resource|self|slow|teleport,10,"7,5",,,ocr_index_not_mechanically_verified
+Norra,R,SRC-0725,SRC-0726,table_supplied,2,7,475,7,2,5,champion|damage_magic|duration|enemy|slow|summon|teleport,7,105,,,ocr_index_not_mechanically_verified
+Norra,W,SRC-0727,SRC-0728,table_supplied,3,8,399,7,2,3,damage_magic|duration|enemy|slow,7,23,,,ocr_index_not_mechanically_verified
+Nunu & Willump,E,SRC-0729,SRC-0730,table_supplied,3,8,443,8,2,5,channel|condition|damage_magic|damage_unspecified|duration|enemy|max_hp|monster|resource|root|slow,16,12,,,ocr_index_not_mechanically_verified
+Nunu & Willump,P,SRC-0731,,no_table_supplied,0,5,264,5,2,3,active|ally|attack_speed|champion|condition|damage_unspecified|duration|enemy|monster|move_speed|structure,4,,,,ocr_index_not_mechanically_verified
+Nunu & Willump,Q,SRC-0732,SRC-0733,table_supplied,4,4,210,2,2,3,condition|damage_magic|damage_true|heal|max_hp|minion|monster,11,10,,,ocr_index_not_mechanically_verified
+Nunu & Willump,R,SRC-0734,SRC-0735,table_supplied,5,5,311,4,2,3,active|area|channel|condition|damage_magic|damage_unspecified|duration|enemy|shield|slow,14,70,,,ocr_index_not_mechanically_verified
+Nunu & Willump,W,SRC-0736,SRC-0737,table_supplied,3,10,518,9,2,5,active|champion|condition|damage_magic|damage_unspecified|duration|enemy|gold|immunity|minion|monster|projectile|recast|resource|slow|terrain,10,12,,,ocr_index_not_mechanically_verified
+Olaf,E,SRC-0738,SRC-0739,table_supplied,2,4,218,4,2,4,basic_attack|condition|cooldown|damage_true|damage_unspecified|dash|duration|enemy|monster,8,10,,,ocr_index_not_mechanically_verified
+Olaf,P,SRC-0740,,no_table_supplied,0,3,164,0,3,1,attack_speed|condition|heal|max_hp|missing_hp,8,,low_exact_line_agreement_visual_checked,low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Olaf,Q,SRC-0741,SRC-0742,table_supplied,3,5,241,5,2,4,armor|champion|cooldown|damage_physical|damage_unspecified|duration|enemy|monster|slow,9,7,,,ocr_index_not_mechanically_verified
+Olaf,R,SRC-0743,SRC-0744,table_supplied,4,8,432,8,3,5,active|ad_explicit|armor|basic_attack|champion|condition|crowd_control|duration|enemy|immunity|move_speed|mr|on_hit|passive,8,60,,tail_corrected,ocr_index_not_mechanically_verified
+Olaf,W,SRC-0745,SRC-0746,table_supplied,3,3,181,3,2,1,attack_speed|condition|damage_unspecified|duration|missing_hp|self|shield,7,15,,,ocr_index_not_mechanically_verified
+Orianna,E,SRC-0747,SRC-0748,table_supplied,3,5,273,5,2,2,active|ally|armor|champion|damage_magic|duration|enemy|mr|passive|resource,8,9,,,ocr_index_not_mechanically_verified
+Orianna,P,SRC-0749,,no_table_supplied,0,5,279,4,2,4,basic_attack|condition|damage_magic|duration|projectile|resource|stack,8,,,,ocr_index_not_mechanically_verified
+Orianna,Q,SRC-0750,SRC-0751,table_supplied,3,4,257,4,2,3,condition|damage_magic|damage_unspecified|per_target|projectile,5,"7,5",,,ocr_index_not_mechanically_verified
+Orianna,R,SRC-0752,SRC-0753,table_supplied,2,3,162,3,2,1,damage_magic|duration|enemy,3,75,,,ocr_index_not_mechanically_verified
+Orianna,W,SRC-0754,SRC-0755,table_supplied,4,5,295,5,2,3,ally|area|damage_magic|duration|enemy|move_speed|projectile|resource|slow,7,7,,,ocr_index_not_mechanically_verified
+Ornn,E,SRC-0756,SRC-0757,table_supplied,2,6,378,6,2,3,area|champion|condition|damage_physical|damage_unspecified|dash|duration|enemy|knockup|terrain,6,13,,,ocr_index_not_mechanically_verified
+Ornn,P,SRC-0758,,no_table_supplied,0,6,368,5,2,4,active|ally|condition|gold|stack,8,,,,ocr_index_not_mechanically_verified
+Ornn,Q,SRC-0759,SRC-0760,table_supplied,2,4,212,4,2,2,champion|damage_physical|duration|enemy|form|slow,6,9,,,ocr_index_not_mechanically_verified
+Ornn,R,SRC-0761,SRC-0762,table_supplied,3,9,545,8,2,5,active|champion|condition|damage_magic|dash|duration|enemy|knockup|minion|recast|resource|slow,12,90,,,ocr_index_not_mechanically_verified
+Ornn,W,SRC-0763,SRC-0764,table_supplied,4,9,552,9,2,6,basic_attack|champion|condition|damage_magic|damage_unspecified|duration|enemy|immunity|knockback|max_hp|minion|monster,10,"11,5",,,ocr_index_not_mechanically_verified
+Pantheon,E,SRC-0765,SRC-0766,table_supplied,2,9,427,7,2,6,condition|damage_physical|damage_unspecified|duration|enemy|minion|move_speed|slow|structure,10,15,,,ocr_index_not_mechanically_verified
+Pantheon,P,SRC-0767,,no_table_supplied,0,2,83,2,3,1,basic_attack,1,,,,ocr_index_not_mechanically_verified
+Pantheon,Q,SRC-0768,SRC-0769,table_supplied,3,9,500,8,2,7,active|cooldown|damage_physical|damage_unspecified|enemy|minion|monster,14,"8,5",,,ocr_index_not_mechanically_verified
+Pantheon,R,SRC-0770,SRC-0771,table_supplied,3,7,341,6,2,4,active|area|armor|damage_magic|damage_physical|damage_unspecified|duration|passive|slow,8,90,,,ocr_index_not_mechanically_verified
+Pantheon,W,SRC-0772,SRC-0773,table_supplied,2,3,168,3,2,1,basic_attack|damage_physical|dash|duration|enemy|stun,6,12,,,ocr_index_not_mechanically_verified
+Poppy,E,SRC-0774,SRC-0775,table_supplied,4,4,226,3,2,2,champion|condition|damage_physical|dash|duration|enemy|stun|terrain,8,13,,,ocr_index_not_mechanically_verified
+Poppy,P,SRC-0776,,no_table_supplied,0,8,440,8,2,5,basic_attack|condition|damage_magic|damage_unspecified|duration|enemy|max_hp|range|resource|self|shield,7,,,,ocr_index_not_mechanically_verified
+Poppy,Q,SRC-0777,SRC-0778,table_supplied,4,8,375,8,2,3,condition|damage_physical|damage_unspecified|duration|enemy|max_hp|monster|resource|slow,11,7,,,ocr_index_not_mechanically_verified
+Poppy,R,SRC-0779,SRC-0780,table_supplied,3,8,507,8,2,4,active|champion|condition|damage_physical|duration|enemy|knockback|knockup|range|self|slow|untargetable,9,90,,,ocr_index_not_mechanically_verified
+Poppy,W,SRC-0781,SRC-0782,table_supplied,2,6,352,6,2,5,active|area|armor|condition|damage_magic|dash|duration|enemy|move_speed|mr|passive|slow,10,19,,,ocr_index_not_mechanically_verified
+Pyke,E,SRC-0783,SRC-0784,table_supplied,2,5,238,5,2,4,damage_physical|damage_unspecified|dash|duration|minion|monster|stun,9,11,,,ocr_index_not_mechanically_verified
+Pyke,P,SRC-0785,,no_table_supplied,0,8,449,6,2,4,ad_explicit|bonus_hp|champion|condition|damage_unspecified|enemy|max_hp|stack|structure|vision,13,,,,ocr_index_not_mechanically_verified
+Pyke,Q,SRC-0786,SRC-0787,table_supplied,3,10,514,10,2,6,active|champion|condition|cooldown|damage_physical|damage_unspecified|duration|minion|monster|resource|self|slow,11,10,,,ocr_index_not_mechanically_verified
+Pyke,R,SRC-0788,SRC-0789,table_supplied,2,10,615,9,2,6,active|ally|champion|condition|damage_physical|duration|enemy|execute|gold|recast|teleport,12,80,,,ocr_index_not_mechanically_verified
+Pyke,W,SRC-0790,SRC-0791,table_supplied,1,2,89,1,3,1,duration|move_speed|projectile|stealth,4,"10,5",,,ocr_index_not_mechanically_verified
+Rakan,E,SRC-0792,SRC-0793,table_supplied,3,4,233,4,2,3,ally|champion|condition|cooldown|damage_unspecified|duration|resource|shield,6,18,,,ocr_index_not_mechanically_verified
+Rakan,P,SRC-0794,,no_table_supplied,0,4,283,4,2,4,basic_attack|champion|condition|cooldown|duration|enemy|shield,5,35,,,ocr_index_not_mechanically_verified
+Rakan,Q,SRC-0795,SRC-0796,table_supplied,2,5,251,4,2,2,ally|area|champion|condition|damage_magic|duration|enemy|heal|monster,8,10,,,ocr_index_not_mechanically_verified
+Rakan,R,SRC-0797,SRC-0798,table_supplied,3,5,264,5,2,4,champion|charm|damage_magic|duration|enemy|move_speed,7,80,,,ocr_index_not_mechanically_verified
+Rakan,W,SRC-0799,SRC-0800,table_supplied,3,3,147,3,2,2,area|condition|damage_magic|dash|duration|enemy|knockup,4,16,,,ocr_index_not_mechanically_verified
+Rammus,E,SRC-0801,SRC-0802,table_supplied,3,2,100,2,2,1,attack_speed|champion|duration|enemy|monster|projectile|taunt,3,"13,5",,,ocr_index_not_mechanically_verified
+Rammus,P,SRC-0803,,no_table_supplied,0,4,187,2,2,2,condition|damage_unspecified|duration|move_speed|projectile,4,,,,ocr_index_not_mechanically_verified
+Rammus,Q,SRC-0804,SRC-0805,table_supplied,3,4,255,3,2,3,area|condition|cooldown|damage_magic|duration|enemy|knockback|move_speed|projectile|slow,7,12,,,ocr_index_not_mechanically_verified
+Rammus,R,SRC-0806,SRC-0807,table_supplied,4,8,423,8,2,5,condition|damage_magic|damage_unspecified|duration|enemy|move_speed|projectile|range|slow|stack|structure,9,70,,,ocr_index_not_mechanically_verified
+Rammus,W,SRC-0808,SRC-0809,table_supplied,3,6,359,6,2,5,active|armor|basic_attack|condition|cooldown|damage_magic|damage_unspecified|duration|enemy|monster|mr|projectile,12,7,,,ocr_index_not_mechanically_verified
+Rek'Sai,E,SRC-0810,SRC-0811,table_supplied,1,3,180,2,3,1,condition|damage_physical|damage_true|form|resource,5,6,form_completeness_unverified_burrowed,tail_corrected,ocr_index_not_mechanically_verified
+Rek'Sai,P,SRC-0812,,no_table_supplied,0,10,478,9,2,3,champion|condition|duration|max_hp|minion|monster|resource,6,,,,ocr_index_not_mechanically_verified
+Rek'Sai,Q,SRC-0813,SRC-0814,table_supplied,2,7,344,7,3,1,attack_speed|basic_attack|condition|cooldown|crit|damage_physical|duration|enemy|form|resource,5,"3,5",form_completeness_unverified_burrowed,,ocr_index_not_mechanically_verified
+Rek'Sai,R,SRC-0815,SRC-0816,table_supplied,3,16,947,15,2,7,active|champion|condition|cooldown|crowd_control|damage_physical|damage_unspecified|duration|enemy|form|heal|max_hp|passive|resource|teleport|untargetable|vision,9,70,,,ocr_index_not_mechanically_verified
+Rek'Sai,W,SRC-0817,SRC-0818,table_supplied,1,8,370,8,3,3,ally|area|condition|duration|enemy|form|move_speed|resurrection,2,4,form_completeness_unverified_burrowed,,ocr_index_not_mechanically_verified
+Rell,E,SRC-0819,SRC-0820,table_supplied,1,9,474,9,2,5,ally|basic_attack|champion|condition|damage_magic|damage_unspecified|duration|enemy|max_hp|monster|move_speed|resource|self|structure,9,13,,,ocr_index_not_mechanically_verified
+Rell,P,SRC-0821,,no_table_supplied,0,8,368,7,2,5,armor|basic_attack|damage_magic|duration|enemy|minion|monster|mr|on_hit|per_target|stack,11,,,,ocr_index_not_mechanically_verified
+Rell,Q,SRC-0822,SRC-0823,table_supplied,2,3,127,1,2,2,damage_magic|duration|monster|shield|stun,4,11,,,ocr_index_not_mechanically_verified
+Rell,R,SRC-0824,SRC-0825,table_supplied,2,4,221,4,2,2,active|condition|damage_magic|duration|enemy|resource|self,4,75,,,ocr_index_not_mechanically_verified
+Rell,W,SRC-0826,SRC-0827,table_supplied,3,10,395,10,2,5,active|armor|condition|damage_magic|damage_unspecified|enemy|form|knockup|move_speed|passive|shield,7,9,,,ocr_index_not_mechanically_verified
+Renekton,E,SRC-0828,SRC-0829,table_supplied,4,12,584,11,2,5,active|armor|champion|condition|damage_physical|dash|duration|enemy|per_target|recast|resource,15,"14,5",,,ocr_index_not_mechanically_verified
+Renekton,P,SRC-0830,,no_table_supplied,0,4,247,1,2,5,active|basic_attack|condition|duration|resource,5,,,,ocr_index_not_mechanically_verified
+Renekton,Q,SRC-0831,SRC-0832,table_supplied,5,15,690,14,2,4,active|champion|condition|damage_physical|enemy|heal|per_target|resource,27,7,,,ocr_index_not_mechanically_verified
+Renekton,R,SRC-0833,SRC-0834,table_supplied,3,3,171,2,2,2,condition|damage_magic|duration|enemy|resource|self,7,75,,,ocr_index_not_mechanically_verified
+Renekton,W,SRC-0835,SRC-0836,table_supplied,3,5,303,4,2,3,basic_attack|champion|condition|damage_physical|duration|enemy|resource|shield|stun,11,14,,,ocr_index_not_mechanically_verified
+Rengar,E,SRC-0837,SRC-0838,table_supplied,2,7,396,7,3,5,active|area|condition|damage_physical|duration|enemy|root|slow|vision,11,10,,tail_corrected,ocr_index_not_mechanically_verified
+Rengar,P,SRC-0839,,no_table_supplied,0,16,832,16,2,5,active|ad_explicit|basic_attack|champion|condition|cooldown|dash|duration|enemy|move_speed|per_target|stealth,13,,,,ocr_index_not_mechanically_verified
+Rengar,Q,SRC-0840,SRC-0841,table_supplied,3,8,440,6,2,6,amplification|attack_speed|basic_attack|condition|crit|damage_physical|damage_unspecified|duration|structure,15,"5,5",,,ocr_index_not_mechanically_verified
+Rengar,R,SRC-0842,SRC-0843,table_supplied,3,3,212,3,2,3,armor|champion|dash|duration|enemy|move_speed|vision,5,85,,,ocr_index_not_mechanically_verified
+Rengar,W,SRC-0844,SRC-0845,table_supplied,2,6,349,6,2,4,crowd_control|damage_magic|damage_unspecified|duration|heal|monster|self,11,16,,,ocr_index_not_mechanically_verified
+Riven,E,SRC-0846,SRC-0847,table_supplied,2,3,136,3,2,2,damage_unspecified|duration|shield|terrain,5,9,,,ocr_index_not_mechanically_verified
+Riven,P,SRC-0848,,no_table_supplied,0,4,239,1,3,3,amplification|basic_attack|damage_physical|damage_unspecified|monster|resource|stack|structure,4,,,,ocr_index_not_mechanically_verified
+Riven,Q,SRC-0849,SRC-0850,table_supplied,2,7,317,7,2,5,active|area|champion|condition|damage_physical|damage_unspecified|duration|enemy|knockup|monster|range|terrain,7,12,,,ocr_index_not_mechanically_verified
+Riven,R,SRC-0851,SRC-0852,table_supplied,2,7,476,7,2,3,active|ad_explicit|basic_attack|cooldown|damage_physical|duration|enemy|missing_hp|range,11,75,,,ocr_index_not_mechanically_verified
+Riven,W,SRC-0853,SRC-0854,table_supplied,2,2,102,0,3,1,area|damage_physical|duration|enemy|stun,4,"8,5",low_exact_line_agreement_visual_checked,low_agreement_body_coverage_checked,ocr_index_not_mechanically_verified
+Rumble,E,SRC-0855,SRC-0856,table_supplied,6,8,454,8,2,4,damage_magic|duration|enemy|mr|slow|stack|structure,16,"0,5",,,ocr_index_not_mechanically_verified
+Rumble,P,SRC-0857,,no_table_supplied,0,9,458,8,2,5,active|attack_speed|basic_attack|condition|damage_magic|damage_unspecified|duration|monster|resource|self|silence,11,,,,ocr_index_not_mechanically_verified
+Rumble,Q,SRC-0858,SRC-0859,table_supplied,4,7,343,5,2,4,active|condition|damage_magic|damage_unspecified|duration|max_hp|minion|monster,12,8,,,ocr_index_not_mechanically_verified
+Rumble,R,SRC-0860,SRC-0861,table_supplied,2,17,821,17,2,12,active|condition|damage_magic|damage_unspecified|duration|enemy|monster|slow,9,80,,,ocr_index_not_mechanically_verified
+Rumble,W,SRC-0862,SRC-0863,table_supplied,4,5,273,5,2,2,active|damage_unspecified|duration|max_hp|move_speed|shield,12,5,,,ocr_index_not_mechanically_verified
+Ryze,E,SRC-0864,SRC-0865,table_supplied,3,5,267,4,3,2,area|condition|damage_magic|duration|enemy|projectile|resource,5,"3,3",,,ocr_index_not_mechanically_verified
+Ryze,P,SRC-0866,,no_table_supplied,0,2,122,1,2,2,damage_unspecified|resource,2,,,,ocr_index_not_mechanically_verified
+Ryze,Q,SRC-0867,SRC-0868,table_supplied,3,10,577,9,2,5,active|condition|cooldown|damage_magic|damage_unspecified|duration|enemy|monster|move_speed|passive|resource|self,11,5,,,ocr_index_not_mechanically_verified
+Ryze,R,SRC-0869,SRC-0870,table_supplied,2,8,471,8,2,5,active|ally|amplification|champion|condition|cooldown|crowd_control|damage_unspecified|duration|knockback|knockup|minion|move_speed|passive|stun|teleport,4,110,,,ocr_index_not_mechanically_verified
+Ryze,W,SRC-0871,SRC-0872,table_supplied,3,4,183,4,2,2,condition|damage_magic|duration|root|slow,6,10,,,ocr_index_not_mechanically_verified
+Samira,E,SRC-0873,SRC-0874,table_supplied,3,5,285,5,2,3,active|attack_speed|condition|cooldown|damage_magic|dash|duration|enemy|structure,6,20,,,ocr_index_not_mechanically_verified
+Samira,P,SRC-0875,,no_table_supplied,0,10,601,10,2,6,basic_attack|champion|condition|damage_magic|damage_unspecified|dash|duration|enemy|knockup|missing_hp|move_speed|range,9,,,,ocr_index_not_mechanically_verified
+Samira,Q,SRC-0876,SRC-0877,table_supplied,2,8,438,8,2,4,active|basic_attack|condition|crit|damage_physical|damage_unspecified|dash|enemy|on_hit|projectile,4,"6,5",,,ocr_index_not_mechanically_verified
+Samira,R,SRC-0878,SRC-0879,table_supplied,1,7,337,7,2,3,area|condition|crit|damage_physical|damage_unspecified|duration|enemy|minion|move_speed|projectile,8,6,,,ocr_index_not_mechanically_verified
+Samira,W,SRC-0880,SRC-0881,table_supplied,2,3,197,3,2,1,area|condition|damage_physical|duration|enemy|projectile,5,22,,,ocr_index_not_mechanically_verified
+Senna,E,SRC-0882,SRC-0883,table_supplied,2,6,399,6,2,4,ally|champion|condition|duration|enemy|move_speed|stealth|structure|untargetable|vision,2,22,,,ocr_index_not_mechanically_verified
+Senna,P,SRC-0884,,no_table_supplied,0,20,921,18,2,4,ad_explicit|basic_attack|champion|condition|crit|current_hp|damage_physical|duration|enemy|form|minion|move_speed|range|stack,12,,,,ocr_index_not_mechanically_verified
+Senna,Q,SRC-0885,SRC-0886,table_supplied,4,8,473,8,2,4,active|ally|area|attack_speed|basic_attack|champion|cooldown|damage_physical|duration|enemy|heal|on_hit|range|resource|slow,13,15,,,ocr_index_not_mechanically_verified
+Senna,R,SRC-0887,SRC-0888,table_supplied,3,5,302,5,2,1,ally|champion|condition|damage_physical|duration|enemy|resource|shield,10,85,,,ocr_index_not_mechanically_verified
+Senna,W,SRC-0889,SRC-0890,table_supplied,3,3,198,3,2,2,area|damage_physical|duration|enemy|root,5,1,,,ocr_index_not_mechanically_verified
+Seraphine,E,SRC-0891,SRC-0892,table_supplied,3,4,191,4,2,3,area|condition|damage_magic|duration|enemy|root|slow|stun,5,12,,,ocr_index_not_mechanically_verified
+Seraphine,P,SRC-0893,,no_table_supplied,0,5,298,5,2,3,active|ally|basic_attack|condition|damage_magic|duration|range,6,,,,ocr_index_not_mechanically_verified
+Seraphine,Q,SRC-0894,SRC-0895,table_supplied,3,3,173,3,2,2,area|condition|damage_magic|damage_unspecified|enemy|missing_hp,6,11,,,ocr_index_not_mechanically_verified
