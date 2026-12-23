@@ -138,3 +138,15 @@ Two AB cooldown-hit samples had readable identifiers `coolDown_011` and `CoolDow
 ### Reproduction
 
 `core/tools/native_resource_string_census.cjs` is the read-only 64 KiB prefix census, saved at commit `193479ecf89cc23cf2e1a1ca795c7c0efe0e4d62`. Pass a JSON array of reference champion slugs via environment variable RIFT_ROSTER_JSON; optional positional arguments select maximum and minimum file sizes in bytes. For example, with RIFT_ROSTER_JSON set using a locally available reference roster, run `node core/tools/native_resource_string_census.cjs` in the enrolled POCO Node runtime. The saved parameterized variant was smoke-tested live on 6,112 files <=32 KiB, 73,074,005 selected bytes, zero failed files, 7.305s. No raw asset export, file modification, access-control change, product integration, or main branch merge.
+
+## Local autonomous resource census — 2026-12-23
+
+Deployed `core/tools/native_resource_local_scan.cjs` as `scan.cjs` and `core/tools/roster.json` to the enrolled POCO native Node home under `rift-local-scan/`. The reference roster is the factual page-name list of 144 entries from the existing wildrift-stats fork's abilities.json (blob 18c4590900f17d12c5f1b98fde56227d93aaba60). No game assets exported. Uses the existing Embedded Shell (UID 2000); no new app, service, data-access changes, or game file writes.
+
+- Local smoke: 600 smallest AB files, 479,971 total file bytes, 10 fixed-literal matches, all 10 extracted, zero errors, 1 matched champion (Twitch; `twitch_skilla01_fire_df002`), process exit 0.
+- Detached launch: PID 2071, `--scope all` targets DynamicDownload/Res, 38,738 files / 24,514,195,696 total bytes. Independently checked from a separate terminal after the launching terminal exited: still running, at 5,040 searched files / 101 candidates / zero errors, 2026-12-23 13:42:05 ICT. This is a live checkpoint, not a completed census.
+- Phase 1 uses fixed literal prefilter (selected case variants, not exhaustive case-insensitive or decoded search); phase 2 extracts candidate identifier strings and keyword occurrence presence. The full selected file sizes are counted, not actual bytes read by grep.
+- State persists in results/records.ndjson, results/status.json (atomic snapshot), and results/summary.json (candidate summary upon extraction). Entries keyed by path, size and mtime; rerunning skips completed records and retries errors. No continuous ChatGPT connection required for the observed detached process; Android may still stop the runtime. Resume with the same scope/output.
+- Commands from the POCO Node home: `cd rift-local-scan`; `node scan.cjs status`; `node scan.cjs run --scope all` (foreground resume); detached launch by spawning the same Node executable with arguments `scan.cjs run --scope all`, detached=true, stdio redirected to scan.log, then unref. Only as a local research utility; do not treat identifiers as verified gameplay records or numbers.
+- The `--scope all` path is the observed supplemental resource tree, not a claim to scan private application storage, packaged archives elsewhere, memory, or remote content.
+
