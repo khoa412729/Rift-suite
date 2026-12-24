@@ -10,6 +10,8 @@
 ## Dependency and settings review
 The Suite root CI workflows resolve local modules and Suite archive fixtures. Yi Lab uses Suite Laboratory blobs at unchanged pins. Fundamentals and Sandbox entry-point/integration documents were inspected; no legacy Rift dependency was found there. GitHub code search returned no results even for known matches, so exhaustive source/branch/external-client dependency clearance is NOT established. The Core integration contracts retain historical provenance and unapproved knowledge-authority/consumer-runtime governance, verified by existing tests; use the root [routing policy](../AGENTS.md) for current repository navigation, not a global replacement of historical names.
 
+> **Correction, 2026-12-24:** Rift Suite is public, by owner decision. GitHub records it as public since it was created on 2026-12-06. The sentence below is kept as the original review text.
+
 All four repositories are private with main as default branch; issues/projects enabled, wiki/pages/discussions disabled and visible merge options match. Branch protection and rulesets could not be fully read (403); secrets, environments, collaborator/deploy key/webhook settings, external integrations and native GitHub identities remain owner review items.
 
 ## Decommissioning gate

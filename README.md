@@ -1,6 +1,8 @@
 # Rift Suite
 
-Unified private development workspace. No release promotion.
+Unified public development workspace. No release promotion.
+
+Current focus (owner direction, 2026-12-24): finish Core first, on `dev/prematch-decision-intelligence` ([PR #5](https://github.com/khoa412729/Rift-suite/pull/5)). Strategist and Laboratory are frozen until Core is accepted. Public visibility does not license third-party game data in this repository; see [source rights](core/sources/rights_review.json).
 
 - [Core](core/README.md) — shared knowledge and provenance.
 - [Strategy](strategy/README.md) — tactical decision support.
