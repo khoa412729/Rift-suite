@@ -84,6 +84,22 @@
       "stats.base_movement_speed": [
         "nonnegative",
         "movement_speed"
+      ],
+      "stats.attack_damage_growth": [
+        "nonnegative",
+        "damage_per_level"
+      ],
+      "stats.base_mana_regen": [
+        "nonnegative",
+        "mana_regen"
+      ],
+      "stats.base_attack_range_published": [
+        "nonnegative",
+        "published_range_units"
+      ],
+      "stats.base_movement_speed_published": [
+        "nonnegative",
+        "published_range_units"
       ]
     },
     "ability": {
@@ -370,6 +386,62 @@
       "shield.ap_ratio": [
         "nonnegative",
         "ratio"
+      ],
+      "resource.gain_per_enemy_hit": [
+        "nonnegative",
+        "resource"
+      ],
+      "resource.out_of_combat_decay_delay": [
+        "nonnegative",
+        "seconds"
+      ],
+      "damage.min_distance_base_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "damage.max_distance_base_by_rank": [
+        "rank_series",
+        "damage"
+      ],
+      "projectile.speed_published": [
+        "nonnegative",
+        "published_speed_units"
+      ],
+      "buff.stacks_gained": [
+        "nonnegative",
+        "stacks"
+      ],
+      "buff.attack_speed_ratio": [
+        "nonnegative",
+        "ratio"
+      ],
+      "damage.max_health_ratio_basis_unstated": [
+        "nonnegative",
+        "ratio"
+      ],
+      "slow.ratio_by_rank": [
+        "rank_series",
+        "ratio"
+      ],
+      "slow.duration": [
+        "nonnegative",
+        "seconds"
+      ],
+      "healing.level_ratio_range": [
+        "range_pair",
+        "ratio"
+      ],
+      "healing.self_level_range": [
+        "range_pair",
+        "health"
+      ],
+      "healing.ally_level_range": [
+        "range_pair",
+        "health"
+      ],
+      "range.attack_at_level_breakpoints": [
+        "range_pair",
+        "published_range_units"
       ]
     },
     "item": {
@@ -1072,6 +1144,14 @@
       "effect.energized_magic_damage": [
         "nonnegative",
         "damage"
+      ],
+      "effect.heal_max_health_ratio_per_second": [
+        "nonnegative",
+        "ratio"
+      ],
+      "effect.damage_redirect_ratio": [
+        "probability",
+        "ratio"
       ]
     },
     "rune": {
@@ -2068,6 +2148,14 @@
       "conservation.max_stacks": [
         "integer",
         "stacks"
+      ],
+      "bounty.farm_gold_per_bounty_gold": [
+        "nonnegative",
+        "gold"
+      ],
+      "bounty.takedown_gold_per_bounty_gold": [
+        "nonnegative",
+        "gold"
       ]
     },
     "game_rule": {

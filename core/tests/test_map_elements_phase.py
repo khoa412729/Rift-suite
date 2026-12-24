@@ -228,7 +228,7 @@ class MapElementsPhaseTests(unittest.TestCase):
             self.assertFalse(row["current_admission"])
         correction = self.phase["ledger_source_correction"]
         claim = index[correction["claim_id"]]
-        self.assertEqual(len(ledger),correction["ledger_records"])
+        self.assertGreaterEqual(len(ledger),correction["ledger_records"])  # count when corrected; the ledger only grows
         self.assertEqual(claim["patch"],"7.0")
         self.assertEqual(claim["source_locator"],correction["source_locator"])
         self.assertNotIn("9 MR",claim["value"]["effect"])

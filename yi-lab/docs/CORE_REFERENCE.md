@@ -77,3 +77,6 @@ Reviewed Map actor/formula follow-up at exact backlog blob `89e37dbb0fe7f78be5ef
 
 
 Reviewed numeric residual formula follow-up at exact backlog blob `91cbfd85854980dbe7ecfac98ef1facb6c05517b`; documentary compatibility hash only, no model coefficient, protected pin or runtime change. Candidate native QA pending.
+
+
+Reviewed 7.3h/7.3i publisher batch, champion individual review and merged research backlog: earlier ledger rows and reported changes are an unchanged prefix and no Master Yi row was added. Exact blobs: ledger `e34df41e11abd7966addc719b0854d890e108799`, demand `5537a5324e7e0f5dd32f6cd8920b2ce7198c4f57`, backlog `5b0bcd118da80b7f02dec6ba9cf1dc1cae77b82d`, reported_changes `275458e47c5af80d97072b0d9159a15246478d87`. Documentary compatibility hash only; no model coefficient, protected pin or runtime change.

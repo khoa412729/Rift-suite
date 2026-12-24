@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-24",
   "target_patch": "7.3g",
   "scope": "field vocabulary presence, not entity completeness or verified gameplay",
   "domains": {
     "champion": {
-      "defined": 19,
-      "represented_any_patch": 18,
+      "defined": 23,
+      "represented_any_patch": 22,
       "represented_target_patch": 6,
       "missing_any_patch": [
         "availability.status"
@@ -14,22 +14,26 @@
       "missing_target_patch": [
         "availability.status",
         "stats.armor_growth",
+        "stats.attack_damage_growth",
         "stats.attack_speed_growth",
         "stats.attack_speed_ratio",
         "stats.base_armor",
+        "stats.base_attack_range_published",
         "stats.base_attack_speed",
         "stats.base_bonus_attack_speed",
         "stats.base_health",
         "stats.base_magic_resistance",
+        "stats.base_mana_regen",
         "stats.base_movement_speed",
+        "stats.base_movement_speed_published",
         "stats.health_growth",
         "stats.health_regen_growth",
         "stats.magic_resistance_growth"
       ]
     },
     "ability": {
-      "defined": 71,
-      "represented_any_patch": 64,
+      "defined": 85,
+      "represented_any_patch": 78,
       "represented_target_patch": 10,
       "missing_any_patch": [
         "crit.chance_per_fury",
@@ -45,7 +49,9 @@
         "buff.armor_ratio_by_rank",
         "buff.attack_speed_by_rank",
         "buff.attack_speed_range",
+        "buff.attack_speed_ratio",
         "buff.resistance_by_rank",
+        "buff.stacks_gained",
         "cooldown",
         "cooldown.reduction_per_attack",
         "cost",
@@ -75,6 +81,9 @@
         "damage.initial_ap_ratio",
         "damage.initial_base_by_rank",
         "damage.lost_health_multiplier_by_rank",
+        "damage.max_distance_base_by_rank",
+        "damage.max_health_ratio_basis_unstated",
+        "damage.min_distance_base_by_rank",
         "damage.missing_health_ratio_range",
         "damage.monster_multiplier",
         "damage.passive_base_by_rank",
@@ -88,12 +97,19 @@
         "damage.target_max_health_ratio",
         "duration",
         "effect.target_cap",
+        "healing.ally_level_range",
         "healing.ap_ratio",
         "healing.attack_damage_ratio",
         "healing.base_by_rank",
+        "healing.level_ratio_range",
         "healing.missing_health_by_rank",
+        "healing.self_level_range",
+        "projectile.speed_published",
         "range",
+        "range.attack_at_level_breakpoints",
         "range.published",
+        "resource.gain_per_enemy_hit",
+        "resource.out_of_combat_decay_delay",
         "shield.ap_ratio",
         "shield.base_by_rank",
         "shield.base_range",
@@ -101,12 +117,14 @@
         "shield.initial_base_by_rank",
         "shield.max_health_ratio",
         "shield.maximum_ap_ratio",
-        "shield.maximum_base_by_rank"
+        "shield.maximum_base_by_rank",
+        "slow.duration",
+        "slow.ratio_by_rank"
       ]
     },
     "item": {
-      "defined": 175,
-      "represented_any_patch": 175,
+      "defined": 177,
+      "represented_any_patch": 177,
       "represented_target_patch": 24,
       "missing_any_patch": [],
       "missing_target_patch": [
@@ -151,6 +169,7 @@
         "effect.damage_amp",
         "effect.damage_amp_max_distance",
         "effect.damage_base",
+        "effect.damage_redirect_ratio",
         "effect.damage_storage_ratio",
         "effect.dawnbringer_damage",
         "effect.dawnbringer_resistance_amp",
@@ -176,6 +195,7 @@
         "effect.harmony_mana_ratio",
         "effect.heal_ap_ratio",
         "effect.heal_base",
+        "effect.heal_max_health_ratio_per_second",
         "effect.heal_missing_health_ratio",
         "effect.heal_range",
         "effect.heal_shield_amp",
@@ -519,14 +539,16 @@
       ]
     },
     "economy": {
-      "defined": 6,
-      "represented_any_patch": 4,
+      "defined": 8,
+      "represented_any_patch": 6,
       "represented_target_patch": 0,
       "missing_any_patch": [
         "passive_gold_rate",
         "starting_gold"
       ],
       "missing_target_patch": [
+        "bounty.farm_gold_per_bounty_gold",
+        "bounty.takedown_gold_per_bounty_gold",
         "conservation.gold",
         "conservation.gold_when_behind",
         "conservation.max_stacks",

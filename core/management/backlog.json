@@ -24525,6 +24525,39 @@
         }
       }
     },
+    "champion_individual_review": {
+      "date": "2026-12-24",
+      "baseline": "46f1af601f15c9babae3e1fffc0082984cba3bc2",
+      "state": "bounded_individual_documentary_review_accepted",
+      "scope": "Individual base stats and P/Q/W/E/R reference for 144 champions, from the 2026-12-23 owner capture dataset, publisher notes to 7.3i and the pinned 7.3g pack. Documentary only.",
+      "command": "python -m tools.champion_documentary --champion NAME",
+      "receipt": "core/knowledge/champion_individual_review.json",
+      "locators": "core/knowledge/champion_scaling_pointers.json",
+      "publisher_batch": {
+        "patches": [
+          "7.3h",
+          "7.3i"
+        ],
+        "changes_added": 61,
+        "ledger_before": 3033,
+        "ledger_after": 3095
+      },
+      "open_residuals": {
+        "alternate_form_incomplete": 3,
+        "cooldown_unresolved": 11,
+        "header_cooldown_needs_review": 23,
+        "inherited_value_differs": 15,
+        "labels_outside_core_fields": 296,
+        "publisher_conflict": 1,
+        "rank_table_not_captured": 6,
+        "repeated_label_needs_variant_review": 15,
+        "scaling_ratio_community_pointer_only": 214,
+        "scaling_ratio_unresolved": 246
+      },
+      "next": "Read the unresolved scaling ratios from owner descriptions or publisher pages; then champion with item, rune and spell for the 143 champions after Master Yi.",
+      "canonical_admissions": 0,
+      "gameplay_verified": false
+    },
     "map_elements_phase": {
       "date": "2026-12-12",
       "baseline": "8bb1263ba4967e909daa343c8fae71b7e8486e26",

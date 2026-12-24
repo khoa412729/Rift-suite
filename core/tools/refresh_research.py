@@ -45,7 +45,10 @@ def run_refresh(write=False):
                 (ROOT/p).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     from tools.component_demand import refresh as refresh_components
     component=refresh_components(write,ledger=ledger["records"],fields=fields)
-    return {"changed":changed,"wrote":write,"records":results[0]["records"],"component_projection":component}
+    from tools.champion_documentary import refresh as refresh_champions
+    champions=refresh_champions(write,ledger=ledger)
+    return {"changed":changed,"wrote":write,"records":results[0]["records"],"component_projection":component,
+            "champion_review":{k:champions[k] for k in ("changed","acceptance")}}
 
 
 def main():
@@ -54,7 +57,7 @@ def main():
     args=parser.parse_args()
     result=run_refresh(args.write)
     print(json.dumps(result,sort_keys=True))
-    if (result["changed"] or result["component_projection"]["changed"]) and not args.write:
+    if (result["changed"] or result["component_projection"]["changed"] or result["champion_review"]["changed"]) and not args.write:
         raise SystemExit(1)
 if __name__=="__main__":
     main()

@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "as_of": "2026-12-11",
-  "records": 3033,
-  "reported_changes": 256,
+  "as_of": "2026-12-24",
+  "records": 3095,
+  "reported_changes": 317,
   "domains": {
-    "champion": 401,
-    "ability": 833,
-    "item": 988,
+    "champion": 419,
+    "ability": 871,
+    "item": 991,
     "rune": 586,
     "spell": 120,
     "mechanic": 39,
     "objective": 20,
     "map": 17,
-    "economy": 4,
+    "economy": 6,
     "game_rule": 11,
-    "patch": 9,
+    "patch": 10,
     "ranked_stat": 5
   },
   "patches": {
@@ -113,7 +113,8 @@
     "7.3e": 1,
     "7.3f": 60,
     "7.3g": 124,
-    "7.3h": 5,
+    "7.3h": 47,
+    "7.3i": 20,
     "unknown": 140
   },
   "limitations": "Counts include multiple sources; not gameplay coverage or accuracy."

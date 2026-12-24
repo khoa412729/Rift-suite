@@ -1,3 +1,21 @@
+# Hiện trạng Core — 24/12/2026
+
+Repo công khai theo quyết định của chủ dự án. Làm Core trước; Strategist và Laboratory đứng yên cho tới khi Core được nghiệm thu. Các mục cũ bên dưới giữ nguyên để tra lịch sử.
+
+**Phần tra cứu riêng từng tướng: đã rà đủ 144 tướng theo tài liệu.** Chạy `python -m tools.champion_documentary --champion Ahri` trong `core/` để xem số chụp trong game, số Riot công bố, số gốc R2 và chỗ còn thiếu của một tướng. Kết quả tổng nằm ở [champion_individual_review.json](../knowledge/champion_individual_review.json).
+
+- Sổ dữ liệu thêm bản 7.3i và phần tướng của 7.3h: 61 thay đổi, 3.033 lên 3.095 bản ghi.
+- 1.643 dòng số chụp trong game đều có chỗ: 1.139 dòng vào đúng trường của Core, 504 dòng giữ nguyên vì nhãn chưa đủ rõ để gán.
+- Chỉ số gốc R2 so được với Riot bản 7.x ở 194 chỗ, không lệch chỗ nào.
+- R2 cắt mất phần thập phân ở 85 giá trị hồi chiêu, ví dụ 9,5 giây thành 9. Không sửa bản ghim; công cụ trả về số chụp trong game.
+- Corki Q cấp 3: Riot ghi 185, trong game ghi 180. Giữ cả hai, chưa chọn.
+
+**Còn thiếu:** 460 kỹ năng chưa có hệ số AD/AP từ nguồn dùng được. Trong đó 214 kỹ năng có chỗ tra ở bộ dữ liệu cộng đồng, sát thương gốc khớp số chụp trong game; Core chỉ ghi địa chỉ tra, không chép số. Ngoài ra còn 23 giá trị hồi chiêu đọc từ ảnh cần xem lại và ba kỹ năng Rek'Sai thiếu dạng còn lại.
+
+Mọi con số ở đây là tài liệu, chưa thử trong trận.
+
+---
+
 # Bảng điều hành — Core-first (09/12/2026)
 
 **Ưu tiên: Core.** Strategist tạm đủ chức năng chính; đóng băng mở rộng, chỉ sửa lỗi và truy vết nhu cầu. [Roadmap C0–C6](ROADMAP.md), [backlog RC](../management/backlog.json). Checkpoint `69f48a386450ca5e41d1a5dd08ec94d9f57a4ab6`; Strategy, Laboratory, Yi Lab CI 48211279058 / 48211279053 / 48211279087 success. Core cần CI riêng khi thực thi; không suy từ CI consumer.

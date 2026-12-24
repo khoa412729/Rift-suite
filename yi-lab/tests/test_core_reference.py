@@ -29,9 +29,9 @@ class CoreReferenceTests(unittest.TestCase):
         self.assertEqual(r["owner"]["entities"], 117)
         self.assertEqual(r["ledger_records"], sum(r["ledger_domains"].values()))
         if not out["changed_source_keys"]:
-            self.assertEqual(r["ledger_records"], 3033)
+            self.assertEqual(r["ledger_records"], 3095)
             self.assertEqual(r["yi_individual_records"], 69)
-            self.assertEqual(r["reported_changes"], 256)
+            self.assertEqual(r["reported_changes"], 317)
         for k in ("canonical_admission", "runtime_activation_allowed", "client_verified", "release_admitted"):
             self.assertFalse(out[k])
         self.assertEqual(out["model_patch_unchanged"], "7.3g")
