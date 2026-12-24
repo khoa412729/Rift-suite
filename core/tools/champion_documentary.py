@@ -136,9 +136,12 @@ def note_key(slot):
     return slot["entity_id"]+("|"+slot["form"] if slot["form"] else "")
 
 def current_note(data,key):
-    """The reviewed capture note, or its rewrite after a newer official change."""
-    doc=data["mechanics"]; note=doc["notes"].get(key)
-    return note and {**note,"patch":doc["capture_patch"],**doc["updates"].get(key,{})}
+    """The reviewed capture note, a community answer where the capture leaves a question, or the rewrite after a newer official change."""
+    doc=data["mechanics"]; note=doc["notes"].get(key); extra=doc["supplements"]
+    if not note: return note
+    note={**note,"patch":doc["capture_patch"]}
+    if key in extra["notes"]: note.pop("open",None); note.update(text=extra["notes"][key],patch=extra["patch"],source=extra["source"])
+    return {**note,**doc["updates"].get(key,{})}
 
 def stale_notes(data):
     """Notes that an official change after the capture has made outdated and nobody has rewritten yet."""
@@ -146,6 +149,13 @@ def stale_notes(data):
     for c in data["changes"]:
         if c["mode"]=="standard_balance" and patch_key(c["patch"]) and patch_key(c["patch"])>patch_key(doc["capture_patch"]): late[parent(c["entity_id"])].add(c["claim_id"])
     return sorted(k for k in doc["notes"] if late.get(k.split("|")[0],set())-set(doc["updates"].get(k,{}).get("claim_ids",())))
+
+def attack_speed(name,data):
+    """Attacks per second without items at level 1 and 15."""
+    pack=data["pack"]; own=pack["combat"]["attackSpeed"].get(name); extra=data["mechanics"]["supplements"]
+    if own is None: return {**extra["attack_speed"]["champion:"+slug(name)],"source":extra["source"]}
+    at=lambda level: round(own["base"]+own["ratio"]*(own["bonus"]+own["growth"]*sum(pack["growth"][:level])),3)
+    return {"level_1":at(1),"level_15":at(15),**{k:own[k] for k in ("base","ratio","bonus","growth")},"source":"pinned_7_3g"}
 
 def current_stats(stats,changes):
     """Pinned base stats with every later official change applied."""
@@ -159,7 +169,6 @@ def current_stats(stats,changes):
 
 def base_stats(name,data,refs):
     stats=data["pack"]["stats"][name]; changes=[]
-    speed=name in data["pack"]["combat"]["attackSpeed"]
     for field,ref in sorted(refs["champion:"+slug(name)].items()):
         if not field.startswith("stats."): continue
         late=recent(ref["patch"]); pin=None; state="not_in_pinned_pack"
@@ -171,8 +180,11 @@ def base_stats(name,data,refs):
             state="basis_missing" if basis is None else ("" if series else "older_value_")+("matches" if equal else "differs")
         if late or state!="not_in_pinned_pack":
             changes.append({"field":field,"claim_id":ref["id"],"patch":ref["patch"],"value":ref["value"],"pinned_7_3g":pin,"pinned_check":state,"applies_after_pin":late})
-    return {"current":current_stats(stats,changes),"pinned_fields":sorted(k for k,v in stats.items() if v is not None),"pinned_null_fields":sorted(k for k,v in stats.items() if v is None),
-            "attack_speed_record":speed,"publisher_changes":changes}
+    current={**current_stats(stats,changes),"attack_speed":attack_speed(name,data)}
+    seen=data["pack"]["champion1045"]["attackMeta"].get(name)
+    if seen: current.setdefault("attack_range",seen["range"])
+    return {"current":current,"pinned_fields":sorted(k for k,v in stats.items() if v is not None),"pinned_null_fields":sorted(k for k,v in stats.items() if v is None),
+            "publisher_changes":changes}
 
 def build(data):
     refs=references(data); subs=defaultdict(list)
@@ -229,13 +241,14 @@ def build(data):
             if any("ratio" in k for e in visual[shown,s["skill"]] for k in e["parameters"]): ratio.append("owner_capture_reviewed")
             pointer=None if form else data["pointers"]["matched"].get(eid)
             if note and note.get("open"): residuals.add("capture_leaves_a_question")
-            elif note: ratio.append("owner_capture_note")
+            elif note: ratio.append("community_reference" if "source" in note else "owner_capture_note")
             elif tags&set(VALUE_TAGS) and not ratio: residuals.add("scaling_ratio_unresolved")
             if slot!="P" and not seen and "cooldown.by_rank" not in fields and "repeated_label_needs_variant_review" not in residuals: residuals.add("cooldown_unresolved")
             if slot!="P" and not s["stats_refs"]: residuals.add("rank_table_not_captured")
-            if slug(name)=="reksai" and slot in "QWE": residuals.add("alternate_form_incomplete")
+            other=data["mechanics"]["supplements"]["alternate_forms"].get(eid)
+            if slug(name)=="reksai" and slot in "QWE" and not other: residuals.add("alternate_form_incomplete")
             if unmapped and "repeated_label_needs_variant_review" not in residuals: residuals.add("labels_outside_core_fields")
-            slots.append({"entity_id":eid,"form":form,"note":note,"description_ref":s["description_ref"],"stats_refs":s["stats_refs"],"fields":fields,
+            slots.append({"entity_id":eid,"form":form,"note":note,"alternate_form":other,"description_ref":s["description_ref"],"stats_refs":s["stats_refs"],"fields":fields,
                           "publisher_only":only,"scaling_sources":ratio,"community_pointer":pointer,"unmapped_rows":sorted(unmapped),"residuals":sorted(residuals)})
         champions.append({"entity_id":"champion:"+slug(name),"champion":name,"base_stats":base_stats(name,data,refs),"slots":slots})
     return {"as_of":data["ledger"]["as_of"],"expected_rows":sorted(r["row_id"] for r in data["ranks"]),"stale_notes":stale_notes(data),"champions":champions}
@@ -268,7 +281,7 @@ def receipt(full):
              "header_only_cooldowns":sum(k=="cooldown.by_rank" and not f["row_id"] for _,k,f in fields),"fields":count(k for _,k,_ in fields),
              "publisher_states":count(f["publisher_state"] for *_,f in fields),"inherited_states":count(f["inherited_state"] for *_,f in fields),
              "recent_publisher_only_fields":sum(len(s["publisher_only"]) for s in slots),"base_stat_checks":count(x["pinned_check"] for c in full["champions"] for x in c["base_stats"]["publisher_changes"]),
-             "attack_speed_missing":sorted(c["entity_id"] for c in full["champions"] if not c["base_stats"]["attack_speed_record"]),
+             "attack_range_known":sorted(c["entity_id"] for c in full["champions"] if "attack_range" in c["base_stats"]["current"]),
              "scaling_sources":count("+".join(s["scaling_sources"]) or "none" for s in slots),"residuals":count(r for s in slots for r in s["residuals"]),"canonical_admissions":0}
     return {"schema":1,"as_of":full["as_of"],"kind":"individual_champion_documentary_review","capture_patch_context":CAPTURE_PATCH,
             "sources":[DATA,MECHANICS,"knowledge/research.json","patches/reported_changes.json",PACK[3:],KNOWLEDGE[3:]],

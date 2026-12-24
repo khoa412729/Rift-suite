@@ -134,15 +134,17 @@ class RosterTests(unittest.TestCase):
         self.assertEqual(self.receipt["metrics"]["canonical_admissions"],0)
         self.assertFalse(self.receipt["gameplay_verified"])
         open_notes={cd.note_key(s) for c in self.full["champions"] for s in c["slots"] if "capture_leaves_a_question" in s["residuals"]}
-        self.assertEqual(open_notes,{k for k,v in self.inputs["mechanics"]["notes"].items() if v.get("open")}); self.assertIn("ability:gwen-w",open_notes)
+        answered=set(self.inputs["mechanics"]["supplements"]["notes"])
+        self.assertEqual(open_notes,{k for k,v in self.inputs["mechanics"]["notes"].items() if v.get("open")}-answered); self.assertIn("ability:zoe-q",open_notes)
         self.assertFalse(any("owner_capture_note" in cd.find(self.full,*(k.split("|")+[None])[:2])["scaling_sources"] for k in open_notes))
         self.assertTrue(all(s["residuals"]==sorted(set(s["residuals"])) for c in self.full["champions"] for s in c["slots"]))
     def test_alternate_forms_keep_their_own_limit(self):
         forms=[s for s in cd.champion(self.full,"Jayce")["slots"] if s["form"]]
         self.assertEqual({s["form"] for s in forms},{"cannon","hammer"})
         self.assertTrue(all(f["inherited_state"]=="form_not_separated" for s in forms for f in s["fields"].values() if f["inherited_state"]!="not_applicable"))
-        for slot in "qwe":
-            self.assertIn("alternate_form_incomplete",cd.find(self.full,"ability:reksai-"+slot)["residuals"])
+        only_captures=dict(self.inputs,mechanics=dict(self.inputs["mechanics"],supplements=dict(self.inputs["mechanics"]["supplements"],alternate_forms={})))
+        full=cd.build(only_captures)
+        for slot in "qwe": self.assertIn("alternate_form_incomplete",cd.find(full,"ability:reksai-"+slot)["residuals"])
     def test_acceptance_is_computed(self):
         ok=cd.acceptance(self.full); self.assertTrue(all(ok["checks"].values()),ok); self.assertEqual(ok["state"],"bounded_individual_documentary_review_accepted")
         broken=copy.deepcopy(self.full); broken["champions"].pop()
@@ -168,7 +170,7 @@ class MechanicsTests(unittest.TestCase):
         self.assertEqual([cd.parent(e) for e in ("ability:reksai-q-burrowed","ability:hwei-qe","champion:ahri")],["ability:reksai-q","ability:hwei-q",None])
     def test_private_capture_material_stays_out(self):
         raw=(cd.ROOT/cd.MECHANICS).read_text(encoding="utf-8")
-        self.assertNotRegex(raw,r"https?:|drive\.google|{\?}")
+        self.assertNotRegex(raw,r"google\.com|{\?}"); self.assertEqual(set(re.findall(r"https?://[^/]+",raw)),{"https://wrpocket.app"})
         self.assertFalse([w for w in re.findall(r"[A-Za-z0-9_-]{25,}",raw) if re.search(r"\d",w) and re.search(r"[A-Z]",w)])
     def test_every_change_after_the_capture_is_written_over_the_note(self):
         self.assertEqual(cd.stale_notes(self.inputs),[])
@@ -191,6 +193,29 @@ class MechanicsTests(unittest.TestCase):
         self.assertEqual(stat("Fizz")["armor"],[34,5]); self.assertEqual(stat("Viego")["ad"][0],64); self.assertEqual(stat("Hwei")["hp"][0],600)
         self.assertEqual(stat("Ziggs")["armor"][1],5); self.assertEqual(stat("Alistar")["ms"],345); self.assertEqual(stat("Tristana")["attack_range"],575)
         self.assertEqual(stat("Ahri")["hp"],self.inputs["pack"]["stats"]["Ahri"]["hp"]); self.assertEqual(self.inputs["pack"]["stats"]["Fizz"]["armor"][0],30)
+    def test_community_answer_closes_only_a_question_the_capture_left_open(self):
+        extra=self.doc["supplements"]; self.assertTrue(all(self.doc["notes"][k].get("open") for k in extra["notes"]))
+        note=cd.current_note(self.inputs,"ability:gwen-w"); self.assertEqual((note["patch"],note["source"]),("7.3i","wrpocket")); self.assertNotIn("open",note)
+        slot=cd.find(self.full,"ability:gwen-w"); self.assertNotIn("capture_leaves_a_question",slot["residuals"]); self.assertEqual(slot["scaling_sources"][-1],"community_reference")
+        for k,v in extra["notes"].items():
+            numbers=lambda t:set(re.findall(r"\d+(?:,\d+)?",t))
+            self.assertLessEqual(numbers(v)-numbers(self.doc["notes"][k]["text"]),{"100"} if k=="ability:gwen-q" else set(),k)
+    def test_community_answer_goes_stale_like_a_capture(self):
+        self.assertEqual(cd.stale_notes(self.newer("ability:gwen-w")),["ability:gwen-w"])
+    def test_burrowed_reksai_is_separate_and_agrees_with_riot(self):
+        for s in "qwe":
+            slot=cd.find(self.full,"ability:reksai-"+s); self.assertTrue(slot["alternate_form"]["text"]); self.assertNotIn("alternate_form_incomplete",slot["residuals"])
+        ref={r["field"]:r["after"] for r in self.inputs["changes"] if r["entity_id"]=="ability:reksai-q-burrowed" and r["patch"]=="7.3h"}
+        q=cd.find(self.full,"ability:reksai-q"); self.assertEqual(q["alternate_form"]["by_rank"]["damage"],ref["damage.base_by_rank"]); self.assertIn("+30% AD cộng thêm",q["alternate_form"]["text"])
+        self.assertEqual(q["fields"]["cooldown.by_rank"]["reference_value"],[3.5,3,2.5,2]); self.assertIsNone(cd.find(self.full,"ability:ahri-q")["alternate_form"])
+    def test_attack_speed_is_known_for_every_champion(self):
+        speed={c["champion"]:c["base_stats"]["current"]["attack_speed"] for c in self.full["champions"]}
+        self.assertEqual({n for n,v in speed.items() if v["source"]=="wrpocket"},{"Hwei","Rek'Sai","Sylas"})
+        for name,first,last in (("Xayah",.803,1.079),("Ambessa",.8,.905),("Kayn",.804,.973),("Tristana",.812,1.006),("Rek'Sai",.75,.925)):  # read on 7.3i from an independent site
+            self.assertAlmostEqual(speed[name]["level_1"],first,delta=.0011,msg=name); self.assertAlmostEqual(speed[name]["level_15"],last,delta=.0011,msg=name)
+    def test_attack_range_is_reported_only_where_documented(self):
+        known=cd.receipt(self.full)["metrics"]["attack_range_known"]
+        self.assertEqual(known,["champion:garen","champion:master-yi","champion:tristana","champion:vayne"]); self.assertNotIn("attack_range",cd.champion(self.full,"Ahri")["base_stats"]["current"])
 
 
 if __name__=="__main__":

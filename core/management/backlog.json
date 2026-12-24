@@ -24543,13 +24543,13 @@
         "ledger_after": 3095
       },
       "open_residuals": {
-        "alternate_form_incomplete": 3,
-        "capture_leaves_a_question": 13,
+        "capture_leaves_a_question": 6,
         "inherited_value_differs": 20,
         "labels_outside_core_fields": 296,
         "publisher_conflict": 1,
         "rank_table_not_captured": 6,
-        "repeated_label_needs_variant_review": 15
+        "repeated_label_needs_variant_review": 15,
+        "attack_range_without_a_source": 140
       },
       "next": "Champion with item, rune and spell for the 143 champions after Master Yi. Rewrite affected notes when a new patch ships.",
       "canonical_admissions": 0,
@@ -24560,7 +24560,9 @@
         "slots": 727,
         "capture_patch": "7.3h",
         "rewritten_for_7_3i": 9,
-        "open_question": 13
+        "open_question": 6,
+        "answered_by_wrpocket": 7,
+        "reksai_burrowed_slots": 3
       },
       "owner_direction_2026_12_24": "Captures are the best source for the version they were taken on and go out of date; later official changes override them."
     },

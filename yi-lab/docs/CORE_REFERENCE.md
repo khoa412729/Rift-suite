@@ -88,3 +88,6 @@ Reviewed Core phase status and champion ratio follow-up: two backlog sections ch
 
 
 Champion mechanics review 2026-12-24: 727 reviewed ability notes for 144 champions, nine rewritten for 7.3i, two mislabelled ratios withdrawn and the owner direction that captures go out of date. Exact blobs: backlog `dc04d5db07c722f17fc2d707177808a9d302c541`. Documentary compatibility hash only; no model coefficient, protected pin or runtime change.
+
+
+Champion supplements 2026-12-24: seven ability details, three attack speeds and Rek'Sai's burrowed form from a community source, kept apart from the captures. Exact blobs: backlog `c1b3ad70a059b0bbecc04a22d72c7e0e175c2cb3`, rights `14db77018d07a48ae241d92c255a95a5244fbfd0`. Documentary compatibility hash only; no model coefficient, protected pin or runtime change.

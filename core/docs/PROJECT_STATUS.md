@@ -35,13 +35,15 @@ Tra một tướng: `python -m tools.champion_documentary --champion Ahri`. Kế
 - 9 kỹ năng đã viết lại theo 7.3i: Alistar nội tại, Diana W, Ezreal Q và W, Fizz nội tại, Kayle nội tại, Milio E, Seraphine Q và E. Ghi chú gốc theo ảnh vẫn giữ.
 - Chỉ số gốc trả về đã cộng các thay đổi 7.3h và 7.3i lên bản ghim 7.3g.
 - Khi có bản mới, mọi kỹ năng Riot đổi mà ghi chú chưa sửa sẽ làm phần nghiệm thu báo chưa xong.
+- Chỗ ảnh không nói được bổ sung từ [Wild Rift Pocket](https://wrpocket.app/) (bản 7.3i, CC BY-NC 4.0), để riêng trong mục `supplements`: 7 chi tiết kỹ năng, dạng độn thổ của Rek'Sai (Q, W, E), tốc đánh của Hwei, Rek'Sai và Sylas. Đây là nguồn cộng đồng, chưa phải Riot xác nhận.
+- Chỉ số gốc đối chiếu với một bộ cộng đồng khác: mọi chỗ lệch đều do Riot đổi sau đó, trừ Ambessa và tốc đánh mỗi cấp của Xayah; ở hai tướng này Wild Rift Pocket khớp với Core.
 - 34 giá trị hồi chiêu còn treo đã đọc lại từ ảnh. Ashe Q và Yunara Q không ghi hồi chiêu trong ảnh, vì hai chiêu này cần đủ cộng dồn.
 
 Còn thiếu:
 
-- 13 kỹ năng ảnh còn để ngỏ một chi tiết; ghi chú nói rõ chi tiết nào.
-- Q, W, E của Rek'Sai có bảng số cho một dạng; 6 bảng theo cấp chưa chụp được.
-- Tốc đánh gốc của Hwei, Rek'Sai và Sylas chưa có nguồn.
+- Tầm đánh của 140 tướng. Riot không đăng bảng đầy đủ, ảnh không có, và bộ dữ liệu cộng đồng duy nhất có đủ thì tự ghi là số do AI đoán nên không dùng.
+- 6 kỹ năng ảnh còn để ngỏ một chi tiết, ghi chú nói rõ chi tiết nào: Mordekaiser nội tại, Nidalee W dạng người, Rakan Q, Swain nội tại, Vladimir Q, Zoe Q.
+- 6 bảng theo cấp chưa chụp được: Jayce R (hai dạng), Nidalee Q, W, E dạng báo và R dạng người.
 - 20 chỗ số trong bản ghim khác ảnh; công cụ trả về số trong ảnh, hoặc số của bản mới hơn nếu Riot đã đổi.
 
 ---
