@@ -1,5 +1,0 @@
-rejected_row_id,effective_row_id,source_ref,reason
-ROW-1003,ROW-1004,SRC-0719,same_physical_grid_row_same_rank_vector_visual_confirmed
-ROW-1022,ROW-1023,SRC-0733,same_physical_grid_row_same_rank_vector_visual_confirmed
-ROW-1601,ROW-1602,SRC-1138,same_physical_grid_row_same_rank_vector_visual_confirmed
-ROW-1791,ROW-1792,SRC-1284,same_physical_grid_row_same_rank_vector_visual_confirmed
