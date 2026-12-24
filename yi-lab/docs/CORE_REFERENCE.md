@@ -85,3 +85,6 @@ Runtime documentary candidate backlog blob `476ecadcefd2094afa0c2b25cc1ae676e35a
 
 
 Reviewed Core phase status and champion ratio follow-up: two backlog sections changed, map evidence and every value read by Yi Lab unchanged. Exact blobs: backlog `1372226fc76baf41487f910682fbc6dac85349de`. Documentary compatibility hash only; no model coefficient, protected pin or runtime change.
+
+
+Champion mechanics review 2026-12-24: 727 reviewed ability notes for 144 champions, nine rewritten for 7.3i, two mislabelled ratios withdrawn and the owner direction that captures go out of date. Exact blobs: backlog `dc04d5db07c722f17fc2d707177808a9d302c541`. Documentary compatibility hash only; no model coefficient, protected pin or runtime change.

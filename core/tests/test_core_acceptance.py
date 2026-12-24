@@ -29,7 +29,7 @@ class CoreAcceptanceTests(unittest.TestCase):
     def test_open_items_stay_listed(self):
         p=self.result["phases"]
         self.assertGreater(p["map_elements"]["open"]["element_pairs_not_reviewed"],0)
-        self.assertGreater(p["champions_individual"]["open"]["scaling_ratio_unresolved"],0)
+        self.assertGreater(p["champions_individual"]["open"]["capture_leaves_a_question"],0)
 
 
 if __name__=="__main__":

@@ -25,13 +25,24 @@ Tra một tướng: `python -m tools.champion_documentary --champion Ahri`. Kế
 - So với công bố 7.3 của Riot: chỉ số gốc R2 khớp cả 27 chỗ so được; số kỹ năng khớp 66 chỗ, sáu chỗ đã bị 7.3i thay, một chỗ lệch.
 - Chỗ lệch là Corki Q cấp 3: Riot ghi 185, trong game ghi 180. Giữ cả hai, chưa chọn.
 - R2 cắt mất phần thập phân ở 85 giá trị hồi chiêu hoặc tiêu hao, ví dụ 9,5 giây thành 9. Không sửa bản ghim; công cụ trả về số chụp trong game.
-- 287 kỹ năng có hệ số AD/AP được ảnh chụp trong game xác nhận. Loại chỉ số (AD hay AP) lấy theo bộ dữ liệu cộng đồng, con số lấy từ ảnh. [Cách xác nhận](../knowledge/champion_scaling_pointers.json).
+- 285 kỹ năng có hệ số AD/AP được cả ảnh và một nguồn thứ hai xác nhận. [Cách xác nhận](../knowledge/champion_scaling_pointers.json). Hai kỹ năng từng nằm trong nhóm này đã bị gỡ vì gán sai loại chỉ số: Braum Q là 3% máu tối đa của Braum, Smolder Q là 30% số cộng dồn, không phải AP.
+
+### Cách hoạt động của từng kỹ năng
+
+[champion_mechanics.json](../knowledge/champion_mechanics.json) có 727 ghi chú cho 144 tướng, viết lại bằng lời riêng từ ảnh mô tả trong game: kỹ năng làm gì, số ở cấp 1, hệ số tính theo chỉ số nào.
+
+- Ảnh chụp ngày 13–17/12, khớp bản 7.3h. Chủ dự án chốt ngày 24/12: ảnh là nguồn đúng nhất của bản lúc chụp, và cũng sẽ cũ đi.
+- 9 kỹ năng đã viết lại theo 7.3i: Alistar nội tại, Diana W, Ezreal Q và W, Fizz nội tại, Kayle nội tại, Milio E, Seraphine Q và E. Ghi chú gốc theo ảnh vẫn giữ.
+- Chỉ số gốc trả về đã cộng các thay đổi 7.3h và 7.3i lên bản ghim 7.3g.
+- Khi có bản mới, mọi kỹ năng Riot đổi mà ghi chú chưa sửa sẽ làm phần nghiệm thu báo chưa xong.
+- 34 giá trị hồi chiêu còn treo đã đọc lại từ ảnh. Ashe Q và Yunara Q không ghi hồi chiêu trong ảnh, vì hai chiêu này cần đủ cộng dồn.
 
 Còn thiếu:
 
-- 276 kỹ năng chưa chốt được hệ số: 219 kỹ năng thấy phần trăm trong ảnh nhưng không rõ tính theo chỉ số nào, 30 kỹ năng chỉ có địa chỉ tra ở bộ cộng đồng, 27 kỹ năng chưa thấy số nào. Nhiều nội tại trong nhóm này có thể vốn không có hệ số.
-- 23 giá trị hồi chiêu đọc từ tiêu đề ảnh cần nguồn thứ hai, 11 kỹ năng chưa có hồi chiêu.
-- Q, W, E của Rek'Sai mới có một dạng.
+- 13 kỹ năng ảnh còn để ngỏ một chi tiết; ghi chú nói rõ chi tiết nào.
+- Q, W, E của Rek'Sai có bảng số cho một dạng; 6 bảng theo cấp chưa chụp được.
+- Tốc đánh gốc của Hwei, Rek'Sai và Sylas chưa có nguồn.
+- 20 chỗ số trong bản ghim khác ảnh; công cụ trả về số trong ảnh, hoặc số của bản mới hơn nếu Riot đã đổi.
 
 ---
 

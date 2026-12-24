@@ -18,8 +18,9 @@ OUT="knowledge/champion_individual_review.json"
 POINTERS="knowledge/champion_scaling_pointers.json"
 PACK="../laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json"
 KNOWLEDGE="../laboratory/core/Rift_Champion_Knowledge_v10_4_5_R2.json"
+MECHANICS="knowledge/champion_mechanics.json"
 CAPTURE_PATCH="7.3h"          # dated 2026-12-17, after the 7.3h note and before the 7.3i note
-RECENT=("7.3h","7.3i")        # published after the pinned 7.3g pack
+PIN_PATCH="7.3g"
 SLOTS=("P","Q","W","E","R")
 IDENTITY={"rek-sai":"reksai"}
 # Exact short labels only. (label, is_percentage) -> existing Core field.
@@ -31,6 +32,8 @@ SCALAR={"cooldown.by_rank":"cooldown","cost.by_rank":"cost"}
 STATS={"stats.base_attack_damage":("ad",0),"stats.attack_damage_growth":("ad",1),"stats.base_health":("hp",0),
        "stats.health_growth":("hp",1),"stats.base_armor":("armor",0),"stats.armor_growth":("armor",1),
        "stats.base_magic_resistance":("mr",0),"stats.magic_resistance_growth":("mr",1),"stats.base_mana_regen":("manaRegen",0)}
+PUBLISHED_UNITS={"stats.base_movement_speed_published":"ms","stats.base_attack_range_published":"attack_range"}
+PARENT=re.compile(r"(ability:.+?-[pqwer])(?:-[a-z]+|[qwe])?")  # reksai-q-burrowed and hwei-qe belong to their Q
 # Community term -> Core field. Used only when the owner capture shows the same percentage.
 TERMS={"ap":"damage.ap_ratio","bonusAD":"damage.bonus_ad_ratio","totalAD":"damage.attack_damage_ratio"}
 # This note is about the storm's lasting damage; the capture shows that 35% in its own clause.
@@ -73,6 +76,10 @@ def patch_key(patch):
     m=re.fullmatch(r"(\d+)\.(\d+)([a-z]?)",patch)
     return (int(m[1]),int(m[2]),m[3]) if m else None
 
+def recent(patch):
+    """Published after the pinned pack, whatever the patch is called."""
+    key=patch_key(patch); return bool(key and key>patch_key(PIN_PATCH))
+
 def same(a,b):
     a=a if isinstance(a,list) else [a]; b=b if isinstance(b,list) else [b]
     if len(a)==1: a=a*len(b)
@@ -106,7 +113,7 @@ def inputs():
     return {"ranks":rows("rank-effective"),"clauses":rows("mechanic-candidates"),"skills":rows("skill-index"),"visual":load(DATA+"/visual-mechanics.json")["skills"],
             "names":{c["champion"]:c["R2_key"] for c in load(DATA+"/inherited-crosswalk.json")["champions"]},
             "ledger":load("knowledge/research.json"),"changes":load("patches/reported_changes.json")["changes"],
-            "pointers":load(POINTERS),"pack":load(PACK),"knowledge":load(KNOWLEDGE)["champions"]}
+            "pointers":load(POINTERS),"mechanics":load(MECHANICS),"pack":load(PACK),"knowledge":load(KNOWLEDGE)["champions"]}
 
 def references(data):
     """Newest dated publisher record per entity/field, standard balance only."""
@@ -122,31 +129,58 @@ def references(data):
     for (e,f),r in best.items(): by_entity[e][f]=r
     return by_entity
 
+def parent(eid):
+    m=PARENT.fullmatch(eid); return m and m[1]
+
+def note_key(slot):
+    return slot["entity_id"]+("|"+slot["form"] if slot["form"] else "")
+
+def current_note(data,key):
+    """The reviewed capture note, or its rewrite after a newer official change."""
+    doc=data["mechanics"]; note=doc["notes"].get(key)
+    return note and {**note,"patch":doc["capture_patch"],**doc["updates"].get(key,{})}
+
+def stale_notes(data):
+    """Notes that an official change after the capture has made outdated and nobody has rewritten yet."""
+    doc=data["mechanics"]; late=defaultdict(set)
+    for c in data["changes"]:
+        if c["mode"]=="standard_balance" and patch_key(c["patch"]) and patch_key(c["patch"])>patch_key(doc["capture_patch"]): late[parent(c["entity_id"])].add(c["claim_id"])
+    return sorted(k for k in doc["notes"] if late.get(k.split("|")[0],set())-set(doc["updates"].get(k,{}).get("claim_ids",())))
+
+def current_stats(stats,changes):
+    """Pinned base stats with every later official change applied."""
+    out={k:list(v) if isinstance(v,list) else v for k,v in stats.items()}
+    for c in changes:
+        if not c["applies_after_pin"]: continue
+        key,i=STATS.get(c["field"],(None,None))
+        if key and out[key]: out[key][i]=c["value"]
+        else: out[PUBLISHED_UNITS.get(c["field"],c["field"])]=round(c["value"]*100) if c["field"] in PUBLISHED_UNITS else c["value"]
+    return out
+
 def base_stats(name,data,refs):
     stats=data["pack"]["stats"][name]; changes=[]
     speed=name in data["pack"]["combat"]["attackSpeed"]
     for field,ref in sorted(refs["champion:"+slug(name)].items()):
         if not field.startswith("stats."): continue
-        recent=ref["patch"] in RECENT; pin=None; state="not_in_pinned_pack"
+        late=recent(ref["patch"]); pin=None; state="not_in_pinned_pack"
         if field in STATS: key,i=STATS[field]; pin=stats[key][i] if stats[key] else None
         elif field=="stats.base_movement_speed_published": pin=stats["ms"]/100
         if pin is not None:
-            basis=ref["before"] if recent else ref["value"]
+            basis=ref["before"] if late else ref["value"]
             equal=basis is not None and same(basis,pin); series=patch_key(ref["patch"])[:2]==patch_key(CAPTURE_PATCH)[:2]
             state="basis_missing" if basis is None else ("" if series else "older_value_")+("matches" if equal else "differs")
-        if recent or state!="not_in_pinned_pack":
-            changes.append({"field":field,"claim_id":ref["id"],"patch":ref["patch"],"value":ref["value"],"pinned_7_3g":pin,"pinned_check":state,"applies_after_pin":recent})
-    return {"pinned_fields":sorted(k for k,v in stats.items() if v is not None),"pinned_null_fields":sorted(k for k,v in stats.items() if v is None),
+        if late or state!="not_in_pinned_pack":
+            changes.append({"field":field,"claim_id":ref["id"],"patch":ref["patch"],"value":ref["value"],"pinned_7_3g":pin,"pinned_check":state,"applies_after_pin":late})
+    return {"current":current_stats(stats,changes),"pinned_fields":sorted(k for k,v in stats.items() if v is not None),"pinned_null_fields":sorted(k for k,v in stats.items() if v is None),
             "attack_speed_record":speed,"publisher_changes":changes}
 
 def build(data):
-    refs=references(data)
+    refs=references(data); subs=defaultdict(list)
+    for e in refs: subs[parent(e)].append(e)
     ranks=defaultdict(list); visual=defaultdict(list); skills=defaultdict(list)
     for r in data["ranks"]: ranks[r["champion"],r["skill"]].append(r)
     for v in data["visual"]: visual[v["champion"],v["skill"]]+=v["effects"]
     for s in data["skills"]: skills[s["champion"]].append(s)
-    # A percentage next to damage, healing or a shield is known even when its stat icon was not readable.
-    shown_percent={entity(data["names"][c["champion"]],c["skill"]) for c in data["clauses"] if "%" in c["numeric_tokens"] and set(c["tags"].split("|"))&set(VALUE_TAGS)}
     formulas={(slug(c["name"]),a["slot"]) for c in data["knowledge"] for a in c["abilities"] if a["scaling"]["components"]}
     champions=[]
     for shown in sorted(skills,key=lambda n:slug(data["names"][n])):
@@ -162,8 +196,10 @@ def build(data):
             residuals=set(); fields={}
             for field in [f for f,x in found.items() if len(x)>1]:
                 unmapped+=[i for i,_ in found.pop(field)]; residuals.add("repeated_label_needs_variant_review")
-            header=s["tooltip_header_cooldown_candidate"]
-            if slot!="P" and "cooldown.by_rank" not in found and header and "repeated_label_needs_variant_review" not in residuals:
+            header=s["tooltip_header_cooldown_candidate"]; key=note_key({"entity_id":eid,"form":form}); note=current_note(data,key)
+            reviewed=data["mechanics"]["reviewed_cooldowns"]; seen=key in reviewed and "cooldown.by_rank" not in found
+            if seen and reviewed[key] is not None: found["cooldown.by_rank"]=[(None,[reviewed[key]])]
+            if slot!="P" and not seen and "cooldown.by_rank" not in found and header and "repeated_label_needs_variant_review" not in residuals:
                 found["cooldown.by_rank"]=[(None,[parse_number(header)])]
             confirmed={} if form else data["pointers"]["confirmed"].get(eid,{})
             for field,value in confirmed.get("terms",{}).items(): found[field]=[(None,[value])]
@@ -176,31 +212,33 @@ def build(data):
                 pinned="not_applicable" if field not in inherited else "form_not_separated" if form else against_inherited(values,inherited[field])
                 take=ref["value"] if state=="superseded" else values
                 # A cooldown read only from the tooltip header needs a second source: that OCR has known misreads.
-                if field=="cooldown.by_rank" and not row and state not in SUPPORTED and pinned not in ("equal","truncated_in_inherited"):
+                if field=="cooldown.by_rank" and not row and not seen and state not in SUPPORTED and pinned not in ("equal","truncated_in_inherited"):
                     take=None; residuals.add("header_cooldown_needs_review")
                 fields[field]={"row_id":row,"captured":values,"publisher_state":state,"claim_id":ref["id"] if ref else None,"publisher_patch":ref["patch"] if ref else None,
                                "inherited_state":pinned,"reference_value":take,"reference_patch":ref["patch"] if state=="superseded" else None if take is None else CAPTURE_PATCH+" capture"}
                 if state=="conflict": residuals.add("publisher_conflict")
                 if pinned=="differs" and take is not None and state not in SUPPORTED: residuals.add("inherited_value_differs")
             linked={f["claim_id"] for f in fields.values()}
-            only={f:{"claim_id":r["id"],"patch":r["patch"],"value":r["value"]} for f,r in sorted(known.items()) if r["patch"] in RECENT and r["id"] not in linked}
+            only={f:{"claim_id":r["id"],"patch":r["patch"],"value":r["value"]} for f,r in sorted(known.items()) if recent(r["patch"]) and r["id"] not in linked}
             # Named sub-abilities (Hwei spells, burrowed Rek'Sai) stay separate and are listed on their parent slot.
-            for sub in [e for e in refs if re.fullmatch(re.escape(eid)+r"(-[a-z]+|[qwe])",e)]:
-                only.update({sub+"#"+f:{"claim_id":r["id"],"patch":r["patch"],"value":r["value"]} for f,r in sorted(refs[sub].items()) if r["patch"] in RECENT})
+            for sub in [e for e in subs[eid] if e!=eid]:
+                only.update({sub+"#"+f:{"claim_id":r["id"],"patch":r["patch"],"value":r["value"]} for f,r in sorted(refs[sub].items()) if recent(r["patch"])})
             ratio=["owner_capture_confirmed"] if confirmed else []
             if any(re.search(r"(^|[._])(ap|ad|attack_damage|health|max_health|armor)_ratio|formula",f) for f in known): ratio.append("publisher")
             if (slug(name),slot) in formulas: ratio.append("pinned_7_3g")
             if any("ratio" in k for e in visual[shown,s["skill"]] for k in e["parameters"]): ratio.append("owner_capture_reviewed")
             pointer=None if form else data["pointers"]["matched"].get(eid)
-            if tags&set(VALUE_TAGS) and not ratio: residuals.add("scaling_ratio_community_pointer_only" if pointer else "scaling_percent_captured_stat_unknown" if (eid,form) in shown_percent else "scaling_ratio_unresolved")
-            if slot!="P" and "cooldown.by_rank" not in fields and "repeated_label_needs_variant_review" not in residuals: residuals.add("cooldown_unresolved")
+            if note and note.get("open"): residuals.add("capture_leaves_a_question")
+            elif note: ratio.append("owner_capture_note")
+            elif tags&set(VALUE_TAGS) and not ratio: residuals.add("scaling_ratio_unresolved")
+            if slot!="P" and not seen and "cooldown.by_rank" not in fields and "repeated_label_needs_variant_review" not in residuals: residuals.add("cooldown_unresolved")
             if slot!="P" and not s["stats_refs"]: residuals.add("rank_table_not_captured")
             if slug(name)=="reksai" and slot in "QWE": residuals.add("alternate_form_incomplete")
             if unmapped and "repeated_label_needs_variant_review" not in residuals: residuals.add("labels_outside_core_fields")
-            slots.append({"entity_id":eid,"form":form,"description_ref":s["description_ref"],"stats_refs":s["stats_refs"],"fields":fields,
+            slots.append({"entity_id":eid,"form":form,"note":note,"description_ref":s["description_ref"],"stats_refs":s["stats_refs"],"fields":fields,
                           "publisher_only":only,"scaling_sources":ratio,"community_pointer":pointer,"unmapped_rows":sorted(unmapped),"residuals":sorted(residuals)})
         champions.append({"entity_id":"champion:"+slug(name),"champion":name,"base_stats":base_stats(name,data,refs),"slots":slots})
-    return {"as_of":data["ledger"]["as_of"],"expected_rows":sorted(r["row_id"] for r in data["ranks"]),"champions":champions}
+    return {"as_of":data["ledger"]["as_of"],"expected_rows":sorted(r["row_id"] for r in data["ranks"]),"stale_notes":stale_notes(data),"champions":champions}
 
 def find(full,eid,form=None):
     return next(s for c in full["champions"] for s in c["slots"] if s["entity_id"]==eid and s["form"]==form)
@@ -214,6 +252,8 @@ def acceptance(full):
     checks={"roster_144":len({c["entity_id"] for c in full["champions"]})==144,
             "five_slots_each":all({s["entity_id"][-1] for s in c["slots"]}==set("pqwer") for c in full["champions"]),
             "every_slot_has_captured_description":bool(slots) and all(s["description_ref"] for s in slots),
+            "every_slot_has_reviewed_note":all(s["note"] for s in slots),
+            "mechanics_cover_newest_patch":full["stale_notes"]==[],
             "every_captured_row_routed_once":routed==full["expected_rows"],
             "base_stats_present":all(len(c["base_stats"]["pinned_fields"])>=6 for c in full["champions"]),
             "pinned_base_stats_agree_with_publisher":not any(x["pinned_check"]=="differs" for c in full["champions"] for x in c["base_stats"]["publisher_changes"])}
@@ -231,9 +271,9 @@ def receipt(full):
              "attack_speed_missing":sorted(c["entity_id"] for c in full["champions"] if not c["base_stats"]["attack_speed_record"]),
              "scaling_sources":count("+".join(s["scaling_sources"]) or "none" for s in slots),"residuals":count(r for s in slots for r in s["residuals"]),"canonical_admissions":0}
     return {"schema":1,"as_of":full["as_of"],"kind":"individual_champion_documentary_review","capture_patch_context":CAPTURE_PATCH,
-            "sources":[DATA,"knowledge/research.json","patches/reported_changes.json",PACK[3:],KNOWLEDGE[3:]],
-            "limits":["Owner captures are observations dated 2026-12-17; exact build and region are not recorded.",
-                      "Base values and rank tables are covered; a missing scaling ratio is listed, never guessed.",
+            "sources":[DATA,MECHANICS,"knowledge/research.json","patches/reported_changes.json",PACK[3:],KNOWLEDGE[3:]],
+            "limits":["Owner captures are the best source for the patch they were taken on (7.3h, 2026-12-13 to 17) and go out of date; every later official change overrides them.",
+                      "Exact client build and region are not recorded. A detail the capture leaves open is listed, never guessed.",
                       "Champion with item, rune or spell is a later phase. No in-game reproduction was performed."],
             "gameplay_verified":False,"acceptance":acceptance(full),"metrics":metrics,"superseded_by_newer_note":pick("superseded"),"publisher_conflicts":pick("conflict"),
             "inherited_differences":[{"entity_id":s["entity_id"],"field":k,"row_id":f["row_id"]} for s,k,f in fields if f["inherited_state"]=="differs"],

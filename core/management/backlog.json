@@ -24544,20 +24544,25 @@
       },
       "open_residuals": {
         "alternate_form_incomplete": 3,
-        "cooldown_unresolved": 11,
-        "header_cooldown_needs_review": 23,
-        "inherited_value_differs": 15,
+        "capture_leaves_a_question": 13,
+        "inherited_value_differs": 20,
         "labels_outside_core_fields": 296,
         "publisher_conflict": 1,
         "rank_table_not_captured": 6,
-        "repeated_label_needs_variant_review": 15,
-        "scaling_percent_captured_stat_unknown": 219,
-        "scaling_ratio_community_pointer_only": 30,
-        "scaling_ratio_unresolved": 27
+        "repeated_label_needs_variant_review": 15
       },
-      "next": "Name the stat behind the captured percentages that still lack one; then champion with item, rune and spell for the 143 champions after Master Yi.",
+      "next": "Champion with item, rune and spell for the 143 champions after Master Yi. Rewrite affected notes when a new patch ships.",
       "canonical_admissions": 0,
-      "gameplay_verified": false
+      "gameplay_verified": false,
+      "mechanics": "core/knowledge/champion_mechanics.json",
+      "mechanics_notes": {
+        "champions": 144,
+        "slots": 727,
+        "capture_patch": "7.3h",
+        "rewritten_for_7_3i": 9,
+        "open_question": 13
+      },
+      "owner_direction_2026_12_24": "Captures are the best source for the version they were taken on and go out of date; later official changes override them."
     },
     "core_documentary_status": {
       "date": "2026-12-24",

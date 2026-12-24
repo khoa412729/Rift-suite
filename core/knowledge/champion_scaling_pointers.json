@@ -6,6 +6,10 @@
  "commit": "f8d61c2d9e06ea46fd1fa4cac5212716d21638d4",
  "path": "app/public/data/champions.json",
  "rule": "matched: exactly one ability there has the same base damage at every rank as the owner capture; this alone does not confirm a ratio and no number is copied. confirmed: every ratio of that ability also stands as a percentage in one captured clause next to the rank-one base damage; the number is the owner capture's own and the community entry only names its stat. No licence was found in that repository.",
+ "rejected": {
+  "ability:braum-q": "3% is of Braum's own maximum health, not ability power; the capture shows 79 = 60 + 3% of his health.",
+  "ability:smolder-q": "30% is of the Dragon Fire stack count, shown by the passive icon, not ability power."
+ },
  "compared": {
   "differs": 27,
   "equal": 336,
@@ -525,12 +529,6 @@
    "clause": "SRC-0125#1",
    "terms": {
     "damage.ap_ratio": 0.55
-   }
-  },
-  "ability:braum-q": {
-   "clause": "SRC-0130#1",
-   "terms": {
-    "damage.ap_ratio": 0.03
    }
   },
   "ability:braum-r": {
@@ -1647,13 +1645,6 @@
    "clause": "SRC-0961#1",
    "terms": {
     "damage.ap_ratio": 0.8
-   }
-  },
-  "ability:smolder-q": {
-   "clause": "SRC-0966#1",
-   "terms": {
-    "damage.ap_ratio": 0.3,
-    "damage.bonus_ad_ratio": 1.1
    }
   },
   "ability:sona-q": {

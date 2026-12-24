@@ -1,4 +1,5 @@
 import copy
+import re
 import unittest
 from tools import champion_documentary as cd
 
@@ -79,22 +80,37 @@ class RosterTests(unittest.TestCase):
             seen|={x["claim_id"] for x in c["base_stats"]["publisher_changes"]}
             for s in c["slots"]:
                 seen|={x["claim_id"] for x in s["publisher_only"].values()}|{f["claim_id"] for f in s["fields"].values() if f["claim_id"]}
-        want={r["claim_id"] for r in self.inputs["changes"] if r["patch"] in cd.RECENT and r["mode"]=="standard_balance"
+        want={r["claim_id"] for r in self.inputs["changes"] if cd.recent(r["patch"]) and r["mode"]=="standard_balance"
               and r["entity_id"].split(":")[0] in ("champion","ability")}
         self.assertEqual(want-seen,set())
     def test_base_stat_history_matches_pinned_values(self):
         states=self.receipt["metrics"]["base_stat_checks"]
         self.assertEqual(states.get("differs",0),0); self.assertGreaterEqual(states["matches"],11)
     def test_header_only_cooldown_needs_a_second_source(self):
-        bad=cd.find(self.full,"ability:ziggs-e"); self.assertEqual(bad["fields"]["cooldown.by_rank"]["captured"],[159])
+        unread=dict(self.inputs,mechanics=dict(self.inputs["mechanics"],reviewed_cooldowns={}))
+        bad=cd.find(cd.build(unread),"ability:ziggs-e"); self.assertEqual(bad["fields"]["cooldown.by_rank"]["captured"],[159])
         self.assertIsNone(bad["fields"]["cooldown.by_rank"]["reference_value"]); self.assertIn("header_cooldown_needs_review",bad["residuals"])
         self.assertEqual(cd.find(self.full,"ability:ezreal-w")["fields"]["cooldown.by_rank"]["reference_value"],7)
+    def test_reviewed_cooldown_replaces_a_misread_header(self):
+        for eid,value in (("ability:ziggs-e",[15]),("ability:senna-w",[11]),("ability:morgana-w",[12])):
+            slot=cd.find(self.full,eid); self.assertEqual(slot["fields"]["cooldown.by_rank"]["reference_value"],value,eid)
+            self.assertFalse({"header_cooldown_needs_review","cooldown_unresolved"}&set(slot["residuals"]),eid)
+        self.assertEqual(cd.find(self.full,"ability:jayce-e","cannon")["fields"]["cooldown.by_rank"]["reference_value"],[14])
+        shown_without=cd.find(self.full,"ability:ashe-q")
+        self.assertNotIn("cooldown.by_rank",shown_without["fields"]); self.assertEqual(shown_without["residuals"].count("cooldown_unresolved"),0)
     def test_community_pointers_hold_no_values_and_do_not_close_the_gap(self):
         doc=cd.load(cd.POINTERS); self.assertEqual(len(doc["commit"]),40)
         self.assertTrue(all(isinstance(v,str) and v.split("_")[-1][0]==k[-1] for k,v in doc["matched"].items()))
         self.assertTrue(set(doc["confirmed"])<=set(doc["matched"]))
-        slot=cd.find(self.full,"ability:thresh-q")  # the captured percentage is a misread, so the ratio stays open
-        self.assertEqual(slot["scaling_sources"],[]); self.assertIn("scaling_ratio_community_pointer_only",slot["residuals"])
+        self.assertNotIn("ability:thresh-q",doc["confirmed"])  # misread percentage in the clause table: a pointer alone settles nothing
+        self.assertEqual(cd.find(self.full,"ability:thresh-q")["scaling_sources"],["owner_capture_note"])
+    def test_confirmed_ratio_agrees_with_the_reviewed_note(self):
+        label={"damage.ap_ratio":r"AP\b","damage.bonus_ad_ratio":"AD cộng thêm","damage.attack_damage_ratio":r"AD\b(?! cộng thêm)"}
+        for eid,entry in cd.load(cd.POINTERS)["confirmed"].items():
+            text=self.inputs["mechanics"]["notes"][eid]["text"]
+            for field,value in entry["terms"].items():
+                shown=format(round(value*100,4),"g").replace(".",",")
+                self.assertRegex(text,r"(?<![\d,])"+re.escape(shown)+"% "+label[field],eid)
     def test_pointer_needs_equal_base_damage(self):
         ability=lambda base:[{"name":"Akali","abilities":[{"id":"akali_q","base":base}]}]
         match=lambda x:cd.match_pointers(self.full,x,[],{})
@@ -117,9 +133,9 @@ class RosterTests(unittest.TestCase):
     def test_no_admission_and_unknowns_stay_open(self):
         self.assertEqual(self.receipt["metrics"]["canonical_admissions"],0)
         self.assertFalse(self.receipt["gameplay_verified"])
-        open_slots=[s for c in self.full["champions"] for s in c["slots"] if {"scaling_ratio_unresolved","scaling_percent_captured_stat_unknown"}&set(s["residuals"])]
-        self.assertTrue(open_slots)
-        self.assertTrue(all(s["scaling_sources"]==[] and s["community_pointer"] is None for s in open_slots))
+        open_notes={cd.note_key(s) for c in self.full["champions"] for s in c["slots"] if "capture_leaves_a_question" in s["residuals"]}
+        self.assertEqual(open_notes,{k for k,v in self.inputs["mechanics"]["notes"].items() if v.get("open")}); self.assertIn("ability:gwen-w",open_notes)
+        self.assertFalse(any("owner_capture_note" in cd.find(self.full,*(k.split("|")+[None])[:2])["scaling_sources"] for k in open_notes))
         self.assertTrue(all(s["residuals"]==sorted(set(s["residuals"])) for c in self.full["champions"] for s in c["slots"]))
     def test_alternate_forms_keep_their_own_limit(self):
         forms=[s for s in cd.champion(self.full,"Jayce")["slots"] if s["form"]]
@@ -133,6 +149,48 @@ class RosterTests(unittest.TestCase):
         self.assertEqual(cd.acceptance(broken)["state"],"incomplete")
         broken=copy.deepcopy(self.full); broken["champions"][0]["slots"][1]["unmapped_rows"].append("ROW-0001")
         self.assertEqual(cd.acceptance(broken)["state"],"incomplete")
+
+
+class MechanicsTests(unittest.TestCase):
+    """Reviewed notes hold for the captured patch only; a newer official change must be written over them."""
+    @classmethod
+    def setUpClass(cls):
+        cls.inputs=cd.inputs(); cls.full=cd.build(cls.inputs); cls.doc=cls.inputs["mechanics"]
+    def newer(self,entity,patch="8.0",mode="standard_balance"):
+        row={"id":"x","claim_id":"x","entity_id":entity,"field":"damage.ap_ratio","patch":patch,"mode":mode,"before":1,"after":2}
+        return dict(self.inputs,changes=self.inputs["changes"]+[row])
+    def test_every_captured_slot_has_exactly_one_note(self):
+        self.assertEqual(sorted(self.doc["notes"]),sorted(cd.note_key(s) for c in self.full["champions"] for s in c["slots"]))
+        for key,note in self.doc["notes"].items():
+            self.assertTrue(note["text"].endswith((".","!")) and note["tags"],key); self.assertTrue(set(note["tags"])<=set(self.doc["tags"]),key)
+    def test_sub_abilities_belong_to_their_slot(self):
+        self.assertTrue(all(cd.parent(k.split("|")[0])==k.split("|")[0] for k in self.doc["notes"]))
+        self.assertEqual([cd.parent(e) for e in ("ability:reksai-q-burrowed","ability:hwei-qe","champion:ahri")],["ability:reksai-q","ability:hwei-q",None])
+    def test_private_capture_material_stays_out(self):
+        raw=(cd.ROOT/cd.MECHANICS).read_text(encoding="utf-8")
+        self.assertNotRegex(raw,r"https?:|drive\.google|{\?}")
+        self.assertFalse([w for w in re.findall(r"[A-Za-z0-9_-]{25,}",raw) if re.search(r"\d",w) and re.search(r"[A-Z]",w)])
+    def test_every_change_after_the_capture_is_written_over_the_note(self):
+        self.assertEqual(cd.stale_notes(self.inputs),[])
+        want={c["claim_id"] for c in self.inputs["changes"] if c["patch"]=="7.3i" and c["mode"]=="standard_balance" and c["entity_id"].startswith("ability:")}
+        self.assertEqual({i for u in self.doc["updates"].values() for i in u["claim_ids"]},want); self.assertEqual(len(want),14)
+    def test_current_note_uses_the_newer_patch(self):
+        old,new=self.doc["notes"]["ability:ezreal-w"]["text"],cd.current_note(self.inputs,"ability:ezreal-w")
+        self.assertIn("+60% AD cộng thêm, +75% AP",old); self.assertIn("+85% AD cộng thêm, +90% AP",new["text"]); self.assertEqual(new["patch"],"7.3i")
+        self.assertEqual(cd.current_note(self.inputs,"ability:ahri-q"),dict(self.doc["notes"]["ability:ahri-q"],patch="7.3h"))
+    def test_later_patch_makes_the_note_outdated_until_reviewed(self):
+        for entity in ("ability:ahri-q","ability:ezreal-w"): self.assertEqual(cd.stale_notes(self.newer(entity)),[entity])
+        self.assertEqual(cd.stale_notes(self.newer("ability:reksai-q-burrowed")),["ability:reksai-q"])
+        self.assertEqual(cd.stale_notes(self.newer("ability:jayce-q")),["ability:jayce-q|cannon","ability:jayce-q|hammer"])
+        self.assertEqual(cd.stale_notes(self.newer("ability:ahri-q",mode="aaa_aram")),[]); self.assertEqual(cd.stale_notes(self.newer("ability:ahri-q",patch="7.3h")),[])
+        full=cd.build(self.newer("ability:ahri-q")); self.assertFalse(cd.acceptance(full)["checks"]["mechanics_cover_newest_patch"]); self.assertEqual(cd.acceptance(full)["state"],"incomplete")
+    def test_recent_means_after_the_pinned_pack(self):
+        self.assertEqual([p for p in ("7.3","7.3g","7.3h","7.3i","8.0","unknown") if cd.recent(p)],["7.3h","7.3i","8.0"])
+    def test_current_base_stats_apply_published_changes(self):
+        stat=lambda name:cd.champion(self.full,name)["base_stats"]["current"]
+        self.assertEqual(stat("Fizz")["armor"],[34,5]); self.assertEqual(stat("Viego")["ad"][0],64); self.assertEqual(stat("Hwei")["hp"][0],600)
+        self.assertEqual(stat("Ziggs")["armor"][1],5); self.assertEqual(stat("Alistar")["ms"],345); self.assertEqual(stat("Tristana")["attack_range"],575)
+        self.assertEqual(stat("Ahri")["hp"],self.inputs["pack"]["stats"]["Ahri"]["hp"]); self.assertEqual(self.inputs["pack"]["stats"]["Fizz"]["armor"][0],30)
 
 
 if __name__=="__main__":
