@@ -1,0 +1,10 @@
+{
+  "total": 1643,
+  "counts": {
+    "header_candidate_only": 376,
+    "multiple_tag_match_candidates": 524,
+    "single_tag_match_candidate": 546,
+    "no_lexical_match": 197
+  },
+  "qualification": "Lexical family tags only; no formula, effect order, target relation, or trigger verified by matching."
+}

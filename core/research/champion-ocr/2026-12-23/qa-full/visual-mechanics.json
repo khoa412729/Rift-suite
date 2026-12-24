@@ -1,0 +1,933 @@
+{
+  "scope": "Manual factual extraction from visually reviewed tooltip crops. Numbers are displayed snapshot/rank values unless expressly stated; no interpolation. Colored scaling icons identified by type, but bonus/total qualifiers only asserted when text explicitly indicates bonus. Do not treat displayed evaluated damage as a spell base. Conditions are limited to visible text, not tested rules.",
+  "skills": [
+    {
+      "source_ref": "SRC-0013",
+      "champion": "Ahri",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "outbound_magic_damage",
+          "parameters": {
+            "base_shown": 40,
+            "ap_ratio_icon": 0.45
+          }
+        },
+        {
+          "effect_type": "return_true_damage",
+          "parameters": {
+            "base_shown": 40,
+            "ap_ratio_icon": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0109",
+      "champion": "Blitzcrank",
+      "skill": "E",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "next_attack_physical_damage",
+          "parameters": {
+            "ad_ratio_icon": 1.8,
+            "displayed_damage": 105,
+            "critical": true,
+            "knockup": true
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0112",
+      "champion": "Blitzcrank",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "magic_damage_pull",
+          "parameters": {
+            "base_shown": 110,
+            "ap_ratio_icon": 1.0,
+            "target_displacement": "toward_caster"
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0136",
+      "champion": "Caitlyn",
+      "skill": "E",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "caster_recoil",
+          "parameters": {}
+        },
+        {
+          "effect_type": "magic_damage_slow",
+          "parameters": {
+            "base_shown": 70,
+            "ap_ratio_icon": 0.8,
+            "slow_ratio": 0.5,
+            "slow_duration_s": 1
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0166",
+      "champion": "Corki",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "area_magic_damage",
+          "parameters": {
+            "base_shown": 60,
+            "bonus_ad_ratio_icon": 1.1,
+            "ap_ratio_icon": 1
+          }
+        },
+        {
+          "effect_type": "area_vision",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0235",
+      "champion": "Fiddlesticks",
+      "skill": "E",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "area_magic_damage",
+          "parameters": {
+            "base_shown": 70,
+            "ap_ratio_icon": 0.5,
+            "slow_ratio": 0.35,
+            "slow_duration_s": 1.25
+          }
+        },
+        {
+          "effect_type": "silence",
+          "parameters": {
+            "condition": "center_of_sweep"
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0256",
+      "champion": "Fizz",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "target_dash_magic_damage",
+          "parameters": {
+            "base_shown": 20,
+            "ap_ratio_icon": 0.6
+          }
+        },
+        {
+          "effect_type": "physical_damage",
+          "parameters": {
+            "ad_ratio_icon": 1,
+            "displayed_damage": 58,
+            "applies_on_hit": true
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0377",
+      "champion": "Jax",
+      "skill": "W",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "empowered_next_attack_or_Q",
+          "parameters": {
+            "base_shown": 55,
+            "ap_ratio_icon": 0.6,
+            "damage_type": "magic",
+            "monster_multiplier": 1.75
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0386",
+      "champion": "Jayce",
+      "skill": "Hammer_E",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "knockback_magic_damage",
+          "parameters": {
+            "target_max_hp_ratio_shown": 0.1,
+            "bonus_ad_ratio_icon": 1,
+            "monster_cap_shown": 150,
+            "nearby_targets": true
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0478",
+      "champion": "Kayn",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "dash_and_sweep",
+          "parameters": {
+            "damage_type": "physical",
+            "base_shown_per_hit": 70,
+            "bonus_ad_ratio_icon": 0.6,
+            "hits": 2
+          }
+        },
+        {
+          "effect_type": "darkin_variant",
+          "parameters": {
+            "ad_ratio_icon": 0.6,
+            "target_max_hp_ratio_shown": 0.07,
+            "bonus_ad_percent_per_point_displayed": 0.06,
+            "basis_note": "tooltip shows 0.06% per bonus AD; formula grouping must be validated"
+          }
+        },
+        {
+          "effect_type": "bonus_damage_to_minions_monsters",
+          "parameters": {
+            "physical_damage_shown": 35
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0514",
+      "champion": "Kog'Maw",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "magic_damage",
+          "parameters": {
+            "base_shown": 90,
+            "ap_ratio_icon": 0.65
+          }
+        },
+        {
+          "effect_type": "resistance_reduction",
+          "parameters": {
+            "armor_reduction_ratio_shown": 0.2,
+            "mr_reduction_ratio_shown": 0.2,
+            "duration_s": 4
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0518",
+      "champion": "Kog'Maw",
+      "skill": "W",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "attack_modifier",
+          "parameters": {
+            "attack_range_bonus_shown": 90,
+            "max_hp_ratio_shown": 0.015,
+            "ap_ratio_percent_per_point_displayed": 0.01,
+            "duration_s": 8,
+            "damage_type": "magic",
+            "minion_monster_damage_cap": 100
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0532",
+      "champion": "Leona",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "empowered_attack",
+          "parameters": {
+            "stun_duration_s": 1,
+            "bonus_magic_base_shown": 15,
+            "ap_ratio_icon": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0565",
+      "champion": "Lulu",
+      "skill": "E",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "attach",
+          "parameters": {
+            "duration_s": 5
+          }
+        },
+        {
+          "effect_type": "ally_shield",
+          "parameters": {
+            "base_shown": 60,
+            "ap_ratio_icon": 0.6,
+            "duration_s": 2.5
+          }
+        },
+        {
+          "effect_type": "enemy_magic_damage",
+          "parameters": {
+            "base_shown": 80,
+            "ap_ratio_icon": 0.4,
+            "true_sight": true
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0583",
+      "champion": "Malphite",
+      "skill": "P",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "shield",
+          "parameters": {
+            "max_hp_ratio_icon": 0.1,
+            "displayed_shield": 69,
+            "no_attack_received_duration_s_shown": 8,
+            "level_dependent_icon": true
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0628",
+      "champion": "Miss Fortune",
+      "skill": "E",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "area_magic_damage_over_time",
+          "parameters": {
+            "duration_s": 2,
+            "tick_interval_s": 0.25,
+            "base_damage_per_tick_shown": 15,
+            "ap_ratio_icon_per_tick": 0.1
+          }
+        },
+        {
+          "effect_type": "slow",
+          "parameters": {
+            "base_ratio_shown": 0.4,
+            "ap_percent_scaling_displayed": 6,
+            "basis_qualification": "tooltip notation; percent formula interpretation not engine-verified"
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0691",
+      "champion": "Nidalee",
+      "skill": "Cougar_E",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "frontal_area_magic_damage",
+          "parameters": {
+            "base_shown": 80,
+            "bonus_ad_ratio_icon": 0.7,
+            "ap_ratio_icon": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0697",
+      "champion": "Nidalee",
+      "skill": "Human_Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "distance_scaled_magic_damage",
+          "parameters": {
+            "base_min_shown": 90,
+            "ap_ratio_min_icon": 0.5,
+            "base_max_shown": 225,
+            "ap_ratio_max_icon": 1.25
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0740",
+      "champion": "Olaf",
+      "skill": "P",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "missing_hp_attack_speed_lifesteal",
+          "parameters": {
+            "attack_speed_percent_per_missing_hp_percent_shown": 1,
+            "lifesteal_percent_per_missing_hp_percent_shown": 0.2,
+            "attack_speed_max_percent_shown": 70,
+            "lifesteal_max_percent_shown": 15,
+            "max_missing_hp_threshold_percent": 70,
+            "level_dependent_icons": true
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0853",
+      "champion": "Riven",
+      "skill": "W",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "area_stun_physical_damage",
+          "parameters": {
+            "stun_duration_s": 0.75,
+            "base_shown": 55,
+            "bonus_ad_ratio_icon": 1
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1037",
+      "champion": "Teemo",
+      "skill": "P",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "on_hit_magic_damage",
+          "parameters": {
+            "base_shown": 8,
+            "ap_ratio_icon": 0.2
+          }
+        },
+        {
+          "effect_type": "magic_damage_over_time",
+          "parameters": {
+            "base_per_second_shown": 8,
+            "ap_ratio_icon_per_second": 0.09,
+            "duration_s": 4
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1058",
+      "champion": "Tristana",
+      "skill": "R",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "magic_damage_knockback",
+          "parameters": {
+            "base_shown": 300,
+            "bonus_ad_ratio_icon": 0.7,
+            "ap_ratio_icon": 1
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1067",
+      "champion": "Tryndamere",
+      "skill": "R",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "resource_and_death_prevention",
+          "parameters": {
+            "fury_gain": 50,
+            "duration_s": 5,
+            "cast_while_cc": true
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1107",
+      "champion": "Vayne",
+      "skill": "E",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "physical_damage_knockback",
+          "parameters": {
+            "base_shown": 50,
+            "ad_ratio_icon": 0.55
+          }
+        },
+        {
+          "effect_type": "terrain_collision_bonus",
+          "parameters": {
+            "physical_base_shown": 105,
+            "ad_ratio_icon": 0.75,
+            "stun_duration_s": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1110",
+      "champion": "Vayne",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "dash_attack_empower",
+          "parameters": {
+            "bonus_physical_ad_ratio_icon": 0.5,
+            "displayed_bonus": 30,
+            "cross_walls": false
+          }
+        },
+        {
+          "effect_type": "during_R_invisibility",
+          "parameters": {
+            "duration_s": 1
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1119",
+      "champion": "Veigar",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "projectile_magic_damage",
+          "parameters": {
+            "base_shown": 65,
+            "ap_ratio_icon": 0.55,
+            "max_targets": 2
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1141",
+      "champion": "Vex",
+      "skill": "W",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "self_shield",
+          "parameters": {
+            "base_shown": 50,
+            "ap_ratio_icon": 0.7,
+            "duration_s": 2.5
+          }
+        },
+        {
+          "effect_type": "area_magic_damage",
+          "parameters": {
+            "base_shown": 65,
+            "ap_ratio_icon": 0.3,
+            "detonates_mark": true
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1208",
+      "champion": "Xin Zhao",
+      "skill": "P",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "third_attack_bonus_physical_damage",
+          "parameters": {
+            "ad_ratio_icon": 0.22,
+            "displayed_damage": 14
+          }
+        },
+        {
+          "effect_type": "third_attack_heal",
+          "parameters": {
+            "base_shown": 7,
+            "ad_ratio_icon": 0.1,
+            "ap_ratio_icon": 0.4,
+            "displayed_heal": 13
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1299",
+      "champion": "Zyra",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "area_magic_damage",
+          "parameters": {
+            "base_shown": 60,
+            "ap_ratio_icon": 0.6,
+            "plant_spawn_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1056",
+      "champion": "Tristana",
+      "skill": "Q",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "attack_speed",
+          "parameters": {
+            "bonus_percent_shown": 60,
+            "duration_s": 7,
+            "cooldown_s_shown": 17
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0666",
+      "champion": "Nasus",
+      "skill": "P",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "lifesteal",
+          "parameters": {
+            "bonus_percent_shown": 6,
+            "level_dependent_icon": true
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0291",
+      "champion": "Gragas",
+      "skill": "P",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "heal_on_skill_use",
+          "parameters": {
+            "displayed_heal": 57,
+            "health_icon_ratio": 0.085,
+            "cooldown_s_shown": 8,
+            "basis_qualification": "health icon; max/current not separately text-labeled"
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0318",
+      "champion": "Hecarim",
+      "skill": "P",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "ad_from_bonus_movement_speed",
+          "parameters": {
+            "ratio_icon": 0.12,
+            "displayed_ad": 0,
+            "level_dependent_icon": true,
+            "basis_qualification": "movement icon with bonus modifier"
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0102",
+      "champion": "Bard",
+      "skill": "P",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "chime_pickup",
+          "parameters": {
+            "out_of_combat_movement_speed_percent": 24,
+            "duration_s": 20,
+            "max_stacks": 10,
+            "max_movement_speed_percent": 150,
+            "experience": 400,
+            "max_mana_restore_percent": 12,
+            "despawn_minutes": 10
+          }
+        },
+        {
+          "effect_type": "passive_experience",
+          "parameters": {
+            "start_minute": 5,
+            "experience_per_minute": 20
+          }
+        },
+        {
+          "effect_type": "meep_spawn",
+          "parameters": {
+            "interval_s": 7,
+            "initial_max": 1
+          }
+        },
+        {
+          "effect_type": "meep_attack",
+          "parameters": {
+            "magic_base_shown": 35,
+            "ap_ratio_icon": 0.4,
+            "bonus_damage_per_3_chimes": 12
+          }
+        },
+        {
+          "effect_type": "meep_threshold",
+          "parameters": {
+            "chimes": 3,
+            "slow_percent": 25,
+            "slow_duration_s": 1
+          }
+        },
+        {
+          "effect_type": "meep_threshold",
+          "parameters": {
+            "chimes": 9,
+            "area": "around_and_behind_target"
+          }
+        },
+        {
+          "effect_type": "meep_threshold",
+          "parameters": {
+            "chimes": 27,
+            "area": "larger"
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0504",
+      "champion": "Kindred",
+      "skill": "P",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "marked_monster_damage",
+          "parameters": {
+            "bonus_percent": 30,
+            "targets": "small_monsters_and_named_buffs"
+          }
+        },
+        {
+          "effect_type": "monster_mark_refresh",
+          "parameters": {
+            "interval_s": 25
+          }
+        },
+        {
+          "effect_type": "stack_on_takedown",
+          "parameters": {
+            "stack_gain": 1
+          }
+        },
+        {
+          "effect_type": "attack_range",
+          "parameters": {
+            "first_3_stacks_bonus": 75,
+            "each_further_3_bonus": 25
+          }
+        },
+        {
+          "effect_type": "Q_bonus_attack_speed_per_stack",
+          "parameters": {
+            "percent": 5
+          }
+        },
+        {
+          "effect_type": "W_bonus_current_hp_damage_per_stack",
+          "parameters": {
+            "percent": 1
+          }
+        },
+        {
+          "effect_type": "E_bonus_missing_hp_damage_per_stack",
+          "parameters": {
+            "percent": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0282",
+      "champion": "Gnar",
+      "skill": "P",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "transform",
+          "parameters": {
+            "mega_duration_s": 15,
+            "automatic_delay_s_at_full_rage": 4
+          }
+        },
+        {
+          "effect_type": "mini_gnar_level_stat_caps",
+          "parameters": {
+            "movement_speed": 20,
+            "range": 150,
+            "attack_speed_percent": 90
+          }
+        },
+        {
+          "effect_type": "mega_gnar_level_stat_caps",
+          "parameters": {
+            "base_hp": 900,
+            "base_armor": 60,
+            "base_mr": 70,
+            "base_ad": 50
+          }
+        },
+        {
+          "effect_type": "rage_gain",
+          "parameters": {
+            "on_damage_taken_or_dealt_shown": 3,
+            "duration_s": 2,
+            "champion_attack_bonus": 2,
+            "nonchampion_attack_bonus_shown": 1,
+            "level_breakpoints": [
+              1,
+              5,
+              10
+            ]
+          }
+        },
+        {
+          "effect_type": "rage_decay",
+          "parameters": {
+            "no_combat_delay_s": 13
+          }
+        },
+        {
+          "effect_type": "rage_lockout_after_transform",
+          "parameters": {
+            "duration_s": 15
+          }
+        },
+        {
+          "effect_type": "shared_cooldown",
+          "parameters": {
+            "exceptions": [
+              "W"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0019",
+      "champion": "Akali",
+      "skill": "E",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "recast_magic_damage",
+          "parameters": {
+            "base_shown": 60,
+            "ad_ratio_icon": 0.5,
+            "ap_ratio_icon": 0.8,
+            "displayed_damage": 92
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0269",
+      "champion": "Galio",
+      "skill": "W",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "charged_skill_damage",
+          "parameters": {
+            "base_shown": 40,
+            "ap_ratio_icon": 0.55,
+            "charge_duration_min_s": 0.5,
+            "charge_duration_max_s": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0339",
+      "champion": "Hwei",
+      "skill": "R",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "final_magic_damage",
+          "parameters": {
+            "base_shown": 200,
+            "ap_ratio_icon": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0384",
+      "champion": "Jayce",
+      "skill": "Cannon_W",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "empowered_attack_physical_damage",
+          "parameters": {
+            "ad_ratio_icon": 0.7,
+            "window_s": 4,
+            "displayed_damage": 44
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-0810",
+      "champion": "Rek'Sai",
+      "skill": "E",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "full_fury_bite",
+          "parameters": {
+            "damage_type": "true",
+            "increase_percent": 150,
+            "form": "unburrowed"
+          }
+        }
+      ]
+    },
+    {
+      "source_ref": "SRC-1168",
+      "champion": "Viktor",
+      "skill": "W",
+      "status": "visual_tooltip_observation_not_runtime_verified",
+      "effects": [
+        {
+          "effect_type": "first_hit_after_upgrade_slow",
+          "parameters": {
+            "additional_slow_percent": 20
+          }
+        }
+      ]
+    }
+  ]
+}

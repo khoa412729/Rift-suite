@@ -1,0 +1,52 @@
+{
+  "total_original_rows": 1823,
+  "excluded_previous": 176,
+  "excluded_additional": 4,
+  "retained": 1643,
+  "total_tables": 577,
+  "source_checksum_matches": 577,
+  "numeric_independent_agreement": 1501,
+  "visual_numeric_rows": 142,
+  "new_numeric_corrections": 4,
+  "prior_audit_numeric_corrections": 1,
+  "visual_label_disagreements": 185,
+  "nonblank_effective_labels": 1643,
+  "recovered_blank_primary_labels": 174,
+  "recovered_blank_both_labels": 76,
+  "family_counts": {
+    "cooldown": 451,
+    "damage": 587,
+    "attack_damage": 41,
+    "healing": 45,
+    "move_speed": 49,
+    "duration": 61,
+    "resource_cost": 156,
+    "count": 5,
+    "damage_reduction": 19,
+    "health": 32,
+    "armor": 15,
+    "shield": 43,
+    "attack_speed": 40,
+    "slow": 64,
+    "magic_resist": 9,
+    "range": 7,
+    "ability_power": 6,
+    "resource": 10,
+    "other": 2,
+    "cooldown_reduction": 1
+  },
+  "numeric_review_counts": {
+    "independent_ocr_consensus": 1501,
+    "visual_confirmed": 138,
+    "visual_corrected": 4
+  },
+  "label_review_counts": {
+    "normalized_ocr_agreement": 1449,
+    "visual_reviewed": 194
+  },
+  "limitations": [
+    "OCR consensus is not human-transcription certification",
+    "numeric strings preserve Vietnamese punctuation and percent marks; coefficient basis and units must be resolved against specific effects",
+    "physical grid coverage is not all game mechanics coverage"
+  ]
+}

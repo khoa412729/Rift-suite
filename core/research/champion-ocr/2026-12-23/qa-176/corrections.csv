@@ -1,0 +1,2 @@
+row_id,source_ref,champion,skill,label_candidate_vi,old_preferred_rank_values,new_preferred_rank_values,verification
+ROW-1213,SRC-0868,Ryze,Q,TĐDC,"20%|27,5%|35%|42,59","20%|27,5%|35%|42,5%",three independently cropped OCR passes agree; visual screenshot confirms percent sign and label

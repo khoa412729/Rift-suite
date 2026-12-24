@@ -1,0 +1,28 @@
+{
+  "description_images": 727,
+  "third_pass_images": 119,
+  "checksum_matches": 727,
+  "readable_body": 727,
+  "all_skill_records": 727,
+  "unique_champions": 144,
+  "stat_panel_supplied": 577,
+  "no_stat_panel": 150,
+  "clause_candidates": 2389,
+  "tagged_clause_candidates": 2316,
+  "numeric_token_candidates": 5418,
+  "skill_records_with_tags": 727,
+  "quality_flags": {
+    "low_exact_line_agreement_visual_checked": 29,
+    "form_completeness_unverified_burrowed": 3
+  },
+  "flagged_skills": 32,
+  "visual_tail_reviews": 25,
+  "visual_short_and_bottom_reviews": 7,
+  "nonverbatim_index": true,
+  "limitations": [
+    "tags and numeric candidates are lexical heuristics, not asserted spell logic",
+    "OCR commonly drops icons marking coefficient basis; do not infer basis from nearby punctuation",
+    "two or three passes use the same screenshot and engine",
+    "single image per skill does not prove complete variant coverage"
+  ]
+}
