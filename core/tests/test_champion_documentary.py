@@ -36,6 +36,7 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(cd.against_publisher([8,7,6,5],self.row("7.3",[9,7,6,5])),"conflict")
         self.assertEqual(cd.against_publisher([8,7,6,5],self.row("3.3",[9,7,6,5])),"older_value_differs")
         self.assertEqual(cd.against_publisher([10,10,10,10],self.row("7.3g",10)),"agrees")
+        self.assertEqual(cd.against_publisher([8,7,6,5],self.row("3.3",[8,7,6,5])),"older_value_agrees")
         self.assertEqual(cd.against_publisher([10,10],None),"no_reference")
     def test_inherited(self):
         self.assertEqual(cd.against_inherited([8,7,6,5],[8,7,6,5]),"equal")
@@ -91,19 +92,32 @@ class RosterTests(unittest.TestCase):
     def test_community_pointers_hold_no_values_and_do_not_close_the_gap(self):
         doc=cd.load(cd.POINTERS); self.assertEqual(len(doc["commit"]),40)
         self.assertTrue(all(isinstance(v,str) and v.split("_")[-1][0]==k[-1] for k,v in doc["matched"].items()))
-        slot=cd.find(self.full,"ability:akali-q")
+        self.assertTrue(set(doc["confirmed"])<=set(doc["matched"]))
+        slot=cd.find(self.full,"ability:thresh-q")  # the captured percentage is a misread, so the ratio stays open
         self.assertEqual(slot["scaling_sources"],[]); self.assertIn("scaling_ratio_community_pointer_only",slot["residuals"])
     def test_pointer_needs_equal_base_damage(self):
         ability=lambda base:[{"name":"Akali","abilities":[{"id":"akali_q","base":base}]}]
+        match=lambda x:cd.match_pointers(self.full,x,[],{})
         captured=cd.find(self.full,"ability:akali-q")["fields"]["damage.base_by_rank"]["captured"]
-        self.assertEqual(cd.match_pointers(self.full,ability(captured))["matched"],{"ability:akali-q":"akali_q"})
-        self.assertEqual(cd.match_pointers(self.full,ability([x+1 for x in captured]))["matched"],{})
+        self.assertEqual(match(ability(captured))["matched"],{"ability:akali-q":"akali_q"})
+        self.assertEqual(match(ability([x+1 for x in captured]))["matched"],{})
+    def test_ratio_is_confirmed_only_inside_one_clause(self):
+        clause=lambda tokens:[{"numeric_tokens":tokens,"source_ref":"SRC-1","clause_index":"1"}]
+        a={"id":"x_q","scaling":{"ap":.6,"totalAD":.65}}
+        self.assertEqual(cd.confirm_terms(a,35,clause("5|77|35|65%|60%"))["terms"],{"damage.ap_ratio":.6,"damage.attack_damage_ratio":.65})
+        for tokens in ("77|65%|60%","35|60%","35|65%|6%",""): self.assertIsNone(cd.confirm_terms(a,35,clause(tokens)),tokens)
+        self.assertIsNone(cd.confirm_terms(a,35,clause("35|65%")+clause("35|60%")))
+        self.assertIsNone(cd.confirm_terms({"id":"x_q","scaling":{"targetMaxHP":.6}},35,clause("35|60%")))
+        self.assertIsNone(cd.confirm_terms(dict(a,scalingByRank={"ap":[.5,.6]}),35,clause("35|65%|60%")))
+    def test_confirmed_ratio_follows_newer_note(self):
+        f=cd.find(self.full,"ability:ezreal-q")["fields"]
+        self.assertEqual((f["damage.ap_ratio"]["captured"],f["damage.ap_ratio"]["reference_value"],f["damage.attack_damage_ratio"]["reference_value"]),([.3],.4,1.25))
     def test_corki_disagreement_is_kept_open(self):
         self.assertEqual([x["entity_id"] for x in self.receipt["publisher_conflicts"]],["ability:corki-q"])
     def test_no_admission_and_unknowns_stay_open(self):
         self.assertEqual(self.receipt["metrics"]["canonical_admissions"],0)
         self.assertFalse(self.receipt["gameplay_verified"])
-        open_slots=[s for c in self.full["champions"] for s in c["slots"] if "scaling_ratio_unresolved" in s["residuals"]]
+        open_slots=[s for c in self.full["champions"] for s in c["slots"] if {"scaling_ratio_unresolved","scaling_percent_captured_stat_unknown"}&set(s["residuals"])]
         self.assertTrue(open_slots)
         self.assertTrue(all(s["scaling_sources"]==[] and s["community_pointer"] is None for s in open_slots))
         self.assertTrue(all(s["residuals"]==sorted(set(s["residuals"])) for c in self.full["champions"] for s in c["slots"]))

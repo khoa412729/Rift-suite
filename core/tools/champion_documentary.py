@@ -31,6 +31,11 @@ SCALAR={"cooldown.by_rank":"cooldown","cost.by_rank":"cost"}
 STATS={"stats.base_attack_damage":("ad",0),"stats.attack_damage_growth":("ad",1),"stats.base_health":("hp",0),
        "stats.health_growth":("hp",1),"stats.base_armor":("armor",0),"stats.armor_growth":("armor",1),
        "stats.base_magic_resistance":("mr",0),"stats.magic_resistance_growth":("mr",1),"stats.base_mana_regen":("manaRegen",0)}
+# Community term -> Core field. Used only when the owner capture shows the same percentage.
+TERMS={"ap":"damage.ap_ratio","bonusAD":"damage.bonus_ad_ratio","totalAD":"damage.attack_damage_ratio"}
+# This note is about the storm's lasting damage; the capture shows that 35% in its own clause.
+OTHER_COMPONENT={"7.3f-viktor-r-dot-ap"}
+SUPPORTED=("agrees","older_value_agrees","superseded")
 VALUE_TAGS=("damage_magic","damage_physical","damage_true","damage_unspecified","heal","shield")
 
 def load(path):
@@ -79,8 +84,9 @@ def against_publisher(captured,ref):
     if patch_key(ref["patch"])>patch_key(CAPTURE_PATCH):
         if ref["before"] is not None and same(captured,ref["before"]): return "superseded"
         return "agrees" if same(captured,ref["value"]) else "conflict"
-    if same(captured,ref["value"]): return "agrees"
-    return "conflict" if patch_key(ref["patch"])[:2]==patch_key(CAPTURE_PATCH)[:2] else "older_value_differs"
+    equal=same(captured,ref["value"])
+    if patch_key(ref["patch"])[:2]!=patch_key(CAPTURE_PATCH)[:2]: return "older_value_agrees" if equal else "older_value_differs"
+    return "agrees" if equal else "conflict"
 
 def against_inherited(captured,value):
     if value is None: return "absent"
@@ -97,10 +103,10 @@ def rows(prefix):
     return out
 
 def inputs():
-    return {"ranks":rows("rank-effective"),"skills":rows("skill-index"),"visual":load(DATA+"/visual-mechanics.json")["skills"],
+    return {"ranks":rows("rank-effective"),"clauses":rows("mechanic-candidates"),"skills":rows("skill-index"),"visual":load(DATA+"/visual-mechanics.json")["skills"],
             "names":{c["champion"]:c["R2_key"] for c in load(DATA+"/inherited-crosswalk.json")["champions"]},
             "ledger":load("knowledge/research.json"),"changes":load("patches/reported_changes.json")["changes"],
-            "pointers":load(POINTERS)["matched"],"pack":load(PACK),"knowledge":load(KNOWLEDGE)["champions"]}
+            "pointers":load(POINTERS),"pack":load(PACK),"knowledge":load(KNOWLEDGE)["champions"]}
 
 def references(data):
     """Newest dated publisher record per entity/field, standard balance only."""
@@ -108,7 +114,7 @@ def references(data):
     best={}
     for r in data["ledger"]["records"]:
         if (r["domain"] not in ("champion","ability") or r["source_id"]!="riot_global" or r["mode"] in ("aaa_aram","aram")
-                or r["value"] is None or patch_key(r["patch"]) is None): continue
+                or r["value"] is None or r["id"] in OTHER_COMPONENT or patch_key(r["patch"]) is None): continue
         key=(r["entity_id"],r["field"]); old=best.get(key)
         if old is None or patch_key(r["patch"])>patch_key(old["patch"]):
             best[key]={"id":r["id"],"patch":r["patch"],"value":r["value"],"before":before.get(r["id"])}
@@ -126,7 +132,8 @@ def base_stats(name,data,refs):
         elif field=="stats.base_movement_speed_published": pin=stats["ms"]/100
         if pin is not None:
             basis=ref["before"] if recent else ref["value"]
-            state="basis_missing" if basis is None else "matches" if same(basis,pin) else "differs" if recent or ref["patch"].startswith("7.3") else "older_value_differs"
+            equal=basis is not None and same(basis,pin); series=patch_key(ref["patch"])[:2]==patch_key(CAPTURE_PATCH)[:2]
+            state="basis_missing" if basis is None else ("" if series else "older_value_")+("matches" if equal else "differs")
         if recent or state!="not_in_pinned_pack":
             changes.append({"field":field,"claim_id":ref["id"],"patch":ref["patch"],"value":ref["value"],"pinned_7_3g":pin,"pinned_check":state,"applies_after_pin":recent})
     return {"pinned_fields":sorted(k for k,v in stats.items() if v is not None),"pinned_null_fields":sorted(k for k,v in stats.items() if v is None),
@@ -138,6 +145,8 @@ def build(data):
     for r in data["ranks"]: ranks[r["champion"],r["skill"]].append(r)
     for v in data["visual"]: visual[v["champion"],v["skill"]]+=v["effects"]
     for s in data["skills"]: skills[s["champion"]].append(s)
+    # A percentage next to damage, healing or a shield is known even when its stat icon was not readable.
+    shown_percent={entity(data["names"][c["champion"]],c["skill"]) for c in data["clauses"] if "%" in c["numeric_tokens"] and set(c["tags"].split("|"))&set(VALUE_TAGS)}
     formulas={(slug(c["name"]),a["slot"]) for c in data["knowledge"] for a in c["abilities"] if a["scaling"]["components"]}
     champions=[]
     for shown in sorted(skills,key=lambda n:slug(data["names"][n])):
@@ -156,6 +165,8 @@ def build(data):
             header=s["tooltip_header_cooldown_candidate"]
             if slot!="P" and "cooldown.by_rank" not in found and header and "repeated_label_needs_variant_review" not in residuals:
                 found["cooldown.by_rank"]=[(None,[parse_number(header)])]
+            confirmed={} if form else data["pointers"]["confirmed"].get(eid,{})
+            for field,value in confirmed.get("terms",{}).items(): found[field]=[(None,[value])]
             for field,[(row,values)] in found.items():
                 ref=known.get(field)
                 if ref is None or (SCALAR.get(field) in known and patch_key(known[SCALAR[field]]["patch"])>patch_key(ref["patch"])):
@@ -165,23 +176,23 @@ def build(data):
                 pinned="not_applicable" if field not in inherited else "form_not_separated" if form else against_inherited(values,inherited[field])
                 take=ref["value"] if state=="superseded" else values
                 # A cooldown read only from the tooltip header needs a second source: that OCR has known misreads.
-                if not row and state not in ("agrees","superseded") and pinned not in ("equal","truncated_in_inherited"):
+                if field=="cooldown.by_rank" and not row and state not in SUPPORTED and pinned not in ("equal","truncated_in_inherited"):
                     take=None; residuals.add("header_cooldown_needs_review")
                 fields[field]={"row_id":row,"captured":values,"publisher_state":state,"claim_id":ref["id"] if ref else None,"publisher_patch":ref["patch"] if ref else None,
                                "inherited_state":pinned,"reference_value":take,"reference_patch":ref["patch"] if state=="superseded" else None if take is None else CAPTURE_PATCH+" capture"}
                 if state=="conflict": residuals.add("publisher_conflict")
-                if pinned=="differs" and take is not None and state not in ("agrees","superseded"): residuals.add("inherited_value_differs")
+                if pinned=="differs" and take is not None and state not in SUPPORTED: residuals.add("inherited_value_differs")
             linked={f["claim_id"] for f in fields.values()}
             only={f:{"claim_id":r["id"],"patch":r["patch"],"value":r["value"]} for f,r in sorted(known.items()) if r["patch"] in RECENT and r["id"] not in linked}
             # Named sub-abilities (Hwei spells, burrowed Rek'Sai) stay separate and are listed on their parent slot.
             for sub in [e for e in refs if re.fullmatch(re.escape(eid)+r"(-[a-z]+|[qwe])",e)]:
                 only.update({sub+"#"+f:{"claim_id":r["id"],"patch":r["patch"],"value":r["value"]} for f,r in sorted(refs[sub].items()) if r["patch"] in RECENT})
-            ratio=[]
+            ratio=["owner_capture_confirmed"] if confirmed else []
             if any(re.search(r"(^|[._])(ap|ad|attack_damage|health|max_health|armor)_ratio|formula",f) for f in known): ratio.append("publisher")
             if (slug(name),slot) in formulas: ratio.append("pinned_7_3g")
             if any("ratio" in k for e in visual[shown,s["skill"]] for k in e["parameters"]): ratio.append("owner_capture_reviewed")
-            pointer=None if form else data["pointers"].get(eid)
-            if tags&set(VALUE_TAGS) and not ratio: residuals.add("scaling_ratio_community_pointer_only" if pointer else "scaling_ratio_unresolved")
+            pointer=None if form else data["pointers"]["matched"].get(eid)
+            if tags&set(VALUE_TAGS) and not ratio: residuals.add("scaling_ratio_community_pointer_only" if pointer else "scaling_percent_captured_stat_unknown" if (eid,form) in shown_percent else "scaling_ratio_unresolved")
             if slot!="P" and "cooldown.by_rank" not in fields and "repeated_label_needs_variant_review" not in residuals: residuals.add("cooldown_unresolved")
             if slot!="P" and not s["stats_refs"]: residuals.add("rank_table_not_captured")
             if slug(name)=="reksai" and slot in "QWE": residuals.add("alternate_form_incomplete")
@@ -214,7 +225,7 @@ def receipt(full):
     count=lambda values:dict(sorted(Counter(values).items()))
     metrics={"champions":len(full["champions"]),"skill_records":len(slots),"captured_rows":len(full["expected_rows"]),
              "rows_in_core_fields":sum(bool(f["row_id"]) for *_,f in fields),"rows_kept_unmapped":sum(len(s["unmapped_rows"]) for s in slots),
-             "header_only_cooldowns":sum(not f["row_id"] for *_,f in fields),"fields":count(k for _,k,_ in fields),
+             "header_only_cooldowns":sum(k=="cooldown.by_rank" and not f["row_id"] for _,k,f in fields),"fields":count(k for _,k,_ in fields),
              "publisher_states":count(f["publisher_state"] for *_,f in fields),"inherited_states":count(f["inherited_state"] for *_,f in fields),
              "recent_publisher_only_fields":sum(len(s["publisher_only"]) for s in slots),"base_stat_checks":count(x["pinned_check"] for c in full["champions"] for x in c["base_stats"]["publisher_changes"]),
              "attack_speed_missing":sorted(c["entity_id"] for c in full["champions"] if not c["base_stats"]["attack_speed_record"]),
@@ -236,9 +247,26 @@ def encode(value):
         out.append("  "+json.dumps(k)+": "+body)
     return "{\n"+",\n".join(out)+"\n}\n"
 
-def match_pointers(full,external):
-    """Name the community ability whose base damage equals the owner capture. Numbers are compared, never stored."""
-    by=defaultdict(list); matched={}; tally=Counter()
+def confirm_terms(ability,first_rank,clauses):
+    """Ratios whose percentage stands in the same captured clause as the rank-one base damage.
+
+    The number is the owner capture's own; the community entry only says which stat it belongs to.
+    """
+    terms=ability.get("scaling") or {}
+    if not terms or not set(terms)<=set(TERMS) or ability.get("scalingByRank"): return None
+    for c in clauses:
+        flat=set(); percent=set()
+        for token in c["numeric_tokens"].split("|"):
+            try: (percent if token.endswith("%") else flat).add(parse_number(token.rstrip("%")))
+            except ValueError: pass
+        if first_rank in flat and all(any(abs(p/100-v)<1e-6 for p in percent) for v in terms.values()):
+            return {"clause":c["source_ref"]+"#"+c["clause_index"],"terms":{TERMS[k]:v for k,v in sorted(terms.items())}}
+    return None
+
+def match_pointers(full,external,clauses,names):
+    """Name the community ability whose base damage equals the owner capture; keep only confirmed ratios."""
+    by=defaultdict(list); matched={}; confirmed={}; tally=Counter(); text=defaultdict(list)
+    for c in clauses: text[entity(names[c["champion"]],c["skill"])].append(c)
     for c in external:
         for a in c["abilities"]: by[slug(c["name"]),a["id"].rsplit("_",1)[-1][:1]].append(a)
     for c in full["champions"]:
@@ -246,10 +274,12 @@ def match_pointers(full,external):
             f=s["fields"].get("damage.base_by_rank")
             if not f or s["form"]: continue
             found=by[c["entity_id"].split(":")[1],s["entity_id"][-1]]
-            hits=[a["id"] for a in found if a.get("base") and same(f["captured"],a["base"])]
+            hits=[a for a in found if a.get("base") and same(f["captured"],a["base"])]
             tally["equal" if hits else "differs" if found else "no_candidate"]+=1
-            if len(hits)==1: matched[s["entity_id"]]=hits[0]
-    return {"tally":dict(sorted(tally.items())),"matched":dict(sorted(matched.items()))}
+            if len(hits)!=1: continue
+            matched[s["entity_id"]]=hits[0]["id"]; proof=confirm_terms(hits[0],f["captured"][0],text[s["entity_id"],None])
+            if proof: confirmed[s["entity_id"]]=proof
+    return {"tally":dict(sorted(tally.items())),"matched":dict(sorted(matched.items())),"confirmed":dict(sorted(confirmed.items()))}
 
 def refresh(write=False,ledger=None):
     data=inputs() if ledger is None else dict(inputs(),ledger=ledger)

@@ -994,9 +994,9 @@
     "active_batch": "RC-004/008 independent Map Elements depth and material cross-domain review",
     "client_observations": "all_external_empirical_work_deferred_for_internal_development_by_owner_2026_12_10",
     "planning_only": false,
-    "status": "map_elements_item_spell_component_target_qa_candidate",
+    "status": "champion_individual_values_accepted_equipment_phase_next",
     "evidence": "knowledge/item_single_static_closure.json + tools/item_gap_counter.py + tests/test_item_gap_counter.py",
-    "next": "Verify exact candidate CI; reconcile direct and indirect actor dependencies, field/model coverage and multi-component exception QA.",
+    "next": "Verify exact candidate CI; then start champion with item, rune and spell for the 143 champions after Master Yi, grouped by shared mechanism.",
     "tested_commit": "82138b04dc410fc94cae49bed3deedb07b09deae",
     "core_ci": 48725422164,
     "acceleration": {
@@ -24551,12 +24551,31 @@
         "publisher_conflict": 1,
         "rank_table_not_captured": 6,
         "repeated_label_needs_variant_review": 15,
-        "scaling_ratio_community_pointer_only": 214,
-        "scaling_ratio_unresolved": 246
+        "scaling_percent_captured_stat_unknown": 219,
+        "scaling_ratio_community_pointer_only": 30,
+        "scaling_ratio_unresolved": 27
       },
-      "next": "Read the unresolved scaling ratios from owner descriptions or publisher pages; then champion with item, rune and spell for the 143 champions after Master Yi.",
+      "next": "Name the stat behind the captured percentages that still lack one; then champion with item, rune and spell for the 143 champions after Master Yi.",
       "canonical_admissions": 0,
       "gameplay_verified": false
+    },
+    "core_documentary_status": {
+      "date": "2026-12-24",
+      "command": "python -m tools.core_acceptance",
+      "whole_core": "partial",
+      "phases": {
+        "items_runes_spells": "accepted",
+        "map_elements": "accepted_for_element_facts",
+        "champions_individual": "accepted_for_captured_values",
+        "master_yi_with_items_runes_spells": "accepted",
+        "patch_history": "current_to_7.3i",
+        "other_champions_with_items_runes_spells": "not_started",
+        "champion_with_champion": "deferred_by_owner"
+      },
+      "map_decision": "Element facts are accepted: every capture and field is routed and conflicts stay open. The 630 element pairs without a named context are unreviewed combinations, not findings, and do not hold back the next phase.",
+      "next": "other_champions_with_items_runes_spells",
+      "gameplay_verified": false,
+      "release": "BLOCKED"
     },
     "map_elements_phase": {
       "date": "2026-12-12",

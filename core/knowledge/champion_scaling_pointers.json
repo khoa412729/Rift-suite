@@ -5,7 +5,7 @@
  "repository": "wildrift-data-engine",
  "commit": "f8d61c2d9e06ea46fd1fa4cac5212716d21638d4",
  "path": "app/public/data/champions.json",
- "rule": "A locator is recorded only when exactly one ability there has the same base damage at every rank as the owner capture. Scaling numbers are not copied, no licence was found in that repository, and a locator does not confirm its ratio.",
+ "rule": "matched: exactly one ability there has the same base damage at every rank as the owner capture; this alone does not confirm a ratio and no number is copied. confirmed: every ratio of that ability also stands as a percentage in one captured clause next to the rank-one base damage; the number is the owner capture's own and the community entry only names its stat. No licence was found in that repository.",
  "compared": {
   "differs": 27,
   "equal": 336,
@@ -348,5 +348,1760 @@
   "ability:zyra-e": "zyra_e",
   "ability:zyra-q": "zyra_q",
   "ability:zyra-r": "zyra_r"
+ },
+ "confirmed": {
+  "ability:aatrox-w": {
+   "clause": "SRC-0008#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.4
+   }
+  },
+  "ability:ahri-e": {
+   "clause": "SRC-0010#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:ahri-q": {
+   "clause": "SRC-0013#1",
+   "terms": {
+    "damage.ap_ratio": 0.45
+   }
+  },
+  "ability:ahri-r": {
+   "clause": "SRC-0015#1",
+   "terms": {
+    "damage.ap_ratio": 0.35
+   }
+  },
+  "ability:ahri-w": {
+   "clause": "SRC-0017#1",
+   "terms": {
+    "damage.ap_ratio": 0.35
+   }
+  },
+  "ability:akali-e": {
+   "clause": "SRC-0019#1",
+   "terms": {
+    "damage.ap_ratio": 0.3,
+    "damage.attack_damage_ratio": 0.25
+   }
+  },
+  "ability:akali-q": {
+   "clause": "SRC-0022#1",
+   "terms": {
+    "damage.ap_ratio": 0.6,
+    "damage.attack_damage_ratio": 0.65
+   }
+  },
+  "ability:akali-r": {
+   "clause": "SRC-0024#1",
+   "terms": {
+    "damage.ap_ratio": 0.3,
+    "damage.bonus_ad_ratio": 0.5
+   }
+  },
+  "ability:akshan-e": {
+   "clause": "SRC-0028#2",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.15
+   }
+  },
+  "ability:akshan-q": {
+   "clause": "SRC-0031#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.7
+   }
+  },
+  "ability:alistar-q": {
+   "clause": "SRC-0040#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:alistar-w": {
+   "clause": "SRC-0044#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:amumu-e": {
+   "clause": "SRC-0055#2",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:amumu-q": {
+   "clause": "SRC-0058#2",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:amumu-r": {
+   "clause": "SRC-0060#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:annie-q": {
+   "clause": "SRC-0067#1",
+   "terms": {
+    "damage.ap_ratio": 0.85
+   }
+  },
+  "ability:annie-r": {
+   "clause": "SRC-0069#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:annie-w": {
+   "clause": "SRC-0071#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:ashe-r": {
+   "clause": "SRC-0078#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:ashe-w": {
+   "clause": "SRC-0080#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:aurelion-sol-e": {
+   "clause": "SRC-0082#1",
+   "terms": {
+    "damage.ap_ratio": 0.15
+   }
+  },
+  "ability:aurora-e": {
+   "clause": "SRC-0091#1",
+   "terms": {
+    "damage.ap_ratio": 0.65
+   }
+  },
+  "ability:aurora-q": {
+   "clause": "SRC-0094#1",
+   "terms": {
+    "damage.ap_ratio": 0.33
+   }
+  },
+  "ability:aurora-r": {
+   "clause": "SRC-0096#2",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:bard-q": {
+   "clause": "SRC-0103#1",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:blitzcrank-q": {
+   "clause": "SRC-0112#1",
+   "terms": {
+    "damage.ap_ratio": 1.0
+   }
+  },
+  "ability:brand-q": {
+   "clause": "SRC-0121#1",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:brand-r": {
+   "clause": "SRC-0123#1",
+   "terms": {
+    "damage.ap_ratio": 0.3
+   }
+  },
+  "ability:brand-w": {
+   "clause": "SRC-0125#1",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:braum-q": {
+   "clause": "SRC-0130#1",
+   "terms": {
+    "damage.ap_ratio": 0.03
+   }
+  },
+  "ability:braum-r": {
+   "clause": "SRC-0132#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:caitlyn-e": {
+   "clause": "SRC-0136#2",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:caitlyn-r": {
+   "clause": "SRC-0141#2",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:caitlyn-w": {
+   "clause": "SRC-0143#2",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.3
+   }
+  },
+  "ability:camille-e": {
+   "clause": "SRC-0145#3",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.75
+   }
+  },
+  "ability:cho-gath-q": {
+   "clause": "SRC-0157#1",
+   "terms": {
+    "damage.ap_ratio": 1.0
+   }
+  },
+  "ability:cho-gath-w": {
+   "clause": "SRC-0161#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:corki-q": {
+   "clause": "SRC-0166#1",
+   "terms": {
+    "damage.ap_ratio": 1.0,
+    "damage.bonus_ad_ratio": 1.1
+   }
+  },
+  "ability:corki-r": {
+   "clause": "SRC-0168#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.65
+   }
+  },
+  "ability:darius-r": {
+   "clause": "SRC-0177#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.75
+   }
+  },
+  "ability:diana-e": {
+   "clause": "SRC-0181#1",
+   "terms": {
+    "damage.ap_ratio": 0.3
+   }
+  },
+  "ability:diana-q": {
+   "clause": "SRC-0184#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:diana-w": {
+   "clause": "SRC-0188#1",
+   "terms": {
+    "damage.ap_ratio": 0.2
+   }
+  },
+  "ability:draven-e": {
+   "clause": "SRC-0199#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.5
+   }
+  },
+  "ability:draven-r": {
+   "clause": "SRC-0204#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.5
+   }
+  },
+  "ability:ekko-e": {
+   "clause": "SRC-0208#2",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:ekko-r": {
+   "clause": "SRC-0213#2",
+   "terms": {
+    "damage.ap_ratio": 1.5
+   }
+  },
+  "ability:evelynn-q": {
+   "clause": "SRC-0220#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:evelynn-r": {
+   "clause": "SRC-0222#2",
+   "terms": {
+    "damage.ap_ratio": 0.75
+   }
+  },
+  "ability:ezreal-e": {
+   "clause": "SRC-0231#1",
+   "terms": {
+    "damage.ap_ratio": 0.75,
+    "damage.bonus_ad_ratio": 0.5
+   }
+  },
+  "ability:ezreal-q": {
+   "clause": "SRC-0227#1",
+   "terms": {
+    "damage.ap_ratio": 0.3,
+    "damage.attack_damage_ratio": 1.35
+   }
+  },
+  "ability:ezreal-r": {
+   "clause": "SRC-0233#1",
+   "terms": {
+    "damage.ap_ratio": 1.0,
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:fiddlesticks-e": {
+   "clause": "SRC-0235#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:fiddlesticks-r": {
+   "clause": "SRC-0240#1",
+   "terms": {
+    "damage.ap_ratio": 0.1
+   }
+  },
+  "ability:fiddlesticks-w": {
+   "clause": "SRC-0242#1",
+   "terms": {
+    "damage.ap_ratio": 0.3
+   }
+  },
+  "ability:fiora-w": {
+   "clause": "SRC-0251#1",
+   "terms": {
+    "damage.ap_ratio": 1.0
+   }
+  },
+  "ability:fizz-e": {
+   "clause": "SRC-0253#2",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:fizz-q": {
+   "clause": "SRC-0256#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:galio-e": {
+   "clause": "SRC-0262#1",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:galio-q": {
+   "clause": "SRC-0265#1",
+   "terms": {
+    "damage.ap_ratio": 0.75
+   }
+  },
+  "ability:galio-r": {
+   "clause": "SRC-0267#2",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:galio-w": {
+   "clause": "SRC-0269#4",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:garen-q": {
+   "clause": "SRC-0274#2",
+   "terms": {
+    "damage.attack_damage_ratio": 0.4
+   }
+  },
+  "ability:gnar-r": {
+   "clause": "SRC-0285#2",
+   "terms": {
+    "damage.ap_ratio": 1.0,
+    "damage.bonus_ad_ratio": 0.5
+   }
+  },
+  "ability:gragas-e": {
+   "clause": "SRC-0289#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:gragas-q": {
+   "clause": "SRC-0292#2",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:gragas-r": {
+   "clause": "SRC-0294#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:gragas-w": {
+   "clause": "SRC-0296#2",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:graves-r": {
+   "clause": "SRC-0303#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.5
+   }
+  },
+  "ability:graves-w": {
+   "clause": "SRC-0305#3",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:hecarim-e": {
+   "clause": "SRC-0316#2",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.3
+   }
+  },
+  "ability:hecarim-q": {
+   "clause": "SRC-0319#2",
+   "terms": {
+    "damage.attack_damage_ratio": 1.1
+   }
+  },
+  "ability:hecarim-r": {
+   "clause": "SRC-0321#1",
+   "terms": {
+    "damage.ap_ratio": 1.0
+   }
+  },
+  "ability:hecarim-w": {
+   "clause": "SRC-0323#1",
+   "terms": {
+    "damage.ap_ratio": 0.2
+   }
+  },
+  "ability:heimerdinger-e": {
+   "clause": "SRC-0325#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:heimerdinger-q": {
+   "clause": "SRC-0328#2",
+   "terms": {
+    "damage.ap_ratio": 0.25
+   }
+  },
+  "ability:heimerdinger-w": {
+   "clause": "SRC-0332#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:irelia-e": {
+   "clause": "SRC-0343#3",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:irelia-q": {
+   "clause": "SRC-0346#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.8
+   }
+  },
+  "ability:irelia-r": {
+   "clause": "SRC-0348#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:irelia-w": {
+   "clause": "SRC-0350#2",
+   "terms": {
+    "damage.ap_ratio": 0.4,
+    "damage.attack_damage_ratio": 0.5
+   }
+  },
+  "ability:janna-q": {
+   "clause": "SRC-0355#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:janna-w": {
+   "clause": "SRC-0359#2",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:jarvan-iv-e": {
+   "clause": "SRC-0366#2",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:jarvan-iv-q": {
+   "clause": "SRC-0362#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.3
+   }
+  },
+  "ability:jarvan-iv-r": {
+   "clause": "SRC-0368#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.7
+   }
+  },
+  "ability:jax-q": {
+   "clause": "SRC-0373#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:jax-w": {
+   "clause": "SRC-0377#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:jhin-r": {
+   "clause": "SRC-0399#2",
+   "terms": {
+    "damage.attack_damage_ratio": 0.25
+   }
+  },
+  "ability:jhin-w": {
+   "clause": "SRC-0401#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.4
+   }
+  },
+  "ability:jinx-w": {
+   "clause": "SRC-0410#1",
+   "terms": {
+    "damage.attack_damage_ratio": 1.6
+   }
+  },
+  "ability:kai-sa-q": {
+   "clause": "SRC-0424#1",
+   "terms": {
+    "damage.ap_ratio": 0.3,
+    "damage.bonus_ad_ratio": 0.5
+   }
+  },
+  "ability:kai-sa-w": {
+   "clause": "SRC-0428#1",
+   "terms": {
+    "damage.ap_ratio": 0.5,
+    "damage.attack_damage_ratio": 1.3
+   }
+  },
+  "ability:kalista-q": {
+   "clause": "SRC-0433#1",
+   "terms": {
+    "damage.attack_damage_ratio": 1.1
+   }
+  },
+  "ability:karma-q": {
+   "clause": "SRC-0440#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:karma-r": {
+   "clause": "SRC-0446#3",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:karma-w": {
+   "clause": "SRC-0442#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:kassadin-q": {
+   "clause": "SRC-0451#1",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:kassadin-r": {
+   "clause": "SRC-0453#1",
+   "terms": {
+    "damage.ap_ratio": 0.3
+   }
+  },
+  "ability:kassadin-w": {
+   "clause": "SRC-0455#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:katarina-e": {
+   "clause": "SRC-0457#1",
+   "terms": {
+    "damage.ap_ratio": 0.3,
+    "damage.attack_damage_ratio": 0.5
+   }
+  },
+  "ability:katarina-q": {
+   "clause": "SRC-0460#1",
+   "terms": {
+    "damage.ap_ratio": 0.3
+   }
+  },
+  "ability:katarina-r": {
+   "clause": "SRC-0462#2",
+   "terms": {
+    "damage.ap_ratio": 2.9,
+    "damage.bonus_ad_ratio": 2.6
+   }
+  },
+  "ability:kayle-q": {
+   "clause": "SRC-0469#1",
+   "terms": {
+    "damage.ap_ratio": 0.5,
+    "damage.bonus_ad_ratio": 0.6
+   }
+  },
+  "ability:kayle-r": {
+   "clause": "SRC-0471#1",
+   "terms": {
+    "damage.ap_ratio": 0.6,
+    "damage.bonus_ad_ratio": 0.85
+   }
+  },
+  "ability:kennen-e": {
+   "clause": "SRC-0484#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:kennen-q": {
+   "clause": "SRC-0487#1",
+   "terms": {
+    "damage.ap_ratio": 0.75
+   }
+  },
+  "ability:kennen-r": {
+   "clause": "SRC-0489#1",
+   "terms": {
+    "damage.ap_ratio": 0.13
+   }
+  },
+  "ability:kha-zix-e": {
+   "clause": "SRC-0493#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.2
+   }
+  },
+  "ability:kha-zix-q": {
+   "clause": "SRC-0496#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.3
+   }
+  },
+  "ability:kha-zix-w": {
+   "clause": "SRC-0500#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:kindred-q": {
+   "clause": "SRC-0505#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.7
+   }
+  },
+  "ability:lee-sin-e": {
+   "clause": "SRC-0520#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.9
+   }
+  },
+  "ability:lee-sin-q": {
+   "clause": "SRC-0523#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.9
+   }
+  },
+  "ability:lee-sin-r": {
+   "clause": "SRC-0525#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.9
+   }
+  },
+  "ability:lee-sin-w": {
+   "clause": "SRC-0527#5",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:leona-e": {
+   "clause": "SRC-0529#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:leona-q": {
+   "clause": "SRC-0532#1",
+   "terms": {
+    "damage.ap_ratio": 0.3
+   }
+  },
+  "ability:leona-r": {
+   "clause": "SRC-0534#1",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:leona-w": {
+   "clause": "SRC-0536#2",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:lillia-e": {
+   "clause": "SRC-0538#1",
+   "terms": {
+    "damage.ap_ratio": 0.45
+   }
+  },
+  "ability:lillia-q": {
+   "clause": "SRC-0541#2",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:lillia-w": {
+   "clause": "SRC-0545#1",
+   "terms": {
+    "damage.ap_ratio": 0.35
+   }
+  },
+  "ability:lissandra-e": {
+   "clause": "SRC-0547#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:lissandra-q": {
+   "clause": "SRC-0550#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:lissandra-r": {
+   "clause": "SRC-0552#2",
+   "terms": {
+    "damage.ap_ratio": 0.75
+   }
+  },
+  "ability:lissandra-w": {
+   "clause": "SRC-0554#1",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:lucian-r": {
+   "clause": "SRC-0561#2",
+   "terms": {
+    "damage.ap_ratio": 0.15,
+    "damage.attack_damage_ratio": 0.25
+   }
+  },
+  "ability:lucian-w": {
+   "clause": "SRC-0563#1",
+   "terms": {
+    "damage.ap_ratio": 0.9
+   }
+  },
+  "ability:lulu-e": {
+   "clause": "SRC-0565#3",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:lulu-q": {
+   "clause": "SRC-0568#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:lux-e": {
+   "clause": "SRC-0574#2",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:lux-q": {
+   "clause": "SRC-0577#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:lux-r": {
+   "clause": "SRC-0579#1",
+   "terms": {
+    "damage.ap_ratio": 0.75
+   }
+  },
+  "ability:malphite-q": {
+   "clause": "SRC-0584#1",
+   "terms": {
+    "damage.ap_ratio": 0.45
+   }
+  },
+  "ability:malphite-r": {
+   "clause": "SRC-0590#1",
+   "terms": {
+    "damage.ap_ratio": 0.9
+   }
+  },
+  "ability:maokai-e": {
+   "clause": "SRC-0592#2",
+   "terms": {
+    "damage.ap_ratio": 0.25
+   }
+  },
+  "ability:maokai-r": {
+   "clause": "SRC-0597#1",
+   "terms": {
+    "damage.ap_ratio": 0.65
+   }
+  },
+  "ability:maokai-w": {
+   "clause": "SRC-0599#2",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:master-yi-q": {
+   "clause": "SRC-0602#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.6
+   }
+  },
+  "ability:mel-e": {
+   "clause": "SRC-0610#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:milio-q": {
+   "clause": "SRC-0622#2",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:miss-fortune-q": {
+   "clause": "SRC-0631#1",
+   "terms": {
+    "damage.ap_ratio": 0.35,
+    "damage.attack_damage_ratio": 1.1
+   }
+  },
+  "ability:miss-fortune-r": {
+   "clause": "SRC-0633#1",
+   "terms": {
+    "damage.ap_ratio": 0.2,
+    "damage.attack_damage_ratio": 0.6
+   }
+  },
+  "ability:mordekaiser-e": {
+   "clause": "SRC-0637#1",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:morgana-q": {
+   "clause": "SRC-0649#1",
+   "terms": {
+    "damage.ap_ratio": 0.9
+   }
+  },
+  "ability:morgana-w": {
+   "clause": "SRC-0653#1",
+   "terms": {
+    "damage.ap_ratio": 0.07
+   }
+  },
+  "ability:nami-q": {
+   "clause": "SRC-0658#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:nami-r": {
+   "clause": "SRC-0660#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:nami-w": {
+   "clause": "SRC-0662#2",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:nasus-e": {
+   "clause": "SRC-0664#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:nautilus-e": {
+   "clause": "SRC-0673#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:nautilus-q": {
+   "clause": "SRC-0676#1",
+   "terms": {
+    "damage.ap_ratio": 0.75
+   }
+  },
+  "ability:nautilus-w": {
+   "clause": "SRC-0680#2",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:nilah-e": {
+   "clause": "SRC-0702#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.2
+   }
+  },
+  "ability:nocturne-e": {
+   "clause": "SRC-0711#2",
+   "terms": {
+    "damage.ap_ratio": 1.0
+   }
+  },
+  "ability:nocturne-q": {
+   "clause": "SRC-0714#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.85
+   }
+  },
+  "ability:nocturne-r": {
+   "clause": "SRC-0716#3",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.1
+   }
+  },
+  "ability:norra-e": {
+   "clause": "SRC-0720#3",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:norra-q": {
+   "clause": "SRC-0723#5",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:norra-r": {
+   "clause": "SRC-0725#4",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:norra-w": {
+   "clause": "SRC-0727#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:nunu-willump-e": {
+   "clause": "SRC-0729#1",
+   "terms": {
+    "damage.ap_ratio": 0.05
+   }
+  },
+  "ability:nunu-willump-q": {
+   "clause": "SRC-0732#1",
+   "terms": {
+    "damage.ap_ratio": 0.65
+   }
+  },
+  "ability:olaf-e": {
+   "clause": "SRC-0738#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.55
+   }
+  },
+  "ability:olaf-q": {
+   "clause": "SRC-0741#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.05
+   }
+  },
+  "ability:orianna-e": {
+   "clause": "SRC-0747#2",
+   "terms": {
+    "damage.ap_ratio": 0.3
+   }
+  },
+  "ability:orianna-q": {
+   "clause": "SRC-0750#1",
+   "terms": {
+    "damage.ap_ratio": 0.45
+   }
+  },
+  "ability:orianna-r": {
+   "clause": "SRC-0752#1",
+   "terms": {
+    "damage.ap_ratio": 0.85
+   }
+  },
+  "ability:orianna-w": {
+   "clause": "SRC-0754#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:ornn-q": {
+   "clause": "SRC-0759#1",
+   "terms": {
+    "damage.attack_damage_ratio": 1.1
+   }
+  },
+  "ability:pantheon-q": {
+   "clause": "SRC-0768#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.2
+   }
+  },
+  "ability:pantheon-r": {
+   "clause": "SRC-0770#3",
+   "terms": {
+    "damage.ap_ratio": 1.0
+   }
+  },
+  "ability:poppy-w": {
+   "clause": "SRC-0781#5",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:pyke-e": {
+   "clause": "SRC-0783#2",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:pyke-q": {
+   "clause": "SRC-0786#2",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.6
+   }
+  },
+  "ability:rakan-q": {
+   "clause": "SRC-0795#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:rakan-r": {
+   "clause": "SRC-0797#2",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:rakan-w": {
+   "clause": "SRC-0799#2",
+   "terms": {
+    "damage.ap_ratio": 0.45
+   }
+  },
+  "ability:rammus-q": {
+   "clause": "SRC-0804#2",
+   "terms": {
+    "damage.ap_ratio": 1.0
+   }
+  },
+  "ability:rammus-r": {
+   "clause": "SRC-0806#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:rell-q": {
+   "clause": "SRC-0822#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:rell-r": {
+   "clause": "SRC-0824#2",
+   "terms": {
+    "damage.ap_ratio": 1.0
+   }
+  },
+  "ability:rell-w": {
+   "clause": "SRC-0826#2",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:renekton-q": {
+   "clause": "SRC-0831#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:rengar-e": {
+   "clause": "SRC-0837#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.7
+   }
+  },
+  "ability:rengar-w": {
+   "clause": "SRC-0844#1",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:riven-w": {
+   "clause": "SRC-0853#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:rumble-r": {
+   "clause": "SRC-0860#1",
+   "terms": {
+    "damage.ap_ratio": 2.2
+   }
+  },
+  "ability:ryze-e": {
+   "clause": "SRC-0864#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:ryze-q": {
+   "clause": "SRC-0867#2",
+   "terms": {
+    "damage.ap_ratio": 0.45
+   }
+  },
+  "ability:ryze-w": {
+   "clause": "SRC-0871#1",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:samira-e": {
+   "clause": "SRC-0873#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.2
+   }
+  },
+  "ability:samira-q": {
+   "clause": "SRC-0876#1",
+   "terms": {
+    "damage.attack_damage_ratio": 1.15
+   }
+  },
+  "ability:samira-r": {
+   "clause": "SRC-0878#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.45
+   }
+  },
+  "ability:samira-w": {
+   "clause": "SRC-0880#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.5
+   }
+  },
+  "ability:senna-q": {
+   "clause": "SRC-0885#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.6
+   }
+  },
+  "ability:senna-r": {
+   "clause": "SRC-0887#1",
+   "terms": {
+    "damage.ap_ratio": 0.7,
+    "damage.bonus_ad_ratio": 1.2
+   }
+  },
+  "ability:senna-w": {
+   "clause": "SRC-0889#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.7
+   }
+  },
+  "ability:seraphine-e": {
+   "clause": "SRC-0891#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:seraphine-q": {
+   "clause": "SRC-0894#1",
+   "terms": {
+    "damage.ap_ratio": 0.45
+   }
+  },
+  "ability:seraphine-r": {
+   "clause": "SRC-0896#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:sett-e": {
+   "clause": "SRC-0900#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.6
+   }
+  },
+  "ability:shyvana-e": {
+   "clause": "SRC-0918#1",
+   "terms": {
+    "damage.ap_ratio": 0.8,
+    "damage.attack_damage_ratio": 0.5
+   }
+  },
+  "ability:shyvana-r": {
+   "clause": "SRC-0923#5",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:shyvana-w": {
+   "clause": "SRC-0925#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.3
+   }
+  },
+  "ability:singed-q": {
+   "clause": "SRC-0930#1",
+   "terms": {
+    "damage.ap_ratio": 0.3
+   }
+  },
+  "ability:singed-w": {
+   "clause": "SRC-0934#2",
+   "terms": {
+    "damage.ap_ratio": 0.25
+   }
+  },
+  "ability:sion-e": {
+   "clause": "SRC-0936#1",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:sivir-q": {
+   "clause": "SRC-0948#1",
+   "terms": {
+    "damage.ap_ratio": 0.6,
+    "damage.bonus_ad_ratio": 0.7
+   }
+  },
+  "ability:skarner-q": {
+   "clause": "SRC-0957#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:skarner-r": {
+   "clause": "SRC-0959#1",
+   "terms": {
+    "damage.ap_ratio": 1.0
+   }
+  },
+  "ability:skarner-w": {
+   "clause": "SRC-0961#1",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:smolder-q": {
+   "clause": "SRC-0966#1",
+   "terms": {
+    "damage.ap_ratio": 0.3,
+    "damage.bonus_ad_ratio": 1.1
+   }
+  },
+  "ability:sona-q": {
+   "clause": "SRC-0975#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:sona-r": {
+   "clause": "SRC-0977#3",
+   "terms": {
+    "damage.ap_ratio": 0.15
+   }
+  },
+  "ability:soraka-e": {
+   "clause": "SRC-0981#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:soraka-q": {
+   "clause": "SRC-0984#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:swain-r": {
+   "clause": "SRC-0995#1",
+   "terms": {
+    "damage.ap_ratio": 0.06
+   }
+  },
+  "ability:swain-w": {
+   "clause": "SRC-0997#1",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:sylas-e": {
+   "clause": "SRC-0999#2",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:sylas-w": {
+   "clause": "SRC-1006#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:syndra-e": {
+   "clause": "SRC-1008#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:syndra-q": {
+   "clause": "SRC-1011#1",
+   "terms": {
+    "damage.ap_ratio": 0.65
+   }
+  },
+  "ability:syndra-r": {
+   "clause": "SRC-1013#2",
+   "terms": {
+    "damage.ap_ratio": 0.15
+   }
+  },
+  "ability:syndra-w": {
+   "clause": "SRC-1015#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:taliyah-e": {
+   "clause": "SRC-1017#1",
+   "terms": {
+    "damage.ap_ratio": 0.55
+   }
+  },
+  "ability:talon-r": {
+   "clause": "SRC-1031#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.1
+   }
+  },
+  "ability:teemo-q": {
+   "clause": "SRC-1038#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:teemo-r": {
+   "clause": "SRC-1040#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:thresh-e": {
+   "clause": "SRC-1044#3",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:thresh-r": {
+   "clause": "SRC-1049#1",
+   "terms": {
+    "damage.ap_ratio": 1.0
+   }
+  },
+  "ability:tristana-r": {
+   "clause": "SRC-1058#1",
+   "terms": {
+    "damage.ap_ratio": 1.0,
+    "damage.bonus_ad_ratio": 0.7
+   }
+  },
+  "ability:tristana-w": {
+   "clause": "SRC-1060#1",
+   "terms": {
+    "damage.ap_ratio": 0.5,
+    "damage.bonus_ad_ratio": 0.8
+   }
+  },
+  "ability:tryndamere-e": {
+   "clause": "SRC-1062#1",
+   "terms": {
+    "damage.ap_ratio": 0.8,
+    "damage.bonus_ad_ratio": 1.1
+   }
+  },
+  "ability:twisted-fate-q": {
+   "clause": "SRC-1074#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:urgot-e": {
+   "clause": "SRC-1089#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:urgot-q": {
+   "clause": "SRC-1092#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.7
+   }
+  },
+  "ability:urgot-r": {
+   "clause": "SRC-1094#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.7
+   }
+  },
+  "ability:varus-e": {
+   "clause": "SRC-1098#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.9
+   }
+  },
+  "ability:varus-r": {
+   "clause": "SRC-1103#1",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:varus-w": {
+   "clause": "SRC-1105#1",
+   "terms": {
+    "damage.ap_ratio": 0.35
+   }
+  },
+  "ability:vayne-e": {
+   "clause": "SRC-1107#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.55
+   }
+  },
+  "ability:veigar-r": {
+   "clause": "SRC-1121#1",
+   "terms": {
+    "damage.ap_ratio": 0.75
+   }
+  },
+  "ability:veigar-w": {
+   "clause": "SRC-1123#1",
+   "terms": {
+    "damage.ap_ratio": 0.95
+   }
+  },
+  "ability:vel-koz-e": {
+   "clause": "SRC-1125#1",
+   "terms": {
+    "damage.ap_ratio": 0.3
+   }
+  },
+  "ability:vel-koz-q": {
+   "clause": "SRC-1128#1",
+   "terms": {
+    "damage.ap_ratio": 0.75
+   }
+  },
+  "ability:vel-koz-r": {
+   "clause": "SRC-1130#2",
+   "terms": {
+    "damage.ap_ratio": 1.25
+   }
+  },
+  "ability:vel-koz-w": {
+   "clause": "SRC-1132#1",
+   "terms": {
+    "damage.ap_ratio": 0.2
+   }
+  },
+  "ability:vex-q": {
+   "clause": "SRC-1137#1",
+   "terms": {
+    "damage.ap_ratio": 0.65
+   }
+  },
+  "ability:vex-w": {
+   "clause": "SRC-1141#1",
+   "terms": {
+    "damage.ap_ratio": 0.3
+   }
+  },
+  "ability:vi-e": {
+   "clause": "SRC-1143#1",
+   "terms": {
+    "damage.ap_ratio": 0.7,
+    "damage.attack_damage_ratio": 0.15
+   }
+  },
+  "ability:vi-r": {
+   "clause": "SRC-1148#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.4
+   }
+  },
+  "ability:viego-w": {
+   "clause": "SRC-1159#1",
+   "terms": {
+    "damage.ap_ratio": 0.9
+   }
+  },
+  "ability:viktor-r": {
+   "clause": "SRC-1166#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:vladimir-q": {
+   "clause": "SRC-1173#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:vladimir-r": {
+   "clause": "SRC-1175#1",
+   "terms": {
+    "damage.ap_ratio": 0.7
+   }
+  },
+  "ability:volibear-q": {
+   "clause": "SRC-1182#2",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:volibear-r": {
+   "clause": "SRC-1184#2",
+   "terms": {
+    "damage.ap_ratio": 1.0,
+    "damage.bonus_ad_ratio": 2.1
+   }
+  },
+  "ability:warwick-r": {
+   "clause": "SRC-1193#4",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.67
+   }
+  },
+  "ability:wukong-e": {
+   "clause": "SRC-0682#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.8
+   }
+  },
+  "ability:xayah-e": {
+   "clause": "SRC-1197#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.5
+   }
+  },
+  "ability:xayah-q": {
+   "clause": "SRC-1200#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.5
+   }
+  },
+  "ability:xayah-r": {
+   "clause": "SRC-1202#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.0
+   }
+  },
+  "ability:xin-zhao-e": {
+   "clause": "SRC-1206#1",
+   "terms": {
+    "damage.ap_ratio": 0.8
+   }
+  },
+  "ability:yasuo-e": {
+   "clause": "SRC-1215#1",
+   "terms": {
+    "damage.ap_ratio": 0.6,
+    "damage.bonus_ad_ratio": 0.2
+   }
+  },
+  "ability:yasuo-q": {
+   "clause": "SRC-1218#1",
+   "terms": {
+    "damage.attack_damage_ratio": 1.05
+   }
+  },
+  "ability:yasuo-r": {
+   "clause": "SRC-1220#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.5
+   }
+  },
+  "ability:yone-q": {
+   "clause": "SRC-1227#1",
+   "terms": {
+    "damage.attack_damage_ratio": 1.0
+   }
+  },
+  "ability:yone-r": {
+   "clause": "SRC-1229#1",
+   "terms": {
+    "damage.attack_damage_ratio": 0.6
+   }
+  },
+  "ability:yuumi-q": {
+   "clause": "SRC-1243#2",
+   "terms": {
+    "damage.ap_ratio": 0.2
+   }
+  },
+  "ability:yuumi-r": {
+   "clause": "SRC-1249#3",
+   "terms": {
+    "damage.ap_ratio": 0.15
+   }
+  },
+  "ability:zed-e": {
+   "clause": "SRC-1251#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 0.7
+   }
+  },
+  "ability:zed-q": {
+   "clause": "SRC-1254#1",
+   "terms": {
+    "damage.bonus_ad_ratio": 1.1
+   }
+  },
+  "ability:zeri-e": {
+   "clause": "SRC-1260#1",
+   "terms": {
+    "damage.ap_ratio": 0.2,
+    "damage.bonus_ad_ratio": 0.1
+   }
+  },
+  "ability:zeri-r": {
+   "clause": "SRC-1265#1",
+   "terms": {
+    "damage.ap_ratio": 1.0,
+    "damage.bonus_ad_ratio": 0.6
+   }
+  },
+  "ability:zeri-w": {
+   "clause": "SRC-1267#1",
+   "terms": {
+    "damage.ap_ratio": 0.5,
+    "damage.attack_damage_ratio": 1.0
+   }
+  },
+  "ability:ziggs-e": {
+   "clause": "SRC-1269#1",
+   "terms": {
+    "damage.ap_ratio": 0.35
+   }
+  },
+  "ability:ziggs-q": {
+   "clause": "SRC-1272#1",
+   "terms": {
+    "damage.ap_ratio": 0.65
+   }
+  },
+  "ability:ziggs-r": {
+   "clause": "SRC-1274#2",
+   "terms": {
+    "damage.ap_ratio": 0.85
+   }
+  },
+  "ability:ziggs-w": {
+   "clause": "SRC-1276#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:zilean-q": {
+   "clause": "SRC-1281#3",
+   "terms": {
+    "damage.ap_ratio": 0.75
+   }
+  },
+  "ability:zoe-e": {
+   "clause": "SRC-1287#4",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  },
+  "ability:zoe-w": {
+   "clause": "SRC-1294#5",
+   "terms": {
+    "damage.ap_ratio": 0.15
+   }
+  },
+  "ability:zyra-e": {
+   "clause": "SRC-1296#1",
+   "terms": {
+    "damage.ap_ratio": 0.4
+   }
+  },
+  "ability:zyra-q": {
+   "clause": "SRC-1299#1",
+   "terms": {
+    "damage.ap_ratio": 0.6
+   }
+  },
+  "ability:zyra-r": {
+   "clause": "SRC-1301#1",
+   "terms": {
+    "damage.ap_ratio": 0.5
+   }
+  }
  }
 }

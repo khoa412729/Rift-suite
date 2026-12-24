@@ -82,3 +82,6 @@ Reviewed numeric residual formula follow-up at exact backlog blob `91cbfd8585498
 Reviewed 7.3h/7.3i publisher batch, champion individual review and merged research backlog: earlier ledger rows and reported changes are an unchanged prefix and no Master Yi row was added. Exact blobs: ledger `e34df41e11abd7966addc719b0854d890e108799`, demand `5537a5324e7e0f5dd32f6cd8920b2ce7198c4f57`, backlog `5b0bcd118da80b7f02dec6ba9cf1dc1cae77b82d`, reported_changes `275458e47c5af80d97072b0d9159a15246478d87`. Documentary compatibility hash only; no model coefficient, protected pin or runtime change.
 
 Runtime documentary candidate backlog blob `476ecadcefd2094afa0c2b25cc1ae676e35a48fd`; compatibility hash only, no coefficient/pin/runtime change. Review exact candidate QA receipt separately.
+
+
+Reviewed Core phase status and champion ratio follow-up: two backlog sections changed, map evidence and every value read by Yi Lab unchanged. Exact blobs: backlog `1372226fc76baf41487f910682fbc6dac85349de`. Documentary compatibility hash only; no model coefficient, protected pin or runtime change.

@@ -2,17 +2,36 @@
 
 Repo công khai theo quyết định của chủ dự án. Làm Core trước; Strategist và Laboratory đứng yên cho tới khi Core được nghiệm thu. Các mục cũ bên dưới giữ nguyên để tra lịch sử.
 
-**Phần tra cứu riêng từng tướng: đã rà đủ 144 tướng theo tài liệu.** Chạy `python -m tools.champion_documentary --champion Ahri` trong `core/` để xem số chụp trong game, số Riot công bố, số gốc R2 và chỗ còn thiếu của một tướng. Kết quả tổng nằm ở [champion_individual_review.json](../knowledge/champion_individual_review.json).
+Chạy `python -m tools.core_acceptance` trong `core/` để tính lại bảng này từ dữ liệu gốc.
 
-- Sổ dữ liệu thêm bản 7.3i và phần tướng của 7.3h: 61 thay đổi, 3.033 lên 3.095 bản ghi.
+| Phần | Trạng thái |
+|---|---|
+| Trang bị, ngọc, phép bổ trợ | Đã nghiệm thu theo tài liệu; 165 câu hỏi về trang bị chưa có nguồn trả lời |
+| Bản đồ | Đã nghiệm thu dữ kiện của 41 nhóm; 630 cặp thành phần chưa xét, 5 chỗ ảnh chụp tự mâu thuẫn vẫn để mở |
+| Từng tướng riêng lẻ (144) | Đã nghiệm thu các số chụp được; phần còn thiếu ghi ở dưới |
+| Master Yi với trang bị, ngọc, phép | Đã nghiệm thu |
+| Lịch sử patch | Đủ tới 7.3i (23/12/2026) |
+| 143 tướng còn lại với trang bị, ngọc, phép | **Chưa làm, là việc kế tiếp** |
+| Tướng với tướng | Hoãn theo quyết định trước đó |
+
+Vì vậy Core **chưa xong hẳn**. Mọi con số là tài liệu, chưa thử trong trận.
+
+## Phần từng tướng
+
+Tra một tướng: `python -m tools.champion_documentary --champion Ahri`. Kết quả tổng: [champion_individual_review.json](../knowledge/champion_individual_review.json).
+
+- Sổ dữ liệu thêm bản 7.3i và phần tướng của 7.3h: 61 thay đổi, 3.033 lên 3.095 bản ghi. Mỗi thay đổi khớp nguyên văn một dòng trên trang của Riot.
 - 1.643 dòng số chụp trong game đều có chỗ: 1.139 dòng vào đúng trường của Core, 504 dòng giữ nguyên vì nhãn chưa đủ rõ để gán.
-- Chỉ số gốc R2 so được với Riot bản 7.x ở 194 chỗ, không lệch chỗ nào.
-- R2 cắt mất phần thập phân ở 85 giá trị hồi chiêu, ví dụ 9,5 giây thành 9. Không sửa bản ghim; công cụ trả về số chụp trong game.
-- Corki Q cấp 3: Riot ghi 185, trong game ghi 180. Giữ cả hai, chưa chọn.
+- So với công bố 7.3 của Riot: chỉ số gốc R2 khớp cả 27 chỗ so được; số kỹ năng khớp 66 chỗ, sáu chỗ đã bị 7.3i thay, một chỗ lệch.
+- Chỗ lệch là Corki Q cấp 3: Riot ghi 185, trong game ghi 180. Giữ cả hai, chưa chọn.
+- R2 cắt mất phần thập phân ở 85 giá trị hồi chiêu hoặc tiêu hao, ví dụ 9,5 giây thành 9. Không sửa bản ghim; công cụ trả về số chụp trong game.
+- 287 kỹ năng có hệ số AD/AP được ảnh chụp trong game xác nhận. Loại chỉ số (AD hay AP) lấy theo bộ dữ liệu cộng đồng, con số lấy từ ảnh. [Cách xác nhận](../knowledge/champion_scaling_pointers.json).
 
-**Còn thiếu:** 460 kỹ năng chưa có hệ số AD/AP từ nguồn dùng được. Trong đó 214 kỹ năng có chỗ tra ở bộ dữ liệu cộng đồng, sát thương gốc khớp số chụp trong game; Core chỉ ghi địa chỉ tra, không chép số. Ngoài ra còn 23 giá trị hồi chiêu đọc từ ảnh cần xem lại và ba kỹ năng Rek'Sai thiếu dạng còn lại.
+Còn thiếu:
 
-Mọi con số ở đây là tài liệu, chưa thử trong trận.
+- 276 kỹ năng chưa chốt được hệ số: 219 kỹ năng thấy phần trăm trong ảnh nhưng không rõ tính theo chỉ số nào, 30 kỹ năng chỉ có địa chỉ tra ở bộ cộng đồng, 27 kỹ năng chưa thấy số nào. Nhiều nội tại trong nhóm này có thể vốn không có hệ số.
+- 23 giá trị hồi chiêu đọc từ tiêu đề ảnh cần nguồn thứ hai, 11 kỹ năng chưa có hồi chiêu.
+- Q, W, E của Rek'Sai mới có một dạng.
 
 ---
 
