@@ -734,3 +734,7 @@ Baseline `798c51ffa6e57508109a0f0bead221fee8c58111`: four native workflows compl
 
 ## Rift runtime candidate preparation (2026-12-17)
 Baseline `006ec207e46407a134a28c2849df7b9dbd0c5e28`: exact Core native CI run 50067771785 success, runtime command and artifact upload success (receipt artifact 17122602715), Yi CI 50067771766 success. Implemented v0.2 source replay, isolated Git candidate generation, derived refresh and Core/Yi native checks, patch artifact, idempotent no-repeat integration; no remote push, main merge, ACC production or protected pin changes. Candidate workflow pending. Existing runtime v0.1 receipt artifact is preserved; no assertion that candidate has yet passed or been integrated.
+
+## Nghiên cứu dữ liệu client Android (22–23/12/2026 ICT)
+
+- RC-021 tìm đủ 2.057 ID VFS theo hai chỉ mục APK của client VN 7.3.0.2813 và 2.058 ID theo hai chỉ mục ngoài. Prototype Node chạy trên POCO và xuất báo cáo JSON về độ phủ, phiên bản và header. Chưa có trường gameplay trích xuất hoặc đối chiếu trong game. [Hiện trạng và bằng chứng](../research/native-data/README.md)
