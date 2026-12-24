@@ -756,3 +756,7 @@ Baseline `006ec207e46407a134a28c2849df7b9dbd0c5e28`: exact Core native CI run 50
 ## Nghiên cứu dữ liệu client Android (22–23/12/2026 ICT)
 
 - RC-021 tìm đủ 2.057 ID VFS theo hai chỉ mục APK của client VN 7.3.0.2813 và 2.058 ID theo hai chỉ mục ngoài. Prototype Node chạy trên POCO và xuất báo cáo JSON về độ phủ, phiên bản và header. Chưa có trường gameplay trích xuất hoặc đối chiếu trong game. [Hiện trạng và bằng chứng](../research/native-data/README.md)
+
+
+## Runtime conditional numeric candidate
+Baseline `9f1ff199ddfbfe38adef5faa25c8ee7b6cd6106b`: 28 source-linked probes, 31 additional exact residual pointers, 56 outside these probe sets. Generated in an isolated worktree. Review exact candidate QA receipt separately; no gameplay, source-limit closure, protected pin or consumer implementation changes.

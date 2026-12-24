@@ -57748,6 +57748,528 @@
         "limit": "Exact residual pointer coverage of these two documentary probe sets only; may overlap existing Core reference recipes or static traces. No claim of global coverage increase, runtime implementation, exact gameplay or closure of 32 incomplete source questions.",
         "native_ci": "pending",
         "current_admission": false
+      },
+      "runtime_numeric_followup": {
+        "schema": 1,
+        "runtime": "0.2.0",
+        "baseline": "9f1ff199ddfbfe38adef5faa25c8ee7b6cd6106b",
+        "input_hashes": {
+          "management/backlog.json": "383d255f1ffdfbbf25776e67ea3129a051f935e04be9d46d0bbdf3e748093d96",
+          "evidence/owner_client_tooltip_intake_2026-12-10.json": "5f7f5716a7e9009087dae841c4c6fbe91844918fa1ef30faba8a0cf321f9cf19",
+          "evidence/owner_client_tooltip_intake_2026-12-11_items2.json": "9a60fc85f5dbe7f480d81c479ac26410129a5eaab0d76e6df3fdaa895635da9c",
+          "evidence/owner_client_tooltip_intake_2026-12-11_items3.json": "970aabb640e0ce75d8ce7ca19190575a55266dcfc9dc6d1d371c506cb8447493"
+        },
+        "state": "conditional_documentary_candidate",
+        "rows": [
+          {
+            "entity": "item:blade-of-the-ruined-king",
+            "pointers": [
+              [
+                3,
+                9,
+                "slow_fraction"
+              ]
+            ],
+            "operation": "remaining",
+            "inputs": [
+              100
+            ],
+            "output": 70.0,
+            "limit": "Nominal remaining speed, before movement rules; eligible slow already supplied.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:boots-of-mana",
+            "pointers": [
+              [
+                2,
+                47,
+                "manaless_base_health_regeneration_bonus_fraction"
+              ]
+            ],
+            "operation": "increase",
+            "inputs": [
+              10
+            ],
+            "output": 15.0,
+            "limit": "Manaless branch, nominal base regeneration only.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:bramble-vest",
+            "pointers": [
+              [
+                2,
+                37,
+                "grievous_wounds_fraction"
+              ]
+            ],
+            "operation": "remaining",
+            "inputs": [
+              100
+            ],
+            "output": 60.0,
+            "limit": "Single eligible wounds modifier only.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:chempunk-chainsword",
+            "pointers": [
+              [
+                3,
+                0,
+                "grievous_wounds_fraction"
+              ]
+            ],
+            "operation": "remaining",
+            "inputs": [
+              100
+            ],
+            "output": 50.0,
+            "limit": "Single eligible wounds modifier only.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:executioner-s-calling",
+            "pointers": [
+              [
+                2,
+                6,
+                "grievous_wounds_fraction"
+              ]
+            ],
+            "operation": "remaining",
+            "inputs": [
+              100
+            ],
+            "output": 60.0,
+            "limit": "Single eligible wounds modifier only.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:morellonomicon",
+            "pointers": [
+              [
+                3,
+                46,
+                "grievous_wounds_fraction"
+              ]
+            ],
+            "operation": "remaining",
+            "inputs": [
+              100
+            ],
+            "output": 50.0,
+            "limit": "Single eligible wounds modifier only.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:mortal-reminder",
+            "pointers": [
+              [
+                3,
+                37,
+                "grievous_wounds_fraction"
+              ]
+            ],
+            "operation": "remaining",
+            "inputs": [
+              100
+            ],
+            "output": 50.0,
+            "limit": "Single eligible wounds modifier only.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:oblivion-orb",
+            "pointers": [
+              [
+                2,
+                25,
+                "grievous_wounds_fraction"
+              ]
+            ],
+            "operation": "remaining",
+            "inputs": [
+              100
+            ],
+            "output": 60.0,
+            "limit": "Single eligible wounds modifier only.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:thornmail",
+            "pointers": [
+              [
+                3,
+                85,
+                "grievous_wounds_fraction"
+              ]
+            ],
+            "operation": "remaining",
+            "inputs": [
+              100
+            ],
+            "output": 50.0,
+            "limit": "Single eligible wounds modifier only; retaliation independent.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:cosmic-drive",
+            "pointers": [
+              [
+                3,
+                64,
+                "move_speed_flat"
+              ]
+            ],
+            "operation": "add",
+            "inputs": [
+              350
+            ],
+            "output": 380,
+            "limit": "Flat speed before cap and stacking.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:death-s-dance",
+            "pointers": [
+              [
+                3,
+                18,
+                "heal_bonus_ad_fraction"
+              ]
+            ],
+            "operation": "scale",
+            "inputs": [
+              100
+            ],
+            "output": 90.0,
+            "limit": "Eligible heal with supplied bonus AD; no debt reset or modifiers.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:diadem-of-songs",
+            "pointers": [
+              [
+                3,
+                45,
+                "ability_mana_spent_refund_fraction"
+              ]
+            ],
+            "operation": "scale",
+            "inputs": [
+              100
+            ],
+            "output": 25.0,
+            "limit": "Eligible mana spend only; tick order unresolved.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:eclipse",
+            "pointers": [
+              [
+                3,
+                3,
+                "physical_target_max_hp_fraction"
+              ],
+              [
+                3,
+                3,
+                "ranged_fraction"
+              ]
+            ],
+            "operation": "scale_each",
+            "inputs": [
+              2000
+            ],
+            "output": [
+              140.0,
+              70.0
+            ],
+            "limit": "Separate raw damage branches; no mitigation or target cap.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:frozen-heart",
+            "pointers": [
+              [
+                3,
+                73,
+                "attack_speed_reduction_fraction"
+              ]
+            ],
+            "operation": "remaining",
+            "inputs": [
+              1
+            ],
+            "output": 0.75,
+            "limit": "Nominal supplied attack speed; stacking and AS rules unresolved.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:heartsteel",
+            "pointers": [
+              [
+                3,
+                83,
+                "permanent_max_hp_gain_fraction_of_damage_dealt"
+              ]
+            ],
+            "operation": "scale",
+            "inputs": [
+              200
+            ],
+            "output": 30.0,
+            "limit": "Given damage dealt; not raw packet or pre/post mitigation selection.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:hollow-radiance",
+            "pointers": [
+              [
+                3,
+                79,
+                "burn_magic_per_second_flat_range"
+              ],
+              [
+                3,
+                79,
+                "burn_magic_per_second_bonus_hp_fraction"
+              ]
+            ],
+            "operation": "endpoints_plus",
+            "inputs": [
+              1000
+            ],
+            "output": [
+              30.0,
+              40.0
+            ],
+            "limit": "Raw tick endpoints; no interpolation or target multiplier.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:iceborn-gauntlet",
+            "pointers": [
+              [
+                3,
+                89,
+                "slow_fraction"
+              ]
+            ],
+            "operation": "remaining",
+            "inputs": [
+              100
+            ],
+            "output": 70.0,
+            "limit": "Nominal remaining speed; no movement cap or overlap.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:imperial-mandate",
+            "pointers": [
+              [
+                3,
+                48,
+                "damage_taken_amplification_fraction"
+              ]
+            ],
+            "operation": "increase",
+            "inputs": [
+              100
+            ],
+            "output": 107.0,
+            "limit": "Given eligible damage and one active mark; no triggering hit or multi-owner order.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:liandry-s-torment",
+            "pointers": [
+              [
+                3,
+                61,
+                "damage_increase_cap_fraction"
+              ]
+            ],
+            "operation": "increase",
+            "inputs": [
+              100
+            ],
+            "output": 106.0,
+            "limit": "Nominal full cap branch only.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:lord-dominik-s-regard",
+            "pointers": [
+              [
+                3,
+                42,
+                "max_damage_bonus_fraction"
+              ],
+              [
+                3,
+                42,
+                "target_bonus_hp_at_max"
+              ]
+            ],
+            "operation": "max_endpoint",
+            "inputs": [
+              100
+            ],
+            "output": [
+              1200,
+              112.00000000000001
+            ],
+            "limit": "Only the stated max endpoint; no interpolation or damage class inferred.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:sheen",
+            "pointers": [
+              [
+                2,
+                7,
+                "bonus_physical_damage_base_ad_ratio"
+              ]
+            ],
+            "operation": "scale",
+            "inputs": [
+              100
+            ],
+            "output": 100,
+            "limit": "Raw eligible Spellblade with supplied base AD.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:spellslinger-s-shoes",
+            "pointers": [
+              [
+                2,
+                53,
+                "manaless_base_health_regeneration_bonus_fraction"
+              ]
+            ],
+            "operation": "increase",
+            "inputs": [
+              10
+            ],
+            "output": 15.0,
+            "limit": "Manaless branch only.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:stormsurge",
+            "pointers": [
+              [
+                3,
+                53,
+                "move_speed_bonus_fraction"
+              ]
+            ],
+            "operation": "scale",
+            "inputs": [
+              350
+            ],
+            "output": 87.5,
+            "limit": "Nominal speed increment; not final speed.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:sundered-sky",
+            "pointers": [
+              [
+                3,
+                4,
+                "critical_damage_multiplier"
+              ]
+            ],
+            "operation": "scale",
+            "inputs": [
+              100
+            ],
+            "output": 160.0,
+            "limit": "Raw nominal critical packet, no crit interaction.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:winter-s-approach",
+            "pointers": [
+              [
+                3,
+                75,
+                "mana_per_trigger"
+              ]
+            ],
+            "operation": "scale",
+            "inputs": [
+              3
+            ],
+            "output": 42,
+            "limit": "Given eligible trigger count; no cap, cooldown or transform rule.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:yun-tal-wildarrows",
+            "pointers": [
+              [
+                3,
+                35,
+                "flurry_attack_speed_fraction"
+              ]
+            ],
+            "operation": "scale",
+            "inputs": [
+              1
+            ],
+            "output": 0.35,
+            "limit": "Nominal attack-speed increment; no overlap or cap.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:spear-of-shojin",
+            "pointers": [
+              [
+                3,
+                11,
+                "champion_ability_and_passive_damage_bonus_per_stack_fraction"
+              ]
+            ],
+            "operation": "scale",
+            "inputs": [
+              2
+            ],
+            "output": 0.06,
+            "limit": "Nominal two stack increment only; no max cap or eligible class selection.",
+            "current_admission": false
+          },
+          {
+            "entity": "item:statikk-shiv",
+            "pointers": [
+              [
+                3,
+                31,
+                "basic_attack_extra_energize_stacks"
+              ]
+            ],
+            "operation": "scale",
+            "inputs": [
+              3
+            ],
+            "output": 21,
+            "limit": "Nominal three eligible attacks; no threshold or overflow rule.",
+            "current_admission": false
+          }
+        ],
+        "metrics": {
+          "probes": 28,
+          "additional_exact_numeric_pointers": 31,
+          "remaining": 56
+        },
+        "current_admission": false,
+        "gameplay_verified": false,
+        "limit": "Source-linked conditional arithmetic only; no global formula coverage, scope admission, gameplay or source-limit closure."
       }
     }
   }
