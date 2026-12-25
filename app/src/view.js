@@ -90,7 +90,7 @@ export function hero(art, name, role, extra) {
 }
 
 /** Trang dài thì chia thành từng bước, mỗi bước gọn một màn. Tên bước không trùng tên trang để khỏi nhầm hai thanh. */
-export const STEPS = {build: [['items', 'Thứ tự mua'], ['runes', 'Ngọc, chiêu'], ['swaps', 'Tình huống']], plan: [['phases', 'Giai đoạn'], ['foes', 'Đối thủ'], ['teams', 'Hai đội'], ['cases', 'Thế trận']]};
+export const STEPS = {build: [['items', 'Thứ tự mua'], ['runes', 'Ngọc, chiêu'], ['swaps', 'Tình huống']], plan: [['phases', 'Giai đoạn'], ['foes', 'Đối thủ'], ['teams', 'Hai đội'], ['map', 'Bản đồ'], ['cases', 'Thế trận']]};
 export const stageBar = (steps, now) => steps.map(([k, text, count]) => `<button type="button" data-stage="${k}"${k === now ? ' aria-current="step"' : ''}>${text}${count ? ` <small>${count}</small>` : ''}</button>`).join('');
 
 /** Phép và ngọc cần đặt trước khi vào trận. Thứ nào đổi so với mặc định thì ghi vì ai. */
@@ -146,6 +146,9 @@ export function briefPage(art, data, {name, lane, note, brief, build: b}) {
   <div class="brief">${brief.map(x => `<section><h2>${x.title}${x.who.length ? `<span class="faces">${x.who.map(art.face).join('')}</span><span class="names">${x.who.map(esc).join(', ')}</span>` : ''}${x.edge === null || x.edge === undefined ? '' : edge(x.edge)}</h2>${beatBar(x.marks)}${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</section>`).join('')}</div>${button('data-do="copy"', 'Sao chép kế hoạch', 'quiet copy')}`;
 }
 
+/** Bản đồ: các mốc thời gian, rồi tầm nhìn và cách giành mục tiêu. */
+const mapBody = m => `<div class="cols">${m.times.length ? `<ol class="clock">${m.times.map(t => `<li><time>${t.at}</time><div><h3>${esc(t.what)}</h3>${t.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div></li>`).join('')}</ol>` : ''}<dl class="when">${[['Rừng địch', m.target ? [m.target] : []], ['Cắm mắt', m.wards], ['Địch đang lấy Rồng hoặc Baron', [m.steal]]].filter(r => r[1].length).map(([t, l]) => `<div><dt>${t}</dt>${l.map(x => `<dd>${esc(x)}</dd>`).join('')}</div>`).join('')}</dl></div>`;
+
 export function planPage(art, data, {name, lane, note, plan: p, red, step}) {
   const role = [['Sát thương chính', p.roles.carry], ['Mở giao tranh', p.roles.engage], ['Bảo vệ', p.roles.peel]].filter(r => r[1]);
   const when = rows => `<dl class="when">${rows.map(([t, v, more = '']) => `<div><dt>${t}</dt><dd>${esc(v)}${more}</dd></div>`).join('')}</dl>`;
@@ -154,7 +157,8 @@ export function planPage(art, data, {name, lane, note, plan: p, red, step}) {
   const part = {
     phases: () => `${p.path ? `<div class="chips"><span>Bùa Đỏ của đội ta ở phía</span>${[['baron', 'Baron'], ['dragon', 'Rồng']].map(([v, t]) => button(`data-red="${v}" aria-pressed="${red === v}"`, t)).join('')}</div>` : ''}
   <ol class="phases">${p.phases.map(x => `<li><h3>${x.title}</h3>${x.id === 'early' ? beatBar(p.beat?.marks) : ''}${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</li>`).join('')}</ol>`,
-    cases: () => `<div class="cols"><div><h2>Tranh Rồng và Baron</h2>${when(p.objectives.map(o => [o.when, o.text]))}</div><div><h2>Theo thế trận</h2>${when([['Bất lợi', p.states.behind, buys('behind')], ['Cân bằng', p.states.even], ['Lợi thế', p.states.ahead, buys('ahead')]])}</div></div>`,
+    map: () => mapBody(p.map),
+    cases: () => when([['Bất lợi', p.states.behind, buys('behind')], ['Cân bằng', p.states.even], ['Lợi thế', p.states.ahead, buys('ahead')]]),
     foes: () => p.threats.length ? `<ul class="threats">${p.threats.map((t, i) => `<li${t.high || !i ? ' class="high"' : ''}>${art.face(t.name)}<div>${t.tip ? `<p class="tip">${esc(t.tip)}</p>` : ''}<p>${esc(t.text)}</p>${t.warn ? `<p class="warn">${esc(t.warn)}</p>` : ''}</div></li>`).join('')}</ul>` : blank,
     teams: () => `<p class="lead">${esc(p.job)}</p>${role.length > 1 ? `<ul class="roles">${role.map(([t, n]) => `<li${n === name ? ' class="me"' : ''}>${art.face(n)}<span><small>${t}</small>${esc(n)}</span></li>`).join('')}</ul>` : ''}
   ${p.power ? `<h2>Sức mạnh theo thời điểm</h2>${powerBars(p.power.us, p.power.them)}` : ''}

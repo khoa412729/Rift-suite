@@ -107,7 +107,8 @@ export function mount(app) {
     }
     if (page === 'plan' && step === 'phases' && p['dau-tran']) return `<ol class="phases">${[['Đầu trận', 'dau-tran'], ['Giữa trận', 'giua-tran'], ['Giao tranh', 'giao-tranh'], ['Cuối trận', 'cuoi-tran']].filter(([, k]) => p[k]).map(([t, k]) => `<li><h3>${t}</h3>${k === 'dau-tran' ? beatBar(plan().beat?.marks) : ''}${lines(data, p[k])}</li>`).join('')}</ol>`;
     if (page === 'plan' && step === 'foes' && foes.length) return `<ul class="threats">${foes.map((f, i) => `<li${i ? '' : ' class="high"'}>${art.face(f.name)}<div><p class="tip">${esc(f.name)}</p><p>${rich(data, f.why.join(' '))}</p></div></li>`).join('')}</ul>`;
-    if (page === 'plan' && step === 'cases' && (p['loi-the'] || p['muc-tieu'])) return `<div class="cols">${p['muc-tieu'] ? `<div><h2>Tranh Rồng và Baron</h2>${lines(data, p['muc-tieu'])}</div>` : ''}<div>${[['Bất lợi', 'bat-loi'], ['Lợi thế', 'loi-the']].filter(([, k]) => p[k]).map(([t, k]) => `<h2>${t}</h2>${rest(k)}${buys(k)}`).join('')}</div></div>`;
+    if (page === 'plan' && step === 'map' && p['muc-tieu']) return `<dl class="when">${p['muc-tieu'].map(([t, ...x]) => x.length ? `<div><dt>${esc(tidy(t))}</dt><dd>${rich(data, x.join(' '))}</dd></div>` : `<div><dd>${rich(data, t)}</dd></div>`).join('')}</dl>`;
+    if (page === 'plan' && step === 'cases' && (p['loi-the'] || p['bat-loi'])) return `<div class="cols">${[['Bất lợi', 'bat-loi'], ['Lợi thế', 'loi-the']].filter(([, k]) => p[k]).map(([t, k]) => `<div><h2>${t}</h2>${rest(k)}${buys(k)}</div>`).join('')}</div>`;
     return null;
   }
 

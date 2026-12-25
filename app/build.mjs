@@ -7,8 +7,8 @@ import {fileURLToPath} from 'node:url';
 const at = p => new URL(p, import.meta.url);
 const text = p => fs.readFileSync(at(p), 'utf8');
 const base64 = p => fs.readFileSync(at(p)).toString('base64');
-const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'items', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'meta'];
-const MODULES = ['base', 'patch', 'team', 'lab', 'pick', 'draft', 'build', 'play', 'view', 'ui'];
+const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'items', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'map', 'meta'];
+const MODULES = ['base', 'patch', 'team', 'lab', 'pick', 'draft', 'build', 'map', 'play', 'view', 'ui'];
 const AI = ['ask', 'ai'], AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html', LIMIT = 2_500_000;
 
 export const loadData = () => Object.fromEntries(TABLES.map(t => [t, JSON.parse(text(`data/${t}.json`))]));

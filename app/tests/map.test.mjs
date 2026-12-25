@@ -1,0 +1,124 @@
+// Bản đồ: phút nào làm gì, chọn phía nào khi Rồng và Sứ Giả cùng xuất hiện, rừng địch dễ tới đâu, cắm mắt chỗ nào.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
+import {makePlan, planText} from '../src/play.js';
+
+const five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
+const plan = (lane, us, them, opt) => { const allies = five(us), me = allies[lane]; delete allies[lane]; return makePlan(data, draft({lane, me, allies, enemies: five(them)}), opt); };
+const at = (p, id) => p.map.times.find(t => t.id === id);
+const said = p => [...p.map.times.flatMap(t => t.lines), p.map.target, ...p.map.wards, p.map.steal].filter(Boolean);
+
+test('mốc thời gian nằm trong dữ liệu, có nguồn, theo đúng thứ tự', () => {
+  assert.deepEqual(data.map.times.map(t => [t.id, t.at]), [['crab', '1:30'], ['first', '6:00'], ['baron', '11:00'], ['elder', '19:00']]);
+  assert.match(data.map.source, /^https:\/\/wildrift\.leagueoflegends\.com\//);
+});
+
+test('phút 6: đường nào chủ động thì lấy mục tiêu phía đó, vì Rồng và Sứ Giả xuất hiện cùng lúc', () => {
+  const bot = plan('jungle', ['Nasus', 'Lee Sin', 'Orianna', 'Caitlyn', 'Leona'], ['Darius', 'Vi', 'Ahri', 'Vayne', 'Yuumi']);
+  assert.equal(bot.map.side, 'dragon');
+  assert.match(at(bot, 'first').lines[0], /Rồng/);
+  const top = plan('jungle', ['Darius', 'Lee Sin', 'Orianna', 'Vayne', 'Yuumi'], ['Nasus', 'Vi', 'Ahri', 'Caitlyn', 'Leona']);
+  assert.equal(top.map.side, 'baron');
+  assert.match(at(top, 'first').lines[0], /Sứ Giả/);
+});
+
+test('phút 6: người ở phía đó đi cùng, người ở phía kia giữ đường; có Dịch Chuyển thì biết dùng lúc nào', () => {
+  const us = ['Ornn', 'Lee Sin', 'Orianna', 'Caitlyn', 'Leona'], them = ['Darius', 'Vi', 'Ahri', 'Vayne', 'Yuumi'], line = lane => at(plan(lane, us, them), 'first').lines[1];
+  assert.match(line('dragon'), /^Đẩy lính/);
+  assert.match(line('baron'), /Dịch Chuyển/);
+  assert.match(line('jungle'), /bãi quái|dọn/i);
+  assert.equal(new Set(LANES.map(line)).size >= 4, true, 'mỗi vị trí một việc');
+});
+
+test('cua: mạnh hơn thì tranh, yếu hơn thì nhường; người đi đường xa sông không nhận câu này', () => {
+  const us = ['Garen', 'Lee Sin', 'Orianna', 'Jinx', 'Lulu'], weak = ['Garen', 'Master Yi', 'Orianna', 'Jinx', 'Lulu'];
+  assert.match(at(plan('jungle', us, ['Darius', 'Master Yi', 'Ahri', 'Ezreal', 'Leona']), 'crab').lines[0], /^Tranh cua/);
+  assert.match(at(plan('jungle', weak, ['Darius', 'Lee Sin', 'Ahri', 'Ezreal', 'Leona']), 'crab').lines[0], /^Nhường cua/);
+  assert.equal(at(plan('dragon', us, ['Darius', 'Master Yi', 'Ahri', 'Ezreal', 'Leona']), 'crab'), undefined);
+});
+
+test('Baron: đội có sát thương liên tục thì lấy nhanh, không có thì dùng để dụ địch; địch khống chế cả nhóm thì không tụ trong hang', () => {
+  const them = ['Garen', 'Lee Sin', 'Ahri', 'Ezreal', 'Karma'];
+  assert.match(at(plan('mid', ['Gwen', 'Vi', 'Orianna', 'Jinx', 'Lulu'], them), 'baron').lines.join(' '), /nhanh/);
+  assert.match(at(plan('mid', ['Malphite', 'Rammus', 'Lux', 'Ziggs', 'Leona'], them), 'baron').lines.join(' '), /chậm/);
+  assert.match(at(plan('mid', ['Gwen', 'Vi', 'Orianna', 'Jinx', 'Lulu'], ['Malphite', 'Amumu', 'Ahri', 'Ezreal', 'Leona']), 'baron').lines.join(' '), /Malphite|Amumu/);
+});
+
+test('Rồng Ngàn Tuổi: chỉ nói khi hai đội mạnh ở hai thời điểm khác nhau, cùng chiều với phần sức mạnh', () => {
+  const late = ['Nasus', 'Master Yi', 'Kassadin', 'Jinx', 'Yuumi'], early = ['Renekton', 'Lee Sin', 'Pantheon', 'Draven', 'Leona'];
+  assert.match(at(plan('mid', early, late), 'elder').lines[0], /trước/);
+  let both = 0;
+  for (let i = 0; i < 500; i++) {
+    const d = randomDraft(i + 900, {full: true}), p = makePlan(data, d), e = at(p, 'elder');
+    if (p.power?.text) assert.ok(e, `#${i}`);
+    if (e && p.power?.text) { both++; assert.equal(/giữ trụ/i.test(e.lines[0]), /cuối trận/.test(p.power.text), `#${i} ${e.lines[0]} | ${p.power.text}`); }
+  }
+  assert.ok(both > 40);
+});
+
+test('rừng địch: nêu đúng đường dễ bị nhắm nhất và nói việc của người đang chơi', () => {
+  const us = ['Ornn', 'Vi', 'Galio', 'Jinx', 'Lulu'], them = ['Garen', "Kha'Zix", 'Ahri', 'Ezreal', 'Leona'], line = lane => plan(lane, us, them).map.target;
+  for (const lane of LANES) { assert.match(line(lane), /Kha'Zix/, lane); assert.match(line(lane), /đường Rồng|Đường của bạn/, lane); }
+  assert.match(line('dragon'), /^Đường của bạn/);
+  assert.match(line('jungle'), /phản gank/);
+  assert.equal(plan('mid', us, ['Garen', null, 'Ahri', 'Ezreal', 'Leona']).map.target, null, 'chưa biết rừng địch thì không đoán');
+});
+
+test('cắm mắt theo vị trí và theo phía tranh mục tiêu; địch tàng hình khi đi gank thì nhắc mắt phát hiện', () => {
+  const us = ['Ornn', 'Vi', 'Galio', 'Jinx', 'Lulu'], line = (lane, j = 'Lee Sin') => plan(lane, us, ['Garen', j, 'Ahri', 'Ezreal', 'Leona']).map.wards;
+  for (const lane of LANES) assert.match(line(lane)[0], /mắt/i, lane);
+  assert.notEqual(line('baron')[0], line('dragon')[0]);
+  assert.match(line('mid', 'Evelynn').join(' '), /Evelynn[\s\S]*tàng hình/);
+  assert.doesNotMatch(line('mid').join(' '), /tàng hình/);
+});
+
+test('đi rừng: nhịp dọn rừng theo từng tướng, và chỉ xâm nhập khi mạnh hơn', () => {
+  const go = me => plan('jungle', ['Garen', me, 'Orianna', 'Jhin', 'Leona'], ['Shen', 'Graves', 'Ahri', 'Jinx', 'Soraka']);
+  assert.match(go('Lee Sin').path.text, /cấp 3/);
+  assert.match(go('Shyvana').path.text, /cấp 5/);
+  assert.notEqual(go('Vi').path.text.replace('Vi', ''), go('Shyvana').path.text.replace('Shyvana', ''));
+  for (let i = 0; i < 1500; i++) {
+    const d = randomDraft(i + 4000, {full: true});
+    if (d.lane !== 'jungle') continue;
+    const p = makePlan(data, d), marks = p.beat.marks, all = [...p.phases.flatMap(x => x.lines), ...said(p)].join(' '), tag = `#${i} ${d.me} ${d.enemies.jungle}`;
+    if (/xâm nhập rừng/i.test(all)) assert.ok(marks[1] >= 0, `${tag}: ${marks}`);
+    if (/^Tranh cua/m.test(said(p).join('\n'))) assert.ok(marks[1] > 0, tag);
+    assert.ok(!(/tránh đối đầu (trong|với)/i.test(all) && /^Tranh cua|xâm nhập rừng/im.test(said(p).join('\n'))), `${tag}: ${all}`);
+  }
+});
+
+test('phối hợp với rừng: rừng địch gank sớm, dọn rừng hay chờ cấp 5 thì lời nhắc khác nhau', () => {
+  const line = j => plan('mid', ['Garen', 'Vi', 'Orianna', 'Jinx', 'Lulu'], ['Darius', j, 'Ahri', 'Ezreal', 'Leona']).phases.find(x => x.id === 'gank').lines[0];
+  assert.match(line('Lee Sin'), /cấp 3/);
+  assert.match(line('Shyvana'), /cấp 5/);
+  assert.notEqual(line('Graves'), line('Lee Sin'));
+});
+
+test('2.000 đội hình: câu ngắn, trọn câu, không lặp, không nhắc tới người không có trong trận, chỉ người đi rừng dùng Trừng Phạt', () => {
+  const names = Object.keys(data.champions).sort((a, b) => b.length - a.length);
+  for (let i = 0; i < 2000; i++) {
+    const d = randomDraft(i, {full: i % 2 === 0}), p = makePlan(data, d, {red: i % 3 ? 'baron' : 'dragon'}), all = said(p), here = [d.me, ...Object.values(d.allies), ...Object.values(d.enemies)], tag = `#${i} ${d.me} ${d.lane}`;
+    assert.equal(new Set(all).size, all.length, `${tag} lặp`);
+    for (const l of all) {
+      assert.ok(wordCount(l) <= 25, `${tag} ${wordCount(l)}: ${l}`);
+      assert.match(l, /^[A-ZĐÀ-Ỹ].*[.!]$/, `${tag}: ${l}`);
+      assert.doesNotMatch(l, /undefined|NaN|null|[{}]|\.\.|\s[.,:]/, `${tag}: ${l}`);
+      let rest = l;
+      for (const n of names) if (new RegExp(`(?<![\\p{L}'])${n.replace(/[.]/g, '\\.')}(?![\\p{L}'])`, 'u').test(rest)) { assert.ok(here.includes(n), `${tag}: ${l}`); rest = rest.replaceAll(n, ''); }
+    }
+    if (d.lane !== 'jungle') assert.doesNotMatch(all.join(' '), /Trừng Phạt/, tag);
+    if (p.map.side) assert.ok(at(p, 'first'), tag);
+  }
+});
+
+test('mới có tướng của mình thì phần bản đồ không phán, bản chép gửi đồng đội có mốc phút 6', () => {
+  const p = plan('baron', ['Garen'], []);
+  assert.equal(p.map.side, null);
+  assert.deepEqual(p.map.times, []);
+  assert.ok(p.map.wards.length);
+  const us = ['Ornn', 'Vi', 'Galio', 'Jinx', 'Lulu'], allies = five(us), them = five(['Garen', "Kha'Zix", 'Ahri', 'Ezreal', 'Leona']);
+  delete allies.mid;
+  const d = draft({lane: 'mid', me: 'Galio', allies, enemies: them});
+  assert.match(planText(data, d, makePlan(data, d)), /^Phút 6: /m);
+});

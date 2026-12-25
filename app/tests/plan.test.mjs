@@ -6,7 +6,7 @@ import {lanesOf} from '../src/base.js';
 
 const five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
 const plan = (lane, me, allies, enemies, opt) => makePlan(data, draft({lane, me, allies: five(allies), enemies: five(enemies)}), opt);
-const lines = p => [p.win, p.job, p.dont, ...p.phases.flatMap(x => x.lines), ...p.objectives.map(o => o.text), p.power?.text, ...p.threats.map(t => t.text), ...p.lanes.map(l => l.why), p.states.behind, p.states.even, p.states.ahead].filter(Boolean);
+const lines = p => [p.win, p.job, p.dont, ...p.phases.flatMap(x => x.lines), ...p.map.times.flatMap(t => t.lines), p.map.steal, p.power?.text, ...p.threats.map(t => t.text), ...p.lanes.map(l => l.why), p.states.behind, p.states.even, p.states.ahead].filter(Boolean);
 
 test('kế hoạch đủ phần như app cũ: cách thắng, việc của mình, vai trò, năm giai đoạn, mục tiêu, tướng nguy hiểm, các đường, ba thế trận', () => {
   const p = plan('jungle', 'Rammus', ['Gragas', null, 'Orianna', 'Ezreal', 'Thresh'], ['Garen', 'Lee Sin', 'Yasuo', 'Jinx', 'Leona']);
@@ -17,7 +17,7 @@ test('kế hoạch đủ phần như app cũ: cách thắng, việc của mình,
   assert.ok(['Rammus', 'Gragas', 'Thresh'].includes(p.roles.engage));
   assert.equal(p.threats.length, 5);
   assert.equal(p.lanes.length, 4);
-  assert.ok(p.objectives.length === 2 && p.power.us.length === 3);
+  assert.ok(p.map.times.length > 2 && p.power.us.length === 3);
 });
 
 test('mẹo đánh đúng cặp cùng đường được đưa vào đầu trận', () => {
@@ -74,7 +74,7 @@ test('1.500 đội hình: câu nào cũng ngắn, trọn câu, không lặp lạ
 test('lời khuyên hợp với vị trí: chỉ người đi rừng dùng Trừng Phạt, mẹo đầu trận không lẫn giữa đi rừng và đi đường', () => {
   for (let i = 0; i < 400; i++) {
     const d = randomDraft(i + 3000, {full: true}), p = makePlan(data, d);
-    if (d.lane !== 'jungle') assert.doesNotMatch(p.objectives.map(o => o.text).join(' '), /Trừng Phạt/, `#${i} ${d.me} ${d.lane}`);
+    if (d.lane !== 'jungle') assert.doesNotMatch([...p.map.times.flatMap(t => t.lines), ...p.map.wards, p.map.steal].join(' '), /Trừng Phạt/, `#${i} ${d.me} ${d.lane}`);
     const names = planText(data, d, p).match(/^Vai trò: (.*)\.$/m)?.[1].replace(/\([^)]*\)/g, '').split(',').map(x => x.trim()) ?? [];
     assert.equal(new Set(names).size, names.length, `#${i} mỗi người chỉ nêu một lần: ${names}`);
   }

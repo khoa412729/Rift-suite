@@ -11,7 +11,7 @@ const does = (n, s, ...f) => f.some(x => (data.abilities[n]?.[s] ?? '').split(' 
 const any = (n, ...f) => Object.keys(data.abilities[n]).some(s => does(n, s, ...f));
 const tag = (n, t) => data.champions[n].tags.includes(t);
 const HARD = ['stun', 'knockup', 'push', 'pull', 'fear', 'charm', 'taunt', 'sleep', 'suppress', 'polymorph', 'stasis', 'banish'], LOCKS = [...HARD, 'root', 'trap'];
-const WORDS = new Set([...LOCKS, 'silence', 'cond', 'hit', 'aimed', 'group', 'shot', 'long', 'lock', 'dash', 'blink', 'unstoppable', 'channel', 'guard', 'immune', 'cleanse', 'ally', 'wall', 'ground', 'dodge', 'blind', 'weaken', 'thorns', 'untouchable', 'save', 'steal', 'sight', 'invis', 'follow', 'escort', 'ferry', 'haste', 'reach', 'link', 'needsAir', 'ball', 'proc']);
+const WORDS = new Set([...LOCKS, 'silence', 'cond', 'hit', 'aimed', 'group', 'shot', 'long', 'lock', 'dash', 'blink', 'unstoppable', 'channel', 'guard', 'immune', 'cleanse', 'ally', 'wall', 'ground', 'dodge', 'blind', 'weaken', 'thorns', 'untouchable', 'save', 'steal', 'sight', 'invis', 'sneak', 'follow', 'escort', 'ferry', 'haste', 'reach', 'link', 'needsAir', 'ball', 'proc']);
 
 test('Core: đủ 144 tướng, chỉ dùng những từ đã định nghĩa', () => {
   assert.deepEqual(Object.keys(data.abilities).sort(), NAMES.slice().sort());

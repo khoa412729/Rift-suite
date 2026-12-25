@@ -16,7 +16,7 @@ const ABILITY = {
   suppress: 'áp chế', stasis: 'ngưng đọng', banish: 'đưa đi nơi khác', knockup: 'hất tung', stun: 'làm choáng', charm: 'mê hoặc', fear: 'gây sợ hãi', taunt: 'khiêu khích', sleep: 'ru ngủ', polymorph: 'biến hình', pull: 'kéo', push: 'đẩy lùi', root: 'trói chân', trap: 'giam mục tiêu', silence: 'câm lặng',
   cond: 'khống chế cần điều kiện', hit: 'kèm theo đòn đánh', aimed: 'chỉ định mục tiêu', group: 'trúng nhiều người', shot: 'đạn bay, chặn được', long: 'giữ chân lâu', lock: 'giữ chân chắc chắn', dash: 'lướt', blink: 'dịch chuyển tức thời', unstoppable: 'không thể bị ngắt', channel: 'phải vận chiêu, ngắt được',
   guard: 'chặn chiêu', immune: 'miễn khống chế', cleanse: 'giải khống chế', ally: 'dùng được cho đồng đội', wall: 'chặn đạn bay', ground: 'chặn lướt', dodge: 'né đòn đánh', blind: 'làm mù', weaken: 'giảm sức mạnh đòn đánh', thorns: 'phản sát thương đòn đánh', untouchable: 'không thể bị nhắm tới', save: 'cứu mạng',
-  steal: 'cướp chiêu cuối', sight: 'phát hiện tàng hình', invis: 'tàng hình', follow: 'mạnh khi mục tiêu đã bị khống chế', escort: 'bay tới đồng đội', ferry: 'đưa đồng đội vào giao tranh', haste: 'tăng tốc đồng đội', reach: 'tăng tầm bắn cho đồng đội', link: 'nối theo khống chế của đồng đội', needsAir: 'cần mục tiêu bị hất tung', ball: 'đặt lên đồng đội rồi kích hoạt', proc: 'đồng đội cùng đánh để kích hoạt',
+  steal: 'cướp chiêu cuối', sight: 'phát hiện tàng hình', invis: 'tàng hình', sneak: 'di chuyển trên bản đồ khi tàng hình', follow: 'mạnh khi mục tiêu đã bị khống chế', escort: 'bay tới đồng đội', ferry: 'đưa đồng đội vào giao tranh', haste: 'tăng tốc đồng đội', reach: 'tăng tầm bắn cho đồng đội', link: 'nối theo khống chế của đồng đội', needsAir: 'cần mục tiêu bị hất tung', ball: 'đặt lên đồng đội rồi kích hoạt', proc: 'đồng đội cùng đánh để kích hoạt',
 };
 /** Nghĩa của từng nhãn trong champions.json. */
 const TRAIT = {
@@ -66,9 +66,10 @@ export function factsText(data, draft, {red = null} = {}) {
   if (foe) notes.push(`- Lối chơi của đội địch: ${foe.name}. Cách đối phó: ${foe.beat}`);
   if (names(us).length > 1) for (const g of gapsOf(data, names(us), names(them))) notes.push(`- Điểm yếu của đội ta: ${g.text}`);
   if (all.length > 5 && names(us).length > 2 && names(them).length > 2) { const p = (at, x) => powerOf(data, names(at))[x].toFixed(1); notes.push(`- Sức mạnh đầu, giữa, cuối trận (thang 3): đội ta ${[0, 1, 2].map(i => p(us, i)).join(', ')}; đội địch ${[0, 1, 2].map(i => p(them, i)).join(', ')}.`); }
+  notes.push(`- Mốc thời gian: ${data.map.times.map(t => `${t.what} ${t.at}`).join(', ')}. Rồng và Sứ Giả xuất hiện cùng lúc ở hai phía sông.`);
   if (me) {
     const p = makePlan(data, draft, {red}), edge = {1: 'đội ta có lợi thế', 0: 'cân bằng', [-1]: 'đội ta bất lợi'};
-    notes.push(...planText(data, draft, p).split('\n').slice(1).map(x => `- ${x}`), ...p.threats.filter(t => t.tip).map(t => `- Trước ${t.name}: ${t.tip}`), ...p.lanes.map(l => `- ${LANE[l.lane]}: ${edge[l.edge]}${l.why ? `. ${l.why}` : '.'}`), ...p.objectives.map(o => `- Mục tiêu lớn, ${o.when.toLowerCase()}: ${o.text}`), `- Khi bất lợi: ${p.states.behind}`, `- Khi lợi thế: ${p.states.ahead}`);
+    notes.push(...planText(data, draft, p).split('\n').slice(1).map(x => `- ${x}`), ...p.threats.filter(t => t.tip).map(t => `- Trước ${t.name}: ${t.tip}`), ...p.lanes.map(l => `- ${LANE[l.lane]}: ${edge[l.edge]}${l.why ? `. ${l.why}` : '.'}`), ...p.map.times.filter(t => t.id !== 'first').map(t => `- ${t.what} (${t.at}): ${t.lines.join(' ')}`), ...[p.map.target, ...p.map.wards].filter(Boolean).map(x => `- ${x}`), `- Khi địch đang lấy mục tiêu lớn: ${p.map.steal}`, `- Khi bất lợi: ${p.states.behind}`, `- Khi lợi thế: ${p.states.ahead}`);
     if (!data.builds[me]?.[lane]) notes.push(`- ${me} hiếm khi đi vị trí này, trang bị bên dưới mượn từ ${LANE_VN[lanesOf(data, me)[0]]}.`);
   }
   out.push(box('NHẬN ĐỊNH SẴN', [...new Set(notes)]));
@@ -115,7 +116,7 @@ export function analysisPrompt(data, draft, opt) {
     ['## thang', 'Một tới hai dòng: đội ta thắng trận này bằng cách nào và phần việc của bạn trong đó.', '## duong', start, '## giao-tranh', 'Hai dòng: nhắm vào ai, vào giao tranh lúc nào, dùng chiêu theo thứ tự nào, phối hợp với ai.',
       '## doi-thu', `${foes.length ? `Mỗi tướng địch một dòng (${foes.join(', ')})` : 'Mỗi tướng địch một dòng'}, nguy hiểm nhất đứng trước: Tên tướng | chiêu cần chú ý và việc bạn cần làm`,
       '## trang-bi', 'Đúng sáu dòng theo thứ tự mua, trong đó có đúng một đôi giày: [[Tên trang bị]] | lý do gắn với trận này, tối đa 12 từ', '## loi-the', 'Dòng đầu chỉ ghi hai trang bị nên mua ngay sau trang bị đầu tiên khi lợi thế: [[Tên]] [[Tên]]. Dòng sau: cách chơi khi lợi thế.', '## bat-loi', 'Như phần trên, cho lúc bất lợi.',
-      '## doi-do', 'Một tới ba dòng: [[Trang bị mua thêm]] | [[Trang bị bỏ ra]] | tình huống cần đổi', '## dau-tran', 'Một tới hai dòng.', '## giua-tran', 'Một tới hai dòng.', '## cuoi-tran', 'Một tới hai dòng.', '## muc-tieu', 'Một tới hai dòng: cách tranh Rồng và Baron với hai đội hình này.'].join('\n')]);
+      '## doi-do', 'Một tới ba dòng: [[Trang bị mua thêm]] | [[Trang bị bỏ ra]] | tình huống cần đổi', '## dau-tran', 'Một tới hai dòng.', '## giua-tran', 'Một tới hai dòng.', '## cuoi-tran', 'Một tới hai dòng.', '## muc-tieu', 'Ba tới năm dòng theo thời gian, việc của bạn ở từng mốc với hai đội hình này: Phút 1:30, Phút 6, Phút 11, Phút 19 hoặc Cắm mắt | việc cần làm. Mốc nào không có gì riêng thì bỏ.'].join('\n')]);
 }
 
 /** Khi người chơi bật chỉ gợi ý trong tướng của mình: các tướng đó ở vị trí này. Không còn tướng nào thì không giới hạn. */

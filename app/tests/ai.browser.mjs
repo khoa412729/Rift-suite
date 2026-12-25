@@ -170,6 +170,8 @@ test('phân tích: một chạm ra đủ ba trang, nội dung của AI thay bả
   assert.match(await a.text('#plan .phases'), /Dọn đủ sáu bãi/);
   await a.page.click('[data-stage=foes]');
   assert.equal(await a.page.$$eval('#plan .threats li', l => l.length), 5);
+  await a.page.click('[data-stage=map]');
+  assert.match(await a.text('#plan .when'), /Phút 6[\s\S]*Tranh Rồng cùng Jinx[\s\S]*Cắm mắt[\s\S]*phía Rồng/);
   await a.page.click('[data-stage=cases]');
   assert.match(await a.text('#plan'), /Xâm nhập rừng Kha'Zix cùng Lulu[\s\S]*Trái Tim Khổng Thần/);
   assert.equal((await a.calls()).filter(c => c.kind === 'analysis').length, 1, 'một lần gọi cho cả ba trang');
@@ -307,7 +309,7 @@ for (const [w, h] of [[360, 616], [393, 727], [720, 900], [1280, 800], [802, 293
   await a.page.click('#onward');
   await a.page.waitForSelector('#brief .ai-foot');
   await check('trước trận');
-  for (const [p, steps] of [['build', ['items', 'runes', 'swaps']], ['plan', ['phases', 'foes', 'teams', 'cases']]]) { await a.go(p); for (const s of steps) { await a.page.click(`[data-stage=${s}]`); await check(`${p} ${s}`); } }
+  for (const [p, steps] of [['build', ['items', 'runes', 'swaps']], ['plan', ['phases', 'foes', 'teams', 'map', 'cases']]]) { await a.go(p); for (const s of steps) { await a.page.click(`[data-stage=${s}]`); await check(`${p} ${s}`); } }
   await a.go('ask');
   await a.page.click('#ask-chips button:first-child');
   await a.page.waitForSelector('#ask-top .qa');

@@ -404,8 +404,11 @@ test('cả trận theo lượt: mười lượt gõ là vào đúng ô, xong th�
   await a.go('plan');
   await step('phases');
   assert.equal(await a.page.locator('.phases li').count(), 5);
+  await step('map');
+  assert.match(await a.text('#plan'), /6:00[\s\S]*Rồng và Sứ Giả[\s\S]*Cắm mắt[\s\S]*Địch đang lấy/);
+  assert.ok(await a.page.locator('.clock li').count() >= 2);
   await step('cases');
-  assert.equal(await a.page.locator('.when dt').count(), 5);
+  assert.equal(await a.page.locator('.when dt').count(), 3);
   assert.equal(await a.page.locator('.buys').count(), 2, 'thắng thế và thua thế đều nói mua gì tiếp');
   await step('foes');
   assert.equal(await a.page.locator('.threats li').count(), 5);
