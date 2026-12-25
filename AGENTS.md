@@ -9,6 +9,7 @@ Codex and Claude Code are equal technical peers within the owner's task. The own
 - Only Strategist stays, and it is now the whole Rift Suite. Core, Laboratory and Yi Lab are retired. Their last state is the branch `archive/before-strategist-only`; read from it when an ability note or item description is useful, and do not bring the modules back.
 - This replaces the earlier Core-first order, the Strategist freeze and every roadmap that depended on them.
 - The product was redesigned from scratch and lives in `app/` (design approved 2026-12-25, in `docs/superpowers/specs/`). The previous app is on the archive branch.
+- The product is one HTML file that runs offline. Do not host it on a website or add anything that needs the network (2026-12-25).
 - Add information only when it changes a piece of advice. Damage tables, prices, formulas and combination catalogues are out of scope.
 - In-game testing stays deferred (2026-12-10). Do not ask the owner for routine in-game checks.
 - Public community sources may be used for research as minimal facts in our own words, within each site's terms (2026-12-10).
@@ -28,5 +29,5 @@ Codex and Claude Code are equal technical peers within the owner's task. The own
 - No scheduled or bulk collection from third-party sites unless their terms allow it.
 - Mark what is unknown. Never invent win rates, test results or in-game checks.
 - Before editing, inspect HEAD, upstream, `git status -sb -uall`, open PRs and active jobs. Preserve existing changes.
-- Work on `dev/prematch-decision-intelligence` (draft [PR #5](https://github.com/khoa412729/Rift-suite/pull/5)). No force-push. Merging to `main` and publishing the app need the owner's approval.
+- Work on `dev/prematch-decision-intelligence` (draft [PR #5](https://github.com/khoa412729/Rift-suite/pull/5)). No force-push. Merging to `main` needs the owner's approval.
 - Report to the owner in natural Vietnamese: what changed, what remains, what needs a decision.

@@ -127,7 +127,7 @@ Những điều này chứng minh app chạy đúng và khuyên có lý. Chúng 
 3. **Lên đồ và cách chơi.**
 4. **Thay app cũ.** So với 42 mẫu, rồi xóa `strategy/`, `migration/`, `docs/audit/`, các quy trình kiểm tra cũ, và đóng PR #4, #6. Nhánh lưu trữ `archive/before-strategist-only` vẫn giữ trọn mọi thứ của nhánh này trước khi dọn.
 
-Đưa app lên một địa chỉ web để điện thoại luôn mở bản mới nhất là việc riêng, hỏi lại chủ dự án sau bước 3. Gộp vào `main` cũng vậy.
+App chỉ là một file HTML chạy không cần mạng, không đưa lên địa chỉ web (chủ dự án chốt ngày 25/12/2026). Gộp vào `main` thì hỏi chủ dự án trước.
 
 ## Phần để người làm tự quyết
 
