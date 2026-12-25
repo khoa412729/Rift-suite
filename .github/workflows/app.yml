@@ -18,6 +18,7 @@ jobs:
         with: {node-version: 22}
       - run: node --test app/tests/*.test.mjs
       - run: node app/build.mjs --check
+      - run: node app/build.mjs --ai
   screen:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -26,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright-core@1.63.0
-      - run: node --test app/tests/ui.browser.mjs
+      - run: node --test app/tests/ui.browser.mjs app/tests/ai.browser.mjs
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
           BROWSER_CHANNEL: chrome

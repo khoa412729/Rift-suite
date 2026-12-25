@@ -12,6 +12,10 @@ Trợ lý lúc cấm chọn cho Tốc Chiến: nên cấm hay chọn ai ở từ
 | Kế hoạch | Bốn bước: Giai đoạn, Đối thủ, Hai đội, Thế trận. Gồm việc cần làm từng giai đoạn, cách đối phó từng tướng địch bằng chiêu của bạn hoặc của đồng đội, tương quan từng đường, cách tranh Rồng và Baron |
 | Dữ liệu | Mở từ bước Thiết lập trên điện thoại, nằm trên thanh trang ở màn rộng. Dán patch notes của Riot hoặc bảng tỉ lệ thắng, thêm tướng mới và trang bị mới, chọn tướng sở trường, sao lưu |
 
+## Bản dùng với AI
+
+Cùng giao diện, mở trên claude.ai dưới dạng artifact riêng tư. Chạm vào lưới tướng hoặc gửi ảnh màn hình để nhập hai đội, Claude viết gợi ý chọn, cấm, trang bị và kế hoạch cho đúng trận đó, rồi trả lời câu hỏi thêm. Bản này cần mạng và dùng hạn mức Claude của người mở. Dựng bằng `node app/build.mjs --ai`. File offline ở trên không thay đổi.
+
 ## Khi game ra bản mới
 
 Mở phần **Dữ liệu** ở bước Thiết lập, mở bài patch notes của Riot (tiếng Anh hay tiếng Việt), chọn tất cả, chép rồi dán vào. App tự đọc tướng nào, món nào mạnh lên hay yếu đi, cho xem lại rồi mới tính vào gợi ý. Không cần đợi file app mới.
@@ -25,7 +29,7 @@ Mở phần **Dữ liệu** ở bước Thiết lập, mở bài patch notes c�
 | Cập nhật tỉ lệ thắng gốc | `node app/tools/update-meta.mjs` |
 | Dựng lại ảnh tướng, đồ, ngọc, phép | `python3 app/tools/update-icons.py THU_MUC_TAM` |
 | Dựng lại file app | `node app/build.mjs` |
-| Kiểm tra | `node --test app/tests/*.test.mjs` và `node --test app/tests/ui.browser.mjs` (cần Playwright) |
+| Kiểm tra | `node --test app/tests/*.test.mjs` và `node --test app/tests/ui.browser.mjs app/tests/ai.browser.mjs` (cần Playwright) |
 
 Tỉ lệ thắng lấy từ bảng công khai của Tencent, máy chủ Trung Quốc, từ Cao Thủ trở lên. Ngày lấy số hiện ngay trong app.
 
