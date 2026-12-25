@@ -70,10 +70,10 @@ test('đồ đổi phải khớp với lý do: nghiêng phép thì có kháng ph
   for (let i = 0; i < 1000; i++) {
     const b = makeBuild(data, randomDraft(i, {full: true}));
     for (const it of noted(b)) {
-      if (/nghiêng phép/.test(it.note)) assert.ok(data.items[it.name].gives.includes('mr'), `#${i} ${it.name}`);
-      if (/nghiêng vật lý/.test(it.note)) assert.ok(data.items[it.name].gives.includes('armor'), `#${i} ${it.name}`);
+      if (/thiên về phép|chống phép/.test(it.note)) assert.ok(data.items[it.name].gives.includes('mr'), `#${i} ${it.name}`);
+      if (/thiên về vật lý/.test(it.note)) assert.ok(data.items[it.name].gives.includes('armor'), `#${i} ${it.name}`);
       if (/hồi máu/.test(it.note)) assert.ok(data.items[it.name].gives.includes('antiheal'), `#${i} ${it.name}`);
-      if (/khiên/.test(it.note)) assert.ok(data.items[it.name].gives.includes('antishield'), `#${i} ${it.name}`);
+      if (/lá chắn/.test(it.note)) assert.ok(data.items[it.name].gives.includes('antishield'), `#${i} ${it.name}`);
     }
   }
 });
@@ -85,7 +85,7 @@ test('tướng đi đường lạ: dùng tạm bộ khác và nói rõ, đi rừ
   assert.ok(!build('mid', 'Lee Sin', [], []).spells.includes('Smite'));
 });
 
-test('1.000 đội hình ngẫu nhiên: bộ đồ mua được, tối đa ba món đổi, ghi chú ngắn', () => {
+test('1.000 đội hình ngẫu nhiên: bộ đồ mua được, tối đa ba món đổi (tướng đỡ đòn năm), ghi chú ngắn', () => {
   for (let i = 0; i < 1000; i++) {
     const d = randomDraft(i, {full: i % 2 === 0}), b = makeBuild(data, d), l = names(b), at = `#${i} ${d.me} ${l}`;
     assert.equal(l.length, 6, at);
@@ -93,7 +93,7 @@ test('1.000 đội hình ngẫu nhiên: bộ đồ mua được, tối đa ba m�
     assert.equal(l.filter(n => data.items[n].boots).length, 1, at);
     const g = l.map(n => data.items[n].group).filter(Boolean);
     assert.equal(new Set(g).size, g.length, at);
-    assert.ok(b.changes <= 3, at);
+    assert.ok(b.changes <= (b.type === 'tank' ? 5 : 3), at);
     for (const it of noted(b)) assert.ok(wordCount(it.note) <= 6, it.note);
     if (d.lane === 'support') assert.equal(data.items[l[0]].group, 'quest', at);
     assert.ok(!b.why || wordCount(b.why) <= 20, b.why);

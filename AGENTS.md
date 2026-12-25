@@ -6,6 +6,9 @@ Codex and Claude Code are equal technical peers within the owner's task. The own
 
 ## Owner decisions (2026-12-24)
 
+- Purpose (2026-12-25): a pre-match companion. Before each match the owner gets advice tailored to the team compositions, the draft, the matchup and the game plan, as if it were AI-powered, while staying one offline HTML file.
+- Three layers inside the one app (2026-12-25): Core is raw knowledge gathered from sources (`app/data`), Lab is where those pieces of knowledge interact (`lab.js`), Strategist is the interface the owner uses before a match. They are layers, not products; the retired modules stay retired.
+- The yardstick is tailoring: a line that reads the same in every match is not good enough. Three owner examples are pinned as tests in `app/tests/lab.test.mjs`: Rammus picked first into three magic damage dealers and an assassin, Jarvan IV when ahead and when behind, Master Yi in the Baron lane against Vayne.
 - Only Strategist stays, and it is now the whole Rift Suite. Core, Laboratory and Yi Lab are retired. Their last state is the branch `archive/before-strategist-only`; read from it when an ability note or item description is useful, and do not bring the modules back.
 - This replaces the earlier Core-first order, the Strategist freeze and every roadmap that depended on them.
 - The product was redesigned from scratch and lives in `app/` (design approved 2026-12-25, in `docs/superpowers/specs/`). The previous app is on the archive branch.
@@ -26,9 +29,11 @@ Codex and Claude Code are equal technical peers within the owner's task. The own
 
 ## Layout
 
+- `app/data/abilities.json`: what each ability does, one line of facts per champion (`Q: "stun shot long"`), no numbers. The vocabulary is the `WORDS` set in `lab.test.mjs`. Lab reads only this file and the champion tags, and stays silent about a champion that has no entry.
 - `app/data/*.json`: champions, builds, items, runes, spells, counters, synergies, lane tips (`duels`), Tencent ids (`heroes`), recent patches, win rates (`meta`). Edited by hand; these files are the source of truth.
-- Pure functions in `app/src/`: `base.js` shared helpers, `patch.js` reads pasted patch notes and win rates and layers user updates over the data, `team.js` reads a team composition, `pick.js` suggests picks and bans per turn, `draft.js` holds the draft state, `build.js`, `play.js`.
+- Pure functions in `app/src/`: `base.js` shared helpers, `patch.js` reads pasted patch notes and win rates and layers user updates over the data, `team.js` reads a team composition, `lab.js` lets two or more champions' abilities interact (who answers what, combos, lane matchups, off-lane play, when a pick runs into trouble), `pick.js` suggests picks and bans per turn, `draft.js` holds the draft state, `build.js`, `play.js`.
 - Screen in `app/src/`: `view.js` returns HTML strings, `ui.js` owns state and events, `style.css`, `index.html`.
+- One ability is promised to one opponent per plan, whether it belongs to the player or to an ally. `makeBuild` takes a mode: `match`, `ahead`, `behind`, `base` or `alt`; the first item, boots, runes and spells stay the same between `match`, `ahead` and `behind`.
 - Champion `tags` drive every suggestion, so check them against what the ability really does. The evidence is one note per ability on the archive branch: `git show origin/archive/before-strategist-only:core/knowledge/champion_mechanics.json` (version 7.3h, `updates` holds 7.3i). `cc` means a hard crowd control the champion can land alone, `leap` a dash that carries it into a fight, `ranged` a ranged basic attack, `stopsCC` an ability that blocks or removes crowd control.
 - `app/build.mjs` accepts only single-line `import {…} from './x.js';` and `export const|function`, with modules in dependency order.
 - `app/build.mjs` writes the single offline file `app/dist/rift-suite.html`. Rebuild and commit it with every change under `app/data`, `app/src` or `app/assets`; CI compares them.

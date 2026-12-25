@@ -310,7 +310,7 @@ export function start(base, pics) {
     const el = e.target.closest('button');
     if (!el) return;
     const d = el.dataset;
-    if (d.page) go(d.page, d.step);
+    if (d.page) { if (d.mode) mode = d.mode; go(d.page, d.step); }
     else if (d.stage) goStage(d.stage);
     else if (d.banfor) { banFor = d.banfor; draw(); $('qb').focus(); }
     else if (d.putban) { banOne(d.putban); $('qb').focus(); }

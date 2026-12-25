@@ -44,9 +44,17 @@ Trên điện thoại, vuốt ngang ở Trang bị và Kế hoạch để sang b
 
 Đặc điểm của tướng được đối chiếu lại với ghi chú từng chiêu của Core ở nhánh lưu trữ. Đó là phần đáng giữ nhất của Core: không đưa số vào app, chỉ dùng để biết đặc điểm nào là đúng.
 
-**Trang bị.** Đồ theo trận, bộ gốc, kiểu khác; món khởi đầu; món nên đổi khi gặp đúng tướng địch nào; ngọc, phép, năm cấp đầu. Người dùng sửa được bộ đồ.
+**Ba lớp trong một app.** Chủ dự án nói rõ vì sao ban đầu có Core và Lab: Core là kiến thức thô gom từ các nguồn, Lab là nơi các kiến thức ấy tương tác với nhau, Strategist là giao diện để chuẩn bị trước trận. Đích đến là một người đồng hành trước trận: lời khuyên riêng cho đội hình, lượt cấm chọn, kèo đấu và kế hoạch trận, như có AI đứng sau nhưng vẫn là một file HTML chạy không cần mạng.
 
-**Kế hoạch.** Cách thắng, việc của mình, điều phải tránh, ai gánh, ai mở, ai bảo vệ, năm giai đoạn, đường đi rừng theo phía bùa Đỏ, địch nào đáng dè, đường nào lợi, so sức đầu giữa cuối trận, chơi quanh Rồng, khi thua, ngang, thắng. Chép được để gửi đồng đội.
+- Core: `app/data/abilities.json` ghi từng chiêu của 144 tướng làm được gì, không có số.
+- Lab: `app/src/lab.js` cho chiêu của hai tướng gặp nhau. Từ đó biết chiêu nào ngắt, chặn, né hay giải được chiêu nào; hai đồng đội nối chiêu ra sao; kèo đường của mọi cặp, kể cả khi đi lệch vị trí; và khi nào lựa chọn của mình gặp khó, cần chơi khác đi.
+- Strategist: lý do chọn, câu đầu trận, trang Đối thủ, mục "Điều chỉnh" ở Trước trận và trang bị theo thế trận đều lấy kết luận của Lab.
+
+Ba ví dụ của chủ dự án là bài kiểm tra cố định: Rammus chọn đầu rồi gặp ba tướng sát thương phép và một sát thủ; Jarvan IV lúc lợi thế và lúc bất lợi; Master Yi đi đường Baron gặp Vayne. Thêm một bài đo độ riêng: đổi đội hình thì dưới 20% số câu ở Trước trận được phép giữ nguyên. Mỗi chiêu chỉ được dặn dành cho một địch.
+
+**Trang bị.** Đồ theo trận, bộ khi lợi thế, bộ khi bất lợi, bộ gốc, kiểu khác; món khởi đầu; món nên đổi khi gặp đúng tướng địch nào; ngọc, phép, năm cấp đầu. Người dùng sửa được bộ đồ.
+
+**Kế hoạch.** Cách thắng, việc của mình, điều phải tránh, ai gánh, ai mở, ai bảo vệ, năm giai đoạn, đường đi rừng theo phía bùa Đỏ, địch nào cần đề phòng và dùng chiêu nào để đối phó, đường nào lợi, so sức đầu giữa cuối trận, chơi quanh Rồng, khi thua, ngang, thắng. Chép được để gửi đồng đội.
 
 **Dữ liệu.** Một ô dán cho cả patch notes lẫn bảng tỉ lệ thắng, app tự nhận ra. Thêm tướng mới (tính giống một tướng có sẵn), thêm đồ, bỏ đồ, sao lưu ra file.
 
