@@ -51,6 +51,119 @@ export function bestStyle(data, names, least = 3) {
   return {...STYLES[top.id], ...top};
 }
 
+/** Đếm những thứ quyết định một đội đánh thế nào. */
+function tally(data, names) {
+  const is = (n, ...t) => t.every(x => has(data, n, x)), pick = ok => names.filter(ok), {ad, ap} = damageOf(data, names);
+  const deals = n => is(n, 'dps') || is(n, 'burst'), dash = n => is(n, 'dashes') || is(n, 'dive');
+  return {
+    n: names.length, ad, ap, front: pick(n => is(n, 'front')), ranged: pick(n => is(n, 'ranged')), stealth: pick(n => is(n, 'stealth')), heal: pick(n => is(n, 'heal')), cc: pick(n => is(n, 'cc')),
+    reach: pick(n => is(n, 'dive') || is(n, 'engage')), engage: pick(n => is(n, 'engage')), deals: pick(deals), peel: pick(n => is(n, 'peel') || is(n, 'shield')), late: pick(n => is(n, 'late') && !is(n, 'early')), early: pick(n => is(n, 'early')),
+    slow: pick(n => is(n, 'front') && !is(n, 'ranged') && !is(n, 'dashes') && !is(n, 'engage')),
+    tank: pick(n => is(n, 'front') && !deals(n) && (is(n, 'engage') || is(n, 'peel')) && !(is(n, 'dashes') && is(n, 'dive'))),
+    guard: pick(n => is(n, 'peel') && !is(n, 'front')), assassin: pick(n => !is(n, 'front') && !is(n, 'ranged') && is(n, 'burst') && (dash(n) || is(n, 'stealth'))),
+    soft: pick(n => isSquishyCarry(data, n)).sort((a, b) => is(b, 'immobile') - is(a, 'immobile') || is(b, 'dps') - is(a, 'dps')),
+    carry: pick(n => is(n, 'dps') && !is(n, 'front')).sort((a, b) => is(b, 'ranged') - is(a, 'ranged') || is(b, 'late') - is(a, 'late')),
+  };
+}
+
+const most = t => Math.max(3, t.n - 1), few = t => t.n < 5 ? 'chưa có' : 'không có', they = t => t.n < 5 ? 'Địch hiện' : 'Địch';
+/** Người gây sát thương duy nhất không phải tướng đỡ đòn hay bảo vệ, nếu đội chỉ có đúng một người như vậy. */
+const lone = t => { const l = t.deals.filter(n => !t.front.includes(n) && !t.guard.includes(n)); return l.length === 1 ? l[0] : null; };
+/** Đội nghiêng hẳn về một phía thì cách đánh do chính điều đó quyết định, không theo lối đánh thông thường. Xét từ trên xuống.
+ *  `like`: gần với lối đánh nào. `beat(u, t, we)`: cách đội u thắng đội t này, `we` là lối đánh và lúc mạnh của đội u.
+ *  `win`: cách đội này thắng. `picks`: tướng nên chọn khi gặp. */
+const SHAPES = [
+  {id: 'wall', like: 'front', name: 'Bền bỉ, ít sát thương', is: t => t.tank.length >= most(t) && t.deals.length < 2,
+    beat: (u, t) => lone(t) ? `${they(t)} chỉ có ${lone(t)} gây sát thương chính: khống chế ${lone(t)} trước, sau đó hạ lần lượt tướng đỡ đòn.` : `${they(t)} bền nhưng ít sát thương: kéo dài giao tranh, hạ lần lượt tướng gần nhất, đứng giãn cách.`,
+    win: 'Khống chế liên tiếp từng mục tiêu, dùng lợi thế sau giao tranh để lấy Rồng và trụ.', avoid: 'Tránh truy đuổi, đội ít sát thương nên khó hạ gục mục tiêu bỏ chạy.',
+    picks: [['late', 0.8, 'Địch ít sát thương, có đủ thời gian để phát triển.']]},
+  {id: 'heavy', like: 'front', name: 'Cận chiến, kém cơ động', is: t => t.slow.length >= most(t),
+    beat: (u, t, we) => `${they(t)} ${t.ranged.length ? 'chủ yếu' : 'chỉ'} đánh gần, kém cơ động: ${u.ranged.length > 1 && we.way !== 'front' ? 'giữ khoảng cách và thả diều, không giao tranh ở lối hẹp.' : we.way === 'front' ? 'giao tranh ở nơi rộng, dồn sát thương vào từng mục tiêu.' : 'không đối đầu cả nhóm, đẩy nhiều đường để kéo giãn đội hình.'}`,
+    win: 'Buộc địch giao tranh trong hang hoặc lối hẹp, cùng tiến một lúc để không bị thả diều.', avoid: 'Tránh truy đuổi tướng cơ động và giằng co tầm xa.',
+    picks: [['kite', 1.6, 'Giữ được khoảng cách với đội hình đánh gần.'], ['brittle', -1.2, 'Phải áp sát một đội hình toàn tướng bền.']]},
+  {id: 'bulky', like: 'front', name: 'Toàn tướng đỡ đòn', is: t => t.front.length >= most(t),
+    beat: (u, t) => lone(t) ? `${they(t)} nhiều tướng đỡ đòn che cho ${lone(t)}: tiếp cận ${lone(t)} từ cánh hoặc hạ lần lượt tướng gần nhất.` : `${they(t)} gần như toàn tướng đỡ đòn: hạ lần lượt tướng gần nhất, cần xuyên giáp hoặc xuyên kháng phép.`,
+    win: 'Cùng tiến một lúc, dồn vào mục tiêu gần nhất rồi lấy ngay Rồng hoặc trụ.', avoid: 'Tránh giằng co tầm xa và để địch thả diều.', picks: []},
+  {id: 'guard', like: 'protect', name: 'Nhiều bảo vệ, ít sát thương', is: t => t.n > 3 && t.guard.length > 2 && t.front.length < 2 && t.deals.filter(n => !t.guard.includes(n)).length < 2,
+    beat: (u, t, we) => we.late ? `${they(t)} nhiều bảo vệ nhưng ít sát thương: phát triển an toàn, giao tranh khi đã có đủ trang bị.` : lone(t) ? `${they(t)} dồn bảo vệ cho ${lone(t)}: giao tranh từ sớm, buộc địch dùng hết chiêu rồi hạ ${lone(t)}.` : `${they(t)} nhiều bảo vệ nhưng ít sát thương: chủ động giao tranh từ sớm, dồn cả đội vào từng mục tiêu.`,
+    win: 'Đi sát nhau và kéo dài giao tranh để hồi máu, lá chắn phát huy hết tác dụng.', avoid: 'Tránh đi lẻ, đội khó tự hạ gục mục tiêu khi tách nhóm.',
+    picks: [['reach', 1.2, 'Địch ít sát thương, dễ áp sát từ sớm.'], ['early', 0.9, 'Mạnh đầu trận, tận dụng lúc địch ít sát thương.']]},
+  {id: 'assassin', like: 'pick', name: 'Dồn sát thương cận chiến', is: t => t.assassin.length > 2 && t.front.length < 2,
+    beat: () => 'Địch có nhiều tướng dồn sát thương: luôn đi theo nhóm, giữ khống chế cho kẻ lao vào đầu tiên.',
+    win: 'Bắt lẻ liên tục từ sớm, mỗi mạng hạ gục đổi thành trụ hoặc Rồng.', avoid: 'Tránh giao tranh chính diện 5 đấu 5 khi địch còn đủ khống chế.',
+    picks: [['front', 1, 'Đủ bền trước đội hình dồn sát thương.'], ['escape', 1.2, 'Tự thoát thân được khi địch áp sát.']]},
+  {id: 'glass', like: 'poke', name: 'Đánh xa, không có đỡ đòn', is: t => t.n > 3 && !t.front.length && t.ranged.length >= most(t),
+    beat: (u, t, we) => we.way === 'poke' ? `Địch ${few(t)} tướng đỡ đòn: gây sát thương từ xa trước, áp sát ngay khi có mục tiêu thấp máu.` : u.reach.length ? `Địch ${few(t)} tướng đỡ đòn: mở giao tranh nhanh từ cánh, không giằng co tầm xa.` : `Địch ${few(t)} tướng đỡ đòn: phục kích trong bụi hoặc sau tường, không giằng co tầm xa.`,
+    win: 'Gây sát thương từ xa, lùi dần khi địch áp sát, chỉ tiến lên khi hơn quân số.', avoid: 'Tránh vào khu vực thiếu tầm nhìn, đội không có người đỡ đòn.',
+    picks: [['reach', 1.4, 'Địch không có tướng đỡ đòn để cản đường.']]},
+  {id: 'late', like: 'late', name: 'Mạnh về cuối trận', is: t => t.n > 3 && t.late.length >= most(t),
+    beat: (u, t, we) => we.late ? 'Hai đội đều mạnh về cuối trận: không đổi mạng, giành từng mục tiêu, giữ lượng vàng ngang địch.' : 'Địch cần nhiều thời gian để phát triển: ép giao tranh, lấy Rồng và trụ từ sớm.',
+    win: 'Giữ trụ, trao đổi mục tiêu, chờ đủ trang bị rồi mới giao tranh lớn.', avoid: 'Tránh giao tranh sớm, nhường Rồng đầu khi thiếu người.', goal: 'Chỉ tranh Rồng khi đủ người, nếu không thì đẩy trụ ở phía đối diện.',
+    picks: [['early', 1.2, 'Gây áp lực sớm khi địch còn yếu.']]},
+];
+const FITS = {
+  kite: (data, n) => has(data, n, 'ranged') && !has(data, n, 'front') && ['cc', 'dashes', 'peel'].some(t => has(data, n, t)),
+  brittle: (data, n) => !has(data, n, 'ranged') && !has(data, n, 'front') && !has(data, n, 'antitank'),
+  escape: (data, n) => has(data, n, 'ranged') && !has(data, n, 'front') && has(data, n, 'dashes'),
+  reach: (data, n) => has(data, n, 'dive') || has(data, n, 'engage'),
+};
+/** Địch gần như chỉ có một loại sát thương. Biết từ bốn tướng trở lên mới nói. */
+const oneType = t => t.n < 4 || t.ad + t.ap < 1.8 ? null : t.ap < 0.6 ? 'ad' : t.ad < 0.6 ? 'ap' : null;
+
+/** Câu của từng lối đánh chỉ dùng được khi thứ nó nhắc tới có thật trong trận. Trả về null thì phải tìm lối khác. */
+const TRUE = {
+  dive: (t, u) => u.n < 3 ? {win: 'Cả đội cùng áp sát tuyến sau của địch, hạ gục rồi rút lui.'} : !u.soft.length ? null
+    : {win: `Cả đội cùng áp sát ${join(u.soft.slice(0, 2))}, hạ gục rồi rút lui.`, ...u.front.length ? {} : {avoid: 'Tránh tiến vào riêng lẻ, chờ cả đội cùng áp sát.'}},
+  wombo: t => t.engage.length ? {} : null,
+  poke: t => t.ranged.length > 1 ? {} : null,
+  protect: t => t.carry.length && t.peel.length ? {win: `Cả đội bảo vệ ${t.carry[0]} để gây sát thương liên tục.`, avoid: `Tránh truy đuổi và để ${t.carry[0]} lại một mình.`} : null,
+  front: t => t.front.length && t.deals.some(n => !t.front.includes(n)) ? {} : null,
+};
+/** Lối đánh thông thường thì đối phó thế nào khi câu chung không hợp với trận này: thứ nó nhắc tới không có, hoặc đội mình cũng đánh lối đó. */
+const FACE = {
+  wombo: (t, u, we) => we.way === 'wombo' ? 'Hai đội đều mạnh khi giao tranh tổng: chờ địch dùng chiêu cuối trước rồi phản công.' : null,
+  poke: (t, u, we) => we.way === 'poke' ? 'Hai đội đều đánh từ xa: giữ tầm nhìn hai bên cánh, tiến lên khi địch vừa dùng chiêu.' : null,
+  pick: (t, u, we) => we.way === 'split' ? 'Người đẩy lẻ cần mắt canh hai bên đường, bốn người còn lại đi cùng nhau.' : null,
+  tempo: (t, u, we) => we.way === 'tempo' || we.early ? 'Hai đội đều mạnh ở đầu trận: tới Rồng trước địch, tránh đổi mạng khi thiếu người.' : null,
+  protect: t => t.peel.length ? null : 'Tiếp cận chủ lực địch từ sớm, trước khi địch đủ trang bị.',
+  front: (t, u, we) => we.way === 'front' ? 'Hai đội đều mạnh khi đối đầu: giữ khống chế cho kẻ tiến lên trước, dồn vào một mục tiêu.' : u.ranged.length ? t.soft.length ? `Thả diều tuyến trước, tiếp cận ${t.soft[0]} từ cánh, tránh đối đầu trực diện.` : 'Thả diều tuyến trước, hạ lần lượt tướng gần nhất, tránh đối đầu trực diện.'
+    : t.soft.length ? `Tránh đối đầu trực diện, tiếp cận ${t.soft[0]} từ cánh.` : 'Tránh đối đầu trực diện, tách từng tướng ra để hạ gục.',
+};
+
+/** Lối đánh mà cách đối phó đội dị đã loại: gặp đội cận chiến kém cơ động thì không lao vào, gặp đội dồn sát thương thì không đi lẻ. */
+const UNFIT = {heavy: ['dive', 'front', 'wombo'], late: ['protect'], assassin: ['split'], wall: ['pick']};
+
+/** Đội mạnh lúc nào so với đội kia. Biết từ bốn tướng mỗi bên mới nói. */
+export function peakOf(data, us, them) {
+  if (us.length < 4 || them.length < 4) return null;
+  const a = powerOf(data, us), b = powerOf(data, them), d = a.map((x, i) => x - b[i]);
+  return d[0] - d[2] > 0.55 ? 'early' : d[2] - d[0] > 0.55 ? 'late' : null;
+}
+
+/** Lối đánh đội này dùng được trong trận: thứ câu đó nhắc tới phải có thật và không bị đội kia hóa giải sẵn. */
+function wayOf(data, names, others) {
+  const t = tally(data, names), u = tally(data, others), shape = SHAPES.find(s => s.is(t)), foe = others.length > 2 ? SHAPES.find(s => s.is(u)) : null, order = lean(data, names);
+  const fits = order.map(({id}) => ({id, more: TRUE[id] ? TRUE[id](t, u) : {}})).filter(x => x.more), found = fits.find(x => !UNFIT[foe?.id]?.includes(x.id)) ?? fits[0];
+  return {t, shape, top: order[0], style: {...STYLES[found.id], ...found.more}, plan: shape?.name ?? STYLES[found.id].name, way: shape?.like ?? found.id};
+}
+
+/** Đọc đội `names` khi gặp đội `others`: nghiêng về đâu (`name`), nên đánh lối nào trong trận này (`plan`), thắng bằng cách nào, đội kia nên đối phó ra sao và cần lưu ý gì. */
+export function readTeam(data, names, others = []) {
+  if (names.length < 3) return null;
+  const {t, shape, top, style, plan} = wayOf(data, names, others), u = tally(data, others), peak = peakOf(data, others, names);
+  const we = {way: others.length > 2 ? wayOf(data, others, names).way : null, early: peak === 'early', late: peak === 'late'};
+  if (we.way === 'late') we.late = true;
+  const type = oneType(t), hidden = t.stealth;
+  const note = hidden.length > 2 ? `Địch có ${join(hidden.slice(0, 3))} tàng hình: giữ chiêu diện rộng cho lúc địch lộ diện.`
+    : t.heal.length > 2 ? 'Địch hồi máu nhiều: ít nhất hai người cần mua trang bị giảm hồi máu.'
+    : type ? `Địch gần như chỉ có sát thương ${type === 'ad' ? 'vật lý: cả đội ưu tiên giáp' : 'phép: cả đội ưu tiên kháng phép'}.`
+    : t.n > 4 && t.cc.length < 2 && u.reach.length ? `Địch gần như không có khống chế: ${u.reach[0]} có thể áp sát trước.` : null;
+  return {
+    shape: shape?.id ?? null, id: top.id, by: top.by, name: shape?.name ?? STYLES[top.id].name, plan, goal: shape ? STYLES[shape.like]?.goal ?? shape.goal : style.goal, note,
+    win: shape?.win ?? style.win, avoid: shape?.avoid ?? style.avoid, beat: shape?.beat(u, t, we) ?? FACE[top.id]?.(t, u, we) ?? STYLES[top.id].beat,
+  };
+}
+
 /** Thêm tướng này thì hợp lối đánh của đội mình tới đâu, trị lối đánh của địch tới đâu. */
 export function styleReasons(data, name, mates, enemies) {
   const out = [], ours = bestStyle(data, mates, 2), theirs = bestStyle(data, enemies), s = scaleOf(data);
@@ -58,7 +171,10 @@ export function styleReasons(data, name, mates, enemies) {
     const fit = (worth(data, name, ours.id) - s[ours.id].mean) / s[ours.id].sd;
     if (fit > 0.8) out.push({score: cap(0.35 * ours.by * cap(fit, 1.6), 1.2), text: `Phù hợp lối ${ours.name.toLowerCase()} của đội.`, kind: 'style'});
   }
-  if (theirs && theirs.by > 0.9 && !PLAIN.includes(theirs.id)) {
+  const t = enemies.length > 2 ? tally(data, enemies) : null, shape = t && SHAPES.find(x => x.is(t)), type = t && oneType(t);
+  for (const [fit, score, text] of shape?.picks ?? []) if (FITS[fit] ? FITS[fit](data, name) : has(data, name, fit)) out.push({score, text, kind: score > 0 ? 'answer' : 'minus'});
+  if (type && has(data, name, 'front')) out.push({score: 0.8, text: `Địch gần như chỉ có sát thương ${type === 'ad' ? 'vật lý, lên giáp' : 'phép, lên kháng phép'} là đủ.`, kind: 'answer'});
+  if (!shape && theirs && theirs.by > 0.9 && !PLAIN.includes(theirs.id)) {
     const hits = theirs.answer.filter(t => has(data, name, t)).length;
     if (hits) out.push({score: cap(0.55 * theirs.by * (hits > 1 ? 1.3 : 1), 1.5), text: theirs.good, kind: 'answer'});
   }
@@ -82,10 +198,11 @@ export function rolesOf(data, names, lanes = {}) {
 }
 
 /** Những chỗ đội còn thiếu, kèm việc nên làm để đỡ. Chưa đủ ba tướng thì chưa nói. */
-export function gapsOf(data, names) {
+export function gapsOf(data, names, others = []) {
   if (names.length < 3) return [];
+  const wall = others.length > 2 && SHAPES.find(s => s.is(tally(data, others)))?.id === 'wall';
   const none = t => !names.some(n => has(data, n, t)), many = t => names.filter(n => has(data, n, t)), {ad, ap} = damageOf(data, names), out = [];
-  if (none('front')) out.push({id: 'front', text: 'Không có tướng đỡ đòn: giao tranh nhanh rồi rút, tránh kéo dài.'});
+  if (none('front')) out.push({id: 'front', text: wall ? 'Không có tướng đỡ đòn: giữ khoảng cách, không để địch khống chế cả nhóm.' : 'Không có tướng đỡ đòn: giao tranh nhanh rồi rút, tránh kéo dài.'});
   if (none('engage')) out.push({id: 'engage', text: 'Thiếu tướng mở giao tranh: chiếm vị trí trước, buộc địch chủ động.'});
   if (many('cc').length < 2) out.push({id: 'cc', text: 'Ít khống chế: khó giữ chân mục tiêu, chỉ truy đuổi khi hơn quân số.'});
   if (ad + ap > 1.8 && ap < 0.6) out.push({id: 'ap', text: 'Gần như chỉ có sát thương vật lý, địch dễ lên giáp.'});
@@ -96,7 +213,7 @@ export function gapsOf(data, names) {
   return out;
 }
 
-export function readComp(data, names, lanes = {}) {
+export function readComp(data, names, lanes = {}, others = []) {
   const {ad, ap} = damageOf(data, names);
-  return {known: names.length, style: bestStyle(data, names), gaps: gapsOf(data, names), ad: ad + ap ? ad / (ad + ap) : null, power: powerOf(data, names), roles: rolesOf(data, names, lanes)};
+  return {known: names.length, style: readTeam(data, names, others), gaps: gapsOf(data, names, others), ad: ad + ap ? ad / (ad + ap) : null, power: powerOf(data, names), roles: rolesOf(data, names, lanes)};
 }

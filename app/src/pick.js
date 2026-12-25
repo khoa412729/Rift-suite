@@ -38,16 +38,17 @@ export function versus(data, name, lane, enemies) {
   };
   const is = t => n => has(data, n, t);
   if (me('stopsAttacks')) group(is('attacks'), 0.8, 2.4, s => `Khắc chế tướng đánh thường: ${s}.`);
-  if (me('stopsDashes')) group(is('dashes'), 0.7, 2.1, s => `Chặn được chiêu lướt của ${s}.`);
+  const leaps = n => is('dashes')(n) || is('leap')(n);
+  if (me('stopsDashes')) group(leaps, 0.7, 2.1, s => `Chặn được chiêu lướt của ${s}.`);
   if (me('stopsProjectiles')) group(is('projectile'), 0.4, 1.2, s => `Chặn được đạn của ${s}.`);
-  if (me('stopsCC')) group(n => is('engage')(n) && is('cc')(n), 0.6, 1.8, s => `Miễn nhiễm khống chế của ${s}.`);
+  if (me('stopsCC')) group(n => is('engage')(n) && is('cc')(n), 0.6, 1.8, s => `Vô hiệu hóa được khống chế của ${s}.`);
   if (me('stopsPoke')) group(is('poke'), 0.5, 1.5, s => `R chặn sát thương tầm xa của ${s}.`);
   if (me('stealsUlt')) group(is('bigUlt'), 0.8, 2.4, s => `Đánh cắp được R của ${s}.`);
   if (me('resistsMagic')) group(n => data.champions[n].dmg === 'ap' && damageShare(data, n) === 1, 0.7, 2.1, s => `Kháng phép tốt trước ${s}.`);
   if (me('dive') || me('pick')) group(n => is('immobile')(n) && isSquishyCarry(data, n), 0.5, 1.5, s => `Dễ bắt ${s} do không có chiêu cơ động.`);
   if (me('cc')) group(n => is('reset')(n) && is('attacks')(n) && !is('immobile')(n), 0.6, 1.2, s => `Có khống chế để giữ chân ${s}.`);
   if (me('attacks')) group(is('stopsAttacks'), 1.1, 3.3, s => `Đòn đánh kém hiệu quả trước ${s}.`, false);
-  if (me('dashes')) group(is('stopsDashes'), 0.9, 2.7, s => `Khó áp sát khi gặp ${s}.`, false);
+  if (leaps(name)) group(is('stopsDashes'), 0.9, 2.7, s => `Chiêu lướt bị ${s} chặn.`, false);
   if (me('projectile')) group(is('stopsProjectiles'), 0.6, 1.8, s => `Đạn dễ bị ${s} chặn.`, false);
   if (me('immobile')) group(is('dive'), 0.5, 2, s => `Không có chiêu cơ động, dễ bị ${s} bắt.`, false);
   const fronts = foes.map(f => f[1]).filter(is('front'));
@@ -130,10 +131,14 @@ export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1
   return {name, lane, main, win: row?.[0] ?? null, row, score: reasons.reduce((s, r) => s + r.score, 0), reasons: reasons.sort((a, b) => Math.abs(b.score) - Math.abs(a.score))};
 }
 
-/** Lý do để hiện: tỉ lệ thắng đã có con số riêng nên không nhắc lại; khoản nặng nhất trước, thêm điều đáng ngại nếu có, không vượt quá số chữ cho phép. */
-function shown(data, s) {
+/** Lý do để hiện: tỉ lệ thắng đã có con số riêng nên không nhắc lại; khoản nặng nhất trước, thêm điều đáng ngại nếu có, không vượt quá số chữ cho phép.
+ *  `seen`: lý do đầu của các gợi ý đứng trên, đã nói rồi thì đưa lý do khác lên trước. */
+function shown(data, s, seen = new Set()) {
   const good = s.reasons.filter(r => r.score >= 0.4 && r.kind !== 'meta' && r.kind !== 'main'), bad = s.reasons.filter(r => r.score <= (r.kind === 'open' ? -0.4 : -1.5));
   if (!good.length) good.push({score: 0, text: `${data.champions[s.name].role}.`, kind: 'role'});
+  const fresh = good.findIndex(r => !seen.has(r.text));
+  if (fresh > 0) good.unshift(...good.splice(fresh, 1));
+  seen.add(good[0].text);
   const out = [good[0]];
   for (const r of [...bad, ...good.slice(1)]) {
     if (out.length < 2 && wordCount(`${out[0].text} ${r.text}`) <= TEXT_WORDS) out.push(r);
@@ -157,7 +162,7 @@ export function suggestPicks(data, draft, limit = 3) {
   const top = all.slice(0, limit), best = all.find(s => s.main);
   // Khuyên tướng không biết chơi thì vô ích: tướng tủ tốt nhất luôn có một chỗ, trừ khi trận này quá tệ.
   if (best && !top.includes(best) && best.score > -0.5) { top.pop(); top.splice(2, 0, best); }
-  const picks = top.map(s => shown(data, s));
+  const seen = new Set(), picks = top.map(s => shown(data, s, seen));
   let avoid = null, worst = -2;
   for (const s of all.filter(x => !top.includes(x))) {
     const row = data.meta.lanes[draft.lane][s.name];
@@ -215,8 +220,9 @@ export function suggestTurn(data, draft, side, limit = 3) {
   const all = [...best.values()].sort((a, b) => b.rank - a.rank || a.name.localeCompare(b.name)), picks = [], per = {};
   const most = open.length > 1 ? Math.max(1, Math.ceil(limit / open.length)) : limit;
   for (const s of all) if (picks.length < limit && (per[s.lane] ?? 0) < most) { per[s.lane] = (per[s.lane] ?? 0) + 1; picks.push(s); }
+  const seen = new Set();
   return {side, picks: picks.sort((a, b) => b.rank - a.rank).map(s => {
-    const x = shown(data, s);
+    const x = shown(data, s, seen);
     return foe ? {...x, answer: answerTo(data, draft, s.name), all: x.all.map(theirs), reasons: x.reasons.map(theirs)} : x;
   })};
 }

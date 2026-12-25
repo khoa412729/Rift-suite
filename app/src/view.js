@@ -57,7 +57,7 @@ const foeGap = s => s.replace(/: .*/, '.').replace(/địch/g, 'đội ta');
 export function teams(us, them, open = false) {
   if (us.known < 3 && them.known < 3) return '';
   const col = (c, cls, who) => `<div class="team ${cls}"><p class="tag">${who}</p>${c.known < 3 ? '<h3>Chưa đủ dữ liệu</h3><p>Cần ít nhất ba tướng để phân tích lối chơi.</p>'
-    : `<h3>${esc(c.style.name)}</h3><p>${esc(cls === 'us' ? c.style.win : c.style.beat)}</p>${split(c)}${c.gaps.length ? `<ul class="why">${c.gaps.slice(0, 3).map(g => `<li class="${cls === 'us' ? 'bad' : 'good'}">${esc(cls === 'us' ? g.text : foeGap(g.text))}</li>`).join('')}</ul>` : cls === 'us' ? '<ul class="why"><li class="good">Đội hình cân bằng.</li></ul>' : ''}`}</div>`;
+    : `<h3>${esc(cls === 'us' ? c.style.plan : c.style.name)}</h3><p>${esc(cls === 'us' ? c.style.win : c.style.beat)}</p>${split(c)}${c.gaps.length ? `<ul class="why">${c.gaps.slice(0, 3).map(g => `<li class="${cls === 'us' ? 'bad' : 'good'}">${esc(cls === 'us' ? g.text : foeGap(g.text))}</li>`).join('')}</ul>` : cls === 'us' ? '<ul class="why"><li class="good">Đội hình cân bằng.</li></ul>' : ''}`}</div>`;
   return `<details class="setup" data-key="teams"${open ? ' open' : ''}><summary>Phân tích hai đội</summary><div class="teams">${col(us, 'us', 'Đội ta')}${col(them, 'them', 'Đội địch và cách đối phó')}</div>${us.known > 2 && them.known > 2 ? powerBars(us.power, them.power) : ''}</details>`;
 }
 

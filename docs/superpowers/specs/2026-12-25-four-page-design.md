@@ -40,6 +40,10 @@ Trên điện thoại, vuốt ngang ở Trang bị và Kế hoạch để sang b
 
 **Chọn tướng.** Mười lượt theo thứ tự 1-2-2-2-2-1, đội mình chọn trước hay sau, bạn chọn thứ mấy cũng được. Lượt của bạn gợi ý cho bạn; lượt đồng đội gợi ý cho các đường còn trống; lượt địch đoán họ lấy ai và mình đáp bằng ai; lượt đôi có thêm gợi ý theo cặp. Có tướng định chơi, tướng tủ, chế độ nhập tự do, đổi đường, kéo đổi chỗ, lùi từng bước. Đủ ba tướng thì đọc lối đánh của mỗi đội trong tám lối, chỗ thiếu, tỉ lệ sát thương, mạnh lúc nào.
 
+**Đội hình dị.** Chủ dự án hỏi app có đủ chi tiết cho mọi khả năng không, ví dụ gặp năm đấu sĩ nặng. Tám lối đánh không đủ cho các đội nghiêng hẳn về một phía, nên app xét trước bảy kiểu: bền nhưng ít sát thương, cận chiến kém cơ động, toàn đỡ đòn, nhiều bảo vệ ít sát thương, nhiều sát thủ, đánh xa không có đỡ đòn, và mạnh về cuối trận. Mỗi kiểu có cách đối phó, cách thắng nếu là đội mình và loại tướng nên chọn. Thêm lưu ý khi địch chỉ có một loại sát thương, hồi máu nhiều, tàng hình nhiều hoặc không có khống chế. Cách đối phó xét cả đội mình, nên không có hai câu trái nhau, và không câu nào nhắc tới thứ không có trong trận.
+
+Đặc điểm của tướng được đối chiếu lại với ghi chú từng chiêu của Core ở nhánh lưu trữ. Đó là phần đáng giữ nhất của Core: không đưa số vào app, chỉ dùng để biết đặc điểm nào là đúng.
+
 **Trang bị.** Đồ theo trận, bộ gốc, kiểu khác; món khởi đầu; món nên đổi khi gặp đúng tướng địch nào; ngọc, phép, năm cấp đầu. Người dùng sửa được bộ đồ.
 
 **Kế hoạch.** Cách thắng, việc của mình, điều phải tránh, ai gánh, ai mở, ai bảo vệ, năm giai đoạn, đường đi rừng theo phía bùa Đỏ, địch nào đáng dè, đường nào lợi, so sức đầu giữa cuối trận, chơi quanh Rồng, khi thua, ngang, thắng. Chép được để gửi đồng đội.

@@ -1,7 +1,7 @@
 // Trạng thái và thao tác trên màn hình. Tính toán nằm ở các file khác, chữ và hình nằm ở view.js.
 import {LANES, lanesOf} from './base.js';
 import {readPaste, applyUpdates, restoreUpdates, freshPatches, itemChange} from './patch.js';
-import {readComp} from './team.js';
+import {readComp, readTeam} from './team.js';
 import {suggestPicks, suggestTurn, suggestPairs, suggestBans, turnNote} from './pick.js';
 import {newMatch, toDraft, lanesNow, mineOf, isEmpty, turnsOf, nextTurn, isDouble, seat, add, drop, ban, unban, bansOf, MAX_BANS, setLaneOf, setUp, isFull, isStale, cyclePool, restorePool, restore, search} from './draft.js';
 import {makeBuild} from './build.js';
@@ -121,8 +121,8 @@ export function start(base, pics) {
       $(id).innerHTML = (match.turns ? [0, 1, 2, 3, 4].map(i => ({i, name: match[side][i], lane: match[side][i] ? laneOf(match[side][i]) : side === 'allies' && i === match.slot ? match.lane : null, turn: turns.find(t => t.side === side && t.i === i).n, mine: side === 'allies' && i === match.slot, now: to?.kind === 'seat' && to.side === side && to.i === i}))
         : LANES.map((lane, i) => ({i, name: at[lane] ?? null, lane, mine: side === 'allies' && lane === match.lane, now: to?.kind === 'lane' && to.side === side && to.lane === lane})))
         .map(t => tile({...t, art, side, picked: held === t.name && Boolean(held)})).join('');
-      const c = side === 'allies' ? [d.me, ...Object.values(d.allies)].filter(Boolean) : Object.values(d.enemies), style = readComp(data, c).style;
-      $(`${id}-head`).innerHTML = `${side === 'allies' ? 'Đội ta' : 'Đội địch'}${style ? `<span>${esc(style.name)}</span>` : ''}`;
+      const ours = [d.me, ...Object.values(d.allies)].filter(Boolean), foes = Object.values(d.enemies), style = side === 'allies' ? readTeam(data, ours, foes)?.plan : readTeam(data, foes, ours)?.name;
+      $(`${id}-head`).innerHTML = `${side === 'allies' ? 'Đội ta' : 'Đội địch'}${style ? `<span>${esc(style)}</span>` : ''}`;
     }
   }
 
@@ -204,7 +204,7 @@ export function start(base, pics) {
       drawTurn(d);
       if (stage === 'setup') $('setup').innerHTML = setupBody(data, {match, opt, open: keys.has('more'), pool});
       else if (stage === 'ban') { drawBan(d); drawFound('qb', 'found-ban', 'putban'); }
-      else { drawBoard(d); drawFound(); drawKit(d); drawAdvice(d); $('teams').innerHTML = teams(readComp(data, Object.values(us), us), readComp(data, Object.values(d.enemies), d.enemies), keys.has('teams')); }
+      else { drawBoard(d); drawFound(); drawKit(d); drawAdvice(d); $('teams').innerHTML = teams(readComp(data, Object.values(us), us, Object.values(d.enemies)), readComp(data, Object.values(d.enemies), d.enemies, Object.values(us)), keys.has('teams')); }
     } else ({brief: drawBrief, build: drawBuild, plan: drawPlan, data: drawData})[page]();
   }
   /** Mỗi lần sang trang hay sang bước là một mốc, để nút Quay lại của máy về đúng chỗ trước và tải lại vẫn ở chỗ đang xem. */

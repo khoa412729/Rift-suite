@@ -1,0 +1,173 @@
+// Đội hình dị: năm đấu sĩ nặng, năm sát thủ, năm xạ thủ... Lời khuyên cho cả đội phải nhận ra và nói đúng.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {data, LANES, draft, wordCount} from './load.mjs';
+import {suggestPicks} from '../src/pick.js';
+import {makeBuild} from '../src/build.js';
+import {makePlan, makeBrief, planText} from '../src/play.js';
+import {readTeam} from '../src/team.js';
+import {isSquishyCarry, damageOf} from '../src/base.js';
+
+const team = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
+const tag = (n, t) => data.champions[n].tags.includes(t), some = (l, t) => l.some(n => tag(n, t));
+const US = ['Camille', 'Lee Sin', 'Orianna', 'Jinx', 'Thresh'];
+const against = (them, lane = 'dragon', us = US) => {
+  const all = team(us), me = all[lane];
+  delete all[lane];
+  const d = draft({lane, me, allies: all, enemies: team(them)}), plan = makePlan(data, d);
+  return {d, plan, brief: makeBrief(data, d, plan)};
+};
+const how = b => b.find(x => x.title === 'Hướng thắng').lines.join(' ');
+
+const ODD = [
+  ['heavy', ['Darius', 'Volibear', 'Mordekaiser', 'Garen', 'Sett'], /chỉ đánh gần[\s\S]*giữ khoảng cách/],
+  ['wall', ['Malphite', 'Amumu', 'Galio', 'Ornn', 'Leona'], /ít sát thương[\s\S]*kéo dài giao tranh/],
+  ['bulky', ['Darius', 'Amumu', 'Swain', 'Garen', 'Leona'], /toàn tướng đỡ đòn[\s\S]*xuyên giáp/],
+  ['guard', ['Lulu', 'Janna', 'Karma', 'Soraka', 'Nami'], /ít sát thương[\s\S]*từ sớm/],
+  ['assassin', ['Akali', 'Zed', "Kha'Zix", 'Talon', 'Pyke'], /đi theo nhóm[\s\S]*giữ khống chế/],
+  ['glass', ['Vayne', 'Graves', 'Tristana', 'Jinx', 'Senna'], /không có tướng đỡ đòn[\s\S]*từ cánh/],
+  ['glass', ['Vladimir', 'Lillia', 'Orianna', 'Ziggs', 'Lux'], /không có tướng đỡ đòn/],
+  ['late', ['Nasus', 'Master Yi', 'Kassadin', 'Jinx', 'Sion'], /thời gian[\s\S]*từ sớm/],
+];
+
+test('đội hình dị nào cũng được nhận ra và phần trước trận nói đúng cách đối phó', () => {
+  for (const [id, them, text] of ODD) {
+    assert.equal(readTeam(data, them, US).shape, id, them.join(', '));
+    for (const lane of LANES) assert.match(how(against(them, lane).brief), text, `${id} ${lane}`);
+  }
+  assert.equal(readTeam(data, ['Garen', 'Lee Sin', 'Ahri', 'Jinx', 'Thresh'], US).shape, null, 'đội bình thường thì không gán là đội dị');
+});
+
+test('cả đội che cho một chủ lực thì lời khuyên phải nhắm vào chủ lực đó', () => {
+  const beat = l => readTeam(data, l, US).beat;
+  assert.match(beat(['Malphite', 'Amumu', 'Galio', 'Jinx', 'Leona']), /Jinx/);
+  assert.match(beat(['Shen', 'Karma', 'Lulu', "Kog'Maw", 'Janna']), /Kog'Maw/);
+  assert.match(beat(['Darius', 'Sett', 'Swain', 'Vayne', 'Leona']), /Vayne/);
+  assert.notEqual(readTeam(data, ['Shen', 'Zed', 'Karma', 'Jinx', 'Lulu'], US).shape, 'guard', 'còn hai nguồn sát thương thì không gọi là ít sát thương');
+});
+
+test('mới biết một phần đội địch, hoặc có tướng đánh xa xen vào thì không nói quá', () => {
+  const beat = l => readTeam(data, l, US).beat;
+  assert.match(beat(['Darius', 'Garen', 'Sett', 'Jinx', 'Nasus']), /chủ yếu đánh gần/);
+  assert.match(beat(['Darius', 'Garen', 'Sett']), /^Địch hiện/);
+  assert.doesNotMatch(beat(['Darius', 'Garen', 'Sett', 'Mordekaiser', 'Nasus']), /hiện/);
+});
+
+test('đội mình không ai đánh xa thì không khuyên thả diều', () => {
+  const melee = ['Fiora', 'Lee Sin', 'Akali', 'Yasuo', 'Leona'];
+  const said = how(against(ODD[0][1], 'mid', melee).brief);
+  assert.doesNotMatch(said, /thả diều|giữ khoảng cách/i);
+  assert.match(said, /đẩy nhiều đường/);
+});
+
+test('một loại sát thương, nhiều hồi máu, nhiều tàng hình đều có lưu ý riêng', () => {
+  const note = l => readTeam(data, l, US).note;
+  assert.match(note(['Fiora', 'Lee Sin', 'Graves', 'Draven', 'Leona']), /vật lý[\s\S]*giáp/);
+  assert.match(note(['Rumble', 'Lillia', 'Orianna', 'Ziggs', 'Lux']), /phép[\s\S]*kháng phép/);
+  assert.match(note(['Aatrox', 'Warwick', 'Vladimir', 'Samira', 'Soraka']), /giảm hồi máu/);
+  assert.match(note(['Teemo', 'Evelynn', 'Akali', 'Twitch', 'Pyke']), /tàng hình/);
+});
+
+test('gợi ý chọn tướng đổi theo đội dị và nói vì sao', () => {
+  const top = (them, lane) => suggestPicks(data, draft({lane, enemies: team(them)}), 3).picks;
+  const heavy = top(ODD[0][1], 'mid');
+  assert.ok(heavy.some(p => tag(p.name, 'ranged') && p.all.some(r => /khoảng cách với đội hình đánh gần/.test(r.text))), heavy.map(p => p.name).join(', '));
+  assert.ok(top(ODD[5][1], 'jungle').every(p => tag(p.name, 'dive') || tag(p.name, 'engage')), 'địch không có người cản thì chọn tướng áp sát được');
+  assert.ok(top(ODD[4][1], 'baron').some(p => tag(p.name, 'front')), 'nhiều sát thủ thì cần tướng bền');
+  for (const [id, them] of ODD) for (const lane of LANES) for (const p of top(them, lane)) assert.ok(p.reasons.length, `${id} ${lane} ${p.name} phải có lý do`);
+  assert.ok(top(ODD[4][1], 'dragon').every(p => tag(p.name, 'dashes') || tag(p.name, 'peel') || !tag(p.name, 'immobile')), 'gặp sát thủ thì xạ thủ phải tự thoát thân được');
+});
+
+test('tên lối đánh của đội mình khớp với cách thắng đang khuyên', () => {
+  const mine = readTeam(data, US, ODD[0][1]);
+  assert.equal(mine.plan, 'Bắt lẻ', 'gặp đội đấu sĩ nặng thì không đề tên lối áp sát rồi lại khuyên cách khác');
+  assert.match(mine.win, /bắt lẻ/);
+});
+
+test('ba gợi ý cạnh nhau không lặp cùng một lý do khi vẫn còn lý do khác để nói', () => {
+  for (const [id, them] of ODD) for (const lane of LANES) {
+    const picks = suggestPicks(data, draft({lane, enemies: team(them)}), 3).picks, seen = new Set();
+    for (const p of picks) {
+      const first = p.reasons[0].text, other = p.all.filter(r => r.score >= 0.4 && !['meta', 'main'].includes(r.kind) && !seen.has(r.text));
+      assert.ok(!seen.has(first) || !other.length, `${id} ${lane} ${p.name}: ${first}`);
+      seen.add(first);
+    }
+  }
+});
+
+/** Mỗi câu nói về một thứ thì thứ đó phải có thật trong trận. */
+function claims(text, us, them, at) {
+  const say = (re, ok, why) => { if (re.test(text)) assert.ok(ok, `${at}: "${text}" nhưng ${why}`); };
+  say(/xạ thủ và pháp sư địch|tiếp cận xạ thủ|mục tiêu mỏng rồi/i, them.some(n => isSquishyCarry(data, n)), 'địch không có tướng mỏng');
+  say(/giao tranh lâu với tướng đỡ đòn/, some(them, 'front'), 'địch không có tướng đỡ đòn');
+  say(/đi sau tướng đỡ đòn|Tuyến trước đỡ đòn/, some(us, 'front'), 'đội mình không có tướng đỡ đòn');
+  say(/tuyến sau tấn công/, us.some(n => !tag(n, 'front')), 'đội mình không có tuyến sau');
+  say(/^Thả diều|giữ khoảng cách và thả diều/, some(us, 'ranged'), 'đội mình không ai đánh xa');
+  say(/một tướng mở giao tranh rồi/, some(us, 'engage'), 'đội mình không ai mở giao tranh');
+  say(/^Địch không có tướng đỡ đòn/, !some(them, 'front'), 'địch có tướng đỡ đòn');
+  say(/chỉ đánh gần/, !some(them, 'ranged'), 'địch có tướng đánh xa');
+  say(/chủ yếu đánh gần/, them.filter(n => !tag(n, 'ranged')).length > them.length / 2, 'phần lớn địch đánh xa');
+  say(/Buộc địch dùng hết chiêu bảo vệ/, some(them, 'peel') || some(them, 'shield'), 'địch không có chiêu bảo vệ');
+  say(/^Địch gần như chỉ có sát thương vật lý/, damageOf(data, them).ap < damageOf(data, them).ad / 2, 'địch có sát thương phép');
+  say(/^Địch gần như chỉ có sát thương phép/, damageOf(data, them).ad < damageOf(data, them).ap / 2, 'địch có sát thương vật lý');
+  say(/Hạ gục một chủ lực địch/, them.some(n => isSquishyCarry(data, n)), 'địch không có chủ lực mỏng');
+  say(/Kết liễu/, them.some(n => isSquishyCarry(data, n)), 'địch không có mục tiêu mỏng');
+}
+
+/** Hai câu trong cùng một kế hoạch không được bảo làm hai việc ngược nhau. */
+const CLASH = [
+  [/giữ khoảng cách và thả diều|tướng gần nhất, tránh đối đầu/, /^Cả đội cùng áp sát|^Cùng tiến một lúc|^Buộc địch giao tranh trong hang|^Tuyến trước đỡ đòn/],
+  [/giằng co tầm xa\.? ?(?!và để)/, /^Gây sát thương từ xa|^Cấu rỉa địch xuống|cấu rỉa mọi mục tiêu/],
+  [/ít sát thương: kéo dài giao tranh/, /tránh kéo dài\.$/],
+  [/ép giao tranh, lấy Rồng|giao tranh từ sớm/, /chờ đủ trang bị/],
+  [/^Giữ máu, nhường mục tiêu đầu/, /kết thúc sớm|Có đủ người tại Rồng đầu|^Đội ta mạnh hơn ở đầu trận/],
+  [/luôn đi theo nhóm|^Di chuyển theo cặp/, /^Một tướng đẩy đường xa/],
+  [/đối đầu trực diện|không đối đầu cả nhóm/, /^Tuyến trước đỡ đòn|^Chiếm vị trí trước cửa hang|^Cùng tiến một lúc/],
+  [/^Giữ giãn cách, buộc địch/, /giao tranh ở lối hẹp để chiêu trúng/],
+];
+function agree(plan, brief, at) {
+  const said = [plan.win, plan.dont, plan.power?.text, ...plan.gaps.map(g => g.text), ...plan.phases.find(p => p.id === 'mid').lines, ...brief.at(-1).lines].filter(Boolean);
+  for (const [a, b] of CLASH) { const x = said.find(l => a.test(l)), y = said.find(l => b.test(l)); assert.ok(!x || !y, `${at}: "${x}" trái với "${y}"`); }
+}
+
+test('mọi đội ghép từ tướng bất kỳ, kể cả năm tướng cùng một đặc điểm: không câu nào nói về thứ không có trong trận', () => {
+  const names = Object.keys(data.champions), tags = [...new Set(names.flatMap(n => data.champions[n].tags))];
+  let s = 11;
+  const rnd = n => { s = (s * 1103515245 + 12345) % 2147483648; return Math.floor(s / 2147483648 * n); };
+  const five = (pool, used) => { const l = pool.filter(n => !used.has(n)), out = []; while (out.length < 5) { const from = l.length ? l : names.filter(n => !used.has(n)), n = from.splice(rnd(from.length), 1)[0]; used.add(n); out.push(n); } return out; };
+  const kind = i => i % 3 ? names.filter(n => tag(n, tags[Math.floor(i / 3) % tags.length])) : names;
+  const wins = new Set();
+  for (let i = 0; i < 2500; i++) {
+    const used = new Set(), them = five(kind(i), used), us = five(i % 5 ? names : kind(i + 1), used), lane = LANES[i % 5], at = `${us.join(', ')} gặp ${them.join(', ')}`;
+    const {d, plan, brief} = against(them, lane, us), build = makeBuild(data, d);
+    assert.equal(build.items.length, 6, at);
+    const said = [plan.win, plan.job, plan.dont, ...plan.phases.flatMap(p => p.lines), ...plan.objectives.map(o => o.text), ...Object.values(plan.states), ...brief.flatMap(b => b.lines)];
+    for (const line of said) {
+      assert.ok(line && !/undefined|null|\{/.test(line), `${at}: ${line}`);
+      assert.ok(wordCount(line) <= 25, `${wordCount(line)} chữ: ${line}`);
+      claims(line, us, them, at);
+    }
+    agree(plan, brief, at);
+    assert.ok(planText(data, d, plan).length > 100);
+    assert.ok(wordCount(brief.flatMap(b => b.lines).join(' ')) <= 125, `${at}: ${brief.flatMap(b => b.lines).join(' ')}`);
+    wins.add(how(brief));
+  }
+  assert.ok(wins.size > 400, `chỉ có ${wins.size} cách đánh khác nhau`);
+});
+
+test('đặc điểm của tướng khớp với chiêu thật trong trò chơi', () => {
+  // Đối chiếu với mô tả từng chiêu ở nhánh archive/before-strategist-only, tệp core/knowledge/champion_mechanics.json.
+  for (const n of ['Mordekaiser', 'Darius', 'Jax', 'Fiddlesticks', 'Brand', 'Irelia', 'Hecarim', 'Yasuo']) assert.ok(tag(n, 'cc'), `${n} có khống chế cứng`);
+  for (const n of ['Alistar', 'Sivir', 'Fiora', 'Dr. Mundo', 'Morgana']) assert.ok(tag(n, 'stopsCC'), `${n} chặn hoặc gỡ được khống chế`);
+  assert.ok(!tag('Zed', 'stealth'), 'Zed không tàng hình');
+  assert.equal(Object.keys(data.champions).filter(n => tag(n, 'ranged')).length, 71);
+});
+
+test('đội mình là đội dị thì hướng thắng cũng theo đúng đội đó', () => {
+  const win = us => readTeam(data, us, ['Garen', 'Lee Sin', 'Ahri', 'Jinx', 'Thresh']).win;
+  assert.match(win(ODD[0][1]), /hang|lối hẹp/);
+  assert.match(win(ODD[4][1]), /[Bb]ắt lẻ/);
+  assert.match(win(ODD[3][1]), /kéo dài giao tranh/);
+  assert.match(win(ODD[5][1]), /từ xa/);
+  assert.equal(new Set(ODD.map(x => win(x[1]))).size, 7);
+});
