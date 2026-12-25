@@ -77,7 +77,7 @@ export function setupBody(data, {match: m, opt, open, pool}) {
 
 export function sources(data) {
   const old = Math.floor((Date.now() - Date.parse(data.meta.date)) / 864e5), v = data.patches[0]?.v;
-  return `<p class="src">Tỉ lệ thắng ngày ${day(data.meta.date)}, ${esc(data.meta.tier)}, ${esc(data.meta.source)}${v ? `. Bản cập nhật gần nhất: ${esc(v)}` : ''}.${old > 30 ? ` <b>Số liệu đã cũ ${old} ngày, hãy thay mới tại trang Cập nhật.</b>` : ''}</p>`;
+  return `<p class="src">Tỉ lệ thắng ngày ${day(data.meta.date)}, ${esc(data.meta.tier)}, ${esc(data.meta.source)}${v ? `. Bản cập nhật gần nhất: ${esc(v)}` : ''}.${old > 30 ? ` <b>Số liệu đã cũ ${old} ngày.</b>` : ''}</p>${old > 30 ? `<p class="row">${button('data-page="data"', 'Cập nhật dữ liệu', 'quiet')}</p>` : ''}`;
 }
 
 const changed = c => c ? `<em class="${c.dir > 0 ? 'good' : 'bad'}">${c.dir > 0 ? 'được tăng' : 'bị giảm'} ở bản ${esc(c.v)}</em>` : '';
@@ -85,8 +85,8 @@ export function hero(art, name, role, extra) {
   return `<header class="hero"><span class="pic wide">${art.poster(name)}</span><span class="pic">${art.poster(name)}</span><div><h1>${esc(name)}</h1><p>${esc(role)}</p>${extra}</div></header>`;
 }
 
-/** Trang nào cũng chia thành từng bước theo trình tự của app cũ, mỗi bước gọn một màn. */
-export const STEPS = {build: [['items', 'Trang bị'], ['runes', 'Ngọc, chiêu'], ['swaps', 'Tình huống']], plan: [['brief', 'Trước trận'], ['phases', 'Giai đoạn'], ['foes', 'Đối thủ'], ['teams', 'Hai đội'], ['cases', 'Thế trận']]};
+/** Trang dài thì chia thành từng bước, mỗi bước gọn một màn. Tên bước không trùng tên trang để khỏi nhầm hai thanh. */
+export const STEPS = {build: [['items', 'Thứ tự mua'], ['runes', 'Ngọc, chiêu'], ['swaps', 'Tình huống']], plan: [['phases', 'Giai đoạn'], ['foes', 'Đối thủ'], ['teams', 'Hai đội'], ['cases', 'Thế trận']]};
 export const stageBar = (steps, now) => steps.map(([k, text, count]) => `<button type="button" data-stage="${k}"${k === now ? ' aria-current="step"' : ''}>${text}${count ? ` <small>${count}</small>` : ''}</button>`).join('');
 
 /** Phép và ngọc cần đặt trước khi vào trận. Thứ nào đổi so với mặc định thì ghi vì ai. */
@@ -104,32 +104,42 @@ export function wrongLane(data, name, lane) {
 }
 export const kitNotes = (data, b) => Object.entries(b.notes).map(([n, why]) => `<p class="note-kit">Dùng <b>${esc(data.spells[n] ?? data.runes[n].vn)}</b> vì ${esc(why)}.</p>`).join('');
 
-export function buildPage(art, data, {name, lane, note, build: b, mode, change, editing, step}) {
+/** Đang xem tướng khác thì ghi rõ là của ai và luôn có đường về tướng của mình. */
+const aside = (note, back) => note ? `<div class="aside"><p class="note">${esc(note)}</p>${back ? button('data-do="mine"', esc(back), 'quiet') : ''}</div>` : '';
+
+export function buildPage(art, data, {name, lane, note, back, build: b, mode, change, editing, step}) {
   const it = n => data.items[n]?.vn ?? n, cell = (n, note_, k) => `<li>${art.icon(n)}<b>${k}</b><span>${esc(it(n))}</span>${note_ ? `<small>${esc(note_)}</small>` : ''}${changed(change(n))}</li>`;
   const list = (sel, i, ok) => `<select data-slot="${i}" aria-label="${i === 5 ? 'Giày' : `Món ${i + 1}`}">${Object.entries(data.items).filter(([, x]) => !x.start && ok(x)).sort((a, z) => a[1].vn.localeCompare(z[1].vn, 'vi')).map(([n, x]) => `<option value="${esc(n)}"${n === sel ? ' selected' : ''}>${esc(x.vn)}</option>`).join('')}</select>`;
   const plain = b.items.filter(i => !data.items[i.name].boots).map(i => i.name), shoes = b.items.find(i => data.items[i.name].boots).name;
   const part = {
     items: () => `<div class="chips strong" role="group" aria-label="Phương án trang bị">${[['match', 'Theo trận'], ['base', 'Mặc định'], ...b.hasAlt ? [['alt', 'Phương án khác']] : []].map(([k, t]) => button(`data-mode="${k}" aria-pressed="${k === mode}"`, t)).join('')}</div>
   ${b.why ? `<p class="lead">${esc(b.why)}</p>` : ''}${b.own ? '<p class="lead">Bộ trang bị do bạn tùy chỉnh.</p>' : ''}
-  <h2>Thứ tự mua</h2><p class="start">${art.icon(b.start)}<span>Khởi đầu: <b>${esc(it(b.start))}</b></span></p>
+  <p class="start">${art.icon(b.start)}<span>Khởi đầu: <b>${esc(it(b.start))}</b></span></p>
   <ol class="items">${b.items.map((i, k) => cell(i.name, i.note, k + 1)).join('')}</ol>`,
     runes: () => `<div class="pair"><div><h2>Phép và ngọc</h2>${kit(art, data, b)}${kitNotes(data, b)}</div>
   <div><h2>Nâng chiêu</h2><ol class="levels">${b.levels.map((l, i) => `<li class="${l}"><small>Cấp ${i + 1}</small>${l}</li>`).join('')}</ol><p>Sau đó ưu tiên ${b.skill[0]}, tiếp theo ${b.skill[1]}. Luôn nâng R khi có thể.</p></div></div>`,
     swaps: () => `${b.swaps.length ? `<ul class="swaps">${b.swaps.map(s => `<li>${art.icon(s.out)}<span class="to" aria-label="đổi thành">→</span>${art.icon(s.item)}<p><b>${esc(s.when)}</b> Mua ${esc(it(s.item))} thay ${esc(it(s.out))}.</p></li>`).join('')}</ul>` : '<p>Chưa cần thay đổi trang bị với đội hình địch hiện tại.</p>'}
   <details class="setup" data-key="edit"${editing ? ' open' : ''}><summary>Tùy chỉnh trang bị</summary><p>Thay đổi được lưu trên thiết bị này.</p><div class="edit">${plain.map((n, i) => list(n, i, x => !x.boots)).join('')}${list(shoes, 5, x => x.boots)}</div><p class="row">${button('data-do="save-build"', 'Lưu', 'go')}${b.own ? button('data-do="reset-build"', 'Khôi phục mặc định', 'quiet') : ''}</p></details>`,
   };
-  return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, `${note ? `<p class="note">${esc(note)}</p>` : ''}${lanesOf(data, name).length > 1 ? `<div class="chips">${lanesOf(data, name).map(l => button(`data-look="${esc(name)}" data-lane="${l}" aria-pressed="${l === lane}"`, LANE[l])).join('')}</div>` : ''}`)}
+  return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, `${aside(note, back)}${lanesOf(data, name).length > 1 ? `<div class="chips">${lanesOf(data, name).map(l => button(`data-look="${esc(name)}" data-lane="${l}" aria-pressed="${l === lane}"`, LANE[l])).join('')}</div>` : ''}`)}
   ${part[step]()}`;
 }
 
 const EDGE = {1: ['good', 'Lợi thế'], 0: ['', 'Cân bằng'], [-1]: ['bad', 'Bất lợi']};
-export function planPage(art, data, {name, lane, note, plan: p, brief, build: b, red, step}) {
+const edge = e => `<em class="${EDGE[e][0]}">${EDGE[e][1]}</em>`;
+
+/** Những điều cần nhớ khi vào trận, gom vào một màn. */
+export function briefPage(art, data, {name, lane, note, brief, build: b}) {
+  return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, aside(note))}
+  <div class="ready">${kitStrip(art, data, b)}${kitNotes(data, b)}<p>Khởi đầu <b>${esc(data.items[b.start]?.vn ?? b.start)}</b>. Nâng ${b.levels.slice(0, 3).join(', ')}, ưu tiên ${b.skill[0]}.</p></div>
+  <div class="brief">${brief.map(x => `<section><h2>${x.title}${x.who.length ? `<span class="faces">${x.who.map(art.face).join('')}</span><span class="names">${x.who.map(esc).join(', ')}</span>` : ''}${x.edge === null || x.edge === undefined ? '' : edge(x.edge)}</h2>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</section>`).join('')}</div>${button('data-do="copy"', 'Sao chép kế hoạch', 'quiet copy')}`;
+}
+
+export function planPage(art, data, {name, lane, note, plan: p, red, step}) {
   const role = [['Sát thương chính', p.roles.carry], ['Mở giao tranh', p.roles.engage], ['Bảo vệ', p.roles.peel]].filter(r => r[1]);
-  const when = rows => `<dl class="when">${rows.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, edge = e => `<em class="${EDGE[e][0]}">${EDGE[e][1]}</em>`;
+  const when = rows => `<dl class="when">${rows.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   const blank = '<h2>Chưa có thông tin đội địch</h2><p>Nhập tướng địch tại trang Chọn tướng để xem mối đe dọa và tương quan từng đường.</p>';
   const part = {
-    brief: () => `<div class="ready">${kitStrip(art, data, b)}${kitNotes(data, b)}<p>Khởi đầu <b>${esc(data.items[b.start]?.vn ?? b.start)}</b>. Nâng ${b.levels.slice(0, 3).join(', ')}, ưu tiên ${b.skill[0]}.</p></div>
-  <div class="brief">${brief.map(x => `<section><h2>${x.title}${x.who.length ? `<span class="faces">${x.who.map(art.face).join('')}</span><span class="names">${x.who.map(esc).join(', ')}</span>` : ''}${x.edge === null || x.edge === undefined ? '' : edge(x.edge)}</h2>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</section>`).join('')}</div>${button('data-do="copy"', 'Sao chép kế hoạch', 'quiet copy')}`,
     phases: () => `${p.path ? `<div class="chips"><span>Bùa Đỏ của đội ta ở phía</span>${[['baron', 'Baron'], ['dragon', 'Rồng']].map(([v, t]) => button(`data-red="${v}" aria-pressed="${red === v}"`, t)).join('')}</div>` : ''}
   <ol class="phases">${p.phases.map(x => `<li><h3>${x.title}</h3>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</li>`).join('')}</ol>`,
     cases: () => `<div class="cols"><div><h2>Tranh Rồng và Baron</h2>${when(p.objectives.map(o => [o.when, o.text]))}</div><div><h2>Theo thế trận</h2>${when([['Bất lợi', p.states.behind], ['Cân bằng', p.states.even], ['Lợi thế', p.states.ahead]])}</div></div>`,
@@ -138,7 +148,7 @@ export function planPage(art, data, {name, lane, note, plan: p, brief, build: b,
   ${p.power ? `<h2>Sức mạnh theo thời điểm</h2>${powerBars(p.power.us, p.power.them)}` : ''}
   ${p.lanes.length ? `<h2>Tương quan từng đường</h2><ul class="edges">${p.lanes.map(l => `<li><b>${LANE[l.lane]}</b><span class="faces">${l.us.map(art.face).join('')}</span>${edge(l.edge)}<span class="faces">${l.them.map(art.face).join('')}</span>${l.why ? `<p>${esc(l.why)}</p>` : ''}</li>`).join('')}</ul>` : blank}`,
   };
-  return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, note ? `<p class="note">${esc(note)}</p>` : '')}${part[step]()}`;
+  return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, aside(note))}${part[step]()}`;
 }
 
 const DIR = [[1, 'Được tăng'], [0, 'Không đổi'], [-1, 'Bị giảm']];
@@ -158,7 +168,7 @@ export function dataPage(art, data, {updates: u, pool, paste, opt, keys, fresh})
   const names = Object.keys(data.champions).sort((a, b) => a.localeCompare(b)), pick = (id, label, list, none) => `<label>${label}<select id="${id}">${none ? `<option value="">${none}</option>` : ''}${list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`;
   const goods = Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), latest = data.patches[0];
   const own = [...Object.entries(u.champions).map(([n, c]) => [`champions|${n}`, `${n}: tính theo ${c.like}, vị trí ${join(c.lanes.map(l => LANE[l]))}`]), ...Object.entries(u.items).map(([n, c]) => [`items|${n}`, `${n}: tính theo ${data.items[c.like]?.vn ?? c.like}`]), ...u.gone.map(n => [`gone|${n}`, `${n}: đã bị loại khỏi trò chơi`]), ...Object.keys(u.builds).map(k => [`builds|${k}`, `${k.split('|')[0]}, ${LANE[k.split('|')[1]]}: trang bị tùy chỉnh`]), ...u.patches.map(p => [`patches|${p.v}`, `Bản ${p.v}: ${p.champions.length} tướng, ${p.items.length} trang bị`]), ...u.meta ? [['meta|', `Tỉ lệ thắng ngày ${day(u.meta.date)}, ${u.meta.source}`]] : []];
-  return `<header class="plainhead"><h1>Cập nhật dữ liệu</h1><p>${latest ? `Phiên bản mới nhất đã ghi nhận: <b>${esc(latest.v)}</b>${latest.date ? ` (${day(latest.date)})` : ''}` : 'Chưa ghi nhận bản cập nhật nào'}. Tỉ lệ thắng tính tới ngày <b>${day(data.meta.date)}</b>.</p>${fresh.length ? `<p>Bản ${join(fresh.map(p => esc(p.v)))} chưa phản ánh đầy đủ trong tỉ lệ thắng, vì vậy gợi ý được điều chỉnh theo các tướng được tăng hoặc bị giảm sức mạnh.</p>` : ''}</header>
+  return `<header class="plainhead"><div class="top"><h1>Cập nhật dữ liệu</h1>${button('data-do="close"', 'Đóng', 'quiet')}</div><p>${latest ? `Phiên bản mới nhất đã ghi nhận: <b>${esc(latest.v)}</b>${latest.date ? ` (${day(latest.date)})` : ''}` : 'Chưa ghi nhận bản cập nhật nào'}. Tỉ lệ thắng tính tới ngày <b>${day(data.meta.date)}</b>.</p>${fresh.length ? `<p>Bản ${join(fresh.map(p => esc(p.v)))} chưa phản ánh đầy đủ trong tỉ lệ thắng, vì vậy gợi ý được điều chỉnh theo các tướng được tăng hoặc bị giảm sức mạnh.</p>` : ''}</header>
   <section class="paste"><h2>Cập nhật theo patch notes</h2><ol class="steps"><li>Mở <a href="${PAGES.notes}" target="_blank" rel="noopener noreferrer">trang cập nhật của Riot</a> và chọn bài patch notes mới nhất, tiếng Anh hoặc tiếng Việt.</li><li>Chọn toàn bộ nội dung và sao chép.</li><li>Dán vào ô bên dưới.</li></ol>
   <textarea id="paste" rows="4" placeholder="Dán patch notes hoặc bảng tỉ lệ thắng" aria-label="Dán patch notes hoặc bảng tỉ lệ thắng"></textarea><div id="preview">${preview(art, data, paste)}</div>
   <p class="src">Để thay tỉ lệ thắng, mở <a href="${PAGES.rates}" target="_blank" rel="noopener noreferrer">số liệu của Tencent</a>, sao chép toàn bộ rồi dán vào ô trên. Có thể dùng bảng tự nhập, mỗi dòng gồm: đường, tướng, thắng, chọn, cấm.</p></section>

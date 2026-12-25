@@ -7,13 +7,14 @@ Trợ lý lúc cấm chọn cho Tốc Chiến: nên cấm hay chọn ai ở từ
 | Trang | Có gì |
 |---|---|
 | Chọn tướng | Ba bước: Thiết lập, Cấm, Chọn. Nhập tướng cấm của từng đội, tối đa năm tướng mỗi đội, rồi nhập theo mười lượt. Lượt của bạn, của đồng đội hay của địch đều có gợi ý kèm lý do. Chốt tướng xong, phép và ngọc hiện ngay để đặt trong trò chơi. Có thể chuyển sang nhập tự do |
-| Trang bị | Ba bước: Trang bị, Ngọc và chiêu, Tình huống. Có bộ theo trận, bộ mặc định và phương án khác; nêu rõ trang bị cần đổi khi gặp từng tướng địch. Tùy chỉnh được bộ trang bị |
-| Kế hoạch | Năm bước: Trước trận, Giai đoạn, Đối thủ, Hai đội, Thế trận. Bước đầu gom những điều cần nhớ khi vào trận: phép, ngọc, cách đấu với đối thủ cùng đường, việc cần làm khi giao tranh, tướng cần đề phòng và hướng thắng |
-| Cập nhật | Dán patch notes của Riot hoặc bảng tỉ lệ thắng, thêm tướng mới và trang bị mới, chọn tướng sở trường, sao lưu |
+| Trước trận | Những điều cần nhớ khi vào trận, gom vào một màn: phép, ngọc, cách đấu với đối thủ cùng đường, việc cần làm khi giao tranh, tướng cần đề phòng và hướng thắng |
+| Trang bị | Ba bước: Thứ tự mua, Ngọc và chiêu, Tình huống. Có bộ theo trận, bộ mặc định và phương án khác; nêu rõ trang bị cần đổi khi gặp từng tướng địch. Tùy chỉnh được bộ trang bị |
+| Kế hoạch | Bốn bước: Giai đoạn, Đối thủ, Hai đội, Thế trận. Gồm việc cần làm từng giai đoạn, mối đe dọa, tương quan từng đường, cách tranh Rồng và Baron |
+| Dữ liệu | Mở từ bước Thiết lập trên điện thoại, nằm trên thanh trang ở màn rộng. Dán patch notes của Riot hoặc bảng tỉ lệ thắng, thêm tướng mới và trang bị mới, chọn tướng sở trường, sao lưu |
 
 ## Khi game ra bản mới
 
-Vào trang **Cập nhật**, mở bài patch notes của Riot (tiếng Anh hay tiếng Việt), chọn tất cả, chép rồi dán vào. App tự đọc tướng nào, món nào mạnh lên hay yếu đi, cho xem lại rồi mới tính vào gợi ý. Không cần đợi file app mới.
+Mở phần **Dữ liệu** ở bước Thiết lập, mở bài patch notes của Riot (tiếng Anh hay tiếng Việt), chọn tất cả, chép rồi dán vào. App tự đọc tướng nào, món nào mạnh lên hay yếu đi, cho xem lại rồi mới tính vào gợi ý. Không cần đợi file app mới.
 
 ## Sửa mã và dữ liệu gốc
 

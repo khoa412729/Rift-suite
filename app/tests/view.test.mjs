@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {data, randomDraft} from './load.mjs';
-import {STEPS, sprites, card, banRow, setupBody, teams, buildPage, planPage, dataPage} from '../src/view.js';
+import {STEPS, sprites, card, banRow, setupBody, teams, buildPage, briefPage, planPage, dataPage} from '../src/view.js';
 import {suggestPicks, suggestTurn, suggestBans} from '../src/pick.js';
 import {readComp} from '../src/team.js';
 import {makeBuild} from '../src/build.js';
@@ -21,7 +21,8 @@ test('600 đội hình ngẫu nhiên: trang nào cũng dựng ra được, khôn
     const page = {name: d.me, lane: d.lane, note: null, change: n => itemChange(data, n), editing: false, mode: 'match'};
     const build = makeBuild(data, d), plan = makePlan(data, d);
     for (const [step] of STEPS.build) clean(buildPage(art, data, {...page, build, step}), `${at} ${step}`);
-    for (const [step] of STEPS.plan) clean(planPage(art, data, {...page, plan, build, brief: makeBrief(data, d, plan), red: null, step}), `${at} ${step}`);
+    clean(briefPage(art, data, {...page, build, brief: makeBrief(data, d, plan)}), `${at} trước trận`);
+    for (const [step] of STEPS.plan) clean(planPage(art, data, {...page, plan, red: null, step}), `${at} ${step}`);
     clean(teams(readComp(data, us, {...d.allies, [d.lane]: d.me}), readComp(data, foe, d.enemies)), at);
     if (i % 10) continue;
     const open = {...d, me: null};

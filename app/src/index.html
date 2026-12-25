@@ -11,9 +11,10 @@
 <body>
 <nav class="tabs" id="tabs" aria-label="Các trang">
   <button type="button" data-page="draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M4 4v4l7 7M4 4h4l7 7M20 4l-5 5M20 4v4l-4 4M20 4h-4M6 14l-2 2 4 4 2-2M18 14l2 2-4 4-2-2"/></svg>Chọn tướng</button>
+  <button type="button" data-page="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H6v15h12V5h-3M9 3h6v4H9zM9 13l2 2 4-4"/></svg>Trước trận</button>
   <button type="button" data-page="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 11H6zM9 9V7a3 3 0 0 1 6 0v2M9 13h6"/></svg>Trang bị</button>
   <button type="button" data-page="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg>Kế hoạch</button>
-  <button type="button" data-page="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 5v4h-4M20 12a8 8 0 0 1-14 5l-2-2M4 19v-4h4"/></svg>Cập nhật</button>
+  <button type="button" data-page="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 5v4h-4M20 12a8 8 0 0 1-14 5l-2-2M4 19v-4h4"/></svg>Dữ liệu</button>
 </nav>
 
 <div class="stages" id="stages" role="group" aria-label="Từng bước"></div>
@@ -40,10 +41,12 @@
       </div>
       <div id="kit"></div>
       <div id="advice"></div>
+      <button type="button" class="go next" id="onward" data-page="brief" hidden>Tiếp tục: trước trận</button>
       <div id="teams"></div>
     </section>
   </div>
 </main>
+<main id="brief" class="page" hidden></main>
 <main id="build" class="page" hidden></main>
 <main id="plan" class="page" hidden></main>
 <main id="data" class="page" hidden></main>
