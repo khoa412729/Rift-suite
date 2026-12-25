@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES} from './load.mjs';
-import {bansOf, newMatch, toDraft, seat, add, drop, ban, unban, setLaneOf, setUp, restore, search, isFull, isStale, isEmpty, restorePool, cyclePool, turnsOf, nextTurn, isDouble, mineOf, lanesNow} from '../src/draft.js';
+import {bansOf, banFull, newMatch, toDraft, seat, add, drop, ban, unban, setLaneOf, setUp, restore, search, isFull, isStale, isEmpty, restorePool, cyclePool, turnsOf, nextTurn, isDouble, mineOf, lanesNow} from '../src/draft.js';
 
 const free = lane => newMatch({turns: false, lane});
 const seen = m => { const d = toDraft(data, m); return [d.me, ...Object.values(d.allies), ...Object.values(d.enemies), ...d.bans].filter(Boolean); };
@@ -160,6 +160,21 @@ test('tướng chơi được: tủ, biết chơi, bỏ; đọc được cả da
   assert.deepEqual(restorePool(data, '["Vi","Skibidi","Vi",3]'), {Vi: 2});
   assert.deepEqual(restorePool(data, '{"Vi":1,"Ahri":5,"Ma":2}'), {Vi: 1});
   for (const bad of [null, '{', '{}', '5']) assert.deepEqual(restorePool(data, bad), {});
+});
+
+test('bạn chỉ cấm được một tướng: cấm tướng khác thì thay tướng cũ, không lẫn với tướng đồng đội cấm', () => {
+  let m = ban(newMatch(), 'Zed', 'me');
+  assert.deepEqual([bansOf(m, 'me'), bansOf(m, 'allies'), banFull(m, 'me')], [['Zed'], [], true]);
+  m = ban(ban(m, 'Yasuo', 'allies'), 'Ahri', 'enemies');
+  m = ban(m, 'Vayne', 'me');
+  assert.deepEqual([bansOf(m, 'me'), bansOf(m, 'allies'), bansOf(m, 'enemies')], [['Vayne'], ['Yasuo'], ['Ahri']]);
+  assert.ok(!m.bans.includes('Zed'));
+  const again = restore(data, JSON.stringify(m));
+  assert.deepEqual([bansOf(again, 'me'), bansOf(again, 'allies'), bansOf(again, 'enemies')], [['Vayne'], ['Yasuo'], ['Ahri']]);
+  assert.deepEqual(bansOf(unban(m, 'Vayne'), 'me'), []);
+  for (const n of ['Yone', 'Jinx', 'Lux', 'Teemo']) m = ban(m, n, 'allies');
+  assert.deepEqual([bansOf(m, 'allies').length, banFull(m, 'allies'), m.bans.includes('Teemo')], [4, true, false], 'bạn một, đồng đội bốn');
+  assert.deepEqual(bansOf(restore(data, JSON.stringify({...m, myBan: 'Ahri'})), 'me'), [], 'tướng địch cấm không thể là tướng bạn cấm');
 });
 
 test('mỗi đội cấm tối đa năm tướng; ghi đúng đội, lưu rồi mở lại vẫn đúng', () => {

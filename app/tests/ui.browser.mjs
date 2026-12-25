@@ -25,10 +25,11 @@ async function open(width = 390, height = 844, {saved = null, init = null} = {})
     page,
     stage: s => page.click(`[data-stage=${s}]`),
     add: async (...names) => { if (!await page.isVisible('#q')) await a.stage('pick'); for (const n of names) { await page.fill('#q', n); await page.keyboard.press('Enter'); } },
-    ban: async (...names) => { if (!await page.isVisible('#qb')) await a.stage('ban'); for (const n of names) { await page.fill('#qb', n); await page.keyboard.press('Enter'); } },
+    // Ghi tướng người khác đã cấm: bắt đầu từ đồng đội, đủ bốn thì tự sang đội địch.
+    ban: async (...names) => { if (!await page.isVisible('#ban')) await a.stage('ban'); if (await page.getAttribute('[data-banfor=me]', 'aria-pressed') === 'true') await page.click('[data-banfor=allies]'); for (const n of names) { await page.fill('#qb', n); await page.keyboard.press('Enter'); } },
     set: async (key, v) => { if (!await page.isVisible('#setup')) await a.stage('setup'); await page.click(`#setup [data-set=${key}][data-v="${v}"]`); },
     high: () => page.evaluate(() => document.documentElement.scrollHeight - innerHeight),
-    worst: () => page.$$eval('#ban .worst b', l => l.map(x => x.textContent)),
+    worst: () => page.$$eval('#ban .banpick h3, #ban .worst b', l => l.map(x => x.textContent)),
     row: side => page.$$eval(`#${side} .tile`, l => l.map(x => x.dataset.name ?? null)),
     lanes: side => page.$$eval(`#${side} .tile.full`, l => Object.fromEntries(l.map(x => [x.dataset.name, x.dataset.at]))),
     cards: () => page.$$eval('.card h3', l => l.map(x => x.textContent)),
@@ -63,8 +64,10 @@ for (const [w, h] of [[360, 740], [390, 844], [820, 1100], [1280, 800]]) {
     await a.page.click('#setup summary');
     await fits('thiết lập nâng cao');
     await a.stage('ban');
-    await a.page.click('#ban .worst button >> nth=1');
-    await a.page.click('#ban-side button >> nth=1');
+    await fits('gợi ý cấm');
+    await a.page.click('#ban .banpick .go');
+    await fits('đã cấm');
+    await a.page.click('[data-banfor=enemies]');
     await a.page.fill('#qb', 'a');
     await fits('đang cấm');
     await a.ban('zed', 'yasuo');
@@ -95,9 +98,9 @@ test('đúng trình tự app cũ nhưng chia từng bước: thiết lập, cấ
   assert.ok(await a.high() <= 0, `thiết lập phải gọn một màn, đang dư ${await a.high()}`);
   await a.page.tap('#setup .go');
   assert.deepEqual(await seen(), ['ban']);
-  assert.equal((await a.worst()).length, 5);
+  assert.equal((await a.worst()).length, 3);
   assert.ok(await a.high() <= 0, `phần cấm phải gọn một màn, đang dư ${await a.high()}`);
-  await a.page.tap('#ban .go');
+  await a.page.tap('#ban .next');
   assert.deepEqual(await seen(), ['pick']);
   assert.match(await a.text('#turn'), /Lượt 1: bạn chọn/);
   const top = await a.page.locator('.card').nth(1).evaluate(n => n.getBoundingClientRect().bottom), bar = await a.page.locator('#tabs').evaluate(n => n.getBoundingClientRect().top);
@@ -115,14 +118,13 @@ const DRAFT = ['jinx', 'orianna', 'ezreal', 'leona', 'garen', 'thresh', 'ahri', 
 const box = (a, sel) => a.page.locator(sel).first().evaluate(n => { const r = n.getBoundingClientRect(); return {top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height}; });
 
 for (const [w, h] of PHONES) {
-  test(`điện thoại ${w}×${h}: nút sang bước sau luôn trong tầm mắt, danh sách không nhảy khi cấm`, async () => {
+  test(`điện thoại ${w}×${h}: nút sang bước sau luôn trong tầm mắt, gợi ý cấm thấy trọn không phải cuộn`, async () => {
     const a = await open(w, h), bar = async () => (await box(a, '#tabs')).top;
     assert.ok((await box(a, '#setup .next')).bottom <= await bar(), 'nút của phần thiết lập bị che');
     await a.page.tap('#setup .next');
     assert.ok((await box(a, '#ban .next')).bottom <= await bar(), 'nút của phần cấm bị che');
-    const was = (await box(a, '#ban .worst')).top;
-    await a.page.tap('#ban .worst button >> nth=0');
-    assert.equal((await box(a, '#ban .worst')).top, was, 'danh sách nhảy chỗ thì dễ bấm nhầm');
+    assert.ok((await box(a, '#ban .banpick')).bottom <= (await box(a, '#ban .next')).top, 'tướng nên cấm phải thấy trọn');
+    await a.page.tap('#ban .banpick .go');
     await a.ban('zed', 'yasuo', 'yone');
     assert.ok((await box(a, '#ban .next')).bottom <= await bar());
     await a.page.tap('#ban .next');
@@ -299,46 +301,60 @@ test('nút Quay lại của máy về bước trước chứ không thoát; tả
   await a.done();
 });
 
-test('phần cấm: bấm Cấm là ghi cho đội mình, đổi sang địch thì gõ vào địch; tướng đã cấm không còn được gợi ý', async () => {
+test('phần cấm: bạn chỉ cấm một tướng nên app chỉ nêu một tướng, kèm hai tướng dự phòng', async () => {
   const a = await open();
   await a.stage('ban');
   const old = await a.worst();
-  await a.page.tap('#ban .worst button >> nth=0');
-  assert.match(await a.text('#ban'), /Đội ta 1\/5[\s\S]*Đội địch 0\/5/);
-  assert.ok((await a.worst()).length === 5 && !(await a.worst()).includes(old[0]), 'người đã bị cấm thì có người khác thay vào');
-  await a.page.tap('#ban-side button >> nth=1');
-  const theirs = (await a.worst())[0];
-  await a.page.tap('#ban .worst button >> nth=0');
-  assert.match(await a.text('#ban'), /Đội ta 1\/5[\s\S]*Đội địch 1\/5/, 'đang ở đội nào thì ghi cho đội đó');
-  await a.page.tap(`[data-unban="${theirs}"]`);
-  await a.ban('zed', 'yasuo');
-  assert.match(await a.text('#ban'), /Đội ta 1\/5[\s\S]*Đội địch 2\/5/);
-  assert.ok(await a.page.evaluate(() => document.activeElement.id === 'qb'), 'gõ tiếp được ngay');
-  assert.match(await a.text('#stages'), /Cấm\s+3\/10/);
-  assert.ok(await a.high() <= 0, `đang nhập dở vẫn phải gọn một màn, đang dư ${await a.high()}`);
+  assert.equal(old.length, 3);
+  assert.equal(await a.page.locator('#ban .banpick').count(), 1);
+  assert.match(await a.text('#ban'), /Bạn nên cấm[\s\S]*Nếu tướng này đã bị cấm/);
+  await a.page.tap('#ban .banpick .go');
+  assert.match(await a.text('#ban .yours'), new RegExp(`Bạn cấm\\s+${old[0]}`));
+  assert.deepEqual(await a.worst(), [], 'cấm xong thì không gợi ý cấm nữa');
+  assert.equal(await a.page.isVisible('#qb'), false);
+  await a.page.tap('#ban .yours button');
+  assert.deepEqual(await a.worst(), old, 'đổi ý thì chọn lại được');
+  await a.page.fill('#qb', 'zed');
+  await a.page.keyboard.press('Enter');
+  assert.match(await a.text('#ban .yours'), /Bạn cấm\s+Zed/);
   await a.add('lee sin');
-  assert.match(await a.text('#stages'), /Chọn\s+1\/10/);
   await a.page.reload();
-  assert.match(await a.text('#turn'), /Lượt 2/, 'mở lại thì vào đúng bước đang dở');
   await a.stage('ban');
-  await a.page.tap('#ban-side button >> nth=1');
-  await a.page.tap('[data-unban=Zed]');
-  assert.match(await a.text('#ban'), /Đội địch 1\/5/);
+  assert.match(await a.text('#ban .yours'), /Bạn cấm\s+Zed/, 'mở lại vẫn nhớ');
+  await a.done();
+});
+
+test('phần cấm: đồng đội và đội địch chỉ để ghi lại, không gợi ý; tướng đã ghi không còn được gợi ý cho bạn', async () => {
+  const a = await open();
+  await a.stage('ban');
+  const old = await a.worst();
+  for (const side of ['allies', 'enemies']) { await a.page.tap(`[data-banfor=${side}]`); assert.deepEqual(await a.worst(), []); assert.equal(await a.page.locator('#ban-body [data-ban]').count(), 0); }
+  await a.ban(old[0], 'yasuo');
+  assert.ok(await a.page.evaluate(() => document.activeElement.id === 'qb'), 'gõ tiếp được ngay');
+  assert.match(await a.text('#ban-side'), /Đồng đội 0\/4[\s\S]*Đội địch 2\/5/, 'đang ở đội nào thì ghi cho đội đó');
+  assert.match(await a.text('#stages'), /Cấm\s+2/);
+  assert.ok(await a.high() <= 0, `đang nhập dở vẫn phải gọn một màn, đang dư ${await a.high()}`);
+  await a.page.tap('[data-banfor=me]');
+  const now = await a.worst();
+  assert.ok(now.length === 3 && now[0] === old[1] && !now.includes(old[0]), 'tướng dự phòng lên thay');
+  await a.page.tap('[data-banfor=enemies]');
+  await a.page.tap('[data-unban=Yasuo]');
+  assert.match(await a.text('#ban-side'), /Đội địch 1\/5/);
   await a.page.tap('[data-do=fresh]');
   assert.ok(await a.page.isVisible('#setup'));
   await a.stage('ban');
-  assert.deepEqual(await a.worst(), old);
+  assert.deepEqual(await a.worst(), old, 'trận mới bắt đầu lại từ tướng bạn cấm');
   await a.done();
 });
 
 test('mỗi đội cấm tối đa năm: đủ bên này thì sang bên kia, đủ mười thì thôi; tướng đã chọn thì không cấm được', async () => {
   const a = await open();
-  await a.ban('zed', 'yasuo', 'yone', 'vayne', 'jinx');
-  assert.equal(await a.page.getAttribute('#ban-side button >> nth=1', 'aria-pressed'), 'true');
-  await a.ban('ahri', 'lux', 'garen', 'darius', 'ahri', 'teemo');
-  assert.match(await a.text('#ban'), /Đội ta 5\/5[\s\S]*Đội địch 5\/5/);
+  await a.ban('zed', 'yasuo', 'yone', 'vayne');
+  assert.equal(await a.page.getAttribute('[data-banfor=enemies]', 'aria-pressed'), 'true');
+  await a.ban('jinx', 'ahri', 'lux', 'ahri', 'garen', 'teemo');
+  assert.match(await a.text('#ban-side'), /Đồng đội 4\/4[\s\S]*Đội địch 5\/5/);
   assert.equal(await a.page.locator('#qb').isVisible(), false);
-  await a.page.tap('#ban-side button >> nth=0');
+  await a.page.tap('[data-banfor=allies]');
   await a.page.tap('[data-unban=Zed]');
   await a.add('vi');
   await a.ban('vi');
@@ -527,7 +543,7 @@ test('tướng định chơi: ưu tiên cấm kẻ khắc, xem trước được
   const a = await open();
   await a.page.selectOption('#plan-pick', 'Master Yi');
   await a.stage('ban');
-  assert.match(await a.text('#ban'), /Khắc chế Master Yi hoặc có sức mạnh vượt trội[\s\S]*Khắc chế Master Yi:/);
+  assert.match(await a.text('#ban'), /Bạn nên cấm\s+Rammus[\s\S]*Khắc chế Master Yi:/);
   await a.go('build');
   assert.match(await a.text('#build'), /Master Yi[\s\S]*Tướng dự định/);
   await a.done();

@@ -26,7 +26,7 @@ test('dữ kiện một trận có đủ mười tướng, kết luận của La
 test('dữ kiện dựng được cho mọi trận dở dang, không lòi chữ của máy, không quá dài', () => {
   for (let i = 0; i < 400; i++) {
     const full = randomDraft(i, {full: i % 2 === 0}), d = i % 3 ? full : {...full, me: null};
-    for (const text of [factsText(data, d), picksPrompt(data, {...d, me: null}, 'pick'), picksPrompt(data, d, 'ban', 'enemies')]) {
+    for (const text of [factsText(data, d), picksPrompt(data, {...d, me: null}, 'pick'), picksPrompt(data, d, 'ban')]) {
       assert.doesNotMatch(text, /undefined|NaN|\[object|null|\{t\}/, `#${i}`);
       assert.ok(new TextEncoder().encode(text).length < 60_000, `#${i} dài ${text.length}`);
     }
@@ -111,6 +111,8 @@ test('đọc ảnh: điền đúng đội, đúng đường, đúng người ch�
   assert.equal(lanesNow(data, r.match, 'enemies').mid, 'Yasuo');
   assert.deepEqual(r.match.bans, ['Zed', 'Vayne']);
   assert.deepEqual(r.match.foeBans, ['Vayne']);
+  assert.equal(applyReading(data, {...m, bans: ['Zed'], myBan: 'Zed'}, raw).match.myBan, 'Zed', 'tướng bạn đã cấm vẫn là của bạn');
+  assert.deepEqual(applyReading(data, {...m, bans: ['Lux'], myBan: 'Lux'}, raw).match.bans, ['Lux', 'Zed', 'Vayne']);
   assert.deepEqual(r.unknown, ['khong co']);
   assert.deepEqual(r.unsure, ['Yasuo']);
   assert.equal(r.count, 7);

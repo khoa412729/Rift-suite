@@ -43,7 +43,10 @@ export function card(art, data, s, {kind, first, open}) {
 }
 
 /** Một dòng trong danh sách nên cấm. `side`: đội đang ghi lượt cấm, null nếu đội đó đã cấm đủ. */
-export const banRow = (art, s, side) => `<li>${art.face(s.name)}<div><p><b>${esc(s.name)}</b> <small>${LANE[s.lane]}, tỉ lệ cấm ${Math.round(s.ban)}%</small></p><p>${esc(s.reasons[0].text)}</p></div>${side ? button(`data-ban="${esc(s.name)}" data-for="${side}" aria-label="Cấm ${esc(s.name)}"`, 'Cấm', 'quiet') : ''}</li>`;
+export const banRow = (art, s, side) => `<li>${art.face(s.name)}<div><p><b>${esc(s.name)}</b> <small>${LANE[s.lane]}, bị cấm ${Math.round(s.ban)}%</small></p><p>${esc(s.reasons[0].text)}</p></div>${side ? button(`data-ban="${esc(s.name)}" data-for="${side}" aria-label="Cấm ${esc(s.name)}"`, 'Cấm', 'quiet') : ''}</li>`;
+/** Tướng bạn nên cấm. Bạn chỉ có một lượt cấm nên chỉ có một thẻ. */
+export const banPick = (art, s) => `<div class="banpick">${art.face(s.name)}<div><h3>${esc(s.name)}</h3><small>${LANE[s.lane]}, bị cấm ${Math.round(s.ban)}%</small></div>${button(`data-ban="${esc(s.name)}" data-for="me" aria-label="Cấm ${esc(s.name)}"`, 'Cấm', 'go')}<p>${esc(s.reasons[0].text)}</p></div>`;
+export const myBan = (art, name) => `<div class="yours">${art.face(name)}<p><small>Bạn cấm</small> <b>${esc(name)}</b></p>${button(`data-unban="${esc(name)}"`, 'Đổi', 'quiet')}</div>`;
 /** Những tướng một đội đã cấm. Chạm vào mặt tướng là bỏ. */
 export const banned = (art, names, max) => `<div class="bans">${names.map(n => button(`data-unban="${esc(n)}" aria-label="Bỏ cấm ${esc(n)}"`, art.face(n))).join('')}${'<i class="slot"></i>'.repeat(max - names.length)}</div>`;
 

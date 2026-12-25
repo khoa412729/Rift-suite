@@ -170,6 +170,18 @@ test('các cặp khắc chế và phối hợp của app cũ đều còn', () =>
   for (const [a, b] of [['Draven', 'Nautilus'], ['Nilah', 'Milio'], ['Jhin', 'Nautilus']]) assert.ok(data.synergies.some(s => [s.a, s.b].sort().join() === [a, b].sort().join()), `${a} ${b}`);
 });
 
+test('cấm: chỉ có một lượt cấm nên tướng đứng đầu phải là tướng hay gặp; đã có tướng dự định thì lý do nói tới tướng đó', () => {
+  for (const [lane, at] of Object.entries(data.meta.lanes)) for (const plan of [null, ...Object.keys(at)]) {
+    const [top] = suggestBans(data, {...draft({lane}), plan}), pick = LANES.reduce((s, l) => s + (data.meta.lanes[l][top.name]?.[1] ?? 0), 0);
+    assert.ok(pick >= 3 || top.ban >= 15, `${lane} ${plan}: ${top.name} được chọn ${pick}%, bị cấm ${top.ban}%`);
+  }
+  for (const [lane, plan, by] of [['mid', 'Yasuo', 'Malphite'], ['baron', 'Garen', 'Teemo'], ['jungle', 'Master Yi', 'Rammus']]) {
+    const [top] = suggestBans(data, {...draft({lane}), plan});
+    assert.equal(top.name, by);
+    assert.match(top.reasons[0].text, new RegExp(`^Khắc chế ${plan}: `));
+  }
+});
+
 test('cấm: tướng bị cấm nhiều nhất phải được nhắc tới, kể cả khi tỉ lệ thắng của nó chỉ quanh 50%', () => {
   const most = Object.keys(data.champions).map(n => [n, Math.max(0, ...LANES.map(l => data.meta.lanes[l][n]?.[2] ?? 0))]).sort((a, b) => b[1] - a[1]).slice(0, 3);
   for (const lane of LANES) {

@@ -1,20 +1,21 @@
 // Phần dùng với AI, chỉ có trong bản mở trên claude.ai: gọi Claude rồi đưa câu trả lời vào đúng các trang của Strategist.
 // Chữ gửi đi và cách đọc câu trả lời nằm ở ask.js. AI chưa viết xong hoặc không dùng được thì trang vẫn hiện bản tính từ dữ liệu.
 import {LANES} from './base.js';
-import {MAX_BANS, bansOf, isEmpty, search} from './draft.js';
+import {MAX_BANS, bansOf, banFull, isEmpty, search} from './draft.js';
 import {makeBuild} from './build.js';
 import {makePlan} from './play.js';
 import {LANE, esc, edge, hero, readyBox} from './view.js';
 import {analysisPrompt, picksPrompt, askTurns, readPrompt, parse, goodOf, nameOf, itemsOf, readBuild, readPicks, applyReading, matchKey, questions, failure, tidy} from './ask.js';
 
 const KEY = 'rift-suite-ai', WAIT = 'Đang suy nghĩ…';
+const WHO = {me: 'Bạn', allies: 'Đồng đội', enemies: 'Đội địch'};
 const btn = (attrs, text, cls = 'quiet') => `<button type="button" class="${cls}" ${attrs}>${text}</button>`;
 const CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>', GRID = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>';
 
 export function mount(app) {
   const {$, art, store, say, draw, now} = app, el = (html, where, how = 'beforeend') => where.insertAdjacentHTML(how, html);
   // Chỗ riêng của bản này: đọc ảnh, lưới tướng, lời báo, trang hỏi thêm.
-  el(`<div class="tools" id="tools"><button type="button" class="go" id="grid-open" data-ai="grid">${GRID}<span></span></button><label class="btn quiet" id="shot-label" aria-label="Đọc ảnh màn hình">${CAMERA}<span></span><input type="file" id="shot" class="vh" accept="image/*"></label></div><div id="ai-note" role="status"></div>`, $('turn'), 'afterend');
+  el(`<div class="tools" id="tools"><button type="button" class="quiet" id="grid-open" data-ai="grid">${GRID}<span>Tất cả tướng</span></button><label class="btn quiet" id="shot-label">${CAMERA}<span>Đọc ảnh màn hình</span><input type="file" id="shot" class="vh" accept="image/*"></label></div><div id="ai-note" role="status"></div>`, $('turn'), 'afterend');
   el('<button type="button" data-page="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-5 4v-4H4zM8 9h8M8 12h5"/></svg>Hỏi AI</button>', $('tabs').querySelector('[data-page=data]'), 'beforebegin');
   el(`<main id="ask" class="page ask" hidden><h1>Hỏi thêm về trận này</h1><p id="ask-off" class="ai-off" hidden></p><div id="ask-body"><p class="lead" id="ask-lead"></p><article id="ask-now" class="qa" hidden><div class="top"><h2></h2>${btn('data-ai="stop" data-kind="ask"', 'Dừng')}</div><div class="a" aria-live="polite"></div></article><div id="ask-top"></div><div class="asks" id="ask-chips" role="group" aria-label="Câu hỏi có sẵn"></div>
     <form id="ask-form"><label class="btn quiet" id="ask-shot-label" aria-label="Kèm ảnh">${CAMERA}<input type="file" id="ask-shot" class="vh" accept="image/*"></label><input id="ask-q" type="text" placeholder="Câu hỏi khác" aria-label="Câu hỏi khác" autocomplete="off" enterkeyhint="send" maxlength="500"><button type="submit" class="go">Hỏi</button></form><p id="ask-file" class="file" hidden></p><div id="ask-list"></div></div></main>`, $('plan'), 'afterend');
@@ -132,18 +133,17 @@ export function mount(app) {
     return `${hero(art, s.name, `${at.data.champions[s.name].role}, ${LANE[s.lane].toLowerCase()}`, s.note ? `<p class="note">${esc(s.note)}</p>` : '')}${bar}<div data-live>${mine}</div>${w.live ? '' : foot}`;
   }
 
-  /** Gợi ý chọn và gợi ý cấm. `list` là null khi AI chưa viết xong dòng nào, trang giữ gợi ý tính từ dữ liệu. */
-  const adviceKey = (what, d, side) => JSON.stringify([matchKey(d), d.bans, d.plan ?? null, d.pool ?? {}, d.onlyPool ?? false, what === 'ban' ? side : null]);
-  const texts = {pick: ['Gợi ý bên dưới tính từ dữ liệu.', 'Hỏi AI nên chọn ai'], ban: ['Gợi ý bên dưới tính từ dữ liệu.', 'Hỏi AI nên cấm ai']};
+  /** Gợi ý chọn và gợi ý cấm. `act` là nút cạnh tiêu đề, `bar` là tình trạng; `list` là null khi AI chưa viết xong dòng nào, trang giữ gợi ý tính từ dữ liệu. */
+  const adviceKey = d => JSON.stringify([matchKey(d), d.bans, d.plan ?? null, d.pool ?? {}, d.onlyPool ?? false]);
   function suggest(what, d) {
-    const {data, banFor} = now(), key = adviceKey(what, d, banFor), job = jobs[what], live = job?.key === key && !job.error, text = live ? job.text : mem[what]?.key === key ? mem[what].text : '';
+    const {data} = now(), key = adviceKey(d), job = jobs[what], live = job?.key === key && !job.error, text = live ? job.text : mem[what]?.key === key ? mem[what].text : '';
     const r = text ? readPicks(data, d, parse(text, {done: !live}), what) : null, list = r?.list.length ? r.list : null;
-    const bar = list && !live ? `<div class="aibar done"><p>Gợi ý do AI viết cho trận này.</p>${btn(`data-ai="${what}"`, 'Hỏi lại')}</div>` : state(what, `<div class="aibar"><p>${texts[what][0]}</p>${btn(`data-ai="${what}"`, texts[what][1], 'go')}</div>`);
-    return {bar, list, avoid: r?.avoid ?? null};
+    const ready = list && !live, bar = ready ? '<p class="aiby">Gợi ý do AI viết cho trận này.</p>' : state(what, ''), act = ready || !bar ? btn(`data-ai="${what}"`, ready ? 'Hỏi lại' : 'Hỏi AI', ready ? 'quiet' : 'ask-ai') : '';
+    return {bar, act, list, avoid: r?.avoid ?? null};
   }
 
   async function advise(what) {
-    const {data, draft, banFor} = now(), key = adviceKey(what, draft, banFor), r = await run(what, key, picksPrompt(data, draft, what, banFor));
+    const {data, draft} = now(), key = adviceKey(draft), r = await run(what, key, picksPrompt(data, draft, what));
     if (!r) return;
     if (!readPicks(data, draft, parse(r.got.text), what).list.length) { jobs[what] = {key, ctl: new AbortController(), text: '', error: 'AI chưa đưa ra được gợi ý phù hợp. Thử lại.'}; return draw(); }
     mem[what] = {key, text: r.got.text}; save(); draw();
@@ -232,13 +232,13 @@ export function mount(app) {
   const wanted = at => kind === 'ban' ? null : at.to;
   function open(what) { kind = what; $('grid-q').value = ''; aimed = null; drawGrid(); if (!dlg.open) { dlg.showModal(); $('grid-title').focus(); } $('grid-list').scrollTop = 0; }
   function drawGrid() {
-    const at = now(), {data, match, to} = at, full = side => bansOf(match, side).length >= MAX_BANS;
-    if (kind === 'ban' ? full('allies') && full('enemies') : !to) { if (dlg.open) dlg.close(); return; }
+    const at = now(), {data, match, to} = at;
+    if (kind === 'ban' ? banFull(match, at.banFor) : !to) { if (dlg.open) dlg.close(); return; }
     const spot = kind === 'ban' ? `ban ${at.banFor}` : JSON.stringify(to), place = kind === 'ban' ? null : app.placeOf(to);
     if (spot !== aimed) { aimed = spot; filter = kind === 'ban' ? null : place.self ? match.lane : to.lane ?? null; $('grid-q').value = ''; }
-    $('grid-title').textContent = kind === 'ban' ? `${at.banFor === 'allies' ? 'Đội ta' : 'Đội địch'} cấm` : place.place[0].toUpperCase() + place.place.slice(1);
+    $('grid-title').textContent = kind === 'ban' ? `${WHO[at.banFor]} cấm` : place.place[0].toUpperCase() + place.place.slice(1);
     const side = (attrs, text, on) => `<button type="button" ${attrs} aria-pressed="${on}">${text}</button>`;
-    $('grid-side').innerHTML = kind === 'ban' ? [['allies', 'Đội ta'], ['enemies', 'Đội địch']].map(([k, t]) => side(`data-banfor="${k}"`, `${t} ${bansOf(match, k).length}/${MAX_BANS}`, k === at.banFor)).join('')
+    $('grid-side').innerHTML = kind === 'ban' ? Object.entries(WHO).filter(([k]) => !banFull(match, k)).map(([k, t]) => side(`data-banfor="${k}"`, k === 'me' ? t : `${t} ${bansOf(match, k).length}/${MAX_BANS[k]}`, k === at.banFor)).join('')
       : match.turns ? '' : side('data-aim="enemies"', 'Đội địch', to.side === 'enemies') + side('data-aim="allies"', 'Đội ta', to.side === 'allies' && !place.self) + side('data-aim="me"', 'Bạn', place.self);
     $('grid-side').hidden = !$('grid-side').innerHTML;
     $('grid-lanes').innerHTML = [[null, 'Tất cả'], ...LANES.map(l => [l, LANE[l]])].map(([l, t]) => side(`data-ai="lane" data-v="${l ?? ''}"`, t, l === filter)).join('');
@@ -253,16 +253,18 @@ export function mount(app) {
   /** Sau mỗi lần vẽ: bỏ việc đã lỗi thời, cập nhật những chỗ riêng của bản này. */
   function after() {
     const at = now(), {match, page: p, stage, draft, subject: s, to} = at;
-    for (const [what, key] of [['analysis', matchKey(s.draft)], ['pick', adviceKey('pick', draft)], ['ban', adviceKey('ban', draft, at.banFor)], ['ask', askKey(draft)]]) if (jobs[what] && jobs[what].key !== key && !(what === 'analysis' && at.look)) { const {ctl} = jobs[what]; delete jobs[what]; ctl.abort(); if (p !== 'draft') return draw(); }
+    for (const [what, key] of [['analysis', matchKey(s.draft)], ['pick', adviceKey(draft)], ['ban', adviceKey(draft)], ['ask', askKey(draft)]]) if (jobs[what] && jobs[what].key !== key && !(what === 'analysis' && at.look)) { const {ctl} = jobs[what]; delete jobs[what]; ctl.abort(); if (p !== 'draft') return draw(); }
     if (isEmpty(match) && mem.asked.length) { mem.asked = []; save(); }
     const main = matchKey(s.draft) === mem.analysis?.key, able = !off && own(at, s) && enough(s) && !main;
     $('onward').textContent = able ? 'Phân tích trận này bằng AI' : onward;
     if (able) $('onward').dataset.ai = 'analyse'; else delete $('onward').dataset.ai;
-    $('grid-open').hidden = stage === 'setup' || (stage === 'ban' ? bansOf(match, 'allies').length + bansOf(match, 'enemies').length >= 2 * MAX_BANS : !to);
-    $('grid-open').querySelector('span').textContent = stage === 'ban' ? 'Cấm tướng' : 'Chọn tướng';
+    $('grid-open').hidden = stage === 'setup' || (stage === 'ban' ? banFull(match, at.banFor) : !to);
     $('shot-label').hidden = !canShow || Boolean(off);
-    $('shot-label').querySelector('span').textContent = $('grid-open').hidden ? 'Đọc ảnh màn hình' : 'Đọc ảnh';
     $('tools').hidden = $('grid-open').hidden && $('shot-label').hidden;
+    // Ba cách nhập đứng cạnh nhau: gõ tên, xem tất cả tướng, đọc ảnh. Không có ô gõ thì nút đọc ảnh đứng thế chỗ ô gõ, hoặc dưới tiêu đề.
+    const box = stage === 'ban' ? 'ban-find' : stage === 'pick' ? 'find' : null, by = box && !$(box).hidden ? $(box).lastElementChild === $('tools') ? null : $(box).lastElementChild : stage === 'ban' ? $('ban-find') : $('turn');
+    if (by && by.nextElementSibling !== $('tools')) by.after($('tools'));
+    $('shot-label').querySelector('span').textContent = $('grid-open').hidden ? 'Đọc ảnh màn hình' : 'Đọc ảnh';
     if (unsure.size && ![...match.allies, ...match.enemies, ...match.bans].some(n => unsure.has(n))) { unsure = new Set(); note = null; }
     if (note && isEmpty(match) && !note.bad) note = null;
     $('ai-note').innerHTML = busy('read') ? `<div class="aibar on"><p><i class="spin" aria-hidden="true"></i>AI đang đọc ảnh…</p>${btn('data-ai="stop" data-kind="read"', 'Dừng')}</div>` : jobs.read?.error ? `<div class="aibar bad"><p>${esc(jobs.read.error)}</p>${btn('data-ai="stop" data-kind="read"', 'Đóng')}</div>`

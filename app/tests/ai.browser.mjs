@@ -47,10 +47,44 @@ async function open(opt = {}, width = 390, height = 844) {
 const FITS = {over: 0, small: [], cut: [], spill: []};
 
 describe('bản dùng với AI', {concurrency: 4}, () => {
+test('ô gõ luôn có sẵn ở bước cấm và bước chọn: nhập được tướng không nằm trong gợi ý, gõ liên tiếp không phải chạm lại', async () => {
+  for (const [w, h] of [[360, 616], [1280, 800]]) {
+    const a = await open({}, w, h), focus = () => a.page.evaluate(() => document.activeElement.id);
+    await a.page.click('[data-stage=ban]');
+    assert.equal(await a.page.isVisible('#qb'), true);
+    const top = () => a.page.$eval('#ban-side', x => Math.round(x.getBoundingClientRect().top)), was = await top();
+    await a.page.click('#qb');
+    await a.page.keyboard.type('blitz');
+    assert.equal(await a.text('#found-ban button'), 'Blitzcrank');
+    assert.ok(await a.page.$$eval('#ban-side button', l => l.every(x => { const r = document.createRange(); r.selectNodeContents(x); return new Set([...r.getClientRects()].map(q => Math.round(q.top))).size === 1; })), 'tên từng bên nằm gọn một dòng');
+    await a.page.click('#found-ban button');
+    assert.match(await a.text('#ban .yours'), /Bạn cấm\s+Blitzcrank/);
+    assert.equal(await top(), was, 'cấm xong thì hàng nút chọn bên không nhảy chỗ');
+    await a.page.click('[data-banfor=enemies]');
+    assert.equal(await focus(), 'qb');
+    for (const n of ['zed', 'yone']) { await a.page.keyboard.type(n); await a.page.keyboard.press('Enter'); }
+    assert.match(await a.text('#ban-side'), /Đội địch 2\/5/);
+    await a.page.click('[data-stage=pick]');
+    assert.equal(await a.page.isVisible('#q'), true);
+    await a.page.click('#q');
+    await a.page.keyboard.type('singed');
+    await a.page.click('#found button');
+    assert.equal((await a.row('us'))[0], 'Singed');
+    assert.equal(await focus(), 'q', 'gõ tiếp được ngay');
+    await a.page.keyboard.type('ahri');
+    await a.page.keyboard.press('Enter');
+    assert.equal((await a.row('them'))[0], 'Ahri');
+    const at = await a.page.evaluate(() => ['#q', '#grid-open', '#shot-label'].map(s => document.querySelector(s).getBoundingClientRect()).map(r => ({top: r.top, bottom: r.bottom, width: r.width})));
+    assert.ok(at[0].width >= Math.min(w - 32, 460), 'ô gõ dài hết hàng');
+    assert.ok(at[1].top >= at[0].bottom && at[1].top - at[0].bottom <= 12 && at[2].bottom <= h, 'hai cách nhập còn lại nằm ngay dưới ô gõ');
+    assert.deepEqual([await a.text('#grid-open'), await a.text('#shot-label')], ['Tất cả tướng', 'Đọc ảnh'], 'nút phải nói rõ bấm vào sẽ thấy gì');
+    await a.done();
+  }
+});
+
 test('chạm là đủ: chọn mười tướng bằng lưới, không phải gõ, lưới tự sang lượt kế tiếp rồi đóng khi đủ', async () => {
   const a = await open();
   await a.page.click('[data-stage=pick]');
-  assert.equal(await a.page.isVisible('#q'), false);
   await a.page.click('#grid-open');
   assert.match(await a.text('#grid-title'), /Tướng bạn chọn/);
   assert.notEqual(await a.page.evaluate(() => document.activeElement.tagName), 'INPUT', 'không tự bật bàn phím');
@@ -81,14 +115,21 @@ test('chạm vào ô thì mở lưới cho đúng ô đó, lọc theo vị trí 
   await a.done();
 });
 
-test('cấm bằng lưới: đủ năm tướng thì tự sang đội kia', async () => {
+test('cấm bằng lưới: bạn chọn một tướng là xong; ghi cho đồng đội đủ bốn thì tự sang đội địch', async () => {
   const a = await open();
   await a.page.click('[data-stage=ban]');
   await a.page.click('#grid-open');
-  for (const n of ['Zed', 'Yasuo', 'Yone', 'Vayne', 'Fizz']) await a.page.click(`#grid-list [data-putban="${n}"]`);
+  assert.match(await a.text('#grid-title'), /Bạn cấm/);
+  await a.page.click('#grid-list [data-putban="Lux"]');
+  assert.equal(await a.page.isVisible('#grid'), false);
+  assert.match(await a.text('#ban .yours'), /Bạn cấm\s+Lux/);
+  await a.page.click('[data-banfor=allies]');
+  assert.equal(await a.page.locator('#ban [data-ai=ban]').count(), 0, 'phần ghi lại không có gợi ý');
+  await a.page.click('#grid-open');
+  for (const n of ['Zed', 'Yasuo', 'Yone', 'Vayne']) await a.page.click(`#grid-list [data-putban="${n}"]`);
   assert.match(await a.text('#grid-title'), /Đội địch cấm/);
   await a.page.click('#grid [data-ai=close]');
-  assert.match(await a.text('#ban-side'), /Đội ta 5\/5/);
+  assert.match(await a.text('#ban-side'), /Đồng đội 4\/4/);
   await a.done();
 });
 
@@ -173,13 +214,15 @@ test('hỏi AI nên chọn và nên cấm ai: thẻ chạm được, tướng kh
   const a = await open();
   await a.page.click('[data-stage=ban]');
   await a.page.click('#ban [data-ai=ban]');
-  await a.page.waitForSelector('#ban .aibar.done');
-  assert.deepEqual(await a.page.$$eval('#ban .worst p:first-child b', l => l.map(x => x.textContent)), ['Zed', 'Nocturne', 'Master Yi']);
-  await a.page.click('#ban .worst [data-ban="Zed"]');
-  await a.page.waitForSelector('#ban .aibar:not(.done)');
+  await a.page.waitForSelector('#ban .aiby');
+  assert.deepEqual(await a.page.$$eval('#ban .banpick h3, #ban .worst p:first-child b', l => l.map(x => x.textContent)), ['Zed', 'Nocturne', 'Master Yi']);
+  assert.match((await a.calls())[0].input, /chỉ được cấm một tướng/);
+  await a.page.click('#ban .banpick .go');
+  await a.page.waitForSelector('#ban .yours');
+  assert.equal(await a.page.locator('#ban [data-ai]:not(#tools *)').count(), 0);
   await a.page.click('[data-stage=pick]');
   await a.page.click('#advice [data-ai=pick]');
-  await a.page.waitForSelector('#advice .aibar.done');
+  await a.page.waitForSelector('#advice .aiby');
   assert.deepEqual(await a.page.$$eval('.card h3', l => l.map(x => x.textContent)), ['Rammus', 'Vi', 'Amumu']);
   assert.match(await a.text('#advice .avoid'), /Không nên chọn Evelynn/);
   assert.ok((await a.calls()).at(-1).input.includes('Đã cấm: Zed'));
