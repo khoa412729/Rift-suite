@@ -35,7 +35,7 @@ const facing = (a, b) => a === b || BOT.includes(a) && BOT.includes(b);
 const shrunk = ([win, pick]) => (win - 50) * pick / (pick + 3);
 
 /** Tướng `name` ở đường `lane` gặp các tướng địch `enemies` thì lời lỗ chỗ nào. */
-function versus(data, name, lane, enemies) {
+export function versus(data, name, lane, enemies) {
   const me = t => has(data, name, t), foes = Object.entries(enemies), out = [];
   const near = l => facing(l, lane) ? 1.5 : 1;
   const add = (score, text, kind, names) => out.push({score, text, kind, names});
