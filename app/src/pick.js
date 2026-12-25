@@ -4,9 +4,14 @@
 import {LANES, BOT, LANE_VN, has, wordCount, cap, join, facing, isSquishyCarry, damageShare, damageOf, lanesOf} from './base.js';
 import {patchEffect} from './patch.js';
 import {styleReasons} from './team.js';
+import {answers, combos, reasonFor, worryFor} from './lab.js';
 
 const TEXT_WORDS = 13;
 const MAIN = 0.8;
+// Mức cộng, trừ cho mỗi địch và mức tối đa, theo từng kiểu chiêu gặp chiêu (xem lab.js).
+const GAIN = {deny: [0.8, 2.4], ground: [0.7, 2.1], wall: [0.4, 1.2], guard: [0.6, 1.8], immune: [0.6, 1.8], cleanse: [0.6, 1.8], stop: [0.5, 1.5], evade: [0.35, 0.7], hold: [0.5, 1], save: [0.5, 1.5], see: [0.3, 0.6], steal: [0.8, 2.4]};
+const LOSS = {deny: [1.1, 3.3], ground: [0.9, 2.7], wall: [0.6, 1.8], guard: [0.35, 0.7], immune: [0.35, 0.7], stop: [0.35, 1.05], evade: [0.2, 0.4], hold: [0.3, 0.6]};
+const HARDEST = new Set(['guard', 'immune', 'cleanse']);
 
 /** Câu đầu của lời cảnh báo, bỏ tên tướng ở đầu vì tên đã ghi ngay phía trên. */
 const firstWords = (name, s) => (s.startsWith(`${name} `) ? s.slice(name.length + 1) : s).split('. ')[0].replace(/\.$/, '');
@@ -37,18 +42,22 @@ export function versus(data, name, lane, enemies) {
     add((mine ? 1 : -1) * cap(l.reduce((s, [k]) => s + each * near(k), 0), max), text(join(names.slice(0, 3))), mine ? 'plus' : 'minus', names);
   };
   const is = t => n => has(data, n, t);
-  if (me('stopsAttacks')) group(is('attacks'), 0.8, 2.4, s => `Khắc chế tướng đánh thường: ${s}.`);
-  if (me('stopsDashes')) group(is('dashes'), 0.7, 2.1, s => `Chặn được chiêu lướt của ${s}.`);
-  if (me('stopsProjectiles')) group(is('projectile'), 0.4, 1.2, s => `Chặn được đạn của ${s}.`);
-  if (me('stopsCC')) group(n => is('engage')(n) && is('cc')(n), 0.6, 1.8, s => `Miễn nhiễm khống chế của ${s}.`);
+  // Chiêu gặp chiêu do Lab suy ra: gom các địch bị cùng một chiêu xử lý vào một lý do.
+  const met = new Map(), collect = (list, mine, foe) => { for (const x of list) { const k = `${mine}|${x.id}|${mine ? x.how : ''}`; met.set(k, {x, mine, foes: [...met.get(k)?.foes ?? [], {...foe, by: x.by, vs: x.vs, weak: x.w < 0.6 && x.id === 'deny'}]}); } };
+  for (const [l, n] of foes) {
+    if (!direct.has(`${name}|${n}`)) collect(answers(data, name, n), true, {lane: l, name: n});
+    if (!direct.has(`${n}|${name}`)) collect(answers(data, n, name), false, {lane: l, name: n});
+  }
+  for (const {x, mine, foes: l} of met.values()) {
+    const [each, max] = (mine ? GAIN : LOSS)[x.id] ?? [], text = each && (mine ? reasonFor(x, l) : worryFor(x, l));
+    if (!text || !mine && x.id === 'hold' && !isSquishyCarry(data, name)) continue;
+    const sum = l.reduce((s, f) => s + each * near(f.lane) * (f.weak ? 0.5 : 1) * (HARDEST.has(x.id) && !(mine ? [f.name] : [name]).some(n => is('engage')(n) || is('pick')(n)) ? 0.4 : 1), 0);
+    add((mine ? 1 : -1) * cap(sum, max), text, mine ? 'plus' : 'minus', l.map(f => f.name));
+  }
   if (me('stopsPoke')) group(is('poke'), 0.5, 1.5, s => `R chặn sát thương tầm xa của ${s}.`);
-  if (me('stealsUlt')) group(is('bigUlt'), 0.8, 2.4, s => `Đánh cắp được R của ${s}.`);
   if (me('resistsMagic')) group(n => data.champions[n].dmg === 'ap' && damageShare(data, n) === 1, 0.7, 2.1, s => `Kháng phép tốt trước ${s}.`);
   if (me('dive') || me('pick')) group(n => is('immobile')(n) && isSquishyCarry(data, n), 0.5, 1.5, s => `Dễ bắt ${s} do không có chiêu cơ động.`);
   if (me('cc')) group(n => is('reset')(n) && is('attacks')(n) && !is('immobile')(n), 0.6, 1.2, s => `Có khống chế để giữ chân ${s}.`);
-  if (me('attacks')) group(is('stopsAttacks'), 1.1, 3.3, s => `Đòn đánh kém hiệu quả trước ${s}.`, false);
-  if (me('dashes')) group(is('stopsDashes'), 0.9, 2.7, s => `Khó áp sát khi gặp ${s}.`, false);
-  if (me('projectile')) group(is('stopsProjectiles'), 0.6, 1.8, s => `Đạn dễ bị ${s} chặn.`, false);
   if (me('immobile')) group(is('dive'), 0.5, 2, s => `Không có chiêu cơ động, dễ bị ${s} bắt.`, false);
   const fronts = foes.map(f => f[1]).filter(is('front'));
   if (fronts.length > 1) {
@@ -65,13 +74,16 @@ export function versus(data, name, lane, enemies) {
 
 /** Tướng `name` hợp với đồng đội chỗ nào, lấp được chỗ thiếu nào. Biết từ hai đồng đội trở lên mới nói về cả đội. */
 function together(data, name, lane, allies, enemies) {
-  const mates = Object.values(allies), me = t => has(data, name, t), out = [];
+  const mates = Object.values(allies), me = t => has(data, name, t), out = [], known = new Set();
   const add = (score, text, kind) => out.push({score, text, kind});
   for (const s of data.synergies) {
     const other = s.a === name ? s.b : s.b === name ? s.a : null;
     const at = other && Object.keys(allies).find(l => allies[l] === other);
-    if (at) add(s.power * (facing(at, lane) ? 0.7 : 0.5), sentence(s.why), 'synergy');
+    if (at) { add(s.power * (facing(at, lane) ? 0.7 : 0.5), sentence(s.why), 'synergy'); known.add(other); }
   }
+  // Cặp chưa có trong bảng thì Lab xét bộ chiêu của hai tướng; cặp sau chỉ tính một nửa cặp trước.
+  Object.entries(allies).filter(([, n]) => !known.has(n)).map(([l, n]) => ({l, x: combos(data, name, n)[0]})).filter(c => c.x)
+    .map(({l, x}) => ({score: x.w * (facing(l, lane) ? 0.6 : 0.4), text: x.text})).sort((a, b) => b.score - a.score).forEach((c, i) => add(c.score * 0.5 ** i, c.text, 'synergy'));
   const divers = Object.values(enemies).filter(n => has(data, n, 'dive'));
   const carry = allies.dragon ?? mates.find(n => has(data, n, 'dps') && !has(data, n, 'front'));
   if (me('peel') && divers.length && carry) add(cap(0.7 * divers.length, 2.1) * (lane === 'support' ? 1 : 0.5), `Bảo vệ được ${carry} trước ${join(divers.slice(0, 3))}.`, 'plus');
@@ -130,10 +142,14 @@ export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1
   return {name, lane, main, win: row?.[0] ?? null, row, score: reasons.reduce((s, r) => s + r.score, 0), reasons: reasons.sort((a, b) => Math.abs(b.score) - Math.abs(a.score))};
 }
 
-/** Lý do để hiện: tỉ lệ thắng đã có con số riêng nên không nhắc lại; khoản nặng nhất trước, thêm điều đáng ngại nếu có, không vượt quá số chữ cho phép. */
-function shown(data, s) {
+/** Lý do để hiện: tỉ lệ thắng đã có con số riêng nên không nhắc lại; khoản nặng nhất trước, thêm điều đáng ngại nếu có, không vượt quá số chữ cho phép.
+ *  `seen`: lý do đầu của các gợi ý đứng trên, đã nói rồi thì đưa lý do khác lên trước. */
+function shown(data, s, seen = new Set()) {
   const good = s.reasons.filter(r => r.score >= 0.4 && r.kind !== 'meta' && r.kind !== 'main'), bad = s.reasons.filter(r => r.score <= (r.kind === 'open' ? -0.4 : -1.5));
   if (!good.length) good.push({score: 0, text: `${data.champions[s.name].role}.`, kind: 'role'});
+  const fresh = good.findIndex(r => !seen.has(r.text));
+  if (fresh > 0) good.unshift(...good.splice(fresh, 1));
+  seen.add(good[0].text);
   const out = [good[0]];
   for (const r of [...bad, ...good.slice(1)]) {
     if (out.length < 2 && wordCount(`${out[0].text} ${r.text}`) <= TEXT_WORDS) out.push(r);
@@ -157,7 +173,7 @@ export function suggestPicks(data, draft, limit = 3) {
   const top = all.slice(0, limit), best = all.find(s => s.main);
   // Khuyên tướng không biết chơi thì vô ích: tướng tủ tốt nhất luôn có một chỗ, trừ khi trận này quá tệ.
   if (best && !top.includes(best) && best.score > -0.5) { top.pop(); top.splice(2, 0, best); }
-  const picks = top.map(s => shown(data, s));
+  const seen = new Set(), picks = top.map(s => shown(data, s, seen));
   let avoid = null, worst = -2;
   for (const s of all.filter(x => !top.includes(x))) {
     const row = data.meta.lanes[draft.lane][s.name];
@@ -215,8 +231,9 @@ export function suggestTurn(data, draft, side, limit = 3) {
   const all = [...best.values()].sort((a, b) => b.rank - a.rank || a.name.localeCompare(b.name)), picks = [], per = {};
   const most = open.length > 1 ? Math.max(1, Math.ceil(limit / open.length)) : limit;
   for (const s of all) if (picks.length < limit && (per[s.lane] ?? 0) < most) { per[s.lane] = (per[s.lane] ?? 0) + 1; picks.push(s); }
+  const seen = new Set();
   return {side, picks: picks.sort((a, b) => b.rank - a.rank).map(s => {
-    const x = shown(data, s);
+    const x = shown(data, s, seen);
     return foe ? {...x, answer: answerTo(data, draft, s.name), all: x.all.map(theirs), reasons: x.reasons.map(theirs)} : x;
   })};
 }

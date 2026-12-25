@@ -264,12 +264,15 @@ details.setup.setup{margin-top:26px}
 .phases{position:relative;margin-top:14px;padding-left:22px}
 .phases::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
 .phases li{position:relative}
-.phases li+li{margin-top:12px}
+.phases li+li{margin-top:10px}
 .phases li::before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--us);box-shadow:0 0 0 4px var(--bg)}
 .phases p{margin-top:3px}
 .threats{display:grid;gap:8px}
 .threats li{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:var(--panel)}
 .threats .high{background:var(--them-deep);color:#ffe1e3}
+.threats .tip{color:var(--ink);font-weight:600}
+.threats .warn{color:var(--bad)}
+.threats p+p{margin-top:2px}
 .edges{display:grid;gap:8px}
 .edges li{display:grid;grid-template-columns:62px auto 76px auto 1fr;align-items:center;gap:6px 8px;padding:10px 12px;border-radius:12px;background:var(--panel)}
 .edges p{grid-column:1/-1;font-size:14px}
@@ -278,6 +281,9 @@ details.setup.setup{margin-top:26px}
 .faces .fc{width:34px;height:34px}
 .when div{padding:7px 0;border-bottom:1px solid var(--line)}
 .when dt{color:var(--ink);font-weight:700}
+.buys{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:8px;width:100%;max-width:420px;min-height:44px;padding:2px 0;color:var(--ink);font-size:14px;font-weight:600;line-height:1.25;text-align:left}
+.buy{display:flex;align-items:center;gap:8px}
+.buy .ic{flex:none;width:32px;height:32px}
 
 /* Cập nhật */
 .plainhead p{margin-top:8px}

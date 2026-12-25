@@ -29,3 +29,14 @@ export function lanesOf(data, name) {
   const pick = l => data.meta.lanes[l][name]?.[1] ?? 0;
   return Object.keys(data.builds[name] ?? {}).sort((a, b) => pick(b) - pick(a));
 }
+
+/** Người đáng nhắm nhất bên địch: gây nhiều sát thương, mỏng, không có chiêu chạy. */
+export function softTarget(data, enemies) {
+  const worth = ([lane, n]) => (isSquishyCarry(data, n) ? 2 : 0) + (has(data, n, 'immobile') ? 1.5 : 0) + (has(data, n, 'dps') ? 1 : 0) + (lane === 'dragon' ? 1 : lane === 'mid' ? 0.5 : 0) - (has(data, n, 'front') ? 3 : 0);
+  return Object.entries(enemies).sort((a, b) => worth(b) - worth(a))[0]?.[1] ?? null;
+}
+/** Đồng đội cần giữ mạng nhất. */
+export function carryOf(data, allies) {
+  const l = Object.values(allies);
+  return allies.dragon ?? l.find(n => has(data, n, 'dps') && !has(data, n, 'front')) ?? l.find(n => isSquishyCarry(data, n)) ?? null;
+}

@@ -260,19 +260,23 @@ test('vuốt ngang trên trang bị và kế hoạch để sang bước kế bê
     for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: x1 + (x2 - x1) * i / 6, y: y1 + (y2 - y1) * i / 6}]});
     await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
   };
+  // Máy bận thì trang xử lý cú chạm trễ vài mili giây sau khi lệnh chạm đã xong, nên phải chờ rồi mới đọc.
+  const moved = async to => { await a.page.waitForSelector(`#stages [data-stage=${to}][aria-current]`, {timeout: 2000}).catch(() => {}); assert.equal(await now(), to); };
   await a.add('lee sin', 'jinx');
   await a.go('plan');
   await swipe(300, 400, 120, 410);
-  assert.equal(await now(), 'foes');
+  await moved('foes');
   await swipe(120, 400, 300, 410);
-  assert.equal(await now(), 'phases');
+  await moved('phases');
   await swipe(120, 400, 300, 410);
   await a.page.waitForTimeout(400);
   assert.ok(await a.page.isVisible('#plan'), 'Chrome có thao tác vuốt để quay lại, không được để nó kéo sang trang khác');
   assert.equal(await now(), 'phases', 'bước đầu thì đứng yên');
   await swipe(200, 500, 180, 250);
+  await a.page.waitForTimeout(200);
   assert.equal(await now(), 'phases');
   await swipe(5, 400, 200, 400);
+  await a.page.waitForTimeout(200);
   assert.equal(await now(), 'phases', 'vuốt từ mép là thao tác quay lại của máy');
   await a.done();
 });
@@ -368,12 +372,33 @@ test('cả trận theo lượt: mười lượt gõ là vào đúng ô, xong th�
   assert.equal(await a.page.locator('.phases li').count(), 5);
   await step('cases');
   assert.equal(await a.page.locator('.when dt').count(), 5);
+  assert.equal(await a.page.locator('.buys').count(), 2, 'thắng thế và thua thế đều nói mua gì tiếp');
   await step('foes');
   assert.equal(await a.page.locator('.threats li').count(), 5);
   await step('teams');
   assert.match(await a.text('#plan'), /Sát thương chính[\s\S]*Sức mạnh theo thời điểm/);
   assert.equal(await a.page.locator('.edges li').count(), 4);
   assert.deepEqual(Object.entries(over).filter(([, v]) => v > 0), [], 'mỗi bước phải gọn một màn điện thoại');
+  await a.done();
+});
+
+test('trang bị theo thế trận: từ kế hoạch chạm một lần là tới đúng bộ, ba bộ khác nhau, món đầu giữ nguyên', async () => {
+  const a = await open();
+  await a.set('lane', 'jungle');
+  await a.add('jarvan', 'darius', 'lee sin', 'garen', 'orianna', 'ahri', "kai'sa", 'jinx', 'lulu', 'leona');
+  await a.go('plan');
+  await a.stage('cases');
+  const apart = await a.page.$$eval('.buys', l => l.flatMap(b => [...b.querySelectorAll('.ic')].map(i => { const n = i.parentElement.querySelector('span:not(.ic)').getBoundingClientRect(), r = i.getBoundingClientRect(); return n.left > r.right - 1 && n.top < r.bottom && n.bottom > r.top; })));
+  assert.deepEqual(apart, [true, true, true, true], 'tên phải nằm cạnh đúng hình của nó');
+  await a.page.tap('.buys >> nth=0');
+  assert.equal(await a.page.getAttribute('[data-mode=behind]', 'aria-pressed'), 'true');
+  const names = () => a.page.$$eval('.items li span:not(.ic)', l => l.map(x => x.textContent)), behind = await names();
+  await a.page.tap('[data-mode=ahead]');
+  const ahead = await names();
+  await a.page.tap('[data-mode=match]');
+  const match = await names();
+  assert.equal(new Set([behind, ahead, match].map(String)).size, 3);
+  assert.ok(behind[0] === ahead[0] && ahead[0] === match[0], `${behind[0]} ${ahead[0]} ${match[0]}`);
   await a.done();
 });
 
