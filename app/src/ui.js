@@ -3,10 +3,10 @@ import {LANES, lanesOf} from './base.js';
 import {readPaste, applyUpdates, restoreUpdates, freshPatches, itemChange} from './patch.js';
 import {readComp, readTeam} from './team.js';
 import {suggestPicks, suggestTurn, suggestPairs, suggestBans, turnNote} from './pick.js';
-import {newMatch, toDraft, lanesNow, mineOf, isEmpty, turnsOf, nextTurn, isDouble, seat, add, drop, ban, unban, bansOf, MAX_BANS, setLaneOf, setUp, isFull, isStale, cyclePool, restorePool, restore, search} from './draft.js';
+import {newMatch, toDraft, lanesNow, mineOf, isEmpty, turnsOf, nextTurn, isDouble, seat, add, drop, ban, unban, bansOf, banFull, MAX_BANS, setLaneOf, setUp, isFull, isStale, cyclePool, restorePool, restore, search} from './draft.js';
 import {makeBuild} from './build.js';
 import {makePlan, makeBrief, planText} from './play.js';
-import {LANE, STEPS, stageBar, esc, sprites, tile, card, teams, setupBody, banRow, banned, kit, kitNotes, wrongLane, sources, briefPage, buildPage, planPage, dataPage} from './view.js';
+import {LANE, STEPS, stageBar, esc, sprites, tile, card, teams, setupBody, banRow, banPick, myBan, banned, kit, kitNotes, wrongLane, sources, briefPage, buildPage, planPage, dataPage} from './view.js';
 
 const KEY = {match: 'rift-suite-tran', pool: 'rift-suite-tuong-tu', updates: 'rift-suite-cap-nhat', opt: 'rift-suite-tuy-chon'};
 const METAS = [0.4, 1, 1.6];
@@ -24,7 +24,7 @@ export function start(base, pics, mount = null) {
 
   let updates = restoreUpdates(base, store.get(KEY.updates)), data = applyUpdates(base, updates);
   let match = restore(data, store.get(KEY.match)), pool = restorePool(data, store.get(KEY.pool)), opt = readOpt(store.get(KEY.opt));
-  let ai = null, tabs = TABS, page = 'draft', aim = null, held = null, tab = null, more = 3, look = null, banFor = 'allies', mode = 'match', paste = null, past = [];
+  let ai = null, tabs = TABS, page = 'draft', aim = null, held = null, tab = null, more = 3, look = null, banFor = 'me', mode = 'match', paste = null, past = [];
   // Màn rộng còn chỗ thì mở sẵn phần đọc hai đội.
   const wide = () => innerWidth >= 1000, keys = new Set(wide() ? ['kit', 'teams'] : ['kit']);
   const stale = isStale(store.get(KEY.match), Date.now()) && !isEmpty(match);
@@ -35,7 +35,6 @@ export function start(base, pics, mount = null) {
   /** Các bước theo đúng trình tự cấm chọn, mỗi bước một màn. Mở lại app thì vào bước đang dở. */
   const stageOf = () => picked() ? 'pick' : match.bans.length ? 'ban' : 'setup';
   let stage = stageOf(), step = {build: 'items', plan: 'phases'};
-  const banFull = side => bansOf(match, side).length >= MAX_BANS;
   /** Tướng vừa gõ sẽ vào đâu: ô đang trỏ, không thì lượt tiếp theo, hết lượt thì thôi. */
   function target() {
     if (aim) return aim;
@@ -44,8 +43,10 @@ export function start(base, pics, mount = null) {
     return side ? {kind: 'lane', side, lane: null} : mineOf(match) ? null : {kind: 'lane', side: 'allies', lane: match.lane};
   }
 
-  /** Mở chỗ nhập tướng: ô gõ, hoặc lưới tướng ở bản dùng với AI. */
-  const find = (id = 'q') => ai ? ai.open(id === 'qb' ? 'ban' : 'pick') : $(id).focus();
+  /** Đưa con trỏ về ô gõ để nhập tiếp; đang mở lưới tướng (bản dùng với AI) thì ở lại lưới. */
+  const find = (id = 'q') => { if (!$('grid')?.open) $(id).focus(); };
+  /** Chạm vào một ô trống: mở lưới tướng nếu có, không thì vào ô gõ. */
+  const openFind = () => ai ? ai.open('pick') : find();
 
   let quiet;
   function say(text) {
@@ -89,33 +90,41 @@ export function start(base, pics, mount = null) {
     commit(next);
   }
 
-  /** Ghi một tướng bị cấm cho đội đang mở. Đội này đủ năm thì tự chuyển sang đội kia. */
-  function banOne(name, side = [banFor, 'allies', 'enemies'].find(s => !banFull(s))) {
+  /** Ở bước cấm thì ghi cho người đang mở: bạn, đồng đội hoặc đội địch. Đồng đội đủ bốn thì tự sang đội địch và ngược lại. */
+  function banOne(name, side = [...stage === 'ban' ? [banFor] : [], 'allies', 'enemies', 'me'].find(s => !banFull(match, s))) {
     $('qb').value = '';
     if ([...match.allies, ...match.enemies].includes(name)) { draw(); return say(`${name} đã được chọn.`); }
     if (match.bans.includes(name)) { draw(); return say(`${name} đã bị cấm.`); }
     if (!side) return say('Hai đội đã cấm đủ mười tướng.');
-    const next = ban(match, name, side), other = side === 'allies' ? 'enemies' : 'allies';
-    if (side === banFor && bansOf(next, side).length >= MAX_BANS && !banFull(other)) banFor = other;
+    const next = ban(match, name, side), other = {allies: 'enemies', enemies: 'allies'}[side];
+    if (other && side === banFor && banFull(next, side) && !banFull(next, other)) banFor = other;
     commit(next);
   }
 
   function drawStages() {
     const n = [...match.allies, ...match.enemies].filter(Boolean).length;
     $('stages').hidden = page !== 'draft' && !STEPS[page];
-    $('stages').innerHTML = page === 'draft' ? stageBar([['setup', 'Thiết lập'], ['ban', 'Cấm', `${match.bans.length}/${2 * MAX_BANS}`], ['pick', 'Chọn', `${n}/10`]], stage) : stageBar(STEPS[page] ?? [], step[page]);
+    $('stages').innerHTML = page === 'draft' ? stageBar([['setup', 'Thiết lập'], ['ban', 'Cấm', match.bans.length], ['pick', 'Chọn', `${n}/10`]], stage) : stageBar(STEPS[page] ?? [], step[page]);
   }
 
+  /** Tiêu đề phần gợi ý; bản dùng với AI có thêm nút hỏi AI ở cuối hàng. */
+  const heading = (title, lead, smart) => { const h = title && `<h2>${title}</h2>`, p = lead && `<p class="lead">${esc(lead)}</p>`; return smart?.act ? `<div class="headrow">${h || p || '<i></i>'}${smart.act}</div>${h ? p : ''}${smart.bar}` : `${h}${p}${smart?.bar ?? ''}`; };
+
   function drawBan(d) {
-    const main = Object.keys(pool).some(n => pool[n] === 2 && data.builds[n]?.[match.lane]), smart = ai?.suggest('ban', d);
-    $('ban-find').hidden = banFull(banFor);
-    $('ban-side').innerHTML = [['allies', 'Đội ta'], ['enemies', 'Đội địch']].map(([k, t]) => `<button type="button" data-banfor="${k}" aria-pressed="${k === banFor}">${t} ${bansOf(match, k).length}/${MAX_BANS}</button>`).join('');
-    $('qb').placeholder = `Nhập tướng ${banFor === 'allies' ? 'đội ta' : 'đội địch'} cấm`;
-    $('qb').setAttribute('aria-label', $('qb').placeholder);
-    $('ban-body').innerHTML = `${banned(art, bansOf(match, banFor), MAX_BANS)}
-      <h2>Gợi ý cấm</h2>${smart?.bar ?? ''}${!smart?.list && (d.plan || main) ? `<p class="lead">${esc(d.plan ? `Khắc chế ${d.plan} hoặc có sức mạnh vượt trội.` : 'Khắc chế tướng sở trường của bạn hoặc có sức mạnh vượt trội.')}</p>` : ''}
-      <ul class="worst">${(smart?.list ?? suggestBans(data, d, 5)).map(s => banRow(art, s, banFull(banFor) ? null : banFor)).join('')}</ul>
+    const me = banFor === 'me', full = banFull(match, banFor);
+    $('ban-find').hidden = full;
+    $('ban-side').innerHTML = [['me', 'Bạn'], ['allies', 'Đồng đội'], ['enemies', 'Đội địch']].map(([k, t]) => `<button type="button" data-banfor="${k}" aria-pressed="${k === banFor}">${t}${k === 'me' ? '' : ` ${bansOf(match, k).length}/${MAX_BANS[k]}`}</button>`).join('');
+    $('qb').placeholder = me ? 'Nhập tướng khác' : 'Nhập tướng đã cấm';
+    $('qb').setAttribute('aria-label', {me: 'Nhập tướng bạn muốn cấm', allies: 'Nhập tướng đồng đội đã cấm', enemies: 'Nhập tướng đội địch đã cấm'}[banFor]);
+    $('ban-body').innerHTML = `${me ? adviseBan(d, full) : `${banned(art, bansOf(match, banFor), MAX_BANS[banFor])}<p class="lead">Không bắt buộc. Tướng đã ghi ở đây sẽ không còn được gợi ý.</p>`}
       <button type="button" class="go next" data-stage="pick">Tiếp tục: chọn tướng</button>`;
+  }
+  /** Bạn chỉ có một lượt cấm: nêu đúng một tướng, hai tướng sau dành cho lúc tướng đó đã bị cấm. */
+  function adviseBan(d, full) {
+    if (match.myBan) return myBan(art, match.myBan);
+    if (full) return '<p class="lead">Đội ta đã cấm đủ năm tướng.</p>';
+    const smart = ai?.suggest('ban', d), [top, ...rest] = (smart?.list ?? suggestBans(data, d, 3)).slice(0, 3);
+    return `${heading('Bạn nên cấm', '', smart)}${top ? banPick(art, top) : ''}${rest.length ? `<h3 class="else">Nếu tướng này đã bị cấm</h3><ul class="worst">${rest.map(s => banRow(art, s, 'me')).join('')}</ul>` : ''}`;
   }
 
   function drawBoard(d) {
@@ -176,12 +185,12 @@ export function start(base, pics, mount = null) {
     const open = {turn: Boolean(t) && !mineNow, me: !d.me}, now = tab && open[tab] ? tab : open.turn ? 'turn' : open.me ? 'me' : null;
     $('onward').hidden = Boolean(now);
     if (!now) { $('advice').innerHTML = ''; return; }
-    const choice = open.turn && open.me ? `<div class="chips strong" role="group" aria-label="Loại gợi ý">${[['turn', foe ? 'Dự đoán địch' : 'Cho đồng đội'], ['me', 'Cho bạn']].map(([k, x]) => `<button type="button" data-tab="${k}" aria-pressed="${k === now}">${x}</button>`).join('')}</div>` : `<h2>${now === 'me' ? 'Gợi ý chọn' : foe ? 'Dự đoán lượt địch' : 'Gợi ý cho đồng đội'}</h2>`;
+    const choice = open.turn && open.me ? `<div class="chips strong" role="group" aria-label="Loại gợi ý">${[['turn', foe ? 'Dự đoán địch' : 'Cho đồng đội'], ['me', 'Cho bạn']].map(([k, x]) => `<button type="button" data-tab="${k}" aria-pressed="${k === now}">${x}</button>`).join('')}</div>` : '', title = choice ? '' : now === 'me' ? 'Gợi ý chọn' : foe ? 'Dự đoán lượt địch' : 'Gợi ý cho đồng đội';
     const kind = now === 'turn' && foe ? 'foe' : now, own = now === 'me' ? suggestPicks(data, d, more) : null, list = own ? own.picks : suggestTurn(data, d, t.side, more).picks;
     const pairs = now === 'turn' && isDouble(match) ? suggestPairs(data, d, t.side).slice(0, more > 3 ? 2 : 1) : [];
     const smart = now === 'me' ? ai?.suggest('pick', d) : null, avoid = smart?.list ? smart.avoid : own?.avoid;
     const lead = now === 'me' ? turnNote(d) : isDouble(match) ? `${foe ? 'Đội địch' : 'Đội ta'} được chọn liên tiếp hai tướng.` : '';
-    $('advice').innerHTML = `${choice}${lead ? `<p class="lead">${esc(lead)}</p>` : ''}${smart?.bar ?? ''}
+    $('advice').innerHTML = `${choice}${heading(title, lead, smart)}
       ${pairs.map(p => `<p class="pairs">${p.names.map(n => art.face(n)).join('')}<span><b>${foe ? 'Địch có thể chọn cặp' : 'Cặp phù hợp:'} ${p.names.map(esc).join(' và ')}.</b> ${esc(p.why)}</span></p>`).join('')}
       <div class="cards">${(smart?.list ?? list).map((s, i) => card(art, data, s, {kind, first: !i, open: keys.has(`${kind}:${s.name}`)})).join('')}</div>
       ${avoid ? `<p class="pairs avoid">${art.face(avoid.name)}<span><b>Không nên chọn ${esc(avoid.name)}.</b> ${esc(avoid.reasons[0].text)}</span></p>` : ''}
@@ -243,7 +252,7 @@ export function start(base, pics, mount = null) {
     const next = match.turns ? {kind: 'seat', side, i: Number(i)} : {kind: 'lane', side, lane: at};
     aim = JSON.stringify(aim) === JSON.stringify(next) ? null : next;
     draw();
-    find();
+    openFind();
   }
 
   async function copy(text) {
@@ -276,10 +285,10 @@ export function start(base, pics, mount = null) {
 
   const DO = {
     undo() { const last = past.at(-1); past = past.slice(0, -1); aim = null; match = last; if (stage === 'setup' || picked()) stage = stageOf(); commit(last, {keep: true}); mark(); },
-    fresh() { aim = null; stage = 'setup'; banFor = 'allies'; step = {build: 'items', plan: 'phases'}; keys.add('kit'); commit(newMatch(match)); mark(); scrollTo(0, 0); say('Đã tạo trận mới. Có thể hoàn tác để quay lại.'); },
+    fresh() { aim = null; stage = 'setup'; banFor = 'me'; step = {build: 'items', plan: 'phases'}; keys.add('kit'); commit(newMatch(match)); mark(); scrollTo(0, 0); say('Đã tạo trận mới. Có thể hoàn tác để quay lại.'); },
     drop() { commit(drop(match, held)); },
     unhold() { held = null; draw(); },
-    replace() { const side = match.allies.includes(held) ? 'allies' : 'enemies', i = match[side].indexOf(held), at = lanesNow(data, match, side); aim = match.turns ? {kind: 'seat', side, i} : {kind: 'lane', side, lane: LANES.find(l => at[l] === held)}; held = null; draw(); find(); },
+    replace() { const side = match.allies.includes(held) ? 'allies' : 'enemies', i = match[side].indexOf(held), at = lanesNow(data, match, side); aim = match.turns ? {kind: 'seat', side, i} : {kind: 'lane', side, lane: LANES.find(l => at[l] === held)}; held = null; draw(); openFind(); },
     more() { more = more < 6 ? 6 : 10; draw(); },
     copy() { const s = subject(); copy(planText(data, s.draft, makePlan(data, s.draft, {red: opt.red}))); },
     mine() { look = null; draw(); mark('replaceState'); },
@@ -325,14 +334,14 @@ export function start(base, pics, mount = null) {
     const d = el.dataset;
     if (d.page) { if (d.mode) mode = d.mode; go(d.page, d.step); }
     else if (d.stage) goStage(d.stage);
-    else if (d.banfor) { banFor = d.banfor; draw(); if (!ai) find('qb'); }
-    else if (d.putban) { banOne(d.putban); if (!ai) find('qb'); }
+    else if (d.banfor) { banFor = d.banfor; draw(); if (banFor !== 'me') find('qb'); }
+    else if (d.putban) { banOne(d.putban); find('qb'); }
     else if (d.more) { keys[keys.has(d.more) ? 'delete' : 'add'](d.more); draw(); }
     else if (d.do) DO[d.do]();
     else if (d.set) SET[d.set](d.v);
-    else if (d.aim) { aim = AIM[d.aim](); draw(); if (!ai) find(); }
+    else if (d.aim) { aim = AIM[d.aim](); draw(); find(); }
     else if (d.tab) { tab = d.tab; more = 3; draw(); }
-    else if (d.put) { put(d.put); if (!ai) find(); }
+    else if (d.put) { put(d.put); find(); }
     else if (d.take) { const own = d.kind === 'me'; put(d.take, own ? {kind: 'seat', side: 'allies', i: match.slot} : target()?.kind === 'seat' ? target() : {kind: 'seat', side: nextTurn(match).side, i: nextTurn(match).i}, own ? null : d.lane); }
     else if (d.ban) banOne(d.ban, d.for);
     else if (d.unban) commit(unban(match, d.unban));

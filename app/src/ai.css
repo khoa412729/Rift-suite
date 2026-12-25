@@ -1,8 +1,13 @@
 /* Phần riêng của bản dùng với AI: chọn tướng bằng lưới, đọc ảnh, thanh trạng thái, trang hỏi thêm. */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
-.find,#ban-find{display:none!important}
-.tools{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:10px}
-.tools .go,.tools .btn{position:relative;gap:8px;padding:0 10px}
+.tools{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px}
+.tools button,.tools .btn{position:relative;gap:8px;padding:0 10px}
+/* Đang gõ thì kết quả tìm thay chỗ hai nút */
+.found:not(:empty)+.tools{display:none}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.headrow h2,.headrow .lead{margin:0!important}
+.ask-ai{flex:none;min-height:44px;padding:0 18px;border-radius:10px;background:var(--us-deep);color:#dbe8ff;font-weight:600}
+.aiby{margin:4px 0 8px;font-size:14px;color:var(--soft)}
 .tools svg,#ask-form svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 label:focus-within{outline:3px solid #fff;outline-offset:2px}
 .aibar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:10px 10px 10px 14px;border-radius:14px;background:var(--us-deep);color:#dbe8ff;font-size:14px;line-height:1.4}
@@ -70,6 +75,5 @@ dialog::backdrop{background:#000a}
 
 @media (max-width:999px) and (orientation:portrait),(min-height:501px) and (max-width:999px){.tabs{grid-template-columns:repeat(5,1fr)}.tabs button{font-size:12.5px}}
 @media (max-width:699px){dialog{height:100%;border-radius:0}}
-@media (max-height:500px) and (max-width:999px) and (orientation:landscape){.tabs{grid-template-rows:repeat(5,1fr)}.gridfind{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}#grid-lanes{margin:0}.tools{margin-top:4px}.aibar{margin:8px 0;padding:6px 6px 6px 12px}}
-@media (min-width:1000px){#tools{max-width:460px}}
+@media (max-height:500px) and (max-width:999px) and (orientation:landscape){.tabs{grid-template-rows:repeat(5,1fr)}.gridfind{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}#grid-lanes{margin:0}.tools{margin-top:6px}.aibar{margin:8px 0;padding:6px 6px 6px 12px}}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}

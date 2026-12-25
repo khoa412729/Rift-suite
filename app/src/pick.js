@@ -185,6 +185,7 @@ export function suggestPicks(data, draft, limit = 3) {
   return {picks, avoid};
 }
 
+/** Mỗi người chỉ được cấm một tướng, nên tướng đứng đầu phải vừa nguy hiểm vừa hay gặp; các tướng sau là dự phòng. */
 export function suggestBans(data, draft, limit = 3) {
   const mains = draft.me ? [draft.me] : draft.plan ? [draft.plan] : Object.keys(draft.pool ?? {}).filter(n => draft.pool[n] === 2 && data.builds[n]?.[draft.lane]);
   const used = new Set([...taken(draft), ...mains]), out = [];
@@ -195,14 +196,15 @@ export function suggestBans(data, draft, limit = 3) {
     const gain = lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
     // Tướng khó chịu nhất thường chỉ thắng quanh 50% vì hay bị cấm và ai cũng biết đề phòng, nên tỉ lệ bị cấm được tính riêng.
     const reasons = [{score: Math.max(0, gain / 10 * (facing(main, draft.lane) ? 1.25 : 1)) + ban * (mains.length ? 0.05 : 0.08), text: sentence(firstWords(n, c.threat)), kind: 'meta'}];
-    const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0), often = 1.6 * Math.sqrt(cap(total / 6, 1)) / Math.sqrt(mains.length);
+    const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0), often = 1.6 * cap(total / 6, 1) / Math.sqrt(mains.length);
     for (const m of mains) {
       for (const r of versus(data, m, draft.lane, {[main]: n})) {
         if (r.kind === 'countered') reasons.push({...r, score: -r.score * often, text: r.text.replace(`Bị ${n} khắc chế:`, `Khắc chế ${m}:`)});
       }
     }
-    reasons.sort((a, b) => b.score - a.score);
-    out.push({name: n, win, pick, ban, lane: main, score: reasons.reduce((s, r) => s + r.score, 0), reasons: reasons.slice(0, 1)});
+    // Bị khắc chế thì nói rõ khắc chế ai, vì đó là lý do của riêng bạn; không thì nói tướng này nguy hiểm ở đâu.
+    const own = reasons.filter(r => r.kind === 'countered').sort((a, b) => b.score - a.score)[0];
+    out.push({name: n, win, pick, ban, lane: main, score: reasons.reduce((s, r) => s + r.score, 0), reasons: [own ?? reasons[0]]});
   }
   return out.sort((a, b) => b.score - a.score).slice(0, limit);
 }

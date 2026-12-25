@@ -121,13 +121,13 @@ export function analysisPrompt(data, draft, opt) {
 /** Khi người chơi bật chỉ gợi ý trong tướng của mình: các tướng đó ở vị trí này. Không còn tướng nào thì không giới hạn. */
 const onlyMine = (data, draft) => { const {us, them} = sides(draft), gone = [...names(us), ...names(them), ...draft.bans ?? []], l = draft.onlyPool ? Object.keys(draft.pool ?? {}).filter(n => data.builds[n]?.[draft.lane] && !gone.includes(n)) : []; return l.length ? l : null; };
 
-/** Gợi ý chọn cho người chơi, hoặc gợi ý cấm cho một đội. */
-export function picksPrompt(data, draft, kind, side = 'allies') {
+/** Gợi ý chọn hoặc gợi ý cấm cho người chơi. */
+export function picksPrompt(data, draft, kind) {
   const pool = Object.entries(draft.pool ?? {}), main = pool.filter(([, l]) => l === 2).map(([n]) => n), can = pool.filter(([, l]) => l === 1).map(([n]) => n);
   if (kind === 'ban') {
     const l = suggestBans(data, draft, 12);
     return blocks([brief(data, draft), box('TƯỚNG ĐÁNG CẤM THEO BỘ LUẬT', l.map(s => `${about(data, s.name)} ${LANE[s.lane]}, ${rate(data, s.name, s.lane)}. ${s.reasons[0].text}`)), ...main.length ? [`Tướng sở trường của người chơi: ${main.join(', ')}.`] : [],
-      `VIỆC CẦN LÀM: chọn năm tướng ${side === 'enemies' ? 'mà đội địch dễ cấm nhất' : 'đội ta nên cấm nhất'} lúc này, đáng cấm nhất đứng trước, không chọn tướng đã cấm hoặc đã chọn. ${FORMAT}`, `## nen-cam\nTên tướng | lý do gắn với ${draft.me ?? draft.plan ?? 'vị trí của bạn'} và đội hình đang có, tối đa 18 từ`]);
+      `VIỆC CẦN LÀM: người chơi chỉ được cấm một tướng. Chọn tướng người chơi nên cấm, vừa nguy hiểm với riêng trận này vừa hay gặp. Viết đúng ba dòng: dòng đầu là tướng nên cấm, hai dòng sau là dự phòng khi tướng đó đã bị cấm. Không chọn tướng đã cấm hoặc đã chọn, không nói về việc đội địch nên cấm ai. ${FORMAT}`, `## nen-cam\nTên tướng | lý do gắn với ${draft.me ?? draft.plan ?? 'vị trí của bạn'} và đội hình đang có, tối đa 18 từ`]);
   }
   const list = suggestPicks(data, draft, 12).picks, limit = onlyMine(data, draft);
   return blocks([brief(data, draft), box('ỨNG VIÊN THEO BỘ LUẬT', list.map(s => `${about(data, s.name)} ${rate(data, s.name, draft.lane)}. ${s.all.filter(r => r.kind !== 'meta').slice(0, 5).map(r => r.text).join(' ')}`)),
@@ -215,7 +215,7 @@ export function readBuild(data, rows, {done = true} = {}) {
 export function readPicks(data, draft, parts, kind) {
   const {us, them} = sides(draft), used = new Set([...names(us), ...names(them), ...draft.bans ?? []]), seen = new Set(), free = n => n && !used.has(n) && !seen.has(n) && Boolean(seen.add(n));
   const rows = (key, max) => (parts[key] ?? []).map(([n, ...why]) => ({name: nameOf(data, n), why: why.map(tidy)})).filter(r => r.why.length && free(r.name)).slice(0, max);
-  if (kind === 'ban') return {avoid: null, list: rows('nen-cam', 5).map(({name, why}) => { const lane = lanesOf(data, name).find(l => data.meta.lanes[l][name]) ?? lanesOf(data, name)[0] ?? draft.lane; return {name, lane, ban: Math.max(0, ...LANES.map(l => data.meta.lanes[l][name]?.[2] ?? 0)), reasons: [{score: 1, text: why[0]}]}; })};
+  if (kind === 'ban') return {avoid: null, list: rows('nen-cam', 3).map(({name, why}) => { const lane = lanesOf(data, name).find(l => data.meta.lanes[l][name]) ?? lanesOf(data, name)[0] ?? draft.lane; return {name, lane, ban: Math.max(0, ...LANES.map(l => data.meta.lanes[l][name]?.[2] ?? 0)), reasons: [{score: 1, text: why[0]}]}; })};
   const mine = onlyMine(data, draft), list = rows('nen-chon', 8).filter(r => !mine || mine.includes(r.name)).slice(0, 3).map(({name, why: [good, care]}) => { const s = scorePick(data, draft, name); return {...s, all: s.reasons, reasons: [{score: 1, text: good}, ...care ? [{score: -1, text: care}] : []]}; });
   const avoid = rows('nen-tranh', 1).map(({name, why}) => ({name, reasons: [{score: -1, text: why[0]}]}))[0] ?? null;
   return {list, avoid};
@@ -242,8 +242,10 @@ export function applyReading(data, m, raw) {
   }
   const enemies = them.length ? [0, 1, 2, 3, 4].map(i => them[i]?.name ?? null) : m.enemies.map(n => us.some(x => x.name === n) ? null : n), at = l => Object.fromEntries(l.filter(x => x.lane).map(x => [x.lane, x.name]));
   if (!us.length) allies = allies.map(n => them.some(x => x.name === n) && n !== old ? null : n);
-  const banned = (l, k) => l.length ? l.map(x => x.name) : bansOf(m, k), foeBans = banned(theirs, 'enemies'), bans = [...banned(ours, 'allies'), ...foeBans];
-  const match = restore(data, JSON.stringify({...newMatch(m), lane, slot, allies, enemies, fixed: {allies: us.length ? at(us) : m.fixed.allies, enemies: them.length ? at(them) : m.fixed.enemies}, bans, foeBans, plan: m.plan}));
+  const banned = (l, k) => l.length ? l.map(x => x.name) : k.flatMap(s => bansOf(m, s)), foeBans = banned(theirs, ['enemies']), mine = foeBans.includes(m.myBan) ? null : m.myBan;
+  // Ảnh không cho biết tướng nào do chính người chơi cấm, nên giữ tướng đã ghi từ trước.
+  const bans = [...new Set([...mine ? [mine] : [], ...banned(ours, ['me', 'allies']), ...foeBans])];
+  const match = restore(data, JSON.stringify({...newMatch(m), lane, slot, allies, enemies, fixed: {allies: us.length ? at(us) : m.fixed.allies, enemies: them.length ? at(them) : m.fixed.enemies}, bans, foeBans, myBan: mine, plan: m.plan}));
   const here = new Set([...match.allies, ...match.enemies, ...match.bans]);
   return {match, unknown, unsure: [...new Set(list(raw?.unsure).map(n => nameOf(data, n?.name ?? n)))].filter(n => here.has(n)), guessed: Boolean(guess), count};
 }

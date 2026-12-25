@@ -6,7 +6,7 @@ Trợ lý lúc cấm chọn cho Tốc Chiến: nên cấm hay chọn ai ở từ
 
 | Trang | Có gì |
 |---|---|
-| Chọn tướng | Ba bước: Thiết lập, Cấm, Chọn. Nhập tướng cấm của từng đội, tối đa năm tướng mỗi đội, rồi nhập theo mười lượt. Lượt của bạn, của đồng đội hay của địch đều có gợi ý kèm lý do. Chốt tướng xong, phép và ngọc hiện ngay để đặt trong trò chơi. Có thể chuyển sang nhập tự do |
+| Chọn tướng | Ba bước: Thiết lập, Cấm, Chọn. Bước cấm nêu một tướng bạn nên cấm, kèm hai tướng dự phòng khi tướng đó đã bị cấm; tướng đồng đội và đội địch cấm chỉ cần ghi lại. Bước chọn nhập theo mười lượt. Lượt của bạn, của đồng đội hay của địch đều có gợi ý kèm lý do. Chốt tướng xong, phép và ngọc hiện ngay để đặt trong trò chơi. Có thể chuyển sang nhập tự do |
 | Trước trận | Những điều cần nhớ khi vào trận, gom vào một màn: phép, ngọc, cách đấu với đối thủ cùng đường, việc cần làm khi giao tranh, tướng cần đề phòng hoặc cách điều chỉnh khi đội hình địch khắc chế lựa chọn của bạn, và hướng thắng |
 | Trang bị | Ba bước: Thứ tự mua, Ngọc và chiêu, Tình huống. Có bộ theo trận, bộ khi lợi thế, bộ khi bất lợi, bộ mặc định và phương án khác; nêu rõ trang bị cần đổi khi gặp từng tướng địch. Tùy chỉnh được bộ trang bị |
 | Kế hoạch | Bốn bước: Giai đoạn, Đối thủ, Hai đội, Thế trận. Gồm việc cần làm từng giai đoạn, cách đối phó từng tướng địch bằng chiêu của bạn hoặc của đồng đội, tương quan từng đường, cách tranh Rồng và Baron |
@@ -14,7 +14,7 @@ Trợ lý lúc cấm chọn cho Tốc Chiến: nên cấm hay chọn ai ở từ
 
 ## Bản dùng với AI
 
-Cùng giao diện, mở trên claude.ai dưới dạng artifact riêng tư. Chạm vào lưới tướng hoặc gửi ảnh màn hình để nhập hai đội, Claude viết gợi ý chọn, cấm, trang bị và kế hoạch cho đúng trận đó, rồi trả lời câu hỏi thêm. Bản này cần mạng và dùng hạn mức Claude của người mở. Dựng bằng `node app/build.mjs --ai`. File offline ở trên không thay đổi.
+Cùng giao diện, mở trên claude.ai dưới dạng artifact riêng tư. Gõ tên, chọn trong lưới tất cả tướng hoặc gửi ảnh màn hình để nhập hai đội, Claude viết gợi ý chọn, cấm, trang bị và kế hoạch cho đúng trận đó, rồi trả lời câu hỏi thêm. Bản này cần mạng và dùng hạn mức Claude của người mở. Dựng bằng `node app/build.mjs --ai`. File offline ở trên không thay đổi.
 
 ## Khi game ra bản mới
 

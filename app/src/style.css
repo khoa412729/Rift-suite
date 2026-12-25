@@ -47,7 +47,7 @@ em{font-style:normal}
 .chips.n5 button{padding:0}
 .setup details summary{color:var(--soft);font-size:14px}
 .chips.strong{gap:0;padding:4px;border-radius:14px;background:var(--panel)}
-.chips.strong button{flex:1;padding:0 8px;background:none;box-shadow:none;color:var(--soft)}
+.chips.strong button{flex:1 0 auto;padding:0 6px;white-space:nowrap;background:none;box-shadow:none;color:var(--soft)}
 .chips.strong [aria-pressed=true]{background:var(--ink);color:#14161d}
 
 /* Thanh trang */
@@ -231,6 +231,16 @@ details.setup.setup{margin-top:26px}
 #ban h2{margin:14px 0 0}
 #ban .next{margin-top:12px}
 #ban .lead{margin:2px 0 4px;color:var(--soft);font-size:14px}
+.banpick,.yours{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:0 14px;margin-top:8px;padding:12px;border-radius:16px;background:var(--raise)}
+.banpick .fc,.yours .fc{width:64px;height:64px;border-radius:12px}
+.banpick h3{font-size:20px;line-height:1.2}
+.banpick small,.yours small{color:var(--soft);font-size:14px}
+.banpick .go{padding:0 22px}
+.banpick>p{grid-column:1/-1;margin-top:10px;font-size:15px;line-height:1.4}
+.yours{margin-top:14px}
+.yours .fc{filter:grayscale(1) brightness(.7)}
+.yours b{display:block;font-size:20px;color:var(--ink)}
+#ban .else{margin:14px 0 0;font-size:14px;font-weight:600;color:var(--soft)}
 .worst li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}
 .worst b{font-size:16px}
 .worst .quiet{padding:0 16px}
