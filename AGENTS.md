@@ -31,6 +31,7 @@ Codex and Claude Code are equal technical peers within the owner's task. The own
 - `app/build.mjs` accepts only single-line `import {…} from './x.js';` and `export const|function`, with modules in dependency order.
 - `app/build.mjs` writes the single offline file `app/dist/rift-suite.html`. Rebuild and commit it with every change under `app/data`, `app/src` or `app/assets`; CI compares them.
 - Checks: `node --test app/tests/*.test.mjs`, `node --test app/tests/ui.browser.mjs` (Playwright), `node app/build.mjs --check`.
+- Run the browser tests with `BROWSER_CHANNEL=chromium` as well: the full browser has gestures, such as swiping back, that the headless shell lacks.
 - Text limits, enforced by tests: every advice line 25 words; the four main play lines plus the build 140 words.
 - `node app/tools/read-patch.mjs URL` adds a Riot patch page to `app/data/patches.json`. Store only names and direction, never the page text.
 

@@ -267,6 +267,8 @@ test('vuốt ngang trên trang bị và kế hoạch để sang bước kế bê
   await swipe(120, 400, 300, 410);
   assert.equal(await now(), 'phases');
   await swipe(120, 400, 300, 410);
+  await a.page.waitForTimeout(400);
+  assert.ok(await a.page.isVisible('#plan'), 'Chrome có thao tác vuốt để quay lại, không được để nó kéo sang trang khác');
   assert.equal(await now(), 'phases', 'bước đầu thì đứng yên');
   await swipe(200, 500, 180, 250);
   assert.equal(await now(), 'phases');
