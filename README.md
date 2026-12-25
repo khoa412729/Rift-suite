@@ -6,9 +6,9 @@ Trợ lý lúc cấm chọn cho Tốc Chiến: nên cấm hay chọn ai ở từ
 
 | Trang | Có gì |
 |---|---|
-| Chọn tướng | Ba bước: Thiết lập, Cấm, Chọn. Nhập tướng cấm của từng đội, tối đa năm tướng mỗi đội, rồi nhập theo mười lượt. Lượt của bạn, của đồng đội hay của địch đều có gợi ý kèm lý do. Có thể chuyển sang nhập tự do |
+| Chọn tướng | Ba bước: Thiết lập, Cấm, Chọn. Nhập tướng cấm của từng đội, tối đa năm tướng mỗi đội, rồi nhập theo mười lượt. Lượt của bạn, của đồng đội hay của địch đều có gợi ý kèm lý do. Chốt tướng xong, phép và ngọc hiện ngay để đặt trong trò chơi. Có thể chuyển sang nhập tự do |
 | Trang bị | Ba bước: Trang bị, Ngọc và chiêu, Tình huống. Có bộ theo trận, bộ mặc định và phương án khác; nêu rõ trang bị cần đổi khi gặp từng tướng địch. Tùy chỉnh được bộ trang bị |
-| Kế hoạch | Năm bước: Tổng quan, Giai đoạn, Thế trận, Đối thủ, Đường. Gồm hướng thắng, nhiệm vụ của bạn, cách tranh Rồng và Baron, mối đe dọa và tương quan từng đường |
+| Kế hoạch | Năm bước: Trước trận, Giai đoạn, Đối thủ, Hai đội, Thế trận. Bước đầu gom những điều cần nhớ khi vào trận: phép, ngọc, cách đấu với đối thủ cùng đường, việc cần làm khi giao tranh, tướng cần đề phòng và hướng thắng |
 | Cập nhật | Dán patch notes của Riot hoặc bảng tỉ lệ thắng, thêm tướng mới và trang bị mới, chọn tướng sở trường, sao lưu |
 
 ## Khi game ra bản mới

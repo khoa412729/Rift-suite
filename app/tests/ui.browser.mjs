@@ -103,6 +103,119 @@ test('đúng trình tự app cũ nhưng chia từng bước: thiết lập, cấ
   await a.done();
 });
 
+// Phần còn nhìn thấy trên điện thoại thật, đã trừ thanh địa chỉ và thanh điều hướng của trình duyệt.
+const PHONES = [[393, 727], [390, 664], [360, 616]], SIDEWAYS = [[802, 293], [750, 342]];
+const DRAFT = ['jinx', 'orianna', 'ezreal', 'leona', 'garen', 'thresh', 'ahri', 'darius', 'vi'];
+const box = (a, sel) => a.page.locator(sel).first().evaluate(n => { const r = n.getBoundingClientRect(); return {top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height}; });
+
+for (const [w, h] of PHONES) {
+  test(`điện thoại ${w}×${h}: nút sang bước sau luôn trong tầm mắt, danh sách không nhảy khi cấm`, async () => {
+    const a = await open(w, h), bar = async () => (await box(a, '#tabs')).top;
+    assert.ok((await box(a, '#setup .next')).bottom <= await bar(), 'nút của phần thiết lập bị che');
+    await a.page.tap('#setup .next');
+    assert.ok((await box(a, '#ban .next')).bottom <= await bar(), 'nút của phần cấm bị che');
+    const was = (await box(a, '#ban .worst')).top;
+    await a.page.tap('#ban .worst button >> nth=0');
+    assert.equal((await box(a, '#ban .worst')).top, was, 'danh sách nhảy chỗ thì dễ bấm nhầm');
+    await a.ban('zed', 'yasuo', 'yone');
+    assert.ok((await box(a, '#ban .next')).bottom <= await bar());
+    await a.page.tap('#ban .next');
+    assert.ok((await box(a, '.card')).bottom <= await bar(), 'phải thấy trọn gợi ý tốt nhất');
+    await a.done();
+  });
+
+  test(`điện thoại ${w}×${h}: bàn phím mở thì ô nhập và kết quả vẫn nằm phía trên bàn phím`, async () => {
+    const a = await open(w, h);
+    await a.add('lee sin', 'jinx');
+    await a.page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
+    await a.page.tap('#q');
+    await a.page.fill('#q', 'a');
+    await a.page.waitForFunction(() => document.querySelector('#q').getBoundingClientRect().top < 140);
+    const top = (await box(a, '#turn')).top, stages = (await box(a, '#stages')).bottom, last = await a.page.locator('#found button').last().evaluate(n => n.getBoundingClientRect().bottom);
+    assert.ok(top >= stages - 1, 'vẫn phải thấy đang tới lượt ai');
+    assert.ok(last <= h - 270, `kết quả cuối ở ${last}, bàn phím che từ ${h - 270}`);
+    await a.done();
+  });
+}
+
+test('chốt tướng là thấy ngay phép và ngọc để đặt; đủ mười tướng thì một chạm là tới tóm tắt trước trận', async () => {
+  const a = await open(393, 727);
+  await a.add('orianna');
+  assert.match(await a.text('#kit'), /Phép và ngọc của Orianna[\s\S]*Tốc Biến/);
+  assert.equal(await a.page.locator('#kit li').count(), 7);
+  await a.add('jinx', 'ziggs', 'ezreal', 'leona', 'garen', 'thresh', 'ahri', 'darius', 'vi');
+  assert.match(await a.text('#kit'), /Orianna hiếm khi đi vị trí Rừng/, 'quên đổi vị trí thì phải được nhắc');
+  await a.page.tap('#kit [data-set=lane]');
+  assert.equal((await a.lanes('us')).Orianna, 'mid');
+  assert.doesNotMatch(await a.text('#kit'), /hiếm khi/);
+  await a.page.tap('.done .go >> nth=0');
+  assert.match(await a.text('#stages [aria-current]'), /Trước trận/);
+  const said = await a.text('#plan');
+  assert.equal(await a.page.locator('.strip .ic').count(), 7);
+  assert.ok((await box(a, '.brief section:last-child')).bottom <= (await box(a, '#tabs')).top, 'cả bốn phần phải thấy ngay, không cần kéo');
+  assert.match(said, /Khởi đầu[\s\S]*Đấu đường[\s\S]*Giao tranh[\s\S]*Đề phòng[\s\S]*Hướng thắng/);
+  await a.done();
+});
+
+test('ngọc đổi theo đối thủ thì nói rõ vì ai, ngay trong lúc chọn', async () => {
+  const a = await open(393, 727);
+  await a.set('lane', 'mid');
+  await a.stage('pick');
+  await a.add('yone');
+  assert.doesNotMatch(await a.text('#kit'), /vì /);
+  await a.add('ziggs');
+  assert.match(await a.text('#kit'), /Ngọn Gió Thứ Hai vì Ziggs cấu rỉa nhiều/);
+  await a.done();
+});
+
+for (const [w, h] of SIDEWAYS) {
+  test(`cầm ngang ${w}×${h}: thấy cùng lúc hai đội, ô nhập và gợi ý; trang nào cũng còn chỗ để đọc`, async () => {
+    const a = await open(w, h);
+    const fits = async at => assert.deepEqual(await a.page.evaluate(() => ({
+      over: Math.max(0, document.documentElement.scrollWidth - innerWidth),
+      small: [...document.querySelectorAll('button,summary,select,input:not([hidden])')].filter(x => x.offsetParent && (x.offsetHeight < 40 || x.offsetWidth < 40)).map(x => x.textContent || x.id),
+    })), {over: 0, small: []}, at);
+    await fits('thiết lập');
+    assert.ok((await box(a, '#setup .next')).bottom <= h);
+    await a.page.click('#setup .next');
+    await fits('cấm');
+    assert.ok((await box(a, '#ban .next')).bottom <= h);
+    await a.page.click('#ban .next');
+    await a.add('lee sin');
+    await fits('chọn');
+    for (const side of ['us', 'them']) assert.ok((await a.page.locator(`#${side} .tile`).last().evaluate(n => n.getBoundingClientRect().bottom)) <= h + 1, `thấy đủ năm ô ${side}`);
+    assert.ok((await box(a, '#q')).bottom < h);
+    await a.add(...DRAFT);
+    for (const p of ['build', 'plan']) {
+      await a.go(p);
+      for (const b of await a.page.locator('#stages button').all()) {
+        await b.click();
+        await fits(await b.innerText());
+        assert.ok((await box(a, `#${p} .hero`)).bottom <= h * 0.4, 'phần đầu trang không được chiếm hết màn');
+      }
+    }
+    await a.done();
+  });
+}
+
+test('nút Quay lại của máy về bước trước chứ không thoát; tải lại vẫn ở đúng trang', async () => {
+  const a = await open(393, 727);
+  await a.page.tap('#setup .next');
+  await a.page.tap('#ban .next');
+  await a.go('build');
+  await a.stage('runes');
+  await a.page.reload();
+  assert.match(await a.text('#stages [aria-current]'), /Ngọc/, 'chuyển sang trò chơi rồi quay lại, trình duyệt có thể tải lại trang');
+  const at = () => a.page.evaluate(() => [document.querySelector('#tabs [aria-current=page]').dataset.page, document.querySelector('#stages [aria-current]').dataset.stage].join());
+  await a.page.goBack();
+  assert.equal(await at(), 'build,items');
+  await a.page.goBack();
+  assert.equal(await at(), 'draft,pick');
+  await a.page.goBack();
+  assert.equal(await at(), 'draft,ban');
+  await a.done();
+});
+
 test('phần cấm: bấm Cấm là ghi cho đội mình, đổi sang địch thì gõ vào địch; tướng đã cấm không còn được gợi ý', async () => {
   const a = await open();
   await a.stage('ban');
@@ -111,6 +224,10 @@ test('phần cấm: bấm Cấm là ghi cho đội mình, đổi sang địch th
   assert.match(await a.text('#ban'), /Đội ta 1\/5[\s\S]*Đội địch 0\/5/);
   assert.ok((await a.worst()).length === 5 && !(await a.worst()).includes(old[0]), 'người đã bị cấm thì có người khác thay vào');
   await a.page.tap('#ban-side button >> nth=1');
+  const theirs = (await a.worst())[0];
+  await a.page.tap('#ban .worst button >> nth=0');
+  assert.match(await a.text('#ban'), /Đội ta 1\/5[\s\S]*Đội địch 1\/5/, 'đang ở đội nào thì ghi cho đội đó');
+  await a.page.tap(`[data-unban="${theirs}"]`);
   await a.ban('zed', 'yasuo');
   assert.match(await a.text('#ban'), /Đội ta 1\/5[\s\S]*Đội địch 2\/5/);
   assert.ok(await a.page.evaluate(() => document.activeElement.id === 'qb'), 'gõ tiếp được ngay');
@@ -157,24 +274,24 @@ test('cả trận theo lượt: mười lượt gõ là vào đúng ô, xong th�
   assert.deepEqual(await a.row('them'), ['Jinx', 'Orianna', 'Garen', 'Thresh', 'Vi']);
   assert.deepEqual(await a.lanes('us'), {'Lee Sin': 'jungle', Ezreal: 'dragon', Leona: 'support', Ahri: 'mid', Darius: 'baron'});
   assert.match(await a.text('#turn'), /Đã đủ mười tướng/);
-  await a.page.click('.done [data-page=build]');
+  await a.go('build');
   assert.equal(await a.page.locator('.items li').count(), 6);
   assert.match(await a.text('#build'), /Lee Sin[\s\S]*Khởi đầu: /);
   const over = {items: await a.high()}, step = async s => { await a.stage(s); over[s] = await a.high(); };
   await step('runes');
-  assert.match(await a.text('#build'), /Lee Sin[\s\S]*Ngọc[\s\S]*Phép bổ trợ[\s\S]*Nâng chiêu/);
+  assert.match(await a.text('#build'), /Lee Sin[\s\S]*Phép và ngọc[\s\S]*Nâng chiêu/);
   await step('swaps');
   assert.ok(await a.page.locator('.swaps li').count());
   await a.go('plan');
-  over.win = await a.high();
-  assert.match(await a.text('#plan'), /Sát thương chính[\s\S]*Sức mạnh theo thời điểm/);
+  over.brief = await a.high();
   await step('phases');
   assert.equal(await a.page.locator('.phases li').count(), 5);
   await step('cases');
-  assert.equal(await a.page.locator('.when dt').count(), 7);
+  assert.equal(await a.page.locator('.when dt').count(), 5);
   await step('foes');
   assert.equal(await a.page.locator('.threats li').count(), 5);
-  await step('lanes');
+  await step('teams');
+  assert.match(await a.text('#plan'), /Sát thương chính[\s\S]*Sức mạnh theo thời điểm/);
   assert.equal(await a.page.locator('.edges li').count(), 4);
   assert.deepEqual(Object.entries(over).filter(([, v]) => v > 0), [], 'mỗi bước phải gọn một màn điện thoại');
   await a.done();
@@ -319,6 +436,7 @@ test('tướng tủ: thêm, đổi mức, chỉ gợi ý tướng chơi được
   assert.match(await a.text('.pool'), /Vi\s+Sở trường\s+Amumu\s+Chơi được/);
   await a.page.tap('.page:not([hidden]) [data-set=only][data-v=true]');
   await a.page.reload();
+  await a.go('draft');
   await a.stage('pick');
   assert.deepEqual((await a.cards()).sort(), ['Amumu', 'Vi']);
   assert.match(await a.text('#advice'), /sở trường/);
@@ -339,6 +457,7 @@ test('dán patch notes: đọc ra, sửa được, áp dụng vào gợi ý, cò
   await a.page.tap('[data-do=apply]');
   assert.match(await a.text('#toast'), /Đã áp dụng bản 9\.1/);
   await a.page.reload();
+  await a.go('draft');
   await a.set('lane', 'baron');
   await a.go('data');
   await a.page.selectOption('#pool-add', 'Garen');
@@ -468,6 +587,7 @@ test('dữ liệu lưu bị hỏng, của bản cũ, hoặc trình duyệt cấm
 test('file dựng ra tự chứa đủ mọi thứ, không gọi ra ngoài, nhẹ hơn 2,5 MB', () => {
   const page = fs.readFileSync(new URL(url), 'utf8');
   assert.ok(Buffer.byteLength(page) < 2_500_000);
+  assert.doesNotMatch(page, /var\(--(faces|posters|icons)\)|--\w+:url\(data:/, 'ảnh lớn đặt trong biến CSS làm mỗi lần chạm chậm hẳn');
   assert.match(page, /default-src 'none'/);
   assert.doesNotMatch(page, /src="https?:|url\(https?:|fetch\(|XMLHttpRequest|WebSocket/);
 });

@@ -5,8 +5,8 @@ import {readComp} from './team.js';
 import {suggestPicks, suggestTurn, suggestPairs, suggestBans, turnNote} from './pick.js';
 import {newMatch, toDraft, lanesNow, mineOf, isEmpty, turnsOf, nextTurn, isDouble, seat, add, drop, ban, unban, bansOf, MAX_BANS, setLaneOf, setUp, isFull, isStale, cyclePool, restorePool, restore, search} from './draft.js';
 import {makeBuild} from './build.js';
-import {makePlan, planText} from './play.js';
-import {LANE, STEPS, stageBar, esc, sprites, tile, card, teams, setupBody, banRow, banned, sources, buildPage, planPage, dataPage} from './view.js';
+import {makePlan, makeBrief, planText} from './play.js';
+import {LANE, STEPS, stageBar, esc, sprites, tile, card, teams, setupBody, banRow, banned, kit, kitNotes, wrongLane, sources, buildPage, planPage, dataPage} from './view.js';
 
 const KEY = {match: 'rift-suite-tran', pool: 'rift-suite-tuong-tu', updates: 'rift-suite-cap-nhat', opt: 'rift-suite-tuy-chon'};
 const METAS = [0.4, 1, 1.6];
@@ -23,14 +23,15 @@ export function start(base, pics) {
   let match = restore(data, store.get(KEY.match)), pool = restorePool(data, store.get(KEY.pool)), opt = readOpt(store.get(KEY.opt));
   let page = 'draft', aim = null, held = null, tab = null, more = 3, look = null, banFor = 'allies', mode = 'match', paste = null, past = [];
   // Màn rộng còn chỗ thì mở sẵn phần đọc hai đội.
-  const keys = new Set(innerWidth >= 1000 ? ['teams'] : []);
-  if (isStale(store.get(KEY.match), Date.now()) && !isEmpty(match)) { past = [match]; match = newMatch(match); }
+  const wide = () => innerWidth >= 1000, keys = new Set(wide() ? ['kit', 'teams'] : ['kit']);
+  const stale = isStale(store.get(KEY.match), Date.now()) && !isEmpty(match);
+  if (stale) { past = [match]; match = newMatch(match); }
 
   const view = () => ({...toDraft(data, match), pool, onlyPool: opt.only, metaWeight: opt.meta});
   const picked = () => [...match.allies, ...match.enemies].some(Boolean);
   /** Các bước theo đúng trình tự cấm chọn, mỗi bước một màn. Mở lại app thì vào bước đang dở. */
   const stageOf = () => picked() ? 'pick' : match.bans.length ? 'ban' : 'setup';
-  let stage = stageOf(), step = {build: 'items', plan: 'win'};
+  let stage = stageOf(), step = {build: 'items', plan: 'brief'};
   const banFull = side => bansOf(match, side).length >= MAX_BANS;
   /** Tướng vừa gõ sẽ vào đâu: ô đang trỏ, không thì lượt tiếp theo, hết lượt thì thôi. */
   function target() {
@@ -105,9 +106,9 @@ export function start(base, pics) {
     $('ban-side').innerHTML = [['allies', 'Đội ta'], ['enemies', 'Đội địch']].map(([k, t]) => `<button type="button" data-banfor="${k}" aria-pressed="${k === banFor}">${t} ${bansOf(match, k).length}/${MAX_BANS}</button>`).join('');
     $('qb').placeholder = `Nhập tướng ${banFor === 'allies' ? 'đội ta' : 'đội địch'} cấm`;
     $('qb').setAttribute('aria-label', $('qb').placeholder);
-    $('ban-body').innerHTML = `${banned(art, bansOf(match, banFor))}
-      <h2>Gợi ý cấm</h2><p class="lead">${esc(d.plan ? `Khắc chế ${d.plan} hoặc có sức mạnh vượt trội.` : main ? 'Khắc chế tướng sở trường của bạn hoặc có sức mạnh vượt trội.' : 'Các tướng mạnh và thường bị cấm nhất.')}</p>
-      <ul class="worst">${suggestBans(data, d, 5).map(s => banRow(art, s, !banFull('allies'))).join('')}</ul>
+    $('ban-body').innerHTML = `${banned(art, bansOf(match, banFor), MAX_BANS)}
+      <h2>Gợi ý cấm</h2>${d.plan || main ? `<p class="lead">${esc(d.plan ? `Khắc chế ${d.plan} hoặc có sức mạnh vượt trội.` : 'Khắc chế tướng sở trường của bạn hoặc có sức mạnh vượt trội.')}</p>` : ''}
+      <ul class="worst">${suggestBans(data, d, 5).map(s => banRow(art, s, banFull(banFor) ? null : banFor)).join('')}</ul>
       <button type="button" class="go next" data-stage="pick">Tiếp tục: chọn tướng</button>`;
   }
 
@@ -152,15 +153,22 @@ export function start(base, pics) {
     $(out).innerHTML = l.map(n => `<button type="button" data-${key}="${esc(n)}"${used.has(n) ? ' class="used"' : ''}>${art.face(n)}<span>${esc(n)}</span></button>`).join('') || (q.trim() ? '<p>Không tìm thấy tướng.</p>' : '');
   }
 
+  /** Vừa chốt tướng là phải đặt phép và ngọc trong trò chơi, nên hiện ngay tại đây; địch chọn thêm thì tự đổi theo. */
+  function drawKit(d) {
+    if (!d.me) { $('kit').innerHTML = ''; return; }
+    const b = makeBuild(data, d);
+    $('kit').innerHTML = `${wrongLane(data, d.me, d.lane)}<details class="setup" data-key="kit"${keys.has('kit') ? ' open' : ''}><summary>Phép và ngọc của ${esc(d.me)}</summary>${kit(art, data, b)}</details>${kitNotes(data, b)}`;
+  }
+
   function drawAdvice(d) {
     const t = match.turns ? nextTurn(match) : null, foe = t?.side === 'enemies', mineNow = t?.side === 'allies' && t.i === match.slot;
     const open = {turn: Boolean(t) && !mineNow, me: !d.me}, now = tab && open[tab] ? tab : open.turn ? 'turn' : open.me ? 'me' : null;
-    if (!now) { $('advice').innerHTML = d.me ? `<div class="done">${art.face(d.me)}<p>Trang bị và kế hoạch cho <b>${esc(d.me)}</b> đã sẵn sàng.</p><button type="button" class="go" data-page="build">Trang bị</button><button type="button" class="go" data-page="plan">Kế hoạch trận</button></div>` : ''; return; }
+    if (!now) { $('advice').innerHTML = d.me ? `<div class="done">${art.face(d.me)}<button type="button" class="go" data-page="plan" data-step="brief">Tóm tắt trước trận</button><button type="button" class="quiet" data-page="build">Trang bị</button></div>` : ''; return; }
     const tabs = open.turn && open.me ? `<div class="chips strong" role="group" aria-label="Loại gợi ý">${[['turn', foe ? 'Dự đoán địch' : 'Cho đồng đội'], ['me', 'Cho bạn']].map(([k, x]) => `<button type="button" data-tab="${k}" aria-pressed="${k === now}">${x}</button>`).join('')}</div>` : `<h2>${now === 'me' ? 'Gợi ý chọn' : foe ? 'Dự đoán lượt địch' : 'Gợi ý cho đồng đội'}</h2>`;
     const kind = now === 'turn' && foe ? 'foe' : now, own = now === 'me' ? suggestPicks(data, d, more) : null, list = own ? own.picks : suggestTurn(data, d, t.side, more).picks;
     const pairs = now === 'turn' && isDouble(match) ? suggestPairs(data, d, t.side).slice(0, more > 3 ? 2 : 1) : [];
-    const lead = now === 'me' ? turnNote(d) : isDouble(match) ? `${foe ? 'Đội địch' : 'Đội ta'} được chọn liên tiếp hai tướng.` : foe ? 'Dựa trên vị trí còn trống, mức độ phổ biến và đội hình hai bên.' : 'Bổ sung điểm còn thiếu của đội và khắc chế đội hình địch.';
-    $('advice').innerHTML = `${tabs}<p class="lead">${esc(lead)}</p>
+    const lead = now === 'me' ? turnNote(d) : isDouble(match) ? `${foe ? 'Đội địch' : 'Đội ta'} được chọn liên tiếp hai tướng.` : '';
+    $('advice').innerHTML = `${tabs}${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
       ${pairs.map(p => `<p class="pairs">${p.names.map(n => art.face(n)).join('')}<span><b>${foe ? 'Địch có thể chọn cặp' : 'Cặp phù hợp:'} ${p.names.map(esc).join(' và ')}.</b> ${esc(p.why)}</span></p>`).join('')}
       <div class="cards">${list.map((s, i) => card(art, data, s, {kind, first: !i, open: keys.has(`${kind}:${s.name}`)})).join('')}</div>
       ${own?.avoid ? `<p class="pairs avoid">${art.face(own.avoid.name)}<span><b>Không nên chọn ${esc(own.avoid.name)}.</b> ${esc(own.avoid.reasons[0].text)}</span></p>` : ''}
@@ -177,10 +185,11 @@ export function start(base, pics) {
     return {name, lane, note, draft: {lane, me: name, allies, enemies: all.them, bans: d.bans}};
   }
   const drawBuild = () => { const s = subject(); $('build').innerHTML = buildPage(art, data, {...s, build: makeBuild(data, s.draft, mode), mode, step: step.build, change: n => itemChange(data, n), editing: keys.has('edit')}); };
-  const drawPlan = () => { const s = subject(); $('plan').innerHTML = planPage(art, data, {...s, plan: makePlan(data, s.draft, {red: opt.red}), red: opt.red, step: step.plan}); };
+  const drawPlan = () => { const s = subject(), plan = makePlan(data, s.draft, {red: opt.red}); $('plan').innerHTML = planPage(art, data, {...s, plan, brief: makeBrief(data, s.draft, plan), build: makeBuild(data, s.draft), red: opt.red, step: step.plan}); };
   const drawData = () => { const typed = $('paste')?.value ?? ''; $('data').innerHTML = dataPage(art, data, {updates, pool, paste, opt, keys, fresh: freshPatches(data)}); $('paste').value = typed; };
 
   function draw() {
+    document.body.dataset.step = page === 'plan' ? step.plan : '';
     for (const p of ['draft', 'build', 'plan', 'data']) $(p).hidden = p !== page;
     drawStages();
     for (const b of $('tabs').children) b.setAttribute('aria-current', b.dataset.page === page ? 'page' : 'false');
@@ -191,11 +200,22 @@ export function start(base, pics) {
       drawTurn(d);
       if (stage === 'setup') $('setup').innerHTML = setupBody(data, {match, opt, open: keys.has('more'), pool});
       else if (stage === 'ban') { drawBan(d); drawFound('qb', 'found-ban', 'putban'); }
-      else { drawBoard(d); drawFound(); drawAdvice(d); $('teams').innerHTML = teams(readComp(data, Object.values(us), us), readComp(data, Object.values(d.enemies), d.enemies), keys.has('teams')); }
+      else { drawBoard(d); drawFound(); drawKit(d); drawAdvice(d); $('teams').innerHTML = teams(readComp(data, Object.values(us), us), readComp(data, Object.values(d.enemies), d.enemies), keys.has('teams')); }
     } else ({build: drawBuild, plan: drawPlan, data: drawData})[page]();
   }
-  function go(to) { page = to; held = null; draw(); scrollTo(0, 0); }
-  function goStage(to) { if (page === 'draft') { stage = to; aim = null; held = null; } else step[page] = to; draw(); scrollTo(0, 0); }
+  /** Mỗi lần sang trang hay sang bước là một mốc, để nút Quay lại của máy về đúng chỗ trước và tải lại vẫn ở chỗ đang xem. */
+  const here = () => ({page, stage, step: {...step}});
+  function mark(way = 'pushState') { try { if (way === 'replaceState' || JSON.stringify(history.state) !== JSON.stringify(here())) history[way](here(), ''); } catch { /* nơi mở tệp không cho ghi lịch sử thì bỏ qua */ } }
+  function visit(to) {
+    if (['draft', 'build', 'plan', 'data'].includes(to?.page)) page = to.page;
+    if (['setup', 'ban', 'pick'].includes(to?.stage)) stage = to.stage;
+    for (const p of Object.keys(STEPS)) if (STEPS[p].some(([k]) => k === to?.step?.[p])) step[p] = to.step[p];
+  }
+  function go(to, at) { page = to; if (at) step[to] = at; held = null; draw(); mark(); scrollTo(0, 0); }
+  function goStage(to) { if (page === 'draft') { stage = to; aim = null; held = null; } else step[page] = to; draw(); mark(); scrollTo(0, 0); }
+  addEventListener('popstate', e => { if (!e.state) return; visit(e.state); aim = null; held = null; draw(); scrollTo(0, 0); });
+  /** Bàn phím che nửa dưới màn hình, nên đưa ô đang nhập lên sát mép trên. */
+  function lift(id) { if (!wide()) $(id).scrollIntoView({block: 'start'}); }
 
   function tapTile(el) {
     const {side, i, at, name} = el.dataset;
@@ -236,8 +256,8 @@ export function start(base, pics) {
   }
 
   const DO = {
-    undo() { const last = past.at(-1); past = past.slice(0, -1); aim = null; match = last; if (stage === 'setup' || picked()) stage = stageOf(); commit(last, {keep: true}); },
-    fresh() { aim = null; stage = 'setup'; banFor = 'allies'; step = {build: 'items', plan: 'win'}; commit(newMatch(match)); scrollTo(0, 0); say('Đã tạo trận mới. Có thể hoàn tác để quay lại.'); },
+    undo() { const last = past.at(-1); past = past.slice(0, -1); aim = null; match = last; if (stage === 'setup' || picked()) stage = stageOf(); commit(last, {keep: true}); mark(); },
+    fresh() { aim = null; stage = 'setup'; banFor = 'allies'; step = {build: 'items', plan: 'brief'}; keys.add('kit'); commit(newMatch(match)); mark(); scrollTo(0, 0); say('Đã tạo trận mới. Có thể hoàn tác để quay lại.'); },
     drop() { commit(drop(match, held)); },
     unhold() { held = null; draw(); },
     replace() { const side = match.allies.includes(held) ? 'allies' : 'enemies', i = match[side].indexOf(held), at = lanesNow(data, match, side); aim = match.turns ? {kind: 'seat', side, i} : {kind: 'lane', side, lane: LANES.find(l => at[l] === held)}; held = null; draw(); $('q').focus(); },
@@ -281,7 +301,7 @@ export function start(base, pics) {
     const el = e.target.closest('button');
     if (!el) return;
     const d = el.dataset;
-    if (d.page) go(d.page);
+    if (d.page) go(d.page, d.step);
     else if (d.stage) goStage(d.stage);
     else if (d.banfor) { banFor = d.banfor; draw(); $('qb').focus(); }
     else if (d.putban) { banOne(d.putban); $('qb').focus(); }
@@ -332,6 +352,8 @@ export function start(base, pics) {
     if (e.key === 'Enter') { const first = search(data, $('qb').value)[0]; if (first) banOne(first); }
     if (e.key === 'Escape') { $('qb').value = ''; draw(); }
   });
+  $('q').addEventListener('focus', () => lift('turn'));
+  $('qb').addEventListener('focus', () => lift('ban-side'));
   // Giữ bàn phím mở khi chạm vào kết quả, để gõ tiếp tướng sau.
   for (const id of ['found', 'found-ban']) $(id).addEventListener('pointerdown', e => e.preventDefault());
 
@@ -371,5 +393,7 @@ export function start(base, pics) {
   });
   document.addEventListener('pointercancel', endDrag);
 
+  if (!stale) visit(history.state);
   draw();
+  mark('replaceState');
 }

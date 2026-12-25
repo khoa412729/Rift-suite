@@ -26,7 +26,9 @@ export function buildPage() {
   const inline = v => JSON.stringify(v).replaceAll('<', '\\u003c');
   const fonts = JSON.parse(text('assets/fonts.json')).map(f =>
     `@font-face{font-family:"Be Vietnam Pro";font-weight:${f.weight};font-display:swap;src:url(data:font/woff2;base64,${base64(`assets/${f.file}`)}) format("woff2");unicode-range:${f.range}}`).join('\n');
-  const style = `${fonts}\n:root{${['faces', 'posters', 'icons'].map(n => `--${n}:url(data:image/webp;base64,${base64(`assets/${n}.webp`)})`).join(';')}}\n${text('src/style.css')}`;
+  // Nhúng ảnh thẳng vào chỗ dùng. Đặt trong biến CSS thì mỗi lần vẽ lại trình duyệt phải chép cả megabyte chữ, chậm hơn nhiều lần.
+  const css = ['faces', 'posters', 'icons'].reduce((s, n) => s.replace(`var(--${n})`, () => `url(data:image/webp;base64,${base64(`assets/${n}.webp`)})`), text('src/style.css'));
+  const style = `${fonts}\n${css}`;
   const script = `'use strict';\n${MODULES.map(bundle).join('\n')}\n$ui.start(${inline(loadData())}, ${inline(JSON.parse(text('assets/pictures.json')))});\n`;
   return text('src/index.html').replace('/*STYLE*/', () => style).replace('/*SCRIPT*/', () => script);
 }

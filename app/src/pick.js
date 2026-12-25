@@ -120,7 +120,7 @@ function ahead(data, name, lane, draft) {
 export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1} = {}) {
   const {lane} = draft, row = data.meta.lanes[lane][name] ?? null;
   const reasons = [...versus(data, name, lane, draft.enemies), ...together(data, name, lane, draft.allies, draft.enemies), ...ahead(data, name, lane, draft)];
-  if (row) reasons.push({score: metaWeight * Math.max(-2, cap(0.6 * shrunk(row), 2)), text: 'Tỉ lệ thắng cao ở đường này.', kind: 'meta'});
+  if (row) reasons.push({score: metaWeight * Math.max(-2, cap(0.6 * shrunk(row), 2)), text: `Tỉ lệ thắng ${shrunk(row) > 0 ? 'cao' : 'thấp'} ở đường này.`, kind: 'meta'});
   else if (data.added?.includes(name)) reasons.push({score: -0.5, text: 'Tướng mới, chưa có số liệu.', kind: 'meta'});
   else reasons.push({score: -1.5 * metaWeight, text: 'Ít được chọn ở đường này.', kind: 'meta'});
   const patch = patchEffect(data, name, lane);
@@ -130,10 +130,9 @@ export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1
   return {name, lane, main, win: row?.[0] ?? null, row, score: reasons.reduce((s, r) => s + r.score, 0), reasons: reasons.sort((a, b) => Math.abs(b.score) - Math.abs(a.score))};
 }
 
-/** Lý do để hiện: khoản nặng nhất trước, thêm điều đáng ngại nếu có, không vượt quá số chữ cho phép. */
+/** Lý do để hiện: tỉ lệ thắng đã có con số riêng nên không nhắc lại; khoản nặng nhất trước, thêm điều đáng ngại nếu có, không vượt quá số chữ cho phép. */
 function shown(data, s) {
   const good = s.reasons.filter(r => r.score >= 0.4 && r.kind !== 'meta' && r.kind !== 'main'), bad = s.reasons.filter(r => r.score <= (r.kind === 'open' ? -0.4 : -1.5));
-  if (!good.length) good.push(...s.reasons.filter(r => r.kind === 'meta' && r.score > 0.3));
   if (!good.length) good.push({score: 0, text: `${data.champions[s.name].role}.`, kind: 'role'});
   const out = [good[0]];
   for (const r of [...bad, ...good.slice(1)]) {
