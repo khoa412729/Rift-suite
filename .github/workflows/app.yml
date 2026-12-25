@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
+      - run: node --test core/tests/*.test.mjs lab/tests/*.test.mjs yi-lab/tests/*.test.mjs
       - run: node --test app/tests/*.test.mjs
       - run: node app/build.mjs --check
       - run: node app/build.mjs --ai

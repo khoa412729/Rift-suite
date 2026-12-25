@@ -1,0 +1,43 @@
+// Chạy bộ đề của Yi trên Strat hiện tại: node yi-lab/run.mjs
+// Phần sau đo độ thích ứng: giữ nguyên một tướng, đổi cả chín người còn lại, xem lời khuyên lặp lại bao nhiêu.
+import {fileURLToPath} from 'node:url';
+import {loadData} from '../app/build.mjs';
+import {makeBuild} from '../app/src/build.js';
+import {makePlan, makeBrief} from '../app/src/play.js';
+import {suggestPicks} from '../app/src/pick.js';
+import {CASES, ME} from './cases.mjs';
+
+const data = loadData(), LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
+/** Những gì người chơi đọc được cho một trận. `frame` là câu giao tranh sau khi bỏ tên tướng và tên chiêu. */
+export function advice(d, mode = 'match') {
+  const plan = makePlan(data, d), build = makeBuild(data, d, mode), parts = makeBrief(data, d, plan), text = p => p.lines.join(' '), fight = text(parts.find(p => p.title === 'Giao tranh'));
+  return {items: build.items.map(i => i.name), runes: build.runes, spells: build.spells, parts, fight, frame: strip(fight, d), brief: parts.map(text).join(' ')};
+}
+const strip = (s, d) => [...Object.values(d.enemies), ...Object.values(d.allies)].filter(Boolean).sort((a, b) => b.length - a.length).reduce((t, n) => t.replaceAll(n, '•'), s).replace(/\b[QWER]\b/g, '◦');
+
+const clean = d => ({...d, allies: Object.fromEntries(Object.entries(d.allies).filter(([, n]) => n)), enemies: Object.fromEntries(Object.entries(d.enemies).filter(([, n]) => n))});
+export const grade = () => CASES.map(c => ({...c, ok: Boolean(c.pick ? c.want(suggestPicks(data, clean(c.pick))) : c.want(advice(clean(c.d), c.mode), c.other && advice(clean(c.other))))}));
+
+/** Tỉ lệ trận dùng đúng phương án hay gặp nhất, theo từng phần. 100% là trận nào cũng như nhau. */
+export function spread(me, lane, count = 300) {
+  let s = 7;
+  const rnd = n => { s = Math.imul(s ^ s >>> 15, 2246822519) + 0x9e3779b9 >>> 0; return ((s ^ s >>> 13) >>> 0) % 65536 % n; }, seen = {};
+  for (let i = 0; i < count; i++) {
+    const used = new Set([me]), take = l => { const pool = Object.keys(data.builds).filter(n => data.builds[n][l] && !used.has(n)), n = pool[rnd(pool.length)]; used.add(n); return n; }, d = {lane, me, allies: {}, enemies: {}, bans: []};
+    for (const l of LANES) { if (l !== lane) d.allies[l] = take(l); d.enemies[l] = take(l); }
+    const o = advice(d), first = strip(o.parts[0].lines.join(' '), d), last = strip(o.parts.at(-1).lines.join(' '), d);
+    for (const [k, v] of Object.entries({'trang bị': [...o.items].sort().join(), 'ngọc': o.runes.join(), 'phép': o.spells.join(), 'đầu trận': first, 'giao tranh': o.frame, 'hướng thắng': last})) (seen[k] ??= {})[v] = (seen[k][v] ?? 0) + 1;
+  }
+  return Object.fromEntries(Object.entries(seen).map(([k, c]) => [k, {kinds: Object.keys(c).length, top: Math.round(100 * Math.max(...Object.values(c)) / count)}]));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const all = grade(), groups = [...new Set(all.map(c => c.group))];
+  for (const g of groups) {
+    const l = all.filter(c => c.group === g);
+    console.log(`\n${g}: ${l.filter(c => c.ok).length}/${l.length}`);
+    for (const c of l) console.log(`  ${c.ok ? 'đạt ' : 'HỎNG'} ${c.id} ${c.say}`);
+  }
+  console.log(`\nTổng: ${all.filter(c => c.ok).length}/${all.length}\n\nĐổi cả chín tướng còn lại, 300 trận mỗi dòng: số phương án, và tỉ lệ trận dùng phương án hay gặp nhất`);
+  for (const [n, l] of [[ME, 'jungle'], [ME, 'baron'], ['Rammus', 'jungle'], ['Darius', 'baron'], ['Ahri', 'mid'], ['Jinx', 'dragon'], ['Leona', 'support']]) console.log(`  ${n}, ${l}: ${Object.entries(spread(n, l)).map(([k, v]) => `${k} ${v.kinds} (${v.top}%)`).join(', ')}`);
+}
