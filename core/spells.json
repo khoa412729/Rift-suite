@@ -1,0 +1,11 @@
+{
+ "Flash": "blink",
+ "Smite": "objective",
+ "Ignite": "o:tL72~380 grievous",
+ "Barrier": "shieldL120~560",
+ "Exhaust": "weakall40 slow35x2.5 aimed",
+ "Heal": "healL110~400 mendL110~400 ms30",
+ "Ghost": "ms25 for8 reset",
+ "Cleanse": "cleanse",
+ "Teleport": "map"
+}

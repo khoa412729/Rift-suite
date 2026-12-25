@@ -12,6 +12,17 @@ Trợ lý lúc cấm chọn cho Tốc Chiến: nên cấm hay chọn ai ở từ
 | Kế hoạch | Năm bước: Giai đoạn, Đối thủ, Hai đội, Bản đồ, Thế trận. Gồm bốn mốc mạnh yếu khi đấu đường, việc cần làm từng giai đoạn, cách đối phó từng tướng địch bằng chiêu của bạn hoặc của đồng đội, tương quan từng đường, việc cần làm ở phút 1:30, 6, 11 và 19, hướng gank của rừng địch và chỗ cắm mắt |
 | Dữ liệu | Mở từ bước Thiết lập trên điện thoại, nằm trên thanh trang ở màn rộng. Dán patch notes của Riot hoặc bảng tỉ lệ thắng, thêm tướng mới và trang bị mới, chọn tướng sở trường, sao lưu |
 
+## Bốn phần của suite
+
+| Phần | Vai trò |
+|---|---|
+| [Core](core/README.md) | Đầu vào: dữ kiện của tướng, chiêu, trang bị, ngọc, phép |
+| Lab (`lab/`, `app/src/lab.js`) | Tương tác: cho các dữ kiện tác động lên nhau để rút ra kết luận |
+| Strat (`app/`) | Đầu ra: file HTML người chơi mở trước trận |
+| Yi Lab (`yi-lab/`) | Đặt Master Yi vào nhiều trận khác nhau để đo xem cả suite có thích ứng không: `node yi-lab/run.mjs` |
+
+Việc đang làm và thứ tự các chặng: [road map](docs/ROADMAP.md).
+
 ## Bản dùng với AI
 
 Cùng giao diện, mở trên claude.ai dưới dạng artifact riêng tư. Gõ tên, chọn trong lưới tất cả tướng hoặc gửi ảnh màn hình để nhập hai đội, Claude viết gợi ý chọn, cấm, trang bị và kế hoạch cho đúng trận đó, rồi trả lời câu hỏi thêm. Bản này cần mạng và dùng hạn mức Claude của người mở. Dựng bằng `node app/build.mjs --ai`. File offline ở trên không thay đổi.
@@ -29,12 +40,12 @@ Mở phần **Dữ liệu** ở bước Thiết lập, mở bài patch notes c�
 | Cập nhật tỉ lệ thắng gốc | `node app/tools/update-meta.mjs` |
 | Dựng lại ảnh tướng, đồ, ngọc, phép | `python3 app/tools/update-icons.py THU_MUC_TAM` |
 | Dựng lại file app | `node app/build.mjs` |
-| Kiểm tra | `node --test app/tests/*.test.mjs` và `node --test app/tests/ui.browser.mjs app/tests/ai.browser.mjs` (cần Playwright) |
+| Kiểm tra | `node --test core/tests/*.test.mjs lab/tests/*.test.mjs yi-lab/tests/*.test.mjs app/tests/*.test.mjs` và `node --test app/tests/ui.browser.mjs app/tests/ai.browser.mjs` (cần Playwright) |
 
 Tỉ lệ thắng lấy từ bảng công khai của Tencent, máy chủ Trung Quốc, từ Cao Thủ trở lên. Ngày lấy số hiện ngay trong app.
 
 Bảng khắc chế viết tay dựa trên cách hoạt động của từng chiêu; một phần được đối chiếu với tỉ lệ thắng đối đầu do [SeeMeta](https://seemeta.com/en/wild-rift/counters) công bố (máy chủ Trung Quốc, từ Kim Cương trở lên, tháng 12/2026).
 
-[Bản thiết kế](docs/superpowers/specs/2026-12-25-four-page-design.md). Core, Laboratory, Yi Lab và app Strategist cũ nằm ở nhánh `archive/before-strategist-only`.
+[Bản thiết kế](docs/superpowers/specs/2026-12-25-four-page-design.md). Bản cũ của Core, Laboratory, Yi Lab và Strategist nằm ở nhánh `archive/before-strategist-only`.
 
 Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ. Tên và hình ảnh trong game thuộc Riot Games.
