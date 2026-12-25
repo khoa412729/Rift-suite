@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {data, LANES} from './load.mjs';
 import {readMeta} from '../tools/update-meta.mjs';
 
@@ -106,4 +107,36 @@ test('đọc bảng gốc: đúng đường, đổi tên tướng, báo lỗi kh
   assert.deepEqual(m.lanes.support, {Leona: [49, 5, 10]});
   assert.throws(() => readMeta({data: {2: {...full, 1: [row('3', '0.5')]}}}, list, known), /Naafiri/);
   assert.throws(() => readMeta({data: {}}, list, known), /không có số liệu/);
+});
+
+test('mẹo từng cặp, mã tướng, đồ khởi đầu, thứ tự nâng: tên đúng, đủ, gọn', () => {
+  const pairs = new Set();
+  for (const [me, vs, tip] of data.duels) {
+    assert.ok(champions[me] && champions[vs] && me !== vs, `${me} ${vs}`);
+    assert.ok(words(tip) <= 20 && /\.$/.test(tip), tip);
+    assert.ok(!pairs.has(`${me}|${vs}`), `trùng ${me} ${vs}`);
+    pairs.add(`${me}|${vs}`);
+  }
+  assert.deepEqual([...new Set(Object.values(data.heroes))].sort(), Object.keys(champions).sort());
+  const start = Object.keys(items).filter(i => items[i].start);
+  assert.equal(start.length, 6);
+  each((n, l, b) => assert.ok(!b.items.some(i => start.includes(i)), `${n} ${l}`));
+  for (const [n, ls] of Object.entries(builds)) for (const [l, b] of Object.entries(ls)) if (b.open) assert.deepEqual([...b.open].sort(), ['E', 'Q', 'W'], `${n} ${l}`);
+});
+
+test('các bản cập nhật kèm sẵn: tên đúng, bản mới nhất đứng đầu và không cũ hơn bảng tỉ lệ thắng quá xa', () => {
+  assert.ok(data.patches.length >= 3);
+  for (const p of data.patches) {
+    assert.match(`${p.v} ${p.date}`, /^\d+\.\d+[a-z]? 20\d\d-\d\d-\d\d$/);
+    for (const c of p.champions) assert.ok(champions[c.name] && Math.abs(c.dir) <= 2, `${p.v} ${c.name}`);
+    for (const i of p.items) assert.ok(items[i.name], `${p.v} ${i.name}`);
+  }
+  assert.deepEqual(data.patches.map(p => p.date), data.patches.map(p => p.date).sort().reverse());
+});
+
+test('ảnh: tướng, đồ, ngọc, phép nào cũng có hình', () => {
+  const pics = JSON.parse(fs.readFileSync(new URL('../assets/pictures.json', import.meta.url)));
+  for (const s of ['faces', 'posters']) assert.deepEqual([...pics[s].order].sort(), Object.keys(champions).sort(), s);
+  assert.deepEqual([...pics.icons.order].sort(), [...Object.keys(items), ...Object.keys(runes), ...Object.keys(spells)].sort());
+  for (const s of Object.values(pics)) assert.deepEqual(s.missing, []);
 });

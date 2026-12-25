@@ -1,0 +1,77 @@
+[
+  {"v": "7.3i", "date": "2026-12-23",
+    "champions": [
+      {"name":"Fizz","dir":-1,"lanes":["jungle"]},
+      {"name":"Ezreal","dir":1},
+      {"name":"Kayle","dir":1},
+      {"name":"Milio","dir":1},
+      {"name":"Ziggs","dir":1},
+      {"name":"Seraphine","dir":2},
+      {"name":"Alistar","dir":1},
+      {"name":"Diana","dir":1}
+    ],
+    "items": [
+      {"name":"Stormsurge","dir":-1},
+      {"name":"Radiant Virtue","dir":-1},
+      {"name":"Knight's Vow","dir":-1}
+    ]},
+  {"v": "7.3h", "date": "2026-12-09",
+    "champions": [
+      {"name":"Tryndamere","dir":1},
+      {"name":"Fizz","dir":2},
+      {"name":"Viego","dir":1},
+      {"name":"Lulu","dir":2},
+      {"name":"Tristana","dir":0},
+      {"name":"Yunara","dir":1},
+      {"name":"Nasus","dir":1},
+      {"name":"Hwei","dir":-1},
+      {"name":"Vladimir","dir":-1},
+      {"name":"Nocturne","dir":-2},
+      {"name":"Rek'Sai","dir":2}
+    ],
+    "items": [
+      {"name":"Blade of the Ruined King","dir":1}
+    ]},
+  {"v": "7.3g", "date": "2026-11-25",
+    "champions": [
+      {"name":"Vayne","dir":1},
+      {"name":"Irelia","dir":2},
+      {"name":"Garen","dir":1},
+      {"name":"Aurora","dir":0},
+      {"name":"Smolder","dir":-1},
+      {"name":"Sylas","dir":2}
+    ],
+    "items": [
+      {"name":"Immortal Shieldbow","dir":1},
+      {"name":"Berserker's Greaves","dir":-1},
+      {"name":"Ardent Censer","dir":-1},
+      {"name":"Harmonic Echo","dir":-1},
+      {"name":"Guinsoo's Rageblade","dir":-1},
+      {"name":"Warmog's Armor","dir":2}
+    ]},
+  {"v": "7.3f", "date": "2026-11-11",
+    "champions": [
+      {"name":"Kalista","dir":-1},
+      {"name":"Viktor","dir":0},
+      {"name":"Shen","dir":-1},
+      {"name":"Irelia","dir":0},
+      {"name":"Graves","dir":1},
+      {"name":"Akshan","dir":1},
+      {"name":"Lucian","dir":1},
+      {"name":"Rumble","dir":1},
+      {"name":"Kassadin","dir":-1},
+      {"name":"Yasuo","dir":2}
+    ],
+    "items": [
+      {"name":"Luden's Echo","dir":1},
+      {"name":"Rod of Ages","dir":2},
+      {"name":"Lich Bane","dir":1},
+      {"name":"Morellonomicon","dir":1},
+      {"name":"Hextech Rocketbelt","dir":2},
+      {"name":"Liandry's Torment","dir":-1},
+      {"name":"Bulwark of the Mountain","dir":-1},
+      {"name":"Black Mist Scythe","dir":-1},
+      {"name":"Eclipse","dir":-1},
+      {"name":"Goredrinker","dir":1}
+    ]}
+]

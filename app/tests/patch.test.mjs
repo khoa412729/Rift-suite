@@ -1,0 +1,198 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {data, draft} from './load.mjs';
+import {readPatch, readRates, readPaste, applyUpdates, restoreUpdates, noUpdates, patchEffect} from '../src/patch.js';
+import {scorePick} from '../src/pick.js';
+
+// Đoạn mẫu tự viết theo đúng bố cục trang của Riot, không chép nguyên văn.
+const EN = `WILD RIFT PATCH NOTES 7.9X
+Some changes.
+Game Updates
+2027-02-03T10:00:00.000Z
+CHAMPIONS
+FIZZ
+Too strong in the jungle, so we are toning him down.
+Seastone Trident
+Damage to Monsters: 100% → 85%
+KAYLE
+We want her to scale better.
+Divine Ascent
+Attack Range from level 5 onward: 525 → 550
+EZREAL
+Moving power around.
+Mystic Shot
+Damage: 25/55/85/115 + 135% Attack Damage → 25/55/85/115 + 100% Attack Damage
+Essence Flux
+Cooldown: 10s → 7s
+DR. MUNDO
+Base Stats
+Health: 700 → 660
+ZAAHEN, THE UNSUNDERED
+A new face in Baron lane.
+Items
+Stormsurge
+Base Stats
+Price: 2800 → 2900
+Knight's Vow
+Sacrifice
+Damage Redirected: 12% → 10%
+Eclipse
+Base Stats
+Attack Damage: 60 → 65
+Some Component
+Base Stats
+Attack Damage: 60 → 10
+AAA ARAM
+Champion Balance Changes
+Aatrox
+Damage Taken: 75% → 85%
+RELATED ARTICLES
+2026-12-09T10:00:00.000Z
+Wild Rift Patch Notes 7.8a`;
+
+const VI = `TỐC CHIẾN - THÔNG TIN BẢN CẬP NHẬT 7.9Y
+Cập nhật trò chơi
+2027-02-10T10:00:00.000Z
+TƯỚNG
+TRYNDAMERE
+Say Máu
+Hồi chiêu: 12 giây → 10,5 giây
+ĐỎ
+Vladimir đang quá tốt nên chúng tôi giảm bớt.
+Chỉ Số Cơ Bản
+Giáp Cơ Bản: 37 → 34
+Trang Bị
+Gươm Suy Vong
+Sát Thương Cận Chiến: 8% → 9%
+Chiến Trường
+Hệ Thống Tiền Thưởng
+Tiền Thưởng: 25 → 30`;
+
+const dirs = l => Object.fromEntries(l.map(x => [x.name, x.dir]));
+
+test('đọc bản tiếng Anh: đúng phiên bản, ngày, tướng, đồ, mạnh lên hay yếu đi', () => {
+  const p = readPatch(data, EN);
+  assert.equal(p.v, '7.9x');
+  assert.equal(p.date, '2027-02-03');
+  assert.deepEqual(dirs(p.champions), {Fizz: -1, Kayle: 1, Ezreal: 0, 'Dr. Mundo': -1});
+  assert.deepEqual(p.champions.find(c => c.name === 'Fizz').lanes, ['jungle']);
+  assert.deepEqual(dirs(p.items), {Stormsurge: -1, "Knight's Vow": -1, Eclipse: 1});
+  assert.deepEqual(p.unknown, ['Zaahen']);
+});
+
+test('đọc bản tiếng Việt: số có dấu phẩy, tên đồ tiếng Việt, tiêu đề bị dịch nhầm thì tìm tên trong câu giới thiệu', () => {
+  const p = readPatch(data, VI);
+  assert.equal(p.v, '7.9y');
+  assert.deepEqual(dirs(p.champions), {Tryndamere: 1, Vladimir: -1});
+  assert.deepEqual(dirs(p.items), {'Blade of the Ruined King': 1});
+});
+
+test('dán nhầm thứ khác thì nói rõ, không đổi gì', () => {
+  assert.equal(readPatch(data, 'hôm nay ăn gì'), null);
+  assert.equal(readPatch(data, 'a → b'), null);
+  assert.equal(readPaste(data, 'linh tinh').kind, 'none');
+  assert.equal(readPaste(data, '').kind, 'none');
+  assert.equal(readPaste(data, EN).kind, 'patch');
+});
+
+test('bản cập nhật mới hơn bảng tỉ lệ thắng thì tính vào điểm chọn tướng, cũ hơn thì thôi', () => {
+  const with_ = date => applyUpdates(data, {...noUpdates(), patches: [{v: '9.9', date, champions: [{name: 'Kayle', dir: 2}, {name: 'Fizz', dir: -2, lanes: ['jungle']}], items: []}]});
+  const s = (d, n, lane) => scorePick(d, draft({lane}), n).score;
+  const fresh = with_('2027-02-03'), old = with_('2026-01-01');
+  assert.ok(s(fresh, 'Kayle', 'baron') > s(old, 'Kayle', 'baron') + 0.5);
+  assert.ok(s(fresh, 'Fizz', 'jungle') < s(old, 'Fizz', 'jungle') - 0.5);
+  assert.equal(s(fresh, 'Fizz', 'mid'), s(old, 'Fizz', 'mid'));
+  assert.match(scorePick(fresh, draft({lane: 'baron'}), 'Kayle').reasons.find(r => r.kind === 'patch').text, /mạnh lên ở bản 9\.9/);
+  assert.equal(patchEffect(fresh, 'Garen', 'baron'), null);
+});
+
+test('áp dụng không đụng vào dữ liệu gốc; món bị bỏ khỏi game thì mọi bộ đồ tự có món thay, vẫn đúng luật', () => {
+  const before = JSON.stringify(data);
+  const d = applyUpdates(data, {...noUpdates(), gone: ['Eclipse', 'Infinity Edge']});
+  for (const [n, ls] of Object.entries(d.builds)) for (const [l, b] of Object.entries(ls)) for (const x of [b, b.alt].filter(Boolean)) {
+    assert.ok(!x.items.includes('Eclipse') && !x.items.includes('Infinity Edge'), `${n} ${l}`);
+    assert.equal(new Set(x.items).size, 5, `${n} ${l}`);
+    const g = x.items.map(i => d.items[i].group).filter(Boolean);
+    assert.equal(new Set(g).size, g.length, `${n} ${l}`);
+  }
+  assert.ok(!d.items.Eclipse);
+  assert.equal(JSON.stringify(data), before);
+});
+
+test('tướng mới: khai tên, đường và tướng giống nhất là dùng được ngay', () => {
+  const d = applyUpdates(data, {...noUpdates(), champions: {Zaahen: {like: 'Aatrox', lanes: ['baron']}}});
+  assert.deepEqual(Object.keys(d.builds.Zaahen), ['baron']);
+  assert.equal(d.champions.Zaahen.dmg, 'ad');
+  const {early, fight, threat, role} = d.champions.Zaahen;
+  assert.doesNotMatch(early + fight + threat, /Aatrox/);
+  assert.match(role, /mới/);
+  assert.ok(Number.isFinite(scorePick(d, draft({lane: 'baron', enemies: {baron: 'Garen'}}), 'Zaahen').score));
+});
+
+test('đồ mới và bộ đồ tự sửa', () => {
+  const d = applyUpdates(data, {...noUpdates(), items: {'Kiếm Mới': {like: 'Eclipse'}}, builds: {'Aatrox|baron': {items: ['Kiếm Mới', 'Sundered Sky', 'Black Cleaver', "Sterak's Gage", "Death's Dance"], boots: 'Plated Steelcaps'}}});
+  assert.equal(d.items['Kiếm Mới'].vn, 'Kiếm Mới');
+  assert.equal(d.builds.Aatrox.baron.items[0], 'Kiếm Mới');
+  assert.ok(d.builds.Aatrox.baron.own);
+  assert.equal(d.builds.Aatrox.jungle.items[0], 'Eclipse');
+});
+
+test('dán số liệu của Tencent hoặc bảng CSV để thay tỉ lệ thắng', () => {
+  const row = (hero_id, w, dtstatdate = '20270203') => ({hero_id, win_rate: w, appear_rate: '0.05', forbid_rate: '0.1', dtstatdate});
+  const id = n => Object.keys(data.heroes).find(k => data.heroes[k] === n), full = {1: [], 2: [row(id('Wukong'), '0.512'), row('99999', '0.5')], 3: [], 4: [row(id('Leona'), '0.49')], 5: []};
+  const r = readRates(data, JSON.stringify({data: {2: full}}));
+  assert.equal(r.meta.date, '2027-02-03');
+  assert.deepEqual(r.meta.lanes.baron, {Wukong: [51.2, 5, 10]});
+  assert.deepEqual(r.meta.lanes.support, {Leona: [49, 5, 10]});
+  assert.deepEqual(r.unknown, ['mã 99999']);
+  const csv = readRates(data, 'đường,tướng,thắng,chọn,cấm\nBaron,garen,52.5,10,3\nhỗ trợ;leona;49,5;8;1\nmid,Ai Đó,50,1,1', '2027-02-04');
+  assert.deepEqual(csv.meta.lanes.baron.Garen, [52.5, 10, 3]);
+  assert.deepEqual(csv.meta.lanes.support.Leona, [49.5, 8, 1]);
+  assert.deepEqual(csv.unknown, ['Ai Đó']);
+  // Bảng chép tay thường chỉ có vài tướng: tướng nào không nhắc tới thì giữ số cũ.
+  assert.deepEqual(csv.meta.lanes.baron.Darius, data.meta.lanes.baron.Darius);
+  assert.equal(readRates(data, '{"data":{}}'), null);
+  assert.equal(readRates(data, 'Garen mạnh lắm'), null);
+});
+
+test('mở lại phần cập nhật đã lưu: hỏng chỗ nào bỏ chỗ đó', () => {
+  for (const bad of [null, '', '[]', '{', '{"v":9}']) assert.deepEqual(restoreUpdates(data, bad), noUpdates());
+  const good = {...noUpdates(), patches: [{v: '7.9x', date: '2027-02-03', champions: [{name: 'Garen', dir: 1}, {name: 'Ma', dir: 1}, {name: 'Jax', dir: 'x'}], items: [{name: 'Eclipse', dir: -1}]}], gone: ['Eclipse', 'Không có'], champions: {Zaahen: {like: 'Aatrox', lanes: ['baron', 'top']}, X: {like: 'Ma', lanes: ['mid']}}, builds: {'Garen|baron': {items: ['Eclipse'], boots: 'x'}}};
+  const u = restoreUpdates(data, JSON.stringify(good));
+  assert.deepEqual(u.patches[0].champions, [{name: 'Garen', dir: 1}]);
+  assert.deepEqual(u.gone, ['Eclipse']);
+  assert.deepEqual(u.champions, {Zaahen: {like: 'Aatrox', lanes: ['baron']}});
+  assert.deepEqual(u.builds, {});
+});
+
+test('ngày trên trang chép tay: tiếng Anh là tháng trước, tiếng Việt là ngày trước', () => {
+  const swap = (text, day) => text.replace(/20\d\d-\d\d-\d\dT[\d:.]+Z/, day);
+  assert.equal(readPatch(data, swap(EN, '2/3/2027')).date, '2027-02-03');
+  assert.equal(readPatch(data, swap(EN, '12/23/2026')).date, '2026-12-23');
+  assert.equal(readPatch(data, swap(VI, '10/2/2027')).date, '2027-02-10');
+  assert.equal(readPatch(data, swap(EN, '23/12/2026')).date, '2026-12-23');
+});
+
+test('không thấy ngày: bản mới hơn bản app biết thì tính từ hôm nay, bản đã biết thì lấy ngày cũ, bản cũ thì không cộng', () => {
+  const at = v => readPaste(data, EN.replace(/20\d\d-\d\d-\d\dT[\d:.]+Z/g, '').replace('7.9X', v), '2027-05-01').patch.date;
+  assert.equal(at('9.1'), '2027-05-01');
+  assert.equal(at('7.3H'), data.patches.find(p => p.v === '7.3h').date);
+  assert.equal(at('7.1'), null);
+  const old = applyUpdates(data, {...noUpdates(), patches: [{v: '7.1', date: null, champions: [{name: 'Vi', dir: 1}], items: []}]});
+  assert.equal(patchEffect(old, 'Vi', 'jungle'), null);
+});
+
+test('các bản xếp theo số hiệu, mới nhất đứng đầu kể cả khi không có ngày', () => {
+  const u = {...noUpdates(), patches: [{v: '7.10', date: null, champions: [], items: []}, {v: '8.0a', date: null, champions: [], items: []}, {v: '8.0', date: null, champions: [], items: []}]};
+  assert.deepEqual(applyUpdates(data, u).patches.slice(0, 4).map(p => p.v), ['8.0a', '8.0', '7.10', '7.3i']);
+});
+
+test('tên chiêu viết hoa có chữ cái trong ngoặc không bị nhầm là tướng', () => {
+  const p = readPatch(data, 'PATCH NOTES 9.1\nCHAMPIONS\nGAREN\nWe want him better early on in lane.\n(Q) DECISIVE STRIKE\nBase damage: 30/65/100 → 45/80/115\nVI\n(E) RELENTLESS FORCE\nBase damage: 40/60/80 → 25/45/65');
+  assert.deepEqual(p.champions, [{name: 'Garen', dir: 1}, {name: 'Vi', dir: -1}]);
+});
+
+test('bản chỉ đổi chế độ phụ hoặc mới chép phần đầu: nói rõ là không thấy tướng hay đồ nào, không báo lỗi đọc', () => {
+  assert.deepEqual(readPaste(data, 'WILD RIFT PATCH NOTES 9.2B\nNew augments.\nGAME MODE CHANGE\nAAA ARAM\nAatrox\nDamage Taken: 75% → 85%', '2027-05-01'), {kind: 'empty', v: '9.2b'});
+  assert.deepEqual(readPaste(data, 'hôm nay trời đẹp', '2027-05-01'), {kind: 'none'});
+});

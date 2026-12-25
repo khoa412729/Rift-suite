@@ -108,5 +108,11 @@
   "Youmuu's Ghostblade": {"vn": "Kiếm Ma Youmuu", "gives": ["ad"], "group": "momentum"},
   "Yun Tal Wildarrows": {"vn": "Mũi Tên Yun Tal", "gives": ["ad"]},
   "Zeke's Convergence": {"vn": "Tụ Bão Zeke", "gives": ["armor", "mr"]},
-  "Zhonya's Hourglass": {"vn": "Đồng Hồ Cát Zhonya", "gives": ["armor", "ap"], "group": "active"}
+  "Zhonya's Hourglass": {"vn": "Đồng Hồ Cát Zhonya", "gives": ["armor", "ap"], "group": "active"},
+  "Amplifying Tome": {"vn": "Sách Cũ", "start": true},
+  "Dagger": {"vn": "Dao Găm", "start": true},
+  "Long Sword": {"vn": "Kiếm Dài", "start": true},
+  "Relic Shield": {"vn": "Khiên Cổ Vật", "start": true},
+  "Ruby Crystal": {"vn": "Hồng Ngọc", "start": true},
+  "Spectral Sickle": {"vn": "Liềm Ma", "start": true}
 }

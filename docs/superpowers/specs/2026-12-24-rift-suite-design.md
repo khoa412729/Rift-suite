@@ -2,6 +2,8 @@
 
 Ngày 24/12/2026. Bản này thay toàn bộ kế hoạch Core trước đó. Chủ dự án duyệt ngày 25/12/2026.
 
+> Phần màn hình, phần bỏ so với app cũ và giới hạn số chữ đã được thay bằng [bản bốn trang](2026-12-25-four-page-design.md) cùng ngày 25/12/2026.
+
 ## Để làm gì
 
 Lúc chọn tướng Tốc Chiến, mở app lên và trong 30–60 giây biết được ba điều:

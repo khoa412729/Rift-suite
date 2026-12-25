@@ -138,3 +138,32 @@ test('Malphite: đội đã có người đỡ đòn, địch mỏng thì lên p
   assert.equal(makeBuild(data, draft({lane: 'baron', me: 'Malphite', enemies, allies: {jungle: 'Amumu', mid: 'Orianna', dragon: 'Jhin'}})).type, 'mburst');
   assert.equal(makeBuild(data, draft({lane: 'baron', me: 'Malphite', enemies, allies: {jungle: 'Graves', mid: 'Orianna', dragon: 'Jhin'}})).type, 'tank');
 });
+
+test('món khởi đầu, nâng chiêu từng cấp, món nên đổi: đủ và hợp lệ ở mọi đội hình', () => {
+  for (let i = 0; i < 800; i++) {
+    const d = randomDraft(i, {full: i % 2 === 0});
+    for (const mode of ['match', 'base', 'alt']) {
+      const b = makeBuild(data, d, mode), l = names(b), at = `#${i} ${mode} ${d.me}`;
+      assert.ok(data.items[b.start].start, at);
+      assert.equal(b.start === 'Relic Shield' || b.start === 'Spectral Sickle', d.lane === 'support', at);
+      assert.deepEqual([...b.levels.slice(0, 3)].sort(), ['E', 'Q', 'W'], at);
+      assert.equal(b.levels[4], 'R', at);
+      assert.equal(new Set(l).size, 6, at);
+      assert.ok(b.swaps.length <= 4, at);
+      for (const s of b.swaps) {
+        assert.ok(!l.includes(s.item) && l.includes(s.out), `${at} ${s.item}`);
+        const g = l.filter(n => n !== s.out).map(n => data.items[n].group);
+        assert.ok(!data.items[s.item].group || !g.includes(data.items[s.item].group), `${at} ${s.item} trùng nhóm`);
+        assert.ok(Object.values(d.enemies).some(n => s.when.includes(n)) && wordCount(s.when) <= 14, `${at} ${s.when}`);
+      }
+      if (mode !== 'match') assert.equal(noted(b).length, 0, at);
+    }
+  }
+});
+
+test('bộ gốc và kiểu khác tách khỏi bộ theo trận', () => {
+  const d = draft({lane: 'baron', me: 'Malphite', enemies: five(['Gwen', 'Diana', 'Orianna', 'Ashe', 'Soraka'])});
+  const base = makeBuild(data, d, 'base'), alt = makeBuild(data, d, 'alt');
+  assert.deepEqual(names(base).filter(n => !data.items[n].boots), data.builds.Malphite.baron.items);
+  assert.ok(base.hasAlt && alt.type !== base.type);
+});
