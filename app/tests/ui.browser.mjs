@@ -1,5 +1,5 @@
 // Thử app đã dựng bằng trình duyệt thật: NODE_PATH=$(npm root -g) node --test app/tests/ui.browser.mjs
-import test, {before, after} from 'node:test';
+import test, {before, after, describe} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
@@ -23,8 +23,12 @@ async function open(width = 390, height = 844, {saved = null, init = null} = {})
   await page.goto(url);
   const a = {
     page,
-    add: async (...names) => { for (const n of names) { await page.fill('#q', n); await page.keyboard.press('Enter'); } },
-    begin: () => page.click('.into .next'),
+    stage: s => page.click(`[data-stage=${s}]`),
+    add: async (...names) => { if (!await page.isVisible('#q')) await a.stage('pick'); for (const n of names) { await page.fill('#q', n); await page.keyboard.press('Enter'); } },
+    ban: async (...names) => { if (!await page.isVisible('#qb')) await a.stage('ban'); for (const n of names) { await page.fill('#qb', n); await page.keyboard.press('Enter'); } },
+    set: async (key, v) => { if (!await page.isVisible('#setup')) await a.stage('setup'); await page.click(`#setup [data-set=${key}][data-v="${v}"]`); },
+    high: () => page.evaluate(() => document.documentElement.scrollHeight - innerHeight),
+    worst: () => page.$$eval('#ban .worst b', l => l.map(x => x.textContent)),
     row: side => page.$$eval(`#${side} .tile`, l => l.map(x => x.dataset.name ?? null)),
     lanes: side => page.$$eval(`#${side} .tile.full`, l => Object.fromEntries(l.map(x => [x.dataset.name, x.dataset.at]))),
     cards: () => page.$$eval('.card h3', l => l.map(x => x.textContent)),
@@ -37,6 +41,8 @@ async function open(width = 390, height = 844, {saved = null, init = null} = {})
 const tile = (side, i) => `#${side} .tile:nth-child(${i})`;
 const PATCH = `Wild Rift Patch Notes 9.1\nCHAMPIONS\nGAREN\nWe want Garen to feel better early.\n(Q) DECISIVE STRIKE\nBase damage: 30/65/100 → 45/80/115\nVI\nVi is too strong.\n(E) RELENTLESS FORCE\nBase damage: 40/60/80 → 25/45/65\nITEMS\nTRINITY FORCE\nHealth: 300 → 400`;
 
+// Mỗi bài mở một trang riêng nên chạy bốn bài cùng lúc được.
+describe('app trong trình duyệt', {concurrency: 4}, () => {
 for (const [w, h] of [[360, 740], [390, 844], [820, 1100], [1280, 800]]) {
   test(`rộng ${w}: đi hết bốn trang, không phải kéo ngang, không bị cắt, nút đủ to để chạm`, async () => {
     const a = await open(w, h);
@@ -50,17 +56,25 @@ for (const [w, h] of [[360, 740], [390, 844], [820, 1100], [1280, 800]]) {
       assert.deepEqual({step, ...r, over: Math.max(0, r.over)}, {step, over: 0, cut: [], small: [], noname: 0});
     };
     await fits('trận mới');
-    await a.add('zed', 'yasuo');
-    await fits('cấm');
-    await a.begin();
-    await a.add('lee sin', 'jinx', 'nunu', 'aurelion');
+    await a.page.click('#setup summary');
+    await fits('thiết lập nâng cao');
+    await a.stage('ban');
+    await a.page.click('#ban .worst button >> nth=1');
+    await a.page.click('#ban-side button >> nth=1');
+    await a.page.fill('#qb', 'a');
+    await fits('đang cấm');
+    await a.ban('zed', 'yasuo');
+    await fits('có tướng bị cấm');
+      await a.add('lee sin', 'jinx', 'nunu', 'aurelion');
     await fits('đang chọn');
     await a.page.click(tile('us', 1));
     await a.page.fill('#q', 'a');
     await fits('chạm ô và tìm');
-    await a.page.click('.card summary');
+    await a.page.click('.card [data-more]');
     await fits('xem kỹ');
-    for (const p of ['build', 'plan', 'data']) { await a.go(p); await fits(p); }
+    for (const p of ['build', 'plan']) { await a.go(p); for (const b of await a.page.locator('#stages button').all()) { await b.click(); await fits(`${p}, ${await b.innerText()}`); } }
+    await a.go('data');
+    await fits('data');
     await a.page.fill('#paste', PATCH);
     await a.page.click('summary:has-text("Tướng mới")');
     await fits('đọc patch notes');
@@ -68,12 +82,74 @@ for (const [w, h] of [[360, 740], [390, 844], [820, 1100], [1280, 800]]) {
   });
 }
 
-test('cả trận theo lượt: cấm trước, mười lượt vào đúng ô, xong thì có lên đồ và kế hoạch', async () => {
+test('đúng trình tự app cũ nhưng chia từng bước: thiết lập, cấm, chọn; mỗi bước gọn một màn, bấm một nút là sang bước sau', async () => {
   const a = await open();
-  await a.add('zed', 'yasuo');
-  assert.equal(await a.page.locator('[data-unban]').count(), 2);
-  await a.begin();
-  assert.match(await a.text('#turn'), /Lượt 1: tới bạn chọn/);
+  const seen = () => a.page.$$eval('#setup, #ban, #pick', l => l.filter(n => n.offsetParent).map(n => n.id));
+  assert.deepEqual(await seen(), ['setup']);
+  assert.ok(await a.high() <= 0, `thiết lập phải gọn một màn, đang dư ${await a.high()}`);
+  await a.page.tap('#setup .go');
+  assert.deepEqual(await seen(), ['ban']);
+  assert.equal((await a.worst()).length, 5);
+  assert.ok(await a.high() <= 0, `phần cấm phải gọn một màn, đang dư ${await a.high()}`);
+  await a.page.tap('#ban .go');
+  assert.deepEqual(await seen(), ['pick']);
+  assert.match(await a.text('#turn'), /Lượt 1: bạn chọn/);
+  const top = await a.page.locator('.card').nth(1).evaluate(n => n.getBoundingClientRect().bottom), bar = await a.page.locator('#tabs').evaluate(n => n.getBoundingClientRect().top);
+  assert.ok(top <= bar, `ít nhất hai gợi ý phải thấy ngay, không cần kéo (${top} > ${bar})`);
+  const lead = await a.text('#advice .lead');
+  assert.equal((await a.text('#draft')).split(lead).length, 2, 'không nói một câu hai lần');
+  await a.stage('setup');
+  assert.deepEqual(await seen(), ['setup'], 'muốn sửa bước trước thì chạm vào tên bước');
+  await a.done();
+});
+
+test('phần cấm: bấm Cấm là ghi cho đội mình, đổi sang địch thì gõ vào địch; tướng đã cấm không còn được gợi ý', async () => {
+  const a = await open();
+  await a.stage('ban');
+  const old = await a.worst();
+  await a.page.tap('#ban .worst button >> nth=0');
+  assert.match(await a.text('#ban'), /Đội ta 1\/5[\s\S]*Đội địch 0\/5/);
+  assert.ok((await a.worst()).length === 5 && !(await a.worst()).includes(old[0]), 'người đã bị cấm thì có người khác thay vào');
+  await a.page.tap('#ban-side button >> nth=1');
+  await a.ban('zed', 'yasuo');
+  assert.match(await a.text('#ban'), /Đội ta 1\/5[\s\S]*Đội địch 2\/5/);
+  assert.ok(await a.page.evaluate(() => document.activeElement.id === 'qb'), 'gõ tiếp được ngay');
+  assert.match(await a.text('#stages'), /Cấm\s+3\/10/);
+  assert.ok(await a.high() <= 0, `đang nhập dở vẫn phải gọn một màn, đang dư ${await a.high()}`);
+  await a.add('lee sin');
+  assert.match(await a.text('#stages'), /Chọn\s+1\/10/);
+  await a.page.reload();
+  assert.match(await a.text('#turn'), /Lượt 2/, 'mở lại thì vào đúng bước đang dở');
+  await a.stage('ban');
+  await a.page.tap('#ban-side button >> nth=1');
+  await a.page.tap('[data-unban=Zed]');
+  assert.match(await a.text('#ban'), /Đội địch 1\/5/);
+  await a.page.tap('[data-do=fresh]');
+  assert.ok(await a.page.isVisible('#setup'));
+  await a.stage('ban');
+  assert.deepEqual(await a.worst(), old);
+  await a.done();
+});
+
+test('mỗi đội cấm tối đa năm: đủ bên này thì sang bên kia, đủ mười thì thôi; tướng đã chọn thì không cấm được', async () => {
+  const a = await open();
+  await a.ban('zed', 'yasuo', 'yone', 'vayne', 'jinx');
+  assert.equal(await a.page.getAttribute('#ban-side button >> nth=1', 'aria-pressed'), 'true');
+  await a.ban('ahri', 'lux', 'garen', 'darius', 'ahri', 'teemo');
+  assert.match(await a.text('#ban'), /Đội ta 5\/5[\s\S]*Đội địch 5\/5/);
+  assert.equal(await a.page.locator('#qb').isVisible(), false);
+  await a.page.tap('#ban-side button >> nth=0');
+  await a.page.tap('[data-unban=Zed]');
+  await a.add('vi');
+  await a.ban('vi');
+  assert.match(await a.text('#toast'), /Vi đã được chọn/);
+  assert.equal((await a.row('us'))[0], 'Vi');
+  await a.done();
+});
+
+test('cả trận theo lượt: mười lượt gõ là vào đúng ô, xong thì có lên đồ và kế hoạch', async () => {
+  const a = await open();
+  await a.stage('pick');
   await a.add('lee sin');
   assert.match(await a.text('#turn'), /Lượt 2: địch chọn/);
   await a.add('jinx', 'orianna', 'ezreal', 'leona', 'garen', 'thresh', 'ahri', 'darius', 'vi');
@@ -83,29 +159,42 @@ test('cả trận theo lượt: cấm trước, mười lượt vào đúng ô, 
   assert.match(await a.text('#turn'), /Đã đủ mười tướng/);
   await a.page.click('.done [data-page=build]');
   assert.equal(await a.page.locator('.items li').count(), 6);
-  assert.match(await a.text('#build'), /Lee Sin[\s\S]*Khởi đầu với[\s\S]*Ngọc[\s\S]*Nâng chiêu/);
+  assert.match(await a.text('#build'), /Lee Sin[\s\S]*Khởi đầu: /);
+  const over = {items: await a.high()}, step = async s => { await a.stage(s); over[s] = await a.high(); };
+  await step('runes');
+  assert.match(await a.text('#build'), /Lee Sin[\s\S]*Ngọc[\s\S]*Phép bổ trợ[\s\S]*Nâng chiêu/);
+  await step('swaps');
+  assert.ok(await a.page.locator('.swaps li').count());
   await a.go('plan');
+  over.win = await a.high();
+  assert.match(await a.text('#plan'), /Sát thương chính[\s\S]*Sức mạnh theo thời điểm/);
+  await step('phases');
   assert.equal(await a.page.locator('.phases li').count(), 5);
+  await step('cases');
+  assert.equal(await a.page.locator('.when dt').count(), 7);
+  await step('foes');
   assert.equal(await a.page.locator('.threats li').count(), 5);
+  await step('lanes');
   assert.equal(await a.page.locator('.edges li').count(), 4);
+  assert.deepEqual(Object.entries(over).filter(([, v]) => v > 0), [], 'mỗi bước phải gọn một màn điện thoại');
   await a.done();
 });
 
 test('chọn sau, bạn chọn thứ ba: lượt của địch, đồng đội và bạn đều có gợi ý riêng; bấm thẻ là vào đúng lượt', async () => {
   const a = await open();
-  await a.page.click('[data-set=lane][data-v=mid]');
-  await a.page.click('[data-set=first][data-v=false]');
-  await a.page.click('[data-set=slot][data-v="2"]');
-  await a.begin();
+  await a.set('lane', 'mid');
+  await a.set('first', false);
+  await a.set('slot', 2);
+  await a.stage('pick');
   const verbs = [];
   for (let i = 1; i <= 10; i++) {
     verbs.push(await a.page.innerText('.card .go >> nth=0'));
     const [name] = await a.cards(), mine = /tới bạn/.test(await a.text('#turn'));
-    if (mine) assert.match(await a.text('#advice .chips'), /Cho bạn/);
+    if (mine) assert.match(await a.text('#advice h2'), /Gợi ý chọn/);
     await a.page.click('.card .go >> nth=0');
     assert.ok([...await a.row('us'), ...await a.row('them')].includes(name), `lượt ${i}: ${name}`);
   }
-  assert.deepEqual(verbs, ['Địch lấy', 'Chọn', 'Chọn', 'Địch lấy', 'Địch lấy', 'Chọn', 'Chọn', 'Địch lấy', 'Địch lấy', 'Chọn']);
+  assert.deepEqual(verbs, ['Địch chọn', 'Chọn', 'Chọn', 'Địch chọn', 'Địch chọn', 'Chọn', 'Chọn', 'Địch chọn', 'Địch chọn', 'Chọn']);
   for (const side of ['us', 'them']) assert.equal(new Set(Object.values(await a.lanes(side))).size, 5);
   assert.equal(await a.page.getAttribute(tile('us', 3), 'data-at'), 'mid');
   await a.done();
@@ -113,7 +202,6 @@ test('chọn sau, bạn chọn thứ ba: lượt của địch, đồng đội v
 
 test('gõ tắt, gõ hoa, gõ có dấu; chạm vào kết quả cũng thêm được và bàn phím vẫn mở', async () => {
   const a = await open();
-  await a.begin();
   await a.add('MF', 'yi', "K'Santé");
   assert.deepEqual([...await a.row('us'), ...await a.row('them')].filter(Boolean).sort(), ["K'Santé", 'Master Yi', 'Miss Fortune']);
   await a.page.fill('#q', 'kha');
@@ -122,14 +210,14 @@ test('gõ tắt, gõ hoa, gõ có dấu; chạm vào kết quả cũng thêm đ�
   assert.equal(await a.page.inputValue('#q'), '');
   assert.ok(await a.page.evaluate(() => document.activeElement.id === 'q'), 'bàn phím phải còn mở');
   await a.page.fill('#q', 'zzzz');
-  assert.match(await a.text('#found'), /Không có tướng/);
+  assert.match(await a.text('#found'), /Không tìm thấy tướng/);
   await a.done();
 });
 
 test('nhập tự do: thấy ai gõ người đó, app tự xếp đường, đủ địch thì sang đội mình', async () => {
   const a = await open();
-  await a.page.click('#setup summary:has-text("Tùy chọn khác")');
-  await a.page.click('[data-set=turns][data-v=false]');
+  await a.set('turns', false);
+  await a.stage('pick');
   await a.add('garen', 'jinx', 'jinx', 'ahri', 'leona', 'vi');
   assert.deepEqual(await a.row('them'), ['Garen', 'Vi', 'Ahri', 'Jinx', 'Leona']);
   await a.add('ashe');
@@ -142,7 +230,6 @@ test('nhập tự do: thấy ai gõ người đó, app tự xếp đường, đ�
 
 test('chạm một tướng đã chọn: đổi đường, đổi tướng khác, bỏ ra, lùi lại', async () => {
   const a = await open();
-  await a.begin();
   await a.add('lee sin', 'ahri', 'jinx');
   await a.page.tap(tile('them', 1));
   await a.page.tap('[data-lane-of=support]');
@@ -165,7 +252,6 @@ test('chạm một tướng đã chọn: đổi đường, đổi tướng khác
 
 test('kéo tướng sang ô khác bằng chuột', async () => {
   const a = await open(1280, 800);
-  await a.begin();
   await a.add('lee sin', 'yasuo', 'jinx');
   const from = await a.page.locator(tile('them', 1)).boundingBox(), to = await a.page.locator(tile('them', 4)).boundingBox();
   await a.page.mouse.move(from.x + 40, from.y + 40);
@@ -180,7 +266,6 @@ test('kéo tướng sang ô khác bằng chuột', async () => {
 
 test('kéo ngang bằng ngón tay thì dời tướng, vuốt dọc thì cuộn trang', async () => {
   const a = await open(390, 600);
-  await a.begin();
   await a.add('lee sin', 'yasuo', 'jinx');
   await a.page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
   const cdp = await a.page.context().newCDPSession(a.page);
@@ -203,13 +288,13 @@ test('kéo ngang bằng ngón tay thì dời tướng, vuốt dọc thì cuộn 
 
 test('gợi ý đã bị cấm thì có tướng khác thay vào, bỏ cấm thì trở lại; xem thêm được', async () => {
   const a = await open();
-  await a.begin();
   await a.add('lee sin', 'yasuo');
   const old = await a.cards();
+  await a.page.tap('.card [data-more]');
   await a.page.tap('.card [data-ban]');
   const now = await a.cards();
   assert.ok(!now.includes(old[0]) && now.length === 3);
-  await a.page.tap('[data-unban]');
+  await a.page.tap('[data-do=undo]');
   assert.deepEqual(await a.cards(), old);
   await a.page.tap('[data-do=more]');
   assert.equal((await a.cards()).length, 6);
@@ -218,12 +303,11 @@ test('gợi ý đã bị cấm thì có tướng khác thay vào, bỏ cấm th�
 
 test('tướng định chơi: ưu tiên cấm kẻ khắc, xem trước được đồ và kế hoạch', async () => {
   const a = await open();
-  await a.page.tap('[data-aim=plan]');
-  await a.add('yi');
-  assert.match(await a.text('#bans'), /Bạn định chơi[\s\S]*Master Yi/);
-  assert.match(await a.text('#advice'), /Khắc Master Yi/);
+  await a.page.selectOption('#plan-pick', 'Master Yi');
+  await a.stage('ban');
+  assert.match(await a.text('#ban'), /Khắc chế Master Yi hoặc có sức mạnh vượt trội[\s\S]*Khắc chế Master Yi:/);
   await a.go('build');
-  assert.match(await a.text('#build'), /Master Yi[\s\S]*Tướng bạn định chơi/);
+  assert.match(await a.text('#build'), /Master Yi[\s\S]*Tướng dự định/);
   await a.done();
 });
 
@@ -232,12 +316,12 @@ test('tướng tủ: thêm, đổi mức, chỉ gợi ý tướng chơi được
   await a.go('data');
   for (const n of ['Vi', 'Amumu']) await a.page.selectOption('#pool-add', n);
   await a.page.tap('[data-pool=Amumu]');
-  assert.match(await a.text('.pool'), /Vi\s+Tướng tủ\s+Amumu\s+Biết chơi/);
+  assert.match(await a.text('.pool'), /Vi\s+Sở trường\s+Amumu\s+Chơi được/);
   await a.page.tap('.page:not([hidden]) [data-set=only][data-v=true]');
   await a.page.reload();
-  await a.begin();
+  await a.stage('pick');
   assert.deepEqual((await a.cards()).sort(), ['Amumu', 'Vi']);
-  assert.match(await a.text('#advice'), /tướng tủ/);
+  assert.match(await a.text('#advice'), /sở trường/);
   await a.go('data');
   await a.page.tap('[data-pool=Amumu]');
   assert.doesNotMatch(await a.text('.pool'), /Amumu/);
@@ -253,21 +337,21 @@ test('dán patch notes: đọc ra, sửa được, áp dụng vào gợi ý, cò
   assert.equal(await dir('Garen').inputValue(), '1');
   assert.equal(await dir('Vi').inputValue(), '-1');
   await a.page.tap('[data-do=apply]');
-  assert.match(await a.text('#toast'), /Đã tính bản 9\.1/);
+  assert.match(await a.text('#toast'), /Đã áp dụng bản 9\.1/);
   await a.page.reload();
-  await a.page.tap('[data-set=lane][data-v=baron]');
-  await a.begin();
+  await a.set('lane', 'baron');
   await a.go('data');
   await a.page.selectOption('#pool-add', 'Garen');
   await a.go('draft');
+  await a.stage('pick');
   const garen = a.page.locator('.card', {has: a.page.locator('h3', {hasText: 'Garen'})});
-  await garen.locator('summary').tap();
-  assert.match(await garen.innerText(), /Vừa mạnh lên ở bản 9\.1/);
+  await garen.locator('[data-more]').tap();
+  assert.match(await garen.innerText(), /Được tăng sức mạnh ở bản 9\.1/);
   await a.go('data');
   await a.page.tap('[data-undo="patches|9.1"]');
   assert.doesNotMatch(await a.text('#data'), /9\.1/);
   await a.page.fill('#paste', 'hôm nay trời đẹp');
-  assert.match(await a.text('#preview'), /không đọc được/);
+  assert.match(await a.text('#preview'), /Không đọc được/);
   await a.done();
 });
 
@@ -277,6 +361,7 @@ test('dán bảng tỉ lệ thắng tự làm: thay số liệu đang dùng', as
   await a.page.fill('#paste', 'đường,tướng,thắng,chọn,cấm\nrừng,Amumu,60,12,5\nrừng,Vi,49,9,3');
   await a.page.tap('[data-do=apply]');
   await a.go('draft');
+  await a.stage('pick');
   assert.match(await a.text('.cards'), /Amumu\s+Rừng, thắng 60%/);
   await a.done();
 });
@@ -294,25 +379,25 @@ test('tướng mới, đồ mới, đồ bị bỏ, bộ đồ tự sửa: dùng
   await a.page.selectOption('#og-name', 'Black Cleaver');
   await a.page.tap('[data-do=gone]');
   await a.go('draft');
-  await a.begin();
   await a.add('tan binh');
   assert.equal((await a.row('us'))[0], 'Tân Binh <b>');
   await a.go('build');
   assert.doesNotMatch(await a.text('.items'), /Rìu Đen/);
-  await a.page.tap('summary:has-text("Sửa bộ đồ")');
+  await a.stage('swaps');
+  await a.page.tap('summary:has-text("Tùy chỉnh trang bị")');
   await a.page.selectOption('[data-slot="0"]', 'Kiếm Thử');
   await a.page.tap('[data-do=save-build]');
   assert.match(await a.text('.items'), /Kiếm Thử/);
-  assert.match(await a.text('#build'), /bộ bạn tự sửa/);
+  assert.match(await a.text('#build'), /do bạn tùy chỉnh/);
   await a.go('data');
   await a.page.tap('[data-undo^="champions|"]');
-  assert.deepEqual((await a.go('draft'), await a.row('us')).filter(Boolean), []);
+  await a.go('draft');
+  assert.doesNotMatch(await a.text('#draft'), /Tân Binh/);
   await a.done();
 });
 
 test('lưu ra file rồi mở lại trên máy khác: đủ trận, tướng tủ, cập nhật; file lạ thì báo', async () => {
   const a = await open();
-  await a.begin();
   await a.add('lee sin', 'jinx');
   await a.go('data');
   await a.page.selectOption('#pool-add', 'Vi');
@@ -327,7 +412,7 @@ test('lưu ra file rồi mở lại trên máy khác: đủ trận, tướng t�
   await b.page.waitForSelector('#toast:has-text("không phải")');
   await b.page.setInputFiles('#import', {name: 'x.json', mimeType: 'application/json', buffer});
   await b.page.waitForSelector('.pool button');
-  assert.match(await b.text('#data'), /Bản 9\.1: 2 tướng, 1 món/);
+  assert.match(await b.text('#data'), /Bản 9\.1: 2 tướng, 1 trang bị/);
   await b.go('draft');
   assert.deepEqual([(await b.row('us'))[0], (await b.row('them'))[0]], ['Lee Sin', 'Jinx']);
   await b.done();
@@ -335,21 +420,19 @@ test('lưu ra file rồi mở lại trên máy khác: đủ trận, tướng t�
 
 test('chép kế hoạch gửi đồng đội', async () => {
   const a = await open(390, 844, {init: () => { Object.defineProperty(navigator, 'clipboard', {value: {writeText: async t => { window.copied = t; }}}); }});
-  await a.begin();
   await a.add('rammus', 'jinx');
   await a.go('plan');
   await a.page.tap('[data-do=copy]');
-  assert.match(await a.page.evaluate(() => window.copied), /^Rammus, rừng\nCách thắng: /);
+  assert.match(await a.page.evaluate(() => window.copied), /^Rammus, rừng\nHướng thắng: /);
   await a.done();
 });
 
 test('mở app sau vài tiếng: tự vào trận mới, vẫn lùi lại được trận cũ', async () => {
   const a = await open();
-  await a.begin();
   await a.add('lee sin', 'jinx');
   await a.page.evaluate(() => { const m = JSON.parse(localStorage.getItem('rift-suite-tran')); localStorage.setItem('rift-suite-tran', JSON.stringify({...m, at: Date.now() - 5 * 36e5})); });
   await a.page.reload();
-  assert.deepEqual((await a.row('us')).filter(Boolean), []);
+  assert.match(await a.text('#turn'), /Trận mới/);
   await a.page.tap('[data-do=undo]');
   assert.equal((await a.row('them'))[0], 'Jinx');
   await a.done();
@@ -357,16 +440,16 @@ test('mở app sau vài tiếng: tự vào trận mới, vẫn lùi lại đư�
 
 test('đóng mở lại còn nguyên trận và thiết lập; trận mới giữ thiết lập', async () => {
   const a = await open();
-  await a.page.tap('[data-set=lane][data-v=support]');
-  await a.page.tap('[data-set=slot][data-v="4"]');
-  await a.begin();
+  await a.set('lane', 'support');
+  await a.set('slot', 4);
   await a.add('jinx', 'zed');
   const was = [await a.row('us'), await a.row('them')];
   await a.page.reload();
   assert.deepEqual([await a.row('us'), await a.row('them')], was);
   await a.page.tap('[data-do=fresh]');
-  assert.deepEqual((await a.row('us')).filter(Boolean), []);
-  assert.match(await a.text('#setup-line'), /Hỗ trợ, chọn thứ 5/);
+  assert.match(await a.text('#turn'), /Trận mới/);
+  assert.equal(await a.page.getAttribute('[data-set=lane][data-v=support]', 'aria-pressed'), 'true');
+  assert.equal(await a.page.getAttribute('[data-set=slot][data-v="4"]', 'aria-pressed'), 'true');
   await a.done();
 });
 
@@ -377,7 +460,6 @@ test('dữ liệu lưu bị hỏng, của bản cũ, hoặc trình duyệt cấm
     await a.done();
   }
   const a = await open(390, 844, {init: () => { Object.defineProperty(window, 'localStorage', {get() { throw new Error('cấm'); }}); }});
-  await a.begin();
   await a.add('lee sin');
   assert.equal((await a.row('us'))[0], 'Lee Sin');
   await a.done();
@@ -388,4 +470,5 @@ test('file dựng ra tự chứa đủ mọi thứ, không gọi ra ngoài, nh�
   assert.ok(Buffer.byteLength(page) < 2_500_000);
   assert.match(page, /default-src 'none'/);
   assert.doesNotMatch(page, /src="https?:|url\(https?:|fetch\(|XMLHttpRequest|WebSocket/);
+});
 });

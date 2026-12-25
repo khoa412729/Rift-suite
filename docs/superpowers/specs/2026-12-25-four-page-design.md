@@ -14,9 +14,15 @@ Nên bản này: giữ đủ các trang và tính năng của app cũ, làm mớ
 
 ## Bốn trang
 
-**Chọn tướng.** Cấm trước, rồi mười lượt theo thứ tự 1-2-2-2-2-1, đội mình chọn trước hay sau, bạn chọn thứ mấy cũng được. Lượt của bạn gợi ý cho bạn; lượt đồng đội gợi ý cho các đường còn trống; lượt địch đoán họ lấy ai và mình đáp bằng ai; lượt đôi có thêm gợi ý theo cặp. Có tướng định chơi, tướng tủ, chế độ nhập tự do, đổi đường, kéo đổi chỗ, lùi từng bước. Đủ ba tướng thì đọc lối đánh của mỗi đội trong tám lối, chỗ thiếu, tỉ lệ sát thương, mạnh lúc nào.
+**Các bước.** Chủ dự án xác nhận trình tự của app cũ là đúng, lỗi chỉ ở chỗ dồn hết vào một trang dài. Vì vậy mỗi trang được chia theo quá trình, mỗi bước gọn trong một màn điện thoại 390×844: Thiết lập, Cấm, Chọn; Trang bị, Ngọc và chiêu, Tình huống; Tổng quan, Giai đoạn, Thế trận, Đối thủ, Đường. Riêng danh sách gợi ý chọn được phép kéo, nhưng phải thấy ngay ít nhất hai gợi ý.
 
-**Lên đồ.** Đồ theo trận, bộ gốc, kiểu khác; món khởi đầu; món nên đổi khi gặp đúng tướng địch nào; ngọc, phép, năm cấp đầu. Người dùng sửa được bộ đồ.
+**Phần cấm.** Như app cũ: chọn đội cấm, nhập tướng, tối đa năm tướng mỗi đội, đủ một đội thì tự chuyển sang đội kia. Bên dưới là năm gợi ý cấm kèm lý do và tỉ lệ cấm; bấm Cấm là ghi ngay. Gợi ý ưu tiên tướng khắc chế tướng dự định hoặc tướng sở trường, sau đó tới tướng mạnh và thường bị cấm.
+
+**Ngôn ngữ.** Toàn bộ chữ trong app dùng văn viết: câu ngắn, trang trọng vừa đủ, mỗi khái niệm một thuật ngữ (đội ta, đội địch, tướng đỡ đòn, chiêu cơ động, cấu rỉa, áp sát, trang bị). `app/tests/wording.test.mjs` chặn các từ văn nói đã gặp.
+
+**Chọn tướng.** Mười lượt theo thứ tự 1-2-2-2-2-1, đội mình chọn trước hay sau, bạn chọn thứ mấy cũng được. Lượt của bạn gợi ý cho bạn; lượt đồng đội gợi ý cho các đường còn trống; lượt địch đoán họ lấy ai và mình đáp bằng ai; lượt đôi có thêm gợi ý theo cặp. Có tướng định chơi, tướng tủ, chế độ nhập tự do, đổi đường, kéo đổi chỗ, lùi từng bước. Đủ ba tướng thì đọc lối đánh của mỗi đội trong tám lối, chỗ thiếu, tỉ lệ sát thương, mạnh lúc nào.
+
+**Trang bị.** Đồ theo trận, bộ gốc, kiểu khác; món khởi đầu; món nên đổi khi gặp đúng tướng địch nào; ngọc, phép, năm cấp đầu. Người dùng sửa được bộ đồ.
 
 **Kế hoạch.** Cách thắng, việc của mình, điều phải tránh, ai gánh, ai mở, ai bảo vệ, năm giai đoạn, đường đi rừng theo phía bùa Đỏ, địch nào đáng dè, đường nào lợi, so sức đầu giữa cuối trận, chơi quanh Rồng, khi thua, ngang, thắng. Chép được để gửi đồng đội.
 
@@ -32,7 +38,6 @@ App đọc từng dòng "trước → sau" của mỗi tướng và món, biết
 
 | Bỏ | Vì sao |
 |---|---|
-| Chọn bên nào cấm tướng nào | Không làm đổi gợi ý |
 | Chọn độ sâu tính trước | Người dùng không có cách nào biết nên chọn mức nào; app luôn tính tướng khắc chế địch còn có thể lấy |
 | Gói dữ liệu kiểu cũ | Thay bằng ô dán patch notes và file sao lưu |
 | Câu rào đón và link dẫn chứng cạnh từng lời khuyên | Dài, không giúp quyết định trong 30 giây |

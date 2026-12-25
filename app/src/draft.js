@@ -9,7 +9,7 @@ const flat = s => plain(s).replace(/[^a-z0-9 ]/g, '').trim();
 const none = () => SEATS.map(() => null);
 
 /** Trận mới, giữ lại cài đặt của trận trước. `turns`: nhập theo lượt; không thì nhập tự do theo đường. */
-export const newMatch = ({turns = true, first = true, lane = 'jungle', slot = 0} = {}) => ({v: 2, turns, first, lane, slot, allies: none(), enemies: none(), fixed: {allies: {}, enemies: {}}, bans: [], plan: null});
+export const newMatch = ({turns = true, first = true, lane = 'jungle', slot = 0} = {}) => ({v: 2, turns, first, lane, slot, allies: none(), enemies: none(), fixed: {allies: {}, enemies: {}}, bans: [], foeBans: [], plan: null});
 export const mineOf = m => m.allies[m.slot];
 export const isEmpty = m => ![...m.allies, ...m.enemies, ...m.bans, m.plan].some(Boolean);
 export const turnsOf = m => ORDER.map(([first, i], n) => ({n: n + 1, side: first === m.first ? 'allies' : 'enemies', i}));
@@ -35,9 +35,16 @@ export function toDraft(data, m) {
 const unfix = (fixed, name) => Object.fromEntries(['allies', 'enemies'].map(s => [s, Object.fromEntries(Object.entries(fixed[s]).filter(([, n]) => n !== name))]));
 const swapIn = (l, i, v) => l.map((x, k) => k === i ? v : x);
 
-export const drop = (m, name) => ({...m, allies: m.allies.map(n => n === name ? null : n), enemies: m.enemies.map(n => n === name ? null : n), bans: m.bans.filter(n => n !== name), fixed: unfix(m.fixed, name)});
-export const ban = (m, name) => { const r = drop(m, name); return {...r, bans: [...r.bans, name], plan: m.plan === name ? null : m.plan}; };
-export const unban = (m, name) => ({...m, bans: m.bans.filter(n => n !== name)});
+export const drop = (m, name) => ({...unban(m, name), allies: m.allies.map(n => n === name ? null : n), enemies: m.enemies.map(n => n === name ? null : n), fixed: unfix(m.fixed, name)});
+/** `bans` là mọi tướng bị cấm, `foeBans` là những tướng do đội địch cấm. Mỗi đội cấm tối đa năm. */
+export const MAX_BANS = 5;
+export const bansOf = (m, side) => m.bans.filter(n => m.foeBans.includes(n) === (side === 'enemies'));
+export const unban = (m, name) => ({...m, bans: m.bans.filter(n => n !== name), foeBans: m.foeBans.filter(n => n !== name)});
+export function ban(m, name, side = 'allies') {
+  const r = drop(m, name);
+  if (bansOf(r, side).length >= MAX_BANS) return m;
+  return {...r, bans: [...r.bans, name], foeBans: side === 'enemies' ? [...r.foeBans, name] : r.foeBans, plan: m.plan === name ? null : m.plan};
+}
 
 /** Đặt tướng vào đúng ghế. Tướng đang ở ghế khác thì hai người đổi chỗ, tướng mới thì thay người cũ. */
 export function seat(m, name, side, i) {
@@ -109,7 +116,8 @@ export function restore(data, text) {
     m[side] = SEATS.map(i => take(list(raw[side])[i]) ? raw[side][i] : null);
     m.fixed[side] = Object.fromEntries(Object.entries(raw.fixed?.[side] ?? {}).filter(([l, n]) => lanesFor(m, side).includes(l) && m[side].includes(n)));
   }
-  m.bans = list(raw.bans).filter(take);
+  const foe = list(raw.foeBans);
+  for (const n of list(raw.bans).filter(take)) { const side = foe.includes(n) || bansOf(m, 'allies').length >= MAX_BANS ? 'enemies' : 'allies', next = ban(m, n, side); m.bans = next.bans; m.foeBans = next.foeBans; }
   m.plan = known(raw.plan) && !m.bans.includes(raw.plan) ? raw.plan : null;
   return m;
 }

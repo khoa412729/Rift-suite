@@ -21,7 +21,7 @@ test('lượt địch: đoán tướng địch hay lấy ở đường còn tr�
   const r = suggestTurn(data, d, 'enemies', 5);
   assert.ok(r.picks.every(p => p.lane !== 'mid' && !['Yasuo', 'Jinx', 'Master Yi', 'Ahri'].includes(p.name)));
   assert.ok(r.picks.every(p => (data.meta.lanes[p.lane][p.name]?.[1] ?? 0) > 1), JSON.stringify(r.picks.map(p => p.name)));
-  assert.ok(r.picks.some(p => /Khắc (Master Yi|Yasuo|Jinx)/.test(p.reasons.map(x => x.text).join())));
+  assert.ok(r.picks.some(p => /Khắc chế (Master Yi|Yasuo|Jinx)/.test(p.reasons.map(x => x.text).join())));
   const text = r.picks.flatMap(p => p.reasons.map(x => x.text)).join(' ');
   assert.doesNotMatch(text, /^Đội | Đội (chưa|đang|thiếu)|tướng tủ/i);
   assert.ok(r.picks.some(p => p.answer && !Object.values(d.enemies).includes(p.answer)));
@@ -119,6 +119,6 @@ test('so sức đầu, giữa, cuối trận', () => {
 
 test('đoán lượt địch: câu lý do nói từ phía mình, không gọi đội mình là "địch"', () => {
   for (let i = 0; i < 200; i++) {
-    for (const p of suggestTurn(data, randomDraft(i, {full: false}), 'enemies', 10).picks) for (const r of [...p.all, ...p.reasons]) assert.doesNotMatch(r.text, /địch|Địch|^Đội (?!mình)| của đội\./, r.text);
+    for (const p of suggestTurn(data, randomDraft(i, {full: false}), 'enemies', 10).picks) for (const r of [...p.all, ...p.reasons]) assert.doesNotMatch(r.text, /địch|Địch|^Đội (?!ta)| của đội\./, r.text);
   }
 });

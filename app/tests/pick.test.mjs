@@ -53,8 +53,8 @@ test('biết gợi ý theo lượt: chưa thấy đối thủ thì trừ điểm
   const s = (d, n) => scorePick(data, d, n, {metaWeight: 0}).score;
   assert.ok(s(blind, 'Kayle') < s(seen, 'Kayle'));
   assert.ok(s(blind, 'Shen') > s(blind, 'Kayle') + 1);
-  assert.match(turnNote(blind), /^Chưa thấy/);
-  assert.equal(turnNote(seen), 'Đã thấy Garen, gợi ý theo khắc chế.');
+  assert.match(turnNote(blind), /^Chưa biết/);
+  assert.equal(turnNote(seen), 'Đối thủ: Garen. Ưu tiên khắc chế.');
   assert.match(turnNote(draft({lane: 'support', enemies: {dragon: 'Jinx'}})), /Jinx/);
 });
 
@@ -79,7 +79,7 @@ test('tướng đi đường lạ: không có số liệu thì trả null, khôn
 test('cấm: 3 tướng có lý do; đã báo tướng thì ưu tiên kẻ khắc chế tướng đó', () => {
   const open = suggestBans(data, draft({lane: 'mid'}));
   assert.equal(open.length, 3);
-  for (const b of open) assert.ok(b.reasons.length && b.win > 50, b.name);
+  for (const b of open) assert.ok(b.reasons.length && (b.win > 50 || b.ban > 20), b.name);
   const own = suggestBans(data, draft({lane: 'jungle', me: 'Master Yi'}));
   assert.ok(own.filter(b => /Master Yi/.test(b.reasons.map(r => r.text).join(' '))).length >= 2, JSON.stringify(own));
 });
@@ -111,7 +111,7 @@ test('1.000 đội hình ngẫu nhiên: đủ 3 gợi ý, gợi ý nào cũng c�
 const words = s => s.reasons.map(r => r.text).join(' ');
 test('chọn sớm: nói đích danh tướng còn có thể ra khắc mình, đã cấm hay đã chọn thì thôi', () => {
   const d = draft({lane: 'baron', allies: {jungle: 'Lee Sin'}}), risk = x => scorePick(data, x, 'Nasus').reasons.find(r => r.kind === 'open');
-  assert.match(risk(d).text, /^Dễ bị .+ khắc\.$/);
+  assert.match(risk(d).text, /^Dễ bị .+ khắc chế\.$/);
   const [first] = risk(d).names;
   assert.ok(data.counters.some(c => c.by === first && c.vs === 'Nasus'));
   assert.ok(!risk({...d, bans: [first]}).names.includes(first));
@@ -162,10 +162,33 @@ test('cấm: không khuyên cấm tướng tủ của mình, ưu tiên kẻ kh�
   const open = suggestBans(data, draft({lane: 'jungle'})).map(b => b.name).filter(n => data.builds[n].jungle);
   assert.ok(open.length);
   assert.ok(!suggestBans(data, draft({lane: 'jungle', pool: Object.fromEntries(open.map(n => [n, 2]))})).some(b => open.includes(b.name)));
-  assert.match(suggestBans(data, draft({lane: 'jungle', pool: {'Master Yi': 2}})).map(words).join(' '), /Khắc Master Yi/);
+  assert.match(suggestBans(data, draft({lane: 'jungle', pool: {'Master Yi': 2}})).map(words).join(' '), /Khắc chế Master Yi/);
 });
 
 test('các cặp khắc chế và phối hợp của app cũ đều còn', () => {
   for (const [by, vs] of [['Teemo', 'Garen'], ['Lee Sin', 'Master Yi'], ['Milio', 'Leona'], ['Kassadin', 'Lux'], ['Darius', 'Shen'], ['Xin Zhao', 'Evelynn'], ['Lulu', 'Samira']]) assert.ok(data.counters.some(c => c.by === by && c.vs === vs), `${by} ${vs}`);
   for (const [a, b] of [['Draven', 'Nautilus'], ['Nilah', 'Milio'], ['Jhin', 'Nautilus']]) assert.ok(data.synergies.some(s => [s.a, s.b].sort().join() === [a, b].sort().join()), `${a} ${b}`);
+});
+
+test('cấm: tướng bị cấm nhiều nhất phải được nhắc tới, kể cả khi tỉ lệ thắng của nó chỉ quanh 50%', () => {
+  const most = Object.keys(data.champions).map(n => [n, Math.max(0, ...LANES.map(l => data.meta.lanes[l][n]?.[2] ?? 0))]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  for (const lane of LANES) {
+    const list = suggestBans(data, draft({lane}), 8), top = list.slice(0, 5).map(b => b.name);
+    assert.ok(top.includes(most[0][0]), `${lane}: ${top}`);
+    for (const [n] of most) assert.ok(list.some(b => b.name === n), `${lane}: thiếu ${n} trong ${list.map(b => b.name)}`);
+    for (const b of list) assert.equal(b.ban, Math.max(...LANES.map(l => data.meta.lanes[l][b.name]?.[2] ?? 0)));
+  }
+});
+
+test('cấm: lý do là câu trọn vẹn cho mọi tướng, kể cả tên có dấu chấm như Dr. Mundo', () => {
+  const left = Object.keys(data.champions), seen = new Set();
+  for (const bans = []; bans.length < left.length;) {
+    const list = suggestBans(data, draft({lane: 'mid', bans: [...bans]}));
+    if (!list.length) break;
+    for (const s of list) {
+      seen.add(s.name); bans.push(s.name);
+      assert.ok(wordCount(s.reasons[0].text) >= 3, `${s.name}: ${s.reasons[0].text}`);
+    }
+  }
+  assert.ok(seen.has('Dr. Mundo'));
 });

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES} from './load.mjs';
-import {newMatch, toDraft, seat, add, drop, ban, unban, setLaneOf, setUp, restore, search, isFull, isStale, isEmpty, restorePool, cyclePool, turnsOf, nextTurn, isDouble, mineOf, lanesNow} from '../src/draft.js';
+import {bansOf, newMatch, toDraft, seat, add, drop, ban, unban, setLaneOf, setUp, restore, search, isFull, isStale, isEmpty, restorePool, cyclePool, turnsOf, nextTurn, isDouble, mineOf, lanesNow} from '../src/draft.js';
 
 const free = lane => newMatch({turns: false, lane});
 const seen = m => { const d = toDraft(data, m); return [d.me, ...Object.values(d.allies), ...Object.values(d.enemies), ...d.bans].filter(Boolean); };
@@ -152,4 +152,18 @@ test('tướng chơi được: tủ, biết chơi, bỏ; đọc được cả da
   assert.deepEqual(restorePool(data, '["Vi","Skibidi","Vi",3]'), {Vi: 2});
   assert.deepEqual(restorePool(data, '{"Vi":1,"Ahri":5,"Ma":2}'), {Vi: 1});
   for (const bad of [null, '{', '{}', '5']) assert.deepEqual(restorePool(data, bad), {});
+});
+
+test('mỗi đội cấm tối đa năm tướng; ghi đúng đội, lưu rồi mở lại vẫn đúng', () => {
+  let m = newMatch();
+  for (const n of ['Zed', 'Yasuo', 'Yone', 'Vayne', 'Jinx', 'Ahri']) m = ban(m, n);
+  assert.deepEqual(bansOf(m, 'allies'), ['Zed', 'Yasuo', 'Yone', 'Vayne', 'Jinx']);
+  m = ban(m, 'Ahri', 'enemies');
+  assert.deepEqual([bansOf(m, 'enemies'), m.bans.length], [['Ahri'], 6]);
+  const again = restore(data, JSON.stringify(m));
+  assert.deepEqual([bansOf(again, 'allies'), bansOf(again, 'enemies')], [bansOf(m, 'allies'), ['Ahri']]);
+  assert.deepEqual(bansOf(unban(m, 'Ahri'), 'enemies'), []);
+  // Trận lưu từ bản trước chỉ có một danh sách, không ghi đội nào cấm: năm người đầu tính cho đội mình.
+  const {foeBans, ...old} = {...newMatch(), bans: ['Zed', 'Yasuo', 'Yone', 'Vayne', 'Jinx', 'Ahri']}, back = restore(data, JSON.stringify(old));
+  assert.deepEqual([bansOf(back, 'allies').length, bansOf(back, 'enemies')], [5, ['Ahri']]);
 });

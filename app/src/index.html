@@ -11,26 +11,36 @@
 <body>
 <nav class="tabs" id="tabs" aria-label="Các trang">
   <button type="button" data-page="draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M4 4v4l7 7M4 4h4l7 7M20 4l-5 5M20 4v4l-4 4M20 4h-4M6 14l-2 2 4 4 2-2M18 14l2 2-4 4-2-2"/></svg>Chọn tướng</button>
-  <button type="button" data-page="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 11H6zM9 9V7a3 3 0 0 1 6 0v2M9 13h6"/></svg>Lên đồ</button>
+  <button type="button" data-page="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 11H6zM9 9V7a3 3 0 0 1 6 0v2M9 13h6"/></svg>Trang bị</button>
   <button type="button" data-page="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg>Kế hoạch</button>
   <button type="button" data-page="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 5v4h-4M20 12a8 8 0 0 1-14 5l-2-2M4 19v-4h4"/></svg>Cập nhật</button>
 </nav>
 
+<div class="stages" id="stages" role="group" aria-label="Từng bước"></div>
 <main id="draft" class="page draft">
-  <section class="side us" aria-label="Đội mình"><h2 id="us-head"></h2><div class="tiles" id="us"></div></section>
+  <section class="side us" aria-label="Đội ta"><h2 id="us-head"></h2><div class="tiles" id="us"></div></section>
   <section class="side them" aria-label="Đội địch"><h2 id="them-head"></h2><div class="tiles" id="them"></div></section>
   <div class="mid">
     <div id="turn" class="turn" role="status"></div>
-    <div id="chosen" class="chosen" hidden></div>
-    <details id="setup" class="setup" open><summary id="setup-line"></summary><div id="setup-body"></div></details>
-    <div class="find" id="find">
-      <div class="into" id="into" role="group" aria-label="Thêm vào đâu"></div>
-      <input id="q" type="text" placeholder="Gõ tên tướng" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
-      <div class="found" id="found" role="group" aria-label="Tướng tìm thấy"></div>
-    </div>
-    <div id="bans" class="bans"></div>
-    <section id="advice"></section>
-    <section id="teams"></section>
+    <section id="setup"></section>
+    <section id="ban">
+      <div id="ban-side" class="chips strong" role="group" aria-label="Đội cấm"></div>
+      <div class="find" id="ban-find">
+        <input id="qb" type="text" placeholder="Nhập tướng bị cấm" aria-label="Nhập tướng bị cấm" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <div class="found" id="found-ban" role="group" aria-label="Tướng tìm thấy"></div>
+      </div>
+      <div id="ban-body"></div>
+    </section>
+    <section id="pick">
+      <div id="chosen" class="chosen" hidden></div>
+      <div class="find" id="find">
+        <div class="into" id="into" role="group" aria-label="Vị trí thêm vào"></div>
+        <input id="q" type="text" placeholder="Nhập tên tướng" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <div class="found" id="found" role="group" aria-label="Tướng tìm thấy"></div>
+      </div>
+      <div id="advice"></div>
+      <div id="teams"></div>
+    </section>
   </div>
 </main>
 <main id="build" class="page" hidden></main>

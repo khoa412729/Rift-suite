@@ -3,22 +3,22 @@ import {has, damageOf, isSquishyCarry, cap, join} from './base.js';
 
 /** Mỗi lối đánh cộng điểm theo đặc điểm tướng. `answer`: đặc điểm trị được lối đó. `rare`: ít tướng có đặc điểm này nên phải hãm bớt. */
 const STYLES = {
-  dive: {name: 'Lao vào tuyến sau', tags: {dive: 1.5, engage: 0.4, dashes: 0.3, burst: 0.3, poke: -0.5, peel: -0.3}, answer: ['peel', 'stopsDashes', 'stopsAttacks'], good: 'Cản được lối lao vào của địch.',
-    win: 'Cả nhóm cùng nhảy vào xạ thủ và pháp sư địch một lúc, giết xong rồi rút.', avoid: 'Đừng vào lẻ tẻ từng người, đừng đứng đánh lâu với tướng trâu.', goal: 'Vào từ cạnh hoặc sau lưng khi địch đang đánh Rồng.', beat: 'Đứng sát nhau, giữ khống chế cho người nhảy vào đầu tiên.'},
-  wombo: {name: 'Combo cả nhóm', tags: {aoe: 1, engage: 1, bigUlt: 0.8, front: 0.2, split: -0.6}, answer: ['stopsCC', 'poke', 'shield'], good: 'Giảm được combo cả nhóm của địch.',
-    win: 'Đợi đủ chiêu cuối, một người mở rồi tất cả ném chiêu vào cùng một chỗ.', avoid: 'Đừng đánh khi thiếu R của người mở, đừng tản ra nhiều đường.', goal: 'Tới Rồng trước, đánh ở lối hẹp để chiêu trúng nhiều người.', beat: 'Đứng tản ra, ép họ dùng chiêu cuối lẻ rồi mới đánh lớn.'},
-  poke: {name: 'Rỉa máu từ xa', tags: {poke: 1.6, engage: -0.3, dive: -0.5, front: -0.1}, answer: ['engage', 'dive'], good: 'Áp sát được đội rỉa của địch.',
-    win: 'Rỉa cho địch mất nửa máu trước Rồng hoặc trụ, rồi mới đánh thật.', avoid: 'Đừng để địch áp sát, đừng đánh trong hang hẹp.', goal: 'Tới sớm, giữ mắt quanh hang, rỉa ai bước vào.', beat: 'Đừng đứng nhìn nhau. Vòng cạnh hoặc mở thẳng ngay khi có người lệch.'},
+  dive: {name: 'Áp sát tuyến sau', tags: {dive: 1.5, engage: 0.4, dashes: 0.3, burst: 0.3, poke: -0.5, peel: -0.3}, answer: ['peel', 'stopsDashes', 'stopsAttacks'], good: 'Cản được lối áp sát của địch.',
+    win: 'Cả đội cùng áp sát xạ thủ và pháp sư địch, hạ gục rồi rút lui.', avoid: 'Tránh tiến vào riêng lẻ và giao tranh lâu với tướng đỡ đòn.', goal: 'Tiếp cận từ cánh hoặc phía sau khi địch đang lấy Rồng.', beat: 'Giữ đội hình gần nhau, dành khống chế cho kẻ áp sát đầu tiên.'},
+  wombo: {name: 'Phối hợp chiêu cuối', tags: {aoe: 1, engage: 1, bigUlt: 0.8, front: 0.2, split: -0.6}, answer: ['stopsCC', 'poke', 'shield'], good: 'Hạn chế phối hợp chiêu cuối của địch.',
+    win: 'Chờ đủ chiêu cuối, một tướng mở giao tranh rồi cả đội dồn chiêu vào cùng vị trí.', avoid: 'Tránh giao tranh khi tướng mở giao tranh chưa có R.', goal: 'Tới Rồng trước, giao tranh ở lối hẹp để chiêu trúng nhiều mục tiêu.', beat: 'Giữ giãn cách, buộc địch dùng chiêu cuối riêng lẻ rồi mới giao tranh lớn.'},
+  poke: {name: 'Cấu rỉa tầm xa', tags: {poke: 1.6, engage: -0.3, dive: -0.5, front: -0.1}, answer: ['engage', 'dive'], good: 'Áp sát được đội hình cấu rỉa của địch.',
+    win: 'Cấu rỉa địch xuống nửa máu trước Rồng hoặc trụ rồi mới giao tranh.', avoid: 'Không để địch áp sát, tránh giao tranh trong hang hẹp.', goal: 'Tới sớm, kiểm soát tầm nhìn quanh hang, cấu rỉa mọi mục tiêu tiến vào.', beat: 'Tránh giằng co tầm xa. Tiếp cận từ cánh hoặc mở giao tranh khi địch sai vị trí.'},
   pick: {name: 'Bắt lẻ', tags: {pick: 1.5, stealth: 0.5, burst: 0.4, roam: 0.5, front: -0.2}, answer: ['shield', 'stopsCC', 'front'], good: 'Khó bị địch bắt lẻ.',
-    win: 'Kiểm soát mắt, bắt một người đi lẻ rồi lấy mục tiêu lúc hơn người.', avoid: 'Đừng đánh 5 chọi 5 khi địch còn đủ máu và đủ chiêu.', goal: 'Dọn mắt quanh Rồng, nấp bụi chờ người đi dò.', beat: 'Đi theo cặp, không ai một mình vào chỗ không có mắt.'},
-  protect: {name: 'Bảo vệ chủ lực', tags: {peel: 1.2, shield: 0.6, dps: 0.4, late: 0.4, stopsAttacks: 0.3}, answer: ['antitank', 'pick', 'poke'], good: 'Phá được lối bảo vệ chủ lực của địch.',
-    win: 'Cả đội giữ cho người gây sát thương chính sống và bắn liên tục.', avoid: 'Đừng đuổi theo địch mà bỏ chủ lực lại một mình.', goal: 'Đứng thành khối ở cửa hang, để địch phải tự lao vào.', beat: 'Dụ hết chiêu bảo vệ rồi mới vào, hoặc đẩy lẻ để tách họ ra.'},
-  front: {name: 'Đánh chính diện', tags: {front: 1, dps: 0.7, cc: 0.2, poke: -0.2}, answer: ['antitank', 'dps'], good: 'Hạ được tuyến trước của địch.',
-    win: 'Tuyến trước đỡ đòn, tuyến sau đánh người gần nhất rồi đẩy dần lên.', avoid: 'Đừng để tuyến trước và tuyến sau cách xa nhau.', goal: 'Chiếm chỗ đứng trước cửa hang rồi ép địch ra xa.', beat: 'Thả diều tuyến trước, vòng cạnh tìm xạ thủ, đừng đâm thẳng.'},
-  split: {name: 'Đẩy lẻ', rare: 0.75, tags: {split: 1.6, roam: 0.3, dashes: 0.2, aoe: -0.3}, answer: ['engage', 'pick', 'roam'], good: 'Ép được đánh khi địch đẩy lẻ.',
-    win: 'Một người đẩy đường xa, bốn người giữ chân địch mà không đánh.', avoid: 'Đừng để địch mở giao tranh 5 chọi 4.', goal: 'Đẩy đường bên kia trước khi Rồng ra một phút.', beat: 'Mở đánh ngay lúc họ thiếu người, đừng cử hai người đi chặn.'},
-  tempo: {name: 'Ép sớm', tags: {early: 1.4, roam: 0.4, burst: 0.2, late: -0.6}, answer: ['peel', 'heal', 'front'], good: 'Trụ được lúc địch ép sớm.',
-    win: 'Thắng đường và rừng từ đầu, lấy Rồng và Sứ Giả rồi kết thúc nhanh.', avoid: 'Đừng để trận kéo dài, đừng đổi mạng vô ích khi đang hơn.', goal: 'Có mặt đủ người ở Rồng đầu và Sứ Giả đầu.', beat: 'Giữ máu, nhường mục tiêu đầu nếu thiếu người, chờ có đồ.'},
+    win: 'Kiểm soát tầm nhìn, bắt lẻ một mục tiêu rồi lấy Rồng hoặc trụ khi hơn quân số.', avoid: 'Tránh giao tranh 5 đấu 5 khi địch còn đủ máu và chiêu.', goal: 'Kiểm soát tầm nhìn quanh Rồng, phục kích trong bụi.', beat: 'Di chuyển theo cặp, không một mình vào khu vực thiếu tầm nhìn.'},
+  protect: {name: 'Bảo vệ chủ lực', tags: {peel: 1.2, shield: 0.6, dps: 0.4, late: 0.4, stopsAttacks: 0.3}, answer: ['antitank', 'pick', 'poke'], good: 'Phá được thế bảo vệ chủ lực của địch.',
+    win: 'Cả đội bảo vệ chủ lực để gây sát thương liên tục.', avoid: 'Tránh truy đuổi và để chủ lực lại một mình.', goal: 'Giữ đội hình ở cửa hang, buộc địch phải chủ động áp sát.', beat: 'Buộc địch dùng hết chiêu bảo vệ rồi áp sát, hoặc đẩy lẻ để chia cắt đội hình.'},
+  front: {name: 'Giao tranh chính diện', tags: {front: 1, dps: 0.7, cc: 0.2, poke: -0.2}, answer: ['antitank', 'dps'], good: 'Hạ được tuyến trước của địch.',
+    win: 'Tuyến trước đỡ đòn, tuyến sau tấn công mục tiêu gần nhất rồi tiến dần.', avoid: 'Không để tuyến trước và tuyến sau cách xa nhau.', goal: 'Chiếm vị trí trước cửa hang rồi đẩy lùi địch.', beat: 'Thả diều tuyến trước, tiếp cận xạ thủ từ cánh, tránh đối đầu trực diện.'},
+  split: {name: 'Đẩy lẻ', rare: 0.75, tags: {split: 1.6, roam: 0.3, dashes: 0.2, aoe: -0.3}, answer: ['engage', 'pick', 'roam'], good: 'Mở được giao tranh khi địch đẩy lẻ.',
+    win: 'Một tướng đẩy đường xa, bốn tướng giữ chân địch và tránh giao tranh.', avoid: 'Không để địch mở giao tranh 5 đấu 4.', goal: 'Đẩy đường đối diện một phút trước khi Rồng xuất hiện.', beat: 'Mở giao tranh ngay khi địch thiếu người, không cử hai tướng đi chặn.'},
+  tempo: {name: 'Áp đảo đầu trận', tags: {early: 1.4, roam: 0.4, burst: 0.2, late: -0.6}, answer: ['peel', 'heal', 'front'], good: 'Đứng vững trước áp lực đầu trận của địch.',
+    win: 'Giành lợi thế ở đường và rừng, lấy Rồng và Sứ Giả rồi kết thúc sớm.', avoid: 'Tránh kéo dài trận đấu và đổi mạng không cần thiết.', goal: 'Có đủ người tại Rồng đầu và Sứ Giả đầu.', beat: 'Giữ máu, nhường mục tiêu đầu khi thiếu người, chờ đủ trang bị.'},
 };
 const PLAIN = ['front', 'dps'];
 
@@ -56,7 +56,7 @@ export function styleReasons(data, name, mates, enemies) {
   const out = [], ours = bestStyle(data, mates, 2), theirs = bestStyle(data, enemies), s = scaleOf(data);
   if (ours && ours.by > 0.9) {
     const fit = (worth(data, name, ours.id) - s[ours.id].mean) / s[ours.id].sd;
-    if (fit > 0.8) out.push({score: cap(0.35 * ours.by * cap(fit, 1.6), 1.2), text: `Hợp lối ${ours.name.toLowerCase()} của đội.`, kind: 'style'});
+    if (fit > 0.8) out.push({score: cap(0.35 * ours.by * cap(fit, 1.6), 1.2), text: `Phù hợp lối ${ours.name.toLowerCase()} của đội.`, kind: 'style'});
   }
   if (theirs && theirs.by > 0.9 && !PLAIN.includes(theirs.id)) {
     const hits = theirs.answer.filter(t => has(data, name, t)).length;
@@ -85,14 +85,14 @@ export function rolesOf(data, names, lanes = {}) {
 export function gapsOf(data, names) {
   if (names.length < 3) return [];
   const none = t => !names.some(n => has(data, n, t)), many = t => names.filter(n => has(data, n, t)), {ad, ap} = damageOf(data, names), out = [];
-  if (none('front')) out.push({id: 'front', text: 'Không ai đỡ đòn: đánh nhanh rồi rút, đừng đứng đánh lâu.'});
-  if (none('engage')) out.push({id: 'engage', text: 'Thiếu người mở giao tranh: tới trước, để địch phải vào.'});
-  if (many('cc').length < 2) out.push({id: 'cc', text: 'Ít khống chế: khó giữ người, chỉ đuổi khi hơn quân.'});
-  if (ad + ap > 1.8 && ap < 0.6) out.push({id: 'ap', text: 'Gần như toàn sát thương vật lý, địch chỉ cần lên giáp.'});
-  if (ad + ap > 1.8 && ad < 0.6) out.push({id: 'ad', text: 'Gần như toàn sát thương phép, địch chỉ cần lên kháng phép.'});
-  if (none('dps')) out.push({id: 'dps', text: 'Thiếu sát thương bền: khó hạ tướng trâu và Baron.'});
+  if (none('front')) out.push({id: 'front', text: 'Không có tướng đỡ đòn: giao tranh nhanh rồi rút, tránh kéo dài.'});
+  if (none('engage')) out.push({id: 'engage', text: 'Thiếu tướng mở giao tranh: chiếm vị trí trước, buộc địch chủ động.'});
+  if (many('cc').length < 2) out.push({id: 'cc', text: 'Ít khống chế: khó giữ chân mục tiêu, chỉ truy đuổi khi hơn quân số.'});
+  if (ad + ap > 1.8 && ap < 0.6) out.push({id: 'ap', text: 'Gần như chỉ có sát thương vật lý, địch dễ lên giáp.'});
+  if (ad + ap > 1.8 && ad < 0.6) out.push({id: 'ad', text: 'Gần như chỉ có sát thương phép, địch dễ lên kháng phép.'});
+  if (none('dps')) out.push({id: 'dps', text: 'Thiếu sát thương liên tục: khó hạ tướng đỡ đòn và Baron.'});
   const soft = names.filter(n => has(data, n, 'immobile') && isSquishyCarry(data, n));
-  if (none('peel') && soft.length) out.push({id: 'peel', text: `Không ai bảo vệ ${join(soft.slice(0, 2))}: đứng xa hơn bình thường.`});
+  if (none('peel') && soft.length) out.push({id: 'peel', text: `Không có tướng bảo vệ ${join(soft.slice(0, 2))}: giữ khoảng cách xa hơn.`});
   return out;
 }
 

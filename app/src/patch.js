@@ -124,7 +124,7 @@ export function readRates(data, text, today = null) {
       if (String(r.dtstatdate) > date) date = String(r.dtstatdate);
     }
     if (!LANES.some(l => Object.keys(lanes[l]).length)) return null;
-    return {meta: {date: date.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3'), source: 'máy chủ Trung Quốc, số của Tencent', tier: 'Cao Thủ trở lên', lanes}, unknown: [...unknown]};
+    return {meta: {date: date.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3'), source: 'máy chủ Trung Quốc, số liệu của Tencent', tier: 'Cao Thủ trở lên', lanes}, unknown: [...unknown]};
   }
   const names = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
   let good = 0;
@@ -137,7 +137,7 @@ export function readRates(data, text, today = null) {
   }
   if (!good) return null;
   const merged = Object.fromEntries(LANES.map(l => [l, {...data.meta.lanes[l], ...lanes[l]}]));
-  return {meta: {date: today ?? data.meta.date, source: 'bảng bạn tự nhập', tier: data.meta.tier, lanes: merged}, unknown: [...unknown]};
+  return {meta: {date: today ?? data.meta.date, source: 'bảng số liệu tự nhập', tier: data.meta.tier, lanes: merged}, unknown: [...unknown]};
 }
 
 /** Người dùng chỉ có một ô để dán; app tự nhận ra đó là patch notes hay bảng tỉ lệ thắng. */
@@ -156,9 +156,9 @@ export const noUpdates = () => ({v: 1, patches: [], champions: {}, items: {}, go
 
 function newcomer(data, name, {like, lanes}) {
   const from = data.champions[like], is = t => has(data, like, t);
-  const fight = is('engage') || is('front') ? 'Vào khi đội đứng gần, giữ chân {t} cho cả đội dồn.' : is('peel') ? 'Đứng cạnh {c}, để dành chiêu cho lúc địch lao vào.' : is('dive') ? 'Đợi địch dùng hết khống chế rồi mới vào {t}.' : 'Đứng sau người đỡ đòn, đánh người gần nhất trước rồi mới tới {t}.';
-  return {...from, alias: [], role: `Tướng mới, tính giống ${like}`, early: 'Tướng mới nên chưa có mẹo riêng. Đổi máu ngắn tới khi quen chiêu.', fight,
-    threat: `${name} là tướng mới. Xem trước chiêu khống chế và chiêu lướt, đừng đổi máu khi chưa rõ.`, lanes};
+  const fight = is('engage') || is('front') ? 'Áp sát khi đồng đội ở gần, giữ chân {t} để cả đội dồn sát thương.' : is('peel') ? 'Đứng cạnh {c}, giữ chiêu cho lúc địch áp sát.' : is('dive') ? 'Chờ địch dùng hết khống chế rồi mới áp sát {t}.' : 'Đứng sau tướng đỡ đòn, tấn công mục tiêu gần nhất trước rồi mới tới {t}.';
+  return {...from, alias: [], role: `Tướng mới, tạm tính theo ${like}`, early: 'Chưa có hướng dẫn riêng cho tướng mới. Trao đổi ngắn tới khi quen bộ chiêu.', fight,
+    threat: `${name} là tướng mới. Tìm hiểu khống chế và chiêu cơ động trước khi trao đổi.`, lanes};
 }
 
 /** Món thay cho món vừa bị bỏ: món hay đi với kiểu lên đồ đó nhất mà chưa có trong bộ và không trùng nhóm. */
