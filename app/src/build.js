@@ -1,5 +1,5 @@
 // Lên đồ, ngọc, phép cho trận này: lấy bộ gốc rồi đổi tối đa ba món theo đội địch, món nào đổi cũng ghi vì sao.
-import {damageOf, damageShare, lanesOf, join} from './base.js';
+import {damageOf, damageShare, lanesOf, facing, join} from './base.js';
 
 const MAX_CHANGES = 3;
 const LANE_VN = {baron: 'Baron', jungle: 'rừng', mid: 'giữa', dragon: 'Rồng', support: 'hỗ trợ'};
@@ -81,11 +81,21 @@ function swapsFor(data, type, items, enemies) {
   return out.slice(0, 4);
 }
 
+/** Hai ngọc cùng hàng: Ngọn Gió Thứ Hai hồi máu khi bị cấu rỉa, Giáp Cốt giảm sát thương khi bị dồn chiêu. Chỉ xét đối thủ cùng đường. */
+function guardFor(data, draft, runes) {
+  if (draft.lane === 'jungle') return null;
+  const across = Object.entries(draft.enemies).filter(([l]) => facing(l, draft.lane)).map(([, n]) => n), by = (...tags) => across.filter(n => tags.some(t => data.champions[n].tags.includes(t)));
+  const poke = by('poke'), rush = by('burst', 'dive', 'engage', 'pick'), burst = by('burst');
+  if (runes.includes('Bone Plating') && poke.length && !rush.length) return {out: 'Bone Plating', rune: 'Second Wind', why: `${join(poke)} cấu rỉa nhiều`};
+  if (runes.includes('Second Wind') && burst.length && !poke.length) return {out: 'Second Wind', rune: 'Bone Plating', why: `${join(burst)} dồn sát thương nhanh`};
+  return null;
+}
+
 /** `mode`: 'match' đổi theo trận, 'base' là bộ gốc, 'alt' là kiểu lên đồ khác của tướng này. */
 export function makeBuild(data, draft, mode = 'match') {
   if (mode !== 'match') {
     const {base, why} = pickBase(data, draft), b = mode === 'alt' && base.alt ? {...base, ...base.alt} : base;
-    return finish(data, draft, {type: b.type, items: b.items.map(name => ({name, note: null})), boots: {name: b.boots, note: null}, runes: b.runes, spells: b.spells, base, why: why ?? (b === base ? base.note ?? null : b.why ?? null), swap: null, changes: 0});
+    return finish(data, draft, {type: b.type, items: b.items.map(name => ({name, note: null})), boots: {name: b.boots, note: null}, runes: b.runes, spells: b.spells, notes: {}, base, why: why ?? (b === base ? base.note ?? null : b.why ?? null), swap: null, changes: 0});
   }
   const enemies = Object.values(draft.enemies), foe = readTeam(data, enemies);
   const {base, why: borrowed} = pickBase(data, draft);
@@ -177,7 +187,7 @@ export function makeBuild(data, draft, mode = 'match') {
   } else if (MARKSMAN.includes(t)) {
     if (healers) put('Mortal Reminder', HEAL);
     if (foe.tanky) early(items.find(i => group(i.name) === 'armorPen')?.name, TANKY);
-    if (locks && (melee || tags.includes('immobile'))) put('Mercurial Scimitar', CC, ['Guardian Angel', 'Terminus', 'Bloodthirster']);
+    if (locks && draft.lane !== 'dragon' && (melee || tags.includes('immobile'))) put('Mercurial Scimitar', CC, ['Guardian Angel', 'Terminus', 'Bloodthirster']);
     else if (foe.heavy === 'ap') t === 'onh' ? put("Wit's End", AP) : put('Maw of Malmortius', AP, ['Guardian Angel', "Death's Dance"]);
     else if (foe.heavy === 'ad' && t === 'onh') put("Death's Dance", AD, ["Wit's End"]);
   }
@@ -192,15 +202,18 @@ export function makeBuild(data, draft, mode = 'match') {
     if (out && !items.some(i => i.name === cut)) swap = `${foe.bigHeal[0]} hồi máu nhiều: ${vn(cut)} thay ${vn(out)}.`;
   }
 
-  // Tướng bảo vệ xạ thủ trước nhiều người lao vào thì Kiệt Sức có ích hơn Thiêu Đốt.
-  const spells = [...b.spells];
-  if (draft.lane === 'support' && spells[1] === 'Ignite' && foe.dive.length > 1 && TANK.includes(t)) spells[1] = 'Exhaust';
+  const spells = [...b.spells], runes = [...b.runes], notes = {};
+  // Tướng bảo vệ xạ thủ trước nhiều người lao vào thì Kiệt Sức có ích hơn Thiêu Đốt; xạ thủ dễ bị giữ chân thì Thanh Tẩy có ích hơn Lá Chắn.
+  if (draft.lane === 'support' && spells[1] === 'Ignite' && foe.dive.length > 1 && TANK.includes(t)) { spells[1] = 'Exhaust'; notes.Exhaust = `${join(foe.dive.slice(0, 2))} chuyên áp sát`; }
+  if (draft.lane === 'dragon' && spells[1] === 'Barrier' && locks && (melee || tags.includes('immobile'))) { spells[1] = 'Cleanse'; notes.Cleanse = `${join(foe.locks.slice(0, 3))} có khống chế mạnh`; }
+  const guard = guardFor(data, draft, runes);
+  if (guard) { runes[runes.indexOf(guard.out)] = guard.rune; notes[guard.rune] = guard.why; }
 
-  return finish(data, draft, {type: t, items, boots, runes: b.runes, spells, base: {...base, skill: b.skill}, why: borrowed ?? (useAlt ? b.why : base.note ?? null), swap, changes, useAlt});
+  return finish(data, draft, {type: t, items, boots, runes, spells, notes, base: {...base, skill: b.skill}, why: borrowed ?? (useAlt ? b.why : base.note ?? null), swap, changes, useAlt});
 }
 
-function finish(data, draft, {type, items, boots, runes, spells, base, why, swap, changes, useAlt = false}) {
+function finish(data, draft, {type, items, boots, runes, spells, notes, base, why, swap, changes, useAlt = false}) {
   const order = items.slice(), {skill} = base;
   order.splice(1, 0, boots);
-  return {type, start: startItem(type, draft.lane), items: order, runes, spells, skill: skill.join(''), levels: [...(base.open ?? skill.join('')), skill[0], 'R'], why, swap, swaps: swapsFor(data, type, order, Object.values(draft.enemies)), changes, hasAlt: Boolean(base.alt), useAlt, own: Boolean(base.own)};
+  return {type, start: startItem(type, draft.lane), items: order, runes, spells, notes, skill: skill.join(''), levels: [...(base.open ?? skill.join('')), skill[0], 'R'], why, swap, swaps: swapsFor(data, type, order, Object.values(draft.enemies)), changes, hasAlt: Boolean(base.alt), useAlt, own: Boolean(base.own)};
 }

@@ -42,10 +42,10 @@ export function card(art, data, s, {kind, first, open}) {
     <div class="acts">${button(act, verb, 'go')}${button(`data-more="${kind}:${esc(s.name)}" aria-expanded="${Boolean(open)}"`, open ? 'Thu gọn' : 'Chi tiết', 'quiet')}</div>${more}</article>`;
 }
 
-/** Một dòng trong danh sách nên cấm. `can`: đội mình còn lượt cấm. */
-export const banRow = (art, s, can) => `<li>${art.face(s.name)}<div><p><b>${esc(s.name)}</b> <small>${LANE[s.lane]}, tỉ lệ cấm ${Math.round(s.ban)}%</small></p><p>${esc(s.reasons[0].text)}</p></div>${can ? button(`data-ban="${esc(s.name)}" data-for="allies" aria-label="Cấm ${esc(s.name)}"`, 'Cấm', 'quiet') : ''}</li>`;
+/** Một dòng trong danh sách nên cấm. `side`: đội đang ghi lượt cấm, null nếu đội đó đã cấm đủ. */
+export const banRow = (art, s, side) => `<li>${art.face(s.name)}<div><p><b>${esc(s.name)}</b> <small>${LANE[s.lane]}, tỉ lệ cấm ${Math.round(s.ban)}%</small></p><p>${esc(s.reasons[0].text)}</p></div>${side ? button(`data-ban="${esc(s.name)}" data-for="${side}" aria-label="Cấm ${esc(s.name)}"`, 'Cấm', 'quiet') : ''}</li>`;
 /** Những tướng một đội đã cấm. Chạm vào mặt tướng là bỏ. */
-export const banned = (art, names) => names.length ? `<div class="bans">${names.map(n => button(`data-unban="${esc(n)}" aria-label="Bỏ cấm ${esc(n)}"`, art.face(n))).join('')}</div>` : '';
+export const banned = (art, names, max) => `<div class="bans">${names.map(n => button(`data-unban="${esc(n)}" aria-label="Bỏ cấm ${esc(n)}"`, art.face(n))).join('')}${'<i class="slot"></i>'.repeat(max - names.length)}</div>`;
 
 const POWER = ['Đầu', 'Giữa', 'Cuối'];
 const powerBars = (us, them) => `<div class="power">${POWER.map((t, i) => `<div><span>${t} trận</span><p class="bar us"><i style="width:${us[i] / 3 * 100}%"></i></p><p class="bar them"><i style="width:${them[i] / 3 * 100}%"></i></p></div>`).join('')}</div>`;
@@ -65,10 +65,11 @@ export function teams(us, them, open = false) {
 export function setupBody(data, {match: m, opt, open, pool}) {
   const mine = Object.keys(pool), sorted = l => l.filter(n => !mine.includes(n)).sort((a, b) => a.localeCompare(b)), here = sorted(Object.keys(data.meta.lanes[m.lane])), rest = sorted(Object.keys(data.champions)).filter(n => !here.includes(n));
   const group = (label, l) => l.length ? `<optgroup label="${label}">${l.map(n => `<option value="${esc(n)}"${n === m.plan ? ' selected' : ''}>${esc(n)}</option>`).join('')}</optgroup>` : '';
-  return `<h4>Vị trí của bạn</h4>${chips('lane', LANES.map(l => [l, LANE[l]]), m.lane)}
-    <h4>Chế độ nhập</h4>${chips('turns', [[true, 'Theo lượt'], [false, 'Tự do']], m.turns)}
-    ${m.turns ? `<h4>Lượt của đội ta</h4>${chips('first', [[true, 'Chọn trước'], [false, 'Chọn sau']], m.first)}<h4>Thứ tự chọn của bạn</h4>${chips('slot', [0, 1, 2, 3, 4].map(i => [i, i + 1]), m.slot)}` : ''}
-    <h4><label for="plan-pick">Tướng dự định</label></h4><select id="plan-pick"><option value="">Chưa quyết định</option>${group('Tướng của bạn', mine)}${group(`Phổ biến ở vị trí ${LANE[m.lane]}`, here)}${group('Tướng khác', rest)}</select>
+  const field = (title, body) => `<div class="field"><h4>${title}</h4>${body}</div>`;
+  return `${field('Vị trí của bạn', chips('lane', LANES.map(l => [l, LANE[l]]), m.lane))}
+    ${field('Chế độ nhập', chips('turns', [[true, 'Theo lượt'], [false, 'Tự do']], m.turns))}
+    ${m.turns ? field('Lượt của đội ta', chips('first', [[true, 'Chọn trước'], [false, 'Chọn sau']], m.first)) + field('Thứ tự chọn của bạn', chips('slot', [0, 1, 2, 3, 4].map(i => [i, i + 1]), m.slot)) : ''}
+    ${field('<label for="plan-pick">Tướng dự định</label>', `<select id="plan-pick"><option value="">Chưa quyết định</option>${group('Tướng của bạn', mine)}${group(`Phổ biến ở vị trí ${LANE[m.lane]}`, here)}${group('Tướng khác', rest)}</select>`)}
     <details data-key="more"${open ? ' open' : ''}><summary>Gợi ý nâng cao</summary><h4>Mức ưu tiên tỉ lệ thắng</h4>${chips('meta', [[0.4, 'Thấp'], [1, 'Vừa'], [1.6, 'Cao']], opt.meta)}
     <h4>Phạm vi gợi ý</h4>${chips('only', [[false, 'Mọi tướng'], [true, 'Chỉ tướng của bạn']], opt.only)}</details>
     ${button('data-stage="ban"', 'Tiếp tục: cấm tướng', 'go next')}`;
@@ -85,8 +86,23 @@ export function hero(art, name, role, extra) {
 }
 
 /** Trang nào cũng chia thành từng bước theo trình tự của app cũ, mỗi bước gọn một màn. */
-export const STEPS = {build: [['items', 'Trang bị'], ['runes', 'Ngọc, chiêu'], ['swaps', 'Tình huống']], plan: [['win', 'Tổng quan'], ['phases', 'Giai đoạn'], ['cases', 'Thế trận'], ['foes', 'Đối thủ'], ['lanes', 'Đường']]};
+export const STEPS = {build: [['items', 'Trang bị'], ['runes', 'Ngọc, chiêu'], ['swaps', 'Tình huống']], plan: [['brief', 'Trước trận'], ['phases', 'Giai đoạn'], ['foes', 'Đối thủ'], ['teams', 'Hai đội'], ['cases', 'Thế trận']]};
 export const stageBar = (steps, now) => steps.map(([k, text, count]) => `<button type="button" data-stage="${k}"${k === now ? ' aria-current="step"' : ''}>${text}${count ? ` <small>${count}</small>` : ''}</button>`).join('');
+
+/** Phép và ngọc cần đặt trước khi vào trận. Thứ nào đổi so với mặc định thì ghi vì ai. */
+export function kit(art, data, b) {
+  const one = (n, text, key) => `<li${key ? ' class="key"' : ''}>${art.icon(n)}<span>${esc(text)}</span></li>`;
+  return `<ul class="kit">${b.spells.map(s => one(s, data.spells[s])).join('')}${b.runes.map((r, i) => one(r, data.runes[r].vn, !i)).join('')}</ul>`;
+}
+/** Bản rút gọn chỉ có hình, chạm vào để xem tên. */
+const kitStrip = (art, data, b) => `<button type="button" class="strip" data-page="build" data-step="runes" aria-label="${esc(`Phép và ngọc: ${[...b.spells.map(s => data.spells[s]), ...b.runes.map(r => data.runes[r].vn)].join(', ')}`)}">${[...b.spells, ...b.runes].map(n => art.icon(n)).join('')}</button>`;
+/** Chọn tướng không đi vị trí đã thiết lập thì phần lớn là quên đổi vị trí, nên nhắc và cho đổi bằng một chạm. */
+export function wrongLane(data, name, lane) {
+  if (data.builds[name]?.[lane]) return '';
+  const to = lanesOf(data, name)[0];
+  return `<p class="pairs avoid"><span><b>${esc(name)} hiếm khi đi vị trí ${LANE[lane]}.</b> Kiểm tra lại vị trí của bạn.</span>${button(`data-set="lane" data-v="${to}"`, `Đổi sang ${LANE[to]}`, 'quiet')}</p>`;
+}
+export const kitNotes = (data, b) => Object.entries(b.notes).map(([n, why]) => `<p class="note-kit">Dùng <b>${esc(data.spells[n] ?? data.runes[n].vn)}</b> vì ${esc(why)}.</p>`).join('');
 
 export function buildPage(art, data, {name, lane, note, build: b, mode, change, editing, step}) {
   const it = n => data.items[n]?.vn ?? n, cell = (n, note_, k) => `<li>${art.icon(n)}<b>${k}</b><span>${esc(it(n))}</span>${note_ ? `<small>${esc(note_)}</small>` : ''}${changed(change(n))}</li>`;
@@ -97,10 +113,9 @@ export function buildPage(art, data, {name, lane, note, build: b, mode, change, 
   ${b.why ? `<p class="lead">${esc(b.why)}</p>` : ''}${b.own ? '<p class="lead">Bộ trang bị do bạn tùy chỉnh.</p>' : ''}
   <h2>Thứ tự mua</h2><p class="start">${art.icon(b.start)}<span>Khởi đầu: <b>${esc(it(b.start))}</b></span></p>
   <ol class="items">${b.items.map((i, k) => cell(i.name, i.note, k + 1)).join('')}</ol>`,
-    runes: () => `<div class="pair"><div><h2>Ngọc</h2><ul class="runes">${b.runes.map((r, i) => `<li${i ? '' : ' class="key"'}>${art.icon(r)}<span>${esc(data.runes[r].vn)}</span></li>`).join('')}</ul></div>
-  <div><h2>Phép bổ trợ</h2><ul class="runes spells">${b.spells.map(s => `<li class="key">${art.icon(s)}<span>${esc(data.spells[s])}</span></li>`).join('')}</ul>
-  <h2>Nâng chiêu</h2><ol class="levels">${b.levels.map((l, i) => `<li class="${l}"><small>Cấp ${i + 1}</small>${l}</li>`).join('')}</ol><p>Sau đó ưu tiên ${b.skill[0]}, tiếp theo ${b.skill[1]}. Luôn nâng R khi có thể.</p></div></div>`,
-    swaps: () => `<h2>Trang bị tình huống</h2>${b.swaps.length ? `<ul class="swaps">${b.swaps.map(s => `<li>${art.icon(s.out)}<span class="to" aria-label="đổi thành">→</span>${art.icon(s.item)}<p><b>${esc(s.when)}</b> Mua ${esc(it(s.item))} thay ${esc(it(s.out))}.</p></li>`).join('')}</ul>` : '<p>Chưa cần thay đổi trang bị với đội hình địch hiện tại.</p>'}
+    runes: () => `<div class="pair"><div><h2>Phép và ngọc</h2>${kit(art, data, b)}${kitNotes(data, b)}</div>
+  <div><h2>Nâng chiêu</h2><ol class="levels">${b.levels.map((l, i) => `<li class="${l}"><small>Cấp ${i + 1}</small>${l}</li>`).join('')}</ol><p>Sau đó ưu tiên ${b.skill[0]}, tiếp theo ${b.skill[1]}. Luôn nâng R khi có thể.</p></div></div>`,
+    swaps: () => `${b.swaps.length ? `<ul class="swaps">${b.swaps.map(s => `<li>${art.icon(s.out)}<span class="to" aria-label="đổi thành">→</span>${art.icon(s.item)}<p><b>${esc(s.when)}</b> Mua ${esc(it(s.item))} thay ${esc(it(s.out))}.</p></li>`).join('')}</ul>` : '<p>Chưa cần thay đổi trang bị với đội hình địch hiện tại.</p>'}
   <details class="setup" data-key="edit"${editing ? ' open' : ''}><summary>Tùy chỉnh trang bị</summary><p>Thay đổi được lưu trên thiết bị này.</p><div class="edit">${plain.map((n, i) => list(n, i, x => !x.boots)).join('')}${list(shoes, 5, x => x.boots)}</div><p class="row">${button('data-do="save-build"', 'Lưu', 'go')}${b.own ? button('data-do="reset-build"', 'Khôi phục mặc định', 'quiet') : ''}</p></details>`,
   };
   return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, `${note ? `<p class="note">${esc(note)}</p>` : ''}${lanesOf(data, name).length > 1 ? `<div class="chips">${lanesOf(data, name).map(l => button(`data-look="${esc(name)}" data-lane="${l}" aria-pressed="${l === lane}"`, LANE[l])).join('')}</div>` : ''}`)}
@@ -108,19 +123,20 @@ export function buildPage(art, data, {name, lane, note, build: b, mode, change, 
 }
 
 const EDGE = {1: ['good', 'Lợi thế'], 0: ['', 'Cân bằng'], [-1]: ['bad', 'Bất lợi']};
-export function planPage(art, data, {name, lane, note, plan: p, red, step}) {
+export function planPage(art, data, {name, lane, note, plan: p, brief, build: b, red, step}) {
   const role = [['Sát thương chính', p.roles.carry], ['Mở giao tranh', p.roles.engage], ['Bảo vệ', p.roles.peel]].filter(r => r[1]);
-  const when = rows => `<dl class="when">${rows.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  const when = rows => `<dl class="when">${rows.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, edge = e => `<em class="${EDGE[e][0]}">${EDGE[e][1]}</em>`;
   const blank = '<h2>Chưa có thông tin đội địch</h2><p>Nhập tướng địch tại trang Chọn tướng để xem mối đe dọa và tương quan từng đường.</p>';
   const part = {
-    win: () => `<section class="brief"><h2>${esc(p.win)}</h2><p>${esc(p.job)}</p><p class="no">${esc(p.dont)}</p>${button('data-do="copy"', 'Sao chép kế hoạch', 'quiet')}</section>
-  ${role.length > 1 ? `<ul class="roles">${role.map(([t, n]) => `<li${n === name ? ' class="me"' : ''}>${art.face(n)}<span><small>${t}</small>${esc(n)}</span></li>`).join('')}</ul>` : ''}
-  ${p.power ? `<h2>Sức mạnh theo thời điểm</h2>${powerBars(p.power.us, p.power.them)}${p.power.text ? `<p class="lead">${esc(p.power.text)}</p>` : ''}` : ''}`,
-    phases: () => `<h2>Kế hoạch theo giai đoạn</h2>${p.path ? `<div class="chips"><span>Bùa Đỏ của đội ta ở phía</span>${[['baron', 'Baron'], ['dragon', 'Rồng']].map(([v, t]) => button(`data-red="${v}" aria-pressed="${red === v}"`, t)).join('')}</div>` : ''}
+    brief: () => `<div class="ready">${kitStrip(art, data, b)}${kitNotes(data, b)}<p>Khởi đầu <b>${esc(data.items[b.start]?.vn ?? b.start)}</b>. Nâng ${b.levels.slice(0, 3).join(', ')}, ưu tiên ${b.skill[0]}.</p></div>
+  <div class="brief">${brief.map(x => `<section><h2>${x.title}${x.who.length ? `<span class="faces">${x.who.map(art.face).join('')}</span><span class="names">${x.who.map(esc).join(', ')}</span>` : ''}${x.edge === null || x.edge === undefined ? '' : edge(x.edge)}</h2>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</section>`).join('')}</div>${button('data-do="copy"', 'Sao chép kế hoạch', 'quiet copy')}`,
+    phases: () => `${p.path ? `<div class="chips"><span>Bùa Đỏ của đội ta ở phía</span>${[['baron', 'Baron'], ['dragon', 'Rồng']].map(([v, t]) => button(`data-red="${v}" aria-pressed="${red === v}"`, t)).join('')}</div>` : ''}
   <ol class="phases">${p.phases.map(x => `<li><h3>${x.title}</h3>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</li>`).join('')}</ol>`,
     cases: () => `<div class="cols"><div><h2>Tranh Rồng và Baron</h2>${when(p.objectives.map(o => [o.when, o.text]))}</div><div><h2>Theo thế trận</h2>${when([['Bất lợi', p.states.behind], ['Cân bằng', p.states.even], ['Lợi thế', p.states.ahead]])}</div></div>`,
-    foes: () => p.threats.length ? `<h2>Mối đe dọa</h2><ul class="threats">${p.threats.map((t, i) => `<li${t.high || !i ? ' class="high"' : ''}>${art.face(t.name)}<p>${esc(t.text)}</p></li>`).join('')}</ul>` : blank,
-    lanes: () => p.lanes.length ? `<h2>Tương quan từng đường</h2><ul class="edges">${p.lanes.map(l => `<li><b>${LANE[l.lane]}</b><span class="faces">${l.us.map(art.face).join('')}</span><em class="${EDGE[l.edge][0]}">${EDGE[l.edge][1]}</em><span class="faces">${l.them.map(art.face).join('')}</span><p>${esc(l.why)}</p></li>`).join('')}</ul>` : blank,
+    foes: () => p.threats.length ? `<ul class="threats">${p.threats.map((t, i) => `<li${t.high || !i ? ' class="high"' : ''}>${art.face(t.name)}<p>${esc(t.text)}</p></li>`).join('')}</ul>` : blank,
+    teams: () => `<p class="lead">${esc(p.job)}</p>${role.length > 1 ? `<ul class="roles">${role.map(([t, n]) => `<li${n === name ? ' class="me"' : ''}>${art.face(n)}<span><small>${t}</small>${esc(n)}</span></li>`).join('')}</ul>` : ''}
+  ${p.power ? `<h2>Sức mạnh theo thời điểm</h2>${powerBars(p.power.us, p.power.them)}` : ''}
+  ${p.lanes.length ? `<h2>Tương quan từng đường</h2><ul class="edges">${p.lanes.map(l => `<li><b>${LANE[l.lane]}</b><span class="faces">${l.us.map(art.face).join('')}</span>${edge(l.edge)}<span class="faces">${l.them.map(art.face).join('')}</span>${l.why ? `<p>${esc(l.why)}</p>` : ''}</li>`).join('')}</ul>` : blank}`,
   };
   return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, note ? `<p class="note">${esc(note)}</p>` : '')}${part[step]()}`;
 }

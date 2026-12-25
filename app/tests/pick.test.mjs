@@ -192,3 +192,13 @@ test('cấm: lý do là câu trọn vẹn cho mọi tướng, kể cả tên có
   }
   assert.ok(seen.has('Dr. Mundo'));
 });
+
+test('lý do không nhắc lại con số thắng đã hiện sẵn, và không gọi tỉ lệ thấp là cao', () => {
+  for (let i = 0; i < 200; i++) {
+    const d = {...randomDraft(i), me: null};
+    for (const s of suggestPicks(data, d, 10).picks) {
+      assert.ok(!s.reasons.some(r => /Tỉ lệ thắng cao/.test(r.text)), `${s.name}: ${s.reasons.map(r => r.text)}`);
+      for (const r of s.all) if (/Tỉ lệ thắng (cao|thấp)/.test(r.text)) assert.equal(/cao/.test(r.text), r.score > 0, `${s.name} ${s.win}`);
+    }
+  }
+});

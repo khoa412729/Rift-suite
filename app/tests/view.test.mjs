@@ -6,7 +6,7 @@ import {STEPS, sprites, card, banRow, setupBody, teams, buildPage, planPage, dat
 import {suggestPicks, suggestTurn, suggestBans} from '../src/pick.js';
 import {readComp} from '../src/team.js';
 import {makeBuild} from '../src/build.js';
-import {makePlan} from '../src/play.js';
+import {makePlan, makeBrief} from '../src/play.js';
 import {itemChange, freshPatches, noUpdates, applyUpdates} from '../src/patch.js';
 
 const art = sprites(JSON.parse(fs.readFileSync(new URL('../assets/pictures.json', import.meta.url))));
@@ -21,7 +21,7 @@ test('600 đội hình ngẫu nhiên: trang nào cũng dựng ra được, khôn
     const page = {name: d.me, lane: d.lane, note: null, change: n => itemChange(data, n), editing: false, mode: 'match'};
     const build = makeBuild(data, d), plan = makePlan(data, d);
     for (const [step] of STEPS.build) clean(buildPage(art, data, {...page, build, step}), `${at} ${step}`);
-    for (const [step] of STEPS.plan) clean(planPage(art, data, {...page, plan, red: null, step}), `${at} ${step}`);
+    for (const [step] of STEPS.plan) clean(planPage(art, data, {...page, plan, build, brief: makeBrief(data, d, plan), red: null, step}), `${at} ${step}`);
     clean(teams(readComp(data, us, {...d.allies, [d.lane]: d.me}), readComp(data, foe, d.enemies)), at);
     if (i % 10) continue;
     const open = {...d, me: null};
@@ -32,7 +32,7 @@ test('600 đội hình ngẫu nhiên: trang nào cũng dựng ra được, khôn
         assert.equal(new Set(said).size, said.length, `${at} ${s.name}: mở Chi tiết không nhắc lại lý do đã hiện`);
       }
     }
-    for (const s of suggestBans(data, open)) clean(banRow(art, s, true), at);
+    for (const s of suggestBans(data, open)) clean(banRow(art, s, 'allies'), at);
     clean(setupBody(data, {match: {turns: i % 20 === 0, first: true, lane: d.lane, slot: 0, plan: d.me}, opt: {meta: 1, only: false}, open: true, pool: {}}), at);
   }
 });

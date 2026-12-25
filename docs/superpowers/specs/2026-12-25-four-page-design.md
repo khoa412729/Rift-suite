@@ -14,7 +14,16 @@ Nên bản này: giữ đủ các trang và tính năng của app cũ, làm mớ
 
 ## Bốn trang
 
-**Các bước.** Chủ dự án xác nhận trình tự của app cũ là đúng, lỗi chỉ ở chỗ dồn hết vào một trang dài. Vì vậy mỗi trang được chia theo quá trình, mỗi bước gọn trong một màn điện thoại 390×844: Thiết lập, Cấm, Chọn; Trang bị, Ngọc và chiêu, Tình huống; Tổng quan, Giai đoạn, Thế trận, Đối thủ, Đường. Riêng danh sách gợi ý chọn được phép kéo, nhưng phải thấy ngay ít nhất hai gợi ý.
+**Các bước.** Chủ dự án xác nhận trình tự của app cũ là đúng, lỗi chỉ ở chỗ dồn hết vào một trang dài. Vì vậy mỗi trang được chia theo quá trình, mỗi bước gọn trong một màn điện thoại: Thiết lập, Cấm, Chọn; Trang bị, Ngọc và chiêu, Tình huống; Trước trận, Giai đoạn, Đối thủ, Hai đội, Thế trận. Riêng danh sách gợi ý chọn được phép kéo, nhưng phải thấy ngay ít nhất hai gợi ý.
+
+**Nhìn như người chơi thật.** Chủ dự án yêu cầu xét xem nội dung đã đủ, rõ và súc tích để chuẩn bị trước trận chưa. Kết quả: đủ nội dung nhưng phải gom từ hai trang, tám bước. Cách sửa:
+
+- Phép và ngọc hiện ngay khi chốt tướng, vì đó là lúc phải đặt trong trò chơi. Đủ mười tướng thì một chạm là tới bước Trước trận: phép và ngọc, đấu đường, giao tranh, đề phòng ai, hướng thắng, tất cả khoảng một trăm chữ.
+- Ngọc phòng thủ và phép bổ trợ đổi theo địch, có ghi vì ai. Riot mô tả Ngọn Gió Thứ Hai để chống cấu rỉa và Giáp Cốt để chống dồn sát thương, nên chỉ đổi giữa hai ngọc này theo đối thủ cùng đường. Xạ thủ kém cơ động gặp từ ba tướng khống chế mạnh thì dùng Thanh Tẩy.
+- Bỏ những câu trận nào cũng giống nhau: hai dòng "hơn quân số, kém quân số" khi tranh Rồng, câu "sức mạnh hai đội tương đương", dòng "đề phòng nhất" chỉ nêu tên, câu "tỉ lệ thắng cao" khi con số đã nằm ngay bên trên.
+- Cỡ màn hình phải thử là phần còn lại sau khi trừ thanh trình duyệt: 393×727, 390×664, 360×616 khi cầm dọc; 802×293, 750×342 khi cầm ngang. Cầm ngang thì đội ta bên trái, đội địch bên phải như trong trò chơi.
+- Bộ gõ tiếng Việt đang bật vẫn tìm ra tướng. Nút Quay lại của máy về bước trước. Trình duyệt tải lại trang thì vẫn ở bước đang xem. Chọn tướng không đi vị trí đã thiết lập thì được nhắc.
+- Ảnh ghép nhúng thẳng vào chỗ dùng, không đặt trong biến CSS, vì trình duyệt phải chép lại cả megabyte mỗi lần vẽ.
 
 **Phần cấm.** Như app cũ: chọn đội cấm, nhập tướng, tối đa năm tướng mỗi đội, đủ một đội thì tự chuyển sang đội kia. Bên dưới là năm gợi ý cấm kèm lý do và tỉ lệ cấm; bấm Cấm là ghi ngay. Gợi ý ưu tiên tướng khắc chế tướng dự định hoặc tướng sở trường, sau đó tới tướng mạnh và thường bị cấm.
 

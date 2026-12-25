@@ -167,3 +167,29 @@ test('bộ gốc và kiểu khác tách khỏi bộ theo trận', () => {
   assert.deepEqual(names(base).filter(n => !data.items[n].boots), data.builds.Malphite.baron.items);
   assert.ok(base.hasAlt && alt.type !== base.type);
 });
+
+test('ngọc phòng thủ theo đối thủ cùng đường: cấu rỉa thì Ngọn Gió Thứ Hai, dồn sát thương thì Giáp Cốt, có ghi vì ai', () => {
+  const poked = build('mid', 'Ahri', [], [null, null, 'Ziggs']), burst = build('mid', 'Ahri', [], [null, null, 'Zed']);
+  assert.ok(build('mid', 'Yone', [], [null, null, 'Ziggs']).runes.includes('Second Wind'));
+  assert.match(build('mid', 'Yone', [], [null, null, 'Ziggs']).notes['Second Wind'], /Ziggs/);
+  assert.ok(build('mid', 'Yone', [], [null, null, 'Zed']).runes.includes('Bone Plating'));
+  assert.deepEqual(build('mid', 'Yone', [], [null, null, 'Zed']).notes, {}, 'không đổi gì thì không giải thích');
+  const tank = build('baron', 'Ornn', [], ['Renekton']);
+  assert.ok(tank.runes.includes('Bone Plating') && !tank.runes.includes('Second Wind'));
+  assert.match(tank.notes['Bone Plating'], /Renekton/);
+  for (const b of [poked, burst]) assert.equal(new Set(b.runes).size, 5, 'tướng không dùng hai ngọc này thì giữ nguyên');
+  assert.ok(build('dragon', 'Jinx', [], [null, null, null, 'Caitlyn', 'Leona']).runes.join() === build('dragon', 'Jinx', [], []).runes.join(), 'đường Rồng có người lao vào thì không đổi');
+  assert.ok(build('jungle', 'Vi', [], [null, 'Lee Sin', 'Ziggs', 'Caitlyn', 'Karma']).runes.includes('Bone Plating'), 'đi rừng không đấu đường nên không đổi');
+  assert.ok(makeBuild(data, draft({lane: 'mid', me: 'Yone', enemies: {mid: 'Ziggs'}}), 'base').runes.includes('Bone Plating'), 'xem bộ mặc định thì giữ mặc định');
+});
+
+test('phép bổ trợ theo trận có ghi lý do', () => {
+  const locked = build('dragon', 'Jinx', [], ['Malphite', 'Amumu', 'Ahri', 'Ashe', 'Leona']);
+  assert.deepEqual(locked.spells, ['Flash', 'Cleanse']);
+  assert.match(locked.notes.Cleanse, /khống chế/);
+  assert.ok(!names(locked).includes('Mercurial Scimitar'), 'đã có phép giải khống chế thì trang bị giải khống chế chỉ là phương án tình huống');
+  const peel = build('support', 'Alistar', [null, null, null, 'Jinx'], ['Camille', 'Vi', 'Zed', 'Kai\'Sa', 'Pyke']);
+  assert.equal(peel.spells[1], 'Exhaust');
+  assert.match(peel.notes.Exhaust, /áp sát/);
+  assert.deepEqual(build('dragon', 'Jinx', [], []).spells, ['Flash', 'Barrier']);
+});
