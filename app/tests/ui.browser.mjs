@@ -170,6 +170,24 @@ test('chốt tướng là thấy ngay phép và ngọc để đặt; đủ mư�
   await a.done();
 });
 
+test('bốn mốc của đường mình hiện ở tóm tắt và kế hoạch, chữ không bị cắt, cả tóm tắt vẫn gọn một màn', async () => {
+  for (const [w, h, all] of [[393, 727, true], [360, 616, false], [802, 293, false]]) {
+    const a = await open(w, h);
+    await a.set('lane', 'baron');
+    await a.add('nasus', 'jinx', 'vi', 'ahri', 'leona', 'darius', 'ezreal', 'lee sin', 'zed', 'thresh');
+    await a.page.click('#pick .next');
+    const seen = () => a.page.evaluate(() => [...document.querySelectorAll('.page:not([hidden]) .beat span, main:not([hidden]) .beat span')].filter(x => x.offsetParent).map(x => ({text: x.innerText.replace(/\s+/g, ' ').trim(), cls: x.className, cut: x.scrollWidth > x.clientWidth})));
+    const brief = await seen();
+    assert.equal(brief.length, 4, `${w}x${h}`);
+    assert.deepEqual(brief.map(x => x.text)[0], 'Cấp 1–2 Nhường');
+    assert.ok(brief.every(x => !x.cut), `${w}x${h}: chữ bị cắt`);
+    if (all) assert.ok((await box(a, '.brief section:last-child')).bottom <= (await box(a, '#tabs')).top, 'cả bốn phần phải thấy ngay, không cần kéo');
+    await a.page.click('#tabs [data-page=plan]');
+    assert.equal((await seen()).length, 4);
+    await a.done();
+  }
+});
+
 test('ngọc đổi theo đối thủ thì nói rõ vì ai, ngay trong lúc chọn', async () => {
   const a = await open(393, 727);
   await a.set('lane', 'mid');

@@ -266,6 +266,10 @@ details.setup.setup{margin-top:26px}
 .brief .faces .fc{width:26px;height:26px;border-radius:6px}
 .brief .names{overflow:hidden;color:var(--body);font-size:14px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
 .brief em{margin-left:auto;font-size:14px;white-space:nowrap}
+.beat{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;max-width:420px;margin:5px 0}
+.beat span{padding:4px 2px 3px;border-top:3px solid var(--line);background:var(--panel);font-size:13px;font-weight:700;line-height:1.25;text-align:center;white-space:nowrap}
+.beat .good,.beat .bad{border-color:currentColor}
+.beat small{display:block;color:var(--soft);font-size:11.5px;font-weight:400}
 .copy{width:100%;max-width:340px;margin-top:12px}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
 .roles li{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--panel);color:var(--ink);font-weight:600}

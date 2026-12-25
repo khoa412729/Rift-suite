@@ -4,7 +4,7 @@ import {LANES} from './base.js';
 import {MAX_BANS, bansOf, banFull, isEmpty, search} from './draft.js';
 import {makeBuild} from './build.js';
 import {makePlan} from './play.js';
-import {LANE, esc, edge, hero, readyBox} from './view.js';
+import {LANE, esc, edge, hero, readyBox, beatBar} from './view.js';
 import {analysisPrompt, picksPrompt, askTurns, readPrompt, parse, goodOf, nameOf, itemsOf, readBuild, readPicks, applyReading, matchKey, questions, failure, tidy} from './ask.js';
 
 const KEY = 'rift-suite-ai', WAIT = 'Đang suy nghĩ…';
@@ -88,10 +88,10 @@ export function mount(app) {
     const rest = key => { const rows = p[key] ?? []; return lines(data, rows.length && !tidy(rows[0].join(' ').replace(/\[\[[^\]]+\]\]/g, '')).replace(/[,.\s]|và|rồi/g, '') ? rows.slice(1) : rows); };
     if (page === 'brief') {
       if (!p.thang) return null;
-      const near = LANES.filter(l => l === lane || ['dragon', 'support'].includes(l) && ['dragon', 'support'].includes(lane)).map(l => draft.enemies[l]).filter(Boolean), e = plan().lanes.find(l => l.them.some(n => near.includes(n)))?.edge ?? null;
+      const near = LANES.filter(l => l === lane || ['dragon', 'support'].includes(l) && ['dragon', 'support'].includes(lane)).map(l => draft.enemies[l]).filter(Boolean), at = plan().lanes.find(l => l.them.some(n => near.includes(n))), e = at?.edge ?? null;
       const items = p['trang-bi'] ? readBuild(data, p['trang-bi'], {done: false}).items : [];
       const sec = (title, body, extra = '') => body ? `<section><h2>${title}${extra}</h2>${body}</section>` : '';
-      return `${readyBox(art, data, makeBuild(data, draft))}<div class="brief">${sec('Hướng thắng', lines(data, p.thang))}${sec(lane === 'jungle' ? 'Đi rừng' : 'Đấu đường', lines(data, p.duong), `${near.length ? `<span class="faces">${near.map(art.face).join('')}</span><span class="names">${near.map(esc).join(', ')}</span>` : ''}${e === null ? '' : edge(e)}`)}
+      return `${readyBox(art, data, makeBuild(data, draft))}<div class="brief">${sec('Hướng thắng', lines(data, p.thang))}${sec(lane === 'jungle' ? 'Đi rừng' : 'Đấu đường', p.duong ? beatBar(at?.marks) + lines(data, p.duong) : '', `${near.length ? `<span class="faces">${near.map(art.face).join('')}</span><span class="names">${near.map(esc).join(', ')}</span>` : ''}${e === null ? '' : edge(e)}`)}
         ${sec('Giao tranh', lines(data, p['giao-tranh']))}${sec('Đề phòng', foes.slice(0, 2).map(f => `<p class="foe">${art.face(f.name)}<span><b>${esc(f.name)}.</b> ${rich(data, f.why.join(' '))}</span></p>`).join(''))}</div>
         ${items.length ? `<button type="button" class="strip order" data-page="build" data-step="items" aria-label="${esc(`Thứ tự mua: ${items.map(i => data.items[i.name].vn).join(', ')}`)}"><small>Thứ tự mua</small>${items.map(i => art.icon(i.name)).join('')}</button>` : ''}`;
     }
@@ -105,7 +105,7 @@ export function mount(app) {
       const rows = p['doi-do'].map(c => ({add: itemsOf(data, c[0] ?? '')[0], out: itemsOf(data, c[1] ?? '')[0], when: c.slice(2).join(' ')})).filter(r => r.add && r.out && r.when), it = n => esc(data.items[n].vn);
       return rows.length ? `<ul class="swaps">${rows.map(r => `<li>${art.icon(r.out)}<span class="to" aria-label="đổi thành">→</span>${art.icon(r.add)}<p><b>${rich(data, r.when)}</b> Mua ${it(r.add)} thay ${it(r.out)}.</p></li>`).join('')}</ul>` : null;
     }
-    if (page === 'plan' && step === 'phases' && p['dau-tran']) return `<ol class="phases">${[['Đầu trận', 'dau-tran'], ['Giữa trận', 'giua-tran'], ['Giao tranh', 'giao-tranh'], ['Cuối trận', 'cuoi-tran']].filter(([, k]) => p[k]).map(([t, k]) => `<li><h3>${t}</h3>${lines(data, p[k])}</li>`).join('')}</ol>`;
+    if (page === 'plan' && step === 'phases' && p['dau-tran']) return `<ol class="phases">${[['Đầu trận', 'dau-tran'], ['Giữa trận', 'giua-tran'], ['Giao tranh', 'giao-tranh'], ['Cuối trận', 'cuoi-tran']].filter(([, k]) => p[k]).map(([t, k]) => `<li><h3>${t}</h3>${k === 'dau-tran' ? beatBar(plan().beat?.marks) : ''}${lines(data, p[k])}</li>`).join('')}</ol>`;
     if (page === 'plan' && step === 'foes' && foes.length) return `<ul class="threats">${foes.map((f, i) => `<li${i ? '' : ' class="high"'}>${art.face(f.name)}<div><p class="tip">${esc(f.name)}</p><p>${rich(data, f.why.join(' '))}</p></div></li>`).join('')}</ul>`;
     if (page === 'plan' && step === 'cases' && (p['loi-the'] || p['muc-tieu'])) return `<div class="cols">${p['muc-tieu'] ? `<div><h2>Tranh Rồng và Baron</h2>${lines(data, p['muc-tieu'])}</div>` : ''}<div>${[['Bất lợi', 'bat-loi'], ['Lợi thế', 'loi-the']].filter(([, k]) => p[k]).map(([t, k]) => `<h2>${t}</h2>${rest(k)}${buys(k)}`).join('')}</div></div>`;
     return null;

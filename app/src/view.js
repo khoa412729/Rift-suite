@@ -1,5 +1,6 @@
 // Chữ và hình của từng trang. Hàm thuần: nhận dữ liệu đã tính, trả về HTML. Không đọc hay sửa trạng thái ở đây.
 import {LANES, lanesOf, join} from './base.js';
+import {STAGES} from './lab.js';
 import {howTo} from './play.js';
 
 export const LANE = {baron: 'Baron', jungle: 'Rừng', mid: 'Giữa', dragon: 'Rồng', support: 'Hỗ trợ'};
@@ -131,6 +132,10 @@ export function buildPage(art, data, {name, lane, note, back, build: b, mode, ch
 const EDGE = {1: ['good', 'Lợi thế'], 0: ['', 'Cân bằng'], [-1]: ['bad', 'Bất lợi']};
 export const edge = e => `<em class="${EDGE[e][0]}">${EDGE[e][1]}</em>`;
 
+const PACE = {1: ['good', 'Chủ động'], 0: ['', 'Cân sức'], [-1]: ['bad', 'Nhường']};
+/** Bốn mốc sức mạnh ở đường của mình, đọc từ trái sang phải theo thời gian. Mốc nào cũng cân sức thì tiêu đề đã nói đủ. */
+export const beatBar = marks => marks?.some(Boolean) ? `<div class="beat" role="img" aria-label="${marks.map((m, i) => `${STAGES[i]}: ${PACE[m][1]}`).join(', ')}">${marks.map((m, i) => `<span class="${PACE[m][0]}"><small>${STAGES[i]}</small>${PACE[m][1]}</span>`).join('')}</div>` : '';
+
 /** Những thứ phải đặt trước khi vào trận: phép, ngọc, trang bị khởi đầu, chiêu nâng trước. */
 export const readyBox = (art, data, b) => `<div class="ready">${kitStrip(art, data, b)}${kitNotes(data, b)}<p>Khởi đầu <b>${esc(data.items[b.start]?.vn ?? b.start)}</b>. Nâng ${b.levels.slice(0, 3).join(', ')}, ưu tiên ${b.skill[0]}.</p></div>`;
 
@@ -138,7 +143,7 @@ export const readyBox = (art, data, b) => `<div class="ready">${kitStrip(art, da
 export function briefPage(art, data, {name, lane, note, brief, build: b}) {
   return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, aside(note))}
   ${readyBox(art, data, b)}
-  <div class="brief">${brief.map(x => `<section><h2>${x.title}${x.who.length ? `<span class="faces">${x.who.map(art.face).join('')}</span><span class="names">${x.who.map(esc).join(', ')}</span>` : ''}${x.edge === null || x.edge === undefined ? '' : edge(x.edge)}</h2>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</section>`).join('')}</div>${button('data-do="copy"', 'Sao chép kế hoạch', 'quiet copy')}`;
+  <div class="brief">${brief.map(x => `<section><h2>${x.title}${x.who.length ? `<span class="faces">${x.who.map(art.face).join('')}</span><span class="names">${x.who.map(esc).join(', ')}</span>` : ''}${x.edge === null || x.edge === undefined ? '' : edge(x.edge)}</h2>${beatBar(x.marks)}${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</section>`).join('')}</div>${button('data-do="copy"', 'Sao chép kế hoạch', 'quiet copy')}`;
 }
 
 export function planPage(art, data, {name, lane, note, plan: p, red, step}) {
@@ -148,7 +153,7 @@ export function planPage(art, data, {name, lane, note, plan: p, red, step}) {
   const blank = '<h2>Chưa có thông tin đội địch</h2><p>Nhập tướng địch tại trang Chọn tướng để xem mối đe dọa và tương quan từng đường.</p>';
   const part = {
     phases: () => `${p.path ? `<div class="chips"><span>Bùa Đỏ của đội ta ở phía</span>${[['baron', 'Baron'], ['dragon', 'Rồng']].map(([v, t]) => button(`data-red="${v}" aria-pressed="${red === v}"`, t)).join('')}</div>` : ''}
-  <ol class="phases">${p.phases.map(x => `<li><h3>${x.title}</h3>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</li>`).join('')}</ol>`,
+  <ol class="phases">${p.phases.map(x => `<li><h3>${x.title}</h3>${x.id === 'early' ? beatBar(p.beat?.marks) : ''}${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</li>`).join('')}</ol>`,
     cases: () => `<div class="cols"><div><h2>Tranh Rồng và Baron</h2>${when(p.objectives.map(o => [o.when, o.text]))}</div><div><h2>Theo thế trận</h2>${when([['Bất lợi', p.states.behind, buys('behind')], ['Cân bằng', p.states.even], ['Lợi thế', p.states.ahead, buys('ahead')]])}</div></div>`,
     foes: () => p.threats.length ? `<ul class="threats">${p.threats.map((t, i) => `<li${t.high || !i ? ' class="high"' : ''}>${art.face(t.name)}<div>${t.tip ? `<p class="tip">${esc(t.tip)}</p>` : ''}<p>${esc(t.text)}</p>${t.warn ? `<p class="warn">${esc(t.warn)}</p>` : ''}</div></li>`).join('')}</ul>` : blank,
     teams: () => `<p class="lead">${esc(p.job)}</p>${role.length > 1 ? `<ul class="roles">${role.map(([t, n]) => `<li${n === name ? ' class="me"' : ''}>${art.face(n)}<span><small>${t}</small>${esc(n)}</span></li>`).join('')}</ul>` : ''}

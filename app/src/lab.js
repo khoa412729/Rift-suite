@@ -196,10 +196,45 @@ function keyOf(data, foe, kinds) {
 }
 /** `foe` đánh xa và có chiêu giữ khoảng cách, hoặc mình không có chiêu tiếp cận: đứng cùng đường là chịu thiệt. */
 export const outranged = (data, me, foe) => has(data, foe, 'ranged') && !has(data, me, 'ranged') && Boolean(keyOf(data, foe, OUT) || !keyOf(data, me, CLOSE));
-/** Hai tướng gặp nhau ở đường đơn: ai đánh xa, ai mạnh sớm, chờ chiêu nào. */
-export function duel(data, me, foe) {
-  const far = n => has(data, n, 'ranged'), known = kit(data, foe).length > 0, out = keyOf(data, foe, OUT), edge = tempo(data, me) - tempo(data, foe), mine = keyOf(data, me, CLOSE);
+/** Nhịp của một tướng (data/rhythm.json): sức ở bốn mốc, kiểu trao đổi, tốc độ dọn lính, kiểu dọn rừng. Tướng chưa có thì tính theo đặc điểm. */
+export function rhythm(data, n) {
+  const is = t => has(data, n, t), row = data.rhythm?.[n] ?? `${is('early') === is('late') ? 3333 : is('early') ? 4433 : 2234} ${is('ranged') ? 'poke' : is('dps') ? 'long' : 'short'} 2`, [pace, style, push, clear = 'clear'] = row.split(' ');
+  return {pace: [...pace].map(Number), style, push: Number(push), clear};
+}
+export const STAGES = ['Cấp 1–2', 'Cấp 3–4', 'Cấp 5', 'Trang bị đầu'];
+const LEAN = [0, 0.5, 1, 1.5, 2, 2.5];
+/** Bốn mốc của một đường: 1 là mình mạnh hơn, -1 là địch mạnh hơn. Sức của hai bên cộng với khắc chế và, ở đường Baron, tầm đánh. */
+export function stages(data, us, foes, lane) {
+  const mean = (l, i) => l.reduce((s, n) => s + rhythm(data, n).pace[i], 0) / l.length, few = us.length + foes.length < 4 ? 1 : 0.7, clamp = x => Math.max(-2.5, Math.min(2.5, x));
+  // Khắc chế nhờ mạnh sớm (early) thì chỉ tính trước khi có trang bị đầu.
+  const sum = ok => data.counters.reduce((s, c) => s + (!ok(c) ? 0 : us.includes(c.by) && foes.includes(c.vs) ? LEAN[c.power] : us.includes(c.vs) && foes.includes(c.by) ? -LEAN[c.power] : 0), 0), lasting = sum(c => !c.early), sooner = sum(c => c.early);
+  const reach = lane !== 'baron' ? 0 : outranged(data, foes[0], us[0]) ? 1 : outranged(data, us[0], foes[0]) ? -1 : 0, lean = i => clamp(lasting + reach + (i < 3 ? sooner : 0)) * few;
+  const marks = [0, 1, 2, 3].map(i => { const d = mean(us, i) - mean(foes, i) + lean(i), side = Math.sign(d); return Math.abs(d) >= (lean(i) * side > 0 ? 1 : 1.5) * few ? side : 0; });
+  // Khắc chế rõ ràng thì muộn nhất là khi có trang bị đầu phải thấy lợi thế; khắc chế nhờ mạnh sớm thì phải thấy từ cấp 3.
+  if (Math.abs(lasting) >= 1.5) marks[3] = Math.sign(lasting);
+  if (Math.abs(sooner) >= 1.5) marks[1] = Math.sign(sooner);
+  // Một mốc cân sức nằm giữa hai mốc cùng bên thì coi như cùng bên, tránh vẽ ra nhịp lên xuống không có thật.
+  return marks.map((x, i) => !x && marks[i - 1] && marks[i - 1] === marks[i + 1] ? marks[i - 1] : x);
+}
+/** Bên nào có lợi thế ở đường: chênh ít nhất hai mốc, hoặc một mốc khi đã có khắc chế. */
+export const edgeOf = (marks, countered) => { const s = marks.reduce((x, y) => x + y, 0); return Math.abs(s) >= (countered ? 1 : 2) ? Math.sign(s) : 0; };
+
+const FROM = ['ngay từ đầu', 'từ cấp 3', 'từ cấp 5', 'khi có trang bị đầu'], BEFORE = ['', 'trước cấp 3', 'trước cấp 5', 'trước khi có trang bị đầu'];
+/** Bốn mốc viết thành câu, cho bản chép ra chữ. Hai bên ngang nhau thì không nói. */
+export function stageText(marks, foe) {
+  const up = marks.indexOf(1), down = marks.indexOf(-1), end = x => marks.lastIndexOf(x) + 1;
+  if (up < 0 && down < 0) return null;
+  if (down < 0) return up ? `Trao đổi cầm chừng với ${foe} lúc đầu, chủ động giao tranh ${FROM[up]}.` : end(1) > 3 ? `Có lợi thế trước ${foe} ngay từ đầu, gây áp lực liên tục.` : `Gây áp lực lên ${foe} ${BEFORE[end(1)]}, sau đó hai bên cân sức.`;
+  if (up < 0) return down ? `Giao tranh với ${foe} ${BEFORE[down]}, sau mốc đó ${foe} mạnh hơn.` : end(-1) > 3 ? `${foe} có lợi thế ngay từ đầu: giữ máu, chấp nhận nhường lính.` : `Nhường ${foe} ${BEFORE[end(-1)]}, sau đó hai bên cân sức.`;
+  return up < down ? `Gây áp lực lên ${foe} ${BEFORE[down]}, sau đó tránh đấu tay đôi.` : `Nhường ${foe} ${BEFORE[up]}, sau đó chủ động giao tranh.`;
+}
+
+/** Trao đổi với đối thủ này bằng cách nào: tầm đánh trước, rồi tới kiểu trao đổi của hai bên, luôn gắn với chiêu cần chờ. */
+export function how(data, me, foe, marks) {
+  const far = n => has(data, n, 'ranged'), known = kit(data, foe).length > 0, out = keyOf(data, foe, OUT), mine = keyOf(data, me, CLOSE), strong = marks[0] + marks[1] > 0, weak = marks[0] + marks[1] < 0;
+  const when = out ? `khi ${foe} đã dùng ${out}` : 'khi lính của bạn đông hơn';
   if (far(foe) && !far(me)) {
+    if (strong) return `${foe} đánh xa nhưng yếu khi bị áp sát: ${mine ? `dùng ${mine} ` : 'tiến lên '}${when}.`;
     if (!mine) return `${foe} đánh xa, bạn khó tiếp cận: ăn lính gần trụ, chỉ tiến lên khi ${out ? `${foe} đã dùng ${out} hoặc ` : ''}có đồng đội.`;
     return out || !known ? `${foe} đánh xa: ăn lính an toàn, chỉ áp sát khi ${out ? `${foe} đã dùng ${out}` : 'có đồng đội hỗ trợ'}.` : `${foe} đánh xa nhưng khó giữ khoảng cách: áp sát bằng ${mine} khi ${foe} tiến lên ăn lính.`;
   }
@@ -208,18 +243,42 @@ export function duel(data, me, foe) {
     if (!known) return `Cấu rỉa mỗi khi ${foe} ăn lính, lùi lại khi ${foe} áp sát.`;
     return come ? `Cấu rỉa mỗi khi ${foe} ăn lính, lùi lại nếu ${foe} còn ${come} để áp sát.` : `${foe} khó áp sát: giữ khoảng cách và cấu rỉa mỗi khi ${foe} ăn lính.`;
   }
-  const when = out ? `khi ${foe} đã dùng ${out}` : 'khi lính của bạn đông hơn';
-  if (edge > 0) return `Bạn mạnh hơn ở đầu trận: ép ${foe} sớm, trao đổi ngay ${when}.`;
-  if (edge < 0) return `${foe} mạnh hơn ở đầu trận: ăn lính an toàn, chỉ trao đổi ${when}.`;
-  return far(me) ? `Cùng đánh xa: đứng ngoài tầm của ${foe}, trao đổi ngay ${when}.` : `Cân sức với ${foe}: trao đổi ngắn, chỉ đánh dài ${when}.`;
+  const a = rhythm(data, me).style, b = rhythm(data, foe).style, says = {
+    long: {long: strong ? `Giao tranh ${when} và đánh dài, ${foe} khó đánh trả ở đầu trận.` : weak ? `Tránh đánh dài với ${foe} ở đầu trận, chỉ giao tranh ${when}.` : `Bạn và ${foe} đều mạnh khi đánh dài: chỉ giao tranh ${when}.`,
+      short: weak ? `Tránh để ${foe} trao đổi ngắn liên tục, chỉ giao tranh ${when}.` : `${foe} chỉ có lợi khi trao đổi ngắn: giao tranh ${when} và bám sát mục tiêu.`, allin: `Giữ máu cao để chịu được loạt chiêu của ${foe}, sau đó phản công và đánh dài.`, poke: weak ? `Giữ máu trước đòn cấu rỉa của ${foe}, chỉ tiến lên ${when}.` : `${foe} yếu khi bị đánh gần: tiến lên ${when} và bám sát mục tiêu.`},
+    short: {long: `Trao đổi ngắn ${when} rồi lùi ngay, ${foe} mạnh khi đánh dài.`, short: `Trao đổi ngắn ${when}, lùi trước khi ${foe} hồi chiêu.`, allin: `Trao đổi ngắn, giữ máu cao vì ${foe} chỉ lao vào khi đủ sức hạ gục.`, poke: weak ? `Né đòn cấu rỉa của ${foe}, chỉ trao đổi ngắn ${when}.` : `Áp sát trao đổi ngắn ${when}, tránh đứng xa để ${foe} cấu rỉa.`},
+    allin: {long: `Tránh đánh dài với ${foe}: dồn hết chiêu ${when}, chưa hạ được thì lùi.`, short: `Chờ ${foe} mất máu rồi dồn hết chiêu ${when}.`, allin: `Bạn và ${foe} đều dồn sát thương nhanh: chỉ giao tranh ${when}.`, poke: `Giữ máu trước đòn cấu rỉa của ${foe}, dồn hết chiêu ${when}.`},
+    poke: {long: `Cấu rỉa rồi lùi, tránh để ${foe} áp sát vì ${foe} mạnh khi đánh dài.`, short: `Cấu rỉa ngoài tầm chiêu của ${foe}, chỉ tiến lên ${when}.`, allin: `Cấu rỉa nhưng giữ khoảng cách, dành chiêu tự vệ cho lúc ${foe} lao vào.`, poke: `Bạn và ${foe} đều cấu rỉa: né chiêu của địch trước, đáp trả ${when}.`},
+  };
+  return says[a][b];
+}
+/** Hai tướng gặp nhau ở đường đơn. */
+export const duel = (data, me, foe, lane) => how(data, me, foe, stages(data, [me], [foe], lane));
+
+/** Xử lý đợt lính theo bốn mốc và ai dọn lính nhanh hơn. Không có gì riêng để nói thì trả về null. */
+export function wave(data, us, foes, marks, lane) {
+  const push = l => l.reduce((s, n) => s + rhythm(data, n).push, 0) / l.length, p = push(us) - push(foes), first = marks[0] + marks[1], later = marks[2] + marks[3], foe = join(foes);
+  if (lane === 'dragon' || lane === 'support') {
+    if (first < 0) return p > 0 ? 'Dọn lính sớm bằng chiêu rồi lùi, tránh đứng lại giao tranh.' : `Để lính dồn về gần trụ, lùi lại khi ${foe} sắp lên cấp 2.`;
+    return p > 0 ? 'Đội dọn lính nhanh hơn: lên cấp 2 trước rồi giao tranh ngay.' : first > 0 ? 'Đẩy lính cùng nhau từ đợt đầu để lên cấp 2 trước.' : p < 0 ? `${foe} dọn lính nhanh hơn: lùi lại khi địch sắp lên cấp 2.` : null;
+  }
+  if (lane === 'baron') {
+    if (first > 0) return `Giữ đợt lính ở phía bạn, buộc ${foe} đi xa trụ để ăn lính.`;
+    if (first < 0) return p > 0 ? 'Dọn lính bằng chiêu rồi lùi, tránh đứng lại tranh từng lính.' : 'Để lính dồn về gần trụ, bỏ những lính quá xa.';
+    if (later) return later > 0 ? 'Giữ lính ở giữa đường, chờ tới lúc bạn mạnh hơn.' : `Đẩy lính lấy lớp giáp trụ trước khi ${foe} mạnh lên.`;
+    return p > 0 ? 'Bạn dọn lính nhanh hơn: đẩy trước rồi cắm mắt ở sông.' : p < 0 ? `${foe} dọn lính nhanh hơn: giữ máu, ăn đủ lính dưới trụ.` : null;
+  }
+  if (first < 0) return p > 0 ? `Dọn lính sớm bằng chiêu rồi lùi, tránh đấu tay đôi với ${foe}.` : p < 0 ? `${foe} đẩy lính nhanh và dễ rời đường: báo đồng đội khi ${foe} biến mất.` : 'Giữ lính ở gần trụ, chờ rừng hỗ trợ thay vì tự giao tranh.';
+  if (first > 0) return p < 0 ? `Ép máu ${foe} khi ${foe} tiến lên dọn lính.` : `Ép máu ${foe} trước, đẩy lính khi ${foe} phải lùi rồi hỗ trợ đường bên.`;
+  return p > 0 ? `Bạn dọn lính nhanh hơn ${foe}: đẩy trước rồi hỗ trợ đường bên.` : p < 0 ? `${foe} dọn lính nhanh hơn: báo đồng đội khi ${foe} rời đường.` : later ? later > 0 ? 'Giữ lính ở giữa đường, chờ tới lúc bạn mạnh hơn.' : `Đẩy lính và hỗ trợ đường bên trước khi ${foe} mạnh lên.` : null;
 }
 
-/** Đường Rồng hai đấu hai: bên nào mạnh sớm, chờ chiêu nào của ai. `mate` có thể chưa biết. */
-export function botLane(data, me, lane, mate, foes) {
-  const sum = l => l.reduce((s, n) => s + tempo(data, n), 0) / l.length, us = [me, mate].filter(Boolean), edge = sum(us) - sum(foes), them = join(foes);
+/** Đường Rồng hai đấu hai: chờ chiêu nào của ai, bên nào mạnh sớm. `mate` có thể chưa biết. */
+export function botLane(data, me, lane, mate, foes, marks) {
+  const first = marks[0] + marks[1], them = join(foes);
   const [foe, key] = foes.map(n => [n, keyOf(data, n, OUT)]).filter(x => x[1]).sort((a, b) => (has(data, b[0], 'cc') ? 1 : 0) - (has(data, a[0], 'cc') ? 1 : 0))[0] ?? [], when = foe ? `khi ${foe} đã dùng ${key}` : 'khi lính của đội đông hơn';
-  if (edge > 0) return `${mate ? `Bạn và ${mate}` : 'Bạn'} mạnh hơn ${them} ở đầu trận: giao tranh ngay ${when}.`;
-  if (edge < 0) return `${them} mạnh hơn ở đầu trận: ${lane === 'support' ? `đứng gần ${mate ?? 'xạ thủ'}` : 'ăn lính an toàn'}, chỉ trao đổi ${when}.`;
+  if (first > 0) return `${mate ? `Bạn và ${mate}` : 'Bạn'} mạnh hơn ${them} ở đầu trận: giao tranh ngay ${when}.`;
+  if (first < 0) return `${them} mạnh hơn ở đầu trận: ${lane === 'support' ? `đứng gần ${mate ?? 'xạ thủ'}` : 'ăn lính an toàn'}, chỉ trao đổi ${when}.`;
   return `Cân sức với ${them}: chỉ trao đổi ${when}.`;
 }
 /** Hai người cùng đường nối chiêu ra sao: cặp chiêu đặc biệt trước, sau đó là khống chế rồi dồn sát thương. */
