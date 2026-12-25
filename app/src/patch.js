@@ -169,9 +169,10 @@ function standIn(tally, items, type, build, at) {
 
 /** Chồng phần cập nhật của người dùng lên dữ liệu gốc, trả về bộ dữ liệu mới. */
 export function applyUpdates(data, u) {
-  const champions = {...data.champions}, builds = {...data.builds}, items = {...data.items}, added = Object.keys(u.champions);
+  const champions = {...data.champions}, builds = {...data.builds}, rhythm = {...data.rhythm}, items = {...data.items}, added = Object.keys(u.champions);
   for (const [name, c] of Object.entries(u.champions)) {
     champions[name] = newcomer(data, name, c);
+    if (rhythm[c.like]) rhythm[name] = rhythm[c.like];
     const from = Object.values(data.builds[c.like]);
     builds[name] = Object.fromEntries(c.lanes.map(l => {
       const b = data.builds[c.like][l] ?? from[0], spells = [...b.spells];
@@ -199,7 +200,7 @@ export function applyUpdates(data, u) {
     if (builds[name]?.[lane] && b.items.every(i => items[i]) && items[b.boots]) builds[name] = {...builds[name], [lane]: {...builds[name][lane], items: b.items, boots: b.boots, alt: undefined, note: undefined, own: true}};
   }
   const patches = [...(data.patches ?? []).filter(p => !u.patches.some(x => x.v === p.v)), ...u.patches].sort((a, b) => order(b.v) - order(a.v) || (b.date ?? '').localeCompare(a.date ?? ''));
-  return {...data, champions, builds, items, patches, added, meta: u.meta ?? data.meta};
+  return {...data, champions, builds, rhythm, items, patches, added, meta: u.meta ?? data.meta};
 }
 
 /** Bản cập nhật nào mới hơn bảng tỉ lệ thắng thì còn phải tính thêm. Cũ hơn thì tỉ lệ thắng đã phản ánh rồi. */

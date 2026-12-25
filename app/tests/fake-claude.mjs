@@ -38,7 +38,8 @@ Dọn đủ sáu bãi rồi gank đường Rồng.
 ## cuoi-tran
 Chỉ mở giao tranh khi Jinx đã ở sau lưng.
 ## muc-tieu
-Có mặt trước một phút, chặn lối vào của Kha'Zix.`;
+Phút 6 | Tranh Rồng cùng Jinx và Lulu, chặn lối vào của Kha'Zix.
+Cắm mắt | Đặt mắt ở lối vào rừng địch phía Rồng.`;
   const PICK = "## nen-chon\nRammus | E giữ chân Kha'Zix và Ahri, Orianna nối R | W ít tác dụng trước sát thương phép\nVi | R bám theo Ahri dù Ahri lướt | Dễ bị Thresh chặn\nTướng Lạ | không có thật\nAmumu | Khống chế cả nhóm cho Orianna\n## nen-tranh\nEvelynn | Lulu và Thresh bảo vệ mục tiêu quá tốt";
   const BAN = '## nen-cam\nZed | Jinx không có chiêu cơ động\nNocturne | Bay thẳng vào Jinx\nMaster Yi | Dọn cả đội khi thiếu khống chế';
   const ASK = 'Ở gần Jinx và bỏ ý định xâm nhập rừng.\n- Mua [[Dây Chuyền Iron Solari]] ngay sau trang bị đầu.\n- Nhường **bùa** khi Kha\'Zix lộ diện phía đối diện.';

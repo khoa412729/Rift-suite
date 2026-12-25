@@ -110,7 +110,7 @@ function stateItems(data, draft, type, foe, side) {
 function stateWhy(data, draft, type, side) {
   const {me} = draft, is = t => data.champions[me].tags.includes(t), prey = softTarget(data, draft.enemies) ?? 'chủ lực địch', carry = carryOf(data, draft.allies) ?? 'chủ lực', cc = join(mainLocks(data, me));
   const tanky = [...TANK, 'ench'].includes(type), sturdy = is('front') || is('engage');
-  if (side === 'ahead') return tanky ? type === 'ench' ? `Tăng thêm sức mạnh cho ${carry} để ép mục tiêu lớn.` : type === 'tank' ? `Đã đủ chống chịu: thêm sát thương để ép ${prey} và mở giao tranh liên tục.` : `Tăng sát thương cho cả đội để ép ${prey} liên tục.` : `Thêm sát thương để hạ gục ${prey} trước khi địch có đủ trang bị phòng thủ.`;
+  if (side === 'ahead') return tanky ? type === 'ench' ? `Tăng thêm sức mạnh cho ${carry} để ép mục tiêu lớn.` : type === 'tank' ? `Đã đủ chống chịu: thêm sát thương để ép ${prey} và giao tranh liên tục.` : `Tăng sát thương cho cả đội để ép ${prey} liên tục.` : `Thêm sát thương để hạ gục ${prey} trước khi địch có đủ trang bị phòng thủ.`;
   if (tanky) return `Ưu tiên trang bị bảo vệ ${carry}, không cố gây sát thương.`;
   if (MELEE_AD.includes(type) && sturdy) return `Chuyển sang đỡ đòn từ trang bị thứ hai${cc ? `, đóng góp bằng ${cc} thay vì sát thương` : ''}.`;
   const names = Object.values(draft.enemies), tagged = (n, ...l) => l.every(t => data.champions[n].tags.includes(t)), killer = names.find(n => tagged(n, 'dive', 'burst')) ?? names.find(n => tagged(n, 'dive')) ?? names.find(n => tagged(n, 'burst'));

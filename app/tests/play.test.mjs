@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
-import {makePlay} from '../src/play.js';
+import {makePlay, makePlan} from '../src/play.js';
 import {makeBuild} from '../src/build.js';
 
 const five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
@@ -27,8 +27,9 @@ test('M04, H14 biết một tướng địch: nói về cặp đấu, chưa nói
 });
 
 test('gặp đối thủ khắc mình thì dặn nhường, khắc được đối thủ thì dặn ép', () => {
-  assert.match(play('baron', 'Nasus', [], ['Darius']).early, /^Darius có lợi thế/);
-  assert.match(play('baron', 'Darius', [], ['Nasus']).early, /^Gây áp lực lên Nasus/);
+  const beat = (me, foe) => makePlan(data, draft({lane: 'baron', me, enemies: {baron: foe}})).beat.text;
+  assert.match(beat('Nasus', 'Darius'), /nhường lính|^Nhường Darius/);
+  assert.match(beat('Darius', 'Nasus'), /^Gây áp lực lên Nasus|^Có lợi thế trước Nasus/);
 });
 
 test('M01 Master Yi, đội không có người mở: không bảo Yi vào trước, không lao vào hang Rồng mù', () => {

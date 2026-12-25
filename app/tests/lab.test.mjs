@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, draft, wordCount, randomDraft} from './load.mjs';
-import {answers, combos, duel, adapt, tipFor} from '../src/lab.js';
+import {answers, combos, duel, adapt, tipFor, handle} from '../src/lab.js';
 import {suggestPicks, scorePick} from '../src/pick.js';
 import {makePlan, makeBrief, planText} from '../src/play.js';
 import {makeBuild} from '../src/build.js';
@@ -11,7 +11,7 @@ const does = (n, s, ...f) => f.some(x => (data.abilities[n]?.[s] ?? '').split(' 
 const any = (n, ...f) => Object.keys(data.abilities[n]).some(s => does(n, s, ...f));
 const tag = (n, t) => data.champions[n].tags.includes(t);
 const HARD = ['stun', 'knockup', 'push', 'pull', 'fear', 'charm', 'taunt', 'sleep', 'suppress', 'polymorph', 'stasis', 'banish'], LOCKS = [...HARD, 'root', 'trap'];
-const WORDS = new Set([...LOCKS, 'silence', 'cond', 'hit', 'aimed', 'group', 'shot', 'long', 'lock', 'dash', 'blink', 'unstoppable', 'channel', 'guard', 'immune', 'cleanse', 'ally', 'wall', 'ground', 'dodge', 'blind', 'weaken', 'thorns', 'untouchable', 'save', 'steal', 'sight', 'invis', 'follow', 'escort', 'ferry', 'haste', 'reach', 'link', 'needsAir', 'ball', 'proc']);
+const WORDS = new Set([...LOCKS, 'silence', 'cond', 'hit', 'aimed', 'group', 'shot', 'long', 'lock', 'dash', 'onhit', 'blink', 'unstoppable', 'channel', 'guard', 'immune', 'cleanse', 'ally', 'wall', 'ground', 'dodge', 'blind', 'weaken', 'thorns', 'untouchable', 'save', 'steal', 'sight', 'invis', 'sneak', 'follow', 'escort', 'ferry', 'haste', 'reach', 'link', 'needsAir', 'ball', 'proc']);
 
 test('Core: đủ 144 tướng, chỉ dùng những từ đã định nghĩa', () => {
   assert.deepEqual(Object.keys(data.abilities).sort(), NAMES.slice().sort());
@@ -217,4 +217,16 @@ test('đường Baron: bị đánh xa mà khó tiếp cận thì không được
   assert.equal(edge('Vayne', 'Master Yi').edge, 1);
   assert.equal(edge('Riven', 'Vayne').edge, 0, 'mạnh sớm bù được cho tầm đánh');
   assert.equal(edge('Ornn', 'Shen').edge, 0);
+});
+
+test('Lab: chiêu phải trúng địch hoặc phải nhắm vào địch mới lướt được thì không dùng để né hay rút lui', () => {
+  const free = f => !/\b(aimed|onhit)\b/.test(f);
+  for (const n of ['Lee Sin', 'Amumu', 'Nautilus', 'Thresh']) assert.match(data.abilities[n].Q, /\bonhit\b/, n);
+  for (const me of NAMES) for (const foe of ['Ahri', 'Morgana', 'Lux', 'Ashe', 'Blitzcrank', 'Lee Sin', 'Jayce', 'Garen']) {
+    if (me === foe) continue;
+    const said = handle(data, me, [], foe).tip ?? '', s = said.match(/^Giữ ([QWE]) để né/)?.[1], away = said.match(/đã dùng ([QWE]) thì khó rút lui/)?.[1];
+    if (s && answers(data, me, foe).length === 0) assert.ok(free(data.abilities[me][s]), `${me} gặp ${foe}: ${said}`);
+    if (away) assert.ok(free(data.abilities[foe][away]), `${me} gặp ${foe}: ${said}`);
+  }
+  assert.doesNotMatch(handle(data, 'Lee Sin', [], 'Ahri').tip, /Giữ Q/);
 });

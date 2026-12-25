@@ -141,7 +141,7 @@ test('mọi đội ghép từ tướng bất kỳ, kể cả năm tướng cùng
     const used = new Set(), them = five(kind(i), used), us = five(i % 5 ? names : kind(i + 1), used), lane = LANES[i % 5], at = `${us.join(', ')} gặp ${them.join(', ')}`;
     const {d, plan, brief} = against(them, lane, us), build = makeBuild(data, d);
     assert.equal(build.items.length, 6, at);
-    const said = [plan.win, plan.job, plan.dont, ...plan.phases.flatMap(p => p.lines), ...plan.objectives.map(o => o.text), ...Object.values(plan.states), ...brief.flatMap(b => b.lines)];
+    const said = [plan.win, plan.job, plan.dont, ...plan.phases.flatMap(p => p.lines), ...plan.map.times.flatMap(t => t.lines), ...[plan.map.target].filter(Boolean), ...plan.map.wards, plan.map.steal, ...Object.values(plan.states), ...brief.flatMap(b => b.lines)];
     for (const line of said) {
       assert.ok(line && !/undefined|null|\{/.test(line), `${at}: ${line}`);
       assert.ok(wordCount(line) <= 25, `${wordCount(line)} chữ: ${line}`);
