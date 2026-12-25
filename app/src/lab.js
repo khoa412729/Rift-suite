@@ -19,6 +19,8 @@ function kit(data, name) {
 const some = (f, list) => list.some(x => f.has(x));
 /** Các ô chiêu có một trong các đặc điểm, trừ chiêu có đặc điểm trong `not`. */
 const slots = (data, name, list, not = []) => kit(data, name).filter(([, f]) => some(f, list) && !some(f, not)).map(([s]) => s);
+/** Lướt phải nhắm vào địch hoặc phải trúng địch: dùng để áp sát, không dùng để né hay rút lui. */
+const NEEDS_FOE = ['aimed', 'onhit'];
 const label = s => s === 'P' ? 'nội tại' : s;
 const list = l => join(l.map(label));
 const upper = s => s ? s[0].toUpperCase() + s.slice(1) : '';
@@ -134,7 +136,7 @@ export function handle(data, me, allies, foe, {soft = isSquishyCarry(data, me), 
 /** Không chiêu nào của đội xử lý riêng được thì nói chiêu cần tránh và cách tránh. */
 function dodge(data, me, allies, foe, {soft, alone, spent}) {
   const far = has(data, me, 'ranged'), all = kit(data, foe).filter(([, f]) => some(f, LOCKS)), rows = locksOf(data, foe).filter(([, f]) => !f.has('link')), say = (tip, own = null) => ({tip, own});
-  const line = rows.length ? rows : locksOf(data, foe, {not: ['link']}), [s] = top(line, 1), f = line.find(r => r[0] === s)?.[1], [move] = slots(data, foe, ['dash', 'blink'], ['unstoppable']).filter(x => x !== 'P' && x !== 'R');
+  const line = rows.length ? rows : locksOf(data, foe, {not: ['link']}), [s] = top(line, 1), f = line.find(r => r[0] === s)?.[1], [move] = slots(data, foe, ['dash', 'blink'], ['unstoppable', ...NEEDS_FOE]).filter(x => x !== 'P' && x !== 'R');
   if (soft && has(data, foe, 'dive') && !slots(data, foe, ['unstoppable']).length) {
     const mine = locksOf(data, me).filter(([x]) => !spent.includes(x)), near = mine.filter(([x]) => x !== 'R'), [cc] = top(near.length ? near : mine, 1), guard = alone ? null : allies.find(n => has(data, n, 'peel'));
     if (cc) return say(`Giữ ${cc} để ngăn ${foe} áp sát.`, [cc]);
@@ -150,7 +152,7 @@ function dodge(data, me, allies, foe, {soft, alone, spent}) {
     if (has(data, foe, 'ranged')) return say(far ? `${foe} không có khống chế: có thể trao đổi trực diện.` : `${foe} không có khống chế: áp sát ngay khi có đồng đội.`);
     return say(far ? `${foe} không có khống chế: giữ khoảng cách và lùi dần khi bị đuổi.` : `${foe} không có khống chế: rút lui ngay khi bất lợi, không đấu tay đôi kéo dài.`);
   }
-  const [flee] = slots(data, me, ['dash', 'blink']).filter(x => x !== 'P' && x !== 'R' && !spent.includes(x));
+  const [flee] = slots(data, me, ['dash', 'blink'], NEEDS_FOE).filter(x => x !== 'P' && x !== 'R' && !spent.includes(x));
   if (f.has('aimed')) return say(`${s} của ${foe} không né được: ${alone ? `chỉ vào tầm khi ${foe} đã dùng ${s}` : `tránh đứng một mình trong tầm của ${foe}`}.`);
   if (flee && !(f.has('group') && s === 'R')) return say(`Giữ ${flee} để né ${s} của ${foe}.`, [flee]);
   if (f.has('shot')) return say(`Không đứng thẳng hàng với ${foe} khi ${foe} còn ${s}.`);
@@ -189,7 +191,7 @@ const OUT = [['push'], LOCKS, ['dodge', 'blind', 'guard', 'silence'], ['dash', '
 /** Chiêu `foe` dùng để đẩy mình ra hoặc thoát đi. Hết chiêu này mới là lúc trao đổi. */
 function keyOf(data, foe, kinds) {
   for (const k of kinds) {
-    const l = kit(data, foe).filter(([s, f]) => s !== 'P' && s !== 'R' && some(f, k) && !f.has('cond') && !f.has('link')).map(([s]) => s);
+    const l = kit(data, foe).filter(([s, f]) => s !== 'P' && s !== 'R' && some(f, k) && !f.has('cond') && !f.has('link') && !(kinds === OUT && k.includes('dash') && some(f, NEEDS_FOE))).map(([s]) => s);
     if (l.length) return l[0];
   }
   return null;
