@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {data, LANES} from './load.mjs';
 import {readMeta} from '../tools/update-meta.mjs';
+import {facing} from '../src/base.js';
 
 const {champions, builds, items, runes, spells, counters, synergies, meta} = data;
 const words = s => s.trim().split(/\s+/).length;
@@ -81,6 +82,17 @@ test('khắc chế và cặp hợp nhau: tên đúng, có lý do, không trùng'
     assert.ok(!pair.has(k), `trùng ${k}`);
     pair.add(k);
   }
+});
+
+test('tướng nào cũng có ít nhất hai tướng khắc chế, trong đó có tướng gặp được ở cùng đường', () => {
+  const none = [], alone = [];
+  for (const n of Object.keys(champions)) {
+    const by = counters.filter(c => c.vs === n).map(c => c.by), lanes = Object.keys(builds[n]);
+    if (by.length < 2) none.push(n);
+    else if (!by.some(b => lanes.some(l => LANES.some(k => facing(k, l) && meta.lanes[k][b])))) alone.push(n);
+  }
+  assert.deepEqual(none, [], 'chưa đủ hai tướng khắc chế');
+  assert.deepEqual(alone, [], 'chỉ có tướng khắc chế ở đường khác');
 });
 
 test('tỉ lệ thắng: có ngày, có nguồn, số hợp lý', () => {

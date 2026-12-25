@@ -33,6 +33,8 @@ Mở phần **Dữ liệu** ở bước Thiết lập, mở bài patch notes c�
 
 Tỉ lệ thắng lấy từ bảng công khai của Tencent, máy chủ Trung Quốc, từ Cao Thủ trở lên. Ngày lấy số hiện ngay trong app.
 
+Bảng khắc chế viết tay dựa trên cách hoạt động của từng chiêu; một phần được đối chiếu với tỉ lệ thắng đối đầu do [SeeMeta](https://seemeta.com/en/wild-rift/counters) công bố (máy chủ Trung Quốc, từ Kim Cương trở lên, tháng 12/2026).
+
 [Bản thiết kế](docs/superpowers/specs/2026-12-25-four-page-design.md). Core, Laboratory, Yi Lab và app Strategist cũ nằm ở nhánh `archive/before-strategist-only`.
 
 Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ. Tên và hình ảnh trong game thuộc Riot Games.

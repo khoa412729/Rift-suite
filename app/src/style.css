@@ -353,6 +353,19 @@ textarea:focus{outline:0;border-color:var(--ink)}
   #setup h4{margin:11px 0 6px}
   .find input{height:48px}
 }
+/* Máy nhỏ: thẻ gợi ý đầu phải nằm trọn phía trên thanh trang, kể cả khi có hai lý do */
+@media (max-width:699px) and (max-height:640px){
+  #advice>h2{margin-top:10px}
+  #advice>.lead{margin:2px 0 6px;font-size:14px}
+  .find{margin-top:8px}
+  .card{grid-template-columns:60px minmax(0,1fr) 78px}
+  .txt{padding:7px 10px}
+  .card h3{font-size:17px;line-height:1.25}
+  .meta{font-size:13px}
+  .why{margin-top:3px}
+  .why li{padding-left:15px;font-size:15px;line-height:1.35}
+  .why li+li{margin-top:2px}
+}
 /* Cầm ngang: bố trí như màn cấm chọn của trò chơi, đội ta bên trái, đội địch bên phải, thanh trang dựng dọc */
 @media (max-height:500px) and (max-width:999px) and (orientation:landscape){
   body{padding:0 0 0 calc(72px + env(safe-area-inset-left));font-size:14px}
