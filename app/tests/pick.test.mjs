@@ -105,3 +105,60 @@ test('1.000 đội hình ngẫu nhiên: đủ 3 gợi ý, gợi ý nào cũng c�
     assert.ok(words <= 70, `#${i} ${words} chữ`);
   }
 });
+
+// Những điểm học lại từ app cũ.
+const words = s => s.reasons.map(r => r.text).join(' ');
+test('chọn sớm: nói đích danh tướng còn có thể ra khắc mình, đã cấm hay đã chọn thì thôi', () => {
+  const d = draft({lane: 'baron', allies: {jungle: 'Lee Sin'}}), risk = x => scorePick(data, x, 'Nasus').reasons.find(r => r.kind === 'open');
+  assert.match(risk(d).text, /^Dễ bị .+ khắc\.$/);
+  const [first] = risk(d).names;
+  assert.ok(data.counters.some(c => c.by === first && c.vs === 'Nasus'));
+  assert.ok(!risk({...d, bans: [first]}).names.includes(first));
+  assert.ok(risk({...d, bans: [first]}).score > risk(d).score);
+});
+
+test('địch càng ít lượt thì càng đỡ lo bị khắc, địch đủ năm người thì hết lo', () => {
+  const at = enemies => scorePick(data, draft({lane: 'dragon', enemies}), 'Jinx').reasons.find(r => r.kind === 'open')?.score ?? 0;
+  const some = {dragon: 'Ezreal', support: 'Lulu'}, more = {...some, jungle: 'Kindred'};
+  assert.ok(at({}) < at(some));
+  assert.ok(at(some) < at(more));
+  assert.equal(at({...more, mid: 'Lux', baron: 'Garen'}), 0);
+});
+
+test('chọn sớm: tướng đi được nhiều đường được cộng một chút, thấy đối thủ rồi thì không', () => {
+  const flex = d => scorePick(data, d, 'Gragas').reasons.find(r => r.kind === 'flex');
+  const lane = lanesOf(data, 'Gragas')[0], d = draft({lane, allies: {}});
+  const any = Object.keys(data.builds).filter(n => scorePick(data, draft({lane: lanesOf(data, n)[0]}), n).reasons.some(r => r.kind === 'flex'));
+  assert.ok(any.length > 5 && any.length < 60, String(any.length));
+  assert.equal(flex({...d, enemies: {[lane]: 'Garen'}}), undefined);
+});
+
+test('tướng tủ: được ưu tiên, luôn có mặt trong ba gợi ý nếu không quá tệ', () => {
+  const d = draft({lane: 'jungle', allies: {mid: 'Orianna', dragon: 'Ezreal'}, enemies: {mid: 'Yasuo', dragon: 'Jinx', support: 'Leona'}});
+  const plain = suggestPicks(data, d).picks.map(p => p.name);
+  assert.ok(!plain.includes('Vi'));
+  const mine = suggestPicks(data, {...d, pool: ['Vi', 'Ahri']}).picks;
+  assert.equal(mine.length, 3);
+  assert.deepEqual(mine.filter(p => p.main).map(p => p.name), ['Vi']);
+  assert.ok(!/tủ/.test(words(mine.find(p => p.main))));
+  assert.deepEqual(suggestPicks(data, {...d, pool: ['Vi'], bans: ['Vi']}).picks.filter(p => p.main), []);
+});
+
+test('tướng tủ bị khắc nặng: không ép chọn, mà nhắc nên tránh', () => {
+  const d = draft({lane: 'jungle', enemies: {jungle: 'Rammus', baron: 'Jax', support: 'Nautilus', mid: 'Lissandra'}, pool: ['Master Yi']});
+  const r = suggestPicks(data, d);
+  assert.ok(!r.picks.some(p => p.name === 'Master Yi'));
+  assert.equal(r.avoid.name, 'Master Yi');
+});
+
+test('cấm: không khuyên cấm tướng tủ của mình, ưu tiên kẻ khắc tướng tủ', () => {
+  const open = suggestBans(data, draft({lane: 'jungle'})).map(b => b.name).filter(n => data.builds[n].jungle);
+  assert.ok(open.length);
+  assert.ok(!suggestBans(data, draft({lane: 'jungle', pool: open})).some(b => open.includes(b.name)));
+  assert.match(suggestBans(data, draft({lane: 'jungle', pool: ['Master Yi']})).map(words).join(' '), /Khắc Master Yi/);
+});
+
+test('các cặp khắc chế và phối hợp của app cũ đều còn', () => {
+  for (const [by, vs] of [['Teemo', 'Garen'], ['Lee Sin', 'Master Yi'], ['Milio', 'Leona'], ['Kassadin', 'Lux'], ['Darius', 'Shen'], ['Xin Zhao', 'Evelynn'], ['Lulu', 'Samira']]) assert.ok(data.counters.some(c => c.by === by && c.vs === vs), `${by} ${vs}`);
+  for (const [a, b] of [['Draven', 'Nautilus'], ['Nilah', 'Milio'], ['Jhin', 'Nautilus']]) assert.ok(data.synergies.some(s => [s.a, s.b].sort().join() === [a, b].sort().join()), `${a} ${b}`);
+});

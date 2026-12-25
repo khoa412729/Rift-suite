@@ -49,6 +49,17 @@ export function setLane(m, lane) {
   return {...m, lane, allies: {...m.allies, fixed}};
 }
 
+const STALE = 3 * 36e5;
+/** Trận lưu từ ba tiếng trước thì chắc đã đánh xong. */
+export function isStale(text, now) {
+  try { return now - JSON.parse(text).at > STALE; } catch { return false; }
+}
+
+export const togglePool = (pool, name) => pool.includes(name) ? pool.filter(n => n !== name) : [...pool, name];
+export function restorePool(data, text) {
+  try { return [...new Set(JSON.parse(text))].filter(n => typeof n === 'string' && Object.hasOwn(data.champions, n)); } catch { return []; }
+}
+
 /** Mở lại trận đã lưu. Phần nào hỏng hoặc không còn đúng thì bỏ, không để app trắng màn. */
 export function restore(data, text) {
   let raw;

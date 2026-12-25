@@ -89,7 +89,26 @@ Không giữ: bảng sát thương, giá đồ, công thức, điểm kinh nghi�
 
 ## Bỏ hẳn so với app cũ
 
-Draft theo từng lượt kiểu S-draft và phần tính trước hai lượt, tab Dữ liệu, xuất và nhập save, so sánh hai kiểu lên đồ, phần chỉnh đồ khi thọt/ngang/xanh, danh sách "lưu ý cơ chế", nút sao chép bản tóm tắt.
+Nhập theo thứ tự lượt kiểu S-draft và phần tính trước hai lượt, tab Dữ liệu, xuất và nhập save, so sánh hai kiểu lên đồ, phần chỉnh đồ khi thọt/ngang/xanh, danh sách "lưu ý cơ chế", nút sao chép bản tóm tắt.
+
+## Học lại từ app cũ
+
+Ngày 25/12/2026 chủ dự án dặn: viết lại nhưng vẫn xem app cũ có gì hay để học. Đã rà từng phần và mang sang:
+
+| Điểm hay của app cũ | Trong app mới |
+|---|---|
+| Chọn theo lượt: biết địch còn mấy lượt và tướng khắc chế nào chưa ra | Địch còn ô trống thì trừ điểm tướng dễ bị khắc, nói đích danh ai khắc. Tướng đã chọn hoặc đã cấm không tính. Địch đủ năm người thì hết trừ. Không bắt nhập thứ tự lượt |
+| Tướng đi được nhiều đường thì địch khó đoán | Cộng một chút khi chọn sớm |
+| Danh sách tướng quen tay | "Tướng tủ": luôn có một chỗ trong ba gợi ý trừ khi trận đó quá tệ; phần cấm ưu tiên kẻ khắc tướng tủ và không khuyên cấm chính tướng tủ |
+| Đưa tướng đi đường lạ vẫn ra đồ hợp lệ | Món nhiệm vụ chỉ có ở đường hỗ trợ, Trừng Phạt chỉ có ở rừng. Thêm 14 bộ đồ cho đường phụ |
+| Không mua đồ năng lượng phép cho tướng không dùng năng lượng phép | Có bài kiểm tra riêng; sửa Kennen |
+| Tướng buff mua đồ theo xạ thủ của đội | Lư Hương hay Trượng Lưu Thủy trước tùy xạ thủ đánh thường hay dùng chiêu |
+| Malphite lên phép khi đội đã có người đỡ đòn | Có |
+| Trận cũ để lâu thì hỏi có mở lại không | Quá ba tiếng thì tự mở trận mới, vẫn lấy lại được |
+| 6 cặp khắc chế, 3 cặp phối hợp và các mẹo đấu cặp app mới chưa có | Thêm 14 cặp khắc chế, 3 cặp phối hợp |
+| Thứ tự nâng chiêu | 47 chỗ hai app khác nhau, đã đối chiếu thêm nguồn ngoài và sửa theo phần đa số. Tướng nguồn ngoài không có thì theo app cũ |
+
+Không mang sang: tính trước hai lượt (đoán lượt sau của địch không đổi lời khuyên), chỉnh đồ khi thọt/ngang/xanh (câu chung chung, tướng nào cũng như nhau), danh sách "lưu ý cơ chế" và các câu rào đón.
 
 ## Thế nào là xong
 

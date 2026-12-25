@@ -96,3 +96,16 @@ test('1.000 đội hình ngẫu nhiên: mỗi dòng tối đa 25 chữ, cả đ�
   }
   console.log(`nhiều nhất ${most} chữ`);
 });
+
+test('M09 Kindred, đội mạnh về sau gặp đội mạnh sớm: tránh đánh sớm trong rừng, có mắt rồi mới vào Rồng', () => {
+  const p = play('jungle', 'Kindred', ['Kayle', null, 'Veigar', 'Jinx', 'Soraka'], ['Renekton', 'Lee Sin', 'Ahri', 'Ashe', 'Nautilus']);
+  assert.match(p.early, /^Tránh gặp Lee Sin/);
+  assert.match(p.goal, /có mắt rồi đợi/);
+});
+
+test('H18 Fiora, đội nhiều người đánh lẻ: vẫn nói rõ đánh ai khi giao tranh', () => {
+  const p = play('baron', 'Fiora', [null, 'Lee Sin', 'Yasuo'], ['Garen', 'Vi', 'Ahri']);
+  assert.match(p.fight, /đánh người/);
+});
+
+// B05 và H08 của bộ mẫu cũ kiểm tra việc người chơi tự khóa một lối lên đồ. App mới bỏ nút khóa đó nên hai mẫu này không còn áp dụng.

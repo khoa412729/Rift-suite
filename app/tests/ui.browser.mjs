@@ -172,6 +172,37 @@ test('đã chọn tướng nhưng chưa biết địch: nhắc nên cấm ai', a
   await a.done();
 });
 
+test('tướng tủ: thêm ở màn đầu, được gắn nhãn khi gợi ý, đóng mở lại còn nhớ, bỏ ra được', async () => {
+  const a = await open();
+  await a.page.tap('[data-do=pool]');
+  await a.add('vi', 'yi');
+  assert.match(await a.page.innerText('.mains'), /Vi[\s\S]*Master Yi/);
+  assert.deepEqual(await a.row('enemies'), [null, null, null, null, null]);
+  await a.page.tap('[data-do=pooled]');
+  await a.add('yasuo', 'jinx', 'leona');
+  assert.ok((await a.names('.main')).length >= 1);
+  await a.page.reload();
+  assert.ok((await a.names('.main')).length >= 1);
+  await a.page.tap(slot('allies', 2));
+  await a.add('vi');
+  assert.equal(await a.page.getAttribute('.acts [data-star]', 'aria-pressed'), 'true');
+  await a.page.tap('.acts [data-star]');
+  assert.equal(await a.page.getAttribute('.acts [data-star]', 'aria-pressed'), 'false');
+  await a.page.tap('#fresh');
+  assert.doesNotMatch(await a.page.innerText('.mains'), /Vi\b/);
+  assert.match(await a.page.innerText('.mains'), /Master Yi/);
+  await a.done();
+});
+
+test('mở app sau vài tiếng: tự vào trận mới, vẫn lấy lại được trận cũ', async () => {
+  const old = JSON.stringify({v: 1, lane: 'mid', me: null, allies: {names: [], fixed: {}}, enemies: {names: ['Jinx'], fixed: {}}, bans: [], at: Date.now() - 5 * 36e5});
+  const a = await open(390, 844, old);
+  assert.match(await a.text(), /^Nên cấm/);
+  await a.page.tap('[data-do=undo]');
+  assert.equal((await a.row('enemies'))[3], 'Jinx');
+  await a.done();
+});
+
 test('đóng mở lại còn nguyên trận và đường; trận mới rồi lấy lại được', async () => {
   const a = await open();
   await a.page.tap('[data-lane=support]');

@@ -236,5 +236,19 @@
   {"by": "Zilean", "vs": "Zed", "power": 3, "why": "R hồi sinh người bị Zed dồn chết"},
   {"by": "Zilean", "vs": "Fizz", "power": 2, "why": "R hồi sinh người bị Fizz dồn chết"},
   {"by": "Zilean", "vs": "Rengar", "power": 3, "why": "R hồi sinh người bị Rengar dồn chết"},
-  {"by": "Kayle", "vs": "Zed", "power": 2, "why": "R miễn sát thương lúc bị dồn"}
+  {"by": "Kayle", "vs": "Zed", "power": 2, "why": "R miễn sát thương lúc bị dồn"},
+  {"by": "Darius", "vs": "Shen", "power": 2, "why": "đánh dài thì Darius hơn hẳn"},
+  {"by": "Teemo", "vs": "Garen", "power": 3, "why": "Q làm mù, Garen Q đánh trượt"},
+  {"by": "Teemo", "vs": "Vayne", "power": 3, "why": "Q làm mù, Vayne bắn trượt"},
+  {"by": "Lee Sin", "vs": "Master Yi", "power": 2, "why": "mạnh từ sớm, ép Yi không kịp lên đồ"},
+  {"by": "Xin Zhao", "vs": "Evelynn", "power": 2, "why": "đánh sớm khi Evelynn chưa tàng hình được"},
+  {"by": "Milio", "vs": "Leona", "power": 3, "why": "R giải hết khống chế của Leona"},
+  {"by": "Kassadin", "vs": "Lux", "power": 2, "why": "có R là áp sát được, né hết chiêu"},
+  {"by": "Lulu", "vs": "Samira", "power": 3, "why": "W biến thú, ngắt R của Samira"},
+  {"by": "Fizz", "vs": "Twisted Fate", "power": 3, "why": "E né được lá bài vàng"},
+  {"by": "Lucian", "vs": "Kassadin", "power": 2, "why": "ép mạnh trước khi Kassadin có R"},
+  {"by": "Braum", "vs": "Lucian", "power": 2, "why": "E chắn được R của Lucian"},
+  {"by": "Blitzcrank", "vs": "Jinx", "power": 3, "why": "Jinx không có chiêu chạy, trúng Q là chết"},
+  {"by": "Yasuo", "vs": "Ahri", "power": 2, "why": "W chắn được Q và E của Ahri"},
+  {"by": "Fiora", "vs": "Shen", "power": 2, "why": "W đỡ được cú khiêu khích của Shen"}
 ]

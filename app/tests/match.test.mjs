@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES} from './load.mjs';
-import {newMatch, toDraft, place, remove, ban, unban, setLane, restore, search, isFull} from '../src/match.js';
+import {newMatch, toDraft, place, remove, ban, unban, setLane, restore, search, isFull, isStale, restorePool, togglePool} from '../src/match.js';
 
 const add = (m, name, side, lane) => place(data, m, name, side, lane);
 const seen = m => { const d = toDraft(data, m); return [d.me, ...Object.values(d.allies), ...Object.values(d.enemies), ...d.bans].filter(Boolean); };
@@ -110,4 +110,20 @@ test('mọi thao tác đều trả trận mới, không sửa trận cũ', () =>
   add(m, 'Jinx', 'enemies'); ban(m, 'Ahri'); setLane(m, 'baron'); add(m, 'Lux', 'me');
   assert.equal(JSON.stringify(m), before);
   assert.deepEqual(LANES.length, 5);
+});
+
+test('trận để quá ba tiếng thì coi là trận cũ', () => {
+  const now = 1_800_000_000_000, text = h => JSON.stringify({...add(newMatch('mid'), 'Jinx', 'enemies'), at: now - h * 36e5});
+  assert.equal(isStale(text(1), now), false);
+  assert.equal(isStale(text(4), now), true);
+  assert.equal(isStale('{', now), false);
+  assert.equal(isStale(null, now), false);
+  assert.deepEqual(restore(data, text(4)), add(newMatch('mid'), 'Jinx', 'enemies'));
+});
+
+test('tướng tủ: thêm, bớt, đọc lại; dữ liệu hỏng thì coi như chưa có', () => {
+  assert.deepEqual(togglePool([], 'Vi'), ['Vi']);
+  assert.deepEqual(togglePool(['Vi', 'Ahri'], 'Vi'), ['Ahri']);
+  assert.deepEqual(restorePool(data, '["Vi","Skibidi","Vi",3]'), ['Vi']);
+  for (const bad of [null, '{', '{}', '5']) assert.deepEqual(restorePool(data, bad), []);
 });

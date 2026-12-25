@@ -103,5 +103,8 @@
   {"a": "Veigar", "b": "Jarvan IV", "power": 3, "why": "Jarvan nhốt người, Veigar đặt E chồng lên"},
   {"a": "Lillia", "b": "Galio", "power": 2, "why": "Lillia ru ngủ, Galio bay R theo"},
   {"a": "Zyra", "b": "Miss Fortune", "power": 3, "why": "Zyra trói và hất, Miss Fortune quạt R"},
-  {"a": "Zyra", "b": "Varus", "power": 2, "why": "trói nối nhau từ xa"}
+  {"a": "Zyra", "b": "Varus", "power": 2, "why": "trói nối nhau từ xa"},
+  {"a": "Draven", "b": "Nautilus", "power": 3, "why": "Nautilus giữ người, Draven đánh rất đau từ sớm"},
+  {"a": "Nilah", "b": "Milio", "power": 3, "why": "Milio cho khiên và tốc chạy để Nilah áp sát"},
+  {"a": "Jhin", "b": "Nautilus", "power": 3, "why": "Nautilus trói xong, Jhin W trói tiếp từ xa"}
 ]

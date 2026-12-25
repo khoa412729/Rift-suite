@@ -101,3 +101,40 @@ test('1.000 đội hình ngẫu nhiên: bộ đồ mua được, tối đa ba m�
     assert.doesNotMatch(JSON.stringify(b), /undefined|NaN/);
   }
 });
+
+// Những điểm học lại từ app cũ.
+const QUEST = ['Black Mist Scythe', 'Bulwark of the Mountain'];
+test('đi đường nào cũng ra bộ đồ dùng được: món nhiệm vụ chỉ ở đường hỗ trợ, Trừng Phạt chỉ ở rừng', () => {
+  for (const me of Object.keys(data.builds)) {
+    for (const lane of LANES) {
+      const b = makeBuild(data, draft({lane, me})), names = b.items.map(i => i.name), at = `${me} ${lane}`;
+      assert.equal(names.filter(n => QUEST.includes(n)).length, lane === 'support' ? 1 : 0, at);
+      assert.equal(b.spells.includes('Smite'), lane === 'jungle', at);
+      assert.equal(new Set(names).size, 6, at);
+      const groups = names.map(n => data.items[n].group).filter(Boolean);
+      assert.equal(new Set(groups).size, groups.length, at);
+    }
+  }
+});
+
+test('tướng không dùng năng lượng phép thì không mua đồ cộng năng lượng phép', () => {
+  const none = ['Vladimir', 'Akali', 'Katarina', 'Garen', 'Riven', 'Renekton', 'Sett', 'Shen', 'Lee Sin', 'Dr. Mundo', 'Aatrox', 'Kennen', 'Zed', 'Rengar', 'Tryndamere', 'Yasuo', 'Yone', 'Mordekaiser', "Rek'Sai", 'Shyvana', 'Ambessa', 'Viego', 'Gnar', 'Rumble'];
+  const mana = ["Archangel's Staff", 'Blackfire Torch', "Luden's Echo", 'Malignance', 'Manamune', 'Rod of Ages', "Winter's Approach", 'Iceborn Gauntlet'];
+  for (const n of none) for (const [lane, b] of Object.entries(data.builds[n])) {
+    assert.deepEqual([...b.items, ...(b.alt?.items ?? [])].filter(i => mana.includes(i)), [], `${n} ${lane}`);
+  }
+});
+
+test('tướng buff: xạ thủ đánh thường thì mua Lư Hương trước, xạ thủ dùng chiêu thì mua Trượng Lưu Thủy trước', () => {
+  const at = (dragon, item) => makeBuild(data, draft({lane: 'support', me: 'Lulu', allies: {dragon}})).items.findIndex(i => i.name === item);
+  assert.ok(at("Kog'Maw", 'Ardent Censer') < at("Kog'Maw", 'Staff of Flowing Water'));
+  assert.ok(at('Ezreal', 'Staff of Flowing Water') < at('Ezreal', 'Ardent Censer'));
+  const b = makeBuild(data, draft({lane: 'support', me: 'Karma', allies: {dragon: "Kog'Maw"}}));
+  assert.match(b.items.find(i => i.name === 'Ardent Censer').note, /Kog'Maw/);
+});
+
+test('Malphite: đội đã có người đỡ đòn, địch mỏng thì lên phép; còn lại lên trâu', () => {
+  const enemies = {baron: 'Teemo', mid: 'Ahri', dragon: 'Jinx', support: 'Lulu'};
+  assert.equal(makeBuild(data, draft({lane: 'baron', me: 'Malphite', enemies, allies: {jungle: 'Amumu', mid: 'Orianna', dragon: 'Jhin'}})).type, 'mburst');
+  assert.equal(makeBuild(data, draft({lane: 'baron', me: 'Malphite', enemies, allies: {jungle: 'Graves', mid: 'Orianna', dragon: 'Jhin'}})).type, 'tank');
+});

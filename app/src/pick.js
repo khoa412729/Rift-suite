@@ -4,6 +4,8 @@
 export const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
 const BOT = ['dragon', 'support'];
 const TEXT_WORDS = 13;
+const LANE_VN = {baron: 'đường Baron', jungle: 'rừng', mid: 'đường giữa', dragon: 'đường Rồng', support: 'hỗ trợ'};
+const MAIN = 0.8;
 
 const has = (data, name, tag) => data.champions[name].tags.includes(tag);
 const wordCount = s => s.split(/\s+/).length;
@@ -113,29 +115,35 @@ function together(data, name, lane, allies, enemies) {
   return out;
 }
 
-/** Chưa biết đối thủ cùng đường thì trừ điểm tướng dễ bị bắt bài. */
-function early(data, name, lane, draft) {
-  if (draft.enemies[lane]) return [];
-  const rows = data.meta.lanes[lane], used = taken(draft), out = [];
-  const total = Object.values(rows).reduce((s, r) => s + r[1], 0);
-  const risk = data.counters.filter(c => c.vs === name && c.power > 2 && rows[c.by] && !used.has(c.by))
-    .reduce((s, c) => s + (c.power - 2) * rows[c.by][1], 0) / total;
-  if (risk) out.push({score: -cap(risk * 8, 1.5), text: 'Chọn sớm dễ bị khắc chế.', kind: 'minus'});
+/** Địch còn lượt thì còn có thể ra tướng khắc mình: tính những tướng khắc chế chưa ai chọn, chưa bị cấm, theo mức hay gặp. */
+function ahead(data, name, lane, draft) {
+  const used = taken(draft), out = [], open = LANES.filter(l => !draft.enemies[l]);
+  const threats = data.counters.filter(c => c.vs === name && !used.has(c.by)).map(c => ({name: c.by, w: open.reduce((s, l) => {
+    const rows = data.meta.lanes[l], total = Object.values(rows).reduce((x, r) => x + r[1], 0);
+    return s + (facing(l, lane) ? Math.max(0, c.power - 2) : 0.3 * Math.max(0, c.power - 2)) * (rows[c.by]?.[1] ?? 0) / total;
+  }, 0)})).filter(t => t.w > 0).sort((a, b) => b.w - a.w);
+  const risk = threats.reduce((s, t) => s + t.w, 0), names = threats.slice(0, 2).map(t => t.name);
+  if (risk) out.push({score: -cap(risk * 8, 1.5), text: `Dễ bị ${join(names)} khắc.`, kind: 'open', names});
+  if (draft.enemies[lane]) return out;
   if (has(data, name, 'late') && !has(data, name, 'front')) out.push({score: -0.4, text: 'Đầu trận yếu, chọn sớm dễ bị ép.', kind: 'minus'});
+  const often = LANES.filter(l => (data.meta.lanes[l][name]?.[1] ?? 0) >= 1.5);
+  if (often.length > 1 && often.includes(lane)) out.push({score: 0.4, text: `Đi được cả ${join(often.slice(0, 2).map(l => LANE_VN[l]))}, địch khó đoán.`, kind: 'flex'});
   return out;
 }
 
 export function scorePick(data, draft, name, {metaWeight = 1} = {}) {
   const {lane} = draft, row = data.meta.lanes[lane][name] ?? null;
-  const reasons = [...versus(data, name, lane, draft.enemies), ...together(data, name, lane, draft.allies, draft.enemies), ...early(data, name, lane, draft)];
+  const reasons = [...versus(data, name, lane, draft.enemies), ...together(data, name, lane, draft.allies, draft.enemies), ...ahead(data, name, lane, draft)];
   if (row) reasons.push({score: metaWeight * Math.max(-2, cap(0.6 * shrunk(row), 2)), text: 'Đang thắng nhiều ở đường này.', kind: 'meta'});
   else reasons.push({score: -1.5 * metaWeight, text: 'Ít người chơi ở đường này.', kind: 'meta'});
-  return {name, win: row?.[0] ?? null, score: reasons.reduce((s, r) => s + r.score, 0), reasons: reasons.sort((a, b) => Math.abs(b.score) - Math.abs(a.score))};
+  const main = Boolean(draft.pool?.includes(name));
+  if (main) reasons.push({score: MAIN, text: 'Tướng tủ của bạn.', kind: 'main'});
+  return {name, main, win: row?.[0] ?? null, score: reasons.reduce((s, r) => s + r.score, 0), reasons: reasons.sort((a, b) => Math.abs(b.score) - Math.abs(a.score))};
 }
 
 /** Lý do để hiện: khoản nặng nhất trước, thêm điều đáng ngại nếu có, không vượt quá số chữ cho phép. */
 function shown(data, s) {
-  const good = s.reasons.filter(r => r.score >= 0.4 && r.kind !== 'meta'), bad = s.reasons.filter(r => r.score <= -1.5);
+  const good = s.reasons.filter(r => r.score >= 0.4 && r.kind !== 'meta' && r.kind !== 'main'), bad = s.reasons.filter(r => r.score <= (r.kind === 'open' ? -0.4 : -1.5));
   if (!good.length) good.push(...s.reasons.filter(r => r.kind === 'meta' && r.score > 0.3));
   if (!good.length) good.push({score: 0, text: `${data.champions[s.name].role}.`, kind: 'role'});
   const out = [good[0]];
@@ -155,30 +163,34 @@ export function suggestPicks(data, draft) {
   const used = taken(draft);
   const all = Object.keys(data.builds).filter(n => data.builds[n][draft.lane] && !used.has(n))
     .map(n => scorePick(data, draft, n)).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-  const picks = all.slice(0, 3).map(s => shown(data, s));
+  const top = all.slice(0, 3), best = all.find(s => s.main);
+  // Khuyên tướng không biết chơi thì vô ích: tướng tủ tốt nhất luôn có một chỗ, trừ khi trận này quá tệ.
+  if (best && !top.includes(best) && best.score > -0.5) top[2] = best;
+  const picks = top.map(s => shown(data, s));
   let avoid = null, worst = -2;
-  for (const s of all.slice(3)) {
+  for (const s of all.filter(x => !top.includes(x))) {
     const row = data.meta.lanes[draft.lane][s.name];
-    if (!row || row[1] < 3 || s.score > -1) continue;
+    if (!s.main && (avoid?.main || !row || row[1] < 3) || s.score > -1) continue;
     const bad = s.reasons.filter(r => r.kind === 'countered' || r.kind === 'minus' && r.names);
     const sum = bad.reduce((x, r) => x + r.score, 0);
-    if (sum < worst) { worst = sum; avoid = {...s, reasons: [bad[0]]}; }
+    if (sum < worst || sum < -2 && s.main && !avoid?.main) { worst = sum; avoid = {...s, reasons: [bad[0]]}; }
   }
   return {picks, avoid};
 }
 
 export function suggestBans(data, draft) {
-  const used = taken(draft), out = [];
+  const mains = draft.me ? [draft.me] : (draft.pool ?? []).filter(n => data.builds[n]?.[draft.lane]);
+  const used = new Set([...taken(draft), ...mains]), out = [];
   for (const [n, c] of Object.entries(data.champions)) {
     const lanes = LANES.filter(l => data.meta.lanes[l][n]);
     if (used.has(n) || !lanes.length) continue;
     const main = lanesOf(data, n).find(l => data.meta.lanes[l][n]), [win, pick, ban] = data.meta.lanes[main][n];
     const gain = lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
     const reasons = [{score: gain / 10 * (facing(main, draft.lane) ? 1.25 : 1), text: sentence(firstWords(n, c.threat)), kind: 'meta'}];
-    if (draft.me) {
-      const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0);
-      for (const r of versus(data, draft.me, draft.lane, {[main]: n})) {
-        if (r.kind === 'countered') reasons.push({...r, score: -r.score * 1.6 * Math.sqrt(cap(total / 6, 1)), text: r.text.replace(`Gặp ${n}:`, `Khắc ${draft.me}:`)});
+    const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0), often = 1.6 * Math.sqrt(cap(total / 6, 1)) / Math.sqrt(mains.length);
+    for (const m of mains) {
+      for (const r of versus(data, m, draft.lane, {[main]: n})) {
+        if (r.kind === 'countered') reasons.push({...r, score: -r.score * often, text: r.text.replace(`Gặp ${n}:`, `Khắc ${m}:`)});
       }
     }
     reasons.sort((a, b) => b.score - a.score);

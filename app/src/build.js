@@ -19,13 +19,22 @@ export function readTeam(data, names) {
   };
 }
 
+const STAND_IN = {ench: "Rabadon's Deathcap", msup: "Rabadon's Deathcap", tsup: 'Sunfire Aegis', tpeel: 'Sunfire Aegis', adsup: "Serylda's Grudge", senna: 'Infinity Edge'};
+
+/** Mượn bộ của đường khác: món nhiệm vụ chỉ đường hỗ trợ mới dùng được, nên bỏ ra hoặc thêm vào cho đúng. */
+function refit(data, {type, items}, lane) {
+  const quest = n => data.items[n].group === 'quest', main = items.filter(n => !quest(n));
+  if (lane === 'support') return [TANK.includes(type) || MELEE_AD.includes(type) ? 'Bulwark of the Mountain' : 'Black Mist Scythe', ...main].slice(0, 5);
+  return main.length < 5 ? [...main, STAND_IN[type]] : main;
+}
+
 function pickBase(data, draft) {
   const all = data.builds[draft.me], own = all[draft.lane];
   if (own) return {base: own, why: null};
   const from = lanesOf(data, draft.me)[0], spells = [...all[from].spells];
   if (draft.lane === 'jungle') spells[1] = 'Smite';
   else if (spells[1] === 'Smite') spells[1] = 'Ignite';
-  return {base: {...all[from], alt: undefined, spells}, why: `Chưa có bộ riêng cho đường này, dùng tạm bộ đường ${LANE_VN[from]}.`};
+  return {base: {...all[from], alt: undefined, spells, items: refit(data, all[from], draft.lane)}, why: `Chưa có bộ riêng cho đường này, dùng tạm bộ đường ${LANE_VN[from]}.`};
 }
 
 function variant(data, draft, base, foe) {
@@ -34,6 +43,7 @@ function variant(data, draft, base, foe) {
   const mates = Object.values(draft.allies), has = (n, t) => data.champions[n].tags.includes(t);
   return {
     noAllyFront: () => mates.length > 2 && !mates.some(n => has(n, 'front')),
+    allyFront: () => mates.length > 2 && mates.some(n => has(n, 'front')) && foe.known > 2 && foe.front.length < 2,
     enemyFront: () => foe.front.length > 1,
     enemySquishy: () => foe.known > 2 && foe.front.length < 2 && mates.some(n => has(n, 'engage') && has(n, 'cc')),
   }[alt.when]();
@@ -98,6 +108,14 @@ export function makeBuild(data, draft) {
     else if (foe.heavy === 'ap') put('Force of Nature', AP);
     else if (foe.heavy === 'ad') put(foe.attacks.length > 1 ? 'Frozen Heart' : "Dead Man's Plate", AD);
   } else if (t === 'ench') {
+    const carry = draft.allies.dragon;
+    if (carry) {
+      const hits = data.champions[carry].tags.includes('attacks'), [first, later] = hits ? ['Ardent Censer', 'Staff of Flowing Water'] : ['Staff of Flowing Water', 'Ardent Censer'];
+      const a = items.findIndex(i => i.name === first), z = items.findIndex(i => i.name === later);
+      if (a > z && z >= 0) [items[a], items[z]] = [items[z], items[a]];
+      const at = items.find(i => i.name === first);
+      if (at) at.note = `hợp với ${carry} ${hits ? 'đánh thường' : 'dùng chiêu'}`;
+    }
     if (locks && draft.allies.dragon) put("Mikael's Blessing", `gỡ khống chế cho ${draft.allies.dragon}`);
     else if (foe.dive.length > 1) put('Locket of the Iron Solari', DIVE);
   } else if (MAGE.includes(t)) {
