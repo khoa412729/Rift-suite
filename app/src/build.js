@@ -34,7 +34,7 @@ function pickBase(data, draft) {
   const from = lanesOf(data, draft.me)[0], spells = [...all[from].spells];
   if (draft.lane === 'jungle') spells[1] = 'Smite';
   else if (spells[1] === 'Smite') spells[1] = 'Ignite';
-  return {base: {...all[from], alt: undefined, spells, items: refit(data, all[from], draft.lane)}, why: `Chưa có bộ riêng cho đường này, dùng tạm bộ đường ${LANE_VN[from]}.`};
+  return {base: {...all[from], alt: undefined, spells, items: refit(data, all[from], draft.lane)}, why: `Chưa có bộ riêng cho đường này, tạm dùng bộ của đường ${LANE_VN[from]}.`};
 }
 
 function variant(data, draft, base, foe) {
@@ -63,12 +63,12 @@ function swapsFor(data, type, items, enemies) {
   const kind = TANK.includes(type) ? 'tank' : type === 'ench' ? 'ench' : [...MAGE, 'apf'].includes(type) ? 'mage' : MARKSMAN.includes(type) ? 'marksman' : LETHAL.includes(type) ? 'lethal' : 'fighter';
   const by = (...tags) => enemies.filter(n => tags.some(t => data.champions[n].tags.includes(t))), dealers = dmg => enemies.filter(n => data.champions[n].dmg === dmg && damageShare(data, n) === 1);
   const rules = [
-    [by('heal', 'bigHeal'), {tank: CUT.tank, mage: CUT.mage, ench: CUT.mage, marksman: CUT.marksman, lethal: CUT.other, fighter: CUT.other}, l => `${l} hồi máu quá khó chết`],
-    [dealers('ap'), {tank: 'Force of Nature', mage: "Banshee's Veil", marksman: type === 'onh' ? "Wit's End" : 'Maw of Malmortius', lethal: 'Maw of Malmortius', fighter: 'Maw of Malmortius'}, l => `${l} dồn phép là bạn chết`],
-    [dealers('ad'), {tank: "Randuin's Omen", mage: "Zhonya's Hourglass", marksman: 'Guardian Angel', lethal: 'Guardian Angel', fighter: "Death's Dance"}, l => `${l} đánh bạn chết quá nhanh`],
-    [by('engage', 'pick').filter(n => data.champions[n].tags.includes('cc')), {marksman: 'Mercurial Scimitar', fighter: 'Mercurial Scimitar', lethal: 'Edge of Night', mage: "Banshee's Veil", ench: "Mikael's Blessing"}, l => `Hay bị ${l} khống chế rồi chết`],
-    [by('shield'), {mage: "Oceanid's Trident", marksman: "Serpent's Fang", lethal: "Serpent's Fang", fighter: "Serpent's Fang"}, l => `Khiên của ${l} cứu người liên tục`],
-    [by('front'), {mage: 'Void Staff', marksman: "Lord Dominik's Regard", lethal: "Serylda's Grudge", fighter: 'Black Cleaver'}, l => `Không hạ nổi ${l}`],
+    [by('heal', 'bigHeal'), {tank: CUT.tank, mage: CUT.mage, ench: CUT.mage, marksman: CUT.marksman, lethal: CUT.other, fighter: CUT.other}, l => `${l} hồi máu nhiều`],
+    [dealers('ap'), {tank: 'Force of Nature', mage: "Banshee's Veil", marksman: type === 'onh' ? "Wit's End" : 'Maw of Malmortius', lethal: 'Maw of Malmortius', fighter: 'Maw of Malmortius'}, l => `Chịu nhiều sát thương phép từ ${l}`],
+    [dealers('ad'), {tank: "Randuin's Omen", mage: "Zhonya's Hourglass", marksman: 'Guardian Angel', lethal: 'Guardian Angel', fighter: "Death's Dance"}, l => `Chịu nhiều sát thương vật lý từ ${l}`],
+    [by('engage', 'pick').filter(n => data.champions[n].tags.includes('cc')), {marksman: 'Mercurial Scimitar', fighter: 'Mercurial Scimitar', lethal: 'Edge of Night', mage: "Banshee's Veil", ench: "Mikael's Blessing"}, l => `Thường xuyên bị ${l} khống chế`],
+    [by('shield'), {mage: "Oceanid's Trident", marksman: "Serpent's Fang", lethal: "Serpent's Fang", fighter: "Serpent's Fang"}, l => `Lá chắn của ${l} cản nhiều sát thương`],
+    [by('front'), {mage: 'Void Staff', marksman: "Lord Dominik's Regard", lethal: "Serylda's Grudge", fighter: 'Black Cleaver'}, l => `Không hạ được ${l}`],
   ];
   const have = items.map(i => i.name), group = n => data.items[n].group, out = [];
   for (const [who, wants, when] of rules) {
@@ -125,7 +125,7 @@ export function makeBuild(data, draft, mode = 'match') {
     changes++;
   };
 
-  const AP = 'địch nghiêng phép', AD = 'địch nghiêng vật lý', CC = 'địch nhiều khống chế', HEAL = 'địch hồi máu nhiều', TANKY = 'địch nhiều tướng trâu', DIVE = 'địch hay lao vào', SHIELD = 'địch nhiều khiên';
+  const AP = 'địch thiên về phép', AD = 'địch thiên về vật lý', CC = 'địch nhiều khống chế', HEAL = 'địch hồi máu nhiều', TANKY = 'địch nhiều tướng đỡ đòn', DIVE = 'địch nhiều tướng áp sát', SHIELD = 'địch nhiều lá chắn';
   const healers = foe.heal.length + foe.bigHeal.length > 2, locks = foe.locks.length > 2, t = b.type;
 
   if (TANK.includes(t) || MELEE_AD.includes(t) || t === 'critm' || t === 'apf' || t === 'onh' && melee) {
@@ -151,9 +151,9 @@ export function makeBuild(data, draft, mode = 'match') {
       const a = items.findIndex(i => i.name === first), z = items.findIndex(i => i.name === later);
       if (a > z && z >= 0) [items[a], items[z]] = [items[z], items[a]];
       const at = items.find(i => i.name === first);
-      if (at) at.note = `hợp với ${carry} ${hits ? 'đánh thường' : 'dùng chiêu'}`;
+      if (at) at.note = `phù hợp với ${carry}`;
     }
-    if (locks && draft.allies.dragon) put("Mikael's Blessing", `gỡ khống chế cho ${draft.allies.dragon}`);
+    if (locks && draft.allies.dragon) put("Mikael's Blessing", `giải khống chế cho ${draft.allies.dragon}`);
     else if (foe.dive.length > 1) put('Locket of the Iron Solari', DIVE);
   } else if (MAGE.includes(t)) {
     if (foe.tanky && t === 'mburst') put("Liandry's Torment", TANKY, ['Infinity Orb']);
@@ -185,11 +185,11 @@ export function makeBuild(data, draft, mode = 'match') {
   const vn = n => data.items[n].vn, last = items.findLast(i => !i.note)?.name;
   const canPut = n => last && !items.some(i => i.name === n || i.name !== last && group(n) && group(i.name) === group(n));
   let swap = null;
-  if ([...MAGE, 'apf', 'ench'].includes(t) && foe.bigHeal.length && canPut('Morellonomicon')) swap = `${foe.bigHeal[0]} hồi máu mà đội chưa ai giảm được: ${vn('Morellonomicon')} thay ${vn(last)}.`;
-  if (MAGE.includes(t) && foe.shield.length > 1 && foe.shield.length >= foe.bigHeal.length && canPut("Oceanid's Trident")) swap = `Khiên của địch cứu người liên tục: ${vn("Oceanid's Trident")} thay ${vn(last)}.`;
+  if ([...MAGE, 'apf', 'ench'].includes(t) && foe.bigHeal.length && canPut('Morellonomicon')) swap = `${foe.bigHeal[0]} hồi máu nhiều: ${vn('Morellonomicon')} thay ${vn(last)}.`;
+  if (MAGE.includes(t) && foe.shield.length > 1 && foe.shield.length >= foe.bigHeal.length && canPut("Oceanid's Trident")) swap = `Địch nhiều lá chắn: ${vn("Oceanid's Trident")} thay ${vn(last)}.`;
   if (!swap && !healers && foe.bigHeal.length && [...MARKSMAN, ...MELEE_AD, ...LETHAL].includes(t)) {
     const cut = MARKSMAN.includes(t) ? 'Mortal Reminder' : 'Chempunk Chainsword', out = items.find(i => group(cut) && group(i.name) === group(cut))?.name ?? last;
-    if (out && !items.some(i => i.name === cut)) swap = `${foe.bigHeal[0]} hồi máu khó chết: ${vn(cut)} thay ${vn(out)}.`;
+    if (out && !items.some(i => i.name === cut)) swap = `${foe.bigHeal[0]} hồi máu nhiều: ${vn(cut)} thay ${vn(out)}.`;
   }
 
   // Tướng bảo vệ xạ thủ trước nhiều người lao vào thì Kiệt Sức có ích hơn Thiêu Đốt.

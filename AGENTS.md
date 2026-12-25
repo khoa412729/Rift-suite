@@ -11,6 +11,9 @@ Codex and Claude Code are equal technical peers within the owner's task. The own
 - The product was redesigned from scratch and lives in `app/` (design approved 2026-12-25, in `docs/superpowers/specs/`). The previous app is on the archive branch.
 - The single-screen version was judged worse than the previous app. The previous app's architecture is the base: four pages, turn-by-turn draft, full match plan. Keep its features by default and list any drop with a reason (2026-12-25).
 - Its two big gaps must stay fixed: suggestions for every draft situation and team composition, and updating data from patch notes inside the app (2026-12-25).
+- Keep the old app's procedure; its only fault was one long crammed page. Every page is split into steps that each fit one 390×844 phone screen, except the pick list (owner decision, 2026-12-25): set-up, ban, pick; then build (items, runes and skills, swaps); then plan (overview, phases, state of the game, opponents, lanes). Bans are entered per team, up to five each.
+- All text in the app is written Vietnamese, not spoken (owner decision, 2026-12-25): short formal sentences and one term per idea (đội ta, đội địch, tướng đỡ đòn, chiêu cơ động, cấu rỉa, áp sát, trang bị). `app/tests/wording.test.mjs` rejects the spoken words found so far; extend it when a new one appears.
+- Advice must fit the lane being played: only the jungler is told to use Smite, and a champion that also plays a lane gets no jungle-only early tip.
 - The product is one HTML file that runs offline. Do not host it on a website or add anything that needs the network (2026-12-25).
 - Add information only when it changes a piece of advice. Damage tables, prices, formulas and combination catalogues are out of scope.
 - In-game testing stays deferred (2026-12-10). Do not ask the owner for routine in-game checks.

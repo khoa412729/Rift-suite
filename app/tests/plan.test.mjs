@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
 import {makePlan, planText} from '../src/play.js';
+import {lanesOf} from '../src/base.js';
 
 const five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
 const plan = (lane, me, allies, enemies, opt) => makePlan(data, draft({lane, me, allies: five(allies), enemies: five(enemies)}), opt);
@@ -67,5 +68,18 @@ test('1.500 đội hình: câu nào cũng ngắn, trọn câu, không lặp lạ
     assert.equal(new Set(flow).size, flow.length, `${at} lặp: ${flow.join(' | ')}`);
     const t = planText(data, d, p);
     assert.ok(t.includes(d.me) && t.length < 1500, at);
+  }
+});
+
+test('lời khuyên hợp với vị trí: chỉ người đi rừng dùng Trừng Phạt, mẹo đầu trận không lẫn giữa đi rừng và đi đường', () => {
+  for (let i = 0; i < 400; i++) {
+    const d = randomDraft(i + 3000, {full: true}), p = makePlan(data, d);
+    if (d.lane !== 'jungle') assert.doesNotMatch(p.objectives.map(o => o.text).join(' '), /Trừng Phạt/, `#${i} ${d.me} ${d.lane}`);
+    const names = planText(data, d, p).match(/^Vai trò: (.*)\.$/m)?.[1].replace(/\([^)]*\)/g, '').split(',').map(x => x.trim()) ?? [];
+    assert.equal(new Set(names).size, names.length, `#${i} mỗi người chỉ nêu một lần: ${names}`);
+  }
+  for (const [n, c] of Object.entries(data.champions)) {
+    const lanes = lanesOf(data, n);
+    if (lanes.includes('jungle') && lanes.length > 1) assert.doesNotMatch(c.early, /ăn lính|rừng tới|gank|dọn rừng/, `${n}: ${c.early}`);
   }
 });

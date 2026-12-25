@@ -27,33 +27,33 @@ test('M04, H14 biết một tướng địch: nói về cặp đấu, chưa nói
 });
 
 test('gặp đối thủ khắc mình thì dặn nhường, khắc được đối thủ thì dặn ép', () => {
-  assert.match(play('baron', 'Nasus', [], ['Darius']).early, /^Darius đang có lợi/);
-  assert.match(play('baron', 'Darius', [], ['Nasus']).early, /^Ép Nasus/);
+  assert.match(play('baron', 'Nasus', [], ['Darius']).early, /^Darius có lợi thế/);
+  assert.match(play('baron', 'Darius', [], ['Nasus']).early, /^Gây áp lực lên Nasus/);
 });
 
 test('M01 Master Yi, đội không có người mở: không bảo Yi vào trước, không lao vào hang Rồng mù', () => {
   const p = play('jungle', 'Master Yi', ['Shen', null, 'Veigar', 'Jinx', 'Lulu'], ['Darius', 'Vi', 'Ahri', 'Ashe', 'Nautilus']);
-  assert.match(p.fight, /Đợi/);
-  assert.match(p.goal, /có mắt/);
+  assert.match(p.fight, /^Chờ/);
+  assert.match(p.goal, /kiểm soát tầm nhìn/);
 });
 
 test('M02, H15 đội có Jinx, địch ba người lao vào: người bảo vệ đứng cạnh Jinx, không đi lẻ', () => {
   for (const [me, allies] of [['Janna', ['Garen', 'Master Yi', 'Ahri', 'Jinx']], ['Braum', ['Garen', 'Master Yi', 'Lux', 'Jinx']]]) {
     const p = play('support', me, allies, ['Camille', 'Nocturne', 'Fizz', 'Ashe', 'Nautilus']);
     assert.match(p.fight, /Jinx/);
-    assert.match(p.goal, /không ai đi lẻ/);
+    assert.match(p.goal, /tránh đi lẻ/);
   }
 });
 
 test('M05 đội toàn sát thương vật lý, địch nhiều giáp: có cảnh báo', () => {
-  assert.match(play('mid', 'Yasuo', ['Riven', 'Lee Sin', null, 'Jinx', 'Pyke'], ['Malphite', 'Rammus', 'Ahri', 'Ashe', 'Nautilus']).goal, /toàn sát thương vật lý/);
+  assert.match(play('mid', 'Yasuo', ['Riven', 'Lee Sin', null, 'Jinx', 'Pyke'], ['Malphite', 'Rammus', 'Ahri', 'Ashe', 'Nautilus']).goal, /chỉ có sát thương vật lý/);
 });
 
 test('M06, H16 tướng đẩy lẻ: kéo người ở đường xa nhưng vẫn nhập đội khi đánh lớn', () => {
   for (const me of ['Fiora', 'Jax']) {
     const p = play('baron', me, [null, 'Vi', 'Ahri', 'Jinx', 'Lulu'], ['Garen', 'Lee Sin', 'Lux', 'Ashe', 'Nautilus']);
-    assert.match(p.goal, /đẩy đường/);
-    assert.match(p.goal, /nhập đội/);
+    assert.match(p.goal, /Đẩy đường/);
+    assert.match(p.goal, /Hội quân/);
   }
 });
 
@@ -70,7 +70,7 @@ test('M07, M08, H11, H12, H13: coi chừng đúng một mối nguy có thật b�
 });
 
 test('H17 Nautilus vừa mở vừa bảo vệ: nói rõ thứ tự', () => {
-  assert.match(play('support', 'Nautilus', ['Garen', 'Master Yi', 'Lux', 'Jinx'], ['Camille', 'Nocturne', 'Fizz', 'Ashe', 'Soraka']).fight, /sau đó quay lại giữ Jinx/);
+  assert.match(play('support', 'Nautilus', ['Garen', 'Master Yi', 'Lux', 'Jinx'], ['Camille', 'Nocturne', 'Fizz', 'Ashe', 'Soraka']).fight, /sau đó quay lại bảo vệ Jinx/);
 });
 
 test('đi rừng: chỉ ra đường nên gank khi có lý do cụ thể', () => {
@@ -99,13 +99,13 @@ test('1.000 đội hình ngẫu nhiên: mỗi dòng tối đa 25 chữ, cả đ�
 
 test('M09 Kindred, đội mạnh về sau gặp đội mạnh sớm: tránh đánh sớm trong rừng, có mắt rồi mới vào Rồng', () => {
   const p = play('jungle', 'Kindred', ['Kayle', null, 'Veigar', 'Jinx', 'Soraka'], ['Renekton', 'Lee Sin', 'Ahri', 'Ashe', 'Nautilus']);
-  assert.match(p.early, /^Tránh gặp Lee Sin/);
-  assert.match(p.goal, /có mắt rồi đợi/);
+  assert.match(p.early, /^Tránh đối đầu với Lee Sin/);
+  assert.match(p.goal, /kiểm soát tầm nhìn và chờ/);
 });
 
 test('H18 Fiora, đội nhiều người đánh lẻ: vẫn nói rõ đánh ai khi giao tranh', () => {
   const p = play('baron', 'Fiora', [null, 'Lee Sin', 'Yasuo'], ['Garen', 'Vi', 'Ahri']);
-  assert.match(p.fight, /đánh người/);
+  assert.match(p.fight, /đánh đủ điểm yếu trên tướng/);
 });
 
 // B05 và H08 của bộ mẫu cũ kiểm tra việc người chơi tự khóa một lối lên đồ. App mới bỏ nút khóa đó nên hai mẫu này không còn áp dụng.

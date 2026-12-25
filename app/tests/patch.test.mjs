@@ -102,7 +102,7 @@ test('bản cập nhật mới hơn bảng tỉ lệ thắng thì tính vào đi
   assert.ok(s(fresh, 'Kayle', 'baron') > s(old, 'Kayle', 'baron') + 0.5);
   assert.ok(s(fresh, 'Fizz', 'jungle') < s(old, 'Fizz', 'jungle') - 0.5);
   assert.equal(s(fresh, 'Fizz', 'mid'), s(old, 'Fizz', 'mid'));
-  assert.match(scorePick(fresh, draft({lane: 'baron'}), 'Kayle').reasons.find(r => r.kind === 'patch').text, /mạnh lên ở bản 9\.9/);
+  assert.match(scorePick(fresh, draft({lane: 'baron'}), 'Kayle').reasons.find(r => r.kind === 'patch').text, /Được tăng sức mạnh ở bản 9\.9/);
   assert.equal(patchEffect(fresh, 'Garen', 'baron'), null);
 });
 
