@@ -8,11 +8,19 @@ Codex and Claude Code are equal technical peers within the owner's task. The own
 
 - Only Strategist stays, and it is now the whole Rift Suite. Core, Laboratory and Yi Lab are retired. Their last state is the branch `archive/before-strategist-only`; read from it when an ability note or item description is useful, and do not bring the modules back.
 - This replaces the earlier Core-first order, the Strategist freeze and every roadmap that depended on them.
-- The product is being redesigned from scratch. The design is in `docs/superpowers/specs/`. `strategy/` is the previous app, kept until the new one replaces it; do not extend it.
+- The product was redesigned from scratch and lives in `app/` (design approved 2026-12-25, in `docs/superpowers/specs/`). The previous app is on the archive branch.
 - Add information only when it changes a piece of advice. Damage tables, prices, formulas and combination catalogues are out of scope.
 - In-game testing stays deferred (2026-12-10). Do not ask the owner for routine in-game checks.
 - Public community sources may be used for research as minimal facts in our own words, within each site's terms (2026-12-10).
 - The owner's in-game captures are the best source for the version they were taken on. A later official Riot change overrides them.
+
+## Layout
+
+- `app/data/*.json`: champions, builds, items, runes, spells, counters, synergies, win rates. Edited by hand; these files are the source of truth.
+- `app/src/pick.js`, `build.js`, `play.js`, `match.js`: pure functions. `ui.js`, `style.css`, `index.html`: the one screen.
+- `app/build.mjs` writes the single offline file `app/dist/rift-suite.html`. Rebuild and commit it with every change under `app/data`, `app/src` or `app/assets`; CI compares them.
+- Checks: `node --test app/tests/*.test.mjs`, `node --test app/tests/ui.browser.mjs` (Playwright), `node app/build.mjs --check`.
+- Text limits, enforced by tests: pick screen 70 words, build and play 140 words, each play line 25 words.
 
 ## Working rules
 
