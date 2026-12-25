@@ -1,18 +1,26 @@
 # Rift Suite
 
-Unified public development workspace. No release promotion.
+Trợ lý lúc chọn tướng cho Tốc Chiến: nên cấm hay chọn ai, lên đồ gì, vào trận chơi thế nào.
 
-Current focus (owner direction, 2026-12-24): finish Core first, on `dev/prematch-decision-intelligence` ([PR #5](https://github.com/khoa412729/Rift-suite/pull/5)). Strategist and Laboratory are frozen until Core is accepted. Public visibility does not license third-party game data in this repository; see [source rights](core/sources/rights_review.json).
+**Dùng:** tải `app/dist/rift-suite.html` rồi mở bằng trình duyệt. App chạy không cần mạng, không gửi gì ra ngoài.
 
-- [Core](core/README.md) — shared knowledge and provenance.
-- [Strategy](strategy/README.md) — tactical decision support.
-- [Laboratory](laboratory/README.md) — simulation and QA.
-- [Yi Lab](yi-lab/README.md) — Master Yi specialized interaction model and simulation.
+1. Chọn đường của bạn. App hiện ba tướng nên cấm.
+2. Gõ tên tướng địch và đồng đội (gõ tắt như `mf`, `yi` cũng được). App hiện ba tướng nên chọn và lý do.
+3. Thêm tướng tủ một lần ở màn đầu, app sẽ ưu tiên những tướng đó.
+4. Chạm vào tướng bạn chọn. App hiện đồ, ngọc, phép và cách chơi cho đúng trận này.
 
-The full Git history and evidence migrations have been verified, and all four module CI workflows have passed on their accepted module trees. Historical branches and tags are namespaced under `legacy/original/<module>/`. Full GitHub evidence is preserved on `archive/migration-evidence-20261208T025044Z`.
+## Sửa và cập nhật
 
-See [repository routing contract](AGENTS.md), [operational cutover](migration/OPERATIONAL_CUTOVER.md), [machine-readable acceptance](migration/acceptance.json) and [migration results](migration/migration-result.json). The owner reported deletion of the three original Rift repositories, confirmed by HTTP 404. Yi-Lab source has also been removed by the owner (HTTP 404 confirmed). Post-decommissioning integrity and all four fresh CI workflows passed on `a972aea6db90a1055892e88f8075bfb71d3b4147`; technical migration is closed. See acceptance.json for evidence and residual external-integration scope. Candidate CI is not product release approval.
+| Muốn | Làm |
+|---|---|
+| Sửa lời khuyên, đồ, khắc chế | sửa file trong `app/data/` |
+| Cập nhật tỉ lệ thắng | `node app/tools/update-meta.mjs` |
+| Thêm ảnh tướng mới | `python3 app/tools/update-icons.py THU_MUC_TAM` |
+| Dựng lại file app | `node app/build.mjs` |
+| Kiểm tra | `node --test app/tests/*.test.mjs` và `node --test app/tests/ui.browser.mjs` (cần Playwright) |
 
-For historical run and artifact IDs, use the [legacy evidence index](migration/LEGACY_EVIDENCE_INDEX.md). The completed migration workflow is retired; its original definition remains under `migration/retired-workflows/` for recovery reference only.
+Tỉ lệ thắng lấy từ bảng công khai của Tencent, máy chủ Trung Quốc, từ Cao Thủ trở lên. Ngày lấy số hiện ngay trong app.
 
-Yi Lab original history: `legacy/original/yi-lab/`; evidence: `archive/yi-lab-evidence-20261208T033332Z`. See [Yi Lab migration result](migration/yi-lab-result.json) and [Yi Lab acceptance](migration/YI_LAB_CUTOVER.md). The Yi Lab import workflow is retired. Independent QA and release gates remain in force.
+[Bản thiết kế](docs/superpowers/specs/2026-12-24-rift-suite-design.md). Core, Laboratory, Yi Lab và app Strategist cũ nằm ở nhánh `archive/before-strategist-only`.
+
+Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ. Tên và hình ảnh trong game thuộc Riot Games.

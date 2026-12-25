@@ -1,9 +1,0 @@
-{
-  "checks": 44310,
-  "scenarios": 684,
-  "complete": 684,
-  "failures": [],
-  "seconds": 12.68,
-  "ui_controls": "pass",
-  "runtime_errors": []
-}

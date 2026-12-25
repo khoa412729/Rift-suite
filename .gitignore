@@ -1,4 +1,4 @@
 # Python bytecode and local tool output
 __pycache__/
 *.pyc
-/core/out/
+node_modules/

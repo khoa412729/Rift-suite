@@ -1,0 +1,109 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {data, LANES} from './load.mjs';
+import {readMeta} from '../tools/update-meta.mjs';
+
+const {champions, builds, items, runes, spells, counters, synergies, meta} = data;
+const words = s => s.trim().split(/\s+/).length;
+const each = f => Object.entries(builds).flatMap(([n, ls]) => Object.entries(ls).flatMap(([l, b]) => [b, b.alt].filter(Boolean).map(x => f(n, l, x))));
+
+test('đủ 144 tướng, tướng nào cũng có đủ câu và không quá dài', () => {
+  assert.equal(Object.keys(champions).length, 144);
+  for (const [n, c] of Object.entries(champions)) {
+    assert.ok(['ad', 'ap', 'mix'].includes(c.dmg), n);
+    assert.ok(c.tags.length >= 2, n);
+    for (const [k, max] of [['role', 8], ['early', 24], ['fight', 25], ['threat', 26]]) {
+      assert.ok(c[k] && words(c[k]) <= max, `${n} ${k}: ${c[k]}`);
+      assert.doesNotMatch(c[k], /undefined|TODO|\?\?/);
+    }
+  }
+});
+
+test('tên gọi tắt không trỏ tới hai tướng', () => {
+  const seen = new Map();
+  for (const [n, c] of Object.entries(champions)) for (const a of c.alias) {
+    assert.ok(!seen.has(a), `${a}: ${n} và ${seen.get(a)}`);
+    seen.set(a, n);
+  }
+});
+
+test('tướng nào cũng có bộ đồ cho mọi đường có trong bảng tỉ lệ thắng', () => {
+  for (const n of Object.keys(champions)) assert.ok(Object.keys(builds[n] ?? {}).length, n);
+  for (const n of Object.keys(builds)) assert.ok(champions[n], n);
+  for (const l of LANES) for (const n of Object.keys(meta.lanes[l])) assert.ok(builds[n]?.[l], `${n} ${l}`);
+});
+
+test('bộ đồ đúng luật: 5 món khác nhau, 1 giày, không trùng nhóm mua chung', () => {
+  each((n, l, b) => {
+    assert.equal(b.items.length, 5, `${n} ${l}`);
+    assert.equal(new Set(b.items).size, 5, `${n} ${l}`);
+    for (const i of b.items) assert.ok(items[i]?.vn && !items[i].boots, `${n} ${l} ${i}`);
+    assert.ok(items[b.boots]?.boots, `${n} ${l} ${b.boots}`);
+    const g = b.items.map(i => items[i].group).filter(Boolean);
+    assert.equal(new Set(g).size, g.length, `${n} ${l} trùng nhóm ${g}`);
+  });
+});
+
+test('ngọc đúng luật: 1 ngọc chính, 3 ngọc cùng nhánh khác hàng, 1 ngọc nhánh khác', () => {
+  each((n, l, b) => {
+    const [key, a, c, d, e] = b.runes.map(r => runes[r] ?? assert.fail(`${n} ${l} ${r}`));
+    assert.equal(key.tree, 'Keystone', `${n} ${l}`);
+    assert.equal(new Set([a, c, d].map(r => r.tree)).size, 1, `${n} ${l}`);
+    assert.deepEqual([a, c, d].map(r => r.row), [1, 2, 3], `${n} ${l}`);
+    assert.notEqual(e.tree, a.tree, `${n} ${l}`);
+    assert.notEqual(e.tree, 'Keystone', `${n} ${l}`);
+  });
+});
+
+test('phép và thứ tự nâng hợp lệ, đi rừng luôn có Trừng Phạt', () => {
+  for (const [n, ls] of Object.entries(builds)) for (const [l, b] of Object.entries(ls)) {
+    assert.equal(b.spells.length, 2);
+    for (const s of b.spells) assert.ok(spells[s], `${n} ${s}`);
+    assert.equal(b.spells.includes('Smite'), l === 'jungle', `${n} ${l}`);
+    assert.deepEqual([...b.skill].sort(), ['E', 'Q', 'W'], `${n} ${l}`);
+  }
+});
+
+test('khắc chế và cặp hợp nhau: tên đúng, có lý do, không trùng', () => {
+  const seen = new Set();
+  for (const {by, vs, power, why} of counters) {
+    assert.ok(champions[by] && champions[vs] && by !== vs, `${by} ${vs}`);
+    assert.ok(power >= 1 && power <= 5 && why && words(why) <= 12, `${by} ${vs}`);
+    assert.ok(!seen.has(`${by}|${vs}`), `trùng ${by} ${vs}`);
+    seen.add(`${by}|${vs}`);
+  }
+  const pair = new Set();
+  for (const {a, b, power, why} of synergies) {
+    assert.ok(champions[a] && champions[b] && a !== b, `${a} ${b}`);
+    assert.ok(power >= 1 && power <= 5 && why && words(why) <= 12, `${a} ${b}`);
+    const k = [a, b].sort().join('|');
+    assert.ok(!pair.has(k), `trùng ${k}`);
+    pair.add(k);
+  }
+});
+
+test('tỉ lệ thắng: có ngày, có nguồn, số hợp lý', () => {
+  assert.match(meta.date, /^\d{4}-\d\d-\d\d$/);
+  assert.ok(meta.source && meta.tier);
+  for (const l of LANES) {
+    const rows = Object.entries(meta.lanes[l]);
+    assert.ok(rows.length >= 20, `${l} ${rows.length}`);
+    for (const [n, [win, pick, ban]] of rows) {
+      assert.ok(champions[n], n);
+      assert.ok(win > 35 && win < 65 && pick >= 0 && pick <= 100 && ban >= 0 && ban <= 100, `${n} ${l}`);
+    }
+  }
+});
+
+test('đọc bảng gốc: đúng đường, đổi tên tướng, báo lỗi khi gặp tướng lạ', () => {
+  const list = {heroList: {1: {poster: 'x/MonkeyKing_0.jpg'}, 2: {poster: 'x/Leona_0.jpg'}, 3: {poster: 'x/Naafiri_0.jpg'}}};
+  const row = (hero_id, w, dtstatdate = '20261223') => ({hero_id, win_rate: w, appear_rate: '0.05', forbid_rate: '0.1', dtstatdate});
+  const known = ['Wukong', 'Leona'];
+  const full = {1: [], 2: [row('1', '0.512')], 3: [], 4: [row('2', '0.49')], 5: []};
+  const m = readMeta({data: {2: full}}, list, known);
+  assert.equal(m.date, '2026-12-23');
+  assert.deepEqual(m.lanes.baron, {Wukong: [51.2, 5, 10]});
+  assert.deepEqual(m.lanes.support, {Leona: [49, 5, 10]});
+  assert.throws(() => readMeta({data: {2: {...full, 1: [row('3', '0.5')]}}}, list, known), /Naafiri/);
+  assert.throws(() => readMeta({data: {}}, list, known), /không có số liệu/);
+});
