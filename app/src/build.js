@@ -1,5 +1,5 @@
 // Lên đồ, ngọc, phép cho trận này: lấy bộ gốc rồi đổi tối đa ba món theo đội địch, món nào đổi cũng ghi vì sao.
-import {damageOf, lanesOf} from './pick.js';
+import {damageOf, damageShare, lanesOf, join} from './base.js';
 
 const MAX_CHANGES = 3;
 const LANE_VN = {baron: 'Baron', jungle: 'rừng', mid: 'giữa', dragon: 'Rồng', support: 'hỗ trợ'};
@@ -49,7 +49,44 @@ function variant(data, draft, base, foe) {
   }[alt.when]();
 }
 
-export function makeBuild(data, draft) {
+/** Món khởi đầu: đường hỗ trợ có món riêng, còn lại theo kiểu lên đồ. */
+export function startItem(type, lane) {
+  if (lane === 'support') return TANK.includes(type) || MELEE_AD.includes(type) ? 'Relic Shield' : 'Spectral Sickle';
+  if (type === 'tank') return 'Ruby Crystal';
+  if ([...MAGE, 'apf', 'ench'].includes(type)) return 'Amplifying Tome';
+  return type === 'onh' || type === 'critaa' ? 'Dagger' : 'Long Sword';
+}
+
+const CUT = {tank: 'Thornmail', mage: 'Morellonomicon', marksman: 'Mortal Reminder', other: 'Chempunk Chainsword'};
+/** Món nên đổi khi gặp đúng tình huống đó trong trận: vì ai, mua gì, bỏ gì. */
+function swapsFor(data, type, items, enemies) {
+  const kind = TANK.includes(type) ? 'tank' : type === 'ench' ? 'ench' : [...MAGE, 'apf'].includes(type) ? 'mage' : MARKSMAN.includes(type) ? 'marksman' : LETHAL.includes(type) ? 'lethal' : 'fighter';
+  const by = (...tags) => enemies.filter(n => tags.some(t => data.champions[n].tags.includes(t))), dealers = dmg => enemies.filter(n => data.champions[n].dmg === dmg && damageShare(data, n) === 1);
+  const rules = [
+    [by('heal', 'bigHeal'), {tank: CUT.tank, mage: CUT.mage, ench: CUT.mage, marksman: CUT.marksman, lethal: CUT.other, fighter: CUT.other}, l => `${l} hồi máu quá khó chết`],
+    [dealers('ap'), {tank: 'Force of Nature', mage: "Banshee's Veil", marksman: type === 'onh' ? "Wit's End" : 'Maw of Malmortius', lethal: 'Maw of Malmortius', fighter: 'Maw of Malmortius'}, l => `${l} dồn phép là bạn chết`],
+    [dealers('ad'), {tank: "Randuin's Omen", mage: "Zhonya's Hourglass", marksman: 'Guardian Angel', lethal: 'Guardian Angel', fighter: "Death's Dance"}, l => `${l} đánh bạn chết quá nhanh`],
+    [by('engage', 'pick').filter(n => data.champions[n].tags.includes('cc')), {marksman: 'Mercurial Scimitar', fighter: 'Mercurial Scimitar', lethal: 'Edge of Night', mage: "Banshee's Veil", ench: "Mikael's Blessing"}, l => `Hay bị ${l} khống chế rồi chết`],
+    [by('shield'), {mage: "Oceanid's Trident", marksman: "Serpent's Fang", lethal: "Serpent's Fang", fighter: "Serpent's Fang"}, l => `Khiên của ${l} cứu người liên tục`],
+    [by('front'), {mage: 'Void Staff', marksman: "Lord Dominik's Regard", lethal: "Serylda's Grudge", fighter: 'Black Cleaver'}, l => `Không hạ nổi ${l}`],
+  ];
+  const have = items.map(i => i.name), group = n => data.items[n].group, out = [];
+  for (const [who, wants, when] of rules) {
+    const item = wants[kind];
+    if (!who.length || !item || !data.items[item] || have.includes(item) || out.some(s => s.item === item)) continue;
+    const old = items.find(i => group(item) && group(i.name) === group(item)) ?? items.filter(i => !data.items[i.name].boots && group(i.name) !== 'quest').findLast(i => !i.note) ?? items.at(-1);
+    if (group(old.name) === 'quest') continue;
+    out.push({item, out: old.name, when: `${when(join(who.slice(0, 2)))}.`});
+  }
+  return out.slice(0, 4);
+}
+
+/** `mode`: 'match' đổi theo trận, 'base' là bộ gốc, 'alt' là kiểu lên đồ khác của tướng này. */
+export function makeBuild(data, draft, mode = 'match') {
+  if (mode !== 'match') {
+    const {base, why} = pickBase(data, draft), b = mode === 'alt' && base.alt ? {...base, ...base.alt} : base;
+    return finish(data, draft, {type: b.type, items: b.items.map(name => ({name, note: null})), boots: {name: b.boots, note: null}, runes: b.runes, spells: b.spells, base, why: why ?? (b === base ? base.note ?? null : b.why ?? null), swap: null, changes: 0});
+  }
   const enemies = Object.values(draft.enemies), foe = readTeam(data, enemies);
   const {base, why: borrowed} = pickBase(data, draft);
   const useAlt = variant(data, draft, base, foe);
@@ -159,7 +196,11 @@ export function makeBuild(data, draft) {
   const spells = [...b.spells];
   if (draft.lane === 'support' && spells[1] === 'Ignite' && foe.dive.length > 1 && TANK.includes(t)) spells[1] = 'Exhaust';
 
-  const order = items.slice();
+  return finish(data, draft, {type: t, items, boots, runes: b.runes, spells, base: {...base, skill: b.skill}, why: borrowed ?? (useAlt ? b.why : base.note ?? null), swap, changes, useAlt});
+}
+
+function finish(data, draft, {type, items, boots, runes, spells, base, why, swap, changes, useAlt = false}) {
+  const order = items.slice(), {skill} = base;
   order.splice(1, 0, boots);
-  return {type: t, items: order, runes: b.runes, spells, skill: b.skill.join(''), why: borrowed ?? (useAlt ? b.why : base.note ?? null), swap, changes};
+  return {type, start: startItem(type, draft.lane), items: order, runes, spells, skill: skill.join(''), levels: [...(base.open ?? skill.join('')), skill[0], 'R'], why, swap, swaps: swapsFor(data, type, order, Object.values(draft.enemies)), changes, hasAlt: Boolean(base.alt), useAlt, own: Boolean(base.own)};
 }

@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
+import {makePlan, planText} from '../src/play.js';
+
+const five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
+const plan = (lane, me, allies, enemies, opt) => makePlan(data, draft({lane, me, allies: five(allies), enemies: five(enemies)}), opt);
+const lines = p => [p.win, p.job, p.dont, ...p.phases.flatMap(x => x.lines), ...p.objectives.map(o => o.text), p.power?.text, ...p.threats.map(t => t.text), ...p.lanes.map(l => l.why), p.states.behind, p.states.even, p.states.ahead].filter(Boolean);
+
+test('kế hoạch đủ phần như app cũ: cách thắng, việc của mình, vai trò, năm giai đoạn, mục tiêu, tướng nguy hiểm, các đường, ba thế trận', () => {
+  const p = plan('jungle', 'Rammus', ['Gragas', null, 'Orianna', 'Ezreal', 'Thresh'], ['Garen', 'Lee Sin', 'Yasuo', 'Jinx', 'Leona']);
+  assert.ok(p.win && p.job && p.dont);
+  assert.deepEqual(p.phases.map(x => x.id), ['early', 'gank', 'mid', 'fight', 'late']);
+  assert.ok(p.phases.every(x => x.lines.length));
+  assert.equal(p.roles.carry, 'Ezreal');
+  assert.ok(['Rammus', 'Gragas', 'Thresh'].includes(p.roles.engage));
+  assert.equal(p.threats.length, 5);
+  assert.equal(p.lanes.length, 4);
+  assert.ok(p.objectives.length >= 3 && p.power.us.length === 3);
+});
+
+test('mẹo đánh đúng cặp cùng đường được đưa vào đầu trận', () => {
+  const early = p => p.phases[0].lines.join(' ');
+  assert.match(early(plan('mid', 'Ahri', [], [null, null, 'Yasuo'])), /tường gió/);
+  assert.match(early(plan('support', 'Braum', [], [null, null, null, 'Miss Fortune'])), /khiên E/);
+  for (const [me, vs, text] of data.duels) {
+    const lane = LANES.find(l => data.builds[me][l]);
+    assert.ok(data.champions[me] && data.champions[vs] && lane && wordCount(text) <= 25, `${me} ${vs}`);
+  }
+});
+
+test('đi rừng: đổi phía bùa Đỏ thì đổi bùa bắt đầu, cùng một đường muốn gank', () => {
+  const at = red => plan('jungle', 'Vi', ['Garen', null, 'Orianna', 'Jhin', 'Leona'], ['Shen', 'Lee Sin', 'Ahri', 'Jinx', 'Soraka'], {red}).path;
+  assert.equal(at('baron').start, 'Đỏ');
+  assert.equal(at('dragon').start, 'Xanh');
+  assert.equal(at('baron').gank, at('dragon').gank);
+  assert.match(at('baron').text, /đường Rồng/);
+  assert.equal(plan('mid', 'Ahri', [], []).path, null);
+});
+
+test('các đường: khắc chế thật thì nói lợi hay khó cho đúng bên', () => {
+  const p = plan('mid', 'Orianna', ['Nasus', 'Lee Sin', null, 'Jinx', 'Lulu'], ['Darius', 'Master Yi', 'Zed', 'Ezreal', 'Karma']);
+  const at = l => p.lanes.find(x => x.lane === l);
+  assert.equal(at('baron').edge, -1);
+  assert.match(at('baron').why, /Darius/);
+  assert.equal(at('jungle').edge, 1);
+  assert.match(at('jungle').why, /Master Yi/);
+});
+
+test('mới biết một phần đội hình: không phán bừa, không trống trang', () => {
+  const p = plan('baron', 'Garen', [], []);
+  assert.equal(p.power, null);
+  assert.deepEqual([p.threats, p.lanes], [[], []]);
+  assert.ok(p.job && p.phases[0].lines.length && p.phases.find(x => x.id === 'fight').lines.length);
+  assert.doesNotMatch(lines(p).join(' '), /Đội (bạn )?(toàn|thiếu|mạnh)|Địch (nhiều|mạnh)/);
+});
+
+test('1.500 đội hình: câu nào cũng ngắn, trọn câu, không lặp lại nhau', () => {
+  for (let i = 0; i < 1500; i++) {
+    const d = randomDraft(i, {full: i % 2 === 0}), p = makePlan(data, d, {red: i % 3 ? 'baron' : 'dragon'}), all = lines(p), at = `#${i} ${d.me}`;
+    for (const l of all) {
+      assert.ok(wordCount(l) <= 25, `${at} ${wordCount(l)}: ${l}`);
+      assert.match(l, /^[A-ZĐÀ-Ỹ].*[.!]$/, `${at}: ${l}`);
+      assert.doesNotMatch(l, /undefined|NaN|null|[{}]|\.\.|\s[.,]/, `${at}: ${l}`);
+    }
+    const flow = p.phases.flatMap(x => x.lines);
+    assert.equal(new Set(flow).size, flow.length, `${at} lặp: ${flow.join(' | ')}`);
+    const t = planText(data, d, p);
+    assert.ok(t.includes(d.me) && t.length < 1500, at);
+  }
+});

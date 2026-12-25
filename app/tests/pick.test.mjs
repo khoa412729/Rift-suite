@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
-import {scorePick, suggestPicks, suggestBans, assignLanes, lanesOf, turnNote} from '../src/pick.js';
+import {scorePick, suggestPicks, suggestBans, assignLanes, turnNote} from '../src/pick.js';
+import {lanesOf} from '../src/base.js';
 
 const cases = JSON.parse(fs.readFileSync(new URL('./rank-cases.json', import.meta.url)));
 const all = r => [...r.picks, r.avoid].filter(Boolean);
@@ -137,15 +138,21 @@ test('tướng tủ: được ưu tiên, luôn có mặt trong ba gợi ý nếu
   const d = draft({lane: 'jungle', allies: {mid: 'Orianna', dragon: 'Ezreal'}, enemies: {mid: 'Yasuo', dragon: 'Jinx', support: 'Leona'}});
   const plain = suggestPicks(data, d).picks.map(p => p.name);
   assert.ok(!plain.includes('Vi'));
-  const mine = suggestPicks(data, {...d, pool: ['Vi', 'Ahri']}).picks;
+  const mine = suggestPicks(data, {...d, pool: {Vi: 2, Ahri: 2}}).picks;
   assert.equal(mine.length, 3);
   assert.deepEqual(mine.filter(p => p.main).map(p => p.name), ['Vi']);
   assert.ok(!/tủ/.test(words(mine.find(p => p.main))));
-  assert.deepEqual(suggestPicks(data, {...d, pool: ['Vi'], bans: ['Vi']}).picks.filter(p => p.main), []);
+  assert.deepEqual(suggestPicks(data, {...d, pool: {Vi: 2}, bans: ['Vi']}).picks.filter(p => p.main), []);
+});
+
+test('chỉ gợi ý tướng chơi được; hết người chơi được thì gợi ý như thường', () => {
+  const d = draft({lane: 'jungle', pool: {Vi: 1, 'Lee Sin': 2, Ahri: 2}, onlyPool: true});
+  assert.deepEqual(suggestPicks(data, d, 10).picks.map(p => p.name).sort(), ['Lee Sin', 'Vi']);
+  assert.equal(suggestPicks(data, {...d, bans: ['Vi', 'Lee Sin']}).picks.length, 3);
 });
 
 test('tướng tủ bị khắc nặng: không ép chọn, mà nhắc nên tránh', () => {
-  const d = draft({lane: 'jungle', enemies: {jungle: 'Rammus', baron: 'Jax', support: 'Nautilus', mid: 'Lissandra'}, pool: ['Master Yi']});
+  const d = draft({lane: 'jungle', enemies: {jungle: 'Rammus', baron: 'Jax', support: 'Nautilus', mid: 'Lissandra'}, pool: {'Master Yi': 2}});
   const r = suggestPicks(data, d);
   assert.ok(!r.picks.some(p => p.name === 'Master Yi'));
   assert.equal(r.avoid.name, 'Master Yi');
@@ -154,8 +161,8 @@ test('tướng tủ bị khắc nặng: không ép chọn, mà nhắc nên trán
 test('cấm: không khuyên cấm tướng tủ của mình, ưu tiên kẻ khắc tướng tủ', () => {
   const open = suggestBans(data, draft({lane: 'jungle'})).map(b => b.name).filter(n => data.builds[n].jungle);
   assert.ok(open.length);
-  assert.ok(!suggestBans(data, draft({lane: 'jungle', pool: open})).some(b => open.includes(b.name)));
-  assert.match(suggestBans(data, draft({lane: 'jungle', pool: ['Master Yi']})).map(words).join(' '), /Khắc Master Yi/);
+  assert.ok(!suggestBans(data, draft({lane: 'jungle', pool: Object.fromEntries(open.map(n => [n, 2]))})).some(b => open.includes(b.name)));
+  assert.match(suggestBans(data, draft({lane: 'jungle', pool: {'Master Yi': 2}})).map(words).join(' '), /Khắc Master Yi/);
 });
 
 test('các cặp khắc chế và phối hợp của app cũ đều còn', () => {

@@ -4,27 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:">
-<meta name="theme-color" content="#0c3138">
+<meta name="theme-color" content="#14161d">
 <title>Rift Suite</title>
 <style>/*STYLE*/</style>
 </head>
 <body>
-<section class="board" aria-label="Đội hình">
-  <div class="lanes" id="lanes" role="group" aria-label="Đường của bạn"></div>
-  <div class="tag">Địch<button id="fresh" type="button">Trận mới</button></div>
-  <div class="row foe" id="enemies"></div>
-  <div class="tag">Đội mình</div>
-  <div class="row us" id="allies"></div>
-  <div class="held" id="held" hidden></div>
-  <div class="find" id="find">
-    <input id="q" type="text" placeholder="Gõ tên tướng" aria-label="Gõ tên tướng" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
-    <button id="to" type="button"></button>
+<nav class="tabs" id="tabs" aria-label="Các trang">
+  <button type="button" data-page="draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M4 4v4l7 7M4 4h4l7 7M20 4l-5 5M20 4v4l-4 4M20 4h-4M6 14l-2 2 4 4 2-2M18 14l2 2-4 4-2-2"/></svg>Chọn tướng</button>
+  <button type="button" data-page="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 11H6zM9 9V7a3 3 0 0 1 6 0v2M9 13h6"/></svg>Lên đồ</button>
+  <button type="button" data-page="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg>Kế hoạch</button>
+  <button type="button" data-page="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 5v4h-4M20 12a8 8 0 0 1-14 5l-2-2M4 19v-4h4"/></svg>Cập nhật</button>
+</nav>
+
+<main id="draft" class="page draft">
+  <section class="side us" aria-label="Đội mình"><h2 id="us-head"></h2><div class="tiles" id="us"></div></section>
+  <section class="side them" aria-label="Đội địch"><h2 id="them-head"></h2><div class="tiles" id="them"></div></section>
+  <div class="mid">
+    <div id="turn" class="turn" role="status"></div>
+    <div id="chosen" class="chosen" hidden></div>
+    <details id="setup" class="setup" open><summary id="setup-line"></summary><div id="setup-body"></div></details>
+    <div class="find" id="find">
+      <div class="into" id="into" role="group" aria-label="Thêm vào đâu"></div>
+      <input id="q" type="text" placeholder="Gõ tên tướng" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <div class="found" id="found" role="group" aria-label="Tướng tìm thấy"></div>
+    </div>
+    <div id="bans" class="bans"></div>
+    <section id="advice"></section>
+    <section id="teams"></section>
   </div>
-  <div class="row found" id="found" role="group" aria-label="Tướng tìm thấy"></div>
-  <p class="bans" id="bans"></p>
-  <p class="said" id="said" role="status"></p>
-</section>
-<main class="sheet" id="sheet"></main>
+</main>
+<main id="build" class="page" hidden></main>
+<main id="plan" class="page" hidden></main>
+<main id="data" class="page" hidden></main>
+<p id="toast" class="toast" role="status" hidden></p>
 <script>/*SCRIPT*/</script>
 </body>
 </html>

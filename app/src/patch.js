@@ -1,0 +1,245 @@
+// Cập nhật dữ liệu ngay trên máy, không cần mạng: đọc patch notes của Riot hoặc bảng tỉ lệ thắng do người dùng dán vào,
+// rồi chồng lên dữ liệu gốc. Dữ liệu gốc không bao giờ bị sửa, nên lúc nào cũng quay lại được.
+import {LANES, has, plain} from './base.js';
+
+const DAY = 864e5;
+const HEAD = {
+  champions: ['champion', 'champions', 'champion adjustments', 'champion changes', 'new champion', 'new champions', 'new', 'tuong', 'tuong moi', 'dieu chinh tuong', 'thay doi tuong'],
+  items: ['item', 'items', 'item adjustments', 'item changes', 'new items', 'trang bi', 'dieu chinh trang bi', 'thay doi trang bi'],
+  off: ['systems', 'system changes', 'runes', 'summoner spells', 'spells', 'rift', 'the rift', 'battlefield', 'map', 'ranked', 'bug fixes', 'game modes', 'related articles', 'features', 'events', 'skins',
+    'phep bo tro', 'ngoc', 'ngoc bo tro', 'chien truong', 'he thong', 'thay doi ve he thong', 'xep hang', 'sua loi', 'bai viet lien quan', 'su kien'],
+};
+const LESS_IS_MORE = /cooldown|hoi chieu|cast time|windup|delay|\bprice\b|\bcost\b|\bgia$|tieu hao|damage taken|sat thuong (nhan|ganh)|falloff/;
+const REFUND = /reduc|refund|giam|hoan/;
+const NERF = /ton(e|ing)[^.]{0,40}down|rein(ing)?[^.]{0,30} in\b|dialing back|nerf|pull(ing)? back|giam bot|kim bot|giam suc manh/;
+const SHIFT = /redistribut|shift(ing)?\b|rather than|phan bo|dieu chinh lai/;
+const NOT_A_NAME = /system|adjustment|update|change|stat|reward|penalty|ranked|gameplay|he thong|dieu chinh|thay doi/;
+const BUFF = /buff|boost|stronger|strengthen|extra|more power|some love|tang suc manh|uu ai|cai thien|gia tang/;
+
+const numbers = s => (s.replace(/\([^)]*(level|cấp)[^)]*\)/gi, '').match(/\d+(?:[.,]\d+)?/g) ?? []).map(n => Number(n.replace(',', '.')));
+
+/** Một dòng "trước → sau": phần lợi là số dương, phần hại là số âm. Dòng vừa lợi vừa hại thì trả cả hai. */
+function lineWorth(line) {
+  const [left, after] = line.split('→'), at = left.lastIndexOf(':'), label = plain(at < 0 ? '' : left.slice(0, at)), a = numbers(at < 0 ? left : left.slice(at + 1)), b = numbers(after);
+  if (!a.length) return [];
+  if (!b.length) return /remov|loai bo|bo/.test(plain(after)) ? [-0.5] : [];
+  const mean = l => l.reduce((x, y) => x + y, 0) / l.length;
+  const pairs = a.length === b.length ? a.map((x, i) => [x, b[i]]) : [[mean(a), mean(b)]];
+  const changes = pairs.map(([x, y]) => (y - x) / Math.max(Math.abs(x), 0.01)).filter(c => Math.abs(c) >= 0.01);
+  const flip = LESS_IS_MORE.test(label) && !REFUND.test(label) ? -1 : 1;
+  return [changes.filter(c => c > 0), changes.filter(c => c < 0)].filter(l => l.length)
+    .map(l => flip * Math.sign(l[0]) * Math.min(1, Math.max(0.3, Math.abs(mean(l)) / 0.15)) * l.length / changes.length);
+}
+
+/** Gộp các dòng của một tướng hoặc món đồ: 2 mạnh hẳn, 1 mạnh lên, 0 chỉnh qua chỉnh lại, -1 yếu đi, -2 yếu hẳn. */
+function verdict({worth, intro}) {
+  const up = worth.filter(x => x > 0).reduce((a, b) => a + b, 0), down = -worth.filter(x => x < 0).reduce((a, b) => a + b, 0);
+  const said = plain(intro), word = NERF.test(said) - BUFF.test(said);
+  if (!up && !down) return -word;
+  if (up && down && Math.min(up, down) / Math.max(up, down) >= 0.4) return 0;
+  return Math.sign(up - down) * (Math.abs(up - down) >= 2 && !(up && down && SHIFT.test(said)) ? 2 : 1);
+}
+
+/** So hai số hiệu bản: 7.10 mới hơn 7.3i, 7.3i mới hơn 7.3. */
+const order = v => { const [, a, b, c] = v.match(/^(\d+)\.(\d+)([a-z]?)/) ?? [0, 0, 0, '']; return a * 1e5 + b * 100 + (c ? c.charCodeAt(0) - 96 : 0); };
+
+/** Ngày của bài: mã nguồn trang ghi kiểu máy, còn chép tay thì tiếng Anh ghi tháng trước, tiếng Việt ghi ngày trước. */
+function dateIn(text, vietnamese) {
+  const m = text.match(/\b(20\d\d)-(\d\d)-(\d\d)T/), s = text.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/);
+  // Ngày của bài đứng trước, ngày của các bài liên quan đứng sau.
+  if (m && !(s?.index < m.index)) return m.slice(1).join('-');
+  if (!s) return null;
+  const dayFirst = s[1] > 12 || s[2] <= 12 && vietnamese, [d, mo] = dayFirst ? [s[1], s[2]] : [s[2], s[1]];
+  return mo > 12 || d > 31 ? null : `${s[3]}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
+}
+
+/** Đọc trang patch notes người dùng chép vào, tiếng Anh hay tiếng Việt. Không ra được gì thì trả null. */
+export function readPatch(data, text) {
+  const lines = text.split(/\r?\n/).map(s => s.replace(/[\u200b\u00a0]/g, ' ').trim()).filter(Boolean);
+  const title = text.match(/(patch notes|cập nhật|patch)\s+(\d+\.\d+[a-z]?)\b/i), v = title?.[2].toLowerCase() ?? null, date = dateIn(text, /cập nhật/i.test(title?.[1] ?? ''));
+  const champ = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
+  const item = new Map(Object.entries(data.items).filter(([, i]) => !i.start).flatMap(([n, i]) => [[plain(n), n], [plain(i.vn), n]]));
+  const found = {champions: new Map(), items: new Map()}, unknown = [];
+  let part = null, now = null, waiting = null, lost = null;
+  const open = (kind, name) => { if (!found[kind].has(name)) found[kind].set(name, {name, worth: [], monsters: [], intro: ''}); now = found[kind].get(name); };
+  for (const [i, line] of lines.entries()) {
+    const p = plain(line), arrow = line.includes('→'), next = lines[i + 1] ?? '';
+    if (/^(aaa )?aram\b/.test(p) || HEAD.off.includes(p)) { part = now = waiting = lost = null; if (p === 'related articles' || p === 'bai viet lien quan') break; continue; }
+    const head = ['champions', 'items'].find(k => HEAD[k].includes(p));
+    if (head) { part = head; now = waiting = lost = null; continue; }
+    if (!part || /^\([a-z0-9]\)/i.test(line) && !arrow) continue;
+    if (waiting && !arrow) {
+      // Tiêu đề lạ (có khi bị dịch nhầm): tìm tên tướng trong câu giới thiệu ngay dưới.
+      const said = ` ${p.replace(/[^a-z0-9& ]/g, ' ')} `, name = line.split(' ').length > 5 && [...champ].map(([k, n]) => [said.indexOf(` ${k} `), n]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0]?.[1];
+      if (name) { open('champions', name); now.intro = line; } else lost = waiting;
+      waiting = null;
+      continue;
+    }
+    if (!arrow && part === 'champions') {
+      const [name, title] = line.split(/,\s+/);
+      if (champ.has(p)) { open('champions', champ.get(p)); continue; }
+      if (line === line.toUpperCase() && /\p{L}{2}/u.test(line) && line.split(' ').length < 7) {
+        now = lost = null;
+        if (title && champ.has(plain(name))) continue;
+        if (title) unknown.push(name[0] + name.slice(1).toLowerCase()); else if (!NOT_A_NAME.test(p)) waiting = line;
+        continue;
+      }
+    }
+    if (!arrow && part === 'items' && item.has(p)) { open('items', item.get(p)); continue; }
+    // Món app không dùng tới (đồ ghép, đồ của chế độ khác): đóng món trước lại để khỏi tính nhầm cho nó.
+    if (!arrow && part === 'items' && line.split(' ').length < 7 && !/^(base stats|chi so co ban)/.test(p) && (/^(base stats|chi so co ban)/.test(plain(next)) || !next.includes('→') && next.split(' ').length > 8)) { now = null; continue; }
+    if (!now) { if (arrow && lost) { unknown.push(lost); lost = null; } continue; }
+    if (!arrow) { if (!now.worth.length && line.split(' ').length > 6) now.intro += ` ${line}`; continue; }
+    now.worth.push(...lineWorth(line));
+    now.monsters.push(/monster|quai/.test(p.split(':')[0]));
+  }
+  const list = kind => [...found[kind].values()].map(x => ({name: x.name, dir: verdict(x), ...x.monsters.length && x.monsters.every(Boolean) ? {lanes: ['jungle']} : {}}));
+  const champions = list('champions'), items = list('items');
+  return champions.length || items.length ? {v: v ?? 'không rõ', date, champions, items, unknown} : null;
+}
+
+const TIER = '2', LANE_ID = {1: 'mid', 2: 'baron', 3: 'dragon', 4: 'support', 5: 'jungle'};
+const LANE_WORD = {baron: 'baron', top: 'baron', jungle: 'jungle', rung: 'jungle', jg: 'jungle', mid: 'mid', giua: 'mid', dragon: 'dragon', rong: 'dragon', adc: 'dragon', bot: 'dragon', support: 'support', 'ho tro': 'support', sup: 'support'};
+const percent = s => Math.round(Number(s) * 1e4) / 100;
+
+/** Số liệu của Tencent (chép nguyên trang) hoặc bảng "đường, tướng, thắng, chọn, cấm". */
+export function readRates(data, text, today = null) {
+  const lanes = Object.fromEntries(LANES.map(l => [l, {}])), unknown = new Set();
+  let json = null;
+  try { json = JSON.parse(text); } catch { /* không phải JSON thì thử đọc như bảng */ }
+  if (json) {
+    const rows = json?.data?.[TIER];
+    if (!rows) return null;
+    const lost = [...new Set(Object.keys(LANE_ID).flatMap(k => rows[k] ?? []).map(r => String(r.hero_id)).filter(id => !data.heroes[id]))];
+    const fresh = (data.added ?? []).length === 1 && lost.length === 1 ? {[lost[0]]: data.added[0]} : {};
+    let date = '';
+    for (const [k, lane] of Object.entries(LANE_ID)) for (const r of [...rows[k] ?? []].sort((a, b) => b.appear_rate - a.appear_rate)) {
+      const name = data.heroes[r.hero_id] ?? fresh[r.hero_id];
+      if (!name || !data.champions[name]) { unknown.add(`mã ${r.hero_id}`); continue; }
+      const row = [percent(r.win_rate), percent(r.appear_rate), percent(r.forbid_rate)];
+      if (!row.every(Number.isFinite)) continue;
+      lanes[lane][name] = row;
+      if (String(r.dtstatdate) > date) date = String(r.dtstatdate);
+    }
+    if (!LANES.some(l => Object.keys(lanes[l]).length)) return null;
+    return {meta: {date: date.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3'), source: 'máy chủ Trung Quốc, số của Tencent', tier: 'Cao Thủ trở lên', lanes}, unknown: [...unknown]};
+  }
+  const names = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
+  let good = 0;
+  for (const line of text.split(/\r?\n/)) {
+    const cells = (line.includes(';') ? line.split(';') : line.includes('\t') ? line.split('\t') : line.split(',')).map(s => s.trim()), lane = LANE_WORD[plain(cells[0] ?? '').replace(/^duong /, '')];
+    const row = cells.slice(2, 5).map(s => s === '' ? NaN : Number(s.replace('%', '').replace(',', '.')));
+    if (!lane || row.length < 3 || !row.every(x => x >= 0 && x <= 100)) continue;
+    const name = names.get(plain(cells[1]));
+    if (name) { lanes[lane][name] = row; good++; } else unknown.add(cells[1]);
+  }
+  if (!good) return null;
+  const merged = Object.fromEntries(LANES.map(l => [l, {...data.meta.lanes[l], ...lanes[l]}]));
+  return {meta: {date: today ?? data.meta.date, source: 'bảng bạn tự nhập', tier: data.meta.tier, lanes: merged}, unknown: [...unknown]};
+}
+
+/** Người dùng chỉ có một ô để dán; app tự nhận ra đó là patch notes hay bảng tỉ lệ thắng. */
+export function readPaste(data, text, today) {
+  const rates = readRates(data, text, today);
+  if (rates) return {kind: 'rates', ...rates};
+  const patch = readPatch(data, text);
+  if (!patch) return {kind: 'none'};
+  // Trang không có ngày: bản đã biết thì lấy ngày cũ, bản mới hơn mọi bản đã biết thì coi như ra hôm nay.
+  const known = data.patches ?? [], same = known.find(p => p.v === patch.v);
+  patch.date ??= same?.date ?? (known.every(p => order(p.v) < order(patch.v)) || !order(patch.v) ? today : null);
+  return {kind: 'patch', patch};
+}
+
+export const noUpdates = () => ({v: 1, patches: [], champions: {}, items: {}, gone: [], builds: {}, meta: null});
+
+function newcomer(data, name, {like, lanes}) {
+  const from = data.champions[like], is = t => has(data, like, t);
+  const fight = is('engage') || is('front') ? 'Vào khi đội đứng gần, giữ chân {t} cho cả đội dồn.' : is('peel') ? 'Đứng cạnh {c}, để dành chiêu cho lúc địch lao vào.' : is('dive') ? 'Đợi địch dùng hết khống chế rồi mới vào {t}.' : 'Đứng sau người đỡ đòn, đánh người gần nhất trước rồi mới tới {t}.';
+  return {...from, alias: [], role: `Tướng mới, tính giống ${like}`, early: 'Tướng mới nên chưa có mẹo riêng. Đổi máu ngắn tới khi quen chiêu.', fight,
+    threat: `${name} là tướng mới. Xem trước chiêu khống chế và chiêu lướt, đừng đổi máu khi chưa rõ.`, lanes};
+}
+
+/** Món thay cho món vừa bị bỏ: món hay đi với kiểu lên đồ đó nhất mà chưa có trong bộ và không trùng nhóm. */
+function standIn(tally, items, type, build, at) {
+  const groups = build.filter((_, i) => i !== at).map(n => items[n]?.group).filter(Boolean);
+  return [...tally[type] ?? [], ...tally.all].find(n => items[n] && !build.includes(n) && !groups.includes(items[n].group));
+}
+
+/** Chồng phần cập nhật của người dùng lên dữ liệu gốc, trả về bộ dữ liệu mới. */
+export function applyUpdates(data, u) {
+  const champions = {...data.champions}, builds = {...data.builds}, items = {...data.items}, added = Object.keys(u.champions);
+  for (const [name, c] of Object.entries(u.champions)) {
+    champions[name] = newcomer(data, name, c);
+    const from = Object.values(data.builds[c.like]);
+    builds[name] = Object.fromEntries(c.lanes.map(l => {
+      const b = data.builds[c.like][l] ?? from[0], spells = [...b.spells];
+      if (l === 'jungle') spells[1] = 'Smite'; else if (spells[1] === 'Smite') spells[1] = 'Ignite';
+      return [l, {...b, alt: undefined, note: undefined, spells}];
+    }));
+  }
+  for (const [name, {like}] of Object.entries(u.items)) items[name] = {...data.items[like], vn: name, like};
+  if (u.gone.length) {
+    const count = {all: {}};
+    for (const ls of Object.values(data.builds)) for (const b of Object.values(ls)) for (const n of b.items) for (const t of [b.type, 'all']) (count[t] ??= {})[n] = (count[t][n] ?? 0) + 1;
+    for (const n of u.gone) delete items[n];
+    const rank = t => Object.keys(count[t]).filter(n => items[n] && items[n].group !== 'quest').sort((a, b) => count[t][b] - count[t][a]), tally = Object.fromEntries(Object.keys(count).map(t => [t, rank(t)]));
+    const fix = (b, type) => {
+      const list = [...b.items];
+      list.forEach((n, i) => { if (!items[n]) list[i] = standIn(tally, items, type, list, i) ?? list[i]; });
+      return {...b, items: list, ...b.boots && !items[b.boots] ? {boots: Object.keys(items).find(n => items[n].boots)} : {}};
+    };
+    for (const [n, ls] of Object.entries(builds)) {
+      builds[n] = Object.fromEntries(Object.entries(ls).map(([l, b]) => [l, {...fix(b, b.type), ...b.alt ? {alt: fix(b.alt, b.alt.type ?? b.type)} : {}}]));
+    }
+  }
+  for (const [key, b] of Object.entries(u.builds)) {
+    const [name, lane] = key.split('|');
+    if (builds[name]?.[lane] && b.items.every(i => items[i]) && items[b.boots]) builds[name] = {...builds[name], [lane]: {...builds[name][lane], items: b.items, boots: b.boots, alt: undefined, note: undefined, own: true}};
+  }
+  const patches = [...(data.patches ?? []).filter(p => !u.patches.some(x => x.v === p.v)), ...u.patches].sort((a, b) => order(b.v) - order(a.v) || (b.date ?? '').localeCompare(a.date ?? ''));
+  return {...data, champions, builds, items, patches, added, meta: u.meta ?? data.meta};
+}
+
+/** Bản cập nhật nào mới hơn bảng tỉ lệ thắng thì còn phải tính thêm. Cũ hơn thì tỉ lệ thắng đã phản ánh rồi. */
+export const freshPatches = data => (data.patches ?? []).filter(p => p.date && Date.parse(p.date) > Date.parse(data.meta.date) - 2 * DAY);
+
+export function patchEffect(data, name, lane) {
+  let dir = 0, v = null;
+  for (const p of freshPatches(data)) for (const c of p.champions) {
+    if (c.name !== name || !c.dir || c.lanes && !c.lanes.includes(lane)) continue;
+    dir += c.dir;
+    v ??= p.v;
+  }
+  return dir ? {dir: Math.max(-2, Math.min(2, dir)), v} : null;
+}
+
+/** Món vừa được chỉnh ở bản mới nhất chưa phản ánh vào số liệu. */
+export function itemChange(data, name) {
+  for (const p of freshPatches(data)) { const i = p.items.find(x => x.name === name && x.dir); if (i) return {dir: i.dir, v: p.v}; }
+  return null;
+}
+
+export function restoreUpdates(data, text) {
+  let raw;
+  try { raw = JSON.parse(text); } catch { raw = null; }
+  const out = noUpdates();
+  if (raw?.v !== 1) return out;
+  const list = x => Array.isArray(x) ? x : [], dict = x => x && typeof x === 'object' && !Array.isArray(x) ? Object.entries(x) : [], own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k);
+  const name = s => typeof s === 'string' && s.trim() && s.length <= 30 && !['__proto__', 'constructor'].includes(s);
+  for (const [n, c] of dict(raw.champions)) if (name(n) && !own(data.champions, n) && own(data.builds, c?.like) && list(c.lanes).some(l => LANES.includes(l))) out.champions[n] = {like: c.like, lanes: c.lanes.filter(l => LANES.includes(l))};
+  for (const [n, i] of dict(raw.items)) if (name(n) && !own(data.items, n) && own(data.items, i?.like)) out.items[n] = {like: i.like};
+  const champ = n => own(data.champions, n) || own(out.champions, n), thing = n => own(data.items, n) || own(out.items, n);
+  out.gone = [...new Set(list(raw.gone))].filter(n => own(data.items, n));
+  const rows = (l, ok) => list(l).filter(x => ok(x?.name) && Number.isInteger(x.dir) && Math.abs(x.dir) <= 2).map(({name: n, dir, lanes}) => ({name: n, dir, ...Array.isArray(lanes) && lanes.every(k => LANES.includes(k)) ? {lanes} : {}}));
+  for (const p of list(raw.patches)) if (typeof p?.v === 'string' && p.v.length < 20 && (p.date === null || /^\d{4}-\d\d-\d\d$/.test(p.date))) out.patches.push({v: p.v, date: p.date, champions: rows(p.champions, champ), items: rows(p.items, thing)});
+  for (const [k, b] of dict(raw.builds)) {
+    const [n, l] = k.split('|');
+    if (champ(n) && LANES.includes(l) && list(b?.items).length === 5 && b.items.every(thing) && thing(b.boots)) out.builds[k] = {items: b.items, boots: b.boots};
+  }
+  const m = raw.meta;
+  if (m && /^\d{4}-\d\d-\d\d$/.test(m.date) && typeof m.source === 'string' && typeof m.tier === 'string') {
+    const lanes = Object.fromEntries(LANES.map(l => [l, Object.fromEntries(dict(m.lanes?.[l]).filter(([n, r]) => champ(n) && Array.isArray(r) && r.length === 3 && r.every(x => Number.isFinite(x) && x >= 0 && x <= 100)))]));
+    if (LANES.every(l => Object.keys(lanes[l]).length)) out.meta = {date: m.date, source: m.source.slice(0, 80), tier: m.tier.slice(0, 40), lanes};
+  }
+  return out;
+}
