@@ -5,7 +5,7 @@ import {grade, spread} from '../run.mjs';
 import {loadData} from '../../app/build.mjs';
 
 /** Những câu Strat hiện chưa trả lời được. Làm được câu nào thì xóa câu đó khỏi đây; không được thêm câu mới vào. */
-const OPEN = ['T4', 'N1', 'N4', 'D4', 'D5', 'D6', 'D7', 'D9', 'D12', 'R1', 'R2', 'R6', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'C2'];
+const OPEN = ['T4', 'N1', 'N4', 'C2'];
 
 test('bộ đề hợp lệ: mã không trùng, tướng có thật, không tướng nào ở hai bên', () => {
   const {champions} = loadData();
@@ -24,4 +24,8 @@ test('Strat không trả lời kém đi: câu đã đạt phải giữ, câu v�
 
 test('đo độ thích ứng chạy lại được, ra cùng một số', () => {
   assert.deepEqual(spread('Master Yi', 'jungle', 30), spread('Master Yi', 'jungle', 30));
+});
+
+test('câu giao tranh của Yi đổi theo trận: không cách nói nào chiếm quá 35% số trận', () => {
+  for (const lane of ['baron', 'jungle', 'mid', 'dragon', 'support']) { const s = spread('Master Yi', lane, 150)['giao tranh']; assert.ok(s.top <= 35, `${lane}: ${s.top}%`); }
 });
