@@ -126,12 +126,15 @@ export function buildPage(art, data, {name, lane, note, back, build: b, mode, ch
 }
 
 const EDGE = {1: ['good', 'Lợi thế'], 0: ['', 'Cân bằng'], [-1]: ['bad', 'Bất lợi']};
-const edge = e => `<em class="${EDGE[e][0]}">${EDGE[e][1]}</em>`;
+export const edge = e => `<em class="${EDGE[e][0]}">${EDGE[e][1]}</em>`;
+
+/** Những thứ phải đặt trước khi vào trận: phép, ngọc, trang bị khởi đầu, chiêu nâng trước. */
+export const readyBox = (art, data, b) => `<div class="ready">${kitStrip(art, data, b)}${kitNotes(data, b)}<p>Khởi đầu <b>${esc(data.items[b.start]?.vn ?? b.start)}</b>. Nâng ${b.levels.slice(0, 3).join(', ')}, ưu tiên ${b.skill[0]}.</p></div>`;
 
 /** Những điều cần nhớ khi vào trận, gom vào một màn. */
 export function briefPage(art, data, {name, lane, note, brief, build: b}) {
   return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, aside(note))}
-  <div class="ready">${kitStrip(art, data, b)}${kitNotes(data, b)}<p>Khởi đầu <b>${esc(data.items[b.start]?.vn ?? b.start)}</b>. Nâng ${b.levels.slice(0, 3).join(', ')}, ưu tiên ${b.skill[0]}.</p></div>
+  ${readyBox(art, data, b)}
   <div class="brief">${brief.map(x => `<section><h2>${x.title}${x.who.length ? `<span class="faces">${x.who.map(art.face).join('')}</span><span class="names">${x.who.map(esc).join(', ')}</span>` : ''}${x.edge === null || x.edge === undefined ? '' : edge(x.edge)}</h2>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</section>`).join('')}</div>${button('data-do="copy"', 'Sao chép kế hoạch', 'quiet copy')}`;
 }
 
@@ -165,7 +168,7 @@ function preview(art, data, paste) {
   return `<div class="found-note"><h3>Bản ${esc(paste.patch.v)}${paste.patch.date ? `, ngày ${day(paste.patch.date)}` : ''}</h3><p>Kiểm tra kết quả nhận diện và chỉnh lại nếu chưa đúng.</p>${paste.old ? '<p class="bad">Bản này cũ hơn bảng tỉ lệ thắng hiện tại nên chỉ được ghi nhận, không ảnh hưởng tới gợi ý.</p>' : ''}${rows('champions', art.face, 'Tướng')}${rows('items', art.icon, 'Trang bị')}${unknown(paste.patch.unknown)}<p class="row">${button('data-do="apply"', 'Áp dụng', 'go')}${button('data-do="cancel"', 'Hủy', 'quiet')}</p></div>`;
 }
 
-export function dataPage(art, data, {updates: u, pool, paste, opt, keys, fresh}) {
+export function dataPage(art, data, {updates: u, pool, paste, opt, keys, fresh, backup = true}) {
   const names = Object.keys(data.champions).sort((a, b) => a.localeCompare(b)), pick = (id, label, list, none) => `<label>${label}<select id="${id}">${none ? `<option value="">${none}</option>` : ''}${list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`;
   const goods = Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), latest = data.patches[0];
   const own = [...Object.entries(u.champions).map(([n, c]) => [`champions|${n}`, `${n}: tính theo ${c.like}, vị trí ${join(c.lanes.map(l => LANE[l]))}`]), ...Object.entries(u.items).map(([n, c]) => [`items|${n}`, `${n}: tính theo ${data.items[c.like]?.vn ?? c.like}`]), ...u.gone.map(n => [`gone|${n}`, `${n}: đã bị loại khỏi trò chơi`]), ...Object.keys(u.builds).map(k => [`builds|${k}`, `${k.split('|')[0]}, ${LANE[k.split('|')[1]]}: trang bị tùy chỉnh`]), ...u.patches.map(p => [`patches|${p.v}`, `Bản ${p.v}: ${p.champions.length} tướng, ${p.items.length} trang bị`]), ...u.meta ? [['meta|', `Tỉ lệ thắng ngày ${day(u.meta.date)}, ${u.meta.source}`]] : []];
@@ -181,6 +184,6 @@ export function dataPage(art, data, {updates: u, pool, paste, opt, keys, fresh})
   <form id="new-item"><h4>Trang bị mới</h4><div class="inline"><label>Tên<input id="ni-name" maxlength="30" autocomplete="off"></label>${pick('ni-like', 'Tương tự', goods)}${button('data-do="new-item"', 'Thêm trang bị', 'go')}</div><p>Sau khi thêm, vào trang Trang bị để đưa vào bộ trang bị của tướng.</p></form>
   <form id="old-item"><h4>Trang bị không còn trong trò chơi</h4><div class="inline">${pick('og-name', 'Trang bị', goods)}${button('data-do="gone"', 'Loại bỏ', 'go')}</div><p>Các bộ có trang bị này sẽ tự động chuyển sang lựa chọn phù hợp nhất còn lại.</p></form></details>
   ${own.length ? `<section><h2>Thay đổi đã lưu</h2><ul class="mine">${own.map(([k, t]) => `<li><span>${esc(t)}</span>${button(`data-undo="${esc(k)}"`, 'Xóa', 'quiet')}</li>`).join('')}</ul></section>` : ''}
-  <section><h2>Sao lưu</h2><p>Trình duyệt có thể xóa dữ liệu của tệp mở trực tiếp trên thiết bị. Lưu ra tệp để khôi phục hoặc chuyển sang thiết bị khác.</p><p class="row">${button('data-do="export"', 'Lưu ra tệp', 'go')}<label class="btn quiet">Mở tệp đã lưu<input type="file" id="import" accept=".json,application/json" hidden></label></p></section>
+  ${backup ? `<section><h2>Sao lưu</h2><p>Trình duyệt có thể xóa dữ liệu của tệp mở trực tiếp trên thiết bị. Lưu ra tệp để khôi phục hoặc chuyển sang thiết bị khác.</p><p class="row">${button('data-do="export"', 'Lưu ra tệp', 'go')}<label class="btn quiet">Mở tệp đã lưu<input type="file" id="import" accept=".json,application/json" hidden></label></p></section>` : ''}
   <p class="src">Số liệu gốc: ${esc(data.meta.source)}, ${esc(data.meta.tier)}. Thay đổi sức mạnh được đọc từ patch notes chính thức. Lời khuyên do Rift Suite tổng hợp, không phải của Riot. Ảnh tướng và trang bị thuộc Riot Games. Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ.</p>`;
 }
