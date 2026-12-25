@@ -26,7 +26,7 @@ Nên bản này: giữ đủ các trang và tính năng của app cũ, làm mớ
 
 App đọc từng dòng "trước → sau" của mỗi tướng và món, biết hồi chiêu giảm là tốt còn sát thương giảm là xấu, cộng lại thành mạnh lên, yếu đi hoặc không đổi. Người dùng xem lại và sửa trước khi áp dụng. Chỉ bản ra cùng lúc hoặc sau bảng tỉ lệ thắng mới được cộng trừ, vì bản cũ hơn đã nằm trong tỉ lệ thắng rồi. Dữ liệu gốc không bị sửa, bỏ phần cập nhật là trở lại như cũ.
 
-Đã thử với 12 trang thật của Riot (7.2 tới 7.3i, có cả tiếng Việt) và với chữ chép tay từ trình duyệt. Phần này không đọc được chiêu mới của tướng làm lại; khi đó chỉ biết là có thay đổi.
+Đã thử với 12 trang thật của Riot (7.2 tới 7.3i, có cả tiếng Việt; bản 7.3e chỉ đổi chế độ phụ nên app báo không có gì để cập nhật) và với chữ chép tay từ trình duyệt. Phần này không đọc được chiêu mới của tướng làm lại; khi đó chỉ biết là có thay đổi.
 
 ## Bỏ so với app cũ
 

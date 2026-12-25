@@ -110,6 +110,7 @@ const PAGES = {notes: 'https://wildrift.leagueoflegends.com/vi-vn/news/game-upda
 
 function preview(art, data, paste) {
   if (!paste) return '';
+  if (paste.kind === 'empty') return `<div class="found-note"><h3>Bản ${esc(paste.v)} không đổi tướng hay đồ nào</h3><p>Không cần cập nhật gì. Nếu bài đó có phần tướng hoặc trang bị thì chép lại cả trang rồi dán lần nữa.</p></div>`;
   if (paste.kind === 'none') return '<div class="found-note bad"><h3>App không đọc được đoạn này</h3><p>Hãy chép nguyên cả trang patch notes, từ tiêu đề tới hết phần trang bị.</p></div>';
   const unknown = l => l.length ? `<p class="bad">App chưa có: ${l.map(esc).join(', ')}. Thêm ở mục “Tướng mới, đồ mới” bên dưới.</p>` : '';
   if (paste.kind === 'rates') return `<div class="found-note"><h3>Bảng tỉ lệ thắng ngày ${day(paste.meta.date)}</h3><p>${LANES.map(l => `${LANE[l]} ${Object.keys(paste.meta.lanes[l]).length} tướng`).join(', ')}.</p>${unknown(paste.unknown)}<p class="row">${button('data-do="apply"', 'Dùng bảng này', 'go')}${button('data-do="cancel"', 'Bỏ', 'quiet')}</p></div>`;

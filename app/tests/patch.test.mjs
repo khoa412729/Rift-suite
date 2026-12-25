@@ -191,3 +191,8 @@ test('tên chiêu viết hoa có chữ cái trong ngoặc không bị nhầm là
   const p = readPatch(data, 'PATCH NOTES 9.1\nCHAMPIONS\nGAREN\nWe want him better early on in lane.\n(Q) DECISIVE STRIKE\nBase damage: 30/65/100 → 45/80/115\nVI\n(E) RELENTLESS FORCE\nBase damage: 40/60/80 → 25/45/65');
   assert.deepEqual(p.champions, [{name: 'Garen', dir: 1}, {name: 'Vi', dir: -1}]);
 });
+
+test('bản chỉ đổi chế độ phụ hoặc mới chép phần đầu: nói rõ là không thấy tướng hay đồ nào, không báo lỗi đọc', () => {
+  assert.deepEqual(readPaste(data, 'WILD RIFT PATCH NOTES 9.2B\nNew augments.\nGAME MODE CHANGE\nAAA ARAM\nAatrox\nDamage Taken: 75% → 85%', '2027-05-01'), {kind: 'empty', v: '9.2b'});
+  assert.deepEqual(readPaste(data, 'hôm nay trời đẹp', '2027-05-01'), {kind: 'none'});
+});

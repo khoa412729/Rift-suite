@@ -53,10 +53,12 @@ function dateIn(text, vietnamese) {
   return mo > 12 || d > 31 ? null : `${s[3]}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
+const titleOf = text => text.match(/(patch notes|cập nhật|patch)\s+(\d+\.\d+[a-z]?)\b/i);
+
 /** Đọc trang patch notes người dùng chép vào, tiếng Anh hay tiếng Việt. Không ra được gì thì trả null. */
 export function readPatch(data, text) {
   const lines = text.split(/\r?\n/).map(s => s.replace(/[\u200b\u00a0]/g, ' ').trim()).filter(Boolean);
-  const title = text.match(/(patch notes|cập nhật|patch)\s+(\d+\.\d+[a-z]?)\b/i), v = title?.[2].toLowerCase() ?? null, date = dateIn(text, /cập nhật/i.test(title?.[1] ?? ''));
+  const title = titleOf(text), v = title?.[2].toLowerCase() ?? null, date = dateIn(text, /cập nhật/i.test(title?.[1] ?? ''));
   const champ = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
   const item = new Map(Object.entries(data.items).filter(([, i]) => !i.start).flatMap(([n, i]) => [[plain(n), n], [plain(i.vn), n]]));
   const found = {champions: new Map(), items: new Map()}, unknown = [];
@@ -143,7 +145,7 @@ export function readPaste(data, text, today) {
   const rates = readRates(data, text, today);
   if (rates) return {kind: 'rates', ...rates};
   const patch = readPatch(data, text);
-  if (!patch) return {kind: 'none'};
+  if (!patch) { const v = titleOf(text)?.[2].toLowerCase(); return v ? {kind: 'empty', v} : {kind: 'none'}; }
   // Trang không có ngày: bản đã biết thì lấy ngày cũ, bản mới hơn mọi bản đã biết thì coi như ra hôm nay.
   const known = data.patches ?? [], same = known.find(p => p.v === patch.v);
   patch.date ??= same?.date ?? (known.every(p => order(p.v) < order(patch.v)) || !order(patch.v) ? today : null);
