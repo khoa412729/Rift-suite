@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
-import {scorePick, suggestPicks, suggestBans, assignLanes, lanesOf} from '../src/pick.js';
+import {scorePick, suggestPicks, suggestBans, assignLanes, lanesOf, turnNote} from '../src/pick.js';
 
 const cases = JSON.parse(fs.readFileSync(new URL('./rank-cases.json', import.meta.url)));
 const all = r => [...r.picks, r.avoid].filter(Boolean);
@@ -47,6 +47,20 @@ test('mới biết một tướng thì không phán về cả đội', () => {
   }
 });
 
+test('biết gợi ý theo lượt: chưa thấy đối thủ thì trừ điểm tướng dễ bị khắc chế, thấy rồi thì tính thẳng', () => {
+  const blind = draft({lane: 'baron', allies: {jungle: 'Lee Sin'}}), seen = {...blind, enemies: {baron: 'Garen'}};
+  const s = (d, n) => scorePick(data, d, n, {metaWeight: 0}).score;
+  assert.ok(s(blind, 'Kayle') < s(seen, 'Kayle'));
+  assert.ok(s(blind, 'Shen') > s(blind, 'Kayle') + 1);
+  assert.match(turnNote(blind), /^Chưa thấy/);
+  assert.equal(turnNote(seen), 'Đã thấy Garen, gợi ý theo khắc chế.');
+  assert.match(turnNote(draft({lane: 'support', enemies: {dragon: 'Jinx'}})), /Jinx/);
+});
+
+test('lý do nên cấm không nhắc lại tên tướng ở đầu câu', () => {
+  for (const lane of LANES) for (const b of suggestBans(data, draft({lane}))) assert.ok(!b.reasons[0].text.startsWith(b.name), b.reasons[0].text);
+});
+
 test('tướng nên tránh phải là tướng hay gặp và có tên người khắc chế', () => {
   const r = suggestPicks(data, draft({lane: 'baron', enemies: {baron: 'Vayne', jungle: 'Lillia'}}));
   assert.ok(r.avoid);
@@ -87,7 +101,7 @@ test('1.000 đội hình ngẫu nhiên: đủ 3 gợi ý, gợi ý nào cũng c�
       assert.ok(p.reasons.length >= 1 && p.reasons.every(x => x.text), `#${i} ${p.name}`);
       assert.doesNotMatch(JSON.stringify(p), /undefined|NaN/);
     }
-    const words = wordCount(all(r).map(p => `${p.name} ${p.reasons.map(x => x.text).join(' ')} ${p.win ?? 'chưa đủ số liệu'}`).join(' '));
+    const words = wordCount(`${turnNote(d)} ` + all(r).map(p => `${p.name} ${p.reasons.map(x => x.text).join(' ')} ${p.win ?? 'chưa đủ số liệu'}`).join(' '));
     assert.ok(words <= 70, `#${i} ${words} chữ`);
   }
 });

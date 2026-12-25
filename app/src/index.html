@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:">
+<meta name="theme-color" content="#0c3138">
+<title>Rift Suite</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<section class="board" aria-label="Đội hình">
+  <div class="lanes" id="lanes" role="group" aria-label="Đường của bạn"></div>
+  <div class="tag">Địch<button id="fresh" type="button">Trận mới</button></div>
+  <div class="row foe" id="enemies"></div>
+  <div class="tag">Đội mình</div>
+  <div class="row us" id="allies"></div>
+  <div class="held" id="held" hidden></div>
+  <div class="find" id="find">
+    <input id="q" type="text" placeholder="Gõ tên tướng" aria-label="Gõ tên tướng" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+    <button id="to" type="button"></button>
+  </div>
+  <div class="row found" id="found" role="group" aria-label="Tướng tìm thấy"></div>
+  <p class="bans" id="bans"></p>
+  <p class="said" id="said" role="status"></p>
+</section>
+<main class="sheet" id="sheet"></main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

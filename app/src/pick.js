@@ -3,12 +3,14 @@
 
 export const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
 const BOT = ['dragon', 'support'];
-const TEXT_WORDS = 15;
+const TEXT_WORDS = 13;
 
 const has = (data, name, tag) => data.champions[name].tags.includes(tag);
 const wordCount = s => s.split(/\s+/).length;
 const cap = (x, max) => Math.min(x, max);
 export const join = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} và ${l.at(-1)}`;
+/** Câu đầu của lời cảnh báo, bỏ tên tướng ở đầu vì tên đã ghi ngay phía trên. */
+const firstWords = (name, s) => { const one = s.split('. ')[0].replace(/\.$/, ''); return one.startsWith(`${name} `) ? one.slice(name.length + 1) : one; };
 const sentence = s => s[0].toUpperCase() + s.slice(1) + '.';
 
 export const isSquishyCarry = (data, n) => !has(data, n, 'front') && ['dps', 'burst', 'poke'].some(t => has(data, n, t)) && !has(data, n, 'peel');
@@ -143,6 +145,12 @@ function shown(data, s) {
   return {...s, reasons: out};
 }
 
+/** Nói rõ gợi ý đang tính theo tình huống nào: chọn sớm khi chưa thấy đối thủ, hay chọn sau khi đã thấy. */
+export function turnNote({lane, enemies}) {
+  const seen = (BOT.includes(lane) ? BOT : [lane]).map(l => enemies[l]).filter(Boolean);
+  return seen.length ? `Đã thấy ${join(seen)}, gợi ý theo khắc chế.` : 'Chưa thấy đối thủ cùng đường, ưu tiên tướng an toàn.';
+}
+
 export function suggestPicks(data, draft) {
   const used = taken(draft);
   const all = Object.keys(data.builds).filter(n => data.builds[n][draft.lane] && !used.has(n))
@@ -166,7 +174,7 @@ export function suggestBans(data, draft) {
     if (used.has(n) || !lanes.length) continue;
     const main = lanesOf(data, n).find(l => data.meta.lanes[l][n]), [win, pick, ban] = data.meta.lanes[main][n];
     const gain = lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
-    const reasons = [{score: gain / 10 * (facing(main, draft.lane) ? 1.25 : 1), text: `${c.threat.split('. ')[0].replace(/\.$/, '')}.`, kind: 'meta'}];
+    const reasons = [{score: gain / 10 * (facing(main, draft.lane) ? 1.25 : 1), text: sentence(firstWords(n, c.threat)), kind: 'meta'}];
     if (draft.me) {
       const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0);
       for (const r of versus(data, draft.me, draft.lane, {[main]: n})) {
@@ -180,10 +188,10 @@ export function suggestBans(data, draft) {
 }
 
 /** Đoán đường cho từng tướng theo đường hay đi; ô đã đặt tay (`fixed`) thì giữ nguyên. */
-export function assignLanes(data, names, fixed = {}) {
+export function assignLanes(data, names, fixed = {}, lanes = LANES) {
   const kept = Object.fromEntries(Object.entries(fixed).filter(([, n]) => names.includes(n)));
   const rest = names.filter(n => !Object.values(kept).includes(n));
-  const free = LANES.filter(l => !kept[l]);
+  const free = lanes.filter(l => !kept[l]);
   const share = (n, l) => {
     const pick = k => data.meta.lanes[k][n]?.[1] ?? (data.builds[n]?.[k] ? 0.3 : 0.001);
     return Math.log(pick(l) / LANES.reduce((s, k) => s + pick(k), 0));

@@ -31,7 +31,7 @@ export function readMeta(rank, list, known) {
       if (r.dtstatdate > date) date = r.dtstatdate;
     }
   }
-  return {date: date.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3'), source: 'Tencent, máy chủ Trung Quốc', tier: 'Cao Thủ trở lên', lanes};
+  return {date: date.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3'), source: 'máy chủ Trung Quốc, số của Tencent', tier: 'Cao Thủ trở lên', lanes};
 }
 
 export function writeMeta(meta, file) {

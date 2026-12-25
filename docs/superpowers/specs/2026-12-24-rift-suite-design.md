@@ -1,6 +1,6 @@
 # Rift Suite: thiết kế lại từ đầu
 
-Ngày 24/12/2026. Bản này thay toàn bộ kế hoạch Core trước đó. **Chờ chủ dự án duyệt.**
+Ngày 24/12/2026. Bản này thay toàn bộ kế hoạch Core trước đó. Chủ dự án duyệt ngày 25/12/2026.
 
 ## Để làm gì
 
@@ -36,7 +36,7 @@ Chỉ có một màn. Phía trên là hai đội, phía dưới là câu trả l
 - Nhập bao nhiêu thì khuyên bấy nhiêu, không bắt nhập đủ 10 tướng. Thêm mỗi tướng là gợi ý đổi ngay.
 - Gõ không dấu, gõ tắt đều ra. Chạm một cái để thêm. App tự đoán đường đi của từng tướng; đoán sai thì kéo sang ô khác.
 - Chạm vào một ô rồi gõ thì thêm đúng vào ô đó. Chạm tướng đã nhập để xóa hoặc đổi. Có nút làm trận mới.
-- Tướng bị cấm: giữ vào tướng trong danh sách gợi ý và chọn "Đã bị cấm", app gợi ý tướng khác thay vào.
+- Tướng bị cấm: bấm nút "Đã bị cấm" cạnh tướng được gợi ý, app gợi ý tướng khác thay vào.
 - Tên đồ và ngọc dùng đúng tên tiếng Việt trong game.
 - Điện thoại: một cột. Màn rộng: đội hình bên trái, lời khuyên bên phải.
 
