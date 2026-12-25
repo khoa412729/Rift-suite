@@ -19,6 +19,8 @@ body{margin:0;padding-bottom:calc(64px + env(safe-area-inset-bottom));background
 button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 [hidden]{display:none!important}
+/* Vuốt ngang là để sang bước kế bên; không cho Chrome hiểu thành quay lại trang trước. */
+html{overscroll-behavior-x:none}
 button:active{opacity:.7}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
@@ -67,6 +69,8 @@ em{font-style:normal}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:63px;color:var(--soft);font-size:13px;font-weight:600}
 .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .tabs [aria-current=page]{color:var(--ink);box-shadow:inset 0 3px var(--ink)}
+/* Dữ liệu là việc ngoài trận: màn hẹp mở từ bước Thiết lập, màn rộng đủ chỗ thì để trên thanh trang. */
+.tabs [data-page=data]{display:none}
 .page{padding:20px max(14px,env(safe-area-inset-right)) 28px max(14px,env(safe-area-inset-left))}
 
 /* Bảng cấm chọn */
@@ -165,9 +169,6 @@ summary::after{content:"";width:9px;height:9px;margin-right:4px;border:solid var
 .pairs.avoid{margin:12px 0 0;box-shadow:inset 0 0 0 1px var(--line);background:none}
 .pairs.avoid b{color:var(--bad)}
 .pairs .quiet{flex:none;margin-left:auto}
-.done{display:flex;align-items:center;gap:10px;margin-top:12px;padding:14px;border-radius:16px;background:var(--panel)}
-.done .go{flex:1}
-.done .fc{width:52px;height:52px}
 
 /* Hai đội */
 .teams{display:grid;gap:10px}
@@ -195,9 +196,11 @@ summary::after{content:"";width:9px;height:9px;margin-right:4px;border:solid var
 .pair h2~h2{margin-top:22px}
 .hero .chips{margin-top:10px}
 .hero .note{color:var(--soft);font-size:14px}
+.aside{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.plainhead .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 
 /* Lên đồ */
-.start{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.start{display:flex;align-items:center;gap:12px;margin:12px 0}
 .start .ic{width:36px;height:36px}
 .items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .items li{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 10px;border-radius:14px;background:var(--panel);font-size:14px;line-height:1.35}
@@ -342,9 +345,9 @@ textarea:focus{outline:0;border-color:var(--ink)}
   .mid{padding-top:8px}
   .page:not(.draft){padding-top:12px}
   .hero{margin-top:-12px}
-  [data-step=brief] .hero{grid-template-columns:36px minmax(0,1fr);margin-bottom:8px;padding:6px 14px}
-  [data-step=brief] .hero h1{font-size:17px}
-  [data-step=brief] .hero p{font-size:13px;line-height:1.3}
+  #brief .hero{grid-template-columns:36px minmax(0,1fr);margin-bottom:8px;padding:6px 14px}
+  #brief .hero h1{font-size:17px}
+  #brief .hero p{font-size:13px;line-height:1.3}
   #setup h4{margin:11px 0 6px}
   .find input{height:48px}
 }
@@ -383,6 +386,7 @@ textarea:focus{outline:0;border-color:var(--ink)}
   .next{position:fixed;top:calc(46px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));bottom:auto;width:auto;min-height:40px;margin:0;font-size:14px;box-shadow:none}
   .draft:not([data-stage=pick]) .turn{padding-right:204px}
   #setup .next,#ban .next{margin:0}
+  #pick .next{position:sticky;inset:auto;bottom:8px;width:100%;margin-top:12px;box-shadow:0 0 0 8px var(--bg)}
   #setup{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;align-items:start}
   #setup h4{margin:4px 0}
   #setup select{min-height:42px}
@@ -404,6 +408,8 @@ textarea:focus{outline:0;border-color:var(--ink)}
   .next{position:static;box-shadow:none}
   .tabs{position:sticky;inset:0 0 auto;display:flex;justify-content:center;gap:8px;border:0;border-bottom:1px solid var(--line)}
   .tabs button{flex-direction:row;gap:10px;height:56px;padding:0 20px;font-size:15px}
+  .tabs [data-page=data]{display:flex}
+  #turn [data-page=data],#data [data-do=close]{display:none}
   .tabs [aria-current=page]{box-shadow:inset 0 -3px var(--ink)}
   .toast{bottom:28px}
   .draft{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr) minmax(190px,250px);grid-template-areas:"us mid them";align-items:start}
@@ -441,9 +447,10 @@ textarea:focus{outline:0;border-color:var(--ink)}
 <body>
 <nav class="tabs" id="tabs" aria-label="Các trang">
   <button type="button" data-page="draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M4 4v4l7 7M4 4h4l7 7M20 4l-5 5M20 4v4l-4 4M20 4h-4M6 14l-2 2 4 4 2-2M18 14l2 2-4 4-2-2"/></svg>Chọn tướng</button>
+  <button type="button" data-page="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H6v15h12V5h-3M9 3h6v4H9zM9 13l2 2 4-4"/></svg>Trước trận</button>
   <button type="button" data-page="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 11H6zM9 9V7a3 3 0 0 1 6 0v2M9 13h6"/></svg>Trang bị</button>
   <button type="button" data-page="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg>Kế hoạch</button>
-  <button type="button" data-page="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 5v4h-4M20 12a8 8 0 0 1-14 5l-2-2M4 19v-4h4"/></svg>Cập nhật</button>
+  <button type="button" data-page="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 5v4h-4M20 12a8 8 0 0 1-14 5l-2-2M4 19v-4h4"/></svg>Dữ liệu</button>
 </nav>
 
 <div class="stages" id="stages" role="group" aria-label="Từng bước"></div>
@@ -470,10 +477,12 @@ textarea:focus{outline:0;border-color:var(--ink)}
       </div>
       <div id="kit"></div>
       <div id="advice"></div>
+      <button type="button" class="go next" id="onward" data-page="brief" hidden>Tiếp tục: trước trận</button>
       <div id="teams"></div>
     </section>
   </div>
 </main>
+<main id="brief" class="page" hidden></main>
 <main id="build" class="page" hidden></main>
 <main id="plan" class="page" hidden></main>
 <main id="data" class="page" hidden></main>
@@ -1863,7 +1872,7 @@ function setupBody(data, {match: m, opt, open, pool}) {
 
 function sources(data) {
   const old = Math.floor((Date.now() - Date.parse(data.meta.date)) / 864e5), v = data.patches[0]?.v;
-  return `<p class="src">Tỉ lệ thắng ngày ${day(data.meta.date)}, ${esc(data.meta.tier)}, ${esc(data.meta.source)}${v ? `. Bản cập nhật gần nhất: ${esc(v)}` : ''}.${old > 30 ? ` <b>Số liệu đã cũ ${old} ngày, hãy thay mới tại trang Cập nhật.</b>` : ''}</p>`;
+  return `<p class="src">Tỉ lệ thắng ngày ${day(data.meta.date)}, ${esc(data.meta.tier)}, ${esc(data.meta.source)}${v ? `. Bản cập nhật gần nhất: ${esc(v)}` : ''}.${old > 30 ? ` <b>Số liệu đã cũ ${old} ngày.</b>` : ''}</p>${old > 30 ? `<p class="row">${button('data-page="data"', 'Cập nhật dữ liệu', 'quiet')}</p>` : ''}`;
 }
 
 const changed = c => c ? `<em class="${c.dir > 0 ? 'good' : 'bad'}">${c.dir > 0 ? 'được tăng' : 'bị giảm'} ở bản ${esc(c.v)}</em>` : '';
@@ -1871,8 +1880,8 @@ function hero(art, name, role, extra) {
   return `<header class="hero"><span class="pic wide">${art.poster(name)}</span><span class="pic">${art.poster(name)}</span><div><h1>${esc(name)}</h1><p>${esc(role)}</p>${extra}</div></header>`;
 }
 
-/** Trang nào cũng chia thành từng bước theo trình tự của app cũ, mỗi bước gọn một màn. */
-const STEPS = {build: [['items', 'Trang bị'], ['runes', 'Ngọc, chiêu'], ['swaps', 'Tình huống']], plan: [['brief', 'Trước trận'], ['phases', 'Giai đoạn'], ['foes', 'Đối thủ'], ['teams', 'Hai đội'], ['cases', 'Thế trận']]};
+/** Trang dài thì chia thành từng bước, mỗi bước gọn một màn. Tên bước không trùng tên trang để khỏi nhầm hai thanh. */
+const STEPS = {build: [['items', 'Thứ tự mua'], ['runes', 'Ngọc, chiêu'], ['swaps', 'Tình huống']], plan: [['phases', 'Giai đoạn'], ['foes', 'Đối thủ'], ['teams', 'Hai đội'], ['cases', 'Thế trận']]};
 const stageBar = (steps, now) => steps.map(([k, text, count]) => `<button type="button" data-stage="${k}"${k === now ? ' aria-current="step"' : ''}>${text}${count ? ` <small>${count}</small>` : ''}</button>`).join('');
 
 /** Phép và ngọc cần đặt trước khi vào trận. Thứ nào đổi so với mặc định thì ghi vì ai. */
@@ -1890,32 +1899,42 @@ function wrongLane(data, name, lane) {
 }
 const kitNotes = (data, b) => Object.entries(b.notes).map(([n, why]) => `<p class="note-kit">Dùng <b>${esc(data.spells[n] ?? data.runes[n].vn)}</b> vì ${esc(why)}.</p>`).join('');
 
-function buildPage(art, data, {name, lane, note, build: b, mode, change, editing, step}) {
+/** Đang xem tướng khác thì ghi rõ là của ai và luôn có đường về tướng của mình. */
+const aside = (note, back) => note ? `<div class="aside"><p class="note">${esc(note)}</p>${back ? button('data-do="mine"', esc(back), 'quiet') : ''}</div>` : '';
+
+function buildPage(art, data, {name, lane, note, back, build: b, mode, change, editing, step}) {
   const it = n => data.items[n]?.vn ?? n, cell = (n, note_, k) => `<li>${art.icon(n)}<b>${k}</b><span>${esc(it(n))}</span>${note_ ? `<small>${esc(note_)}</small>` : ''}${changed(change(n))}</li>`;
   const list = (sel, i, ok) => `<select data-slot="${i}" aria-label="${i === 5 ? 'Giày' : `Món ${i + 1}`}">${Object.entries(data.items).filter(([, x]) => !x.start && ok(x)).sort((a, z) => a[1].vn.localeCompare(z[1].vn, 'vi')).map(([n, x]) => `<option value="${esc(n)}"${n === sel ? ' selected' : ''}>${esc(x.vn)}</option>`).join('')}</select>`;
   const plain = b.items.filter(i => !data.items[i.name].boots).map(i => i.name), shoes = b.items.find(i => data.items[i.name].boots).name;
   const part = {
     items: () => `<div class="chips strong" role="group" aria-label="Phương án trang bị">${[['match', 'Theo trận'], ['base', 'Mặc định'], ...b.hasAlt ? [['alt', 'Phương án khác']] : []].map(([k, t]) => button(`data-mode="${k}" aria-pressed="${k === mode}"`, t)).join('')}</div>
   ${b.why ? `<p class="lead">${esc(b.why)}</p>` : ''}${b.own ? '<p class="lead">Bộ trang bị do bạn tùy chỉnh.</p>' : ''}
-  <h2>Thứ tự mua</h2><p class="start">${art.icon(b.start)}<span>Khởi đầu: <b>${esc(it(b.start))}</b></span></p>
+  <p class="start">${art.icon(b.start)}<span>Khởi đầu: <b>${esc(it(b.start))}</b></span></p>
   <ol class="items">${b.items.map((i, k) => cell(i.name, i.note, k + 1)).join('')}</ol>`,
     runes: () => `<div class="pair"><div><h2>Phép và ngọc</h2>${kit(art, data, b)}${kitNotes(data, b)}</div>
   <div><h2>Nâng chiêu</h2><ol class="levels">${b.levels.map((l, i) => `<li class="${l}"><small>Cấp ${i + 1}</small>${l}</li>`).join('')}</ol><p>Sau đó ưu tiên ${b.skill[0]}, tiếp theo ${b.skill[1]}. Luôn nâng R khi có thể.</p></div></div>`,
     swaps: () => `${b.swaps.length ? `<ul class="swaps">${b.swaps.map(s => `<li>${art.icon(s.out)}<span class="to" aria-label="đổi thành">→</span>${art.icon(s.item)}<p><b>${esc(s.when)}</b> Mua ${esc(it(s.item))} thay ${esc(it(s.out))}.</p></li>`).join('')}</ul>` : '<p>Chưa cần thay đổi trang bị với đội hình địch hiện tại.</p>'}
   <details class="setup" data-key="edit"${editing ? ' open' : ''}><summary>Tùy chỉnh trang bị</summary><p>Thay đổi được lưu trên thiết bị này.</p><div class="edit">${plain.map((n, i) => list(n, i, x => !x.boots)).join('')}${list(shoes, 5, x => x.boots)}</div><p class="row">${button('data-do="save-build"', 'Lưu', 'go')}${b.own ? button('data-do="reset-build"', 'Khôi phục mặc định', 'quiet') : ''}</p></details>`,
   };
-  return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, `${note ? `<p class="note">${esc(note)}</p>` : ''}${lanesOf(data, name).length > 1 ? `<div class="chips">${lanesOf(data, name).map(l => button(`data-look="${esc(name)}" data-lane="${l}" aria-pressed="${l === lane}"`, LANE[l])).join('')}</div>` : ''}`)}
+  return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, `${aside(note, back)}${lanesOf(data, name).length > 1 ? `<div class="chips">${lanesOf(data, name).map(l => button(`data-look="${esc(name)}" data-lane="${l}" aria-pressed="${l === lane}"`, LANE[l])).join('')}</div>` : ''}`)}
   ${part[step]()}`;
 }
 
 const EDGE = {1: ['good', 'Lợi thế'], 0: ['', 'Cân bằng'], [-1]: ['bad', 'Bất lợi']};
-function planPage(art, data, {name, lane, note, plan: p, brief, build: b, red, step}) {
+const edge = e => `<em class="${EDGE[e][0]}">${EDGE[e][1]}</em>`;
+
+/** Những điều cần nhớ khi vào trận, gom vào một màn. */
+function briefPage(art, data, {name, lane, note, brief, build: b}) {
+  return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, aside(note))}
+  <div class="ready">${kitStrip(art, data, b)}${kitNotes(data, b)}<p>Khởi đầu <b>${esc(data.items[b.start]?.vn ?? b.start)}</b>. Nâng ${b.levels.slice(0, 3).join(', ')}, ưu tiên ${b.skill[0]}.</p></div>
+  <div class="brief">${brief.map(x => `<section><h2>${x.title}${x.who.length ? `<span class="faces">${x.who.map(art.face).join('')}</span><span class="names">${x.who.map(esc).join(', ')}</span>` : ''}${x.edge === null || x.edge === undefined ? '' : edge(x.edge)}</h2>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</section>`).join('')}</div>${button('data-do="copy"', 'Sao chép kế hoạch', 'quiet copy')}`;
+}
+
+function planPage(art, data, {name, lane, note, plan: p, red, step}) {
   const role = [['Sát thương chính', p.roles.carry], ['Mở giao tranh', p.roles.engage], ['Bảo vệ', p.roles.peel]].filter(r => r[1]);
-  const when = rows => `<dl class="when">${rows.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, edge = e => `<em class="${EDGE[e][0]}">${EDGE[e][1]}</em>`;
+  const when = rows => `<dl class="when">${rows.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   const blank = '<h2>Chưa có thông tin đội địch</h2><p>Nhập tướng địch tại trang Chọn tướng để xem mối đe dọa và tương quan từng đường.</p>';
   const part = {
-    brief: () => `<div class="ready">${kitStrip(art, data, b)}${kitNotes(data, b)}<p>Khởi đầu <b>${esc(data.items[b.start]?.vn ?? b.start)}</b>. Nâng ${b.levels.slice(0, 3).join(', ')}, ưu tiên ${b.skill[0]}.</p></div>
-  <div class="brief">${brief.map(x => `<section><h2>${x.title}${x.who.length ? `<span class="faces">${x.who.map(art.face).join('')}</span><span class="names">${x.who.map(esc).join(', ')}</span>` : ''}${x.edge === null || x.edge === undefined ? '' : edge(x.edge)}</h2>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</section>`).join('')}</div>${button('data-do="copy"', 'Sao chép kế hoạch', 'quiet copy')}`,
     phases: () => `${p.path ? `<div class="chips"><span>Bùa Đỏ của đội ta ở phía</span>${[['baron', 'Baron'], ['dragon', 'Rồng']].map(([v, t]) => button(`data-red="${v}" aria-pressed="${red === v}"`, t)).join('')}</div>` : ''}
   <ol class="phases">${p.phases.map(x => `<li><h3>${x.title}</h3>${x.lines.map(l => `<p>${esc(l)}</p>`).join('')}</li>`).join('')}</ol>`,
     cases: () => `<div class="cols"><div><h2>Tranh Rồng và Baron</h2>${when(p.objectives.map(o => [o.when, o.text]))}</div><div><h2>Theo thế trận</h2>${when([['Bất lợi', p.states.behind], ['Cân bằng', p.states.even], ['Lợi thế', p.states.ahead]])}</div></div>`,
@@ -1924,7 +1943,7 @@ function planPage(art, data, {name, lane, note, plan: p, brief, build: b, red, s
   ${p.power ? `<h2>Sức mạnh theo thời điểm</h2>${powerBars(p.power.us, p.power.them)}` : ''}
   ${p.lanes.length ? `<h2>Tương quan từng đường</h2><ul class="edges">${p.lanes.map(l => `<li><b>${LANE[l.lane]}</b><span class="faces">${l.us.map(art.face).join('')}</span>${edge(l.edge)}<span class="faces">${l.them.map(art.face).join('')}</span>${l.why ? `<p>${esc(l.why)}</p>` : ''}</li>`).join('')}</ul>` : blank}`,
   };
-  return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, note ? `<p class="note">${esc(note)}</p>` : '')}${part[step]()}`;
+  return `${hero(art, name, `${data.champions[name].role}, ${LANE[lane].toLowerCase()}`, aside(note))}${part[step]()}`;
 }
 
 const DIR = [[1, 'Được tăng'], [0, 'Không đổi'], [-1, 'Bị giảm']];
@@ -1944,7 +1963,7 @@ function dataPage(art, data, {updates: u, pool, paste, opt, keys, fresh}) {
   const names = Object.keys(data.champions).sort((a, b) => a.localeCompare(b)), pick = (id, label, list, none) => `<label>${label}<select id="${id}">${none ? `<option value="">${none}</option>` : ''}${list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`;
   const goods = Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), latest = data.patches[0];
   const own = [...Object.entries(u.champions).map(([n, c]) => [`champions|${n}`, `${n}: tính theo ${c.like}, vị trí ${join(c.lanes.map(l => LANE[l]))}`]), ...Object.entries(u.items).map(([n, c]) => [`items|${n}`, `${n}: tính theo ${data.items[c.like]?.vn ?? c.like}`]), ...u.gone.map(n => [`gone|${n}`, `${n}: đã bị loại khỏi trò chơi`]), ...Object.keys(u.builds).map(k => [`builds|${k}`, `${k.split('|')[0]}, ${LANE[k.split('|')[1]]}: trang bị tùy chỉnh`]), ...u.patches.map(p => [`patches|${p.v}`, `Bản ${p.v}: ${p.champions.length} tướng, ${p.items.length} trang bị`]), ...u.meta ? [['meta|', `Tỉ lệ thắng ngày ${day(u.meta.date)}, ${u.meta.source}`]] : []];
-  return `<header class="plainhead"><h1>Cập nhật dữ liệu</h1><p>${latest ? `Phiên bản mới nhất đã ghi nhận: <b>${esc(latest.v)}</b>${latest.date ? ` (${day(latest.date)})` : ''}` : 'Chưa ghi nhận bản cập nhật nào'}. Tỉ lệ thắng tính tới ngày <b>${day(data.meta.date)}</b>.</p>${fresh.length ? `<p>Bản ${join(fresh.map(p => esc(p.v)))} chưa phản ánh đầy đủ trong tỉ lệ thắng, vì vậy gợi ý được điều chỉnh theo các tướng được tăng hoặc bị giảm sức mạnh.</p>` : ''}</header>
+  return `<header class="plainhead"><div class="top"><h1>Cập nhật dữ liệu</h1>${button('data-do="close"', 'Đóng', 'quiet')}</div><p>${latest ? `Phiên bản mới nhất đã ghi nhận: <b>${esc(latest.v)}</b>${latest.date ? ` (${day(latest.date)})` : ''}` : 'Chưa ghi nhận bản cập nhật nào'}. Tỉ lệ thắng tính tới ngày <b>${day(data.meta.date)}</b>.</p>${fresh.length ? `<p>Bản ${join(fresh.map(p => esc(p.v)))} chưa phản ánh đầy đủ trong tỉ lệ thắng, vì vậy gợi ý được điều chỉnh theo các tướng được tăng hoặc bị giảm sức mạnh.</p>` : ''}</header>
   <section class="paste"><h2>Cập nhật theo patch notes</h2><ol class="steps"><li>Mở <a href="${PAGES.notes}" target="_blank" rel="noopener noreferrer">trang cập nhật của Riot</a> và chọn bài patch notes mới nhất, tiếng Anh hoặc tiếng Việt.</li><li>Chọn toàn bộ nội dung và sao chép.</li><li>Dán vào ô bên dưới.</li></ol>
   <textarea id="paste" rows="4" placeholder="Dán patch notes hoặc bảng tỉ lệ thắng" aria-label="Dán patch notes hoặc bảng tỉ lệ thắng"></textarea><div id="preview">${preview(art, data, paste)}</div>
   <p class="src">Để thay tỉ lệ thắng, mở <a href="${PAGES.rates}" target="_blank" rel="noopener noreferrer">số liệu của Tencent</a>, sao chép toàn bộ rồi dán vào ô trên. Có thể dùng bảng tự nhập, mỗi dòng gồm: đường, tướng, thắng, chọn, cấm.</p></section>
@@ -1960,7 +1979,7 @@ function dataPage(art, data, {updates: u, pool, paste, opt, keys, fresh}) {
   <p class="src">Số liệu gốc: ${esc(data.meta.source)}, ${esc(data.meta.tier)}. Thay đổi sức mạnh được đọc từ patch notes chính thức. Lời khuyên do Rift Suite tổng hợp, không phải của Riot. Ảnh tướng và trang bị thuộc Riot Games. Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ.</p>`;
 }
 
-return {LANE, esc, num, day, sprites, tile, card, banRow, banned, teams, setupBody, sources, hero, STEPS, stageBar, kit, wrongLane, kitNotes, buildPage, planPage, dataPage};
+return {LANE, esc, num, day, sprites, tile, card, banRow, banned, teams, setupBody, sources, hero, STEPS, stageBar, kit, wrongLane, kitNotes, buildPage, briefPage, planPage, dataPage};
 })();
 const $ui = (() => {
 // Trạng thái và thao tác trên màn hình. Tính toán nằm ở các file khác, chữ và hình nằm ở view.js.
@@ -1971,10 +1990,12 @@ const {suggestPicks, suggestTurn, suggestPairs, suggestBans, turnNote} = $pick;
 const {newMatch, toDraft, lanesNow, mineOf, isEmpty, turnsOf, nextTurn, isDouble, seat, add, drop, ban, unban, bansOf, MAX_BANS, setLaneOf, setUp, isFull, isStale, cyclePool, restorePool, restore, search} = $draft;
 const {makeBuild} = $build;
 const {makePlan, makeBrief, planText} = $play;
-const {LANE, STEPS, stageBar, esc, sprites, tile, card, teams, setupBody, banRow, banned, kit, kitNotes, wrongLane, sources, buildPage, planPage, dataPage} = $view;
+const {LANE, STEPS, stageBar, esc, sprites, tile, card, teams, setupBody, banRow, banned, kit, kitNotes, wrongLane, sources, briefPage, buildPage, planPage, dataPage} = $view;
 
 const KEY = {match: 'rift-suite-tran', pool: 'rift-suite-tuong-tu', updates: 'rift-suite-cap-nhat', opt: 'rift-suite-tuy-chon'};
 const METAS = [0.4, 1, 1.6];
+/** Thanh trang đi theo trình tự một trận; dữ liệu là việc ngoài trận nên đứng riêng. */
+const TABS = ['draft', 'brief', 'build', 'plan', 'data'];
 
 function start(base, pics) {
   const $ = id => document.getElementById(id), art = sprites(pics);
@@ -1996,7 +2017,7 @@ function start(base, pics) {
   const picked = () => [...match.allies, ...match.enemies].some(Boolean);
   /** Các bước theo đúng trình tự cấm chọn, mỗi bước một màn. Mở lại app thì vào bước đang dở. */
   const stageOf = () => picked() ? 'pick' : match.bans.length ? 'ban' : 'setup';
-  let stage = stageOf(), step = {build: 'items', plan: 'brief'};
+  let stage = stageOf(), step = {build: 'items', plan: 'phases'};
   const banFull = side => bansOf(match, side).length >= MAX_BANS;
   /** Tướng vừa gõ sẽ vào đâu: ô đang trỏ, không thì lượt tiếp theo, hết lượt thì thôi. */
   function target() {
@@ -2061,7 +2082,7 @@ function start(base, pics) {
 
   function drawStages() {
     const n = [...match.allies, ...match.enemies].filter(Boolean).length;
-    $('stages').hidden = page === 'data';
+    $('stages').hidden = page !== 'draft' && !STEPS[page];
     $('stages').innerHTML = page === 'draft' ? stageBar([['setup', 'Thiết lập'], ['ban', 'Cấm', `${match.bans.length}/${2 * MAX_BANS}`], ['pick', 'Chọn', `${n}/10`]], stage) : stageBar(STEPS[page] ?? [], step[page]);
   }
 
@@ -2093,7 +2114,7 @@ function start(base, pics) {
     const t = match.turns ? nextTurn(match) : null, mine = t?.side === 'allies' && t.i === match.slot, full = match.allies.every(Boolean) && match.enemies.every(Boolean), ours = t?.side === 'allies', on = stage === 'pick';
     const title = stage === 'setup' ? isEmpty(match) ? 'Trận mới' : 'Thiết lập' : stage === 'ban' ? 'Cấm tướng' : full ? 'Đã đủ mười tướng' : !match.turns ? 'Nhập tự do' : mine ? `Lượt ${t.n}: bạn chọn` : `Lượt ${t.n}: ${ours ? 'đội ta' : 'địch'} chọn`;
     $('turn').className = `turn ${!on || full || !t ? '' : ours ? 'us' : 'them'}`;
-    $('turn').innerHTML = `<div><h1>${title}</h1></div><div class="row">${past.length ? '<button type="button" class="quiet" data-do="undo" aria-label="Hoàn tác"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L4 11l5 5M4 11h10a6 6 0 0 1 0 12h-2" transform="translate(0 -3)"/></svg></button>' : ''}${isEmpty(match) ? '' : '<button type="button" class="quiet" data-do="fresh">Trận mới</button>'}</div>`;
+    $('turn').innerHTML = `<div><h1>${title}</h1></div><div class="row">${stage === 'setup' ? '<button type="button" class="quiet" data-page="data" aria-label="Cập nhật dữ liệu">Dữ liệu</button>' : ''}${past.length ? '<button type="button" class="quiet" data-do="undo" aria-label="Hoàn tác"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L4 11l5 5M4 11h10a6 6 0 0 1 0 12h-2" transform="translate(0 -3)"/></svg></button>' : ''}${isEmpty(match) ? '' : '<button type="button" class="quiet" data-do="fresh">Trận mới</button>'}</div>`;
     const to = target();
     $('find').hidden = !to;
     if (to) {
@@ -2128,7 +2149,8 @@ function start(base, pics) {
   function drawAdvice(d) {
     const t = match.turns ? nextTurn(match) : null, foe = t?.side === 'enemies', mineNow = t?.side === 'allies' && t.i === match.slot;
     const open = {turn: Boolean(t) && !mineNow, me: !d.me}, now = tab && open[tab] ? tab : open.turn ? 'turn' : open.me ? 'me' : null;
-    if (!now) { $('advice').innerHTML = d.me ? `<div class="done">${art.face(d.me)}<button type="button" class="go" data-page="plan" data-step="brief">Tóm tắt trước trận</button><button type="button" class="quiet" data-page="build">Trang bị</button></div>` : ''; return; }
+    $('onward').hidden = Boolean(now);
+    if (!now) { $('advice').innerHTML = ''; return; }
     const tabs = open.turn && open.me ? `<div class="chips strong" role="group" aria-label="Loại gợi ý">${[['turn', foe ? 'Dự đoán địch' : 'Cho đồng đội'], ['me', 'Cho bạn']].map(([k, x]) => `<button type="button" data-tab="${k}" aria-pressed="${k === now}">${x}</button>`).join('')}</div>` : `<h2>${now === 'me' ? 'Gợi ý chọn' : foe ? 'Dự đoán lượt địch' : 'Gợi ý cho đồng đội'}</h2>`;
     const kind = now === 'turn' && foe ? 'foe' : now, own = now === 'me' ? suggestPicks(data, d, more) : null, list = own ? own.picks : suggestTurn(data, d, t.side, more).picks;
     const pairs = now === 'turn' && isDouble(match) ? suggestPairs(data, d, t.side).slice(0, more > 3 ? 2 : 1) : [];
@@ -2146,16 +2168,17 @@ function start(base, pics) {
     const lane = look?.lane ?? (name === d.me ? d.lane : at ?? (data.builds[name]?.[d.lane] ? d.lane : lanesOf(data, name)[0]));
     const all = enemy ? {us: d.enemies, them: {...d.allies, ...d.me ? {[d.lane]: d.me} : {}}} : {us: {...d.allies, ...d.me ? {[d.lane]: d.me} : {}}, them: d.enemies};
     const allies = Object.fromEntries(Object.entries(all.us).filter(([l, n]) => n !== name && l !== lane));
-    const note = name === d.me ? null : look ? 'Đang xem thử.' : name === d.plan ? 'Tướng dự định.' : 'Chưa chọn tướng, hiển thị theo gợi ý tốt nhất.';
-    return {name, lane, note, draft: {lane, me: name, allies, enemies: all.them, bans: d.bans}};
+    const note = name === d.me ? null : look ? enemy ? 'Tướng của đội địch.' : at ? 'Tướng của đồng đội.' : 'Đang xem thử.' : name === d.plan ? 'Tướng dự định.' : 'Chưa chọn tướng, hiển thị theo gợi ý tốt nhất.';
+    const mine = d.me ?? d.plan, back = look && name !== mine ? mine ? `Về ${mine}` : 'Đóng' : null;
+    return {name, lane, note, back, draft: {lane, me: name, allies, enemies: all.them, bans: d.bans}};
   }
   const drawBuild = () => { const s = subject(); $('build').innerHTML = buildPage(art, data, {...s, build: makeBuild(data, s.draft, mode), mode, step: step.build, change: n => itemChange(data, n), editing: keys.has('edit')}); };
-  const drawPlan = () => { const s = subject(), plan = makePlan(data, s.draft, {red: opt.red}); $('plan').innerHTML = planPage(art, data, {...s, plan, brief: makeBrief(data, s.draft, plan), build: makeBuild(data, s.draft), red: opt.red, step: step.plan}); };
+  const drawBrief = () => { const s = subject(); $('brief').innerHTML = briefPage(art, data, {...s, brief: makeBrief(data, s.draft, makePlan(data, s.draft, {red: opt.red})), build: makeBuild(data, s.draft)}); };
+  const drawPlan = () => { const s = subject(); $('plan').innerHTML = planPage(art, data, {...s, plan: makePlan(data, s.draft, {red: opt.red}), red: opt.red, step: step.plan}); };
   const drawData = () => { const typed = $('paste')?.value ?? ''; $('data').innerHTML = dataPage(art, data, {updates, pool, paste, opt, keys, fresh: freshPatches(data)}); $('paste').value = typed; };
 
   function draw() {
-    document.body.dataset.step = page === 'plan' ? step.plan : '';
-    for (const p of ['draft', 'build', 'plan', 'data']) $(p).hidden = p !== page;
+    for (const p of TABS) $(p).hidden = p !== page;
     drawStages();
     for (const b of $('tabs').children) b.setAttribute('aria-current', b.dataset.page === page ? 'page' : 'false');
     if (page === 'draft') {
@@ -2166,17 +2189,19 @@ function start(base, pics) {
       if (stage === 'setup') $('setup').innerHTML = setupBody(data, {match, opt, open: keys.has('more'), pool});
       else if (stage === 'ban') { drawBan(d); drawFound('qb', 'found-ban', 'putban'); }
       else { drawBoard(d); drawFound(); drawKit(d); drawAdvice(d); $('teams').innerHTML = teams(readComp(data, Object.values(us), us), readComp(data, Object.values(d.enemies), d.enemies), keys.has('teams')); }
-    } else ({build: drawBuild, plan: drawPlan, data: drawData})[page]();
+    } else ({brief: drawBrief, build: drawBuild, plan: drawPlan, data: drawData})[page]();
   }
   /** Mỗi lần sang trang hay sang bước là một mốc, để nút Quay lại của máy về đúng chỗ trước và tải lại vẫn ở chỗ đang xem. */
-  const here = () => ({page, stage, step: {...step}});
+  const here = () => ({page, stage, step: {...step}, look});
   function mark(way = 'pushState') { try { if (way === 'replaceState' || JSON.stringify(history.state) !== JSON.stringify(here())) history[way](here(), ''); } catch { /* nơi mở tệp không cho ghi lịch sử thì bỏ qua */ } }
   function visit(to) {
-    if (['draft', 'build', 'plan', 'data'].includes(to?.page)) page = to.page;
+    if (TABS.includes(to?.page)) page = to.page;
+    look = data.champions[to?.look?.name] ? {name: to.look.name, lane: LANES.includes(to.look.lane) ? to.look.lane : null} : null;
     if (['setup', 'ban', 'pick'].includes(to?.stage)) stage = to.stage;
     for (const p of Object.keys(STEPS)) if (STEPS[p].some(([k]) => k === to?.step?.[p])) step[p] = to.step[p];
   }
-  function go(to, at) { page = to; if (at) step[to] = at; held = null; draw(); mark(); scrollTo(0, 0); }
+  /** Sang trang khác là trở lại tướng của mình; chỉ khi bấm xem một tướng cụ thể mới mang theo tướng đó. */
+  function go(to, at, who = null) { page = to; look = who; if (at) step[to] = at; held = null; draw(); mark(); scrollTo(0, 0); }
   function goStage(to) { if (page === 'draft') { stage = to; aim = null; held = null; } else step[page] = to; draw(); mark(); scrollTo(0, 0); }
   addEventListener('popstate', e => { if (!e.state) return; visit(e.state); aim = null; held = null; draw(); scrollTo(0, 0); });
   /** Bàn phím che nửa dưới màn hình, nên đưa ô đang nhập lên sát mép trên. */
@@ -2222,12 +2247,15 @@ function start(base, pics) {
 
   const DO = {
     undo() { const last = past.at(-1); past = past.slice(0, -1); aim = null; match = last; if (stage === 'setup' || picked()) stage = stageOf(); commit(last, {keep: true}); mark(); },
-    fresh() { aim = null; stage = 'setup'; banFor = 'allies'; step = {build: 'items', plan: 'brief'}; keys.add('kit'); commit(newMatch(match)); mark(); scrollTo(0, 0); say('Đã tạo trận mới. Có thể hoàn tác để quay lại.'); },
+    fresh() { aim = null; stage = 'setup'; banFor = 'allies'; step = {build: 'items', plan: 'phases'}; keys.add('kit'); commit(newMatch(match)); mark(); scrollTo(0, 0); say('Đã tạo trận mới. Có thể hoàn tác để quay lại.'); },
     drop() { commit(drop(match, held)); },
     unhold() { held = null; draw(); },
     replace() { const side = match.allies.includes(held) ? 'allies' : 'enemies', i = match[side].indexOf(held), at = lanesNow(data, match, side); aim = match.turns ? {kind: 'seat', side, i} : {kind: 'lane', side, lane: LANES.find(l => at[l] === held)}; held = null; draw(); $('q').focus(); },
     more() { more = more < 6 ? 6 : 10; draw(); },
     copy() { const s = subject(); copy(planText(data, s.draft, makePlan(data, s.draft, {red: opt.red}))); },
+    mine() { look = null; draw(); mark('replaceState'); },
+    /** Đóng trang dữ liệu thì về đúng chỗ đã mở nó. */
+    close() { if (history.state?.page === 'data') history.back(); else go('draft'); },
     export: saveFile,
     cancel() { paste = null; $('paste').value = ''; draw(); },
     apply() {
@@ -2280,7 +2308,7 @@ function start(base, pics) {
     else if (d.ban) banOne(d.ban, d.for);
     else if (d.unban) commit(unban(match, d.unban));
     else if (d.laneOf) commit(setLaneOf(data, match, held, d.laneOf));
-    else if (d.look) { look = {name: d.look, lane: d.lane ?? null}; d.go ? go(d.go) : draw(); }
+    else if (d.look) { const who = {name: d.look, lane: d.lane ?? null}; if (d.go) go(d.go, null, who); else { look = who; draw(); mark('replaceState'); } }
     else if (d.mode) { mode = d.mode; draw(); }
     else if (d.red) setOpt({red: opt.red === d.red ? null : d.red});
     else if (d.pool) setPool(cyclePool(pool, d.pool));
@@ -2357,6 +2385,21 @@ function start(base, pics) {
     commit(match.turns ? seat(match, name, side, Number(i)) : add(data, match, name, side, at));
   });
   document.addEventListener('pointercancel', endDrag);
+
+  // Vuốt ngang để sang bước kế bên. Mép màn hình để dành cho thao tác quay lại của máy.
+  let from = null;
+  document.addEventListener('touchstart', e => {
+    const {clientX: x, clientY: y} = e.touches[0];
+    from = STEPS[page] && e.touches.length === 1 && x > 24 && x < innerWidth - 24 && !e.target.closest('select,input') ? {x, y} : null;
+  }, {passive: true});
+  document.addEventListener('touchend', e => {
+    if (!from || e.touches.length) return;
+    const dx = e.changedTouches[0].clientX - from.x, dy = e.changedTouches[0].clientY - from.y, keysOf = STEPS[page]?.map(([k]) => k) ?? [];
+    from = null;
+    const to = Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy) && keysOf[keysOf.indexOf(step[page]) + (dx < 0 ? 1 : -1)];
+    if (to) goStage(to);
+  }, {passive: true});
+  document.addEventListener('touchcancel', () => { from = null; }, {passive: true});
 
   if (!stale) visit(history.state);
   draw();

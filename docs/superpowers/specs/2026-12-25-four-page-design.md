@@ -14,11 +14,11 @@ Nên bản này: giữ đủ các trang và tính năng của app cũ, làm mớ
 
 ## Bốn trang
 
-**Các bước.** Chủ dự án xác nhận trình tự của app cũ là đúng, lỗi chỉ ở chỗ dồn hết vào một trang dài. Vì vậy mỗi trang được chia theo quá trình, mỗi bước gọn trong một màn điện thoại: Thiết lập, Cấm, Chọn; Trang bị, Ngọc và chiêu, Tình huống; Trước trận, Giai đoạn, Đối thủ, Hai đội, Thế trận. Riêng danh sách gợi ý chọn được phép kéo, nhưng phải thấy ngay ít nhất hai gợi ý.
+**Các bước.** Chủ dự án xác nhận trình tự của app cũ là đúng, lỗi chỉ ở chỗ dồn hết vào một trang dài. Vì vậy mỗi trang được chia theo quá trình, mỗi bước gọn trong một màn điện thoại: Thiết lập, Cấm, Chọn; Thứ tự mua, Ngọc và chiêu, Tình huống; Giai đoạn, Đối thủ, Hai đội, Thế trận. Riêng danh sách gợi ý chọn được phép kéo, nhưng phải thấy ngay ít nhất hai gợi ý.
 
 **Nhìn như người chơi thật.** Chủ dự án yêu cầu xét xem nội dung đã đủ, rõ và súc tích để chuẩn bị trước trận chưa. Kết quả: đủ nội dung nhưng phải gom từ hai trang, tám bước. Cách sửa:
 
-- Phép và ngọc hiện ngay khi chốt tướng, vì đó là lúc phải đặt trong trò chơi. Đủ mười tướng thì một chạm là tới bước Trước trận: phép và ngọc, đấu đường, giao tranh, đề phòng ai, hướng thắng, tất cả khoảng một trăm chữ.
+- Phép và ngọc hiện ngay khi chốt tướng, vì đó là lúc phải đặt trong trò chơi. Đủ mười tướng thì một chạm là tới trang Trước trận: phép và ngọc, đấu đường, giao tranh, đề phòng ai, hướng thắng, tất cả khoảng một trăm chữ.
 - Ngọc phòng thủ và phép bổ trợ đổi theo địch, có ghi vì ai. Riot mô tả Ngọn Gió Thứ Hai để chống cấu rỉa và Giáp Cốt để chống dồn sát thương, nên chỉ đổi giữa hai ngọc này theo đối thủ cùng đường. Xạ thủ kém cơ động gặp từ ba tướng khống chế mạnh thì dùng Thanh Tẩy.
 - Bỏ những câu trận nào cũng giống nhau: hai dòng "hơn quân số, kém quân số" khi tranh Rồng, câu "sức mạnh hai đội tương đương", dòng "đề phòng nhất" chỉ nêu tên, câu "tỉ lệ thắng cao" khi con số đã nằm ngay bên trên.
 - Cỡ màn hình phải thử là phần còn lại sau khi trừ thanh trình duyệt: 393×727, 390×664, 360×616 khi cầm dọc; 802×293, 750×342 khi cầm ngang. Cầm ngang thì đội ta bên trái, đội địch bên phải như trong trò chơi.
@@ -29,13 +29,22 @@ Nên bản này: giữ đủ các trang và tính năng của app cũ, làm mớ
 
 **Ngôn ngữ.** Toàn bộ chữ trong app dùng văn viết: câu ngắn, trang trọng vừa đủ, mỗi khái niệm một thuật ngữ (đội ta, đội địch, tướng đỡ đòn, chiêu cơ động, cấu rỉa, áp sát, trang bị). `app/tests/wording.test.mjs` chặn các từ văn nói đã gặp.
 
+**Đi lại trong app.** Chủ dự án yêu cầu xem lại. Bốn chỗ rối tìm thấy khi đi thử như người chơi, và cách sửa:
+
+- "Trước trận" là thứ cần nhất nhưng nằm trong Kế hoạch, còn "Cập nhật" cả tuần mới dùng một lần lại chiếm một chỗ trên thanh trang. Nay thanh trang đi đúng trình tự một trận: Chọn tướng, Trước trận, Trang bị, Kế hoạch. Dữ liệu mở từ bước Thiết lập; màn rộng đủ chỗ thì vẫn để trên thanh.
+- Xem trang bị của một tướng địch xong thì mọi trang đều dính theo tướng đó, không có đường về. Nay chuyển trang là trở lại tướng của mình, và lúc đang xem có nút về. Nút Quay lại của máy thì về đúng tướng vừa xem.
+- Trang "Trang bị" có bước đầu cũng tên "Trang bị". Nay là "Thứ tự mua"; không bước nào trùng tên trang.
+- Hai bước Thiết lập và Cấm có nút Tiếp tục luôn trong tầm mắt, bước Chọn thì nút nằm khuất bên dưới. Nay cả ba giống nhau.
+
+Trên điện thoại, vuốt ngang ở Trang bị và Kế hoạch để sang bước kế bên; hai mép màn hình chừa cho thao tác quay lại của máy.
+
 **Chọn tướng.** Mười lượt theo thứ tự 1-2-2-2-2-1, đội mình chọn trước hay sau, bạn chọn thứ mấy cũng được. Lượt của bạn gợi ý cho bạn; lượt đồng đội gợi ý cho các đường còn trống; lượt địch đoán họ lấy ai và mình đáp bằng ai; lượt đôi có thêm gợi ý theo cặp. Có tướng định chơi, tướng tủ, chế độ nhập tự do, đổi đường, kéo đổi chỗ, lùi từng bước. Đủ ba tướng thì đọc lối đánh của mỗi đội trong tám lối, chỗ thiếu, tỉ lệ sát thương, mạnh lúc nào.
 
 **Trang bị.** Đồ theo trận, bộ gốc, kiểu khác; món khởi đầu; món nên đổi khi gặp đúng tướng địch nào; ngọc, phép, năm cấp đầu. Người dùng sửa được bộ đồ.
 
 **Kế hoạch.** Cách thắng, việc của mình, điều phải tránh, ai gánh, ai mở, ai bảo vệ, năm giai đoạn, đường đi rừng theo phía bùa Đỏ, địch nào đáng dè, đường nào lợi, so sức đầu giữa cuối trận, chơi quanh Rồng, khi thua, ngang, thắng. Chép được để gửi đồng đội.
 
-**Cập nhật.** Một ô dán cho cả patch notes lẫn bảng tỉ lệ thắng, app tự nhận ra. Thêm tướng mới (tính giống một tướng có sẵn), thêm đồ, bỏ đồ, sao lưu ra file.
+**Dữ liệu.** Một ô dán cho cả patch notes lẫn bảng tỉ lệ thắng, app tự nhận ra. Thêm tướng mới (tính giống một tướng có sẵn), thêm đồ, bỏ đồ, sao lưu ra file.
 
 ## Patch notes được tính thế nào
 
