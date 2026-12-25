@@ -5,6 +5,7 @@ import {makeBuild} from './build.js';
 import {handle, combos, how, wave, stages, stageText, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} from './lab.js';
 import {WHERE, junglePath, jungleTalk, mapPlan} from './map.js';
 import {readTeam, peakOf, powerOf, rolesOf, gapsOf} from './team.js';
+import {fightLines, laneLine, jungleReason, supportLine, untilOver} from './tell.js';
 
 const MAX_WORDS = 25, MAX_BRIEF = 95;
 const words = s => s.split(/\s+/).length;
@@ -36,17 +37,22 @@ function opening(data, draft, r) {
   const {lane, me} = draft, {has, self} = r, own = ownLine(data, draft, self), bot = BOT.includes(lane), mate = bot ? draft.allies[lane === 'dragon' ? 'support' : 'dragon'] : null;
   const {across, taught, edge, said} = rival(data, draft), pairing = mate ? laneCombo(data, me, mate) : null, tip = said.plain ? null : said.tip ?? null;
   if (lane === 'jungle') {
-    if (edge) return [fit(edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng.` : `Chủ động giao tranh với ${edge.vs} trong rừng, bạn có lợi thế.`, own), taught ?? tip].filter(Boolean);
+    const foe = draft.enemies.jungle, reason = foe ? jungleReason(data, me, foe) : null;
+    if (edge) return [reason && edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng: ${reason}.` : fit(edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng.` : `Chủ động giao tranh với ${edge.vs} trong rừng, bạn có lợi thế.`, own), taught ?? tip].filter(Boolean);
     const best = Object.keys(WHERE).map(l => {
       const at = l === 'dragon' ? BOT : [l];
       return {l, prey: at.map(k => draft.enemies[k]).find(n => has(n, 'immobile') && isSquishyCarry(data, n)), help: at.map(k => draft.allies[k]).find(n => has(n, 'cc'))};
     }).filter(g => g.prey && g.help).sort((a, b) => has(b.help, 'engage') - has(a.help, 'engage'))[0];
-    return [best ? fit(`Ưu tiên gank đường ${WHERE[best.l]}: ${best.prey} không có chiêu cơ động, ${best.help} có khống chế.`, own) : own, taught ?? tip].filter(Boolean);
+    return [best ? fit(`Ưu tiên gank đường ${WHERE[best.l]}: ${best.prey} không có chiêu cơ động, ${best.help} có khống chế.`, own) : own, taught ?? (reason ? laneLine(data, me, foe) : tip)].filter(Boolean);
   }
   if (!across.length) return [own, pairing].filter(Boolean);
-  const us = [me, mate].filter(Boolean), marks = stages(data, us, across, lane), first = taught ?? (bot ? botLane(data, me, lane, mate, across, marks) : how(data, me, across[0], marks));
+  const us = [me, mate].filter(Boolean), marks = stages(data, us, across, lane), usual = bot ? untilOver(data, me, across, botLane(data, me, lane, mate, across, marks)) : how(data, me, across[0], marks);
+  // Chiêu của đối thủ làm mình mất tác dụng quan trọng hơn cách trao đổi chung; ở đường Rồng thì nói thêm sau nhịp hai đấu hai.
+  const blocked = across.find(n => jungleReason(data, me, n)), lack = lane === 'support' ? supportLine(data, me, mate, across) : null, extra = bot && !lack && blocked && !usual.includes(blocked + ' đã') ? laneLine(data, me, blocked) : null, first = taught ?? lack ?? (bot ? null : laneLine(data, me, across[0], usual)) ?? usual;
   // Câu về bộ chiêu của mình trận nào cũng giống nhau nên chỉ thêm khi phần riêng cho đối thủ còn ít.
-  const lined = /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? ''), tailored = [first, lined ? null : wave(data, us, across, marks, lane), pairing ?? tip].filter(Boolean);
+  const lined = /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? ''), tide = lined ? null : wave(data, us, across, marks, lane);
+  // Đã dặn chỉ giao tranh khi địch dùng xong một chiêu thì không giục giao tranh ngay ở cấp 2.
+  const tailored = [first, extra, (lack || extra) && /giao tranh ngay/.test(tide ?? '') ? null : tide, pairing ?? tip].filter(Boolean);
   return tailored.length < 3 && atHome(data, draft, self) ? [...tailored, own] : tailored;
 }
 
@@ -64,6 +70,8 @@ function watch(data, draft, {has, enemies, me}) {
 function fight(data, draft, r) {
   const {has, self, me, allies} = r;
   const carry = allyCarry(data, draft) ?? (draft.lane === 'dragon' ? 'đồng đội' : 'xạ thủ của đội');
+  const [told] = fightLines(data, draft)?.lines ?? [];
+  if (told) return told;
   const line = self.fight.replaceAll('{t}', preyOf(data, draft)).replaceAll('{c}', carry);
   const text = line[0].toUpperCase() + line.slice(1);
   const opener = allies.find(n => has(n, 'engage') && has(n, 'front'));
@@ -170,8 +178,8 @@ const buysOf = (data, draft, side) => makeBuild(data, draft, side).items.map(i =
 export function makePlan(data, draft, {red = null} = {}) {
   const r = reader(data, draft), base = makePlay(data, draft), {has, me, team, enemies} = r, lanes = {...draft.allies, [draft.lane]: me};
   const roles = rolesOf(data, team, lanes), kind = kindOf(data, draft, roles), style = readTeam(data, team, enemies), theirs = readTeam(data, enemies, team), gaps = gapsOf(data, team, enemies);
-  const threats = threatsTo(data, draft), edges = laneEdges(data, draft), path = junglePath(data, draft, red, edges), prey = preyOf(data, draft);
-  const carry = roles.carry && roles.carry !== me ? roles.carry : allyCarry(data, draft) ?? 'xạ thủ của đội', diver = enemies.find(n => has(n, 'dive')), thin = !enemies.length || isSquishyCarry(data, prey);
+  const threats = threatsTo(data, draft), edges = laneEdges(data, draft), path = junglePath(data, draft, red, edges), worry = adapt(data, draft), start = opening(data, draft, r), lab = fightLines(data, draft, [worry?.problem, ...draft.lane === 'jungle' ? start : start.slice(0, 1)].join(' ')), prey = lab?.target ?? preyOf(data, draft);
+  const carry = roles.carry && roles.carry !== me ? roles.carry : allyCarry(data, draft) ?? 'xạ thủ của đội', diver = enemies.find(n => has(n, 'dive')), thin = lab ? lab.thin : !enemies.length || isSquishyCarry(data, prey);
   if (kind === 'open') roles.engage = me;
   const job = {
     open: `Mở giao tranh khi đồng đội ở gần, ưu tiên ${prey}.`, hold: `Đứng trước đỡ đòn cho ${carry}${diver ? `, chặn ${diver}` : ''}.`, carry: 'Gây sát thương chính. Sống sót tới cuối giao tranh quan trọng hơn hạ gục nhanh.',
@@ -180,7 +188,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   }[kind];
 
   const across = LANES.filter(l => facing(l, draft.lane)).map(l => draft.enemies[l]).filter(Boolean);
-  const start = opening(data, draft, r), worry = adapt(data, draft), pair = Object.values(draft.allies).flatMap(n => combos(data, me, n)).sort((a, b) => b.w - a.w).find(x => !start.includes(x.text))?.text ?? null;
+  const pair = Object.values(draft.allies).flatMap(n => combos(data, me, n)).sort((a, b) => b.w - a.w).find(x => !start.includes(x.text))?.text ?? null;
   const power = powerOf(data, team), foe = powerOf(data, enemies);
 
   const mid = [style ? style.goal : 'Có mặt trước khi Rồng xuất hiện, không tới sau địch.'];
@@ -191,12 +199,12 @@ export function makePlan(data, draft, {red = null} = {}) {
   const word = {early: 'Đội ta mạnh hơn ở đầu trận: chủ động giao tranh, tránh kéo dài trận đấu.', late: 'Đội ta mạnh về cuối trận: giữ trụ, trao đổi mục tiêu, chờ đủ trang bị.'}[peak] ?? null;
   const phases = [
     {id: 'early', title: 'Đầu trận', lines: path && start[0].startsWith('Ưu tiên gank') ? [ownLine(data, draft, r.self), ...start.slice(1)] : start}, {id: 'gank', title: path ? 'Đi rừng' : 'Phối hợp với rừng', lines: jungleTalk(data, draft, path, edges)},
-    {id: 'mid', title: 'Giữa trận', lines: mid}, {id: 'fight', title: 'Giao tranh', lines: [base.fight, pair].filter(Boolean)}, {id: 'late', title: 'Cuối trận', lines: late},
+    {id: 'mid', title: 'Giữa trận', lines: mid}, {id: 'fight', title: 'Giao tranh', lines: [base.fight, ...lab?.lines.slice(1) ?? [], pair].filter(Boolean)}, {id: 'late', title: 'Cuối trận', lines: late},
   ];
   const map = mapPlan(data, draft, {edges, path, roles, peak: peakOf(data, team, enemies), poking: has(me, 'poke') || theirs?.id === 'dive'});
   const [behind, even, ahead] = STATES[kind], mine = edges.find(l => l.lane === (draft.lane === 'support' ? 'dragon' : draft.lane)), beat = mine ? {marks: mine.marks, text: stageText(mine.marks, join(mine.them))} : null;
   return {
-    ...base, kind, win: style?.win ?? 'Giành lợi thế ở đường rồi chuyển thành lợi thế tại Rồng.', job, dont: (style?.shape ? style.avoid : gaps[0]?.text) ?? style?.avoid ?? 'Tránh đổi mạng khi chưa rõ vị trí rừng địch.',
+    ...base, also: lab?.lines[1] ?? null, kind, win: style?.win ?? 'Giành lợi thế ở đường rồi chuyển thành lợi thế tại Rồng.', job, dont: (style?.shape ? style.avoid : gaps[0]?.text) ?? style?.avoid ?? 'Tránh đổi mạng khi chưa rõ vị trí rừng địch.',
     style: style?.plan ?? null, theirs, roles, gaps, phases, path, map, power: foe && team.length > 1 ? {us: power, them: foe, text: word} : null, threats, lanes: edges, beat, states: {behind, even, ahead}, worry, pair, buys: {behind: buysOf(data, draft, 'behind'), ahead: buysOf(data, draft, 'ahead')},
   };
 }
@@ -208,7 +216,7 @@ export function makeBrief(data, draft, plan) {
   const edge = plan.lanes.find(l => l.them.some(n => across.includes(n)))?.edge ?? null, named = first.find(l => across.some(n => l.includes(n)));
   // Câu bắt buộc đứng đầu mỗi phần; câu phụ chỉ thêm khi cả trang còn chỗ, câu cần hơn được xét trước.
   const start = jungle ? [plan.path.text, named ?? worst?.tip ?? worst?.text ?? first[0]] : [first[0], ...worst && !named ? [worst.tip ?? worst.text] : []];
-  out.push({title: jungle ? 'Đi rừng' : 'Đấu đường', who: across, edge, marks: plan.beat?.marks ?? null, lines: [...new Set(start)]}, {title: 'Giao tranh', who: [], lines: [plan.fight]});
+  out.push({title: jungle ? 'Đi rừng' : 'Đấu đường', who: across, edge, marks: plan.beat?.marks ?? null, lines: [...new Set(start)]}, {title: 'Giao tranh', who: [], lines: [plan.fight, plan.also].filter(Boolean)});
   if (plan.worry) out.push({title: 'Điều chỉnh', who: [], lines: [plan.worry.problem, plan.worry.fix]});
   else if (next) out.push({title: 'Đề phòng', who: [next.name], lines: [next.tip ?? next.text]});
   // Địch là đội dị thì cách đối phó đứng trước; đội thường thì nói cách thắng của đội mình trước.

@@ -8,16 +8,19 @@ const at = p => new URL(p, import.meta.url);
 const text = p => fs.readFileSync(at(p), 'utf8');
 const base64 = p => fs.readFileSync(at(p)).toString('base64');
 const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'items', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'map', 'meta'];
-const MODULES = ['base', 'patch', 'team', 'lab', 'pick', 'draft', 'build', 'map', 'play', 'view', 'ui'];
+/** Dữ kiện của Core và phần tính của Lab nằm ở thư mục riêng của chúng, dùng chung với Yi Lab. */
+const CORE = ['champions', 'items'], LAB = ['read', 'fight'];
+const MODULES = ['base', 'patch', 'team', 'lab', ...LAB, 'tell', 'pick', 'draft', 'build', 'map', 'play', 'view', 'ui'];
 const AI = ['ask', 'ai'], AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html', LIMIT = 2_500_000;
 
-export const loadData = () => Object.fromEntries(TABLES.map(t => [t, JSON.parse(text(`data/${t}.json`))]));
+const tables = (names, dir) => Object.fromEntries(names.map(t => [t, JSON.parse(text(`${dir}/${t}.json`))]));
+export const loadData = () => ({...tables(TABLES, 'data'), core: tables(CORE, '../core')});
 
 /** Mỗi module thành một hàm chạy ngay, trả về những gì nó export; nhờ vậy tên trùng nhau không đụng nhau. */
 function bundle(name) {
   const names = [];
-  const code = text(`src/${name}.js`)
-    .replace(/^import \{([^}]+)\} from '\.\/(\w+)\.js';$/gm, 'const {$1} = $$$2;')
+  const code = text(LAB.includes(name) ? `../lab/${name}.js` : `src/${name}.js`)
+    .replace(/^import \{([^}]+)\} from '(?:\.\/|\.\.\/\.\.\/lab\/)(\w+)\.js';$/gm, 'const {$1} = $$$2;')
     .replace(/^export (const|function) (\w+)/gm, (_, kind, id) => { names.push(id); return `${kind} ${id}`; });
   if (/^(import|export) /m.test(code)) throw new Error(`${name}.js có kiểu import/export chưa hỗ trợ`);
   return `const $${name} = (() => {\n${code}\nreturn {${names.join(', ')}};\n})();`;
