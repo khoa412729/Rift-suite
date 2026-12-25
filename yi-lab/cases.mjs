@@ -39,6 +39,7 @@ export const CASES = [
   {id: 'T6', group: 'Trang bị', say: 'Địch không hồi máu, không đỡ đòn: không mua giảm hồi máu, không mua xuyên giáp theo phần trăm', d: match('jungle', five('Teemo', "Kha'Zix", 'Lux', 'Ezreal', 'Janna')), want: o => none(o.items, [...ANTIHEAL, "Lord Dominik's Regard"])},
   {id: 'T7', group: 'Trang bị', say: 'Thua thế trước đội vật lý: món thứ hai là giáp', d: match('jungle', TEAMS.physical), mode: 'behind', want: o => some(slots(o).slice(1, 2), PLATE)},
   {id: 'T8', group: 'Trang bị', say: 'Thua thế trước đội phép: món thứ hai là kháng phép', d: match('jungle', TEAMS.magic), mode: 'behind', want: o => some(slots(o).slice(1, 2), RESIST)},
+  {id: 'T9', group: 'Trang bị', say: 'Thua thế trước năm tướng khống chế: món thứ hai chống khống chế, không phải giáp', d: match('jungle', TEAMS.control), mode: 'behind', want: o => some(slots(o).slice(1, 2), ['Mercurial Scimitar', "Wit's End"]) && o.items.includes("Mercury's Treads")},
   // Ngọc và phép
   {id: 'N1', group: 'Ngọc và phép', say: 'Năm tướng khống chế: ngọc phòng thủ là Kiên Cường', d: match('jungle', TEAMS.control), want: o => o.runes.includes('Perseverance')},
   {id: 'N2', group: 'Ngọc và phép', say: 'Đường Baron gặp Teemo cấu rỉa: Ngọn Gió Thứ Hai', d: match('baron', {baron: 'Teemo'}), want: o => o.runes.includes('Second Wind')},

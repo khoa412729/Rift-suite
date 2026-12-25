@@ -1,6 +1,6 @@
 // Giao tranh: cho bộ chiêu của mười tướng gặp nhau rồi trả lời bốn câu. Chiêu nào của địch cản được mình, phải chờ chiêu nào,
 // đánh ai trước, đồng đội nào giữ mạng cho mình. Hàm thuần, chỉ đọc dữ kiện của Core, trả về kết luận kèm nguyên nhân chứ không viết câu.
-import {read, baseOf} from './read.js';
+import {once, known, kitOf, most, mid, unit, worth, usualOf} from './unit.js';
 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
 const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
@@ -8,28 +8,10 @@ const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, s
 const HARD = ['suppress', 'stun', 'knockup', 'charm', 'fear', 'taunt', 'sleep', 'polymorph'];
 /** Chiêu làm đòn đánh mất tác dụng. Chỉ đáng kể với tướng sống nhờ đòn đánh. */
 const DENY = {dodge: 1.6, blind: 1.3, thorns: 1.5, weaken: 0.8, guard: 1.3};
-const KEYS = ['Q', 'W', 'E', 'R'], GROWN = 0.66, SPELL = 8, DUMMY = 3000, SURE = 0.35;
-
-const mid = v => (v[0] + v[1]) / 2, memo = new WeakMap();
-/** Kết quả tính sẵn cho từng tướng, giữ theo bộ dữ liệu đang dùng. */
-function once(core, id, make) {
-  if (!memo.has(core)) memo.set(core, new Map());
-  const seen = memo.get(core);
-  if (!seen.has(id)) seen.set(id, make());
-  return seen.get(id);
-}
-export const known = (core, name) => Boolean(name && core.champions[name]);
-const kitOf = (core, name) => once(core, `kit ${name}`, () => ['P', ...KEYS].map(key => ({key, f: read(core.champions[name][key])})));
-const most = (f, word) => Math.max(0, ...(f.effects[word] ?? []).flatMap(e => e.terms.filter(t => !t.unit).map(t => mid(t.v))));
+const SPELL = 8, DUMMY = {hp: 3000}, SURE = 0.35;
 
 /** Tướng ở giữa trận: cấp 11, ba trang bị đầu của bộ thường dùng ở đường đó. */
-const unitOf = (core, name, lane) => once(core, `unit ${name} ${lane}`, () => {
-  const b = baseOf(core.champions[name].base), grown = v => v[0] + (v[1] - v[0]) * GROWN, items = ((core.builds[name]?.[lane] ?? Object.values(core.builds[name] ?? {})[0])?.items ?? []).slice(0, 3).map(i => read(core.items[i] ?? ''));
-  const sum = word => items.reduce((s, f) => s + (f.effects[word] ?? []).filter(e => !e.when.length && !e.percent).reduce((a, e) => a + e.terms.filter(t => !t.unit).reduce((x, t) => x + mid(t.v), 0), 0), 0);
-  const u = {hp: grown(b.hp) + sum('hp'), armor: grown(b.armor) + sum('armor'), mr: grown(b.mr) + sum('mr'), ad: grown(b.ad) + sum('ad'), ap: sum('ap'), range: b.range[1]};
-  return {...u, as: grown(b.as) + b.ratio * sum('as') / 100, ratio: b.ratio, bad: sum('ad'), base: grown(b.ad), bhp: sum('hp'), bar: sum('armor'), bmr: sum('mr'), mana: 1200};
-});
-const worth = (u, terms) => terms.reduce((s, {v, unit}) => s + mid(v) * (unit === '' ? 1 : ({ad: u.ad, bad: u.bad, ap: u.ap, max: DUMMY, cur: DUMMY / 2, miss: DUMMY / 2, own: u.hp, bhp: u.bhp, ar: u.armor, bar: u.bar, mr: u.mr, bmr: u.bmr, mana: u.mana, base: u.base}[unit]) / 100), 0);
+const unitOf = (core, name, lane) => once(core, `unit ${name} ${lane}`, () => unit(core, name, (usualOf(core, name, lane)?.items ?? []).slice(0, 3)));
 
 /** Sát thương trong một lượt giao tranh ngắn, tách phần từ đòn đánh và phần từ chiêu. */
 const outputOf = (core, name, lane) => once(core, `output ${name} ${lane}`, () => {
@@ -39,7 +21,7 @@ const outputOf = (core, name, lane) => once(core, `output ${name} ${lane}`, () =
     const cd = f.cd ? mid(f.cd) : key === 'P' ? 0 : SPELL, last = most(f, 'for'), up = key === 'P' || !last ? 1 : Math.min(1, last / Math.max(cd, 1)), share = key === 'R' ? 0.7 : up;
     speed += u.ratio * most(f, 'as') / 100 * share;
     for (const d of f.damage) {
-      const v = worth(u, d.terms) * d.times, every = Number(d.when[0]);
+      const v = worth(u, d.terms, DUMMY) * d.times, every = Number(d.when[0]);
       if (d.when[0] === 'a') hit += v * share; else if (every) hit += v / every * share;
       else if (key !== 'P') spells += v * (d.when[0] === 's' ? Math.min(SPELL, last || f.over || 3) : 1) * Math.min(3, 1 + Math.floor(SPELL / Math.max(cd, 1))) * (d.when[0] === 'n' ? 0.5 : 1);
     }
@@ -57,7 +39,7 @@ const ranked = core => once(core, 'bulks', () => Object.keys(core.champions).map
 /** Vị trí về độ bền trong 144 tướng: 0 là mỏng nhất, 1 là bền nhất. */
 const rankOf = (core, name, lane) => { const at = ranked(core).findIndex(x => x >= bulk(core, name, lane)); return (at < 0 ? ranked(core).length : at) / ranked(core).length; };
 export const isThin = (core, name, lane) => rankOf(core, name, lane) < 0.55;
-const isFront = (core, name, lane) => known(core, name) && rankOf(core, name, lane) > 0.65;
+export const isFrontline = (core, name, lane) => known(core, name) && rankOf(core, name, lane) > 0.65;
 
 /** Khả năng trúng mình khi mình lao vào: nhắm thẳng thì chắc, phải bắn trúng hay đủ điều kiện thì bớt đi. */
 const lands = f => (f.has.has('aimed') ? 1 : f.has.has('shot') ? 0.7 : f.has.has('trap') ? 0.6 : 0.85) * (f.has.has('cond') || f.has.has('proc') || f.has.has('needsAir') ? 0.4 : 1);
@@ -117,7 +99,7 @@ function targetOf(core, me, foes) {
 
 /** Khống chế đủ xa hoặc kèm lướt, do một tướng bền dùng: người mở giao tranh. */
 function openerOf(core, mates) {
-  const rows = mates.filter(([lane, n]) => isFront(core, n, lane)).flatMap(([, who]) => kitOf(core, who).filter(({key, f}) => key !== 'P' && HARD.some(k => f.has.has(k)) && !f.has.has('cond') && (f.has.has('unstoppable') || f.has.has('dash') || f.range >= 850)).map(({key, f}) => ({who, key, w: Math.max(...HARD.filter(k => f.has.has(k)).map(k => lasts(f, k))) * (f.has.has('group') ? 1.4 : 1) * (key === 'R' ? 1.3 : 1)})));
+  const rows = mates.filter(([lane, n]) => isFrontline(core, n, lane)).flatMap(([, who]) => kitOf(core, who).filter(({key, f}) => key !== 'P' && HARD.some(k => f.has.has(k)) && !f.has.has('cond') && (f.has.has('unstoppable') || f.has.has('dash') || f.range >= 850)).map(({key, f}) => ({who, key, w: Math.max(...HARD.filter(k => f.has.has(k)).map(k => lasts(f, k))) * (f.has.has('group') ? 1.4 : 1) * (key === 'R' ? 1.3 : 1)})));
   return rows.sort((a, b) => b.w - a.w)[0] ?? null;
 }
 const CARE = [['save', 3], ['guard', 2], ['cleanse', 2], ['immune', 2], ['dodge', 1.6]];
@@ -134,7 +116,7 @@ export function fightPlan(core, {me, allies, enemies}) {
   const all = foes.flatMap(([, n]) => trouble(core, me, n)), first = g => all.filter(x => x.group === g).sort((a, b) => b.w - a.w);
   const wait = first('lock').filter((x, i, l) => x.w >= 0.6 && l.findIndex(y => y.who === x.who) === i);
   return {
-    when: wait.length ? 'wait' : 'early', wait: wait.slice(0, 2), reach: reachOf(core, me), target: targetOf(core, me, foes), front: mates.some(([lane, n]) => isFront(core, n, lane)), known: mates.length,
+    when: wait.length ? 'wait' : 'early', wait: wait.slice(0, 2), reach: reachOf(core, me), target: targetOf(core, me, foes), front: mates.some(([lane, n]) => isFrontline(core, n, lane)), known: mates.length,
     opener: openerOf(core, mates), saver: saverOf(core, mates), deny: first('deny'), last: first('last').sort((a, b) => (b.kind === 'undying') - (a.kind === 'undying'))[0] ?? null,
   };
 }

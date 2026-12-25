@@ -2,6 +2,7 @@
 // Tướng đỡ đòn gặp đội lệch hẳn một loại sát thương thì đổi được nhiều hơn, kể cả món đầu.
 import {damageOf, damageShare, lanesOf, facing, join, softTarget, carryOf} from './base.js';
 import {mainLocks} from './lab.js';
+import {gearLines, sturdyItems} from './tell.js';
 
 const MAX_CHANGES = 3, MAX_TANK = 5;
 const LANE_VN = {baron: 'Baron', jungle: 'rừng', mid: 'giữa', dragon: 'Rồng', support: 'hỗ trợ'};
@@ -120,7 +121,7 @@ function stateWhy(data, draft, type, side) {
 /** Giữ món đầu, ngọc và phép như bộ theo trận; từ món thứ hai đổi theo thế trận. */
 function byState(data, draft, parts, side) {
   const {type} = parts, foe = readTeam(data, Object.values(draft.enemies)), items = parts.items.map(i => ({...i})), keep = lockedOf(data, draft, items), group = n => data.items[n].group, gives = n => data.items[n].gives;
-  const guard = n => gives(n).includes('armor') || gives(n).includes('mr'), pure = n => guard(n) && !gives(n).includes('ad') && !gives(n).includes('ap'), wants = stateItems(data, draft, type, foe, side).filter(n => n !== items[keep].name && !(group(n) && group(n) === group(items[keep].name)));
+  const guard = n => gives(n).includes('armor') || gives(n).includes('mr'), pure = n => guard(n) && !gives(n).includes('ad') && !gives(n).includes('ap'), byLab = side === 'behind' ? sturdyItems(data, draft, [...new Set([...parts.base.items, ...parts.base.pool ?? []])])?.slice(0, 2) : null, wants = (byLab ?? stateItems(data, draft, type, foe, side)).filter(n => n !== items[keep].name && !(group(n) && group(n) === group(items[keep].name)));
   const best = t => Object.values(draft.enemies).find(n => data.champions[n].dmg === t && damageShare(data, n) === 1);
   const ward = carryOf(data, draft.allies), reason = n => { if (ward && side === 'behind' && ["Knight's Vow", 'Locket of the Iron Solari', "Mikael's Blessing"].includes(n)) return `bảo vệ ${ward}`; const who = gives(n).includes('mr') && !gives(n).includes('armor') ? best('ap') : gives(n).includes('armor') && !gives(n).includes('mr') ? best('ad') : null; return side === 'behind' && who ? `chống ${who}` : null; };
   wants.forEach((name, k) => {
@@ -160,6 +161,11 @@ function matched(data, draft) {
   const {base, why: borrowed} = pickBase(data, draft);
   const useAlt = variant(data, draft, base, foe);
   const b = useAlt ? {...base, ...base.alt} : base;
+  const runes = [...b.runes], notes = {}, guard = guardFor(data, draft, runes);
+  if (guard) { runes[runes.indexOf(guard.out)] = guard.rune; notes[guard.rune] = guard.why; }
+  const byLab = gearLines(data, draft, {...b, runes});
+  if (byLab) return {type: b.type, ...byLab, notes: {...notes, ...byLab.notes}, base: {...base, skill: b.skill}, why: borrowed ?? base.note ?? null, swap: null, useAlt};
+
   const tags = data.champions[draft.me].tags, melee = MELEE_AD.includes(b.type) || b.type === 'critm' || !tags.includes('projectile') && !tags.includes('immobile');
   const items = b.items.map(name => ({name, note: null})), group = n => data.items[n].group;
   let boots = {name: b.boots, note: null}, changes = 0, shift = null;
@@ -274,12 +280,10 @@ function matched(data, draft) {
     if (out && !items.some(i => i.name === cut)) swap = `${foe.bigHeal[0]} hồi máu nhiều: ${vn(cut)} thay ${vn(out)}.`;
   }
 
-  const spells = [...b.spells], runes = [...b.runes], notes = {};
+  const spells = [...b.spells];
   // Tướng bảo vệ xạ thủ trước nhiều người lao vào thì Kiệt Sức có ích hơn Thiêu Đốt; xạ thủ dễ bị giữ chân thì Thanh Tẩy có ích hơn Lá Chắn.
   if (draft.lane === 'support' && spells[1] === 'Ignite' && foe.dive.length > 1 && TANK.includes(t)) { spells[1] = 'Exhaust'; notes.Exhaust = `${join(foe.dive.slice(0, 2))} chuyên áp sát`; }
   if (draft.lane === 'dragon' && spells[1] === 'Barrier' && locks && (melee || tags.includes('immobile'))) { spells[1] = 'Cleanse'; notes.Cleanse = `${join(foe.locks.slice(0, 3))} có khống chế mạnh`; }
-  const guard = guardFor(data, draft, runes);
-  if (guard) { runes[runes.indexOf(guard.out)] = guard.rune; notes[guard.rune] = guard.why; }
 
   return {type: t, items, boots, runes, spells, notes, base: {...base, skill: b.skill}, why: borrowed ?? shift ?? (useAlt ? b.why : base.note ?? null), swap, changes, useAlt};
 }

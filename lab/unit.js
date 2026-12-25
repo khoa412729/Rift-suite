@@ -1,0 +1,42 @@
+// Một tướng với một bộ trang bị và ngọc: chỉ số ở giữa trận. Mọi phần của Lab tính từ đây.
+import {read, baseOf} from './read.js';
+
+const KEYS = ['Q', 'W', 'E', 'R'], GROWN = 0.66;
+export const mid = v => (v[0] + v[1]) / 2;
+
+const memo = new WeakMap();
+/** Kết quả tính sẵn, giữ theo bộ dữ liệu đang dùng. */
+export function once(core, id, make) {
+  if (!memo.has(core)) memo.set(core, new Map());
+  const seen = memo.get(core);
+  if (!seen.has(id)) seen.set(id, make());
+  return seen.get(id);
+}
+export const known = (core, name) => Boolean(name && core.champions[name]);
+export const kitOf = (core, name) => once(core, `kit ${name}`, () => ['P', ...KEYS].map(key => ({key, f: read(core.champions[name][key])})));
+/** Con số lớn nhất của một hiệu ứng, bỏ qua phần tính theo chỉ số. */
+export const most = (f, word) => Math.max(0, ...(f.effects[word] ?? []).flatMap(e => e.terms.filter(t => !t.unit).map(t => mid(t.v))));
+const partOf = (core, name) => once(core, `part ${name}`, () => read(core.items[name] ?? core.runes?.[name] ?? core.spells?.[name] ?? ''));
+/** Bộ trang bị thường dùng ở đường đó. */
+export const usualOf = (core, name, lane) => core.builds[name]?.[lane] ?? Object.values(core.builds[name] ?? {})[0] ?? null;
+
+/** Tướng cấp 11 với những trang bị, ngọc, phép cho trước. `drop` bỏ một nhóm hiệu ứng của món cuối, dùng để hỏi món đó có ích nhờ đâu. */
+export function unit(core, name, parts, drop = null) {
+  const b = baseOf(core.champions[name].base), grown = v => v[0] + (v[1] - v[0]) * GROWN, near = b.range[1] <= 330, num = t => mid(near || !t.far ? t.v : t.far);
+  const fx = parts.map(p => partOf(core, p)), last = fx.length - 1, kept = (word, i) => !(drop && i === last && drop.includes(word));
+  const sums = new Map(), sum = (word, percent = false) => { const k = percent ? `${word}%` : word; if (!sums.has(k)) sums.set(k, total(word, percent)); return sums.get(k); };
+  const total = (word, percent) => fx.reduce((s, f, i) => s + (kept(word, i) ? (f.effects[word] ?? []).filter(e => !e.when.length && e.percent === percent).reduce((a, e) => a + e.terms.filter(t => !t.unit).reduce((x, t) => x + num(t), 0), 0) : 0), 0);
+  const up = word => 1 + sum(word, true) / 100, base = grown(b.ad), own = {hp: grown(b.hp), armor: grown(b.armor), mr: grown(b.mr)};
+  const u = {name, parts, fx, drop, near, range: b.range[1], ratio: b.ratio, base, mana: 900 + sum('mana'), sum, kept, num};
+  for (const k of ['hp', 'armor', 'mr']) u[k] = (own[k] + sum(k)) * up(k);
+  Object.assign(u, {bhp: u.hp - own.hp, bar: u.armor - own.armor, bmr: u.mr - own.mr, bad: sum('ad'), ap: sum('ap') * up('ap'), as: grown(b.as) + b.ratio * sum('as') / 100});
+  // Trang bị đổi chỉ số này thành chỉ số khác, và ngọc cộng chỉ số thích ứng.
+  const from = {mana: u.mana, bhp: u.bhp, base};
+  for (const f of fx) for (const k of ['ad', 'ap']) for (const t of (f.effects[k] ?? []).filter(e => !e.when.length).flatMap(e => e.terms)) if (from[t.unit]) u[k === 'ad' ? 'bad' : 'ap'] += mid(t.v) / 100 * from[t.unit];
+  u.phys = u.bad >= u.ap * 0.6;
+  for (const f of fx) for (const d of f.damage) if (d.type === 'x') { const v = d.terms.reduce((s, t) => s + num(t), 0) * 0.8; if (u.phys) u.bad += v; else u.ap += v * 1.67; }
+  u.ad = base + u.bad;
+  return u;
+}
+/** Giá trị của "60+80ad" khi `u` đánh vào `foe`. */
+export const worth = (u, terms, foe) => terms.reduce((s, t) => s + u.num(t) * (t.unit === '' ? 1 : ({ad: u.ad, bad: u.bad, ap: u.ap, max: foe.hp, cur: foe.hp * 0.6, miss: foe.hp * 0.4, own: u.hp, bhp: u.bhp, ar: u.armor, bar: u.bar, mr: u.mr, bmr: u.bmr, mana: u.mana, base: u.base}[t.unit]) / 100), 0);

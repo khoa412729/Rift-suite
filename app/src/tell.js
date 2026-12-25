@@ -1,13 +1,14 @@
 // Viết kết luận của Lab thành câu cho người chơi. Không tự thêm lời khuyên: câu nào cũng ứng với một kết luận của Lab.
 import {join, wordCount} from './base.js';
 import {fightPlan, duelPlan, offers, trouble} from '../../lab/fight.js';
+import {gearPlan, gearShift} from '../../lab/gear.js';
 
 /** Những tướng đã dùng cách chơi do Lab tính. Tướng khác giữ câu viết sẵn. */
 const READY = ['Master Yi'];
 const cores = new WeakMap();
 /** Dữ kiện cho Lab, một bản cho mỗi bộ dữ liệu, để Lab chỉ phải tính mỗi tướng một lần. */
 export function coreOf(data) {
-  if (!cores.has(data)) cores.set(data, {...data.core, builds: data.builds});
+  if (!cores.has(data)) cores.set(data, {...data.core, builds: data.builds, meta: data.meta});
   return cores.get(data);
 }
 const ready = (data, me) => Boolean(data.core) && READY.includes(me);
@@ -77,4 +78,30 @@ export function supportLine(data, me, mate, across) {
   if (!o?.known || o.lock || o.guard) return null;
   const [lock] = across.flatMap(n => trouble(coreOf(data), me, n)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), lack = `Bạn không có khống chế và chiêu bảo vệ ${mate ?? 'xạ thủ'}`;
   return lock ? `${lack}: chỉ giao tranh khi ${lock.who} đã dùng ${lock.key}.` : brief(`${lack}: chỉ giao tranh với ${join(across)} khi lính của đội đông hơn.`, `${lack}: chỉ giao tranh với ${across[0]} khi lính đông hơn.`);
+}
+
+/** Món này làm gì trước nguyên nhân đó. Có tên tướng thì viết đủ, món sau cùng nguyên nhân chỉ ghi phần nó thêm vào. */
+const GEAR = {
+  magic: () => ['chống phép của', 'thêm kháng phép'], physical: () => ['thêm giáp chống', 'thêm giáp'], heal: () => ['giảm hồi máu của', 'giảm hồi máu'],
+  lock: name => name === 'Mercurial Scimitar' ? ['giải khống chế của', 'giải khống chế'] : ['giảm khống chế của', 'giảm thời gian bị khống chế'],
+  tough: (name, data) => data.items[name].group === 'armorPen' ? ['xuyên giáp của', 'xuyên giáp'] : ['hạ nhanh', 'hạ nhanh tướng nhiều máu'],
+};
+const KIT = {lock: 'có khống chế mạnh', magic: 'gây nhiều sát thương phép', physical: 'gây nhiều sát thương vật lý'};
+/** Trang bị, ngọc và phép do Lab chọn cho trận này, mỗi thay đổi ghi vì ai. Trả về null khi tướng chưa dùng Lab hoặc chưa biết địch. */
+export function gearLines(data, draft, base) {
+  const group = n => data.items[n].group, plan = ready(data, draft.me) ? gearPlan(coreOf(data), draft, base, {clash: (a, b) => Boolean(group(a) && group(a) === group(b))}) : null, told = new Set();
+  if (!plan) return null;
+  const note = ({name, cause}) => {
+    if (!cause) return {name, note: null};
+    const [full, short] = GEAR[cause.kind](name, data), text = [2, 1].map(k => `${full} ${cause.who.slice(0, k).join(', ')}`).find(s => wordCount(s) <= 6), first = !told.has(cause.kind) && text;
+    told.add(cause.kind);
+    return {name, note: first || short};
+  };
+  const [first, ...rest] = plan.items, items = [note(first)], boots = note(plan.boots);
+  return {items: [...items, ...rest.map(note)], boots, runes: plan.runes, spells: plan.spells, notes: Object.fromEntries(Object.entries(plan.causes).map(([n, {kind, who}]) => [n, `${join(who.slice(0, 2))} ${KIT[kind]}`])), changes: plan.changes};
+}
+/** Lúc thua thế: những món sống sót đáng mua nhất trong trận này, theo mức tăng giá trị Lab tính. */
+export function sturdyItems(data, draft, names) {
+  const guards = names.filter(n => ['armor', 'mr'].some(x => data.items[n].gives.includes(x)));
+  return ready(data, draft.me) ? gearShift(coreOf(data), draft, guards)?.sort((a, b) => b.shift - a.shift).map(x => x.name) ?? null : null;
 }

@@ -26,22 +26,23 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 ## Đang ở đâu
 
-**Yi Lab: Strat đạt 37/41 câu sau chặng 1, trước đó là 22/41.** Kỳ vọng được viết trước khi viết phần Lab trả lời chúng.
+**Yi Lab: Strat đạt 41/42 câu sau chặng 2.** Lúc đầu là 22/41, sau chặng 1 là 37/41. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
 
-| Phần | Lúc đầu | Sau chặng 1 | Nhận xét |
-|---|---|---|---|
-| Trang bị | 7/8 | 7/8 | Năm tướng đỡ đòn mà không có Gươm Suy Vong sớm: chặng 2 |
-| Ngọc và phép | 3/5 | 3/5 | Gần như không đổi theo trận: chặng 2 |
-| Đi đường, kể cả sai đường | 6/12 | 12/12 | Nêu đúng chiêu chặn đòn đánh: W của Shen, W của Nasus, E của Malphite |
-| Đi rừng gặp rừng dị | 4/7 | 7/7 | Gặp Jax, Rammus, Shen thì nói rõ tránh vì chiêu nào |
-| Giao tranh | 1/7 | 7/7 | Nêu chiêu phải chờ, mục tiêu và lý do; địch không có khống chế thì khuyên vào ngay |
-| Chọn tướng | 1/2 | 1/2 | Đội địch thuận lợi cho Yi mà không gợi ý Yi: chặng 4 |
+| Phần | Lúc đầu | Sau chặng 1 | Sau chặng 2 | Nhận xét |
+|---|---|---|---|---|
+| Trang bị | 7/8 | 7/8 | 9/9 | Món đổi và thứ tự mua do Lab chọn, kèm tên tướng gây ra |
+| Ngọc và phép | 3/5 | 3/5 | 5/5 | Chỉ đổi khi địch có nhiều khống chế mạnh |
+| Đi đường, kể cả sai đường | 6/12 | 12/12 | 12/12 | Nêu đúng chiêu chặn đòn đánh: W của Shen, W của Nasus, E của Malphite |
+| Đi rừng gặp rừng dị | 4/7 | 7/7 | 7/7 | Gặp Jax, Rammus, Shen thì nói rõ tránh vì chiêu nào |
+| Giao tranh | 1/7 | 7/7 | 7/7 | Nêu chiêu phải chờ, mục tiêu và lý do; địch không có khống chế thì khuyên vào ngay |
+| Chọn tướng | 1/2 | 1/2 | 1/2 | Đội địch thuận lợi cho Yi mà không gợi ý Yi: chặng 4 |
 
 **Độ thích ứng: giữ một tướng, đổi cả chín người còn lại, 300 trận, mỗi dòng một đường cố định.** Con số là tỉ lệ trận ra đúng phương án hay gặp nhất; càng thấp càng thích ứng.
 
 | Tướng | Trang bị | Ngọc | Phép | Đầu trận | Giao tranh | Hướng thắng |
 |---|---|---|---|---|---|---|
-| Master Yi, rừng | 44% | 100% | 100% | 40% | 16% (trước là 97%) | 10% |
+| Master Yi, rừng | 31% (trước là 44%) | 99% | 100% | 40% | 14% (trước là 97%) | 10% |
+| Master Yi, Baron | 36% | 99% | 84% | 20% | 13% | 10% |
 | Rammus, rừng | 61% | 100% | 100% | 13% | **95%** | 6% |
 | Darius, Baron | 58% | 97% | 100% | 14% | **98%** | 13% |
 | Ahri, giữa | 70% | 100% | 100% | 14% | 51% | 6% |
@@ -52,7 +53,7 @@ Nguyên nhân của cột giao tranh: ngoài Yi, 143 tướng còn lại vẫn d
 
 **Core** đã đủ 144 tướng, 116 trang bị, 34 ngọc, 9 phép, theo bản 7.3i. Còn thiếu: 188 chiêu mới có tầm ước lượng, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), mức tăng sức mạnh của từng loại Rồng.
 
-**Lab** đã đưa phần cách đánh vào app (`lab/fight.js`, chỉ dùng cho Yi). Phần tính trang bị mới là bản thử. Kết quả thử:
+**Lab** đã đưa vào app phần cách đánh (`lab/fight.js`) và phần trang bị, ngọc, phép (`lab/gear.js`), cả hai chỉ dùng cho Yi. Bản thử trước chặng 2 cho thấy nên tính theo cách nào:
 
 - Hỏi "ai thắng khi đấu tay đôi" thì chỉ đúng khoảng 54–58% trên 500 cặp khắc chế đã biết. Chưa đủ tin.
 - Hỏi "trong trận này món nào đáng giá hơn bình thường" thì tốt hơn nhiều. Trên 25 phép so sánh, thử ở bốn mức giả định: loại sát thương đúng 10/10 ở cả bốn mức; khống chế 5–6/6; địch đỡ đòn 2–4/4; hồi máu chỉ 2/5. Đáp án của 25 phép này là kiến thức phổ thông, nhưng được viết sau khi đã xem một phần kết quả, nên chỉ coi là dấu hiệu tốt, chưa phải bằng chứng.
@@ -61,7 +62,7 @@ Kết luận: Lab phải **so trận này với trận bình thường** thay v�
 
 ## Các chặng
 
-Mỗi chặng kết thúc bằng một file mở ra là thấy khác. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc.
+Chặng nào cũng phải làm app đổi thấy được. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc. File HTML chỉ gửi cho chủ dự án khi xong hết các chặng (quyết định ngày 25/12/2026); bản trong repo vẫn được dựng lại ở mỗi chặng để kiểm thử.
 
 ### 0. Mở lại suite (xong ngày 25/12/2026)
 Core và Yi Lab có mã và kiểm thử thật, Lab đọc được toàn bộ Core. App chưa đổi.
@@ -72,11 +73,14 @@ Lab đọc chiêu của mười tướng và trả lời bốn câu: chiêu nào
 **Kết quả:** 7/7, 12/12, 7/7; câu lặp nhiều nhất chiếm 16% số trận khi đi rừng. Kiểm thử giữ mức 35% ở cả năm đường.
 Làm trước vì đây là chỗ Strat yếu nhất, và chỉ cần dữ kiện chiêu, không cần mô phỏng chính xác.
 
-### 2. Yi lên gì (tiếp theo)
+### 2. Yi lên gì (xong ngày 25/12/2026)
 Lab tính giá trị của từng trang bị, ngọc, phép trong trận này so với trận bình thường, kèm tên tướng địch gây ra thay đổi. Sửa phần hồi máu đang yếu.
 **Xong khi:** trang bị 8/8, ngọc và phép 5/5; 25 phép so sánh đúng từ 23; không câu nào đang đạt bị hỏng.
+**Kết quả:** trang bị 9/9, ngọc và phép 5/5, 25/25 phép so sánh, không câu nào hỏng thêm.
+**Cách chọn:** ba món đầu là bộ lõi của lối chơi, chỉ đổi thứ tự chứ không thay. Các món còn lại chỉ lấy từ danh sách người chơi Yi hay mua thêm (`pool` trong `builds.json`). Mỗi trận đổi tối đa ba món, và chỉ đổi khi chênh lệch lớn hơn mức vẫn dao động giữa các trận bình thường. Tên tướng nêu ra là tướng mà khi thay bằng người khác thì món đó mất giá trị.
+**Chỗ còn yếu:** các con số giả định trong phép tính là ước lượng. Đổi từng con số một, thử 12 lần, thì 25 phép so sánh vẫn đúng cả; đề của Yi hỏng một câu ở ba lần (Kiên Cường hai lần, Gươm Suy Vong sớm một lần). Đáp án của 25 phép này đã biết trước khi viết phép tính, nên đây là dấu hiệu tốt chứ chưa phải bằng chứng.
 
-### 3. Giao diện theo Ω
+### 3. Giao diện theo Ω (tiếp theo)
 Bốn bước Thiết lập, Cấm, Chọn, Sẵn sàng trong cùng một file offline. Lấy từ Ω: một nhiệm vụ rõ ràng kèm lý do, gợi ý chỉ dựa trên những gì đã lộ ở lượt của mình, thứ tự chọn, nhóm tướng sở trường, khu thử tình huống. Tính năng cũ giữ lại, bỏ gì thì ghi lý do.
 **Xong khi:** các bài kiểm tra màn hình hiện có vẫn đạt, màn Sẵn sàng đọc hết trong một màn 393×727.
 Đặt sau chặng 2 vì khi đó mới biết màn Sẵn sàng cần chỗ cho những gì.
@@ -100,7 +104,7 @@ Dán patch notes thì dữ kiện trong Core đổi, Lab tính lại, và app ch
 
 ## Tạm không làm
 
-Mở rộng cách chơi do Lab tính từ Yi sang các tướng khác (chủ dự án quyết định bỏ qua ngày 25/12/2026): tướng khác vẫn dùng câu giao tranh viết sẵn, và nhãn gán tay phục vụ những câu đó được giữ lại.
+Mở rộng cách chơi và trang bị do Lab tính từ Yi sang các tướng khác (chủ dự án quyết định bỏ qua ngày 25/12/2026): tướng khác vẫn dùng câu giao tranh viết sẵn và luật đổi trang bị cũ, và nhãn gán tay phục vụ những câu đó được giữ lại.
 
 Mô phỏng từng mili giây, bảng sát thương cho người chơi xem, liệt kê mọi tổ hợp trang bị, kiểm chứng trong game theo lịch, tính năng mới cho bản dùng với AI. Bản AI vẫn được dựng và kiểm thử ở mỗi chặng.
 
@@ -108,5 +112,5 @@ Mô phỏng từng mili giây, bảng sát thương cho người chơi xem, li�
 
 - **Kỳ vọng của Yi Lab do Claude viết** từ dữ kiện chiêu, chưa có người chơi Yi xem lại. Đề sai thì suite sẽ học sai.
 - **Chưa kiểm chứng trong game.** Lab chỉ được tin ở mức so sánh, không phải con số tuyệt đối.
-- **Bộ trang bị gốc** là phán đoán, chưa đối chiếu hết với tỉ lệ thắng thật.
+- **Bộ trang bị gốc và danh sách mua thêm của Yi** dựa trên lối chơi phổ biến, chưa đối chiếu hết với tỉ lệ thắng thật.
 - **Core cũ đi theo từng bản patch** cho tới khi xong chặng 5.

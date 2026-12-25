@@ -57,3 +57,8 @@ test('khống chế ghi trong bảng chiêu của Strat đều có trong Core', 
 test('Core chỉ ghi dữ kiện: không có câu chữ, không có nhãn vai trò, không có điểm số', () => {
   for (const [at, text] of facts) assert.doesNotMatch(text, /[À-ỹ]|\b(front|burst|poke|dive|engage|peel|early|tank|carry|score|tier)\b/, at);
 });
+
+test('không ghi hai lần cùng một chỉ số của một trang bị, trừ khi món đó thật sự cộng thêm lần nữa', () => {
+  const items = JSON.parse(fs.readFileSync(new URL('../items.json', import.meta.url))), twice = Object.entries(items).filter(([, t]) => { const w = t.split(' '); return new Set(w).size < w.length; }).map(([n]) => n);
+  assert.deepEqual(twice, ['Rod of Ages', 'Yun Tal Wildarrows']);
+});
