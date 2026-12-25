@@ -152,3 +152,8 @@ test('ảnh: tướng, đồ, ngọc, phép nào cũng có hình', () => {
   assert.deepEqual([...pics.icons.order].sort(), [...Object.keys(items), ...Object.keys(runes), ...Object.keys(spells)].sort());
   for (const s of Object.values(pics)) assert.deepEqual(s.missing, []);
 });
+
+test('món mua thêm mà Lab được chọn: có thật, chưa nằm trong bộ gốc, không phải giày hay món khởi đầu', () => {
+  for (const [n, ls] of Object.entries(builds)) for (const b of Object.values(ls)) for (const i of b.pool ?? []) assert.ok(items[i] && data.core.items[i] && !items[i].boots && !items[i].start && !b.items.includes(i), `${n}: ${i}`);
+  assert.ok(builds['Master Yi'].jungle.pool.length > 5);
+});

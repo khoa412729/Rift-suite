@@ -312,7 +312,7 @@ export function adapt(data, draft) {
   if (is(me, 'resistsMagic') && ad.length > 2 && ap.length < 2) add(2.5, 'Địch chủ yếu gây sát thương vật lý, kháng phép sẵn có ít tác dụng.', `Ưu tiên giáp${cc ? `, dùng ${cc} theo đồng đội thay vì vào trước` : ' và tham gia giao tranh sau đồng đội'}.`);
   if (is(me, 'attacks')) {
     const wall = by(n => is(n, 'stopsAttacks'));
-    if (wall.length) add(1.1 * wall.length, `Đòn đánh của bạn bị ${join(wall.map(n => `${label(slots(data, n, DENY)[0] ?? 'chiêu')} của ${n}`).slice(0, 2))} hạn chế.`, 'Đánh mục tiêu khác trước, quay lại khi hiệu ứng đã hết.');
+    if (wall.length) add(1.1 * wall.length, `Đòn đánh của bạn bị ${join(wall.map(n => `${label(slots(data, n, DENY)[0] ?? 'chiêu')} của ${n}`).slice(0, 2))} hạn chế.`, 'Đánh mục tiêu khác tới khi hiệu ứng hết.');
   }
   const dives = by(n => is(n, 'dive'));
   if (is(me, 'immobile') && isSquishyCarry(data, me) && dives.length > 1) {

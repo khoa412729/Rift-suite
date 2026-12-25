@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES, draft, wordCount, randomDraft} from './load.mjs';
 import {fightLines, laneLine, coreOf} from '../src/tell.js';
+import {makeBuild} from '../src/build.js';
 import {makePlan, makeBrief} from '../src/play.js';
 
 const YI = 'Master Yi', five = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
@@ -87,4 +88,38 @@ test('chiêu đã nhắc ở phần đấu đường thì phần giao tranh nói
   const d = draft({lane: 'baron', me: YI, allies: five([null, 'Vi', 'Orianna', 'Jinx', 'Lulu']), enemies: five(['Shen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami'])}), b = makeBrief(data, d, makePlan(data, d));
   assert.match(b[0].lines[0], /Shen dùng W/);
   assert.doesNotMatch(b[1].lines.join(' '), /Shen dùng W/);
+});
+
+test('trang bị của Yi: món nào khác bộ gốc hoặc mua sớm hơn đều ghi vì ai, tên có trong trận, chữ khớp với món', () => {
+  const base = data.builds[YI].jungle, gives = (n, x) => data.items[n].gives.includes(x);
+  let named = 0;
+  for (let i = 0; i < 300; i++) for (const lane of ['jungle', 'baron']) {
+    const d = randomDraft(i, {me: false, full: i % 3 > 0});
+    if (Object.values(d.enemies).includes(YI)) continue;
+    const at = `#${i} ${lane}`, b = makeBuild(data, {...d, me: YI, lane, allies: {}}), foes = Object.values(d.enemies);
+    for (const {name, note} of b.items) {
+      if (!base.items.includes(name) && name !== base.boots) assert.ok(note, `${at}: ${name} thiếu lý do`);
+      if (!note) continue;
+      const who = foes.filter(n => note.includes(n));
+      if (/ (của|chống) /.test(note) || /^hạ nhanh (?!tướng)/.test(note)) { assert.ok(who.length, `${at}: ${note}`); named++; }
+      if (/phép/.test(note)) assert.ok(gives(name, 'mr'), `${at}: ${name}, ${note}`);
+      if (/giáp chống|^thêm giáp/.test(note)) assert.ok(gives(name, 'armor'), `${at}: ${name}, ${note}`);
+      if (/xuyên giáp/.test(note)) assert.equal(data.items[name].group, 'armorPen', `${at}: ${name}, ${note}`);
+      if (/hồi máu/.test(note)) assert.ok(gives(name, 'antiheal'), `${at}: ${name}, ${note}`);
+      assert.ok(wordCount(note) <= 6, `${at}: ${note}`);
+    }
+    for (const n of [...b.runes, ...b.spells]) if (n in b.notes) assert.ok(foes.some(f => b.notes[n].includes(f)), `${at}: ${b.notes[n]}`);
+    for (const n of b.spells.filter(n => n === 'Cleanse')) assert.ok(b.notes[n], at);
+  }
+  assert.ok(named > 200, `chỉ ${named} ghi chú có tên`);
+});
+
+test('trang bị của Yi đổi theo trận, tướng khác vẫn theo luật cũ', () => {
+  const at = (them, lane = 'jungle') => makeBuild(data, yi(them, [], lane)), names = b => b.items.map(i => i.name);
+  const tanks = at(['Dr. Mundo', 'Sion', 'Galio', "Cho'Gath", 'Braum']), heal = at(['Aatrox', 'Warwick', 'Vladimir', 'Samira', 'Soraka']), lock = at(['Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona'], 'dragon');
+  assert.match(tanks.items.find(i => i.name === 'Blade of the Ruined King').note, /^hạ nhanh/);
+  assert.match(heal.items.find(i => i.name === 'Mortal Reminder').note, /Soraka/);
+  assert.match(lock.notes.Cleanse, /khống chế/);
+  assert.deepEqual(names(at([])), names(makeBuild(data, draft({lane: 'jungle', me: YI}), 'base')), 'chưa biết địch thì giữ bộ gốc');
+  assert.equal(new Set([tanks, heal, at(['Rumble', 'Amumu', 'Syndra', 'Ziggs', 'Zyra'])].map(b => names(b).join())).size, 3);
 });
