@@ -179,3 +179,16 @@ test('cấm: tướng bị cấm nhiều nhất phải được nhắc tới, k�
     for (const b of list) assert.equal(b.ban, Math.max(...LANES.map(l => data.meta.lanes[l][b.name]?.[2] ?? 0)));
   }
 });
+
+test('cấm: lý do là câu trọn vẹn cho mọi tướng, kể cả tên có dấu chấm như Dr. Mundo', () => {
+  const left = Object.keys(data.champions), seen = new Set();
+  for (const bans = []; bans.length < left.length;) {
+    const list = suggestBans(data, draft({lane: 'mid', bans: [...bans]}));
+    if (!list.length) break;
+    for (const s of list) {
+      seen.add(s.name); bans.push(s.name);
+      assert.ok(wordCount(s.reasons[0].text) >= 3, `${s.name}: ${s.reasons[0].text}`);
+    }
+  }
+  assert.ok(seen.has('Dr. Mundo'));
+});
