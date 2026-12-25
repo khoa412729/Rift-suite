@@ -8,7 +8,7 @@ const STYLES = {
   wombo: {name: 'Phối hợp chiêu cuối', tags: {aoe: 1, engage: 1, bigUlt: 0.8, front: 0.2, split: -0.6}, answer: ['stopsCC', 'poke', 'shield'], good: 'Hạn chế phối hợp chiêu cuối của địch.',
     win: 'Chờ đủ chiêu cuối, một tướng mở giao tranh rồi cả đội dồn chiêu vào cùng vị trí.', avoid: 'Tránh giao tranh khi tướng mở giao tranh chưa có R.', goal: 'Tới Rồng trước, giao tranh ở lối hẹp để chiêu trúng nhiều mục tiêu.', beat: 'Giữ giãn cách, buộc địch dùng chiêu cuối riêng lẻ rồi mới giao tranh lớn.'},
   poke: {name: 'Cấu rỉa tầm xa', tags: {poke: 1.6, engage: -0.3, dive: -0.5, front: -0.1}, answer: ['engage', 'dive'], good: 'Áp sát được đội hình cấu rỉa của địch.',
-    win: 'Cấu rỉa địch xuống nửa máu trước Rồng hoặc trụ rồi mới giao tranh.', avoid: 'Không để địch áp sát, tránh giao tranh trong hang hẹp.', goal: 'Tới sớm, kiểm soát tầm nhìn quanh hang, cấu rỉa mọi mục tiêu tiến vào.', beat: 'Tránh giằng co tầm xa. Tiếp cận từ cánh hoặc mở giao tranh khi địch sai vị trí.'},
+    win: 'Cấu rỉa địch xuống nửa máu trước Rồng hoặc trụ rồi mới giao tranh.', avoid: 'Không để địch áp sát, tránh giao tranh trong hang hẹp.', goal: 'Tới sớm, kiểm soát tầm nhìn quanh hang, cấu rỉa mọi mục tiêu tiến vào.', beat: 'Tránh giằng co tầm xa. Tiếp cận từ cánh hoặc áp sát ngay khi địch sai vị trí.'},
   pick: {name: 'Bắt lẻ', tags: {pick: 1.5, stealth: 0.5, burst: 0.4, roam: 0.5, front: -0.2}, answer: ['shield', 'stopsCC', 'front'], good: 'Khó bị địch bắt lẻ.',
     win: 'Kiểm soát tầm nhìn, bắt lẻ một mục tiêu rồi lấy Rồng hoặc trụ khi hơn quân số.', avoid: 'Tránh giao tranh 5 đấu 5 khi địch còn đủ máu và chiêu.', goal: 'Kiểm soát tầm nhìn quanh Rồng, phục kích trong bụi.', beat: 'Di chuyển theo cặp, không một mình vào khu vực thiếu tầm nhìn.'},
   protect: {name: 'Bảo vệ chủ lực', tags: {peel: 1.2, shield: 0.6, dps: 0.4, late: 0.4, stopsAttacks: 0.3}, answer: ['antitank', 'pick', 'poke'], good: 'Phá được thế bảo vệ chủ lực của địch.',
@@ -16,7 +16,7 @@ const STYLES = {
   front: {name: 'Giao tranh chính diện', tags: {front: 1, dps: 0.7, cc: 0.2, poke: -0.2}, answer: ['antitank', 'dps'], good: 'Hạ được tuyến trước của địch.',
     win: 'Tuyến trước đỡ đòn, tuyến sau tấn công mục tiêu gần nhất rồi tiến dần.', avoid: 'Không để tuyến trước và tuyến sau cách xa nhau.', goal: 'Chiếm vị trí trước cửa hang rồi đẩy lùi địch.', beat: 'Thả diều tuyến trước, tiếp cận xạ thủ từ cánh, tránh đối đầu trực diện.'},
   split: {name: 'Đẩy lẻ', rare: 0.75, tags: {split: 1.6, roam: 0.3, dashes: 0.2, aoe: -0.3}, answer: ['engage', 'pick', 'roam'], good: 'Mở được giao tranh khi địch đẩy lẻ.',
-    win: 'Một tướng đẩy đường xa, bốn tướng giữ chân địch và tránh giao tranh.', avoid: 'Không để địch mở giao tranh 5 đấu 4.', goal: 'Đẩy đường đối diện một phút trước khi Rồng xuất hiện.', beat: 'Mở giao tranh ngay khi địch thiếu người, không cử hai tướng đi chặn.'},
+    win: 'Một tướng đẩy đường xa, bốn tướng giữ chân địch và tránh giao tranh.', avoid: 'Không để địch mở giao tranh 5 đấu 4.', goal: 'Đẩy đường đối diện một phút trước khi Rồng xuất hiện.', beat: 'Giao tranh ngay khi địch thiếu người, không cử hai tướng đi chặn.'},
   tempo: {name: 'Áp đảo đầu trận', tags: {early: 1.4, roam: 0.4, burst: 0.2, late: -0.6}, answer: ['peel', 'heal', 'front'], good: 'Đứng vững trước áp lực đầu trận của địch.',
     win: 'Giành lợi thế ở đường và rừng, lấy Rồng và Sứ Giả rồi kết thúc sớm.', avoid: 'Tránh kéo dài trận đấu và đổi mạng không cần thiết.', goal: 'Có đủ người tại Rồng đầu và Sứ Giả đầu.', beat: 'Giữ máu, nhường mục tiêu đầu khi thiếu người, chờ đủ trang bị.'},
 };
@@ -93,7 +93,7 @@ const SHAPES = [
     win: 'Bắt lẻ liên tục từ sớm, mỗi mạng hạ gục đổi thành trụ hoặc Rồng.', avoid: 'Tránh giao tranh chính diện 5 đấu 5 khi địch còn đủ khống chế.',
     picks: [['front', 1, 'Đủ bền trước đội hình dồn sát thương.'], ['escape', 1.2, 'Tự thoát thân được khi địch áp sát.']]},
   {id: 'glass', like: 'poke', name: 'Đánh xa, không có đỡ đòn', is: t => t.n > 3 && !t.front.length && t.ranged.length >= most(t),
-    beat: (u, t, we) => we.way === 'poke' ? `Địch ${few(t)} tướng đỡ đòn: gây sát thương từ xa trước, áp sát ngay khi có mục tiêu thấp máu.` : u.reach.length ? `Địch ${few(t)} tướng đỡ đòn: mở giao tranh nhanh từ cánh, không giằng co tầm xa.` : `Địch ${few(t)} tướng đỡ đòn: phục kích trong bụi hoặc sau tường, không giằng co tầm xa.`,
+    beat: (u, t, we) => we.way === 'poke' ? `Địch ${few(t)} tướng đỡ đòn: gây sát thương từ xa trước, áp sát ngay khi có mục tiêu thấp máu.` : u.reach.length ? `Địch ${few(t)} tướng đỡ đòn: áp sát nhanh từ cánh, không giằng co tầm xa.` : `Địch ${few(t)} tướng đỡ đòn: phục kích trong bụi hoặc sau tường, không giằng co tầm xa.`,
     win: 'Gây sát thương từ xa, lùi dần khi địch áp sát, chỉ tiến lên khi hơn quân số.', avoid: 'Tránh vào khu vực thiếu tầm nhìn, đội không có người đỡ đòn.',
     picks: [['reach', 1.4, 'Địch không có tướng đỡ đòn để cản đường.']]},
   {id: 'late', like: 'late', name: 'Mạnh về cuối trận', is: t => t.n > 3 && t.late.length >= most(t),
@@ -192,7 +192,7 @@ export function powerOf(data, names) {
 export function rolesOf(data, names, lanes = {}) {
   const is = (n, t) => has(data, n, t), best = (rate, ok) => names.filter(ok).sort((a, b) => rate(b) - rate(a))[0] ?? null;
   const carry = best(n => (is(n, 'dps') ? 2 : 0) + (is(n, 'late') ? 1 : 0) + (lanes.dragon === n ? 1.5 : 0) + (is(n, 'front') ? -1.5 : 0) + (is(n, 'burst') ? 0.6 : 0), n => is(n, 'dps') || is(n, 'burst') || is(n, 'poke'));
-  const engage = best(n => (is(n, 'front') ? 2 : 0) + (is(n, 'bigUlt') ? 1 : 0) + (is(n, 'cc') ? 1 : 0) + (n === carry ? -2 : 0), n => is(n, 'engage')) ?? best(n => (is(n, 'front') ? 1 : 0), n => n !== carry && is(n, 'cc') && is(n, 'front'));
+  const engage = best(n => (is(n, 'front') ? 2 : 0) + (is(n, 'bigUlt') ? 1 : 0) + (is(n, 'cc') ? 1 : 0) + (n === carry ? -2 : 0), n => is(n, 'engage'));
   const peel = best(n => (is(n, 'shield') ? 1 : 0) + (lanes.support === n ? 1 : 0) + (n === engage ? -1.5 : 0), n => n !== carry && is(n, 'peel'));
   return {carry, engage, peel};
 }

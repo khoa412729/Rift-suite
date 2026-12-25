@@ -123,3 +123,24 @@ test('câu trận nào cũng giống nhau thì bỏ', () => {
   }
   assert.deepEqual(Object.entries(seen).filter(([l, n]) => n > 300), []);
 });
+
+test('đội thiếu tướng mở giao tranh thì không câu nào bảo mở giao tranh', () => {
+  let seen = 0;
+  for (let i = 0; i < 1500; i++) {
+    const d = randomDraft(i), p = makePlan(data, d);
+    if (!p.gaps.some(g => g.id === 'engage')) continue;
+    seen++;
+    const about = new Set(p.threats.map(t => t.text)), said = [...lines(p), p.goal, p.worry?.fix, p.pair, ...makeBrief(data, d, p).flatMap(x => x.lines)].filter(t => t && !about.has(t) && !/hiếu tướng mở giao tranh|chiêu cuối mở giao tranh của địch/.test(t));
+    for (const t of said) assert.doesNotMatch(t, /mở giao tranh/i, `#${i} ${d.me}: ${t}`);
+    assert.equal(p.roles.engage, null, `#${i}: không được chỉ định ${p.roles.engage} mở giao tranh`);
+  }
+  assert.ok(seen > 300);
+});
+
+test('tướng đỡ đòn không có chiêu mở giao tranh: nhường việc đó cho đồng đội, còn mình đứng trước đỡ đòn', () => {
+  const p = plan('baron', 'Garen', [null, 'Vi', 'Orianna', 'Jhin', 'Leona'], ['Shen', 'Lee Sin', 'Ahri', 'Jinx', 'Soraka']);
+  assert.equal(p.kind, 'hold');
+  assert.notEqual(p.roles.engage, 'Garen');
+  assert.match(p.job, /đỡ đòn/);
+  assert.equal(plan('baron', 'Malphite', [null, 'Vi', 'Orianna', 'Jhin', 'Lulu'], ['Shen', 'Lee Sin', 'Ahri', 'Jinx', 'Soraka']).kind, 'open');
+});

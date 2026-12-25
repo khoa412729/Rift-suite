@@ -161,6 +161,7 @@ function junglePath(data, draft, red, edges) {
 
 const STATES = {
   open: ['Ở gần chủ lực để bảo vệ, chỉ mở giao tranh khi địch sai vị trí.', 'Đi trước kiểm soát tầm nhìn, tìm góc tiếp cận từ cánh.', 'Xâm nhập rừng địch, bắt lẻ rồi lấy mục tiêu lớn.'],
+  hold: ['Đứng gần chủ lực, giữ khống chế cho kẻ áp sát.', 'Đi trước đồng đội tới Rồng, chiếm vị trí ở cửa hang.', 'Đi trước dẫn đội vây trụ, buộc địch lùi khỏi mục tiêu.'],
   carry: ['Ăn lính an toàn, đi cùng đội, tránh ra đường xa một mình.', 'Duy trì nhịp ăn lính, có mặt trước mỗi lượt Rồng.', 'Ép trụ cùng đội, tránh đi lẻ để không mất tiền thưởng.'],
   burst: ['Chờ địch đi lẻ, tránh lao vào nhóm đông.', 'Đẩy lính rồi rời khỏi tầm nhìn, tìm mục tiêu đi lẻ.', 'Gây áp lực liên tục, đổi mỗi mạng hạ gục thành trụ hoặc Rồng.'],
   peel: ['Cắm mắt gần căn cứ, bảo vệ chủ lực qua đợt giao tranh đầu.', 'Đi cùng chủ lực, giữ chiêu cho kẻ áp sát.', 'Cắm mắt sâu hơn, đi trước mở đường cho cả nhóm.'],
@@ -168,17 +169,17 @@ const STATES = {
   poke: ['Dọn lính từ xa để giữ trụ, kéo dài trận đấu.', 'Cấu rỉa trước khi Rồng xuất hiện, hạn chế dùng chiêu lên lính.', 'Vây trụ và cấu rỉa, không để địch tiếp cận.'],
 };
 const LATE = {
-  open: 'Một lượt mở giao tranh có thể quyết định trận đấu: chỉ vào khi đồng đội ở ngay phía sau.', carry: 'Bị hạ gục lúc này rất dễ dẫn tới thua trận: đi sau tướng đỡ đòn, không tự đi cắm mắt.', burst: 'Hạ gục một chủ lực địch rồi rút lui, không cần kéo dài giao tranh.',
+  open: 'Một lượt mở giao tranh có thể quyết định trận đấu: chỉ vào khi đồng đội ở ngay phía sau.', hold: 'Đứng giữa địch và chủ lực, không truy đuổi xa để tuyến sau trống người.', carry: 'Bị hạ gục lúc này rất dễ dẫn tới thua trận: đi sau tướng đỡ đòn, không tự đi cắm mắt.', burst: 'Hạ gục một chủ lực địch rồi rút lui, không cần kéo dài giao tranh.',
   peel: 'Luôn ở cạnh chủ lực, kể cả khi đội đang truy đuổi.', split: 'Chỉ đẩy lẻ khi đội giữ được căn cứ và có đường rút an toàn.', poke: 'Giữ khoảng cách tối đa, dành một chiêu để chặn kẻ áp sát.',
 };
 
 function kindOf(data, draft, roles) {
   const has = t => data.champions[draft.me].tags.includes(t);
   if (roles.carry === draft.me && has('dps')) return 'carry';
-  if (roles.engage === draft.me || has('engage') && has('front')) return 'open';
+  if (has('engage') && (roles.engage === draft.me || has('front'))) return 'open';
   if (has('peel')) return 'peel';
   if (has('split') && draft.lane === 'baron') return 'split';
-  return has('dps') && !has('dive') ? 'carry' : has('burst') || has('dive') ? 'burst' : has('poke') ? 'poke' : has('front') ? 'open' : 'carry';
+  return has('dps') && !has('dive') ? 'carry' : has('burst') || has('dive') ? 'burst' : has('poke') ? 'poke' : has('front') ? 'hold' : 'carry';
 }
 
 /** Hai món mua ngay sau món đầu khi thắng thế hoặc thua thế. */
@@ -191,7 +192,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   const carry = roles.carry && roles.carry !== me ? roles.carry : allyCarry(data, draft) ?? 'xạ thủ của đội', diver = enemies.find(n => has(n, 'dive')), thin = !enemies.length || isSquishyCarry(data, prey);
   if (kind === 'open') roles.engage = me;
   const job = {
-    open: `Mở giao tranh khi đồng đội ở gần, ưu tiên ${prey}.`, carry: 'Gây sát thương chính. Sống sót tới cuối giao tranh quan trọng hơn hạ gục nhanh.',
+    open: `Mở giao tranh khi đồng đội ở gần, ưu tiên ${prey}.`, hold: `Đứng trước đỡ đòn cho ${carry}${diver ? `, chặn ${diver}` : ''}.`, carry: 'Gây sát thương chính. Sống sót tới cuối giao tranh quan trọng hơn hạ gục nhanh.',
     burst: thin ? `Kết liễu ${prey}, hạ gục một mục tiêu rồi rút lui.` : `Địch không có mục tiêu mỏng: giao tranh cùng đội, dồn sát thương vào ${prey}.`, peel: `Bảo vệ ${carry}${diver ? `, giữ khống chế cho ${diver}` : ''}.`,
     split: 'Kéo địch sang đường xa, hội quân ngay khi đội giao tranh.', poke: `Cấu rỉa từ xa, làm suy yếu ${prey} trước khi đội áp sát.`,
   }[kind];
