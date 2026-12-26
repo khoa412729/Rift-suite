@@ -7,7 +7,7 @@ import {readComp} from './team.js';
 import {STAGES as MARKS, laneCombo, traits} from './lab.js';
 import {rates, seats, resolveRoles, view, evaluate, pairs, clashes, damageProfile, wrongLane} from './advise.js';
 import {formation, rushers, targets} from './field.js';
-import {banNames, mineOf, slotOf} from './state.js';
+import {banNames, mineOf, redSide, slotOf} from './state.js';
 import {speak} from './speak.js';
 
 const vnOf = data => n => data.items[n]?.vn ?? data.runes[n]?.vn ?? data.spells[n] ?? n;
@@ -88,7 +88,7 @@ export function runMatch(data, s) {
   if (!me) return null;
   const all = seats(s), at = resolveRoles(data, s, all), of = side => all.filter(x => x.side === side && x.champion).map(x => ({name: x.champion, id: x.id, mine: x.mine, ...at[x.id]})).sort((a, b) => LANES.indexOf(a.role) - LANES.indexOf(b.role)), us = of('ally'), them = of('enemy');
   const map = l => Object.fromEntries(l.filter(x => !x.mine && x.role).map(x => [x.role, x.name])), draft = {lane: s.playerRole, me, allies: map(us), enemies: map(them), bans: banNames(s), pool: {}, plan: null, metaWeight: s.overrides.meta};
-  const plan = makePlan(data, draft, {red: s.overrides.red}), names = us.map(x => x.name), foes = them.map(x => x.name), vn = vnOf(data);
+  const plan = makePlan(data, draft, {red: redSide(s)}), names = us.map(x => x.name), foes = them.map(x => x.name), vn = vnOf(data);
   const mate = draft.allies[{dragon: 'support', support: 'dragon'}[draft.lane]], team = {pairs: pairs(data, names, me), foePairs: pairs(data, foes), clashes: clashes(data, names, foes)};
   // Hai người cùng đường luôn có cách nối chiêu, kể cả khi không phải cặp nổi bật trong bảng.
   const lane = mate && !team.pairs.some(p => p.who.includes(me) && p.who.includes(mate)) ? laneCombo(data, me, mate) : null;

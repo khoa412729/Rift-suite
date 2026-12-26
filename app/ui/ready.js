@@ -2,7 +2,7 @@
 import {html, Module, Icon, Face, Poster, Glyph, Btn, Tag, Src, Fold, Empty, Lane, Tabs, Segmented, useApp, useEffect, useMemo, useState, copy, cx, scrollBelowTop, pct, vnOf, LANE_NAME} from './kit.js';
 import {runMatch, enemyCard, sandbox, lookAt, field, LENS, lensOn, MARKS} from '../src/match.js';
 import {KEY} from '../src/speak.js';
-import {ORDER} from '../src/state.js';
+import {ORDER, redSide} from '../src/state.js';
 import {Formation} from './formation.js';
 
 function Verdict({m}) {
@@ -69,7 +69,7 @@ function Beat({marks, small}) {
 function Course({m, phase, setPhase}) {
   const {s, act} = useApp(), {beat, lane} = m.rivals, {path} = m.plan;
   return html`${beat && html`<div class="beat-box"><h3 class="label">${lane === 'jungle' ? 'Sức mạnh so với tướng đi rừng địch' : 'Sức mạnh ở đường của bạn'}</h3><${Beat} marks=${beat.marks} /></div>`}
-    ${path && html`<h3 class="label">Bùa Đỏ của đội ta ở phía</h3><${Segmented} label="Bùa Đỏ của đội ta ở phía" value=${s.overrides.red} onChange=${v => act({type: 'OVERRIDE', change: {red: s.overrides.red === v ? null : v}})} options=${[{id: 'baron', name: 'Baron'}, {id: 'dragon', name: 'Rồng'}]} />`}
+    ${path && html`<h3 class="label">Bùa Đỏ của đội ta ở phía</h3><${Segmented} label="Bùa Đỏ của đội ta ở phía" value=${redSide(s)} onChange=${red => act({type: 'OVERRIDE', change: {red}})} options=${[{id: 'baron', name: 'Baron'}, {id: 'dragon', name: 'Rồng'}]} />`}
     <div class="phase-pick"><${Segmented} label="Giai đoạn của trận" value=${phase} onChange=${setPhase} options=${m.phases.map(p => ({id: p.id, name: p.title}))} /></div>
     <div class="phases">${m.phases.map(p => html`<section key=${p.id} data-phase=${p.id} class=${cx('phase', phase === p.id && 'on')}><h3><${Icon} name=${PHASE_ICON[p.id]} size=${17} />${p.title}</h3><${Rows} list=${p.lines} /></section>`)}</div>`;
 }

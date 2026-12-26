@@ -66,7 +66,6 @@ input, select, textarea { font-size: 16px; }
 main { max-width: 1240px; margin: 0 auto; padding: 14px 12px 120px; }
 .stage { display: grid; gap: 14px; }
 .col { display: grid; gap: 14px; align-content: start; min-width: 0; }
-.foot { margin-top: 14px; }
 .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; border-top-width: 1px; border-color: #303b49; background-color: #19212c; padding-bottom: env(safe-area-inset-bottom); }
 .bar-in { max-width: 1240px; margin: 0 auto; padding: 8px 12px 10px; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; }
 .bar p { grid-column: 1 / -1; order: -1; color: #c3ccd8; font-size: 13px; line-height: 1.3; }

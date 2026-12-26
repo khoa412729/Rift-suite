@@ -5,7 +5,7 @@ import {start as open} from './main.js';
 import {Dialog} from './shell.js';
 import {KEY, readJson, write} from './store.js';
 import {LANES} from '../src/base.js';
-import {isEmpty, nextSlot} from '../src/state.js';
+import {isEmpty, nextSlot, redSide} from '../src/state.js';
 import {view} from '../src/advise.js';
 import {runMatch} from '../src/match.js';
 import {speak} from '../src/speak.js';
@@ -82,7 +82,7 @@ async function advise(what) {
 async function analyse() {
   const {data, s, say} = ai.app, m = runMatch(data, s);
   if (!m?.them.length) return;
-  const key = matchKey(m.draft), r = await run('analysis', key, analysisPrompt(data, m.draft, {red: s.overrides.red}));
+  const key = matchKey(m.draft), r = await run('analysis', key, analysisPrompt(data, m.draft, {red: redSide(s)}));
   if (!r) return;
   if (!parse(r.got.text).thang) return fail('analysis', key, 'AI chưa viết được phân tích đúng dạng. Thử lại.');
   ai.mem.analysis = {key, text: r.got.text}; save(); tell();
@@ -97,7 +97,7 @@ async function readShot(shot) {
   if (x.unsure.length) more.push(`Chưa chắc chắn: ${x.unsure.join(', ')}.`);
   if (x.unknown.length) more.push(`Không có trong dữ liệu: ${x.unknown.join(', ')}.`);
   if (x.guessed) more.push(`Tạm xem ${runMatch(data, x.state)?.me} là tướng của bạn theo vị trí ${LANE_NAME[x.state.playerRole]}.`);
-  if (x.side) more.push('Chưa rõ bên nào chọn trước, tạm ghi đội ta chọn trước.');
+  if (x.side) more.push('Chưa rõ bên nào chọn trước, tạm ghi đội ta chọn trước; nếu sai, sửa ở bước Thiết lập.');
   if (x.state.stage === 'setup') more.push('Chọn vị trí và lượt của bạn để tiếp tục.');
   ai.note = {text: `Đã ghi ${x.count} tướng từ ảnh. ${more.join(' ')}`.trim()};
   doubt(x.unsure);
@@ -109,7 +109,7 @@ async function ask(q) {
   if (!q || ai.off) return;
   const {data, s} = ai.app, d = matchOf(data, s), key = matchKey(d), images = ai.file ? [ai.file] : undefined, past = ai.mem.asked.filter(x => x.key === key), analysis = ai.mem.analysis?.key === key ? ai.mem.analysis.text : '';
   ai.typed = ''; ai.file = null;
-  const r = await run('ask', key, askTurns(data, d, {analysis, past, question: q, image: Boolean(images), red: s.overrides.red}), {images, q});
+  const r = await run('ask', key, askTurns(data, d, {analysis, past, question: q, image: Boolean(images), red: redSide(s)}), {images, q});
   if (!r) return;
   ai.mem.asked = [...ai.mem.asked, {key, q, a: r.got.text}].slice(-20); save(); tell();
 }

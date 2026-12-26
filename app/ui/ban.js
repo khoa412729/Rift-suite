@@ -1,5 +1,5 @@
 // Bước cấm: tướng dự định, tướng nên cấm, lượt cấm thực tế và ảnh hưởng của chúng.
-import {html, Module, Icon, Face, Btn, Src, Fold, Empty, Level, pct, date, useApp, useMemo, cx, LANE_NAME} from './kit.js';
+import {html, Module, Icon, Face, Btn, Src, Fold, Empty, Level, pct, useApp, useMemo, cx, LANE_NAME} from './kit.js';
 import {UNKNOWN, backupPool, banNames} from '../src/state.js';
 import {rates, mainLane, rankBans, counterMatrix, banImpact, metaRows} from '../src/advise.js';
 
@@ -42,7 +42,7 @@ function BanEngine() {
     : html`<${Empty}>Không còn tướng nào cần gợi ý cấm.<//>`}
     ${Extra && html`<${Extra} />`}
     ${list.length > 0 && html`<${Fold} label="Bảng khắc chế"><${Matrix} s=${s} data=${data} foes=${list.map(x => x.name)} /><//>`}
-    <${Fold} label=${`Tướng phổ biến ở ${LANE_NAME[s.playerRole]}`}><div class="scroll-x"><table class="matrix meta"><caption class="sr">Số liệu các tướng ở vị trí ${LANE_NAME[s.playerRole]}</caption><thead><tr><th scope="col">Tướng</th><th scope="col">Thắng</th><th scope="col">Chọn</th><th scope="col">Cấm</th></tr></thead><tbody>${meta.map(r => html`<tr key=${r.name}><th scope="row"><${Face} name=${r.name} size=${28} /><span>${r.name}</span></th><td>${pct(r.win)}</td><td>${pct(r.pick)}</td><td>${pct(r.ban)}</td></tr>`)}</tbody></table></div><p class="note">${data.meta.source}, ${date(data.meta.date)}</p><//>
+    <${Fold} label=${`Tướng phổ biến ở ${LANE_NAME[s.playerRole]}`}><div class="scroll-x"><table class="matrix meta"><caption class="sr">Số liệu các tướng ở vị trí ${LANE_NAME[s.playerRole]}</caption><thead><tr><th scope="col">Tướng</th><th scope="col">Thắng</th><th scope="col">Chọn</th><th scope="col">Cấm</th></tr></thead><tbody>${meta.map(r => html`<tr key=${r.name}><th scope="row"><${Face} name=${r.name} size=${28} /><span>${r.name}</span></th><td>${pct(r.win)}</td><td>${pct(r.pick)}</td><td>${pct(r.ban)}</td></tr>`)}</tbody></table></div><//>
   <//>`;
 }
 

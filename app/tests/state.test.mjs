@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES} from './load.mjs';
-import {ORDER, UNKNOWN, DEFAULT_POOL, newState, reduce, history, readState, slotOf, sideOf, mineOf, nextSlot, banNames, canEnter, draftDone, isEmpty, isStale, backupPool, following, outlook} from '../src/state.js';
+import {ORDER, UNKNOWN, DEFAULT_POOL, newState, reduce, history, readState, slotOf, sideOf, mineOf, nextSlot, banNames, canEnter, draftDone, isEmpty, isStale, backupPool, following, outlook, redSide} from '../src/state.js';
 
 const run = (s, ...l) => l.reduce(reduce, s);
 const setup = (change = {}) => run(newState(), {type: 'SETUP', change: {draftSide: 'first', pickOrder: 3, playerRole: 'support', ...change}}, {type: 'CONFIRM', stage: 'setup'}, {type: 'CONFIRM', stage: 'ban'});
@@ -158,4 +158,16 @@ test('ghi liền: các lượt cấm còn trống của cùng đội, hai lượ
   assert.equal(following(s, {kind: 'slot', id: 'B1'}), null);
   assert.equal(following(s, {kind: 'slot', id: 'B2'}), null, 'B3 là lượt của bạn, cần xem gợi ý trước');
   assert.equal(following(s, {kind: 'primary'}), null);
+});
+
+test('phía của Bùa Đỏ suy từ lượt chọn: chọn trước là phía Rồng, chọn sau là phía Baron, người chơi vẫn đổi được', () => {
+  const at = draftSide => reduce(newState(), {type: 'SETUP', change: {draftSide}});
+  assert.equal(redSide(newState()), null);
+  assert.equal(redSide(at('first')), 'dragon');
+  assert.equal(redSide(at('second')), 'baron');
+  const turned = reduce(at('first'), {type: 'OVERRIDE', change: {red: 'baron'}});
+  assert.equal(redSide(turned), 'baron');
+  assert.equal(redSide(reduce(turned, {type: 'SETUP', change: {pickOrder: 2}})), 'baron');
+  assert.equal(redSide(reduce(turned, {type: 'SETUP', change: {draftSide: 'second'}})), 'baron');
+  assert.equal(redSide(reduce(reduce(turned, {type: 'SETUP', change: {draftSide: 'second'}}), {type: 'SETUP', change: {draftSide: 'first'}})), 'dragon', 'đổi bên thì bỏ lựa chọn cũ');
 });

@@ -26,6 +26,8 @@ export const slotOf = s => s.draftSide && s.pickOrder ? `${s.draftSide === 'firs
 /** Lượt này thuộc đội ta, đội địch, hay chưa biết vì chưa chọn bên. */
 export const sideOf = (s, id) => !s.draftSide ? null : (id[0] === 'B') === (s.draftSide === 'first') ? 'ally' : 'enemy';
 export const mineOf = s => s.draft[slotOf(s)]?.champion ?? null;
+/** Bùa Đỏ của đội ta nằm phía nào. Đội chọn trước là đội xanh, đội chọn sau là đội đỏ và thấy bản đồ xoay 180 độ. Người chơi đổi được. */
+export const redSide = s => s.overrides.red ?? {first: 'dragon', second: 'baron'}[s.draftSide] ?? null;
 export const setupReady = s => Boolean(s.draftSide && s.pickOrder && s.playerRole);
 export const draftDone = s => ORDER.every(id => s.draft[id].champion);
 /** Tướng thường dùng, không lặp lại tướng dự định. */
@@ -77,6 +79,7 @@ export function reduce(s, a) {
       const before = slotOf(s), next = {...s, ...a.change};
       // Đổi ghế thì ghế cũ không còn mang vị trí của người chơi.
       if (before && before !== slotOf(next)) next.draft = {...next.draft, [before]: {...next.draft[before], role: null}};
+      if (next.draftSide !== s.draftSide) next.overrides = {...next.overrides, red: null};
       return settle(next);
     }
     case 'POOL_TOGGLE': return {...s, championPool: s.championPool.includes(a.name) ? s.championPool.filter(n => n !== a.name) : [...s.championPool, a.name]};
