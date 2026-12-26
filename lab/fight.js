@@ -3,11 +3,12 @@
 import {once, known, kitOf, most, mid, unit, worth, usualOf, yard} from './unit.js';
 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
-const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
+export const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
 /** Mất hẳn quyền điều khiển: ngắt được cả lượt lao vào. */
-const HARD = ['suppress', 'stun', 'knockup', 'charm', 'fear', 'taunt', 'sleep', 'polymorph'];
+export const HARD = ['suppress', 'stun', 'knockup', 'charm', 'fear', 'taunt', 'sleep', 'polymorph'];
 /** Chiêu làm đòn đánh mất tác dụng. Chỉ đáng kể với tướng sống nhờ đòn đánh. */
 const DENY = {dodge: 1.6, blind: 1.3, thorns: 1.5, weaken: 0.8, guard: 1.3};
+const MOVES = ['dash', 'blink', 'untouchable', 'invis'];
 const SPELL = 8, DUMMY = {hp: 3000}, SURE = 0.35;
 
 /** Tướng ở giữa trận: cấp 11, ba trang bị đầu của bộ thường dùng ở đường đó. */
@@ -43,7 +44,7 @@ export const isFrontline = (core, name, lane) => known(core, name) && rankOf(cor
 
 /** Khả năng trúng mình khi mình lao vào: nhắm thẳng thì chắc, phải bắn trúng hay đủ điều kiện thì bớt đi. */
 const lands = f => (f.has.has('aimed') ? 1 : f.has.has('shot') ? 0.7 : f.has.has('trap') ? 0.6 : 0.85) * (f.has.has('cond') || f.has.has('proc') || f.has.has('needsAir') ? 0.4 : 1);
-const lasts = (f, kind) => Math.max(0, ...(f.effects[kind] ?? []).map(e => e.terms.length ? mid(e.terms[0].v) : 0)) || (kind === 'push' || kind === 'pull' ? 0.8 : 1);
+export const lasts = (f, kind) => Math.max(0, ...(f.effects[kind] ?? []).map(e => e.terms.length ? mid(e.terms[0].v) : 0)) || (kind === 'push' || kind === 'pull' ? 0.8 : 1);
 
 /** Chiêu của `foe` cản trở `me`, nặng nhất đứng trước. `group`: lock là khống chế, deny là làm đòn đánh mất tác dụng, last là không thể hạ gục. */
 export function trouble(core, me, foe) {
@@ -76,17 +77,16 @@ export function duelPlan(core, me, foe) {
   return top ? {...top, evade: top.group === 'lock' || top.group === 'strike' ? evade : null} : null;
 }
 
-/** Mình góp được gì cho đồng đội ngoài sát thương. */
+/** Mình góp được gì cho đồng đội ngoài sát thương. `slow` là chiêu thường làm chậm được địch, `move` là có chiêu thường giúp tự mình di chuyển nhanh. */
 export function offers(core, me) {
-  const kit = known(core, me) ? kitOf(core, me).filter(k => k.key !== 'P') : [];
-  return {lock: kit.some(({f}) => Object.keys(LOCK).some(w => f.has.has(w))), guard: kit.some(({f}) => f.has.has('ally')), known: kit.length > 0};
+  const all = known(core, me) ? kitOf(core, me) : [], kit = all.filter(k => k.key !== 'P'), rides = kit.some(({f}) => f.has.has('untouchable') && f.has.has('ally')), own = ({key, f}) => key !== 'R' && !f.has.has('ferry') && !(rides && f.has.has('ally')) && [...MOVES, 'ms'].some(w => f.has.has(w));
+  return {lock: kit.some(({f}) => Object.keys(LOCK).some(w => f.has.has(w))) || all.some(({f}) => HARD.some(w => f.has.has(w))), guard: kit.some(({f}) => f.has.has('ally')), slow: kit.find(({key, f}) => key !== 'R' && f.has.has('slow'))?.key ?? null, move: kit.some(own), known: kit.length > 0};
 }
 
 /** Chiêu đưa mình tới thẳng một mục tiêu đã chọn. */
 const reachOf = (core, me) => kitOf(core, me).find(({key, f}) => key !== 'P' && key !== 'R' && f.has.has('aimed') && ['dash', 'blink', 'untouchable'].some(w => f.has.has(w)))?.key ?? null;
 
-const ESCAPE = ['dash', 'blink', 'untouchable', 'invis'];
-const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && ESCAPE.some(w => f.has.has(w)) && !f.has.has('aimed') && !f.has.has('needshit'));
+const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)) && !f.has.has('aimed') && !f.has.has('needshit'));
 /** Đáng đánh trước hay không: gây nhiều sát thương, nhanh hạ, khó thoát, và không có chiêu làm mình phí sát thương. Kèm những lý do nổi bật so với cả đội địch. */
 function targetOf(core, me, foes) {
   const rows = foes.map(([lane, who]) => {

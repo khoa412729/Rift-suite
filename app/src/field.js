@@ -3,14 +3,14 @@ import {has, isSquishyCarry, softTarget, carryOf} from './base.js';
 
 const is = (data, n, ...t) => t.some(x => has(data, n, x));
 /** Những ai bên địch lao vào được tuyến sau, nguy hiểm với bạn nhất đứng trước. */
-export const rushers = (data, plan) => plan.threats.map(t => t.name).filter(n => is(data, n, 'dive') || is(data, n, 'burst') && is(data, n, 'leap', 'dashes', 'stealth'));
+export const rushers = (data, plan) => [...new Set([...plan.guard?.rush ?? [], ...plan.threats.map(t => t.name).filter(n => is(data, n, 'dive') || is(data, n, 'burst') && is(data, n, 'leap', 'dashes', 'stealth'))])];
 
 /** Thứ tự nên hạ, và vì sao. `lab` là mục tiêu do phần giao tranh của Lab chọn, nếu tướng đang chơi đã dùng Lab. */
 export function targets(data, draft, plan) {
-  const {me} = draft, foes = Object.values(draft.enemies), prey = plan.prey ?? softTarget(data, draft.enemies), rush = rushers(data, plan), guard = ['peel', 'hold'].includes(plan.kind), ward = plan.roles.carry && plan.roles.carry !== me ? plan.roles.carry : carryOf(data, draft.allies);
+  const {me} = draft, foes = Object.values(draft.enemies), prey = plan.prey ?? softTarget(data, draft.enemies), held = plan.guard?.who ?? [], rush = [...new Set([...held, ...rushers(data, plan)])], guard = ['peel', 'hold'].includes(plan.kind), ward = plan.ward ?? (plan.roles.carry && plan.roles.carry !== me ? plan.roles.carry : carryOf(data, draft.allies));
   const one = n => {
     const frail = isSquishyCarry(data, n), fixed = is(data, n, 'immobile'), first = rush[0] === n;
-    if (guard && ward && rush.includes(n)) return {rank: first ? 5 : 4, act: 'Khống chế trước', why: first ? `Đe dọa ${ward} nhiều nhất.` : `Có thể áp sát ${ward}.`};
+    if (guard && ward && rush.includes(n)) return {rank: first ? 5 : held.includes(n) ? 4.5 : 4, act: held.includes(n) ? plan.guard.act : plan.locks === false ? 'Đề phòng' : 'Khống chế trước', why: held.includes(n) && plan.guard.why ? plan.guard.why : first ? `Đe dọa ${ward} nhiều nhất.` : `Có thể áp sát ${ward}.`};
     if (is(data, n, 'front') && !(n === prey && plan.thin)) return {rank: is(data, me, 'antitank') ? 1.6 : 0.4, act: is(data, me, 'antitank') ? 'Hạ khi đứng gần nhất' : 'Không dồn chiêu', why: 'Chống chịu cao, hạ gục lâu.'};
     if (!guard && is(data, me, 'ranged') && isSquishyCarry(data, me) && rush.includes(n) && n !== prey) return {rank: 2.4, act: 'Hạ khi lao vào', why: 'Tự tiến vào tầm của bạn, đồng đội khống chế là hạ được.'};
     const rank = (frail ? 2 : 0) + (fixed ? 1 : 0) + (is(data, n, 'dps') ? 0.6 : 0) + (is(data, n, 'peel') ? 0.7 : 0) + (n === prey ? guard ? 1 : 6 : 0);
@@ -24,7 +24,7 @@ const W = 360, H = 480;
 /** Chỗ đứng của bạn theo việc được giao; người khác đứng theo đặc điểm tướng. */
 const MINE = {open: 'front', hold: 'front', peel: 'guard', split: 'far', poke: 'back', burst: 'flank'};
 export function formation(data, draft, plan, focus = null) {
-  const {me, lane} = draft, foes = Object.values(draft.enemies), us = [me, ...Object.values(draft.allies)], {kind, roles} = plan, ward = carryOf(data, draft.allies), nodes = [];
+  const {me, lane} = draft, foes = Object.values(draft.enemies), us = [me, ...Object.values(draft.allies)], {kind, roles} = plan, ward = plan.ward ?? carryOf(data, draft.allies), nodes = [];
   const usual = n => is(data, n, 'dive') && !is(data, n, 'ranged', 'front') ? 'flank' : is(data, n, 'front') || !is(data, n, 'ranged', 'peel') ? 'front' : is(data, n, 'engage') || !isSquishyCarry(data, n) ? 'mid' : 'back';
   const spot = n => n !== me ? usual(n) : MINE[kind] === 'guard' && !ward || kind === 'burst' && is(data, me, 'ranged') ? 'back' : MINE[kind] ?? (is(data, me, 'ranged') ? 'back' : 'flank');
   for (const side of ['enemy', 'ally']) {
@@ -48,7 +48,8 @@ export function formation(data, draft, plan, focus = null) {
   rush.slice(0, 3).forEach(n => link(n, victim, 'threat', `${n} áp sát ${who}`));
   if (!rush.length) foes.filter(n => is(data, n, 'engage')).slice(0, 2).forEach(n => link(n, victim, 'threat', `${n} mở giao tranh vào ${who}`));
   const wall = foes.find(n => is(data, n, 'front'));
-  if (kind === 'peel') { if (rush[0]) link(me, rush[0], 'mine', `Bạn chặn ${rush[0]}`); else if (ward) link(me, ward, 'ally', `Bạn bảo vệ ${ward}`); }
+  if (plan.ward) link(me, ward, 'ally', `Bạn bám ${ward}`);
+  else if (kind === 'peel') { if (rush[0]) link(me, rush[0], 'mine', `Bạn chặn ${rush[0]}`); else if (ward) link(me, ward, 'ally', `Bạn bảo vệ ${ward}`); }
   else if (kind === 'hold') link(me, wall ?? rush[0] ?? foes[0], 'mine', 'Bạn giữ tuyến trước');
   else link(me, prey, 'mine', kind === 'open' ? `Bạn mở giao tranh vào ${prey}` : kind === 'split' ? `Bạn kéo ${prey} rời đội hình` : `Bạn nhắm ${prey}`);
   if (kind !== 'open' && roles.engage && roles.engage !== me && prey) link(roles.engage, prey, 'ally', `${roles.engage} mở giao tranh vào ${prey}`);

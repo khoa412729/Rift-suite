@@ -42,8 +42,10 @@ test('đấu tay đôi: nêu điều cản trở lớn nhất và chiêu dùng �
 });
 
 test('biết tướng nào không góp được khống chế hay chiêu bảo vệ', () => {
-  assert.deepEqual(offers(core, YI), {lock: false, guard: false, known: true});
-  assert.deepEqual(offers(core, 'Lulu'), {lock: true, guard: true, known: true});
+  assert.deepEqual(offers(core, YI), {lock: false, guard: false, slow: null, move: true, known: true});
+  assert.deepEqual(offers(core, 'Lulu'), {lock: true, guard: true, slow: 'Q', move: false, known: true});
+  assert.deepEqual(offers(core, 'Yuumi'), {lock: false, guard: true, slow: 'Q', move: false, known: true}, 'Yuumi chỉ làm chậm được, và phải nhờ đồng đội đưa đi');
+  assert.ok(offers(core, 'Vex').lock && offers(core, 'Kennen').lock, 'khống chế nằm ở nội tại vẫn là khống chế');
   assert.equal(offers(core, 'Tướng Mới').known, false);
 });
 

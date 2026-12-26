@@ -1,4 +1,4 @@
-// Chạy bộ đề của Yi trên Strat hiện tại: node yi-lab/run.mjs
+// Chạy bộ đề của Yi và của Yuumi trên Strat hiện tại: node yi-lab/run.mjs (thêm "de" để chỉ chấm đề)
 // Phần sau đo độ thích ứng: giữ nguyên một tướng, đổi cả chín người còn lại, xem lời khuyên lặp lại bao nhiêu.
 import {fileURLToPath} from 'node:url';
 import {loadData} from '../app/build.mjs';
@@ -6,6 +6,7 @@ import {LENS, sandbox} from '../app/src/match.js';
 import {suggestPicks} from '../app/src/pick.js';
 import {seen as shown} from '../app/tests/load.mjs';
 import {CASES, ME} from './cases.mjs';
+import {YUUMI, YUUMI_CASES} from './yuumi.mjs';
 
 const data = loadData(), LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
 /** Bộ đề viết tên chiêu bằng phím như trong Core, còn màn hình ghi "chiêu 1", "chiêu cuối". */
@@ -13,12 +14,12 @@ const keys = s => s.replace(/chiêu (1|2|3|cuối)(?![\p{L}\p{N}])/giu, (_, k) =
 /** Những gì người chơi đọc được ở bước sẵn sàng cho một trận. `frame` là câu giao tranh sau khi bỏ tên tướng và tên chiêu. */
 export function advice(d, mode = 'match') {
   const {m, ...x} = shown(d), build = mode === 'match' ? m.loadout : sandbox(data, m, {...LENS, state: mode}).loadout, fight = keys(x.fight.join(' '));
-  return {items: build.items.map(i => i.name), runes: build.runes, spells: build.spells, early: keys(x.early.join(' ')), fight, frame: strip(fight, d), win: keys(m.endings.win.slice(0, 2).map(l => l.text).join(' ')), brief: keys([...x.all, m.reminder].join(' '))};
+  return {title: m.verdict.title, items: build.items.map(i => i.name), runes: build.runes, spells: build.spells, early: keys(x.early.join(' ')), fight, frame: strip(fight, d), win: keys(m.endings.win.slice(0, 2).map(l => l.text).join(' ')), brief: keys([...x.all, m.reminder].join(' '))};
 }
 const strip = (s, d) => [...Object.values(d.enemies), ...Object.values(d.allies)].filter(Boolean).sort((a, b) => b.length - a.length).reduce((t, n) => t.replaceAll(n, '•'), s).replace(/\b[QWER]\b/g, '◦');
 
 const clean = d => ({...d, allies: Object.fromEntries(Object.entries(d.allies).filter(([, n]) => n)), enemies: Object.fromEntries(Object.entries(d.enemies).filter(([, n]) => n))});
-export const grade = () => CASES.map(c => ({...c, ok: Boolean(c.pick ? c.want(suggestPicks(data, clean(c.pick))) : c.want(advice(clean(c.d), c.mode), c.other && advice(clean(c.other))))}));
+export const grade = (cases = CASES) => cases.map(c => ({...c, ok: Boolean(c.pick ? c.want(suggestPicks(data, clean(c.pick))) : c.want(advice(clean(c.d), c.mode), c.other && advice(clean(c.other))))}));
 
 /** Tỉ lệ trận dùng đúng phương án hay gặp nhất, theo từng phần. 100% là trận nào cũng như nhau. */
 export function spread(me, lane, count = 300) {
@@ -34,12 +35,16 @@ export function spread(me, lane, count = 300) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const all = grade(), groups = [...new Set(all.map(c => c.group))];
-  for (const g of groups) {
-    const l = all.filter(c => c.group === g);
-    console.log(`\n${g}: ${l.filter(c => c.ok).length}/${l.length}`);
-    for (const c of l) console.log(`  ${c.ok ? 'đạt ' : 'HỎNG'} ${c.id} ${c.say}`);
+  for (const [me, cases] of [[ME, CASES], [YUUMI, YUUMI_CASES]]) {
+    const all = grade(cases), of = l => `${l.filter(c => c.ok).length}/${l.length}`;
+    console.log(`\n${me.toUpperCase()}: ${of(all)}`);
+    for (const g of new Set(all.map(c => c.group))) {
+      const l = all.filter(c => c.group === g);
+      console.log(`\n${g}: ${of(l)}`);
+      for (const c of l) console.log(`  ${c.ok ? 'đạt ' : 'HỎNG'} ${c.id} ${c.say}`);
+    }
   }
-  console.log(`\nTổng: ${all.filter(c => c.ok).length}/${all.length}\n\nĐổi cả chín tướng còn lại, 300 trận mỗi dòng: số phương án, và tỉ lệ trận dùng phương án hay gặp nhất`);
-  for (const [n, l] of [[ME, 'jungle'], [ME, 'baron'], ['Rammus', 'jungle'], ['Darius', 'baron'], ['Ahri', 'mid'], ['Jinx', 'dragon'], ['Leona', 'support']]) console.log(`  ${n}, ${l}: ${Object.entries(spread(n, l)).map(([k, v]) => `${k} ${v.kinds} (${v.top}%)`).join(', ')}`);
+  if (process.argv.includes('de')) process.exit();
+  console.log(`\nĐổi cả chín tướng còn lại, 300 trận mỗi dòng: số phương án, và tỉ lệ trận dùng phương án hay gặp nhất`);
+  for (const [n, l] of [[ME, 'jungle'], [ME, 'baron'], ['Rammus', 'jungle'], ['Darius', 'baron'], ['Ahri', 'mid'], ['Jinx', 'dragon'], ['Leona', 'support'], [YUUMI, 'support']]) console.log(`  ${n}, ${l}: ${Object.entries(spread(n, l)).map(([k, v]) => `${k} ${v.kinds} (${v.top}%)`).join(', ')}`);
 }

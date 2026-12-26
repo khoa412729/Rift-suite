@@ -5,6 +5,7 @@ import {makeBuild} from './build.js';
 import {rhythm} from './lab.js';
 import {coreOf} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
+import {kitOffers} from './tell.js';
 
 export const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
 const MAX = 25, HARD = /stun|knockup|pull|fear|charm|taunt|root|suppress|trap/;
@@ -62,8 +63,8 @@ export function jungleTalk(data, draft, path, edges, red) {
     const m = duelOf(data, draft, edges);
     return [path.text, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? invade(data, draft, path, edges, red) : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
   }
-  const wait = foe && {gank: `${foe} thường gank từ cấp 3: cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`}[rhythm(data, foe).clear];
-  const call = mate && (has(data, me, 'cc') ? `Bạn có khống chế: gọi ${mate} hỗ trợ khi lính ở giữa đường.` : `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.`);
+  const able = kitOffers(data, me), wait = foe && {gank: `${foe} thường gank từ cấp 3: cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`}[rhythm(data, foe).clear];
+  const call = mate && (has(data, me, 'cc') ? `Bạn có khống chế: gọi ${mate} hỗ trợ khi lính ở giữa đường.` : !able || able.move ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : able.slow ? `Khi ${mate} tới gank, dùng ${able.slow} làm chậm địch trước.` : `Phối hợp ngay khi ${mate} tới gank.`);
   return [wait, call].some(Boolean) ? [wait, call].filter(Boolean) : ['Cắm mắt bụi sông trước khi đẩy lính, lùi lại khi chưa rõ vị trí rừng địch.'];
 }
 
