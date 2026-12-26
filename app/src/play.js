@@ -226,7 +226,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   };
 }
 
-/** Thử thế trận có một tướng địch vượt trội: đối phó ra sao, món nào đáp ứng, mua tiếp gì khi bất lợi và khi lợi thế. */
+/** Thử thế trận có một tướng địch vượt trội: đối phó ra sao, món nào đáp ứng. */
 export function whenFed(data, draft, plan, foe) {
   const {tip, text, warn} = plan.threats.find(t => t.name === foe);
   return {name: foe, lines: [tip, text, warn].filter(Boolean), ...answerTo(data, draft, foe)};

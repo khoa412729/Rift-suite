@@ -1,7 +1,7 @@
 // Bước sẵn sàng: ghép kết luận của Lab, kế hoạch và trang bị thành từng khối của màn hình. Không tự nghĩ thêm lời khuyên.
 import {LANES, LANE_VN, facing, join, lanesOf, wordCount} from './base.js';
 import {versus} from './pick.js';
-import {makeBuild} from './build.js';
+import {makeBuild, roomFor, cureFor} from './build.js';
 import {makePlan, whenFed, howTo, planText, specific} from './play.js';
 import {readComp} from './team.js';
 import {STAGES as MARKS, laneCombo, traits} from './lab.js';
@@ -17,7 +17,7 @@ const PHYSIC = {ad: 'Vật lý', ap: 'Phép', mix: 'Hỗn hợp'};
 export function loadout(data, draft, mode = 'match') {
   const b = makeBuild(data, draft, mode), vn = vnOf(data), alt = b.hasAlt ? makeBuild(data, draft, b.useAlt ? 'base' : 'alt') : null, names = b.items.map(i => i.name);
   return {
-    mode, start: b.start, runes: b.runes, spells: b.spells, skill: [...b.skill], levels: b.levels, why: b.why, own: b.own,
+    mode, type: b.type, start: b.start, runes: b.runes, spells: b.spells, skill: [...b.skill], levels: b.levels, why: b.why, own: b.own,
     items: b.items.map(i => ({...i, tag: data.items[i.name].boots ? 'Giày' : data.items[i.name].group === 'quest' ? 'Nhiệm vụ' : null})),
     notes: [...b.items.filter(i => i.note).map(i => ({thing: i.name, text: `${vn(i.name)}: ${i.note}.`})), ...Object.entries(b.notes).map(([n, why]) => ({thing: n, text: `${vn(n)}: ${why}.`}))],
     swaps: b.swaps.filter(x => !names.includes(x.item)), alt: alt && alt.items.some(i => !names.includes(i.name)) ? {items: alt.items.map(i => i.name), why: alt.why} : null,
@@ -114,30 +114,38 @@ export const LENS = {state: 'even', fed: null, alt: false, armor: false, heal: f
 export const lensOn = l => Object.keys(LENS).some(k => l[k] !== LENS[k]);
 const CUTS = ['Thornmail', 'Morellonomicon', 'Mortal Reminder', 'Chempunk Chainsword'], PIERCE = ['Black Cleaver', "Lord Dominik's Regard", "Serylda's Grudge", 'Void Staff', "Liandry's Torment"];
 export function sandbox(data, m, lens) {
-  const {draft, plan} = m, vn = vnOf(data), out = [], add = (tag, text) => text && out.push({tag, text}), group = n => data.items[n].group, gives = (n, x) => data.items[n].gives.includes(x);
-  let b = loadout(data, draft, lens.alt && m.loadout.alt ? makeBuild(data, draft).useAlt ? 'base' : 'alt' : lens.state === 'even' ? 'match' : lens.state);
-  // Lấy món đáp trả từ chính danh sách đổi món của tướng này; không có món phù hợp thì nói rõ.
-  const answer = want => {
-    const has = b.items.find(i => want(i.name));
-    if (has) return {name: has.name, had: true};
-    const x = b.swaps.find(x => want(x.item));
-    if (!x) return null;
-    b = {...b, items: b.items.map(i => i.name === x.out ? {name: x.item, note: null, tag: null} : i), swaps: b.swaps.filter(y => y !== x)};
-    return {name: x.item, out: x.out};
+  const {draft, plan} = m, vn = vnOf(data), out = [], add = (tag, text) => text && out.push({tag, text}), gives = (n, x) => data.items[n].gives.includes(x) && !data.items[n].boots;
+  const base = loadout(data, draft, lens.alt && m.loadout.alt ? makeBuild(data, draft).useAlt ? 'base' : 'alt' : lens.state === 'even' ? 'match' : lens.state), fed = Object.values(draft.enemies).includes(lens.fed) ? whenFed(data, draft, plan, lens.fed) : null;
+  let items = base.items;
+  const told = new Set(), had = n => base.items.some(i => i.name === n), own = n => n === fed?.item, asks = [
+    lens.armor && {tag: 'Địch tăng chống chịu', want: n => PIERCE.includes(n) || ['armorPen', 'magicPen'].includes(data.items[n].group), why: 'front', none: 'Kiểu trang bị này không có món xuyên chống chịu phù hợp: ưu tiên hạ mục tiêu mỏng.'},
+    lens.heal && {tag: 'Địch hồi máu nhiều', want: n => CUTS.includes(n), why: 'heal', none: 'Kiểu trang bị này không có món giảm hồi máu phù hợp: để đồng đội mua.'},
+    lens.pressure === 'ad' && {tag: 'Địch dồn sát thương vật lý', want: n => gives(n, 'armor'), why: 'ad', none: 'Kiểu trang bị này không có món giáp phù hợp: đứng xa hơn và đi cùng đồng đội.'},
+    lens.pressure === 'ap' && {tag: 'Địch dồn sát thương phép', want: n => gives(n, 'mr'), why: 'ap', none: 'Kiểu trang bị này không có món kháng phép phù hợp: đứng xa hơn và đi cùng đồng đội.'},
+    fed?.item && {fed: true, want: own},
+  ].filter(Boolean), met = asks.filter(x => items.some(i => x.want(i.name)));
+  // Món đang đáp ứng một tình huống chỉ bị thay khi món mới đáp ứng luôn tình huống đó.
+  for (const x of asks.filter(x => !met.includes(x))) for (const name of [...base.swaps.map(y => y.item), x.fed ? fed.item : cureFor(data, base.type, x.why)].filter(n => n && x.want(n))) {
+    const put = k => items.map((i, at) => at === k ? {name, note: null, tag: null} : i), k = roomFor(data, items, name, k => met.every(y => put(k).some(i => y.want(i.name))));
+    if (k < 0) continue;
+    items = put(k); met.push(x);
+    break;
+  }
+  /** Nói theo bộ cuối cùng, sau khi mọi tình huống đã được xét. */
+  const said = want => {
+    const good = items.filter(i => want(i.name)), {name} = good.find(i => had(i.name)) ?? good[0], first = !told.has(name);
+    told.add(name);
+    return had(name) ? `${vn(name)} đã có trong bộ, giữ nguyên.` : first ? `Mua ${vn(name)} thay ${vn(base.items[items.findIndex(i => i.name === name)].name)}.` : `${vn(name)} cũng đáp ứng.`;
   };
-  const say = (tag, x, none) => add(tag, !x ? none : x.had ? `${vn(x.name)} đã có trong bộ, giữ nguyên.` : `Mua ${vn(x.name)} thay ${vn(x.out)}.`);
   if (lens.state !== 'even') add(lens.state === 'ahead' ? 'Khi có lợi thế' : 'Khi bất lợi', plan.states[lens.state]);
   if (lens.alt) add('Lối lên trang bị khác', m.loadout.alt ? m.loadout.alt.why ?? 'Bộ trang bị thứ hai của tướng này.' : `${m.me} chỉ có một lối lên trang bị ở vị trí này.`);
-  if (lens.armor) say('Địch tăng chống chịu', answer(n => PIERCE.includes(n) || ['armorPen', 'magicPen'].includes(group(n))), 'Bộ này không có trang bị xuyên chống chịu phù hợp: ưu tiên hạ mục tiêu mỏng.');
-  if (lens.heal) say('Địch hồi máu nhiều', answer(n => CUTS.includes(n)), 'Bộ này không có trang bị giảm hồi máu phù hợp: để đồng đội mua.');
-  if (lens.pressure) say(lens.pressure === 'ad' ? 'Địch dồn sát thương vật lý' : 'Địch dồn sát thương phép', answer(n => gives(n, lens.pressure === 'ad' ? 'armor' : 'mr') && !data.items[n].boots), `Bộ này không có trang bị ${lens.pressure === 'ad' ? 'giáp' : 'kháng phép'} phù hợp: đứng xa hơn và đi cùng đồng đội.`);
-  let buys = null;
-  if (draft.enemies && Object.values(draft.enemies).includes(lens.fed)) {
-    const x = whenFed(data, draft, plan, lens.fed);
-    x.lines.forEach((text, i) => add(i ? null : `${lens.fed} đang vượt trội`, text));
-    if (x.item) add('Trang bị', `${x.why} Mua ${vn(x.item)}.`);
-    buys = lens.state === 'even' ? null : x.buys[lens.state];
-  }
+  for (const x of asks.filter(x => !x.fed)) add(x.tag, met.includes(x) ? said(x.want) : x.none);
+  fed?.lines.forEach((text, i) => add(i ? null : `${lens.fed} đang vượt trội`, text));
+  const ready = met.some(x => x.fed);
+  if (ready) add('Trang bị', `${fed.why} ${said(own)}`);
+  const b = {...base, items, swaps: base.swaps.filter(x => !items.some(i => i.name === x.item) && items.some(i => i.name === x.out))};
+  // Món đầu và giày trận nào cũng giữ, nên danh sách mua tiếp bắt đầu từ món sau đó.
+  const rest = items.map(i => i.name).filter(n => !data.items[n].boots && data.items[n].group !== 'quest').slice(1), buys = fed && lens.state !== 'even' ? [...new Set([...ready ? [fed.item] : [], ...rest])].slice(0, 2) : null;
   return speak({lines: out, loadout: b, diff: diff(m.loadout, b), buys: buys?.map(vn) ?? null});
 }
 

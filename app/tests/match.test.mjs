@@ -74,6 +74,35 @@ test('thử tình huống không đổi trận thật, và nói rõ món nào v�
   }
 });
 
+test('thử nhiều tình huống cùng lúc: bộ trang bị đang hiện luôn đúng với lời khuyên bên trên', () => {
+  const VN = Object.fromEntries(Object.entries(data.items).map(([n, x]) => [x.vn, n])), combos = [];
+  for (const state of ['even', 'ahead', 'behind']) for (const alt of [false, true]) for (const armor of [false, true]) for (const heal of [false, true]) for (const pressure of [null, 'ad', 'ap']) combos.push({state, alt, armor, heal, pressure});
+  for (let i = 0; i < 90; i++) {
+    const m = M.runMatch(data, randomMatch(i + 900));
+    combos.forEach((c, k) => {
+      const lens = {...M.LENS, ...c, fed: (i + k) % 3 ? m.them[(i + k) % 5].name : null}, x = M.sandbox(data, m, lens), have = x.loadout.items.map(y => y.name), tag = `#${i} ${m.me} ${JSON.stringify(lens)} ${have.join(', ')}`;
+      const real = (vn, said) => { assert.ok(VN[vn], `${tag}: không rõ món "${vn}" trong "${said}"`); return VN[vn]; };
+      assert.equal(new Set(have).size, 6, tag);
+      const groups = have.map(n => data.items[n].group).filter(Boolean);
+      assert.equal(new Set(groups).size, groups.length, `${tag}: hai món cùng nhóm`);
+      // Câu về tướng địch là lời dặn chung, chỉ câu trả lời của khu thử mới gắn với bộ đang hiện.
+      for (const {text} of x.lines.filter(l => /^(Địch |Trang bị$)/.test(l.tag))) {
+        for (const [, buy, , out] of text.matchAll(/Mua (.+?)( thay (.+?))?\.(?= |$)/g)) {
+          assert.ok(have.includes(real(buy, text)), `${tag}: khuyên mua mà bộ không có: ${text}`);
+          if (out) assert.ok(!have.includes(real(out, text)), `${tag}: khuyên bỏ mà bộ vẫn còn: ${text}`);
+        }
+        for (const [, kept] of text.matchAll(/(?:^|\. )([^.]+?) (?:đã có trong bộ|cũng đáp ứng)/g)) assert.ok(have.includes(real(kept, text)), `${tag}: khuyên giữ mà bộ không có: ${text}`);
+      }
+      assert.equal(Boolean(x.buys), Boolean(lens.fed) && lens.state !== 'even', tag);
+      if (!x.buys) return;
+      assert.equal(new Set(x.buys).size, 2, `${tag}: ${x.buys}`);
+      for (const vn of x.buys) assert.ok(have.includes(real(vn, 'mua tiếp')), `${tag}: mua tiếp ${vn}`);
+      const answer = x.lines.find(l => l.tag === 'Trang bị')?.text;
+      if (answer) assert.ok(answer.includes(x.buys[0]), `${tag}: món đối phó tướng vượt trội phải đứng đầu, ${x.buys}`);
+    });
+  }
+});
+
 test('Master Yi dùng kết luận của Lab: mục tiêu trên sơ đồ, trong bảng thứ tự và trong nhiệm vụ là một', () => {
   const s = build('jungle', 3, [['Garen', 'baron'], ['Malphite', 'baron'], ['Zed', 'jungle'], ['Vayne', 'dragon'], ['Master Yi', 'jungle'], ['Orianna', 'mid'], ['Jinx', 'dragon'], ['Lulu', 'support'], ['Ahri', 'mid'], ['Leona', 'support']]), m = M.runMatch(data, s), aim = m.targets[0].name;
   assert.match(m.verdict.title, new RegExp(aim));

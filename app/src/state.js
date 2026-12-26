@@ -121,7 +121,8 @@ const PAST = 30, QUIET = ['GOTO', 'CONFIRM', 'OVERRIDE'];
 /** Trận kèm các bước trước đó để hoàn tác. Chuyển bước hay đổi cách xem thì không tính là một thay đổi. */
 export function history(h, a) {
   if (a.type === 'UNDO') return h.past.length ? {now: h.past.at(-1), past: h.past.slice(0, -1)} : h;
-  if (a.type === 'FORGET') return {...h, past: []};
+  // Dữ liệu vừa bỏ một tướng: tướng đó cũng phải rời khỏi trận và mọi bước hoàn tác.
+  if (a.type === 'DATA') { const fix = s => readState(s, a.data).state; return {now: fix(h.now), past: h.past.map(fix)}; }
   const now = reduce(h.now, a);
   return now === h.now ? h : {now, past: QUIET.includes(a.type) ? h.past : [...h.past.slice(1 - PAST), h.now]};
 }

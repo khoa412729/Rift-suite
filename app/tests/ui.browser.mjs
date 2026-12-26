@@ -437,6 +437,22 @@ test('tướng mới, trang bị mới, trang bị bị bỏ, bộ tự chỉnh:
   await b.done();
 });
 
+test('xóa một tướng tự thêm đang nằm trong tướng thường dùng: các bước vẫn mở được, hoàn tác cũng không gọi tướng đó về', async () => {
+  const s = match(0, 'setup', {upTo: 0}), own = {'rift-suite-cap-nhat': JSON.stringify({v: 1, champions: {'Tướng Thử': {like: 'Vi', lanes: ['jungle']}}})};
+  const a = await open(390, 844, {state: {...s, intendedPrimary: null, championPool: ['Vi', 'Lee Sin', 'Tướng Thử']}, store: own});
+  assert.match(await a.text('#pool-chips'), /Tướng Thử/);
+  await a.page.click('#pool-chips [aria-label^="Bỏ Lee Sin"]');
+  await a.menu('data');
+  await a.page.click('.update button:has-text("Tướng và trang bị mới")');
+  await a.page.click('#own-changes li button');
+  await a.shut();
+  for (const id of ['ban', 'pick', 'setup']) { await a.stage(id); assert.ok(await a.has('#main .stage'), id); assert.doesNotMatch(await a.text('#main'), /Tướng Thử/); }
+  await a.page.click('#undo');
+  assert.match(await a.text('#pool-chips'), /Lee Sin/, 'vẫn hoàn tác được');
+  assert.doesNotMatch(await a.text('#pool-chips'), /Tướng Thử/);
+  await a.done();
+});
+
 test('lưu ra tệp rồi mở lại trên máy khác: đủ trận, tướng thường dùng, cập nhật; tệp lạ thì báo; mở được tệp của bản cũ', async () => {
   const a = await open(390, 844, {state: YI('pick')});
   await a.menu('data'); await a.page.fill('#paste', PATCH); await a.page.click('#paste-apply'); await a.shut();

@@ -104,6 +104,16 @@ test('lưu rồi mở lại vẫn nguyên trận; phần hỏng thì bỏ và n�
   for (const x of [null, 3, [], {}, 'x']) assert.equal(readState(x, data).state, null);
 });
 
+test('dữ liệu bỏ một tướng tự thêm: tướng đó biến mất khỏi trận, tướng thường dùng và mọi bước hoàn tác', () => {
+  const more = {...data, champions: {...data.champions, 'Tướng Thử': data.champions.Vi}}, acts = [{type: 'POOL_TOGGLE', name: 'Tướng Thử'}, {type: 'SETUP', change: {intendedPrimary: 'Tướng Thử'}}, {type: 'PICK', id: 'B1', name: 'Tướng Thử'}, {type: 'BAN', side: 'enemy', name: 'Zed'}, {type: 'SETUP', change: {intendedPrimary: 'Nami'}}, {type: 'PICK', id: 'B1', name: 'Garen'}];
+  const h = acts.reduce(history, {now: setup(), past: []}), same = history(h, {type: 'DATA', data: more});
+  assert.deepEqual(same, h, 'tướng còn đủ thì không đổi gì');
+  let x = history(h, {type: 'DATA', data});
+  assert.deepEqual(x.now, {...h.now, championPool: h.now.championPool.filter(n => n !== 'Tướng Thử')});
+  assert.equal(x.past.length, h.past.length, 'vẫn hoàn tác được');
+  for (let n = 0; n <= h.past.length; n++) { assert.ok(!JSON.stringify(x.now).includes('Tướng Thử'), `hoàn tác ${n} bước`); x = history(x, {type: 'UNDO'}); }
+});
+
 test('mở được trận lưu bởi bản trước: đủ tướng, vị trí, lượt cấm và tướng thường dùng', () => {
   const old = {v: 2, turns: true, first: false, lane: 'jungle', slot: 1, allies: ['Garen', 'Vi', null, null, null], enemies: ['Zed', null, null, null, null], fixed: {allies: {baron: 'Garen'}, enemies: {mid: 'Zed'}}, bans: ['Yasuo', 'Leona', 'Ahri'], foeBans: ['Leona'], myBan: 'Ahri', plan: null, at: 5};
   const {state: s} = readState(old, data, {pool: ['Vi', 'Lee Sin']});

@@ -71,7 +71,7 @@ export function Root({base, pictures, extra = null}) {
   const show = useCallback(x => { setLayer(x); mark(marked()?.layer ? 'replaceState' : 'pushState', {stage: now.current.stage, layer: true}); }, []);
   const close = useCallback(() => { setLayer(null); if (marked()?.layer) { leaving.current = true; mark('back'); } }, []);
   const pick = useCallback(target => show({kind: 'pick', target}), []);
-  const setUpdates = useCallback(next => { putUpdates(next); write(KEY.updates, next); const r = readState(now.current, applyUpdates(base, next)); if (r.issues.length) { act({type: 'LOAD', state: r.state}); act({type: 'FORGET'}); } }, [base]);
+  const setUpdates = useCallback(next => { putUpdates(next); write(KEY.updates, next); act({type: 'DATA', data: applyUpdates(base, next)}); }, [base]);
   // Ghi ngay trong lượt chạm, để đóng trang liền sau đó không mất lượt vừa ghi.
   useLayoutEffect(() => { write(KEY.match, {...s, at: Date.now()}); }, [s]);
   useEffect(() => {
@@ -96,7 +96,7 @@ export function Root({base, pictures, extra = null}) {
   const load = json => {
     const ours = json?.app === 'rift-suite', next = ours ? restoreUpdates(base, JSON.stringify(json.updates)) : updates, r = readState(ours ? json.match : json, applyUpdates(base, next), {pool: ours ? oldPool(json.pool) : null});
     if (!r.state) return r.issues[0];
-    if (ours) { putUpdates(next); write(KEY.updates, next); }
+    if (ours) setUpdates(next);
     close(); act({type: 'LOAD', state: r.state}); say(r.issues[0] ? `Đã mở tệp. ${r.issues[0]}` : 'Đã mở tệp.', true);
     return null;
   };

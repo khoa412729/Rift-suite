@@ -1,12 +1,13 @@
 // Màn Sẵn sàng: một nhiệm vụ kèm lý do. Khu thử thế trận: tướng địch nào vượt trội thì đổi gì. Lượt chọn: đã thấy những ai.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, LANES, draft, randomDraft, randomMatch, wordCount} from './load.mjs';
+import {data, LANES, draft, randomDraft, randomMatch, stateOf, wordCount} from './load.mjs';
 import {makePlan, whenFed} from '../src/play.js';
 import {makeBuild, nextBuys} from '../src/build.js';
 import {applyUpdates, noUpdates} from '../src/patch.js';
 import {outlook} from '../src/state.js';
 import {view} from '../src/advise.js';
+import {LENS, runMatch, sandbox} from '../src/match.js';
 import {suggestPicks} from '../src/pick.js';
 
 const team = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
@@ -61,10 +62,9 @@ test('tướng địch vượt trội: nói cách đối phó và món cần mua
   assert.match(zed.why, /Zed/);
   assert.notEqual(vlad.item, zed.item);
   assert.ok(vlad.lines.length && zed.lines.length);
-  assert.equal(vlad.buys.behind[0], vlad.item, 'món đối phó đứng đầu danh sách mua tiếp');
 });
 
-test('400 đội hình đủ mười tướng: chọn tướng địch nào cũng có lời khuyên, danh sách mua không trùng nhóm, không trùng món đầu', () => {
+test('400 đội hình đủ mười tướng: chọn tướng địch nào cũng có lời khuyên, món đối phó không trùng món đầu hay nhóm của món đầu', () => {
   for (let i = 0; i < 400; i++) {
     const d = randomDraft(i, {full: true}), p = makePlan(data, d);
     for (const foe of Object.values(d.enemies)) {
@@ -72,11 +72,8 @@ test('400 đội hình đủ mười tướng: chọn tướng địch nào cũn
       assert.ok(f.lines.length, at);
       assert.equal(Boolean(f.item), Boolean(f.why), at);
       for (const side of ['behind', 'ahead']) {
-        const l = [makeBuild(data, d, side).items[0].name, ...f.buys[side]], groups = l.map(n => data.items[n].group).filter(Boolean);
-        assert.equal(f.buys[side].length, 2, at);
-        assert.equal(new Set(l).size, 3, `${at} ${side}: ${l}`);
-        assert.equal(new Set(groups).size, groups.length, `${at} ${side}: ${l}`);
-        if (f.item) assert.ok(l.includes(f.item), at);
+        const first = makeBuild(data, d, side).items[0].name, group = n => data.items[n].group;
+        if (f.item) assert.ok(f.item !== first && !(group(first) && group(first) === group(f.item)), `${at} ${side}: ${first}, ${f.item}`);
       }
     }
   }
@@ -104,7 +101,10 @@ test('bỏ bất kỳ trang bị nào khỏi dữ liệu thì mọi bộ trang b
       if (i % 6 === 0 && ![...Object.values(d.allies), ...Object.values(d.enemies)].includes('Master Yi')) d.me = 'Master Yi';
       try {
         const plan = makePlan(now, d), used = ['match', 'ahead', 'behind', 'base', 'alt'].flatMap(m => { const b = makeBuild(now, d, m); return [...b.items.map(x => x.name), ...b.swaps.map(x => x.item)]; }), fed = whenFed(now, d, plan, foe);
-        if ([...used, ...['ahead', 'behind'].flatMap(x => [...nextBuys(now, d, x), ...fed.buys[x]])].includes(gone)) bad.add(`${gone} vẫn được khuyên cho ${d.me}`);
+        if ([...used, ...['ahead', 'behind'].flatMap(x => nextBuys(now, d, x)), fed.item].includes(gone)) bad.add(`${gone} vẫn được khuyên cho ${d.me}`);
+        if (i % 4) continue;
+        const m = runMatch(now, stateOf(d)), x = sandbox(now, m, {...LENS, armor: true, heal: true, pressure: i % 8 ? 'ad' : 'ap', fed: foe, state: 'behind'});
+        if (x.loadout.items.some(y => y.name === gone) || x.lines.some(l => l.text.includes(data.items[gone].vn))) bad.add(`khu thử vẫn khuyên ${gone} cho ${d.me}`);
       } catch (e) { bad.add(`${gone}: ${e.message}`); }
     }
   }
