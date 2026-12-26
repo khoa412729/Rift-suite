@@ -63,11 +63,11 @@ test('đổi Core: chỉ đúng tướng, món bị chỉnh; dùng hai lần kh�
   const next = revised(core, list), diff = kind => Object.keys(core[kind]).filter(n => JSON.stringify(core[kind][n]) !== JSON.stringify(next[kind][n]));
   assert.deepEqual(diff('champions'), ['Fizz']);
   assert.deepEqual(diff('items'), ['Stormsurge']);
-  assert.match(next.champions.Fizz.W, /cd7~4$/);
+  assert.match(next.champions.Fizz.W, / cd7~4( |$)/);
   assert.match(next.champions.Fizz.base, / 30~100 /);
   assert.deepEqual(revised(next, list), next);
   assert.equal(next.yard, core);
-  assert.match(core.champions.Fizz.W, /cd8~5$/);
+  assert.match(core.champions.Fizz.W, / cd8~5( |$)/);
   assert.deepEqual(revised(core, {champions: [{name: 'Không có', facts: [{key: 'Q', was: 'cd1', now: 'cd2'}]}, {name: 'Fizz', facts: [{key: 'Q', was: 'cd99', now: 'cd2'}]}], items: []}), {...core, yard: core});
 });
 
@@ -83,4 +83,11 @@ test('viết lại ký hiệu nào của Core cũng không làm mất gì', () =
       assert.ok(!read(text.replace(was, now)).unknown.length, now);
     }
   }
+});
+
+test('mức tiêu hao năng lượng: đổi đúng mức tiêu hao, không đụng con số trùng ở chỗ khác', () => {
+  const kit = {...KIT, W: 'shield60~180+30ap ally cd12 mp30', E: 'p10~100+65ad*2 heal11~20ad dash cd12~9 mp55~70'};
+  assert.deepEqual(found(kit, ['Golden Aegis', 'Mana Cost: 30 → 15']), ['W mp30 > mp15']);
+  assert.deepEqual(found(kit, ['Snowball', 'Năng lượng tiêu hao: 55/60/65/70 → 25/30/35/40']), ['E mp55~70 > mp25~40']);
+  assert.deepEqual(found(KIT, ['Khác', 'Mana Cost: 50/85/120/155 → 25/30/35/40']), [], 'Core không ghi mức tiêu hao đó thì không đổi sát thương');
 });

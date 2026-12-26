@@ -253,8 +253,8 @@ export function applyReading(data, s, raw) {
   return {state, unknown, unsure: [...new Set(list(raw?.unsure).map(n => nameOf(data, n?.name ?? n)))].filter(n => here.has(n)), guessed: Boolean(guess), side: !s.draftSide, count};
 }
 
-/** Dấu của một trận: đội hình đổi thì nội dung AI đã viết không còn dùng được. */
-export const matchKey = (d, red = null) => JSON.stringify([d.lane, d.me ?? null, d.lane === 'jungle' ? red : null, ...['allies', 'enemies'].map(k => LANES.map(l => d[k][l] ?? null))]);
+/** Dấu của một trận: đội hình hoặc bên chọn đổi thì nội dung AI đã viết không còn dùng được, vì bùa của hai đội đổi phía. */
+export const matchKey = (d, red = null) => JSON.stringify([d.lane, d.me ?? null, red, ...['allies', 'enemies'].map(k => LANES.map(l => d[k][l] ?? null))]);
 
 /** Câu hỏi thường gặp trước trận, hỏi đúng người đang có trong trận. */
 export function questions(data, draft, asked = []) {

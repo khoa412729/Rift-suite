@@ -37,3 +37,10 @@ export function baseOf(text) {
   const p = text.split(' '), [hp, ad, armor, mr, as] = p.slice(0, 5).map(span), plain = s => s.replace('?', '');
   return {hp, ad, armor, mr, as, ms: Number(p[5]), range: span(plain(p[6])), ratio: Number(plain(p[7])), guess: /\?/.test(p[6] + p[7])};
 }
+
+/** Năng lượng: lượng tối đa và mức hồi mỗi 5 giây, cấp 1 tới 15. Tướng không dùng năng lượng thì trả null. */
+export function manaOf(text) {
+  if (!text) return null;
+  const [pool, regen] = text.replaceAll('?', '').split(' ').map(span);
+  return {pool, regen, guess: text.includes('?')};
+}

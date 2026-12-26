@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {read, baseOf} from '../read.js';
+import {read, baseOf, manaOf} from '../read.js';
 
 test('sát thương: loại, mức tăng theo bậc chiêu, phần cộng thêm, số lần trúng', () => {
   const [d] = read('p20~140+60ad*1.5').damage;
@@ -44,4 +44,12 @@ test('chỉ số gốc: cấp 1 tới 15, tầm đánh đổi theo cấp, chỗ 
   assert.deepEqual([b.hp, b.ad, b.armor, b.mr, b.as, b.ms, b.range, b.ratio, b.guess], [[630, 2450], [54, 105], [40, 103], [38, 66], [0.801, 0.972], 355, [175, 175], 0.651, false]);
   assert.deepEqual(baseOf('1~2 1~2 1~2 1~2 1~2 340 175~525? 0.6').range, [175, 525]);
   assert.equal(baseOf('1~2 1~2 1~2 1~2 1~2 340 550? 0.6').guess, true);
+});
+
+test('năng lượng: lượng và mức hồi từ cấp 1 tới 15, mức tiêu hao của từng chiêu', () => {
+  assert.deepEqual(manaOf('345~1031 12~22'), {pool: [345, 1031], regen: [12, 22], guess: false});
+  assert.deepEqual(manaOf('390~1080? 12~24?'), {pool: [390, 1080], regen: [12, 24], guess: true});
+  assert.equal(manaOf(undefined), null, 'tướng không dùng năng lượng');
+  assert.deepEqual(read('m1 mp55~70').effects.mp[0].terms[0].v, [55, 70]);
+  assert.deepEqual(read('s:mp10~13').effects.mp[0].when, ['s']);
 });
