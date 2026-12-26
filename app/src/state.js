@@ -2,7 +2,9 @@
 import {LANES} from './base.js';
 
 export const VERSION = 4;
-export const STAGES = ['setup', 'ban', 'pick', 'ready'];
+export const STAGES = ['setup', 'ban', 'pick', 'ready', 'live'];
+/** Tình hình trong trận do người chơi ghi. `team`: thế trận của đội; `self`: bạn đang mạnh hay yếu; `foe`, `ally`: người đang mạnh nhất mỗi bên; `away`: ai đang vắng mặt; `bought`: món đã mua, theo thứ tự mua. */
+export const LIVE = {team: 'even', self: 'even', foe: null, ally: null, away: [], bought: []};
 /** Lượt cấm có thật nhưng không ghi lại được. Khác với null là chưa ghi. */
 export const UNKNOWN = '?';
 /** Mười lượt chọn theo sáu vòng. B là đội chọn trước, R là đội chọn sau. */
@@ -19,7 +21,7 @@ export const newState = ({matchId = 1, championPool = [], playerRole = null, met
   v: VERSION, matchId, stage: 'setup',
   draftSide: null, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
   allyBans: five(), enemyBans: five(), myBan: null, draft: emptyDraft(),
-  confirmed: {setup: false, ban: false, pick: false},
+  confirmed: {setup: false, ban: false, pick: false}, live: LIVE,
   overrides: {scope: 'turn', poolAllRoles: false, meta},
 });
 
@@ -54,7 +56,7 @@ export function following(s, t) {
 export const nextSlot = s => ORDER.find(id => !s.draft[id].champion) ?? null;
 export const isEmpty = s => !s.intendedPrimary && !ORDER.some(id => s.draft[id].champion) && ![...s.allyBans, ...s.enemyBans].some(Boolean);
 
-/** Bước sẵn sàng mở được từ lúc bạn đã có tướng, để đặt ngọc và xem trước kế hoạch khi đội hình chưa đủ. */
+/** Hai bước cuối mở được từ lúc bạn đã có tướng, để đặt ngọc và xem trước kế hoạch khi đội hình chưa đủ. */
 export function canEnter(s, stage) {
   if (stage === 'setup') return true;
   if (!s.confirmed.setup || !setupReady(s)) return false;
@@ -63,18 +65,29 @@ export function canEnter(s, stage) {
   return stage === 'pick' || Boolean(mineOf(s));
 }
 
+/** Tình hình trong trận chỉ được nhắc tới người đang có trong đội hình. */
+function present(s, live) {
+  const of = side => ORDER.filter(id => id !== slotOf(s) && sideOf(s, id) === side).map(id => s.draft[id].champion).filter(Boolean), [allies, enemies] = [of('ally'), of('enemy')], step = x => ['ahead', 'behind'].includes(x) ? x : 'even', all = x => [...new Set(Array.isArray(x) ? x : [])];
+  return {team: step(live?.team), self: step(live?.self), foe: enemies.includes(live?.foe) ? live.foe : null, ally: allies.includes(live?.ally) ? live.ally : null, away: all(live?.away).filter(n => allies.includes(n) || enemies.includes(n)), bought: all(live?.bought).slice(0, 6)};
+}
 /** Giữ các phần liên quan khớp nhau sau mỗi thay đổi: ghế của người chơi, vị trí trùng trong đội, tướng bạn đã cấm. */
 function settle(s) {
   const mine = slotOf(s), draft = {...s.draft};
   if (mine && draft[mine].role !== s.playerRole) draft[mine] = {...draft[mine], role: s.playerRole};
   if (mine && s.playerRole) for (const id of ORDER) if (id !== mine && sideOf(s, id) === 'ally' && draft[id].role === s.playerRole) draft[id] = {...draft[id], role: null};
   const next = {...s, draft, myBan: s.allyBans.includes(s.myBan) ? s.myBan : null, confirmed: {...s.confirmed, pick: s.confirmed.pick && ORDER.every(id => draft[id].champion)}};
+  next.live = present(next, s.live);
   if (!canEnter(next, next.stage)) next.stage = [...STAGES].reverse().find(x => canEnter(next, x));
   return next;
 }
 const swapIn = (l, i, v) => l.map((x, k) => k === i ? v : x);
 
+/** Đổi tướng của bạn thì trang bị đã mua không còn đúng nữa. */
 export function reduce(s, a) {
+  const next = change(s, a);
+  return a.type !== 'LOAD' && next.live.bought.length && mineOf(next) !== mineOf(s) ? {...next, live: {...next.live, bought: []}} : next;
+}
+function change(s, a) {
   switch (a.type) {
     case 'SETUP': {
       const next = {...s, ...a.change}, flip = s.draftSide && next.draftSide && s.draftSide !== next.draftSide, across = id => id && flip ? (id[0] === 'B' ? 'R' : 'B') + id[1] : id, before = across(slotOf(s));
@@ -115,6 +128,7 @@ export function reduce(s, a) {
     }
     case 'GOTO': return canEnter(s, a.stage) ? {...s, stage: a.stage} : s;
     case 'OVERRIDE': return {...s, overrides: {...s.overrides, ...a.change}};
+    case 'LIVE': return {...s, live: present(s, {...s.live, ...a.change})};
     case 'NEW_MATCH': return newState({matchId: s.matchId + 1, championPool: s.championPool, playerRole: s.playerRole, meta: s.overrides.meta});
     case 'RESET': return newState();
     case 'LOAD': return settle(a.state);
@@ -182,6 +196,7 @@ export function readState(given, data, {pool = null} = {}) {
   s.confirmed = {setup: Boolean(raw.confirmed?.setup) && setupReady(s), ban: Boolean(raw.confirmed?.ban), pick: Boolean(raw.confirmed?.pick) && draftDone(s)};
   s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), meta: METAS.includes(o.meta) ? o.meta : 1};
   s.stage = STAGES.includes(raw.stage) ? raw.stage : 'setup';
+  s.live = {...raw.live, bought: list(raw.live?.bought).filter(n => typeof n === 'string' && Object.hasOwn(data.items, n) && !data.items[n].start)};
   return {state: settle(s), issues};
 }
 

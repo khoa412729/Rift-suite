@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {data, draft, randomDraft, LANES} from './load.mjs';
 import {ORDER, mineOf, newState, reduce, slotOf} from '../src/state.js';
 import {about, factsText, analysisPrompt, picksPrompt, askTurns, readPrompt, parse, goodOf, nameOf, itemsOf, readBuild, readPicks, applyReading, matchKey, questions, failure, tidy, proof} from '../src/ask.js';
+import {LIVE} from '../src/state.js';
 
 const rammus = draft({lane: 'jungle', me: 'Rammus', allies: {baron: 'Garen', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Mordekaiser', jungle: "Kha'Zix", mid: 'Ahri', dragon: 'Ziggs', support: 'Thresh'}, bans: ['Zed']});
 const vn = n => data.items[n].vn;
@@ -49,6 +50,16 @@ test('hỏi thêm: lượt đầu là dữ kiện, giữ các câu đã hỏi, k
   assert.match(turns.at(-1).content, /Thua đường thì sao\?/);
   assert.deepEqual(turns.filter(t => t.role === 'assistant').map(t => t.content), ['## thang\nGiữ Jinx.', 'Đường Rồng.']);
   assert.ok(turns.every(t => t.content.trim()));
+});
+
+test('hỏi lúc đang trong trận: Claude biết ai đang mạnh, ai vắng mặt, đã mua gì và Lab tính ra sao', () => {
+  const [foe, away] = [rammus.enemies.mid, rammus.enemies.support], live = {...LIVE, team: 'behind', self: 'ahead', foe, ally: rammus.allies.dragon, away: [away], bought: ['Thornmail']}, said = askTurns(data, rammus, {question: 'Mua gì tiếp?', live}).at(-1).content;
+  for (const x of ['TÌNH HÌNH LÚC NÀY', 'bất lợi', `Đang mạnh nhất đội địch: ${foe}`, `Đang mạnh nhất đội ta: ${rammus.allies.dragon}`, `Vắng mặt: ${away}`, data.items.Thornmail.vn, 'Mua gì tiếp?']) assert.ok(said.includes(x), `thiếu "${x}" trong ${said}`);
+  assert.doesNotMatch(said, /undefined|null|\[object|(?<![\p{L}'])[QWER](?![\p{L}'])/u);
+  assert.doesNotMatch(askTurns(data, rammus, {question: 'Mua gì tiếp?'}).at(-1).content, /TÌNH HÌNH/, 'hỏi trước trận thì không có phần này');
+  const l = questions(data, rammus, ['Lúc này nên làm gì?'], live);
+  assert.ok(l.includes('Lúc này nên làm gì?'), 'tình hình đổi liên tục nên câu đã hỏi vẫn hỏi lại được');
+  assert.ok(l.some(q => q.includes(foe)) && l.length < 9); assert.ok(questions(data, rammus, [], LIVE).every(q => !/undefined|null/.test(q)));
 });
 
 test('đọc câu trả lời theo từng phần, chịu được chữ thừa và phần còn viết dở', () => {

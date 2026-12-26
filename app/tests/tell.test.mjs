@@ -26,7 +26,7 @@ test('chỉ Master Yi dùng câu do Lab tính, tướng khác giữ câu viết 
 });
 
 test('câu giao tranh nêu đúng chiêu phải chờ, đúng mục tiêu và vì sao', () => {
-  assert.match(said(['Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona'])[0], /^Chờ \S.*( dùng [QWER])? và \S.* dùng [QWER], sau đó Q tới Ashe: /);
+  assert.match(said(['Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona'])[0], /^Chờ \S.*( dùng [QWER])? và \S.* dùng [QWER], sau đó dùng Q tới Ashe: /);
   assert.match(said(['Tryndamere', 'Kindred', 'Katarina', 'Ezreal', 'Yuumi'])[0], /^Địch khó giữ chân bạn: .*Q tới Ezreal/);
   assert.match(said(['Dr. Mundo', 'Sion', 'Galio', "Cho'Gath", 'Braum'])[0], /đánh tướng đứng gần nhất.*không có mục tiêu mỏng/);
 });

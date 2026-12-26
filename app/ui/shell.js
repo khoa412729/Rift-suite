@@ -1,20 +1,21 @@
-// Khung ứng dụng: thanh trên, bốn bước, thanh hành động, các bảng mở lên và phần lưu trận.
+// Khung ứng dụng: thanh trên, năm bước, thanh hành động, các bảng mở lên và phần lưu trận.
 import {html, App, Icon, Btn, copy, cx, scrollBelowTop, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState} from './kit.js';
 import {Picker} from './picker.js';
 import {Setup, missingSetup} from './setup.js';
 import {Ban} from './ban.js';
 import {Pick} from './pick.js';
 import {Ready, Look} from './ready.js';
+import {Live} from './live.js';
 import {UpdateBox} from './update.js';
 import {KEY, read, readJson, write, works, oldPool} from './store.js';
 import {STAGES, ORDER, banNames, canEnter, draftDone, history as step, isEmpty, isStale, mineOf, newState, nextSlot, readState, reduce, setupReady, slotOf} from '../src/state.js';
 import {applyUpdates, restoreUpdates} from '../src/patch.js';
 import {chores} from '../src/pick.js';
 
-const NAMES = {setup: 'Thiết lập', ban: 'Cấm', pick: 'Chọn', ready: 'Sẵn sàng'}, VIEW = {setup: Setup, ban: Ban, pick: Pick, ready: Ready};
+const NAMES = {setup: 'Thiết lập', ban: 'Cấm', pick: 'Chọn', ready: 'Sẵn sàng', live: 'Trong trận'}, VIEW = {setup: Setup, ban: Ban, pick: Pick, ready: Ready, live: Live};
 
 function Stages({s, act}) {
-  return html`<nav class="stages" aria-label="Bốn bước"><ol>${STAGES.map((id, i) => { const done = s.confirmed[id] && id !== s.stage; return html`<li key=${id}><button type="button" class=${cx(id === s.stage && 'on', done && 'done')} disabled=${!canEnter(s, id)} aria-current=${id === s.stage ? 'step' : undefined} data-stage=${id} onClick=${() => act({type: 'GOTO', stage: id})}><b>${done ? html`<${Icon} name="check" size=${13} />` : i + 1}</b>${NAMES[id]}</button></li>`; })}</ol><i class="stage-line" style=${{transform: `translateX(${STAGES.indexOf(s.stage) * 100}%)`}} /></nav>`;
+  return html`<nav class="stages" aria-label="Năm bước"><ol>${STAGES.map((id, i) => { const done = s.confirmed[id] && id !== s.stage; return html`<li key=${id}><button type="button" class=${cx(id === s.stage && 'on', done && 'done')} disabled=${!canEnter(s, id)} aria-current=${id === s.stage ? 'step' : undefined} data-stage=${id} onClick=${() => act({type: 'GOTO', stage: id})}><b>${done ? html`<${Icon} name="check" size=${13} />` : i + 1}</b>${NAMES[id]}</button></li>`; })}</ol></nav>`;
 }
 /** Chưa chọn tướng thì nút chính đưa tới gợi ý, vì trên điện thoại khối đó nằm dưới mười lượt chọn. */
 const toEngine = () => scrollBelowTop(document.getElementById('pick-engine'));

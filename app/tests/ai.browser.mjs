@@ -187,6 +187,24 @@ test('hỏi thêm: chạm câu có sẵn, giữ lại câu trả lời, câu sau
   await a.done();
 });
 
+test('hỏi AI ngay trong trận: gửi kèm tình hình vừa ghi, chưa chạm thì không gọi', async () => {
+  const a = await open();
+  await a.read(); await a.stage('live');
+  const foe = await a.page.getAttribute('#now-do .foes:last-child [data-mark]', 'data-mark');
+  await a.page.click(`#now-do [data-mark="${foe}"]`); await a.page.click(`#now-fight [data-mark="${foe}"]`);
+  await a.fits('trong trận');
+  assert.equal((await a.calls('ask')).length, 0);
+  await a.page.click('#ask-live');
+  await a.page.click('#ask-chips button:first-child');
+  await a.page.waitForSelector('#ask-last .qa');
+  const sent = (await a.calls('ask')).at(-1).input;
+  assert.ok(sent.includes(`Đang mạnh nhất đội địch: ${foe}`) && sent.includes(`Vắng mặt: ${foe}`));
+  await a.shut(); await a.stage('ready');
+  await a.page.click('#ask-open');
+  assert.doesNotMatch(await a.text('#ask-chips'), /Lúc này/, 'trước trận thì hỏi về kế hoạch');
+  await a.done();
+});
+
 test('Claude hỏng hoặc hết hạn mức: báo rõ, kế hoạch tính sẵn vẫn dùng được, chạm để thử lại', async () => {
   const a = await open({fail: {analysis: {code: 'rate_limited', reason: 'usage_limit'}}});
   await a.read();
