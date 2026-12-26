@@ -14,6 +14,8 @@ Lịch bản đồ, tỉ lệ thắng và khắc chế đã đối chiếu vẫn
 
 `base` gồm máu, sát thương, giáp, kháng phép, tốc độ đánh (đều là `cấp 1~cấp 15`), tốc độ chạy, tầm đánh, hệ số tốc độ đánh.
 
+`mana` gồm năng lượng tối đa và lượng hồi mỗi 5 giây, đều là `cấp 1~cấp 15`. Tướng không có dòng này thì không dùng năng lượng.
+
 | Ký hiệu | Nghĩa |
 |---|---|
 | `20~140` | từ bậc đầu tới bậc cuối của chiêu |
@@ -27,6 +29,7 @@ Lịch bản đồ, tỉ lệ thắng và khắc chế đã đối chiếu vẫn
 | `slow40x2` | hiệu ứng, trị số, số giây |
 | `over3` `for5` | sát thương trải trong 3 giây, tác dụng trong 5 giây |
 | `cd14~8` `ch2` | hồi chiêu; tích được 2 lần. `cd?` là chưa biết hoặc không tính theo thời gian |
+| `mp55~70` `s:mp12` | năng lượng tiêu hao mỗi lần dùng, mỗi giây khi đang bật. Chiêu cuối không ghi vì Lab chưa cần |
 | `r450` | tầm có nguồn. `@1`–`@4` là tầm ước lượng: sát người, trung bình, xa, rất xa |
 | `?` ở cuối | phỏng đoán, chưa có nguồn |
 
@@ -37,6 +40,7 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 ## Nguồn
 
 - Số liệu theo bậc chiêu, trang bị và ngọc: [wrpocket.app](https://wrpocket.app/), giấy phép CC BY-NC 4.0. Dữ kiện được ghi lại bằng ký hiệu riêng, không chép câu chữ.
+- Năng lượng tiêu hao của từng chiêu: wrpocket.app. Năng lượng tối đa, lượng hồi, giờ xuất hiện và hồi lại của bùa: League of Legends Wiki. Mức cấp 1 của Cho'Gath, K'Santé, Skarner, Sylas, Taliyah, Yunara là ước lượng.
 - Tầm đánh và tầm chiêu: [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Wild_Rift), giấy phép CC BY-SA 3.0.
 - Cách hoạt động của từng chiêu: ảnh chụp trong game do chủ dự án cung cấp ở bản 7.3h, cập nhật theo thông báo 7.3i của Riot.
 - 188 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.

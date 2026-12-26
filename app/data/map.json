@@ -2,6 +2,7 @@
   "as_of": "7.3i",
   "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
   "also": ["https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/", "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/"],
+  "buff": {"first": "0:20", "again": "2:30", "source": "https://wiki.leagueoflegends.com/en-us/WR:Monster"},
   "times": [
     {"id": "crab", "at": "1:30", "what": "Cua Kỳ Cục"},
     {"id": "first", "at": "6:00", "what": "Rồng và Sứ Giả Khe Nứt"},

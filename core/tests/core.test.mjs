@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {read, baseOf} from '../../lab/read.js';
+import {read, baseOf, manaOf} from '../../lab/read.js';
 
 const json = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const champions = json('../champions.json'), items = json('../items.json'), runes = json('../runes.json'), spells = json('../spells.json'), words = json('../words.json');
@@ -61,4 +61,23 @@ test('Core chỉ ghi dữ kiện: không có câu chữ, không có nhãn vai tr
 test('không ghi hai lần cùng một chỉ số của một trang bị, trừ khi món đó thật sự cộng thêm lần nữa', () => {
   const items = JSON.parse(fs.readFileSync(new URL('../items.json', import.meta.url))), twice = Object.entries(items).filter(([, t]) => { const w = t.split(' '); return new Set(w).size < w.length; }).map(([n]) => n);
   assert.deepEqual(twice, ['Rod of Ages', 'Yun Tal Wildarrows']);
+});
+
+test('năng lượng: tướng nào có chiêu tốn năng lượng thì có lượng năng lượng, và ngược lại', () => {
+  const costs = r => 'QWE'.split('').filter(k => read(r[k]).effects.mp), users = Object.entries(champions).filter(([, r]) => r.mana);
+  assert.equal(users.length, 120);
+  for (const [n, r] of Object.entries(champions)) {
+    const m = manaOf(r.mana);
+    assert.equal(Boolean(m), costs(r).length > 0, n);
+    if (!m) continue;
+    assert.ok(m.pool[0] >= 280 && m.pool[0] <= 520 && m.pool[1] >= 800 && m.pool[1] <= 1400, `${n} ${m.pool}`);
+    assert.ok(m.regen[0] >= 5 && m.regen[0] <= m.regen[1] && m.regen[1] <= 40, `${n} ${m.regen}`);
+    for (const k of costs(r)) for (const e of read(r[k]).effects.mp) assert.ok(e.terms[0].v[0] <= 130, `${n} ${k}`);
+  }
+  // Các mức Riot công bố khi chỉnh từng tướng ở bản đồ chính (3.3a, 5.1b, 5.1c, 6.0c). Bản 7.2c giảm mức tiêu hao của Jarvan IV, Nocturne chỉ trong AAA ARAM.
+  assert.match(champions.Ekko.Q, /(^| )mp50~80( |$)/);
+  assert.match(champions.Brand.E, /(^| )mp65~80( |$)/);
+  assert.match(champions.Diana.Q, /(^| )mp50~65( |$)/);
+  assert.match(champions.Gwen.Q, /(^| )mp35( |$)/);
+  assert.match(champions['Jarvan IV'].W, /(^| )mp30( |$)/);
 });

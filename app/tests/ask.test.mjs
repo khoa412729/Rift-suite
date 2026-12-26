@@ -142,7 +142,7 @@ test('dấu của trận đổi khi đội hình đổi, không đổi khi chỉ
   assert.notEqual(matchKey(rammus), matchKey({...rammus, enemies: {...rammus.enemies, mid: 'Lux'}}));
   assert.notEqual(matchKey(rammus), matchKey({...rammus, me: null}));
   assert.notEqual(matchKey(rammus, 'dragon'), matchKey(rammus, 'baron'), 'đi rừng: bản đồ đổi hướng thì phân tích cũ không còn đúng');
-  assert.equal(matchKey({...rammus, lane: 'baron'}, 'dragon'), matchKey({...rammus, lane: 'baron'}, 'baron'), 'vị trí khác không phụ thuộc phía Bùa Đỏ');
+  assert.notEqual(matchKey({...rammus, lane: 'baron'}, 'dragon'), matchKey({...rammus, lane: 'baron'}, 'baron'), 'đi đường: rừng địch tới từ phía nào cũng phụ thuộc bên chọn');
 });
 
 test('câu hỏi có sẵn nói tới đúng người trong trận và bỏ câu đã hỏi', () => {
@@ -170,4 +170,11 @@ test('ảnh: lời giao việc có đủ tên tướng và vị trí của ngư�
 
 test('bỏ dấu định dạng thừa khi chép ra chữ thường', () => {
   assert.equal(tidy('## thang\n**Giữ** [[Giáp Gai]] | lý do'), 'Giữ Giáp Gai: lý do');
+});
+
+test('AI biết rừng địch dễ tới đường nào trước, theo đúng bên chọn', () => {
+  const d = draft({lane: 'baron', me: 'Shen', allies: {jungle: 'Vi', mid: 'Ahri', dragon: 'Ezreal', support: 'Braum'}, enemies: {baron: 'Garen', jungle: 'Lillia', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}});
+  const [first, second] = ['dragon', 'baron'].map(red => factsText(data, d, {red}));
+  assert.match(first, /Lillia cần Bùa Xanh.*phía Rồng: đường của bạn dễ bị gank đầu tiên/);
+  assert.match(second, /Lillia cần Bùa Xanh.*phía Baron/);
 });

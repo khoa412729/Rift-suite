@@ -122,3 +122,77 @@ test('mới có tướng của mình thì phần bản đồ không phán, bản
   const d = draft({lane: 'mid', me: 'Galio', allies, enemies: them});
   assert.match(planText(data, d, makePlan(data, d)), /^Phút 6: /m);
 });
+
+const forest = p => p.phases.find(x => x.id === 'gank').lines.join(' ');
+
+test('xâm nhập rừng địch: nói bùa nào của địch nằm ở phía đó, đổi theo bên chọn, từ lúc bùa hồi lại', () => {
+  const us = ['Garen', 'Lee Sin', 'Orianna', 'Jinx', 'Lulu'], them = ['Darius', 'Master Yi', 'Ahri', 'Ezreal', 'Leona'], line = red => forest(plan('jungle', us, them, {red}));
+  const [first, second] = [line('dragon'), line('baron')];
+  assert.match(first, /xâm nhập rừng địch phía (Rồng|Baron)/);
+  const side = first.match(/xâm nhập rừng địch phía (Rồng|Baron)/)[1];
+  assert.match(second, new RegExp(`xâm nhập rừng địch phía ${side}`), 'đổi bên thì vẫn vào phía đội đang mạnh hơn');
+  assert.match(first, side === 'Rồng' ? /lấy Bùa Xanh/ : /lấy Bùa Đỏ/, 'đội ta chọn trước thì Bùa Xanh của địch ở phía Rồng');
+  assert.match(second, side === 'Rồng' ? /lấy Bùa Đỏ/ : /lấy Bùa Xanh/);
+  assert.match(first, /^.*Từ phút 3, /);
+  assert.doesNotMatch(forest(plan('jungle', us, them)), /lấy Bùa/, 'chưa biết bên chọn thì không đoán');
+});
+
+test('tướng tốn nhiều năng lượng bắt đầu từ Bùa Xanh, nên bên chọn quyết định đường gank đầu', () => {
+  const go = (me, red) => plan('jungle', ['Garen', me, 'Orianna', 'Jhin', 'Leona'], ['Shen', 'Graves', 'Ahri', 'Jinx', 'Soraka'], {red}).path;
+  for (const n of ['Lillia', 'Amumu', 'Kindred']) {
+    assert.deepEqual(['dragon', 'baron'].map(r => [go(n, r).start, go(n, r).from, go(n, r).gank]), [['Xanh', 'baron', 'dragon'], ['Xanh', 'dragon', 'baron']], n);
+    assert.match(go(n, 'baron').text, /^Bắt đầu từ Bùa Xanh phía Rồng vì chiêu tốn nhiều năng lượng, .*gank đường Baron/, n);
+  }
+  assert.deepEqual(['dragon', 'baron'].map(r => go('Vi', r).gank), ['dragon', 'dragon'], 'chiêu tốn ít thì đường dễ gank quyết định');
+  assert.doesNotMatch(go('Vi', 'baron').text, /năng lượng/);
+  assert.match(go('Lillia', 'dragon').text, /^Bắt đầu từ Bùa Xanh phía Baron, .*gank đường Rồng: \S/, 'hai hướng trùng nhau thì giữ lý do gank, có ích hơn');
+});
+
+test('rừng địch cần Bùa Xanh trước: bên chọn cho biết địch dọn từ phía nào và tới đường nào đầu tiên', () => {
+  const us = ['Shen', 'Vi', 'Ahri', 'Ezreal', 'Braum'], them = j => ['Garen', j, 'Orianna', 'Jinx', 'Lulu'], line = (lane, red, j = 'Lillia') => plan(lane, us, them(j), {red}).map.target;
+  // Đội ta chọn trước: Bùa Xanh của địch ở phía Rồng, địch dọn xong ở phía Baron.
+  assert.match(line('baron', 'dragon'), /Lillia cần Bùa Xanh.*phía Rồng.*đường của bạn/);
+  assert.match(line('dragon', 'baron'), /Lillia cần Bùa Xanh.*phía Baron.*đường của bạn/);
+  assert.match(line('dragon', 'dragon'), /phía Rồng.*đường Baron/);
+  assert.match(line('jungle', 'dragon'), /phía Rồng.*đường Baron/);
+  assert.equal(line('baron', 'dragon', 'Vi'), line('baron', 'baron', 'Vi'), 'rừng địch bắt đầu từ bùa nào cũng được thì bên chọn không nói lên điều gì');
+  assert.doesNotMatch(plan('baron', us, them('Lillia')).map.target ?? '', /Bùa/, 'chưa biết bên chọn thì không đoán theo bùa');
+});
+
+test('rừng địch cần Bùa Xanh mà yếu hơn: xâm nhập đúng phía có Bùa Xanh của địch', () => {
+  const us = ['Garen', 'Lee Sin', 'Orianna', 'Jinx', 'Lulu'], them = ['Garen', 'Lillia', 'Orianna', 'Jinx', 'Lulu'], at = red => plan('jungle', us, them, {red});
+  assert.ok(at('dragon').beat.marks[1] > 0);
+  assert.match(forest(at('dragon')), /Lillia cần Bùa Xanh.*xâm nhập rừng địch phía Rồng/);
+  assert.match(forest(at('baron')), /Lillia cần Bùa Xanh.*xâm nhập rừng địch phía Baron/);
+});
+
+test('bùa của địch xuất hiện và hồi lại lúc nào: có trong dữ liệu, có nguồn', () => {
+  assert.deepEqual([data.map.buff.first, data.map.buff.again], ['0:20', '2:30']);
+  assert.match(data.map.buff.source, /^https:\/\//);
+});
+
+test('xâm nhập rừng địch: tên dài tới đâu cũng còn điều kiện đường bên đó đã đẩy lính', () => {
+  let n = 0;
+  for (let i = 0; i < 1500; i++) {
+    const d = randomDraft(i + 9000, {full: true});
+    if (d.lane !== 'jungle') continue;
+    const l = makePlan(data, d, {red: i % 2 ? 'baron' : 'dragon'}).phases.find(x => x.id === 'gank').lines.find(x => /lấy Bùa/.test(x));
+    if (l) { n++; assert.match(l, /khi .* đã đẩy lính/, l); }
+  }
+  assert.ok(n > 20, `${n}`);
+});
+
+test('người đi rừng: câu về hướng gank của địch không trái với lộ trình của chính mình', () => {
+  const at = foe => plan('jungle', ['Garen', 'Lee Sin', 'Orianna', 'Jinx', 'Lulu'], ['Malphite', foe, 'Ahri', 'Ezreal', 'Leona'], {red: 'dragon'}), apart = at('Kindred');
+  assert.equal(apart.path.gank, 'dragon');
+  assert.match(apart.map.target, /Kindred cần Bùa Xanh.*nhắc đường Baron giữ lính gần trụ/);
+  let same = 0, other = 0;
+  for (let i = 0; i < 1500; i++) {
+    const d = randomDraft(i + 4000, {full: true});
+    if (d.lane !== 'jungle') continue;
+    const {path, map} = makePlan(data, d, {red: i % 2 ? 'baron' : 'dragon'}), t = map.target, side = t?.match(/(?:gần|nhắm|nhắc) đường (Rồng|Baron|giữa)/)?.[1];
+    if (!t || side === 'giữa') continue;
+    if (side === (path.gank === 'dragon' ? 'Rồng' : 'Baron')) { same++; assert.match(t, /phản gank\.$/, t); } else { other++; assert.match(t, /giữ lính gần trụ\.$/, `${path.text} | ${t}`); }
+  }
+  assert.ok(same > 5 && other > 5, `${same} ${other}`);
+});

@@ -3,10 +3,13 @@
 import {BOT, LANE_VN, has, join, wordCount, isSquishyCarry} from './base.js';
 import {makeBuild} from './build.js';
 import {rhythm} from './lab.js';
+import {coreOf} from './tell.js';
+import {needsBlue} from '../../lab/clear.js';
 
 export const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
 const MAX = 25, HARD = /stun|knockup|pull|fear|charm|taunt|root|suppress|trap/;
 const at = lane => BOT.includes(lane) ? BOT : [lane];
+const across = side => side === 'dragon' ? 'baron' : 'dragon', short = l => l.find(s => wordCount(s) <= MAX) ?? l.at(-1);
 const on = (team, lane) => at(lane).map(l => team[l]).filter(Boolean);
 
 /** Một đường dễ bị gank tới đâu: người ở đó khó thoát, người phối hợp có khống chế. */
@@ -20,13 +23,16 @@ function because(data, lane, prey, help, me) {
 }
 
 const CLEAR = {gank: 'đủ cấp 3 thì gank', clear: 'dọn hết một vòng rồi gank', five: 'dọn rừng tới cấp 5 rồi mới gank'};
-/** Nên gank đường nào trước và bắt đầu từ bùa nào để dọn xong là tới đúng đường đó. */
+/**
+ * Bắt đầu từ bùa nào và dọn xong thì gank đường nào. `red` là phía có Bùa Đỏ của đội ta, null khi chưa biết bên chọn.
+ * Tướng cạn năng lượng khi chưa có Bùa Xanh phải bắt đầu từ bùa đó, nên bên chọn quyết định đường gank đầu. Tướng khác bắt đầu từ phía đối diện đường dễ gank nhất.
+ */
 export function junglePath(data, draft, red, edges) {
   if (draft.lane !== 'jungle') return null;
   const rate = side => exposed(data, side, draft.enemies, draft.allies) + (edges.find(e => e.lane === side)?.edge ?? 0) * 0.3;
-  const gank = rate('dragon') >= rate('baron') ? 'dragon' : 'baron', from = gank === 'dragon' ? 'baron' : 'dragon', start = red ? red === from ? 'Đỏ' : 'Xanh' : null, why = because(data, gank, draft.enemies, draft.allies);
-  const say = l => `Bắt đầu từ ${start ? `Bùa ${start}` : 'bùa'} phía ${WHERE[from]}, ${CLEAR[rhythm(data, draft.me).clear]} ${LANE_VN[gank]}${l.length ? `: ${l.join(', ')}` : ''}.`;
-  return {gank, from, start, text: [why, why.slice(0, 1), []].map(say).find(s => wordCount(s) <= MAX)};
+  const best = rate('dragon') >= rate('baron') ? 'dragon' : 'baron', forced = Boolean(red) && red !== best && needsBlue(coreOf(data), draft.me), gank = forced ? red : best, from = across(gank), start = red ? red === from ? 'Đỏ' : 'Xanh' : null, why = because(data, gank, draft.enemies, draft.allies);
+  const say = l => `Bắt đầu từ ${start ? `Bùa ${start}` : 'bùa'} phía ${WHERE[from]}${forced ? ' vì chiêu tốn nhiều năng lượng' : ''}, ${CLEAR[rhythm(data, draft.me).clear]} ${LANE_VN[gank]}${l.length ? `: ${l.join(', ')}` : ''}.`;
+  return {gank, from, start, text: short([why, why.slice(0, 1), []].map(say))};
 }
 
 /** So với rừng địch ở cấp 3–4. Bị khắc chế thì không bao giờ tính là mạnh hơn, để không khuyên vừa tránh vừa tranh. */
@@ -35,12 +41,26 @@ function duelOf(data, draft, edges) {
   return data.counters.some(c => c.power > 1 && c.by === foe && c.vs === us.jungle) ? Math.min(m, 0) : m;
 }
 
+/** Phút mà bùa của địch bắt đầu hồi lại sau lần bị lấy đầu tiên. */
+const refill = data => { const [a, b] = [data.map.buff.first, data.map.buff.again].map(t => { const [m, s] = t.split(':').map(Number); return m * 60 + s; }); return Math.round((a + b) / 60); };
+/**
+ * Vào rừng địch phía nào và lấy bùa gì. Bản đồ đối xứng qua tâm nên Bùa Xanh của địch nằm cùng phía với Bùa Đỏ của đội ta.
+ * Địch cần Bùa Xanh thì lấy đúng bùa đó, trừ khi đường ở phía ấy đang yếu hơn.
+ */
+function invade(data, draft, path, edges, red) {
+  const foe = draft.enemies.jungle, mark = l => edges.find(e => e.lane === l)?.marks[1] ?? 0, minute = refill(data), go = side => `xâm nhập rừng địch phía ${WHERE[side]}`;
+  if (red && mark(red) >= 0 && needsBlue(coreOf(data), foe)) return `${foe} cần Bùa Xanh và yếu hơn bạn ở cấp 3–4: từ phút ${minute}, ${go(red)} để lấy bùa này.`;
+  const side = ['dragon', 'baron'].find(l => mark(l) > 0) ?? path.gank, lane = on(draft.allies, side), pushed = lane.length ? [` khi ${join(lane)} đã đẩy lính`, ` khi ${LANE_VN[side]} đã đẩy lính`] : [''];
+  if (!red) return short(pushed.map(x => `Bạn mạnh hơn ${foe} ở cấp 3–4: ${go(side)}${x}.`));
+  return short(pushed.map(x => `Từ phút ${minute}, ${go(side)} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: bạn mạnh hơn ${foe}.`));
+}
+
 /** Hai câu về rừng ở đầu trận. Người đi rừng: đi đâu, đối đầu hay tránh rừng địch. Người đi đường: rừng địch gank lúc nào. */
-export function jungleTalk(data, draft, path, edges) {
+export function jungleTalk(data, draft, path, edges, red) {
   const {me, allies, enemies} = draft, foe = enemies.jungle, mate = allies.jungle;
   if (path) {
-    const m = duelOf(data, draft, edges), side = ['dragon', 'baron'].find(l => edges.find(e => e.lane === l)?.marks[1] > 0) ?? path.gank, lane = on(allies, side);
-    return [path.text, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? `Bạn mạnh hơn ${foe} ở cấp 3–4: xâm nhập rừng địch phía ${WHERE[side]}${lane.length ? ` khi ${join(lane)} đã đẩy lính` : ''}.` : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
+    const m = duelOf(data, draft, edges);
+    return [path.text, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? invade(data, draft, path, edges, red) : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
   }
   const wait = foe && {gank: `${foe} thường gank từ cấp 3: cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`}[rhythm(data, foe).clear];
   const call = mate && (has(data, me, 'cc') ? `Bạn có khống chế: gọi ${mate} hỗ trợ khi lính ở giữa đường.` : `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.`);
@@ -96,18 +116,27 @@ function baronTalk(data, {me, allies, enemies}) {
     caught.length ? `Không tụ trong hang: R của ${join(caught.slice(0, 2))} khống chế được cả nhóm.` : null].filter(Boolean);
 }
 
-/** Đường mà rừng địch dễ nhắm nhất. Hai đường ngang nhau hoặc không ai khó thoát thì không đoán. */
-function targetOf(data, draft) {
+/**
+ * Đường mà rừng địch dễ nhắm trước: {lane, from}. Hai đường ngang nhau hoặc không ai khó thoát thì không đoán.
+ * `from` là phía rừng địch bắt đầu dọn, chỉ có khi địch phải lấy Bùa Xanh trước: dọn xong thì địch ở phía kia, gần đường phía đó nhất.
+ */
+function targetOf(data, draft, red) {
   const us = {...draft.allies, [draft.lane]: draft.me}, foe = draft.enemies.jungle;
   if (!foe) return null;
-  const [a, b] = ['baron', 'mid', 'dragon'].filter(l => on(us, l).length).map(l => ({l, v: exposed(data, l, us, draft.enemies)})).sort((x, y) => y.v - x.v);
-  return a && a.v - (b?.v ?? 0) >= 0.4 && on(us, a.l).some(n => has(data, n, 'immobile')) ? a.l : null;
+  const worth = l => exposed(data, l, us, draft.enemies), [a, b] = ['baron', 'mid', 'dragon'].filter(l => on(us, l).length).sort((x, y) => worth(y) - worth(x));
+  const weak = a && worth(a) - (b ? worth(b) : 0) >= 0.4 && on(us, a).some(n => has(data, n, 'immobile')) ? a : null;
+  const end = red && rhythm(data, foe).clear !== 'five' && needsBlue(coreOf(data), foe) ? across(red) : null;
+  // Đường khác dễ gank hơn hẳn thì địch vẫn đáng đi xa để tới đó.
+  if (end && on(us, end).length && !(weak && worth(weak) - worth(end) >= 1.2)) return {lane: end, from: red};
+  return weak && {lane: weak, from: null};
 }
-function targetTalk(data, draft, lane) {
-  if (!lane) return null;
-  const us = {...draft.allies, [draft.lane]: draft.me}, foe = draft.enemies.jungle, why = because(data, lane, us, draft.enemies, draft.me);
-  if (at(lane).includes(draft.lane)) return `Đường của bạn là nơi ${foe} dễ gank nhất: ${why.join(', ')}.`;
-  return draft.lane === 'jungle' ? `${foe} dễ nhắm ${LANE_VN[lane]} trước, vì ${why[0]}: chờ gần đó để phản gank.` : `${foe} dễ nhắm ${LANE_VN[lane]} trước, vì ${why[0]}: đẩy lính khi địch lộ diện ở đó.`;
+/** Người đi rừng chỉ được khuyên chờ phản gank khi lộ trình của mình cũng tới đường đó. */
+function targetTalk(data, draft, target, path) {
+  if (!target) return null;
+  const {lane, from} = target, us = {...draft.allies, [draft.lane]: draft.me}, foe = draft.enemies.jungle, why = because(data, lane, us, draft.enemies, draft.me), mine = at(lane).includes(draft.lane), meet = !path || lane === 'mid' || lane === path.gank;
+  if (from) return `${foe} cần Bùa Xanh nên nhiều khả năng dọn rừng từ phía ${WHERE[from]}: ${mine ? 'đường của bạn dễ bị gank đầu tiên' : draft.lane === 'jungle' ? meet ? `chờ gần ${LANE_VN[lane]} để phản gank` : `nhắc ${LANE_VN[lane]} giữ lính gần trụ` : `đẩy lính khi địch tới ${LANE_VN[lane]}`}.`;
+  if (mine) return `Đường của bạn là nơi ${foe} dễ gank nhất: ${why.join(', ')}.`;
+  return draft.lane === 'jungle' ? `${foe} dễ nhắm ${LANE_VN[lane]} trước, vì ${why[0]}: ${meet ? 'chờ gần đó để phản gank' : 'nhắc đường đó giữ lính gần trụ'}.` : `${foe} dễ nhắm ${LANE_VN[lane]} trước, vì ${why[0]}: đẩy lính khi địch lộ diện ở đó.`;
 }
 
 function wards(data, draft, {side, target, path}) {
@@ -124,12 +153,12 @@ function wards(data, draft, {side, target, path}) {
 }
 
 /** Toàn bộ phần bản đồ của một trận. */
-export function mapPlan(data, draft, {edges, path, roles, peak, poking}) {
-  const pick = firstPick(data, draft, edges, peak), side = pick?.side ?? null, target = targetOf(data, draft), {lane, me} = draft;
+export function mapPlan(data, draft, {edges, path, roles, peak, poking, red}) {
+  const pick = firstPick(data, draft, edges, peak), side = pick?.side ?? null, target = targetOf(data, draft, red), {lane, me} = draft;
   const elder = {early: 'Đội địch mạnh hơn khi trận đấu kéo dài: tận dụng Baron để kết thúc trước mốc này.', late: 'Đội ta mạnh hơn khi trận đấu kéo dài: giữ trụ tới mốc này, tránh giao tranh khi thiếu người.'}[peak];
   const said = {crab: [crab(data, draft, path, edges)], first: pick ? [pick.text, firstJob(data, draft, side, edges)] : [], baron: baronTalk(data, draft), elder: [elder]};
   return {
-    side, times: data.map.times.map(t => ({...t, lines: said[t.id].filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target), wards: wards(data, draft, {side, target, path}),
+    side, times: data.map.times.map(t => ({...t, lines: said[t.id].filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target, path), wards: wards(data, draft, {side, target: target?.lane ?? null, path}),
     steal: roles.engage ? `Chờ quái còn khoảng nửa máu rồi ${roles.engage === me ? '' : `để ${roles.engage} `}mở giao tranh.` : poking ? 'Cấu rỉa từ bên ngoài, không vào hang.' : `${lane === 'jungle' ? 'Tranh cướp bằng Trừng Phạt' : 'Bảo vệ tướng đi rừng để tranh cướp'}, rút lui nếu kém quân số.`,
   };
 }
