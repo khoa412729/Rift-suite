@@ -1,6 +1,6 @@
 // Hai tướng ở hai đội gặp nhau: ai có lợi, nhờ chiêu nào. Mỗi điều dưới đây là một câu hỏi về dữ kiện chiêu của cả hai bên,
 // trả lời bằng một con số kèm tên chiêu gây ra. Trọng số của từng điều được khớp với các cặp khắc chế đã đối chiếu (lab/fit.mjs).
-import {once, known, most} from './unit.js';
+import {once, known, most, moved, yard, from} from './unit.js';
 import {measure} from './measure.js';
 
 const has = (k, w) => k.f.has.has(w), of = (m, ...words) => m.kit.filter(k => words.some(w => has(k, w))), keys = l => l.map(k => k.key), sum = (l, f) => l.reduce((s, x) => s + f(x), 0), top = (l, f) => Math.max(0, ...l.map(f));
@@ -10,7 +10,7 @@ const comes = m => m.near ? Math.min(1, m.gap / 500) : 0;
 /** Khống chế dùng được ngay khi địch lao tới, không cần lao theo. */
 const stopping = m => m.locks.filter(l => HARD(l) && l.key !== 'P' && !l.dash);
 const taken = {p: m => 100 / (100 + m.armor), m: m => 100 / (100 + m.mr), t: () => 1}, TYPES = Object.keys(taken);
-const mix = (core) => once(core, 'usual mix', () => { const l = Object.keys(core.champions).map(n => measure(core, n)); return {deal: TYPES.map(k => sum(l, m => m.deal[k] / m.deal.all) / l.length), taken: TYPES.map(k => sum(l, m => taken[k](m)) / l.length)}; });
+const mix = now => { const core = yard(now); return once(core, 'usual mix', () => { const l = Object.keys(core.champions).map(n => measure(core, n)); return {deal: TYPES.map(k => sum(l, m => m.deal[k] / m.deal.all) / l.length), taken: TYPES.map(k => sum(l, m => taken[k](m)) / l.length)}; }); };
 
 /** `a` có gì trước `b`. Trả về [mức, chiêu của a, chiêu của b, kiểu] hoặc null. */
 const FACETS = {
@@ -53,11 +53,15 @@ const FACETS = {
 export const FACET_IDS = Object.keys(FACETS);
 
 /** Mức của từng điều khi `a` gặp `b`, chưa nhân trọng số. */
-export const facets = (core, a, b) => { const x = measure(core, a), y = measure(core, b); return FACET_IDS.map(id => FACETS[id](x, y, core)); };
+export const facets = (core, a, b) => compare(core, measure(core, a), measure(core, b));
+const compare = (core, x, y) => FACET_IDS.map(id => FACETS[id](x, y, core));
 /** Đơn vị: logit. Chép từ kết quả của lab/fit.mjs; đổi cách tính một điều ở trên thì phải khớp lại. */
-const WEIGHTS = {shrug: 1.17, evade: 0.32, ground: 1.75, deny: 1.91, stop: 1.80, wall: 1.87, steal: 1.03, silence: 1.05, outrange: 0.44, tank: 1.16, mshield: 1.38, suits: 4.61, repel: 0.67, grab: 0.10, dive: 0.13};
+const WEIGHTS = {shrug: 1.16, evade: 0.31, ground: 1.75, deny: 1.91, stop: 1.79, wall: 1.86, steal: 1.03, silence: 1.05, outrange: 0.39, tank: 1.16, mshield: 1.37, suits: 4.60, repel: 0.66, grab: 0.10, dive: 0.13};
 const SCALES = FACET_IDS.map(id => WEIGHTS[id]);
-const gains = (core, a, b) => once(core, `gains ${a} ${b}`, () => { const out = []; facets(core, a, b).forEach((x, i) => { const w = x ? x[0] * SCALES[i] : 0; if (w) out.push({id: FACET_IDS[i], w, by: x[1], vs: x[2], how: x[3] ?? null}); }); return out; });
+const weigh = rows => { const out = []; rows.forEach((x, i) => { const w = x ? x[0] * SCALES[i] : 0; if (w) out.push({id: FACET_IDS[i], w, by: x[1], vs: x[2], how: x[3] ?? null}); }); return out; };
+const gains = (now, a, b) => { const core = from(now, a, b); return once(core, `gains ${a} ${b}`, () => weigh(facets(core, a, b))); };
+/** `a` hiện nay gặp `n` của ngày thường: `mine` là phần lợi của `a`, còn lại là của `n`. */
+const often = (core, a, n, mine) => !moved(core, a) && !moved(core, n) ? gains(core, ...mine ? [a, n] : [n, a]) : once(core, `often ${a} ${n} ${mine}`, () => { const x = measure(core, a), y = measure(yard(core), n); return weigh(mine ? compare(core, x, y) : compare(core, y, x)); });
 
 /** `a` gặp `b`: những điều có lợi (`gain`) và bất lợi (`loss`) cho `a`, mỗi điều kèm chiêu gây ra. Loại sát thương không hợp thì mang số âm nên được tính cho bên kia. */
 export function meet(core, a, b) {
@@ -67,15 +71,15 @@ export function meet(core, a, b) {
 }
 const raw = (core, a, b) => sum(gains(core, a, b), g => g.w) - sum(gains(core, b, a), g => g.w);
 /** Tướng hay gặp trong các trận bình thường, kèm tỉ lệ được chọn. */
-const crowd = core => once(core, 'crowd', () => { const use = {}; for (const rows of Object.values(core.meta.lanes)) for (const [n, r] of Object.entries(rows)) if (known(core, n)) use[n] = (use[n] ?? 0) + r[1]; return Object.entries(use).sort((a, b) => b[1] - a[1]).slice(0, 60); });
-const level = (core, a) => once(core, `level ${a}`, () => { const l = crowd(core).filter(([n]) => n !== a); return sum(l, ([n, w]) => w * raw(core, a, n)) / sum(l, x => x[1]); });
+const crowd = now => once(yard(now), 'crowd', () => { const core = yard(now); const use = {}; for (const rows of Object.values(core.meta.lanes)) for (const [n, r] of Object.entries(rows)) if (known(core, n)) use[n] = (use[n] ?? 0) + r[1]; return Object.entries(use).sort((a, b) => b[1] - a[1]).slice(0, 60); });
+const level = (core, a) => once(from(core, a), `level ${a}`, () => { const l = crowd(core).filter(([n]) => n !== a); return sum(l, ([n, w]) => w * (sum(often(core, a, n, true), g => g.w) - sum(often(core, a, n, false), g => g.w))) / sum(l, x => x[1]); });
 /** `a` có lợi trước `b` hơn mức bình thường bao nhiêu. Tướng nào nhìn chung mạnh thì tỉ lệ thắng đã nói rồi, ở đây chỉ tính phần do riêng cặp này. */
 export const edge = (core, a, b) => known(core, a) && known(core, b) && a !== b ? raw(core, a, b) - level(core, a) + level(core, b) : 0;
 
 /** Mức thường thấy của từng điều khi `a` gặp địch bình thường, cộng chiêu hay dùng nhất cho điều đó. */
-const usual = (core, a) => once(core, `usual gains ${a}`, () => {
+const usual = (core, a) => once(from(core, a), `usual gains ${a}`, () => {
   const out = {true: {}, false: {}}, all = sum(crowd(core), x => x[1]);
-  for (const [n, use] of crowd(core)) for (const mine of n === a ? [] : [true, false]) for (const g of gains(core, ...mine ? [a, n] : [n, a])) {
+  for (const [n, use] of crowd(core)) for (const mine of n === a ? [] : [true, false]) for (const g of often(core, a, n, mine)) {
     const row = out[mine][g.id] ??= {w: 0, by: null, how: g.how, best: 0, sum: 0, use: 0};
     row.w += g.w * use / all;
     if (g.w > 0) { row.sum += g.w * use; row.use += use; }

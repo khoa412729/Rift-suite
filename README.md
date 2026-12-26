@@ -30,14 +30,14 @@ Cùng giao diện, mở trên claude.ai dưới dạng artifact riêng tư. Gõ 
 
 ## Khi game ra bản mới
 
-Mở phần cập nhật dữ liệu trong menu, mở bài patch notes của Riot (tiếng Anh hay tiếng Việt), chọn tất cả, chép rồi dán vào. App tự đọc tướng nào, món nào mạnh lên hay yếu đi, cho xem lại rồi mới tính vào gợi ý. Không cần đợi file app mới.
+Mở phần cập nhật dữ liệu trong menu, mở bài patch notes của Riot (tiếng Anh hay tiếng Việt), chọn tất cả, chép rồi dán vào. App đọc tướng nào, món nào mạnh lên hay yếu đi và những con số bị chỉnh, cho biết lời khuyên nào sẽ đổi, rồi chỉ tính vào gợi ý khi bạn bấm Áp dụng. Nên dán lần lượt từ bản cũ tới bản mới. Không cần đợi file app mới.
 
 ## Sửa mã và dữ liệu gốc
 
 | Muốn | Làm |
 |---|---|
 | Sửa lời khuyên, đồ, khắc chế | sửa file trong `app/data/` |
-| Đưa một bản patch notes vào dữ liệu gốc | `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` |
+| Đưa một bản patch notes vào Core và dữ liệu gốc | `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` |
 | Cập nhật tỉ lệ thắng gốc | `node app/tools/update-meta.mjs` |
 | Dựng lại ảnh tướng, đồ, ngọc, phép | `python3 app/tools/update-icons.py THU_MUC_TAM` |
 | Dựng lại file app | `node app/build.mjs` |

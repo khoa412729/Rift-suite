@@ -26,7 +26,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 ## Đang ở đâu
 
-**Yi Lab: Strat đạt 42/42 câu sau chặng 4.** Lúc đầu là 22/41, sau chặng 1 là 37/41, sau chặng 2 là 41/42. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
+**Yi Lab: Strat đạt 42/42 câu sau chặng 4, giữ nguyên sau chặng 5.** Lúc đầu là 22/41, sau chặng 1 là 37/41, sau chặng 2 là 41/42. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
 
 | Phần | Lúc đầu | Sau chặng 1 | Sau chặng 2 | Sau chặng 4 | Nhận xét |
 |---|---|---|---|---|---|
@@ -37,16 +37,16 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 | Giao tranh | 1/7 | 7/7 | 7/7 | 7/7 | Nêu chiêu phải chờ, mục tiêu và lý do; địch không có khống chế thì khuyên vào ngay |
 | Chọn tướng | 1/2 | 1/2 | 1/2 | 2/2 | Địch không có khống chế cứng thì Yi nằm trong gợi ý |
 
-**Độ thích ứng: giữ một tướng, đổi cả chín người còn lại, 300 trận, mỗi dòng một đường cố định.** Con số là tỉ lệ trận ra đúng phương án hay gặp nhất; càng thấp càng thích ứng. Từ chặng 3, phép đo đọc đúng chữ đang hiện ở bước Sẵn sàng. Số trong bảng đo lại sau chặng 4.
+**Độ thích ứng: giữ một tướng, đổi cả chín người còn lại, 300 trận, mỗi dòng một đường cố định.** Con số là tỉ lệ trận ra đúng phương án hay gặp nhất; càng thấp càng thích ứng. Từ chặng 3, phép đo đọc đúng chữ đang hiện ở bước Sẵn sàng. Số trong bảng đo lại sau chặng 5.
 
 | Tướng | Trang bị | Ngọc | Phép | Đầu trận | Giao tranh | Hướng thắng |
 |---|---|---|---|---|---|---|
 | Master Yi, rừng | 31% | 99% | 100% | 31% | 13% | 26% |
 | Master Yi, Baron | 36% | 99% | 84% | 27% | 13% | 23% |
-| Rammus, rừng | 61% | 100% | 100% | 13% | **60%** | 24% |
+| Rammus, rừng | 61% | 100% | 100% | 13% | 39% | 24% |
 | Darius, Baron | 58% | 97% | 100% | 15% | **86%** | 19% |
 | Ahri, giữa | 70% | 100% | 100% | 20% | 43% | 25% |
-| Jinx, Rồng | 76% | 82% | 89% | 21% | 39% | 23% |
+| Jinx, Rồng | 76% | 82% | 89% | 19% | 38% | 23% |
 | Leona, hỗ trợ | 47% | 85% | 69% | 10% | **76%** | 29% |
 
 Nguyên nhân của cột giao tranh: ngoài Yi, 143 tướng còn lại vẫn dùng câu viết tay, mỗi tướng một câu cho mọi trận. Phần còn lại của bước Sẵn sàng dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay; bước Cấm và Chọn thì không.
@@ -119,9 +119,23 @@ Lab tính diễn biến giao tranh của hai đội: ai mở, ai bảo vệ ai, 
 
 **Chỗ còn yếu:** bảng khắc chế và bảng phối hợp dùng để chấm phần lớn do chính dự án viết, cùng một người với bộ nhãn cũ. Chưa có tỉ lệ thắng đối đầu của đủ các cặp, nên điểm trên chỉ cho thấy Lab không kém bản cũ, chưa cho thấy Lab đúng tới đâu trong trận thật.
 
-### 5. Tự theo bản cập nhật (tiếp theo)
+### 5. Tự theo bản cập nhật (xong ngày 26/12/2026)
 Dán patch notes thì dữ kiện trong Core đổi, Lab tính lại, và app cho biết lời khuyên nào đổi theo.
 **Xong khi:** đưa một bản patch cũ vào thì chỉ những tướng và món bị chỉnh có lời khuyên thay đổi.
+**Kết quả:** chỉnh thử ba tướng và một món thì mọi kết luận về các tướng không liên quan giữ nguyên từng con số (`lab/tests/yard.test.mjs`). Ngay khi dán, bảng cập nhật nêu lời khuyên nào sắp đổi: thứ hạng tướng của bạn, nhóm gợi ý, lượt cấm, kèo khó.
+
+**Cách làm:** patch notes ghi "số cũ → số mới", nên app tìm đúng số cũ đó trong Core rồi thay, không cần biết tên chiêu. Hai chiêu cùng khớp như nhau thì bỏ qua: thiếu một thay đổi đỡ hại hơn đổi nhầm chiêu. Mức "trận bình thường" mà Lab đem ra so luôn tính từ Core trước khi chỉnh, nhờ vậy tướng không bị chỉnh không đổi theo.
+
+**Thử trên patch notes thật:** đưa Core về trước 7.3a rồi đọc lần lượt bảy bản 7.3a, b, d, f, g, h, i. App đổi được 140 trên 232 dòng, và Core dựng lại khớp với Core hiện tại, trừ bốn chỗ lệch do làm tròn và một dòng không phân biệt được (Tryndamere có hai chiêu cùng hồi 12 giây). Phần lớn dòng còn lại là thứ Core không ghi: tốc độ bay của chiêu, sát thương lên lính và quái, nộ, hồi máu mỗi giây. Những dòng đó vẫn được tính vào việc tướng mạnh lên hay yếu đi.
+
+Trọng số của Lab được khớp lại sau khi sửa Core, không kém chặng 4: 500 cặp khắc chế đạt 0,681 và 0,720; 111 cặp để riêng đạt 0,656 và 0,676.
+
+**Lộ ra và đã sửa:**
+- Tầm đánh của Tristana và Kayle trong Core còn là số trước bản 7.3h và 7.3i.
+- Gợi ý cấm không để ý bản cập nhật, dù một tướng vừa được tăng mạnh. Nay tướng đó được cộng thêm và lý do hiện ngay ở bước Cấm.
+- Mức độ khó của kèo vẫn giữ kết quả cũ sau khi áp dụng bản mới.
+
+**Chỗ còn yếu:** tỉ lệ thắng không tự đổi theo patch notes, nên mức cộng trừ cho tướng vừa bị chỉnh là ước lượng, và hết tác dụng khi dán bảng tỉ lệ thắng mới hơn. Nên dán các bản theo thứ tự ra; dán thiếu một bản ở giữa thì những số chỉ có ở bản đó không khớp và bị bỏ qua. Câu giao tranh viết sẵn của 143 tướng không đọc số nên không đổi theo bản cập nhật.
 
 ## Luật giữ hướng
 

@@ -1,12 +1,23 @@
 // Cập nhật dữ liệu ngay trong ứng dụng: dán patch notes hoặc bảng tỉ lệ thắng, thêm tướng và trang bị mới, bỏ trang bị đã bị xóa.
-import {html, Face, Glyph, Btn, Fold, Segmented, date, useApp, useMemo, useRef, useState, cx, LANE_NAME} from './kit.js';
+import {html, Face, Glyph, Btn, Fold, Segmented, date, useApp, useEffect, useMemo, useRef, useState, cx, LANE_NAME} from './kit.js';
 import {LANES, join} from '../src/base.js';
-import {readPaste, freshPatches} from '../src/patch.js';
+import {readPaste, freshPatches, applyUpdates, withPatch, hasFacts} from '../src/patch.js';
+import {adviceShift} from '../src/shift.js';
 import {search} from '../src/search.js';
 import {roster} from '../src/advise.js';
 
 const PAGE = {notes: 'https://wildrift.leagueoflegends.com/vi-vn/news/game-updates/', rates: 'https://mlol.qt.qq.com/go/lgame_battle_info/hero_rank_list_v2'}, DIR = [[1, 'Được tăng'], [0, 'Không đổi'], [-1, 'Bị giảm']];
 const Out = ({to, children}) => html`<a class="linkish" href=${to} target="_blank" rel="noopener noreferrer">${children}</a>`;
+
+const ABOUT = {pool: 'Tướng của bạn', list: 'Gợi ý khác', ban: 'Lượt cấm', duel: 'Đối đầu'};
+/** Áp dụng bản này thì lời khuyên nào đổi. Tính sau khi bảng đã hiện, để việc dán không bị khựng. */
+function Shift({patch}) {
+  const {data, base, updates, s} = useApp(), [rows, setRows] = useState(null);
+  useEffect(() => { setRows(null); const id = setTimeout(() => setRows(adviceShift(data, applyUpdates(base, withPatch(updates, patch)), s)), 30); return () => clearTimeout(id); }, [patch, data]);
+  return html`<div id="advice-shift" aria-live="polite"><h3 class="label">Lời khuyên thay đổi</h3>${!rows ? html`<p class="note">Đang so sánh trước và sau bản này.</p>`
+    : rows.length ? html`<dl class="shift">${rows.map((x, i) => html`<dt key=${`a${i}`}>${!i || x.lane || rows[i - 1].id !== x.id ? x.lane ? LANE_NAME[x.lane] : ABOUT[x.id] : ''}</dt><dd key=${`b${i}`}>${x.text}</dd>`)}</dl>`
+    : html`<p>${s.playerRole ? `Không có lời khuyên nào thay đổi ở vị trí ${LANE_NAME[s.playerRole]}.` : 'Nhóm tướng được gợi ý ở cả năm vị trí giữ nguyên.'}</p>`}</div>`;
+}
 
 /** Ứng dụng đọc được gì từ đoạn vừa dán; chỉnh lại được trước khi áp dụng. */
 function Found({x, onChange, onApply, onCancel}) {
@@ -17,7 +28,8 @@ function Found({x, onChange, onApply, onCancel}) {
   if (x.kind === 'rates') return html`<div class="found"><h4>Bảng tỉ lệ thắng ngày ${date(x.meta.date)}</h4><p>${LANES.map(l => `${LANE_NAME[l]} ${Object.keys(x.meta.lanes[l]).length} tướng`).join(', ')}.</p>${unknown(x.unknown)}${buttons}</div>`;
   const {patch} = x, turn = (kind, i, dir) => onChange({...x, patch: {...patch, [kind]: patch[kind].map((c, k) => k === i ? {...c, dir} : c)}});
   const rows = (kind, label) => patch[kind].length > 0 && html`<h3 class="label">${label}</h3><ul class="changes">${patch[kind].map((c, i) => html`<li key=${c.name}>${kind === 'items' ? html`<${Glyph} name=${c.name} size=${32} />` : html`<${Face} name=${c.name} size=${32} />`}<span>${kind === 'items' ? data.items[c.name].vn : c.name}${c.lanes && html`<small>chỉ khi đi rừng</small>`}</span><select value=${Math.sign(c.dir)} class=${c.dir > 0 ? 'ok' : c.dir < 0 ? 'bad' : ''} aria-label=${`${c.name} thay đổi`} onChange=${e => turn(kind, i, Number(e.target.value))}>${DIR.map(([d, t]) => html`<option key=${d} value=${d}>${t}</option>`)}</select></li>`)}</ul>`;
-  return html`<div class="found"><h4>Bản ${patch.v}${patch.date ? `, ngày ${date(patch.date)}` : ''}</h4><p>Kiểm tra lại các thay đổi và chỉnh nếu chưa đúng.</p>${x.old && html`<p class="note bad">Bản này cũ hơn bảng tỉ lệ thắng hiện tại nên chỉ được ghi nhận, không ảnh hưởng tới gợi ý.</p>`}${rows('champions', 'Tướng')}${rows('items', 'Trang bị')}${unknown(patch.unknown)}${buttons}</div>`;
+  return html`<div class="found"><h4>Bản ${patch.v}${patch.date ? `, ngày ${date(patch.date)}` : ''}</h4><p>Kiểm tra lại các thay đổi và chỉnh nếu chưa đúng.</p>${x.old && html`<p class="note bad">Bản này cũ hơn bảng tỉ lệ thắng hiện tại nên chỉ được ghi nhận, không ảnh hưởng tới gợi ý.</p>`}${rows('champions', 'Tướng')}${rows('items', 'Trang bị')}${patch.runes && html`<p>Ngọc bổ trợ: ${join(patch.runes.map(r => data.runes[r.name].vn))}.</p>`}${unknown(patch.unknown)}
+    ${patch.count?.read < patch.count?.all && html`<p class="note">Đọc được số liệu của ${patch.count.read} trên ${patch.count.all} thay đổi. Phần còn lại chỉ dùng để xét tướng mạnh lên hay yếu đi.</p>`}${!x.old && html`<${Shift} patch=${patch} />`}${buttons}</div>`;
 }
 const Choice = ({id, label, list}) => html`<label><span>${label}</span><select id=${id} name=${id}>${list.map(([v, t]) => html`<option key=${v} value=${v}>${t}</option>`)}</select></label>`;
 
@@ -27,12 +39,10 @@ export function UpdateBox() {
   const read = text => {
     if (!text.trim()) return setPaste(null);
     const x = readPaste(data, text, new Date().toLocaleDateString('en-CA'));
-    setPaste(x.kind === 'patch' ? {...x, old: !freshPatches({...data, patches: [x.patch]}).length} : x);
+    setPaste(x.kind === 'patch' ? {...x, old: !hasFacts(x.patch) && !freshPatches({...data, patches: [x.patch]}).length} : x);
   };
   const apply = () => {
-    const next = structuredClone(updates);
-    if (paste.kind === 'rates') next.meta = paste.meta; else { const {unknown, ...p} = paste.patch; next.patches = [...next.patches.filter(x => x.v !== p.v), p]; }
-    setUpdates(next); say(paste.kind === 'rates' ? 'Đã thay bảng tỉ lệ thắng.' : paste.old ? `Đã ghi nhận bản ${paste.patch.v}.` : `Đã áp dụng bản ${paste.patch.v} vào gợi ý.`); clear();
+    setUpdates(paste.kind === 'rates' ? {...updates, meta: paste.meta} : withPatch(updates, paste.patch)); say(paste.kind === 'rates' ? 'Đã thay bảng tỉ lệ thắng.' : paste.old ? `Đã ghi nhận bản ${paste.patch.v}.` : `Đã áp dụng bản ${paste.patch.v} vào gợi ý.`); clear();
   };
   const form = run => e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.currentTarget)); if (run(f)) e.currentTarget.reset(); };
   const addChampion = f => {

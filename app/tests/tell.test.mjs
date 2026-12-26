@@ -12,8 +12,9 @@ const said = (...a) => fightLines(data, yi(...a)).lines;
 
 test('Core đi cùng dữ liệu của app và theo bộ trang bị đang dùng', () => {
   assert.ok(data.core.champions[YI] && data.core.items['Kraken Slayer']);
-  assert.equal(coreOf(data), coreOf(data), 'tính một lần cho mỗi bộ dữ liệu');
-  assert.notEqual(coreOf(data), coreOf({...data}));
+  assert.equal(coreOf(data), coreOf({...data}), 'dữ kiện, trang bị và tỉ lệ thắng như cũ thì dùng lại kết quả đã tính');
+  assert.notEqual(coreOf(data), coreOf({...data, builds: {...data.builds}}), 'đổi bộ trang bị thì tính lại');
+  assert.notEqual(coreOf(data), coreOf({...data, core: {...data.core}}), 'đổi dữ kiện thì tính lại');
 });
 
 test('chỉ Master Yi dùng câu do Lab tính, tướng khác giữ câu viết sẵn', () => {

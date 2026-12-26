@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadData} from '../../app/build.mjs';
+import {read} from '../read.js';
+import {change, locate, revised} from '../revise.js';
+
+const core = loadData().core;
+/** Các dòng của một tướng hay món: [tên chiêu, dòng, dòng…]. */
+const blocks = (...l) => l.map(([title, ...lines]) => ({title, lines: lines.map(change)}));
+const found = (entry, ...l) => locate(entry, blocks(...l)).facts.map(f => `${f.key} ${f.was} > ${f.now}`);
+const KIT = {base: '600~2280 60~116 34~104 30~58 0.8~1.0 340 545 0.625', P: 'as30', Q: 'm50~155+30ap slow20~35x1 group r900 cd10~8.5', W: 'shield60~180+30ap ally cd12', E: 'p10~100+65ad*2 heal11~20ad dash cd12~9', R: 'm150~350+100ap stun1.5 group cd110~90'};
+
+test('đọc một dòng "trước → sau", tiếng Anh và tiếng Việt', () => {
+  assert.deepEqual(change('Cooldown: 10/9.5/9/8.5s → 8/7/6/5s'), {label: 'cooldown', from: [{L: '', v: [10, 8.5], unit: '', ranks: 4, pct: false}], to: [{L: '', v: [8, 5], unit: '', ranks: 4, pct: false}]});
+  assert.deepEqual(change('Hồi Chiêu: 10/9,5/9/8,5 giây → 8/7/6/5 giây').from[0].v, [10, 8.5]);
+  assert.deepEqual(change('Damage: 50 / 85 / 120 / 155 + 30% Ability Power → 60 / 105 / 150 / 195 + 50% Ability Power').to.map(x => [x.v, x.unit]), [[[60, 195], ''], [[50, 50], 'ap']]);
+  assert.deepEqual(change('Sát Thương: 50/155 + 25% Sức Mạnh Công Kích Cộng Thêm → 55/175 + 30% Sức Mạnh Công Kích Cộng Thêm').from[1].unit, 'bad');
+  assert.deepEqual(change('Healing: 27–160 (based on level) → 30–226 (based on level)').to[0], {L: 'L', v: [30, 226], unit: '', ranks: 2, pct: false});
+  assert.equal(change('Slow: 20% / 25% / 30% / 35% → 20% at all levels').to[0].v[1], 20);
+  assert.equal(change('Không có mũi tên'), null);
+  assert.equal(change('Passive: Old text → removed'), null, 'không có số thì không đổi được số');
+});
+
+test('tìm đúng chiêu và đúng con số trong Core, không cần biết tên chiêu', () => {
+  assert.deepEqual(found(KIT, ['Sóng Nước', 'Cooldown: 10/9.5/9/8.5s → 8/7/6/5s']), ['Q cd10~8.5 > cd8~5']);
+  assert.deepEqual(found(KIT, ['Glitter', 'Damage: 50/85/120/155 + 30% Ability Power → 60/105/150/195 + 50% Ability Power']), ['Q m50~155+30ap > m60~195+50ap']);
+  assert.deepEqual(found(KIT, ['Bùa', 'Shield Ability Power ratio: 30% Ability Power → 40% Ability Power']), ['W shield60~180+30ap > shield60~180+40ap']);
+  assert.deepEqual(found(KIT, ['Lướt', 'Attack Damage Ratio: 65% → 80%', 'Healing: 11%/14%/17%/20% Attack Damage → 9%/11%/13%/15% Attack Damage']), ['E p10~100+65ad*2 > p10~100+80ad*2', 'E heal11~20ad > heal9~15ad']);
+  assert.deepEqual(found(KIT, ['Lướt', 'Healing: 11%/14%/17%/20% → 9%/11%/13%/15%']), ['E heal11~20ad > heal9~15ad'], 'patch notes bỏ quên đơn vị');
+  assert.deepEqual(found(KIT, ['Băng', 'Slow: 20%/25%/30%/35% → 20% at all levels', 'Slow Duration: 1s → 1.2s']), ['Q slow20~35x1 > slow20x1', 'Q slow20x1 > slow20x1.2']);
+  assert.deepEqual(found(KIT, ['Bão', 'Stun Duration: 1.5s → 1.25s', 'Thời gian hồi chiêu: 110/100/90 giây → 100/90/80 giây']), ['R stun1.5 > stun1.25', 'R cd110~90 > cd100~80']);
+  assert.deepEqual(found(KIT, ['Nội tại', 'Attack Speed: 30% → 35%']), ['P as30 > as35']);
+});
+
+test('chỉ số cơ bản: cả phần tăng theo cấp', () => {
+  assert.deepEqual(found(KIT, ['Base Stats', 'Base Armor: 34 → 30', 'Armor per Level: 5 → 4', 'Movement Speed: 3.4 → 3.45', 'Base Attack Range: 5.45 → 5.75']),
+    ['armor 34~104 > 30~100', 'armor 30~100 > 30~86', 'ms 340 > 345', 'range 545 > 575']);
+  assert.deepEqual(found(KIT, ['Chỉ Số Cơ Bản', 'Máu Cơ Bản: 600 → 630', 'Sức Mạnh Công Kích mỗi Cấp: 4 → 5', 'Kháng Phép Cơ Bản: 30 → 34']), ['hp 600~2280 > 630~2310', 'ad 60~116 > 60~130', 'mr 30~58 > 34~62']);
+  assert.deepEqual(found(KIT, ['Base Stats', 'Health Regen per level: 9 → 12', 'Base Mana Regen: 12 → 10']), []);
+});
+
+test('không chắc thì bỏ qua: hai chiêu cùng khớp, số cũ không đúng, chỉ dành cho quái và lính', () => {
+  const two = {...KIT, Q: 'm50~155+30ap cd12', W: 'shield60~180+30ap cd12'};
+  assert.deepEqual(found(two, ['Bùa', 'Cooldown: 12s → 10s']), []);
+  assert.deepEqual(found(two, ['Bùa', 'Cooldown: 12s → 10s', 'Shield: 60/100/140/180 → 70/110/150/190']), ['W cd12 > cd10', 'W shield60~180+30ap > shield70~190+30ap'], 'dòng khác của cùng chiêu cho biết là chiêu nào');
+  assert.deepEqual(found(KIT, ['Bão', 'Cooldown: 80/70/60s → 70/60/50s']), []);
+  assert.deepEqual(found(KIT, ['Bão', 'Damage to Monsters: 50/85/120/155 → 60/105/150/195']), []);
+  assert.deepEqual(found(KIT, ['Bão', 'Cooldown Refund: 12s → 10s']), []);
+  assert.deepEqual(found(KIT, ['Bão', 'Slow: 60/85/110/130% → 60%']), [], 'không có làm chậm mang số đó');
+  assert.deepEqual(found(KIT, ['Lướt', 'Attack Damage Ratio: 30% → 45%']), [], 'số trùng nhưng là phần theo sức mạnh phép thuật');
+  const r = locate(KIT, blocks(['Bão', 'Cooldown: 120/110/100s → 110/100/90s', 'Tốc độ đường đạn: 12 → 16']));
+  assert.deepEqual([r.facts.length, r.missed], [0, 2], 'Core không giữ số cũ thì không đổi');
+});
+
+test('trang bị: giá, chỉ số và hiệu ứng', () => {
+  const axe = 'gold2800 ad40 as25 hp250 a:p8/6cur o:m100+10ap cd30';
+  assert.deepEqual(found(axe, ['Base Stats', 'Price: 2800 → 2900', 'Health: 250 → 300', 'Attack Damage: 40 → 45'], ['Lửa', 'Damage: 100 + 10% Ability Power → 110 + 15% Ability Power'], ['Gươm', 'Melee Damage: 8% → 9%']),
+    [' gold2800 > gold2900', ' hp250 > hp300', ' ad40 > ad45', ' o:m100+10ap > o:m110+15ap', ' a:p8/6cur > a:p9/6cur']);
+});
+
+test('đổi Core: chỉ đúng tướng, món bị chỉnh; dùng hai lần không đổi thêm; bản gốc giữ nguyên', () => {
+  const list = {champions: [{name: 'Fizz', facts: [{key: 'W', was: 'cd8~5', now: 'cd7~4'}, {key: 'armor', was: '34~104', now: '30~100'}]}], items: [{name: 'Stormsurge', facts: [{key: '', was: 'gold2900', now: 'gold2800'}]}]};
+  const next = revised(core, list), diff = kind => Object.keys(core[kind]).filter(n => JSON.stringify(core[kind][n]) !== JSON.stringify(next[kind][n]));
+  assert.deepEqual(diff('champions'), ['Fizz']);
+  assert.deepEqual(diff('items'), ['Stormsurge']);
+  assert.match(next.champions.Fizz.W, /cd7~4$/);
+  assert.match(next.champions.Fizz.base, / 30~100 /);
+  assert.deepEqual(revised(next, list), next);
+  assert.equal(next.yard, core);
+  assert.match(core.champions.Fizz.W, /cd8~5$/);
+  assert.deepEqual(revised(core, {champions: [{name: 'Không có', facts: [{key: 'Q', was: 'cd1', now: 'cd2'}]}, {name: 'Fizz', facts: [{key: 'Q', was: 'cd99', now: 'cd2'}]}], items: []}), {...core, yard: core});
+});
+
+test('viết lại ký hiệu nào của Core cũng không làm mất gì', () => {
+  const all = [...Object.values(core.champions).flatMap(c => ['P', 'Q', 'W', 'E', 'R'].map(k => c[k])), ...Object.values(core.items)];
+  for (const text of all) {
+    // Tăng rồi trả lại từng mục: phải ra đúng dòng ban đầu.
+    for (const cd of text.match(/(?<= |^)cd[\d.~]+/g) ?? []) {
+      const [a, b] = cd.slice(2).split('~'), line = (x, y) => y ? `${x}/${y}` : x, there = locate(text, [{title: '', lines: [change(`Cooldown: ${line(a, b)}s → ${line(Number(a) + 1, b && Number(b) + 1)}s`)]}]).facts;
+      assert.equal(there.length, 1, text);
+      const [{was, now}] = there;
+      assert.equal(was, cd);
+      assert.ok(!read(text.replace(was, now)).unknown.length, now);
+    }
+  }
+});

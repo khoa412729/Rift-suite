@@ -12,6 +12,8 @@ export function once(core, id, make) {
   if (!seen.has(id)) seen.set(id, make());
   return seen.get(id);
 }
+/** Core trước khi áp dụng bản cập nhật. Mức thường của mọi phép so sánh lấy từ đây, để một tướng bị chỉnh không làm đổi kết luận về các tướng khác. */
+export const yard = core => core.yard ?? core;
 export const known = (core, name) => Boolean(name && core.champions[name]);
 export const kitOf = (core, name) => once(core, `kit ${name}`, () => ['P', ...KEYS].map(key => ({key, f: read(core.champions[name][key])})));
 /** Con số lớn nhất của một hiệu ứng, bỏ qua phần tính theo chỉ số. */
@@ -19,6 +21,14 @@ export const most = (f, word) => Math.max(0, ...(f.effects[word] ?? []).flatMap(
 const partOf = (core, name) => once(core, `part ${name}`, () => read(core.items[name] ?? core.runes?.[name] ?? core.spells?.[name] ?? ''));
 /** Bộ trang bị thường dùng ở đường đó. */
 export const usualOf = (core, name, lane) => core.builds[name]?.[lane] ?? Object.values(core.builds[name] ?? {})[0] ?? null;
+
+/** Tướng này, kể cả bộ trang bị và ngọc thường dùng, có bị bản cập nhật chỉnh không. */
+export const moved = (core, name, lane) => Boolean(core.yard) && once(core, `moved ${name} ${lane}`, () => {
+  const was = core.yard, b = usualOf(core, name, lane);
+  return core.champions[name] !== was.champions[name] || Boolean(b && [...b.runes, b.boots, ...b.items].some(p => core.items[p] !== was.items[p] || core.runes[p] !== was.runes[p]));
+});
+/** Tính về những tướng này thì lấy Core nào: không ai bị chỉnh thì lấy Core cũ, vì kết quả y như trước và phần lớn đã tính sẵn. */
+export const from = (core, ...names) => names.some(n => moved(core, n)) ? core : yard(core);
 
 /** Tướng cấp 11 với những trang bị, ngọc, phép cho trước. `drop` bỏ một nhóm hiệu ứng của món cuối, dùng để hỏi món đó có ích nhờ đâu. */
 export function unit(core, name, parts, drop = null) {

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import {data, randomMatch} from './load.mjs';
 import {launch, openPage, PHONES, SIDEWAYS} from './browser.mjs';
 import {ORDER, mineOf, reduce, slotOf} from '../src/state.js';
+import {rankPicks, view} from '../src/advise.js';
 
 const url = new URL('../dist/rift-suite.html', import.meta.url).href;
 let browser;
@@ -391,6 +392,28 @@ test('dán bản cập nhật của Riot: đọc ra, sửa được, áp dụng 
   assert.doesNotMatch(await a.text('.update'), /9\.1/);
   await a.page.fill('#paste', 'hôm nay trời đẹp');
   assert.match(await a.text('.found'), /Không đọc được/);
+  await a.done();
+});
+
+test('dán bản cập nhật có số liệu: cho biết lời khuyên nào đổi trước khi áp dụng, áp dụng xong thì gợi ý đổi đúng như đã báo', async () => {
+  const s = {...reduce(match(0, 'setup', {upTo: 0}), {type: 'SETUP', change: {playerRole: 'baron', intendedPrimary: null}}), championPool: []}, rank = rankPicks(data, s, view(data, s)).all, nasus = rank.find(x => x.name === 'Nasus');
+  // Ba tướng đứng ngay trên Nasus: được tăng mạnh thì Nasus phải vượt qua ít nhất một tướng.
+  const pool = [...rank.filter(x => x.score > nasus.score).slice(-3).map(x => x.name), 'Nasus'];
+  const a = await open(390, 844, {state: {...s, championPool: pool}}), [cd] = data.core.champions.Nasus.Q.match(/cd[\d.~]+/), [from, to] = cd.slice(2).split('~');
+  await a.page.click('#patch');
+  const text = `Wild Rift Patch Notes 9.2\nCHAMPIONS\nNASUS\nNasus gets a lot stronger.\nSiphoning Strike\nCooldown: ${from}/${to}s → ${from / 2}/${to / 2}s\nBase Stats\nBase Health: ${data.core.champions.Nasus.base.split('~')[0]} → 900\nFury Gained: 5 → 9`;
+  await a.page.fill('#paste', text);
+  await a.page.waitForSelector('#advice-shift dd');
+  assert.match(await a.text('#advice-shift'), /Nasus lên thứ [123], trước đó thứ 4\./);
+  assert.match(await a.text('.found'), /Đọc được số liệu của 2 trên 3 thay đổi/);
+  await a.fits('lời khuyên thay đổi');
+  await a.page.selectOption('.changes li:has-text("Nasus") select', '-1');
+  await a.page.waitForFunction(() => !/Nasus lên/.test(document.querySelector('#advice-shift').textContent) && !/Đang so sánh/.test(document.querySelector('#advice-shift').textContent));
+  await a.page.selectOption('.changes li:has-text("Nasus") select', '1');
+  await a.page.click('#paste-apply');
+  await a.page.reload();
+  const saved = JSON.parse(await a.page.evaluate(() => Object.entries(localStorage).find(([, v]) => v.includes('"9.2"'))[1]));
+  assert.deepEqual(saved.patches[0].champions[0].facts.map(f => f.key), ['Q', 'hp']);
   await a.done();
 });
 

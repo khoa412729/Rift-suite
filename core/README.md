@@ -32,6 +32,8 @@ Lịch bản đồ, tỉ lệ thắng và khắc chế đã đối chiếu vẫn
 
 `lab/read.js` là chỗ duy nhất đọc ký hiệu này.
 
+Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay những số cũ tìm thấy trong Core bằng số mới và cho biết còn bao nhiêu dòng phải tự đọc.
+
 ## Nguồn
 
 - Số liệu theo bậc chiêu, trang bị và ngọc: [wrpocket.app](https://wrpocket.app/), giấy phép CC BY-NC 4.0. Dữ kiện được ghi lại bằng ký hiệu riêng, không chép câu chữ.

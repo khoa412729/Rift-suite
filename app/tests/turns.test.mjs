@@ -129,7 +129,7 @@ test('đoán lượt địch: câu lý do nói từ phía mình, không gọi đ
 });
 
 test('tính sẵn lúc rảnh: chia thành việc nhỏ, làm xong thì lượt chọn đầu tiên nhanh hơn hẳn và lời khuyên không đổi', () => {
-  const time = f => { const t = performance.now(), out = f(); return [performance.now() - t, out]; }, fresh = () => ({...data}), d = randomDraft(5, {me: false, full: true});
+  const time = f => { const t = performance.now(), out = f(); return [performance.now() - t, out]; }, fresh = () => ({...data, core: {...data.core}}), d = randomDraft(5, {me: false, full: true});
   const ratios = [1, 2, 3].map(() => {
     const cold = fresh(), warm = fresh(), jobs = chores(warm);
     assert.ok(jobs.length >= 100, `${jobs.length} việc`);

@@ -6,10 +6,15 @@ import {gearPlan, gearShift} from '../../lab/gear.js';
 
 /** Những tướng đã dùng cách chơi do Lab tính. Tướng khác giữ câu viết sẵn. */
 const READY = ['Master Yi'];
-const cores = new WeakMap();
-/** Dữ kiện cho Lab, một bản cho mỗi bộ dữ liệu, để Lab chỉ phải tính mỗi tướng một lần. */
+const cores = new WeakMap(), plain = new WeakMap();
+const full = (core, {builds, meta}) => {
+  const seen = plain.get(core) ?? [], old = seen.find(x => x.builds === builds && x.meta === meta), x = old ?? {...core, builds, meta};
+  if (!old) plain.set(core, [...seen, x]);
+  return x;
+};
+/** Dữ kiện cho Lab, một bản cho mỗi bộ dữ liệu, để Lab chỉ phải tính mỗi tướng một lần. Core gốc dùng chung cho trước và sau khi áp dụng bản cập nhật. */
 export function coreOf(data) {
-  if (!cores.has(data)) cores.set(data, {...data.core, builds: data.builds, meta: data.meta});
+  if (!cores.has(data)) cores.set(data, data.core.yard ? {...data.core, builds: data.builds, meta: data.meta, yard: full(data.core.yard, data)} : full(data.core, data));
   return cores.get(data);
 }
 const ready = (data, me) => Boolean(data.core) && READY.includes(me);

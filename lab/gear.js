@@ -1,6 +1,6 @@
 // Lên đồ: trong trận này mỗi trang bị đáng giá hơn hay kém bình thường bao nhiêu, và do tướng địch nào.
 // Không hỏi "món nào mạnh nhất" vì phép tính chưa đủ tin cho câu đó. Bộ thường dùng là mốc, Lab chỉ tính phần chênh so với trận bình thường.
-import {once, known, kitOf, most, mid, unit, worth, usualOf} from './unit.js';
+import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 import {trouble, isFrontline} from './fight.js';
 
 const mean = l => l.reduce((a, b) => a + b, 0) / l.length;
@@ -63,18 +63,18 @@ const OWN = 0.7, HELP = 0.6;
 /** Một tướng địch ở một đường, tính sẵn những gì không phụ thuộc vào trang bị của mình. */
 const foeOf = (core, me, name, lane) => once(core, `foe ${me} ${name} ${lane}`, () => {
   const b = usualOf(core, name, lane), u = unit(core, name, b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : []);
-  return {name, id: `${name} ${lane}`, u, ...mending(core, u), bulk: u.hp * (1 + (u.armor + u.mr) / 200), locks: trouble(core, me, name).filter(x => x.group === 'lock')};
+  return {core, name, id: `${name} ${lane}${moved(core, name, lane) ? ' mới' : ''}`, u, ...mending(core, u), bulk: u.hp * (1 + (u.armor + u.mr) / 200), locks: trouble(core, me, name).filter(x => x.group === 'lock')};
 });
-/** Một đội địch: ai hồi máu cho ai, và những chiêu khống chế, nặng nhất đứng trước. */
-const teamOf = (core, me, enemies) => once(core, `team ${me} ${LANES.map(l => enemies[l]).join()}`, () => {
-  const foes = LANES.filter(l => known(core, enemies[l])).map(l => foeOf(core, me, enemies[l], l)), help = k => foes.reduce((s, f) => s + f[k], 0) * HELP, mend = help('mend'), aid = help('aid');
+/** Một đội địch: ai hồi máu cho ai, và những chiêu khống chế, nặng nhất đứng trước. `seen`: địch của trận này; đường khác là tướng của ngày thường. */
+const teamOf = (core, me, enemies, seen = {}) => once(core, `team ${me} ${LANES.map(l => `${enemies[l]}${seen[l] ? '' : '~'}`).join()}`, () => {
+  const foes = LANES.filter(l => known(core, enemies[l])).map(l => foeOf(seen[l] && moved(core, enemies[l], l) ? core : yard(core), me, enemies[l], l)), help = k => foes.reduce((s, f) => s + f[k], 0) * HELP, mend = help('mend'), aid = help('aid');
   // Địch càng bền thì giao tranh càng dài: khả năng sống lâu vẫn có ích.
   return {foes, healed: foes.map(f => f.heal * OWN + mend), shielded: foes.map(f => f.shield * OWN + aid), locks: foes.flatMap(f => f.locks).sort((a, b) => b.w - a.w), length: 14 * Math.sqrt(mean(foes.map(f => f.bulk)) / 4500)};
 });
 
 /** Mình làm được bao nhiêu việc trước khi gục: tốc độ hạ địch nhân với thời gian còn đánh được. Tính theo thang log để phần chênh của các món cộng được với nhau. */
 function score(core, u, {foes, healed, shielded, locks, length}, front) {
-  const met = foes.map(f => { if (!u.met.has(f.id)) u.met.set(f.id, [strike(core, f.u, u), strike(core, u, f.u)]); return u.met.get(f.id); }), inc = met.map(x => x[0]), total = inc.reduce((s, o) => s + o.p + o.m + o.t, 0) || 1, magic = inc.reduce((s, o) => s + o.m, 0) / total, has = w => u.fx.some((f, i) => f.has.has(w) && u.kept(w, i));
+  const met = foes.map(f => { if (!u.met.has(f.id)) u.met.set(f.id, [strike(f.core, f.u, u), strike(core, u, f.u)]); return u.met.get(f.id); }), inc = met.map(x => x[0]), total = inc.reduce((s, o) => s + o.p + o.m + o.t, 0) || 1, magic = inc.reduce((s, o) => s + o.m, 0) / total, has = w => u.fx.some((f, i) => f.has.has(w) && u.kept(w, i));
   const extra = (w, when) => u.fx.reduce((s, f, i) => s + (u.kept(w, i) ? (f.effects[w] ?? []).filter(e => (e.when[0] ?? null) === when).reduce((a, e) => a + worth(u, e.terms, u), 0) : 0), 0);
   const stay = u.fx.reduce((s, f, i) => s * (1 - (u.kept('ten', i) ? (f.effects.ten ?? []).filter(e => !e.when.length).reduce((a, e) => a + u.num(e.terms[0]), 0) : 0) / 100), 1);
   // Địch chỉ dồn vào mình một phần chiêu, nhưng đã trúng một khống chế thì các chiêu sau dễ trúng hơn (`chain`).
@@ -106,7 +106,7 @@ const isBoots = (core, n) => core.items[n]?.includes('ms45') ?? false;
 /** Phép tính cho một người chơi trong một trận. Đường nào chưa biết địch là ai thì coi như gặp tướng hay gặp ở đường đó. */
 function scale(core, {me, lane, enemies}) {
   const front = isFrontline(core, me, lane), usual = usualTeams(core, me), seen = Object.fromEntries(Object.entries(enemies).filter(([, n]) => known(core, n))), memo = new Map();
-  const teams = (left, step = 1) => LANES.every(l => left[l]) ? [teamOf(core, me, left)] : usual.filter((t, i) => i % step === 0).map(t => teamOf(core, me, Object.fromEntries(LANES.map(l => [l, left[l] ?? t[l]])))), now = teams(seen), refs = usual.map(t => teamOf(core, me, t));
+  const teams = (left, step = 1) => LANES.every(l => left[l]) ? [teamOf(core, me, left, left)] : usual.filter((t, i) => i % step === 0).map(t => teamOf(core, me, Object.fromEntries(LANES.map(l => [l, left[l] ?? t[l]])), left)), now = teams(seen), refs = usual.map(t => teamOf(core, me, t));
   const units = new Map(), id = (parts, drop) => `${parts.join()}|${drop ?? ''}`;
   // Mỗi cặp tướng chỉ đánh thử một lần với một bộ trang bị, rồi dùng lại cho mọi đội có tướng đó.
   const over = (list, parts, drop) => { const k = id(parts, drop); if (!units.has(k)) units.set(k, {...unit(core, me, parts, drop), met: new Map()}); return list.map(t => score(core, units.get(k), t, front)); };

@@ -81,5 +81,5 @@ test('nói địch thiếu gì thì phải thiếu thật: tính cả cặp đã
   assert.equal(lack('Lux', ['Fiora', 'Master Yi', 'Ziggs', 'Ezreal', 'Nami'], 'silence').none, true);
   assert.equal(lack('Lux', ['Fiora', 'Master Yi', 'Ziggs', 'Ezreal', 'Soraka'], 'silence', ['Soraka|Lux'])?.none ?? false, false, 'cặp đã ghi tay vẫn là địch trong trận');
   assert.equal(lack('Alistar', ['Poppy', 'Maokai', 'Brand', 'Nilah', 'Morgana'], 'repel', ['Poppy|Alistar', 'Morgana|Alistar']), undefined, 'ba tướng khống chế thì không phải là ít');
-  assert.equal(lack('Tristana', ['Sett', 'Kayn', 'Viktor', 'Vayne', 'Karma'], 'outrange'), undefined);
+  assert.equal(lack('Viktor', ['Sett', 'Kayn', 'Tristana', 'Vayne', 'Karma'], 'outrange'), undefined);
 });
