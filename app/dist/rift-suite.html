@@ -2547,7 +2547,8 @@ const swapIn = (l, i, v) => l.map((x, k) => k === i ? v : x);
 function reduce(s, a) {
 switch (a.type) {
 case 'SETUP': {
-const before = slotOf(s), next = {...s, ...a.change};
+const next = {...s, ...a.change}, flip = s.draftSide && next.draftSide && s.draftSide !== next.draftSide, across = id => id && flip ? (id[0] === 'B' ? 'R' : 'B') + id[1] : id, before = across(slotOf(s));
+if (flip) next.draft = Object.fromEntries(ORDER.map(id => [id, s.draft[across(id)]]));
 if (before && before !== slotOf(next)) next.draft = {...next.draft, [before]: {...next.draft[before], role: null}};
 return settle(next);
 }

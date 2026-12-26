@@ -166,3 +166,13 @@ test('phía của Bùa Đỏ suy từ lượt chọn: chọn trước là phía 
   const s = full(setup()), {state, issues} = readState(JSON.parse(JSON.stringify({...s, overrides: {...s.overrides, red: 'baron'}})), data);
   assert.deepEqual([redSide(state), 'red' in state.overrides, issues], ['dragon', false, []]);
 });
+
+test('sửa bên chọn khi đã ghi tướng: đội ta vẫn là đội ta, bạn giữ tướng và vị trí của mình', () => {
+  const s = full(setup()), of = (x, side) => ORDER.filter(id => sideOf(x, id) === side).map(id => x.draft[id].champion).sort();
+  const t = reduce(s, {type: 'SETUP', change: {draftSide: 'second'}});
+  assert.deepEqual([of(t, 'ally'), of(t, 'enemy')], [of(s, 'ally'), of(s, 'enemy')]);
+  assert.deepEqual([slotOf(t), mineOf(t), t.draft.R3.role], ['R3', mineOf(s), 'support']);
+  assert.deepEqual(reduce(t, {type: 'SETUP', change: {draftSide: 'first'}}).draft, s.draft);
+  const both = reduce(s, {type: 'SETUP', change: {draftSide: 'second', pickOrder: 1}});
+  assert.deepEqual([slotOf(both), of(both, 'ally')], ['R1', of(s, 'ally')]);
+});

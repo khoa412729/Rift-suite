@@ -141,6 +141,8 @@ test('dấu của trận đổi khi đội hình đổi, không đổi khi chỉ
   assert.equal(matchKey(rammus), matchKey({...rammus, enemies: Object.fromEntries(Object.entries(rammus.enemies).reverse())}));
   assert.notEqual(matchKey(rammus), matchKey({...rammus, enemies: {...rammus.enemies, mid: 'Lux'}}));
   assert.notEqual(matchKey(rammus), matchKey({...rammus, me: null}));
+  assert.notEqual(matchKey(rammus, 'dragon'), matchKey(rammus, 'baron'), 'đi rừng: bản đồ đổi hướng thì phân tích cũ không còn đúng');
+  assert.equal(matchKey({...rammus, lane: 'baron'}, 'dragon'), matchKey({...rammus, lane: 'baron'}, 'baron'), 'vị trí khác không phụ thuộc phía Bùa Đỏ');
 });
 
 test('câu hỏi có sẵn nói tới đúng người trong trận và bỏ câu đã hỏi', () => {

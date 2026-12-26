@@ -124,8 +124,22 @@ test('đội hình đổi thì không dùng phân tích cũ', async () => {
   assert.equal(await a.text('#stage-confirm'), 'Phân tích bằng AI');
   await a.stage('ready');
   assert.doesNotMatch(await a.text('#deep-read'), /Giữ Jinx sống sót/);
-  assert.match(await a.text('#deep-read'), /Đội hình đã thay đổi/);
+  assert.match(await a.text('#deep-read'), /Đội hình hoặc bên chọn đã thay đổi/);
   assert.equal((await a.calls('analysis')).length, 1, 'không tự phân tích lại');
+  await a.done();
+});
+
+test('sửa bên chọn sau khi đọc ảnh: hai đội không đổi chỗ, phân tích cũ không còn dùng vì bản đồ đổi hướng', async () => {
+  const a = await open();
+  await a.analyse();
+  await a.page.waitForSelector('#analyse');
+  await a.stage('pick');
+  const ours = await a.side('B'), theirs = await a.side('R');
+  await a.stage('setup'); await a.page.click('[data-side="second"]');
+  await a.stage('pick');
+  assert.deepEqual([await a.side('R'), await a.side('B')], [ours, theirs]);
+  await a.stage('ready');
+  assert.match(await a.text('#deep-read'), /Đội hình hoặc bên chọn đã thay đổi/);
   await a.done();
 });
 

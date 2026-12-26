@@ -76,7 +76,9 @@ const swapIn = (l, i, v) => l.map((x, k) => k === i ? v : x);
 export function reduce(s, a) {
   switch (a.type) {
     case 'SETUP': {
-      const before = slotOf(s), next = {...s, ...a.change};
+      const next = {...s, ...a.change}, flip = s.draftSide && next.draftSide && s.draftSide !== next.draftSide, across = id => id && flip ? (id[0] === 'B' ? 'R' : 'B') + id[1] : id, before = across(slotOf(s));
+      // Sửa bên chọn thì tướng đã ghi cho đội ta vẫn là của đội ta.
+      if (flip) next.draft = Object.fromEntries(ORDER.map(id => [id, s.draft[across(id)]]));
       // Đổi ghế thì ghế cũ không còn mang vị trí của người chơi.
       if (before && before !== slotOf(next)) next.draft = {...next.draft, [before]: {...next.draft[before], role: null}};
       return settle(next);
