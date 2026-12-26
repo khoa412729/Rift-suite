@@ -9,17 +9,27 @@ concurrency:
   group: app-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # Every champion's build is computed, so the app tests take minutes: they run in two halves side by side.
   advice:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [lab, app 1/2, app 2/2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - run: node --test core/tests/*.test.mjs lab/tests/*.test.mjs yi-lab/tests/*.test.mjs
-      - run: node --test app/tests/*.test.mjs
-      - run: node app/build.mjs --check
-      - run: node app/build.mjs --ai
+      - if: matrix.part == 'lab'
+        run: |
+          node app/build.mjs --check
+          node app/build.mjs --ai
+          node --test core/tests/*.test.mjs lab/tests/*.test.mjs yi-lab/tests/*.test.mjs
+      - if: matrix.part == 'app 1/2'
+        run: node --test --test-shard=1/2 app/tests/*.test.mjs
+      - if: matrix.part == 'app 2/2'
+        run: node --test --test-shard=2/2 app/tests/*.test.mjs
   screen:
     runs-on: ubuntu-latest
     timeout-minutes: 8
