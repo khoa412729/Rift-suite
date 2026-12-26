@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 
 const require = createRequire(import.meta.url);
 const {chromium} = (() => { try { return require('playwright'); } catch { return require('playwright-core'); } })();
-export const launch = () => chromium.launch(process.env.BROWSER_CHANNEL ? {channel: process.env.BROWSER_CHANNEL} : {});
+const CHANNEL = process.env.BROWSER_CHANNEL ? {channel: process.env.BROWSER_CHANNEL} : {};
+export const launch = () => chromium.launch(CHANNEL);
 
 // Phần còn nhìn thấy trên điện thoại thật, đã trừ thanh địa chỉ và thanh điều hướng của trình duyệt.
 export const PHONES = [[393, 727], [390, 664], [360, 616]], SIDEWAYS = [[802, 293], [750, 342]];
@@ -25,17 +26,24 @@ const measure = () => {
 };
 export const FITS = {over: 0, cut: [], small: [], noname: 0, spill: []};
 
-export async function openPage(browser, url, {width = 390, height = 844, state = null, store = {}, init = null, arg, motion = false} = {}) {
-  const context = await browser.newContext({viewport: {width, height}, hasTouch: width < 900, permissions: [], reducedMotion: motion ? 'no-preference' : 'reduce'});
+/** `keep`: bài tự ghi đè bộ nhớ rồi tải lại trang nhiều lần thì chạy trong một hồ sơ riêng. Nhiều hồ sơ tạm mở cùng lúc trong một trình duyệt thì
+ *  tệp HTML tải lại đôi khi gặp bộ nhớ trống (khoảng một phần năm số lần), khi đó bài sẽ thử nhầm trận trước. */
+export async function openPage(browser, url, {width = 390, height = 844, state = null, store = {}, init = null, arg, motion = false, keep = false} = {}) {
+  const look = {viewport: {width, height}, hasTouch: width < 900, permissions: [], reducedMotion: motion ? 'no-preference' : 'reduce'}, context = keep ? await chromium.launchPersistentContext('', {...CHANNEL, ...look}) : await browser.newContext(look);
+  // Bài hỏng giữa chừng thì hồ sơ riêng vẫn phải đóng cùng trình duyệt chung, nếu không tiến trình không kết thúc.
+  if (keep) browser.once('disconnected', () => context.close().catch(() => {}));
   const saved = {...store, ...state ? {'rift-suite-tran': JSON.stringify({at: Date.now(), ...state})} : {}};
-  await context.addInitScript(v => { try { if (sessionStorage.seen) return; sessionStorage.seen = 1; for (const [k, x] of Object.entries(v)) localStorage.setItem(k, x); } catch { /* trình duyệt chặn lưu */ } }, saved);
   if (init) await context.addInitScript(init, arg);
   const page = await context.newPage(), bad = [];
   page.setDefaultTimeout(5000);
   page.on('pageerror', e => bad.push(e.message));
   page.on('console', m => m.type() === 'error' && bad.push(m.text()));
   page.on('request', r => { if (!/^(file|data|blob):/.test(r.url())) bad.push(`gọi mạng ${r.url()}`); });
+  // Gieo dữ liệu đúng một lần rồi gỡ script, để lần tải lại chỉ thấy những gì app đã lưu.
+  const cdp = await context.newCDPSession(page); await cdp.send('Page.enable');
+  const {identifier} = await cdp.send('Page.addScriptToEvaluateOnNewDocument', {source: `try { for (const [k, x] of Object.entries(${JSON.stringify(saved)})) localStorage.setItem(k, x); } catch { /* trình duyệt chặn lưu */ }`});
   await page.goto(url);
+  await cdp.send('Page.removeScriptToEvaluateOnNewDocument', {identifier}); await cdp.detach();
   await page.waitForSelector('#main .stage');
   const a = {
     page, context,

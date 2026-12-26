@@ -4,10 +4,14 @@ import {fileURLToPath} from 'node:url';
 import {loadData} from '../app/build.mjs';
 import {loadout} from '../app/src/match.js';
 import {suggestPicks} from '../app/src/pick.js';
-import {seen as shown} from '../app/tests/load.mjs';
+import {seen as shown, stateOf} from '../app/tests/load.mjs';
 import {CASES, ME} from './cases.mjs';
 import {YUUMI, YUUMI_CASES} from './yuumi.mjs';
 import {CLASH_CASES} from './clash.mjs';
+import {YI_LIVE, YUUMI_LIVE} from './live.mjs';
+import {runMatch} from '../app/src/match.js';
+import {runLive} from '../app/src/live.js';
+import {LIVE} from '../app/src/state.js';
 
 const data = loadData(), LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
 /** Bộ đề viết tên chiêu bằng phím như trong Core, còn màn hình ghi "chiêu 1", "chiêu cuối". */
@@ -17,9 +21,16 @@ export function advice(d, mode = 'match') {
   const {m, ...x} = shown(d), build = mode === 'match' ? m.loadout : loadout(data, m.draft, mode), fight = keys(x.fight.join(' '));
   return {title: m.verdict.title, items: build.items.map(i => i.name), runes: build.runes, spells: build.spells, early: keys(x.early.join(' ')), fight, frame: strip(fight, d), win: keys(m.endings.win.slice(0, 2).map(l => l.text).join(' ')), brief: keys([...x.all, m.reminder].join(' '))};
 }
+/** Những gì người chơi đọc được ở bước trong trận với tình hình `live`. `lines` là mọi câu, `now` là khối "Nên làm", `fight` là khối giao tranh. */
+export function during(d, live = {}) {
+  const m = runMatch(data, stateOf(d)), {advice: l, clash, kit} = runLive(data, m, {...LIVE, ...live}), now = l.map(x => keys(x.text)), fight = (clash?.lines ?? []).map(keys), verdict = clash?.verdict ?? '';
+  return {now: now.join(' '), title: clash?.title ?? '', fight: fight.join(' '), verdict, targets: (clash?.targets ?? []).map(t => t.name), lines: [...now, ...verdict ? [verdict] : [], ...fight], next: kit.next?.name ?? null, why: kit.next?.why ?? '', kitWhy: kit.why ?? '', items: kit.items.map(i => i.name), trades: kit.trades.map(t => t.item), spells: m.loadout.spells};
+}
 const strip = (s, d) => [...Object.values(d.enemies), ...Object.values(d.allies)].filter(Boolean).sort((a, b) => b.length - a.length).reduce((t, n) => t.replaceAll(n, '•'), s).replace(/\b[QWER]\b/g, '◦');
 
 const clean = d => ({...d, allies: Object.fromEntries(Object.entries(d.allies).filter(([, n]) => n)), enemies: Object.fromEntries(Object.entries(d.enemies).filter(([, n]) => n))});
+/** Chấm bộ đề giữa trận. `each` là nhiều tình hình cùng phải đạt, `other` là đội hình thứ hai để so. */
+export const gradeLive = cases => cases.map(c => ({...c, ok: (c.each ?? [c.live]).every(live => Boolean(c.want(during(c.d, live), c.other && during(c.other, live))))}));
 export const grade = (cases = CASES) => cases.map(c => ({...c, ok: Boolean(c.pick ? c.want(suggestPicks(data, clean(c.pick))) : c.want(advice(clean(c.d), c.mode), c.other && advice(clean(c.other))))}));
 
 /** Tỉ lệ trận dùng đúng phương án hay gặp nhất, theo từng phần. 100% là trận nào cũng như nhau. */
@@ -36,8 +47,8 @@ export function spread(me, lane, count = 300) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  for (const [me, cases] of [[ME, CASES], [YUUMI, YUUMI_CASES], ['giao tranh, mọi lối chơi', CLASH_CASES]]) {
-    const all = grade(cases), of = l => `${l.filter(c => c.ok).length}/${l.length}`;
+  for (const [me, cases, mark = grade] of [[ME, CASES], [YUUMI, YUUMI_CASES], ['giao tranh, mọi lối chơi', CLASH_CASES], ['giữa trận, Yi', YI_LIVE, gradeLive], ['giữa trận, Yuumi', YUUMI_LIVE, gradeLive]]) {
+    const all = mark(cases), of = l => `${l.filter(c => c.ok).length}/${l.length}`;
     console.log(`\n${me.toUpperCase()}: ${of(all)}`);
     for (const g of new Set(all.map(c => c.group))) {
       const l = all.filter(c => c.group === g);

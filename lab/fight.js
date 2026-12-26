@@ -67,12 +67,12 @@ export function trouble(core, me, foe) {
 /** Chiêu của mình né được chiêu nhắm thẳng: biến mất trong chốc lát rồi hiện ra. */
 const evadeOf = (core, me) => kitOf(core, me).find(({key, f}) => key !== 'P' && key !== 'R' && f.has.has('untouchable') && !f.has.has('ally'))?.key ?? null;
 /** Chiêu cuối nhắm thẳng vào một người và gây sát thương: thứ đáng để dành chiêu né nhất. */
-const strike = (core, foe) => { const {f} = kitOf(core, foe).at(-1); return f.has.has('aimed') && f.damage.length ? 'R' : null; };
+export const strikeOf = (core, foe) => { const {f} = kitOf(core, foe).at(-1); return f.has.has('aimed') && f.damage.length ? 'R' : null; };
 
 /** Đấu với một người: điều cản trở lớn nhất, và chiêu của mình dùng để né nó nếu có. Không có gì đáng nói thì trả về null. */
 export function duelPlan(core, me, foe) {
   if (!known(core, me) || !known(core, foe)) return null;
-  const all = trouble(core, me, foe), [deny] = all.filter(x => x.group === 'deny'), [lock] = all.filter(x => x.group === 'lock' && x.w >= SURE), last = all.find(x => x.kind === 'undying'), evade = evadeOf(core, me), hit = evade && strike(core, foe);
+  const all = trouble(core, me, foe), [deny] = all.filter(x => x.group === 'deny'), [lock] = all.filter(x => x.group === 'lock' && x.w >= SURE), last = all.find(x => x.kind === 'undying'), evade = evadeOf(core, me), hit = evade && strikeOf(core, foe);
   const top = deny ?? last ?? (lock && !(hit && lock.key !== 'R' && lock.w < 0.6) ? lock : hit ? {who: foe, key: hit, group: 'strike', kind: 'aimed', w: 0.5} : lock);
   return top ? {...top, evade: top.group === 'lock' || top.group === 'strike' ? evade : null} : null;
 }
@@ -122,6 +122,6 @@ export function fightPlan(core, {me, allies, enemies, strong = []}) {
   const wait = first('lock').filter((x, i, l) => x.w >= 0.6 && l.findIndex(y => y.who === x.who) === i);
   return {
     when: wait.length ? 'wait' : 'early', wait: wait.slice(0, 2), reach: reachOf(core, me), target: targetOf(core, me, foes, swell(strong)), front: mates.some(([lane, n]) => isFrontline(core, n, lane)), known: mates.length,
-    opener: openerOf(core, mates), saver: saverOf(core, mates), deny: first('deny'), last: first('last').sort((a, b) => (b.kind === 'undying') - (a.kind === 'undying'))[0] ?? null,
+    opener: openerOf(core, mates), saver: saverOf(core, mates), other: kitOf(core, me).filter(({key, f}) => key !== 'P' && !f.has.has('ally') && most(f, 'ms') >= 30)[0]?.key ?? null, deny: first('deny'), last: first('last').sort((a, b) => (b.kind === 'undying') - (a.kind === 'undying'))[0] ?? null,
   };
 }

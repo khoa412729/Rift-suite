@@ -2,7 +2,7 @@
 // Bộ lúc thắng thế, lúc thua thế và món đáp ứng một tướng vượt trội vẫn theo luật ở đây.
 import {damageOf, damageShare, lanesOf, facing, join, softTarget, carryOf, starOf} from './base.js';
 import {mainLocks} from './lab.js';
-import {gearLines, sturdyItems} from './tell.js';
+import {gearLines, sturdyItems, rideLines} from './tell.js';
 
 const MAX_CHANGES = 3, MAX_TANK = 5, FIRST = ['Hollow Radiance'];
 const LANE_VN = {baron: 'Baron', jungle: 'rừng', mid: 'giữa', dragon: 'Rồng', support: 'hỗ trợ'};
@@ -136,8 +136,10 @@ function stateItems(data, draft, type, foe, side) {
   if (type === 'apf') return win ? ["Rabadon's Deathcap", 'Void Staff'] : [ap && sturdy ? 'Force of Nature' : cloth, "Rylai's Crystal Scepter"];
   return win ? ["Rabadon's Deathcap", type === 'mdps' || type === 'msup' ? 'Horizon Focus' : 'Stormsurge'] : [cloth, 'Cryptbloom'];
 }
+/** Người cần trang bị bảo vệ: người được bám nếu tướng này bám vào đồng đội, nếu không thì chủ lực của đội. */
+const wardOf = (data, draft) => rideLines(data, draft)?.host ?? starOf(draft) ?? carryOf(data, draft.allies);
 function stateWhy(data, draft, type, side) {
-  const {me} = draft, is = t => data.champions[me].tags.includes(t), prey = softTarget(data, draft.enemies) ?? 'chủ lực địch', carry = starOf(draft) ?? carryOf(data, draft.allies) ?? 'chủ lực', cc = join(mainLocks(data, me));
+  const {me} = draft, is = t => data.champions[me].tags.includes(t), prey = softTarget(data, draft.enemies) ?? 'chủ lực địch', carry = wardOf(data, draft) ?? 'chủ lực', cc = join(mainLocks(data, me));
   const tanky = [...TANK, 'ench'].includes(type), sturdy = is('front') || is('engage');
   if (side === 'ahead') return tanky ? type === 'ench' ? `Tăng thêm sức mạnh cho ${carry} để ép mục tiêu lớn.` : type === 'tank' ? `Đã đủ chống chịu: thêm sát thương để ép ${prey} và giao tranh liên tục.` : `Tăng sát thương cho cả đội để ép ${prey} liên tục.` : `Thêm sát thương để hạ gục ${prey} trước khi địch có đủ trang bị phòng thủ.`;
   if (tanky) return `Ưu tiên trang bị bảo vệ ${carry}, không cố gây sát thương.`;
@@ -151,7 +153,7 @@ function byState(data, draft, parts, side) {
   const {type} = parts, foe = readTeam(data, Object.values(draft.enemies)), items = parts.items.map(i => ({...i})), keep = lockedOf(data, draft, items), group = n => data.items[n].group, gives = n => data.items[n].gives;
   const guard = n => gives(n).includes('armor') || gives(n).includes('mr'), pure = n => guard(n) && !gives(n).includes('ad') && !gives(n).includes('ap'), byLab = side === 'behind' ? sturdyItems(data, draft, [...new Set([...parts.base.items, ...parts.base.pool ?? []])])?.slice(0, 2) : null, wants = (byLab ?? stateItems(data, draft, type, foe, side)).filter(n => data.items[n] && n !== items[keep].name && !(group(n) && group(n) === group(items[keep].name)));
   const best = t => Object.values(draft.enemies).find(n => data.champions[n].dmg === t && damageShare(data, n) === 1);
-  const ward = starOf(draft) ?? carryOf(data, draft.allies), reason = n => { if (ward && side === 'behind' && ["Knight's Vow", 'Locket of the Iron Solari', "Mikael's Blessing"].includes(n)) return `bảo vệ ${ward}`; const who = gives(n).includes('mr') && !gives(n).includes('armor') ? best('ap') : gives(n).includes('armor') && !gives(n).includes('mr') ? best('ad') : null; return side === 'behind' && who ? `chống ${who}` : null; };
+  const ward = wardOf(data, draft), reason = n => { if (ward && side === 'behind' && ["Knight's Vow", 'Locket of the Iron Solari', "Mikael's Blessing"].includes(n)) return `bảo vệ ${ward}`; const who = gives(n).includes('mr') && !gives(n).includes('armor') ? best('ap') : gives(n).includes('armor') && !gives(n).includes('mr') ? best('ad') : null; return side === 'behind' && who ? `chống ${who}` : null; };
   wants.forEach((name, k) => {
     const to = keep + (side === 'ahead' ? 2 : 1) + k, has = items.findIndex(i => i.name === name), clash = items.findIndex(i => group(name) && group(i.name) === group(name));
     let out = has >= 0 ? has : clash;

@@ -9,6 +9,7 @@ import {combos} from './why.js';
 import {laneLine, jungleReason, supportLine, untilOver, rideLines, rideLane, kitOffers, coreOf} from './tell.js';
 import {diversOf} from '../../lab/clash.js';
 import {fightLines} from './fight.js';
+import {faceLines, selfLines, unbuy} from './now.js';
 
 const MAX_WORDS = 25;
 const words = s => s.split(/\s+/).length;
@@ -266,17 +267,17 @@ export function makePlan(data, draft, {red = null} = {}) {
     {id: 'mid', title: 'Giữa trận', lines: mid}, {id: 'fight', title: 'Giao tranh', lines: [base.fight, ...(lab ?? ride)?.lines.slice(1) ?? [], ride ? null : pair].filter(Boolean)}, {id: 'late', title: 'Cuối trận', lines: late},
   ];
   const map = mapPlan(data, draft, {red, edges, path, roles, peak: peakOf(data, team, enemies), poking: has(me, 'poke') || theirs?.id === 'dive'});
-  const [behind, ahead] = ride ? RIDE.states(ride.host) : kind === 'carry' && LANELESS[draft.lane] ? [LANELESS[draft.lane], STATES.carry[1]] : STATES[kind], mine = edges.find(l => l.lane === (draft.lane === 'support' ? 'dragon' : draft.lane)), beat = mine ? {marks: mine.marks, text: stageText(mine.marks, join(mine.them))} : null;
+  const [weak, strong] = selfLines(data, draft), [usualWeak, usualStrong] = ride ? RIDE.states(ride.host) : kind === 'carry' && LANELESS[draft.lane] ? [LANELESS[draft.lane], STATES.carry[1]] : STATES[kind], mine = edges.find(l => l.lane === (draft.lane === 'support' ? 'dragon' : draft.lane)), beat = mine ? {marks: mine.marks, text: stageText(mine.marks, join(mine.them))} : null;
   return {
     ...base, bare: lab?.bare ?? base.fight, also: (lab ?? ride)?.lines[1] ?? null, ward: ride?.host ?? null, keep: lab?.ward ?? null, near: lab?.near ?? false, guard: ride?.guard ?? lab?.guard ?? null, locks, task: taskOf(data, {draft, kind, prey, thin, lab, ride, threats, carry, edges}), kind, win: style?.win ?? 'Giành lợi thế ở đường rồi chuyển thành lợi thế tại Rồng.', job, dont: (style?.shape ? style.avoid : gaps[0]?.text) ?? style?.avoid ?? 'Tránh đổi mạng khi chưa rõ vị trí rừng địch.',
-    style: style?.plan ?? null, theirs, roles, gaps, phases, path, map, power: foe && team.length > 1 ? {us: power, them: foe, text: word} : null, threats, lanes: edges, beat, own: ownLine(data, draft, r.self), prey: enemies.length ? prey : null, thin, preyWhy: lab?.why ? `${upper(lab.why)}.` : null, states: {behind, ahead}, worry, pair, buys: {behind: nextBuys(data, draft, 'behind'), ahead: nextBuys(data, draft, 'ahead')},
+    style: style?.plan ?? null, theirs, roles, gaps, phases, path, map, power: foe && team.length > 1 ? {us: power, them: foe, text: word} : null, threats, lanes: edges, beat, own: ownLine(data, draft, r.self), prey: enemies.length ? prey : null, thin, preyWhy: lab?.why ? `${upper(lab.why)}.` : null, states: {behind: weak ?? usualWeak, ahead: strong ?? usualStrong}, worry, pair, buys: {behind: nextBuys(data, draft, 'behind'), ahead: nextBuys(data, draft, 'ahead')},
   };
 }
 
 /** Thử thế trận có một tướng địch vượt trội: đối phó ra sao, món nào đáp ứng. */
-export function whenFed(data, draft, plan, foe) {
-  const {tip, text, warn} = plan.threats.find(t => t.name === foe);
-  return {name: foe, lines: [tip, text, warn].filter(Boolean), ...answerTo(data, draft, foe)};
+export function whenFed(data, draft, plan, foe, spells = []) {
+  const {tip, text, warn} = plan.threats.find(t => t.name === foe), own = faceLines(data, draft, foe, spells);
+  return {name: foe, lines: own?.length ? own : [tip, unbuy(text), warn].filter(Boolean), ...answerTo(data, draft, foe)};
 }
 
 /** Cách chơi ngắn của một tướng khi chưa biết trận: dùng trong phần xem kỹ của gợi ý. */

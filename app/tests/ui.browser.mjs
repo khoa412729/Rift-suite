@@ -125,7 +125,7 @@ for (const [w, h] of PHONES) {
 }
 
 test('đội hình ngẫu nhiên: nhiệm vụ, cách đánh và lý do luôn nằm gọn trong màn đầu ở 393×727', async () => {
-  const a = await open(393, 727, {state: match(1)}), out = [];
+  const a = await open(393, 727, {state: match(1), keep: true}), out = [];
   for (let i = 0; i < 30; i++) {
     await a.page.evaluate(v => localStorage.setItem('rift-suite-tran', v), JSON.stringify({at: Date.now(), ...match(i)}));
     await a.page.reload();
@@ -356,7 +356,7 @@ test('trong trận: đánh dấu món đã mua thì có món kế tiếp; đủ 
   await a.page.selectOption('#bought-other', odd);
   assert.equal((await all())[0], odd); assert.equal((await all()).length, 6);
   for (let i = 0; i < 5; i++) await a.page.click('#now-buy .items [data-item][aria-pressed=false]');
-  assert.equal(await a.has('#next-buy'), false); assert.match(await a.text('#now-buy'), /Đã đủ sáu món/);
+  assert.equal(await a.has('#next-buy'), false); assert.match(await a.text('#now-buy'), /Đã đủ trang bị/);
   await a.done();
 });
 
@@ -399,6 +399,20 @@ test('thanh dưới của bước sẵn sàng đưa thẳng tới từng khối 
     const x = await a.box(`#${id}`), top = (await a.box('.top')).bottom;
     assert.ok(x.top < await a.floor() && x.bottom > top, `${id} phải hiện ra`);
   }
+  await a.done();
+});
+
+test('tải lại trang mà bộ nhớ trình duyệt báo trống: trận đang ghi và bản cập nhật vẫn còn, rồi được lưu lại', async () => {
+  const a = await open(393, 727, {state: YI('live')}), kept = () => a.page.evaluate(() => JSON.parse(localStorage.getItem('rift-suite-tran'))?.live.away);
+  await a.page.click('#now-fight [data-mark=Malphite]'); await a.page.click('#now-fight [data-mark=Leona]');
+  await a.menu('data'); await a.page.fill('#paste', PATCH); await a.page.click('#paste-apply'); await a.shut();
+  // Chromium đôi khi đưa bộ nhớ trống cho tệp HTML vừa tải lại, nhất là khi máy đang tải nặng.
+  await a.page.evaluate(() => localStorage.clear()); await a.page.reload();
+  await a.page.waitForSelector('.stages .on[data-stage=live]');
+  assert.match(await a.text('#verdict'), /Địch chỉ còn ba tướng/); assert.deepEqual(await kept(), ['Malphite', 'Leona']);
+  await a.menu('data'); assert.match(await a.text('dialog[open]'), /9\.1/); await a.shut();
+  // Mở app ở một thẻ khác thì không thừa hưởng gì từ thẻ này.
+  const other = await a.context.newPage(); await a.page.evaluate(() => localStorage.clear()); await other.goto(url); await other.waitForSelector('.stages .on[data-stage=setup]');
   await a.done();
 });
 
@@ -484,9 +498,7 @@ test('dán bản cập nhật có số liệu: cho biết lời khuyên nào đ�
   await a.page.click('#paste-apply');
   const kept = () => a.page.evaluate(() => Object.values(localStorage).find(v => v.includes('"9.2"')) ?? null);
   assert.ok(await kept(), 'ghi ngay trong lượt chạm');
-  // Tải lại ngay sau khi ghi thì đôi khi Chromium vẫn đưa bộ nhớ cũ cho trang mới; tải thêm một lần là thấy. App không ghi thì cả hai lần đều thiếu.
   await a.page.reload();
-  if (!await kept()) await a.page.reload();
   const saved = JSON.parse(await kept());
   assert.deepEqual(saved.patches[0].champions[0].facts.map(f => f.key), ['Q', 'hp']);
   await a.done();
@@ -645,7 +657,7 @@ test('dữ liệu lưu bị hỏng, của bản cũ, hoặc trình duyệt cấm
 
 test('mọi màn của trận ngẫu nhiên: toàn tiếng Việt, không lòi chữ của máy, không gọi chiêu bằng Q, W, E, R', async () => {
   const names = Object.keys(data.champions).sort((x, y) => y.length - x.length), ENGLISH = /(?<!\p{L})(the|and|your|setup|pick|ban|ready|draft|enemy|ally|loadout|build|runes?|items?|jungle|support|dragon|mid|carry|tank|poke|engage|peel|burst|damage|undefined|null|NaN)(?!\p{L})|\[object/iu, out = new Set();
-  const a = await open(1280, 900, {state: match(1)}), scan = async at => {
+  const a = await open(1280, 900, {state: match(1), keep: true}), scan = async at => {
     let text = await a.page.innerText('body');
     for (const n of names) text = text.replaceAll(n, '');
     for (const line of text.split('\n')) { const m = line.match(ENGLISH) ?? line.match(/(?<![\p{L}\p{N}'.&-])[QWER](?![\p{L}\p{N}'])/u); if (m) out.add(`${at}: ${line.slice(0, 120)}`); }

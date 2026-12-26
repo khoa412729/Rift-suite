@@ -1,7 +1,7 @@
 // Tab "Trong trận": những điều đội hình không cho biết (ai đang mạnh, ai vắng mặt, đã mua gì) phải làm lời khuyên thay đổi đúng chỗ.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, randomMatch, stateOf, wordCount} from './load.mjs';
+import {data, randomMatch, stateOf, wordCount, LANES} from './load.mjs';
 import {runMatch} from '../src/match.js';
 import {LIVE} from '../src/state.js';
 import {runLive} from '../src/live.js';
@@ -49,14 +49,18 @@ test('tướng địch đang mạnh: khống chế dành cho người đó trư�
   for (const foe of m.them.map(x => x.name)) assert.ok(now(m, {foe}).advice.some(l => l.about === foe), foe);
 });
 
+/** Câu có nhắc đúng tên đó không: "Vi" không nằm trong "Viktor". */
+const mentions = (said, n) => new RegExp(`(?<!\\p{L})${n}(?!\\p{L})`, 'u').test(said);
 test('tướng vắng mặt biến khỏi cách giao tranh: không chờ chiêu, không nhắm, không nhờ người không có ở đó', () => {
   let changed = 0;
   for (let i = 0; i < 120; i++) {
     const m = runMatch(data, randomMatch(i + 300)), foes = m.them.map(x => x.name), mates = m.us.filter(x => !x.mine).map(x => x.name), base = now(m);
     for (const away of [[foes[i % 5]], [mates[i % 4]], [foes[i % 5], foes[(i + 2) % 5]], [foes[i % 5], mates[i % 4], mates[(i + 1) % 4]]]) {
       const x = now(m, {away}), said = [x.clash.title, ...x.clash.lines, ...x.clash.targets.flatMap(t => [t.name, t.why])].join(' | ');
-      for (const n of away) assert.ok(!new RegExp(`(?<!\\p{L})${n}(?!\\p{L})`, 'u').test(said), `#${i} ${m.me}: ${n} vắng mặt mà vẫn có "${said}"`);
-      assert.equal(x.clash.targets.length, Math.min(3, 5 - away.filter(n => foes.includes(n)).length));
+      for (const n of away) assert.ok(!mentions(said, n), `#${i} ${m.me}: ${n} vắng mặt mà vẫn có "${said}"`);
+      // Kém người thì phải rút nên không có mục tiêu để hạ.
+      const gone = away.filter(n => foes.includes(n)).length, less = away.length - gone > gone;
+      assert.equal(x.clash.targets.length, less ? 0 : Math.min(3, 5 - gone));
       assert.ok(x.clash.verdict && away.some(n => x.clash.verdict.includes(n)) || /chỉ còn/.test(x.clash.verdict ?? '') || away.length > 1, `#${i} ${x.clash.verdict}`);
       changed += fight(x) !== fight(base);
     }
@@ -126,7 +130,8 @@ test('mua tiếp: giữ mọi món đã mua, còn lại theo tình hình, luôn 
       const rest = names.filter(n => !bought.includes(n));
       assert.equal(names.filter(n => data.items[n].boots).length, 1, tag);
       for (const n of rest) assert.ok(!g(n) || names.filter(x => g(x) === g(n)).length === 1, `${tag}: trùng nhóm ${n}`);
-      assert.equal(kit.next?.name ?? null, rest[0] ?? null, tag);
+      // Món nhiệm vụ của hỗ trợ tự nâng cấp nên không bao giờ là món mua tiếp.
+      assert.equal(kit.next?.name ?? null, rest.find(n => g(n) !== 'quest') ?? null, tag);
       if (!rest.length) assert.equal(names.length, 6);
     }
   }
@@ -161,6 +166,74 @@ test('chưa ghi gì thì vẫn có việc nên làm, món mua tiếp và cách g
       for (const s of t) { assert.ok(wordCount(s.replace(/chiêu (?:[123]|cuối)/gi, 'chiêu')) <= 25, `#${i}: ${s}`); assert.doesNotMatch(s, /(?<![\p{L}'])[QWER](?![\p{L}'])|undefined|null|\{|  /u, s); assert.match(s, /[.!?]$/, s); }
     }
   }
+});
+
+test('khối "Nên làm" cũng không giao việc cho người vắng mặt, không bảo tranh mục tiêu khi đội phải rút', () => {
+  let left = 0;
+  for (let i = 0; i < 90; i++) {
+    const m = runMatch(data, randomMatch(i + 8100)), foes = m.them.map(x => x.name), mates = m.us.filter(x => !x.mine).map(x => x.name), ally = mates[(i + 1) % 4], away = [mates[i % 4], ...i % 3 ? [foes[i % 5]] : [mates[(i + 2) % 4]], ...i % 3 === 2 ? [foes[(i + 2) % 5]] : []];
+    const x = now(m, {team: 'behind', self: 'behind', ally, away}), said = x.advice.filter(l => !/^Đội /.test(l.tag ?? '')).map(l => l.text).join(' | '), leave = away.filter(n => mates.includes(n)).length > away.filter(n => foes.includes(n)).length;
+    for (const n of away) assert.ok(!mentions(said, n), `#${i} ${m.me}: ${n} vắng mặt mà vẫn có "${said}"`);
+    if (leave) { left++; assert.ok(!x.advice.some(l => l.tag === 'Địch lấy Rồng hoặc Baron'), `#${i}: ${said}`); for (const l of x.advice.filter(l => l.about === ally)) assert.doesNotMatch(l.text, /[Vv]ào giao tranh|phản công|[Dd]ồn sát thương|ép trụ|[Hh]ạ /, `#${i} ${m.me}`); }
+  }
+  assert.ok(left > 20);
+});
+
+test('kém người: mọi tướng đều được dặn cách rút, không có mục tiêu để hạ; hơn hẳn người thì lấy mục tiêu trước', () => {
+  const E = ['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Blitzcrank'], A = ['Ornn', 'Vi', 'Orianna', 'Jinx', 'Lulu'], lines = new Map();
+  for (const me of Object.keys(data.champions)) {
+    const lane = Object.keys(data.builds[me])[0], swap = l => l.map(n => n === me ? 'Zyra' : n), m = play(lane, me, swap(A), swap(E)), mates = m.us.filter(x => !x.mine).map(x => x.name), foes = m.them.map(x => x.name);
+    for (const away of [mates.slice(0, 1), mates.slice(0, 2), mates]) {
+      const {clash: c} = now(m, {away});
+      assert.match(c.title, /^(Rút về trụ|Giúp .+ rút lui|Ở lại căn cứ)$/, me); assert.equal(c.targets.length, 0, me); assert.ok(c.lines.length, me);
+      for (const l of c.lines) { assert.doesNotMatch(l, /Kết liễu|dồn sát thương|mở giao tranh bằng|undefined|null/, `${me}: ${l}`); lines.set(l, (lines.get(l) ?? 0) + 1); }
+    }
+    const {clash: c} = now(m, {away: foes.slice(0, 4)});
+    assert.equal(c.title, 'Lấy Baron', me); assert.doesNotMatch(c.lines.join(' '), /mở giao tranh|Chờ /, me);
+  }
+  // Cùng một đội địch nên người dễ bắt được mình nhất gần như không đổi; phần khác nhau là chiêu của chính mình.
+  assert.ok(lines.size > 40, `chỉ ${lines.size} cách nói cho 144 tướng`);
+});
+
+test('lúc phải rút, chiêu đã dặn giữ cho tướng địch đang mạnh thì không giao thêm việc thứ hai', () => {
+  let held = 0;
+  for (const me of ['Ekko', 'Evelynn', 'Kayn', 'Nocturne', 'Ambessa', 'Mel', 'Master Yi', 'Fizz']) {
+    const lane = Object.keys(data.builds[me])[0], us = ['Ornn', 'Vi', 'Orianna', 'Jinx', 'Lulu'].map((n, i) => LANES[i] === lane ? null : n), m = play(lane, me, us, ['Garen', 'Lee Sin', 'Zed', "Kai'Sa", 'Leona']), away = us.filter(Boolean).slice(0, 2);
+    for (const foe of ['Lee Sin', 'Zed', 'Leona']) {
+      const x = now(m, {foe, away}), keys = texts(x).join(' ').match(/Giữ chiêu (1|2|3|cuối) để/g) ?? [];
+      held += keys.length; assert.equal(new Set(keys).size, keys.length, `${me}, ${foe}: ${keys.join(' ')}`);
+    }
+  }
+  assert.ok(held > 10, `${held}`);
+});
+
+test('lời dặn trong trận: gọi người chơi là "bạn", không bảo mua trang bị ngoài khối mua tiếp, không rủ đi cùng người vắng mặt', () => {
+  for (let i = 0; i < 160; i++) {
+    const m = runMatch(data, randomMatch(i + 5200)), foes = m.them.map(x => x.name), mates = m.us.filter(x => !x.mine).map(x => x.name), ally = mates[i % 4], foe = foes[i % 5], own = new RegExp(`(?<!\\p{L})${m.me.replaceAll('.', '\\.')}(?!\\p{L})`, 'u');
+    for (const live of [{foe}, {ally}, {ally, away: [ally]}, {ally, away: [ally, foes[0], foes[1]]}, {team: 'behind', self: 'behind', foe, ally}, {team: 'ahead', self: 'ahead', away: [foes[(i + 1) % 5]]}]) {
+      const x = now(m, live), said = [...x.advice.map(l => l.text), x.clash.verdict, x.clash.title, ...x.clash.lines].filter(Boolean);
+      for (const t of said) { assert.doesNotMatch(t, own, `#${i} ${JSON.stringify(live)}: ${t}`); assert.doesNotMatch(t, /(?<!\p{L})[Mm]ua (?!sắm)/u, `#${i}: ${t}`); }
+      if (live.away?.includes(ally)) for (const t of said) assert.ok(!new RegExp(`(cùng|gần|cạnh|theo) ${ally}`).test(t), `#${i} ${m.me}, ${ally} vắng mặt: ${t}`);
+    }
+  }
+});
+
+test('gọi người chơi là "bạn" nhưng không cắt vào tên khác có chung chữ đầu', () => {
+  const m = play('jungle', 'Vi', ['Darius', null, 'Viktor', 'Jinx', 'Lulu'], ['Garen', 'Viego', 'Ahri', "Kai'Sa", 'Nami']), said = ['Viego', "Kai'Sa"].flatMap(foe => ['Viktor', 'Jinx'].flatMap(ally => texts(now(m, {foe, ally, self: 'behind', team: 'behind'})))).join(' ');
+  assert.match(said, /Viego/); assert.match(said, /Viktor/); assert.doesNotMatch(said, /[Bb]ạn(ego|ktor)|(?<!\p{L})Vi(?!\p{L})/u);
+});
+
+test('một chiêu của Yuumi chỉ được giao cho một việc trước: câu về tướng địch mạnh và câu bám nói cùng một người', () => {
+  let seen = 0;
+  for (let i = 0; i < 60; i++) {
+    const r = runMatch(data, randomMatch(i + 7000)), names = l => l.map(x => x.name).filter(n => n !== 'Yuumi'), us = names(r.us).slice(0, 4), them = names(r.them); if (them.length < 5) continue;
+    const m = play('support', 'Yuumi', us, them);
+    for (const {name: foe} of m.them) {
+      const x = now(m, {foe}), star = x.advice.filter(l => l.about === foe).map(l => l.text).join(' '), [ride] = x.clash.lines;
+      if (/Giữ chiêu 3 để tạo lá chắn/.test(star)) { seen++; assert.ok(ride.includes(foe), `#${i} ${foe}: "${star}" và "${ride}"`); }
+    }
+  }
+  assert.ok(seen > 40, `${seen}`);
 });
 
 test('đội hình chưa đủ vẫn dùng được, không có tên bịa', () => {
