@@ -1,0 +1,58 @@
+
+/* Phần riêng của bản dùng với AI. */
+.ai-top { display: grid; gap: 10px; margin-bottom: 14px; }
+.ai-top:empty { display: none; }
+.ai-ways { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.ai-ways .btn { padding: 8px 6px; font-size: 14.5px; }
+.shot { position: relative; cursor: pointer; }
+.shot:focus-within { outline: 2px solid #d9b66f; outline-offset: 2px; }
+.ai-bar { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 9px 9px 9px 13px; border: 1px solid #60a5fa; border-radius: 12px; background-color: #17283c; font-size: 14px; line-height: 1.45; }
+.ai-top .ai-bar, .mod-body > .ai-bar:first-child { margin-top: 0; }
+.ai-bar p { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ai-bar .btn { flex: none; margin: 0; min-height: 44px; }
+.ai-bar.done { border-color: #303b49; background-color: #1c2632; }
+.ai-bar.bad { border-color: #f87171; background-color: #302029; }
+.acts .btn { flex: 1 1 auto; padding: 8px 12px; }
+.spin { display: inline-block; width: 14px; height: 14px; margin-right: 9px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; vertical-align: -2px; animation: turn .9s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+.slot.unsure .slot-text strong::after { content: ' ?'; color: #f87171; }
+.thing { white-space: nowrap; }
+.thing .glyph { display: inline-grid; margin-right: 5px; border-radius: 5px; vertical-align: -5px; }
+.ai-advice { margin-top: 14px; }
+.ai-advice .alts li { align-items: flex-start; }
+.ai-advice .alts li + li { border-top: 1px solid #303b49; }
+.ai-advice .alts li > .icon-btn { align-self: center; }
+.ai-advice .alts small { color: #c3ccd8; }
+.ai-advice .alts small.risk { color: #fca5a5; }
+.ai-advice > .btn { width: 100%; }
+.ai-advice .alts + .btn, .ai-advice .note + .btn { margin-top: 12px; }
+.ai-text p { line-height: 1.55; text-wrap: pretty; }
+.ai-text p + p { margin-top: 6px; }
+.ai-text section:first-child .label { margin-top: 0; }
+.ai-text .pairs li { align-items: flex-start; }
+.ai-items { display: grid; gap: 9px; }
+.ai-items li { display: grid; grid-template-columns: 16px 40px 1fr; gap: 10px; align-items: center; }
+.ai-items li > b { color: #d9b66f; font-size: 14px; text-align: center; }
+.ai-items strong, .ai-items small { display: block; line-height: 1.4; }
+.ai-items small { color: #c3ccd8; font-size: 13.5px; }
+.buys { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 6px; }
+.buys span { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }
+
+/* Bảng hỏi thêm */
+#ask .asks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.asks button { min-height: 44px; padding: 8px 13px; border: 1px solid #303b49; border-radius: 10px; background-color: #1c2632; font-size: 14px; line-height: 1.35; text-align: left; }
+.asks button:hover { background: #26313f; }
+#ask-form { display: grid; grid-auto-flow: column; grid-template-columns: auto; grid-auto-columns: auto; gap: 8px; margin-top: 12px; }
+#ask-form:has(.shot) { grid-template-columns: auto minmax(0, 1fr) auto; }
+#ask-form:not(:has(.shot)) { grid-template-columns: minmax(0, 1fr) auto; }
+#ask-form .btn { margin: 0; padding: 8px 14px; }
+#ask-q { min-width: 0; min-height: 46px; padding: 0 12px; border: 1px solid #303b49; border-radius: 10px; background-color: #10151d; color: #e9eef5; font-size: 16px; }
+.ask-file { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 14px; }
+.ask-file span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qa { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background-color: #1c2632; line-height: 1.5; }
+.qa h3 { margin-bottom: 5px; font-weight: 600; font-size: 15px; }
+.qa p + p, .qa .bullets, .qa .bullets + p { margin-top: 6px; }
+
+@media (max-height: 500px) and (orientation: landscape) { .ai-ways .btn { min-height: 44px; } }
+@media (min-width: 1000px) { .ai-ways { grid-auto-columns: minmax(150px, auto); justify-content: start; } .ai-ways .btn { padding: 8px 16px; } .ai-items { grid-template-columns: 1fr 1fr; gap: 12px 20px; } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }

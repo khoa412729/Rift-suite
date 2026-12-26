@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, draft, randomDraft, LANES} from './load.mjs';
-import {newMatch, lanesNow, mineOf} from '../src/draft.js';
+import {ORDER, mineOf, newState, reduce, slotOf} from '../src/state.js';
 import {about, factsText, analysisPrompt, picksPrompt, askTurns, readPrompt, parse, goodOf, nameOf, itemsOf, readBuild, readPicks, applyReading, matchKey, questions, failure, tidy} from '../src/ask.js';
 
 const rammus = draft({lane: 'jungle', me: 'Rammus', allies: {baron: 'Garen', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Mordekaiser', jungle: "Kha'Zix", mid: 'Ahri', dragon: 'Ziggs', support: 'Thresh'}, bans: ['Zed']});
@@ -9,7 +9,7 @@ const vn = n => data.items[n].vn;
 
 test('mọi đặc điểm của tướng và của chiêu đều được viết ra tiếng Việt cho Claude', () => {
   for (const n of Object.keys(data.champions)) assert.doesNotMatch(about(data, n), /undefined|\{t\}|\{c\}/, n);
-  assert.match(about(data, 'Rammus'), /E khiêu khích/);
+  assert.match(about(data, 'Rammus'), /chiêu 3 khiêu khích/);
   assert.match(about(data, 'Rammus'), /Sát thương phép|Sát thương vật lý|Sát thương hỗn hợp/);
 });
 
@@ -29,6 +29,7 @@ test('dữ kiện dựng được cho mọi trận dở dang, không lòi chữ 
     for (const text of [factsText(data, d), picksPrompt(data, {...d, me: null}, 'pick'), picksPrompt(data, d, 'ban')]) {
       assert.doesNotMatch(text, /undefined|NaN|\[object|null|\{t\}/, `#${i}`);
       assert.ok(new TextEncoder().encode(text).length < 60_000, `#${i} dài ${text.length}`);
+      assert.doesNotMatch(text.replace('Không viết Q, W, E, R.', ''), /(?<![\p{L}\p{N}'.&-])[QWER](?![\p{L}\p{N}'])/u, `#${i} còn gọi chiêu bằng chữ cái`);
     }
   }
   assert.doesNotThrow(() => factsText(data, draft({})));
@@ -54,7 +55,7 @@ test('đọc câu trả lời theo từng phần, chịu được chữ thừa v
   const p = parse('Xin chào\n## Thang\nBảo vệ Jinx.\n\n**## trang-bi**\n1. [[Giáp Gai]] | chống Kha\'Zix\n- [[Giày Thủy Ngân]] | chống phép\n## doi-thu\nAhri | né E');
   assert.deepEqual(p.thang, [['Bảo vệ Jinx.']]);
   assert.deepEqual(p['trang-bi'], [['[[Giáp Gai]]', "chống Kha'Zix"], ['[[Giày Thủy Ngân]]', 'chống phép']]);
-  assert.deepEqual(p['doi-thu'], [['Ahri', 'né E']]);
+  assert.deepEqual(p['doi-thu'], [['Ahri', 'né chiêu 3']]);
   assert.deepEqual(parse('## trang-bi\n[[Giáp Gai]] | tốt\n[[Giáp', {done: false})['trang-bi'], [['[[Giáp Gai]]', 'tốt']]);
   assert.deepEqual(parse(''), {});
 });
@@ -84,7 +85,7 @@ test('gợi ý chọn và cấm của AI chỉ giữ tướng có thật và cò
   const d = {...rammus, me: null}, parts = parse('## nen-chon\nVi | R giữ chân Ahri | Dễ bị Thresh chặn\nZed | đã cấm\nJinx | đã chọn\nKiên | không có\nAmumu | Khống chế nhiều người\n## nen-tranh\nRammus | Địch nhiều sát thương phép');
   const r = readPicks(data, d, parts, 'pick');
   assert.deepEqual(r.list.map(x => x.name), ['Vi', 'Amumu']);
-  assert.deepEqual(r.list[0].reasons.map(x => [x.text, x.score > 0]), [['R giữ chân Ahri', true], ['Dễ bị Thresh chặn', false]]);
+  assert.deepEqual(r.list[0].reasons.map(x => [x.text, x.score > 0]), [['Chiêu cuối giữ chân Ahri', true], ['Dễ bị Thresh chặn', false]]);
   assert.equal(r.list[0].lane, 'jungle');
   assert.equal(r.avoid.name, 'Rammus');
   const b = readPicks(data, d, parse('## nen-cam\nZed | x\nMaster Yi | Jinx không có chiêu cơ động'), 'ban');
@@ -92,44 +93,43 @@ test('gợi ý chọn và cấm của AI chỉ giữ tướng có thật và cò
   assert.ok(b.list[0].ban >= 0 && LANES.includes(b.list[0].lane));
 });
 
-test('gợi ý chọn của AI theo đúng tuỳ chọn chỉ tướng của tôi', () => {
-  const d = {...draft({lane: 'jungle', enemies: {mid: 'Ahri'}}), pool: {Rammus: 2, Vi: 1}, onlyPool: true}, parts = parse('## nen-chon\nAmumu | khống chế cả nhóm\nVi | bám theo Ahri\n## nen-tranh\nEvelynn | dễ bị bắt');
-  assert.deepEqual(readPicks(data, d, parts, 'pick').list.map(x => x.name), ['Vi']);
-  assert.deepEqual(readPicks(data, {...d, onlyPool: false}, parts, 'pick').list.map(x => x.name), ['Amumu', 'Vi']);
-  assert.deepEqual(readPicks(data, {...d, pool: {}}, parts, 'pick').list.map(x => x.name), ['Amumu', 'Vi'], 'chưa đánh dấu tướng nào thì không lọc');
-  assert.deepEqual(readPicks(data, {...d, bans: ['Vi', 'Rammus']}, parts, 'pick').list.map(x => x.name), ['Amumu'], 'tướng của mình đều đã mất thì không giới hạn');
-});
+const setUp = (change, from = newState()) => reduce(from, {type: 'SETUP', change});
+const side = (s, x) => ORDER.filter(id => id[0] === x).map(id => s.draft[id].champion).filter(Boolean);
 
-test('đọc ảnh: điền đúng đội, đúng đường, đúng người chơi; tên lạ thì báo', () => {
-  const m = newMatch({lane: 'jungle'});
+test('đọc ảnh: ghi đúng đội, đúng vị trí, đúng người chơi; tên lạ thì báo', () => {
+  const s = setUp({draftSide: 'first', pickOrder: 1, playerRole: 'jungle'});
   const raw = {me: 'Rammus', lane: 'jungle', allies: [{name: 'Garen', lane: 'baron'}, {name: 'Rammus'}, 'Ahri'], enemies: [{name: "Kha'Zix", lane: 'jungle'}, {name: 'khong co'}, {name: 'Yasuo', lane: 'mid'}], bans: {allies: ['Zed'], enemies: ['Vayne', 'Garen']}, unsure: ['Yasuo', 'Lux']};
-  const r = applyReading(data, m, raw);
-  assert.equal(mineOf(r.match), 'Rammus');
-  assert.equal(r.match.slot, 1);
-  assert.deepEqual(r.match.allies.filter(Boolean), ['Garen', 'Rammus', 'Ahri']);
-  assert.equal(lanesNow(data, r.match, 'allies').baron, 'Garen');
-  assert.equal(lanesNow(data, r.match, 'enemies').mid, 'Yasuo');
-  assert.deepEqual(r.match.bans, ['Zed', 'Vayne']);
-  assert.deepEqual(r.match.foeBans, ['Vayne']);
-  assert.equal(applyReading(data, {...m, bans: ['Zed'], myBan: 'Zed'}, raw).match.myBan, 'Zed', 'tướng bạn đã cấm vẫn là của bạn');
-  assert.deepEqual(applyReading(data, {...m, bans: ['Lux'], myBan: 'Lux'}, raw).match.bans, ['Lux', 'Zed', 'Vayne']);
-  assert.deepEqual(r.unknown, ['khong co']);
-  assert.deepEqual(r.unsure, ['Yasuo']);
-  assert.equal(r.count, 7);
+  const r = applyReading(data, s, raw);
+  assert.equal(mineOf(r.state), 'Rammus');
+  assert.equal(slotOf(r.state), 'B2', 'lượt của bạn theo đúng thứ tự trong ảnh');
+  assert.equal(r.state.stage, 'pick');
+  assert.deepEqual(side(r.state, 'B'), ['Garen', 'Rammus', 'Ahri']);
+  assert.deepEqual([r.state.draft.B1.role, r.state.draft.B2.role, r.state.draft.R2.role], ['baron', 'jungle', 'mid']);
+  assert.deepEqual([r.state.allyBans, r.state.enemyBans], [['Zed', null, null, null, null], ['Vayne', null, null, null, null]]);
+  assert.equal(applyReading(data, reduce(s, {type: 'BAN', side: 'ally', name: 'Zed', mine: true}), raw).state.myBan, 'Zed', 'tướng bạn đã cấm vẫn là của bạn');
+  const other = applyReading(data, reduce(s, {type: 'BAN', side: 'ally', name: 'Lux', mine: true}), raw).state;
+  assert.deepEqual([other.allyBans.slice(0, 3), other.myBan], [['Lux', 'Zed', null], 'Lux']);
+  assert.deepEqual([r.unknown, r.unsure, r.count, r.side], [['khong co'], ['Yasuo'], 7, false]);
+  const back = applyReading(data, setUp({draftSide: 'second', pickOrder: 4, playerRole: 'jungle'}), raw).state;
+  assert.deepEqual([slotOf(back), side(back, 'R'), side(back, 'B')], ['R2', ['Garen', 'Rammus', 'Ahri'], ["Kha'Zix", 'Yasuo']], 'chọn sau thì đội ta ở bên R');
 });
 
 test('đọc ảnh: không rõ ai là người chơi thì đoán theo vị trí và báo lại; ảnh không có tướng thì giữ nguyên trận', () => {
-  const m = newMatch({lane: 'dragon'});
-  const r = applyReading(data, m, {allies: ['Garen', 'Vi', 'Ahri', 'Jinx', 'Lulu'], enemies: []});
-  assert.equal(mineOf(r.match), 'Jinx');
-  assert.equal(r.guessed, true);
-  const part = applyReading(data, m, {allies: ['Garen', 'Vi'], enemies: ['Zed']});
-  assert.equal(mineOf(part.match), null);
-  assert.deepEqual(part.match.allies.filter(Boolean), ['Garen', 'Vi']);
-  for (const junk of [null, 'x', [], {}, {allies: 'Garen', enemies: 5, bans: ['Zed'], unsure: 3}]) assert.equal(applyReading(data, m, junk).count, 0);
-  const kept = applyReading(data, r.match, {allies: [], enemies: ['Zed', 'Jinx']});
-  assert.equal(kept.match.enemies.includes('Jinx'), false, 'một tướng không ở hai đội');
-  assert.equal(mineOf(kept.match), 'Jinx');
+  const s = setUp({draftSide: 'first', pickOrder: 5, playerRole: 'dragon'}), five = {allies: ['Garen', 'Vi', 'Ahri', 'Jinx', 'Lulu'], enemies: []}, r = applyReading(data, s, five);
+  assert.deepEqual([mineOf(r.state), slotOf(r.state), r.guessed], ['Jinx', 'B4', true]);
+  const part = applyReading(data, setUp({pickOrder: 2}, s), {allies: ['Garen', 'Vi'], enemies: ['Zed']}).state;
+  assert.deepEqual([mineOf(part), part.draft.B1.champion, part.draft.B3.champion], [null, 'Garen', 'Vi'], 'chừa lượt của bạn');
+  for (const junk of [null, 'x', [], {}, {allies: 'Garen', enemies: 5, bans: ['Zed'], unsure: 3}]) { const x = applyReading(data, s, junk); assert.equal(x.count, 0); assert.equal(x.state, s); }
+  const kept = applyReading(data, r.state, {allies: [], enemies: ['Zed', 'Lulu']}).state;
+  assert.equal(side(kept, 'B').includes('Lulu'), false, 'một tướng không ở hai đội');
+  assert.equal(mineOf(kept), 'Jinx');
+});
+
+test('đọc ảnh khi chưa thiết lập: vẫn ghi đủ mười tướng, thiếu gì thì quay về bước thiết lập', () => {
+  const raw = {allies: ['Garen', 'Vi', 'Ahri', 'Jinx', 'Lulu'], enemies: ['Darius', 'Lee Sin', 'Zed', 'Caitlyn', 'Thresh'], bans: {}}, r = applyReading(data, newState(), raw);
+  assert.deepEqual([r.state.stage, r.side, side(r.state, 'B').length, side(r.state, 'R').length], ['setup', true, 5, 5]);
+  assert.equal(applyReading(data, newState(), {...raw, me: 'Vi', lane: 'jungle'}).state.stage, 'pick', 'ảnh cho biết đủ thì vào thẳng bước chọn');
+  assert.doesNotMatch(readPrompt(data, newState()), /undefined/);
 });
 
 test('tên tướng: nhận tên gọi tắt, bỏ dấu, tên kèm chú thích; không đoán bừa', () => {
@@ -161,7 +161,7 @@ test('lỗi nào cũng có lời báo tiếng Việt; người dùng tự dừng
 });
 
 test('ảnh: lời giao việc có đủ tên tướng và vị trí của người chơi', () => {
-  const t = readPrompt(data, newMatch({lane: 'support'}));
+  const t = readPrompt(data, setUp({playerRole: 'support'}));
   for (const n of Object.keys(data.champions)) assert.ok(t.includes(n), n);
   assert.match(t, /support/);
 });

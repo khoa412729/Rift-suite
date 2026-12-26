@@ -37,17 +37,17 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 | Giao tranh | 1/7 | 7/7 | 7/7 | Nêu chiêu phải chờ, mục tiêu và lý do; địch không có khống chế thì khuyên vào ngay |
 | Chọn tướng | 1/2 | 1/2 | 1/2 | Đội địch thuận lợi cho Yi mà không gợi ý Yi: chặng 4 |
 
-**Độ thích ứng: giữ một tướng, đổi cả chín người còn lại, 300 trận, mỗi dòng một đường cố định.** Con số là tỉ lệ trận ra đúng phương án hay gặp nhất; càng thấp càng thích ứng.
+**Độ thích ứng: giữ một tướng, đổi cả chín người còn lại, 300 trận, mỗi dòng một đường cố định.** Con số là tỉ lệ trận ra đúng phương án hay gặp nhất; càng thấp càng thích ứng. Từ chặng 3, phép đo đọc đúng chữ đang hiện ở bước Sẵn sàng, nên ba cột cuối không so được với bảng của chặng trước.
 
 | Tướng | Trang bị | Ngọc | Phép | Đầu trận | Giao tranh | Hướng thắng |
 |---|---|---|---|---|---|---|
-| Master Yi, rừng | 31% (trước là 44%) | 99% | 100% | 40% | 14% (trước là 97%) | 10% |
-| Master Yi, Baron | 36% | 99% | 84% | 20% | 13% | 10% |
-| Rammus, rừng | 61% | 100% | 100% | 13% | **95%** | 6% |
-| Darius, Baron | 58% | 97% | 100% | 14% | **98%** | 13% |
-| Ahri, giữa | 70% | 100% | 100% | 14% | 51% | 6% |
-| Jinx, Rồng | 76% | 82% | 89% | 22% | 52% | 8% |
-| Leona, hỗ trợ | 47% | 85% | 69% | 20% | **90%** | 13% |
+| Master Yi, rừng | 31% | 99% | 100% | 31% | 16% | 26% |
+| Master Yi, Baron | 36% | 99% | 84% | 27% | 16% | 23% |
+| Rammus, rừng | 61% | 100% | 100% | 13% | **80%** | 24% |
+| Darius, Baron | 58% | 97% | 100% | 15% | **95%** | 19% |
+| Ahri, giữa | 70% | 100% | 100% | 20% | 49% | 25% |
+| Jinx, Rồng | 76% | 82% | 89% | 17% | 50% | 23% |
+| Leona, hỗ trợ | 47% | 85% | 69% | 25% | **72%** | 29% |
 
 Nguyên nhân của cột giao tranh: ngoài Yi, 143 tướng còn lại vẫn dùng câu viết tay, mỗi tướng một câu cho mọi trận. Phần còn lại dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay.
 
@@ -80,12 +80,21 @@ Lab tính giá trị của từng trang bị, ngọc, phép trong trận này so
 **Cách chọn:** ba món đầu là bộ lõi của lối chơi, chỉ đổi thứ tự chứ không thay. Các món còn lại chỉ lấy từ danh sách người chơi Yi hay mua thêm (`pool` trong `builds.json`). Mỗi trận đổi tối đa ba món, và chỉ đổi khi chênh lệch lớn hơn mức vẫn dao động giữa các trận bình thường. Tên tướng nêu ra là tướng mà khi thay bằng người khác thì món đó mất giá trị.
 **Chỗ còn yếu:** các con số giả định trong phép tính là ước lượng. Đổi từng con số một, thử 12 lần, thì 25 phép so sánh vẫn đúng cả; đề của Yi hỏng một câu ở ba lần (Kiên Cường hai lần, Gươm Suy Vong sớm một lần). Đáp án của 25 phép này đã biết trước khi viết phép tính, nên đây là dấu hiệu tốt chứ chưa phải bằng chứng.
 
-### 3. Giao diện theo Ω (tiếp theo)
-Bốn bước Thiết lập, Cấm, Chọn, Sẵn sàng trong cùng một file offline. Lấy từ Ω: một nhiệm vụ rõ ràng kèm lý do, gợi ý chỉ dựa trên những gì đã lộ ở lượt của mình, thứ tự chọn, nhóm tướng sở trường, khu thử tình huống. Tính năng cũ giữ lại, bỏ gì thì ghi lý do.
-**Xong khi:** các bài kiểm tra màn hình hiện có vẫn đạt, màn Sẵn sàng đọc hết trong một màn 393×727.
-Đặt sau chặng 2 vì khi đó mới biết màn Sẵn sàng cần chỗ cho những gì.
+### 3. Giao diện theo Ω (xong ngày 26/12/2026)
+Lấy nguyên giao diện của Rift Strat Ω: khung, thanh đầu, màu và bố cục từng màn của bốn bước Thiết lập, Cấm, Chọn, Sẵn sàng. Phần tính toán bên dưới là của Core, Lab và Strat; nhãn viết tay của Ω không lấy. Toàn bộ chữ là tiếng Việt theo bản dịch chính thức của Riot, chiêu gọi là chiêu 1, chiêu 2, chiêu 3 và chiêu cuối. Vẫn là một file chạy không cần mạng.
+**Xong khi:** các bài kiểm tra màn hình đạt ở mọi cỡ màn đã định, nhiệm vụ đọc được ngay khi mở bước Sẵn sàng ở 393×727, Yi Lab không tụt.
+**Kết quả:** 40 bài kiểm tra màn hình của bản offline và 16 bài của bản AI đều đạt; Yi Lab vẫn 41/42 và nay chấm trên đúng chữ người chơi thấy.
 
-### 4. Mười tướng, cấm và chọn
+**Lộ ra khi chấm trên màn hình thật, đã sửa:**
+- Tướng của mình gặp đội khắc thì màn hình chỉ nêu rủi ro, không nói cách điều chỉnh. Nay khối thắng thua và lời nhắc cuối nêu cả hai.
+- Yi đi rừng mở đầu bằng một câu giống nhau ở 61% số trận. Nay lộ trình của trận đứng trước, câu chung bị bỏ.
+
+**Bỏ, và lý do:**
+- Hai mức ưu tiên của tướng thường dùng và nút chỉ gợi ý trong nhóm này: Ω chỉ có một danh sách; tướng thường dùng vẫn được đánh dấu và cộng ưu tiên trong gợi ý.
+- Chế độ nhập tự do: lượt nào cũng mở ra ghi trước được nên không cần chế độ riêng.
+- Từ Ω không lấy: chẩn đoán đội hình, đổi thế trận sang kế hoạch thứ hai, mô tả trang bị và chiêu, danh sách luật kiểm tra, quy trình phân tích. Những phần đó dựa vào nhãn viết tay, lặp lại màn hình, hoặc chỉ giải thích máy tính ra sao.
+
+### 4. Mười tướng, cấm và chọn (tiếp theo)
 Lab tính diễn biến giao tranh của hai đội: ai mở, ai bảo vệ ai, đội nào mạnh lúc nào, vì sao. Cấm và chọn dùng chính kết quả đó, cộng tỉ lệ thắng thật. Nhãn gán tay và bảng nhịp độ ở phần này được bỏ từng nhóm một, chỉ khi kết quả của Lab khớp số liệu thật ít nhất bằng bản chấm tay.
 **Xong khi:** chọn tướng 2/2 trong Yi Lab; so với khắc chế đã biết không kém bảng chấm tay; phần cấm chọn không còn đọc nhãn gán tay.
 

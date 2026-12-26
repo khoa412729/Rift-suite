@@ -132,9 +132,9 @@ function ahead(data, name, lane, draft) {
 export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1} = {}) {
   const {lane} = draft, row = data.meta.lanes[lane][name] ?? null;
   const reasons = [...versus(data, name, lane, draft.enemies), ...together(data, name, lane, draft.allies, draft.enemies), ...ahead(data, name, lane, draft)];
-  if (row) reasons.push({score: metaWeight * Math.max(-2, cap(0.6 * shrunk(row), 2)), text: `Tỉ lệ thắng ${shrunk(row) > 0 ? 'cao' : 'thấp'} ở đường này.`, kind: 'meta'});
+  if (row) reasons.push({score: metaWeight * Math.max(-2, cap(0.6 * shrunk(row), 2)), text: `Tỉ lệ thắng ${shrunk(row) > 0 ? 'cao' : 'thấp'} ở vị trí này.`, kind: 'meta'});
   else if (data.added?.includes(name)) reasons.push({score: -0.5, text: 'Tướng mới, chưa có số liệu.', kind: 'meta'});
-  else reasons.push({score: -1.5 * metaWeight, text: 'Ít được chọn ở đường này.', kind: 'meta'});
+  else reasons.push({score: -1.5 * metaWeight, text: 'Ít được chọn ở vị trí này.', kind: 'meta'});
   const patch = patchEffect(data, name, lane);
   if (patch) reasons.push({score: 0.6 * patch.dir * metaWeight, text: `${patch.dir > 0 ? 'Được tăng' : 'Bị giảm'} sức mạnh ở bản ${patch.v}.`, kind: 'patch'});
   const level = draft.pool?.[name] ?? 0, main = level === 2;
@@ -155,12 +155,6 @@ function shown(data, s, seen = new Set()) {
     if (out.length < 2 && wordCount(`${out[0].text} ${r.text}`) <= TEXT_WORDS) out.push(r);
   }
   return {...s, all: s.reasons.filter(r => Math.abs(r.score) >= 0.3 || r.kind === 'main'), reasons: out};
-}
-
-/** Nói rõ gợi ý đang tính theo tình huống nào: chọn sớm khi chưa thấy đối thủ, hay chọn sau khi đã thấy. */
-export function turnNote({lane, enemies}) {
-  const seen = (BOT.includes(lane) ? BOT : [lane]).map(l => enemies[l]).filter(Boolean);
-  return seen.length ? `Đối thủ: ${join(seen)}. Ưu tiên khắc chế.` : 'Chưa biết đối thủ, ưu tiên tướng an toàn.';
 }
 
 export function suggestPicks(data, draft, limit = 3) {

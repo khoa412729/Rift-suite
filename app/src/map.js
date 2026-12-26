@@ -79,12 +79,12 @@ function crab(data, draft, path, edges) {
   if (!foe) return null;
   if (lane === 'jungle') {
     const ahead = ['mid', 'dragon', 'baron'].find(l => mark(l) > 0);
-    return m > 0 ? `Tranh cua phía ${WHERE[path.gank]}: bạn mạnh hơn ${foe} ở cấp 3–4.` : m < 0 ? `Nhường cua khi ${foe} tới trước, lấy cua ở phía còn lại.` : ahead ? `Chỉ tranh cua khi ${join(on(allies, ahead))} đã đẩy lính và tới sông trước địch.` : `Lấy cua ở phía ${foe} vắng mặt, không đổi mạng để tranh.`;
+    return m > 0 ? `Tranh Cua Kỳ Cục phía ${WHERE[path.gank]}: bạn mạnh hơn ${foe} ở cấp 3–4.` : m < 0 ? `Nhường Cua Kỳ Cục khi ${foe} tới trước, lấy con ở phía còn lại.` : ahead ? `Chỉ tranh Cua Kỳ Cục khi ${join(on(allies, ahead))} đã đẩy lính và tới sông trước địch.` : `Lấy Cua Kỳ Cục ở phía ${foe} vắng mặt, không đổi mạng để tranh.`;
   }
   if (lane !== 'mid' || !allies.jungle || !enemies.mid) return null;
-  if (mark('mid') > 0) return `Đẩy lính rồi vào sông giúp ${allies.jungle} tranh cua, bạn mạnh hơn ${enemies.mid} lúc này.`;
-  if (mark('mid') < 0) return `Không vào sông tranh cua: ${enemies.mid} mạnh hơn bạn ở cấp 3–4.`;
-  return m > 0 ? `Vào sông khi ${allies.jungle} tranh cua, ${allies.jungle} mạnh hơn ${foe} ở cấp 3–4.` : m < 0 ? `${foe} mạnh hơn ${allies.jungle} ở cấp 3–4: chỉ vào sông để giúp ${allies.jungle} rút lui.` : null;
+  if (mark('mid') > 0) return `Đẩy lính rồi vào sông giúp ${allies.jungle} tranh Cua Kỳ Cục, bạn mạnh hơn ${enemies.mid} lúc này.`;
+  if (mark('mid') < 0) return `Không vào sông tranh Cua Kỳ Cục: ${enemies.mid} mạnh hơn bạn ở cấp 3–4.`;
+  return m > 0 ? `Vào sông khi ${allies.jungle} tranh Cua Kỳ Cục, ${allies.jungle} mạnh hơn ${foe} ở cấp 3–4.` : m < 0 ? `${foe} mạnh hơn ${allies.jungle} ở cấp 3–4: chỉ vào sông để giúp ${allies.jungle} rút lui.` : null;
 }
 
 /** Baron: đội có hạ nhanh được không, và địch có chiêu nào trúng cả nhóm trong hang hẹp không. */

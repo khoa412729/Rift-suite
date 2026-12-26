@@ -1,23 +1,24 @@
 // Đội hình dị: năm đấu sĩ nặng, năm sát thủ, năm xạ thủ... Lời khuyên cho cả đội phải nhận ra và nói đúng.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, LANES, draft, wordCount} from './load.mjs';
+import {data, LANES, draft, wordCount, seen} from './load.mjs';
 import {suggestPicks} from '../src/pick.js';
 import {makeBuild} from '../src/build.js';
-import {makePlan, makeBrief, planText} from '../src/play.js';
+import {makePlan, planText} from '../src/play.js';
 import {readTeam} from '../src/team.js';
 import {isSquishyCarry, damageOf} from '../src/base.js';
 
 const team = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
 const tag = (n, t) => data.champions[n].tags.includes(t), some = (l, t) => l.some(n => tag(n, t));
-const US = ['Camille', 'Lee Sin', 'Orianna', 'Jinx', 'Thresh'];
+const US = ['Camille', 'Lee Sin', 'Syndra', 'Caitlyn', 'Thresh'];
 const against = (them, lane = 'dragon', us = US) => {
   const all = team(us), me = all[lane];
   delete all[lane];
-  const d = draft({lane, me, allies: all, enemies: team(them)}), plan = makePlan(data, d);
-  return {d, plan, brief: makeBrief(data, d, plan)};
+  const d = draft({lane, me, allies: all, enemies: team(them)});
+  return {d, plan: makePlan(data, d), ...seen(d)};
 };
-const how = b => b.find(x => x.title === 'Hướng thắng').lines.join(' ');
+/** Cách đối phó cả đội địch: dòng "Đối phó" ở giữa trận và lưu ý trong bảng hai đội hình. */
+const how = x => [...x.of('Đối phó'), x.m.comps.them.note].filter(Boolean).join(' ');
 
 const ODD = [
   ['heavy', ['Darius', 'Volibear', 'Mordekaiser', 'Garen', 'Sett'], /chỉ đánh gần[\s\S]*giữ khoảng cách/],
@@ -33,7 +34,7 @@ const ODD = [
 test('đội hình dị nào cũng được nhận ra và phần trước trận nói đúng cách đối phó', () => {
   for (const [id, them, text] of ODD) {
     assert.equal(readTeam(data, them, US).shape, id, them.join(', '));
-    for (const lane of LANES) assert.match(how(against(them, lane).brief), text, `${id} ${lane}`);
+    for (const lane of LANES) assert.match(how(against(them, lane)), text, `${id} ${lane}`);
   }
   assert.equal(readTeam(data, ['Garen', 'Lee Sin', 'Ahri', 'Jinx', 'Thresh'], US).shape, null, 'đội bình thường thì không gán là đội dị');
 });
@@ -55,7 +56,7 @@ test('mới biết một phần đội địch, hoặc có tướng đánh xa xe
 
 test('đội mình không ai đánh xa thì không khuyên thả diều', () => {
   const melee = ['Fiora', 'Lee Sin', 'Akali', 'Yasuo', 'Leona'];
-  const said = how(against(ODD[0][1], 'mid', melee).brief);
+  const said = how(against(ODD[0][1], 'mid', melee));
   assert.doesNotMatch(said, /thả diều|giữ khoảng cách/i);
   assert.match(said, /đẩy nhiều đường/);
 });
@@ -125,8 +126,8 @@ const CLASH = [
   [/đối đầu trực diện|không đối đầu cả nhóm/, /^Tuyến trước đỡ đòn|^Chiếm vị trí trước cửa hang|^Cùng tiến một lúc/],
   [/^Giữ giãn cách, buộc địch/, /giao tranh ở lối hẹp để chiêu trúng/],
 ];
-function agree(plan, brief, at) {
-  const said = [plan.win, plan.dont, plan.power?.text, ...plan.gaps.map(g => g.text), ...plan.phases.find(p => p.id === 'mid').lines, ...brief.at(-1).lines].filter(Boolean);
+function agree(plan, x, at) {
+  const said = [plan.win, plan.dont, plan.power?.text, ...plan.gaps.map(g => g.text), ...plan.phases.find(p => p.id === 'mid').lines, ...x.m.endings.win.map(l => l.text), x.m.comps.them.note].filter(Boolean);
   for (const [a, b] of CLASH) { const x = said.find(l => a.test(l)), y = said.find(l => b.test(l)); assert.ok(!x || !y, `${at}: "${x}" trái với "${y}"`); }
 }
 
@@ -139,18 +140,23 @@ test('mọi đội ghép từ tướng bất kỳ, kể cả năm tướng cùng
   const wins = new Set();
   for (let i = 0; i < 2500; i++) {
     const used = new Set(), them = five(kind(i), used), us = five(i % 5 ? names : kind(i + 1), used), lane = LANES[i % 5], at = `${us.join(', ')} gặp ${them.join(', ')}`;
-    const {d, plan, brief} = against(them, lane, us), build = makeBuild(data, d);
+    const x = against(them, lane, us), {d, plan} = x, build = makeBuild(data, d);
     assert.equal(build.items.length, 6, at);
-    const said = [plan.win, plan.job, plan.dont, ...plan.phases.flatMap(p => p.lines), ...plan.map.times.flatMap(t => t.lines), ...[plan.map.target].filter(Boolean), ...plan.map.wards, plan.map.steal, ...Object.values(plan.states), ...brief.flatMap(b => b.lines)];
+    // Cách thắng của địch nói về đội địch nên xét theo phía bên kia.
+    const theirs = x.m.endings.lose.find(l => l.title === 'Cách thắng của địch');
+    if (theirs) claims(theirs.text, them, us, at);
+    const said = [plan.win, plan.job, plan.dont, ...plan.phases.flatMap(p => p.lines), ...plan.map.times.flatMap(t => t.lines), ...[plan.map.target].filter(Boolean), ...plan.map.wards, plan.map.steal, ...Object.values(plan.states), ...[...x.all].filter(l => l !== theirs?.text).flatMap(l => l.split(/(?<=[.!?]) /))];
     for (const line of said) {
       assert.ok(line && !/undefined|null|\{/.test(line), `${at}: ${line}`);
-      assert.ok(wordCount(line) <= 25, `${wordCount(line)} chữ: ${line}`);
+      // "chiêu 2" là một tên gọi nên tính là một chữ, như W trước đây.
+      const n = wordCount(line.replace(/chiêu (?:[123]|cuối)/gi, 'chiêu'));
+      assert.ok(n <= 25, `${n} chữ: ${line}`);
       claims(line, us, them, at);
     }
-    agree(plan, brief, at);
+    agree(plan, x, at);
     assert.ok(planText(data, d, plan).length > 100);
-    assert.ok(wordCount(brief.flatMap(b => b.lines).join(' ')) <= 125, `${at}: ${brief.flatMap(b => b.lines).join(' ')}`);
-    wins.add(how(brief));
+    assert.ok(wordCount(x.m.reminder) <= 140, `${at}: ${x.m.reminder}`);
+    wins.add(`${how(x)} ${plan.win}`);
   }
   assert.ok(wins.size > 400, `chỉ có ${wins.size} cách đánh khác nhau`);
 });

@@ -40,3 +40,9 @@ export function carryOf(data, allies) {
   const l = Object.values(allies);
   return allies.dragon ?? l.find(n => has(data, n, 'dps') && !has(data, n, 'front')) ?? l.find(n => isSquishyCarry(data, n)) ?? null;
 }
+
+/** Tên ngắn của vị trí, dùng trên nút và bảng. */
+export const LANE_NAME = {baron: 'Baron', jungle: 'Rừng', mid: 'Giữa', dragon: 'Rồng', support: 'Hỗ trợ'};
+export const num = n => String(Math.round(n * 10) / 10).replace('.', ',');
+export const pct = n => `${num(n)}%`;
+export const date = d => /^\d{4}-\d\d-\d\d/.test(d ?? '') ? d.slice(0, 10).split('-').reverse().join('/') : d ?? 'không rõ';

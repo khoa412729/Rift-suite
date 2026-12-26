@@ -1,5 +1,6 @@
 // Viết kết luận của Lab thành câu cho người chơi. Không tự thêm lời khuyên: câu nào cũng ứng với một kết luận của Lab.
 import {join, wordCount} from './base.js';
+import {speak} from './speak.js';
 import {fightPlan, duelPlan, offers, trouble} from '../../lab/fight.js';
 import {gearPlan, gearShift} from '../../lab/gear.js';
 
@@ -16,8 +17,9 @@ const ready = (data, me) => Boolean(data.core) && READY.includes(me);
 const MAX = 25, WHY = {thin: 'mỏng', still: 'không có chiêu cơ động', damage: 'gây nhiều sát thương nhất'};
 const because = why => why.length < 2 && why[0] === 'thin' ? 'mục tiêu mỏng' : Object.keys(WHY).filter(k => why.includes(k)).map(k => WHY[k]).join(', ');
 /** Câu đầu tiên trong các cách viết, từ đủ nhất tới gọn nhất, còn nằm trong giới hạn chữ. */
-const brief = (...l) => l.find(s => wordCount(s) <= MAX) ?? l.at(-1);
-const uses = l => join(l.map(x => `${x.who} dùng ${x.key}`));
+const brief = (...l) => l.find(s => wordCount(speak(s)) <= MAX) ?? l.at(-1);
+/** Hai tướng cùng một ô chiêu thì gộp lại: "Malphite và Leona dùng R". */
+const uses = l => new Set(l.map(x => x.key)).size === 1 ? `${join(l.map(x => x.who))} dùng ${l[0].key}` : join(l.map(x => `${x.who} dùng ${x.key}`));
 
 /** Điều phải làm khi địch có chiêu làm đòn đánh mất tác dụng, nói trong giao tranh. */
 const HALT = {
@@ -35,8 +37,8 @@ export function fightLines(data, draft, covered = '') {
   const p = ready(data, draft.me) ? fightPlan(coreOf(data), draft) : null;
   if (!p) return null;
   const {who, thin, why} = p.target, go = p.reach ? `${p.reach} tới ${who}` : `đánh ${who}`, fronts = Object.values(draft.allies).some(n => data.champions[n].tags.includes('front'));
-  const wait = (l, k) => `Chờ ${uses(p.wait.slice(0, l))}, sau đó ${thin ? `${go}: ${because(why.slice(0, k))}` : 'đánh tướng đứng gần nhất: địch không có mục tiêu mỏng'}.`;
-  const first = p.wait.length ? brief(wait(2, 2), wait(2, 1), wait(1, 1))
+  const wait = (l, k) => `Chờ ${uses(p.wait.slice(0, l))}, sau đó ${thin ? `${go}${k ? `: ${because(why.slice(0, k))}` : ''}` : `đánh tướng đứng gần nhất${k ? ': địch không có mục tiêu mỏng' : ''}`}.`;
+  const many = p.wait.length > 1 && wordCount(speak(wait(2, 1))) <= MAX ? 2 : 1, first = p.wait.length ? brief(wait(many, 2), wait(many, 1))
     : thin ? `Địch khó giữ chân bạn: vào giao tranh ngay sau đồng đội, ${go} trước.` : 'Địch khó giữ chân bạn nhưng không có mục tiêu mỏng: vào sau đồng đội, đánh tướng đứng gần nhất.';
   const heard = x => new RegExp(`(?<![\\p{L}])${x.key} của ${x.who}|${x.who} (đã )?(dùng|còn|bật) [QWER, và]*${x.key}`, 'u').test(covered), deny = p.deny.find(x => x.w > 1 && !heard(x)), {last, saver, opener} = p;
   const more = [
@@ -44,7 +46,8 @@ export function fightLines(data, draft, covered = '') {
     last?.kind === 'undying' && !heard(last) && `Khi ${last.who} dùng ${last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`,
     deny && HALT[deny.kind](deny), saver && SAVES[saver.kind](saver), opener && `Để ${opener.who} mở giao tranh bằng ${opener.key}, sau đó bạn mới vào.`,
   ].filter(Boolean);
-  return {lines: [first, ...more].slice(0, 3), target: who, thin};
+  // `bare`: câu đầu bỏ phần lý do, dùng ở nơi lý do đã đứng ngay phía trên.
+  return {lines: [first, ...more].slice(0, 3), bare: p.wait.length ? wait(many, 0) : first, target: who, thin, why: thin ? because(why) : null};
 }
 
 const LANE = {

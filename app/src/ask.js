@@ -1,14 +1,15 @@
 // Nói chuyện với Claude: gom kết luận của Core và Lab về trận này thành chữ, giao việc, rồi đọc lại câu trả lời.
 // Hàm thuần: không gọi Claude ở đây (ai.js gọi). Chỉ có trong bản dùng với AI, bản chạy offline không dùng tới.
-import {LANES, LANE_VN, lanesOf, facing, join, plain} from './base.js';
+import {LANES, LANE_VN, LANE_NAME as LANE, lanesOf, facing, join, plain, num, date} from './base.js';
 import {patchEffect} from './patch.js';
 import {readTeam, gapsOf, powerOf} from './team.js';
 import {combos, duel} from './lab.js';
 import {scorePick, suggestPicks, suggestBans, assignLanes} from './pick.js';
-import {newMatch, mineOf, bansOf, restore, search} from './draft.js';
+import {ORDER, mineOf, banNames, readState} from './state.js';
+import {search} from './search.js';
+import {speak} from './speak.js';
 import {makeBuild} from './build.js';
 import {makePlan, planText} from './play.js';
-import {LANE, num, day} from './view.js';
 
 const DMG = {ad: 'vật lý', ap: 'phép', mix: 'hỗn hợp'};
 /** Nghĩa của từng từ trong abilities.json. */
@@ -35,7 +36,7 @@ const blocks = l => l.filter(Boolean).join('\n\n');
 /** Một tướng gói trong một dòng: vai trò, đặc điểm, chiêu nào làm được gì. */
 export function about(data, name) {
   const c = data.champions[name], kit = Object.entries(data.abilities?.[name] ?? {}).map(([s, f]) => `${s === 'P' ? 'nội tại' : s} ${say(f.split(' '), ABILITY)}`);
-  return `- ${name}: ${c.role}. Sát thương ${DMG[c.dmg]}. Đặc điểm: ${say(c.tags, TRAIT)}.${kit.length ? ` Chiêu cần nhớ: ${kit.join('; ')}.` : ''}`;
+  return speak(`- ${name}: ${c.role}. Sát thương ${DMG[c.dmg]}. Đặc điểm: ${say(c.tags, TRAIT)}.${kit.length ? ` Chiêu cần nhớ: ${kit.join('; ')}.` : ''}`);
 }
 
 const rate = (data, n, lane) => { const r = data.meta.lanes[lane]?.[n]; return r ? `thắng ${num(r[0])}%, chọn ${num(r[1])}%, cấm ${num(r[2])}%` : 'ít được chọn ở vị trí này nên chưa có số liệu'; };
@@ -59,7 +60,7 @@ export function factsText(data, draft, {red = null} = {}) {
   out.push(box('TƯƠNG TÁC', [...new Set(vs)]));
 
   const stats = LANES.flatMap(l => [us[l], them[l]].filter(Boolean).map(n => `- ${n} (${LANE[l]}): ${rate(data, n, l)}${patched(data, n, l)}`));
-  if (stats.length) out.push(box(`SỐ LIỆU ngày ${day(data.meta.date)}, ${data.meta.source}, ${data.meta.tier}`, stats));
+  if (stats.length) out.push(box(`SỐ LIỆU ngày ${date(data.meta.date)}, ${data.meta.source}, ${data.meta.tier}`, stats));
 
   const mine = readTeam(data, names(us), names(them)), foe = readTeam(data, names(them), names(us)), notes = [];
   if (mine) notes.push(`- Lối chơi của đội ta: ${mine.plan}. ${mine.win}`);
@@ -78,14 +79,14 @@ export function factsText(data, draft, {red = null} = {}) {
     out.push(box('TRANG BỊ TÍNH SẴN', [`- Theo trận: ${buy(data, b)}`, ...b.why ? [`- Lý do: ${b.why}`] : [], ...['ahead', 'behind'].map(m => `- Khi ${m === 'ahead' ? 'lợi thế' : 'bất lợi'}: ${buy(data, makeBuild(data, draft, m))}`), ...b.swaps.map(s => `- Có thể đổi: ${item(s.item)} thay ${item(s.out)}. ${s.when}`),
       `- Khởi đầu ${item(b.start)}. Phép: ${b.spells.map(s => data.spells[s]).join(', ')}. Ngọc: ${b.runes.map(r => data.runes[r].vn).join(', ')}. Ưu tiên nâng ${b.skill[0]} rồi ${b.skill[1]}.`]));
   }
-  return blocks(out);
+  return speak(blocks(out));
 }
 
 const RULES = `Bạn là trợ lý trước trận cho một người chơi Liên Minh Huyền Thoại: Tốc Chiến (Wild Rift). Người chơi đang ở màn hình cấm chọn hoặc tải trận, đọc trên điện thoại và chỉ có dưới một phút.
 
 Cách suy nghĩ
 - Xét cả mười tướng cùng lúc: ai mở giao tranh, ai gây sát thương chính, chiêu nào của bên này vô hiệu chiêu nào của bên kia, đội hình có gì khác thường.
-- Mỗi lời khuyên phải gắn với trận này, nêu rõ tên tướng, ô chiêu Q, W, E, R hoặc trang bị. Câu nào đúng với mọi trận thì bỏ.
+- Mỗi lời khuyên phải gắn với trận này, nêu rõ tên tướng, chiêu hoặc trang bị. Câu nào đúng với mọi trận thì bỏ.
 - Phần dữ liệu bên dưới đúng với phiên bản đang chơi. Nhiều tướng trong Tốc Chiến có bộ chiêu và trang bị khác bản máy tính, nên khi trí nhớ của bạn khác dữ liệu thì theo dữ liệu.
 - Phần NHẬN ĐỊNH SẴN và TRANG BỊ TÍNH SẴN do một bộ luật viết tay tạo ra. Dùng làm điểm xuất phát, kiểm tra lại, và chọn khác đi khi trận này có lý do cụ thể.
 - Chỗ chưa biết, chẳng hạn địch chưa chọn đủ, thì nói theo khả năng dễ xảy ra nhất và ghi rõ là dự đoán.
@@ -94,6 +95,7 @@ Cách suy nghĩ
 Cách viết
 - Tiếng Việt, văn viết, câu ngắn, mỗi dòng tối đa 25 từ. Gọi người chơi là "bạn".
 - Dùng thống nhất: đội ta, đội địch, tướng đỡ đòn, chiêu cơ động, cấu rỉa, áp sát, khống chế, trang bị, giao tranh, lợi thế, bất lợi. Giữ nguyên tên tướng tiếng Anh.
+- Gọi chiêu theo bản tiếng Việt của trò chơi: nội tại, chiêu 1, chiêu 2, chiêu 3, chiêu cuối. Không viết Q, W, E, R.
 - Không mở đầu, không kết luận, không nhắc tới dữ liệu, bộ luật hay chính bạn.
 - Tên trang bị, ngọc và phép chỉ lấy trong DANH MỤC, chép đúng từng chữ và đặt trong hai lớp ngoặc vuông, ví dụ [[Giáp Gai]].`;
 
@@ -119,21 +121,18 @@ export function analysisPrompt(data, draft, opt) {
       '## doi-do', 'Một tới ba dòng: [[Trang bị mua thêm]] | [[Trang bị bỏ ra]] | tình huống cần đổi', '## dau-tran', 'Một tới hai dòng.', '## giua-tran', 'Một tới hai dòng.', '## cuoi-tran', 'Một tới hai dòng.', '## muc-tieu', 'Ba tới năm dòng theo thời gian, việc của bạn ở từng mốc với hai đội hình này: Phút 1:30, Phút 6, Phút 11, Phút 19 hoặc Cắm mắt | việc cần làm. Mốc nào không có gì riêng thì bỏ.'].join('\n')]);
 }
 
-/** Khi người chơi bật chỉ gợi ý trong tướng của mình: các tướng đó ở vị trí này. Không còn tướng nào thì không giới hạn. */
-const onlyMine = (data, draft) => { const {us, them} = sides(draft), gone = [...names(us), ...names(them), ...draft.bans ?? []], l = draft.onlyPool ? Object.keys(draft.pool ?? {}).filter(n => data.builds[n]?.[draft.lane] && !gone.includes(n)) : []; return l.length ? l : null; };
-
 /** Gợi ý chọn hoặc gợi ý cấm cho người chơi. */
 export function picksPrompt(data, draft, kind) {
   const pool = Object.entries(draft.pool ?? {}), main = pool.filter(([, l]) => l === 2).map(([n]) => n), can = pool.filter(([, l]) => l === 1).map(([n]) => n);
   if (kind === 'ban') {
     const l = suggestBans(data, draft, 12);
-    return blocks([brief(data, draft), box('TƯỚNG ĐÁNG CẤM THEO BỘ LUẬT', l.map(s => `${about(data, s.name)} ${LANE[s.lane]}, ${rate(data, s.name, s.lane)}. ${s.reasons[0].text}`)), ...main.length ? [`Tướng sở trường của người chơi: ${main.join(', ')}.`] : [],
+    return blocks([brief(data, draft), speak(box('TƯỚNG ĐÁNG CẤM THEO BỘ LUẬT', l.map(s => `${about(data, s.name)} ${LANE[s.lane]}, ${rate(data, s.name, s.lane)}. ${s.reasons[0].text}`))), ...main.length ? [`Người chơi dự định chọn: ${main.join(', ')}.`] : [],
       `VIỆC CẦN LÀM: người chơi chỉ được cấm một tướng. Chọn tướng người chơi nên cấm, vừa nguy hiểm với riêng trận này vừa hay gặp. Viết đúng ba dòng: dòng đầu là tướng nên cấm, hai dòng sau là dự phòng khi tướng đó đã bị cấm. Không chọn tướng đã cấm hoặc đã chọn, không nói về việc đội địch nên cấm ai. ${FORMAT}`, `## nen-cam\nTên tướng | lý do gắn với ${draft.me ?? draft.plan ?? 'vị trí của bạn'} và đội hình đang có, tối đa 18 từ`]);
   }
-  const list = suggestPicks(data, draft, 12).picks, limit = onlyMine(data, draft);
-  return blocks([brief(data, draft), box('ỨNG VIÊN THEO BỘ LUẬT', list.map(s => `${about(data, s.name)} ${rate(data, s.name, draft.lane)}. ${s.all.filter(r => r.kind !== 'meta').slice(0, 5).map(r => r.text).join(' ')}`)),
-    ...main.length ? [`Tướng sở trường của người chơi: ${main.join(', ')}. Luôn có ít nhất một tướng trong số này nếu hợp trận.`] : [], ...can.length ? [`Tướng người chơi chơi được: ${can.join(', ')}.`] : [], ...limit ? [`Chỉ được gợi ý trong các tướng: ${limit.join(', ')}.`] : [],
-    `VIỆC CẦN LÀM: chọn ba tướng hợp nhất cho người chơi ở vị trí ${LANE[draft.lane]}, hợp nhất đứng trước. Tính cả những tướng địch và đồng đội chưa chọn. ${limit ? '' : 'Được chọn ngoài danh sách ứng viên. '}Không chọn tướng đã cấm hoặc đã chọn. ${FORMAT}`,
+  const list = suggestPicks(data, draft, 12).picks;
+  return blocks([brief(data, draft), speak(box('ỨNG VIÊN THEO BỘ LUẬT', list.map(s => `${about(data, s.name)} ${rate(data, s.name, draft.lane)}. ${s.all.filter(r => r.kind !== 'meta').slice(0, 5).map(r => r.text).join(' ')}`))),
+    ...main.length ? [`Người chơi dự định chọn: ${main.join(', ')}. Đưa tướng này vào ba gợi ý nếu hợp trận.`] : [], ...can.length ? [`Tướng người chơi thường dùng: ${can.join(', ')}.`] : [],
+    `VIỆC CẦN LÀM: chọn ba tướng hợp nhất cho người chơi ở vị trí ${LANE[draft.lane]}, hợp nhất đứng trước. Tính cả những tướng địch và đồng đội chưa chọn. Được chọn ngoài danh sách ứng viên. Không chọn tướng đã cấm hoặc đã chọn. ${FORMAT}`,
     '## nen-chon\nTên tướng | lý do chính gắn với đội hình hai bên, tối đa 18 từ | điều cần lưu ý khi chọn, tối đa 14 từ\n## nen-tranh\nMột dòng: Tên tướng phổ biến ở vị trí này nhưng không hợp trận | lý do']);
 }
 
@@ -147,8 +146,8 @@ export function askTurns(data, draft, {analysis = '', past = [], question, image
 }
 
 /** Đọc ảnh màn hình cấm chọn hoặc màn hình tải trận. */
-export function readPrompt(data, m) {
-  const mine = mineOf(m);
+export function readPrompt(data, s) {
+  const mine = mineOf(s);
   return `Ảnh đính kèm là màn hình Liên Minh Huyền Thoại: Tốc Chiến (Wild Rift), thường là màn hình cấm chọn hoặc màn hình tải trận. Nhận ra các tướng trong ảnh và ghi lại đội hình.
 
 - Ở màn hình cấm chọn, đội của người chơi thường nằm bên trái, đội địch bên phải, tướng bị cấm là các ảnh nhỏ phía trên. Đọc theo thứ tự từ trên xuống.
@@ -156,7 +155,7 @@ export function readPrompt(data, m) {
 - Nhận tướng theo ảnh, theo tên hiện trên màn hình, kể cả khi đang mặc trang phục. Tên người chơi không phải tên tướng.
 - Chưa chắc chắn về tướng nào thì vẫn ghi khả năng cao nhất và thêm tên đó vào "unsure". Hoàn toàn không nhận ra thì bỏ qua.
 - "lane" là một trong ${LANES.join(', ')} khi ảnh cho thấy vị trí, không thì null. baron là đường đơn, jungle là đi rừng, mid là đường giữa, dragon là xạ thủ, support là hỗ trợ.
-- "me" là tướng của người chơi khi ảnh đánh dấu rõ, không thì null.${mine ? ` Trước ảnh này người chơi đã chọn ${mine}.` : ''} Người chơi đi vị trí ${m.lane}.
+- "me" là tướng của người chơi khi ảnh đánh dấu rõ, không thì null.${mine ? ` Trước ảnh này người chơi đã chọn ${mine}.` : ''}${s.playerRole ? ` Người chơi đi vị trí ${s.playerRole}.` : ''}
 
 Tên tướng chỉ lấy trong danh sách: ${Object.keys(data.champions).join(', ')}.
 
@@ -174,7 +173,7 @@ export function parse(text, {done = true} = {}) {
     // Còn đang viết thì chờ hết dòng mới hiện, để màn hình không nhảy theo từng chữ.
     if (!key || !line || !done && i === lines.length - 1) return;
     const cells = line.replace(/^(?:[-*•]|\d+[.)])\s+/, '').split('|').map(s => s.trim()).filter(Boolean);
-    if (cells.length) (out[key] ??= []).push(cells);
+    if (cells.length) (out[key] ??= []).push(speak(cells));
   });
   return out;
 }
@@ -217,13 +216,13 @@ export function readPicks(data, draft, parts, kind) {
   const {us, them} = sides(draft), used = new Set([...names(us), ...names(them), ...draft.bans ?? []]), seen = new Set(), free = n => n && !used.has(n) && !seen.has(n) && Boolean(seen.add(n));
   const rows = (key, max) => (parts[key] ?? []).map(([n, ...why]) => ({name: nameOf(data, n), why: why.map(tidy)})).filter(r => r.why.length && free(r.name)).slice(0, max);
   if (kind === 'ban') return {avoid: null, list: rows('nen-cam', 3).map(({name, why}) => { const lane = lanesOf(data, name).find(l => data.meta.lanes[l][name]) ?? lanesOf(data, name)[0] ?? draft.lane; return {name, lane, ban: Math.max(0, ...LANES.map(l => data.meta.lanes[l][name]?.[2] ?? 0)), reasons: [{score: 1, text: why[0]}]}; })};
-  const mine = onlyMine(data, draft), list = rows('nen-chon', 8).filter(r => !mine || mine.includes(r.name)).slice(0, 3).map(({name, why: [good, care]}) => { const s = scorePick(data, draft, name); return {...s, all: s.reasons, reasons: [{score: 1, text: good}, ...care ? [{score: -1, text: care}] : []]}; });
+  const list = rows('nen-chon', 3).map(({name, why: [good, care]}) => { const s = scorePick(data, draft, name); return {...s, all: s.reasons, reasons: [{score: 1, text: good}, ...care ? [{score: -1, text: care}] : []]}; });
   const avoid = rows('nen-tranh', 1).map(({name, why}) => ({name, reasons: [{score: -1, text: why[0]}]}))[0] ?? null;
   return {list, avoid};
 }
 
 /** Đưa đội hình đọc từ ảnh vào trận. Đội nào có trong ảnh thì thay, đội nào không có thì giữ nguyên. */
-export function applyReading(data, m, raw) {
+export function applyReading(data, s, raw) {
   const list = x => Array.isArray(x) ? x : [], unknown = [], seen = new Set();
   const read = x => {
     const said = String(x?.name ?? (typeof x === 'string' ? x : '')).trim(), name = nameOf(data, said);
@@ -233,22 +232,24 @@ export function applyReading(data, m, raw) {
   const side = l => list(l).map(read).filter(Boolean).slice(0, 5), us = side(raw?.allies), them = side(raw?.enemies), said = nameOf(data, raw?.me);
   if (said && us.length && us.length < 5 && !seen.has(said)) { seen.add(said); us.push({name: said, lane: null}); }
   const ours = side(raw?.bans?.allies), theirs = side(raw?.bans?.enemies), count = us.length + them.length + ours.length + theirs.length;
-  if (!count) return {match: m, unknown, unsure: [], guessed: false, count};
+  if (!count) return {state: s, unknown, unsure: [], guessed: false, side: false, count};
 
-  const has = n => n && us.some(x => x.name === n), old = mineOf(m), lane = has(said) ? us.find(x => x.name === said).lane ?? (LANES.includes(raw?.lane) ? raw.lane : m.lane) : m.lane;
-  const sure = [said, old].find(has) ?? us.find(x => x.lane === lane)?.name ?? null, guess = !sure && us.length === 5 ? assignLanes(data, us.map(x => x.name), {}, LANES)[lane] ?? null : null, me = sure ?? guess;
-  let {slot} = m, allies = m.allies;
-  if (us.length) {
-    if (me) { slot = us.findIndex(x => x.name === me); allies = [0, 1, 2, 3, 4].map(i => us[i]?.name ?? null); } else { const rest = us.map(x => x.name); allies = [0, 1, 2, 3, 4].map(i => i === slot ? null : rest.shift() ?? null); }
-  }
-  const enemies = them.length ? [0, 1, 2, 3, 4].map(i => them[i]?.name ?? null) : m.enemies.map(n => us.some(x => x.name === n) ? null : n), at = l => Object.fromEntries(l.filter(x => x.lane).map(x => [x.lane, x.name]));
-  if (!us.length) allies = allies.map(n => them.some(x => x.name === n) && n !== old ? null : n);
-  const banned = (l, k) => l.length ? l.map(x => x.name) : k.flatMap(s => bansOf(m, s)), foeBans = banned(theirs, ['enemies']), mine = foeBans.includes(m.myBan) ? null : m.myBan;
+  const has = n => n && us.some(x => x.name === n), old = mineOf(s), lane = has(said) ? us.find(x => x.name === said).lane ?? (LANES.includes(raw?.lane) ? raw.lane : s.playerRole) : s.playerRole;
+  const sure = [said, old].find(has) ?? us.find(x => x.lane && x.lane === lane)?.name ?? null, guess = !sure && lane && us.length === 5 ? assignLanes(data, us.map(x => x.name), {}, LANES)[lane] ?? null : null, me = sure ?? guess;
+  const draftSide = s.draftSide ?? 'first', pickOrder = me ? us.findIndex(x => x.name === me) + 1 : s.pickOrder, [a, b] = draftSide === 'first' ? ['B', 'R'] : ['R', 'B'], draft = {...s.draft}, none = {champion: null, role: null};
+  // Chưa biết đâu là tướng của người chơi thì chừa đúng lượt của người chơi.
+  const put = (team, key, skip) => { const rest = [...team]; for (const i of [1, 2, 3, 4, 5]) { const x = i === skip ? null : rest.shift(); draft[key + i] = x ? {champion: x.name, role: x.lane} : none; } };
+  if (us.length) put(us, a, me ? null : pickOrder);
+  if (them.length) put(them, b, null);
+  const fresh = new Set([...us, ...them].map(x => x.name)), free = x => fresh.has(x.champion) ? none : x;
+  for (const i of [1, 2, 3, 4, 5]) { if (!us.length) draft[a + i] = free(draft[a + i]); if (!them.length) draft[b + i] = free(draft[b + i]); }
+  if (me && lane) draft[a + pickOrder] = {champion: me, role: lane};
   // Ảnh không cho biết tướng nào do chính người chơi cấm, nên giữ tướng đã ghi từ trước.
-  const bans = [...new Set([...mine ? [mine] : [], ...banned(ours, ['me', 'allies']), ...foeBans])];
-  const match = restore(data, JSON.stringify({...newMatch(m), lane, slot, allies, enemies, fixed: {allies: us.length ? at(us) : m.fixed.allies, enemies: them.length ? at(them) : m.fixed.enemies}, bans, foeBans, myBan: mine, plan: m.plan}));
-  const here = new Set([...match.allies, ...match.enemies, ...match.bans]);
-  return {match, unknown, unsure: [...new Set(list(raw?.unsure).map(n => nameOf(data, n?.name ?? n)))].filter(n => here.has(n)), guessed: Boolean(guess), count};
+  const five = l => [0, 1, 2, 3, 4].map(i => l[i] ?? null), keep = l => l.map(n => fresh.has(n) ? null : n), foes = theirs.map(x => x.name), mine = s.myBan && !seen.has(s.myBan) ? s.myBan : ours.some(x => x.name === s.myBan) ? s.myBan : null;
+  const allyBans = ours.length ? five([...new Set([...mine ? [mine] : [], ...ours.map(x => x.name)])]) : keep(s.allyBans).map(n => foes.includes(n) ? null : n), enemyBans = foes.length ? five(foes) : keep(s.enemyBans).map(n => ours.some(x => x.name === n) ? null : n);
+  const {state} = readState({...s, draftSide, pickOrder, playerRole: lane, draft, allyBans, enemyBans, myBan: mine, confirmed: {setup: true, ban: true, pick: false}, stage: 'pick'}, data);
+  const here = new Set([...ORDER.map(id => state.draft[id].champion), ...banNames(state)]);
+  return {state, unknown, unsure: [...new Set(list(raw?.unsure).map(n => nameOf(data, n?.name ?? n)))].filter(n => here.has(n)), guessed: Boolean(guess), side: !s.draftSide, count};
 }
 
 /** Dấu của một trận: đội hình đổi thì nội dung AI đã viết không còn dùng được. */

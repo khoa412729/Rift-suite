@@ -189,7 +189,7 @@ export function applyUpdates(data, u) {
     const fix = (b, type) => {
       const list = [...b.items];
       list.forEach((n, i) => { if (!items[n]) list[i] = standIn(tally, items, type, list, i) ?? list[i]; });
-      return {...b, items: list, ...b.boots && !items[b.boots] ? {boots: Object.keys(items).find(n => items[n].boots)} : {}};
+      return {...b, items: list, ...b.pool ? {pool: b.pool.filter(n => items[n])} : {}, ...b.boots && !items[b.boots] ? {boots: Object.keys(items).find(n => items[n].boots)} : {}};
     };
     for (const [n, ls] of Object.entries(builds)) {
       builds[n] = Object.fromEntries(Object.entries(ls).map(([l, b]) => [l, {...fix(b, b.type), ...b.alt ? {alt: fix(b.alt, b.alt.type ?? b.type)} : {}}]));
@@ -214,12 +214,6 @@ export function patchEffect(data, name, lane) {
     v ??= p.v;
   }
   return dir ? {dir: Math.max(-2, Math.min(2, dir)), v} : null;
-}
-
-/** Món vừa được chỉnh ở bản mới nhất chưa phản ánh vào số liệu. */
-export function itemChange(data, name) {
-  for (const p of freshPatches(data)) { const i = p.items.find(x => x.name === name && x.dir); if (i) return {dir: i.dir, v: p.v}; }
-  return null;
 }
 
 export function restoreUpdates(data, text) {

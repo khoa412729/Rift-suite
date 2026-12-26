@@ -3,9 +3,9 @@
   "source": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/",
   "also": ["https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/", "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-70/"],
   "times": [
-    {"id": "crab", "at": "1:30", "what": "Cua"},
-    {"id": "first", "at": "6:00", "what": "Rồng và Sứ Giả"},
-    {"id": "baron", "at": "11:00", "what": "Baron"},
+    {"id": "crab", "at": "1:30", "what": "Cua Kỳ Cục"},
+    {"id": "first", "at": "6:00", "what": "Rồng và Sứ Giả Khe Nứt"},
+    {"id": "baron", "at": "11:00", "what": "Baron Nashor"},
     {"id": "elder", "at": "19:00", "what": "Rồng Ngàn Tuổi"}
   ]
 }

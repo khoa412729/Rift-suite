@@ -9,37 +9,55 @@ const text = p => fs.readFileSync(at(p), 'utf8');
 const base64 = p => fs.readFileSync(at(p)).toString('base64');
 const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'items', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'map', 'meta'];
 /** Dữ kiện của Core và phần tính của Lab nằm ở thư mục riêng của chúng, dùng chung với Yi Lab. */
-const CORE = ['champions', 'items', 'runes', 'spells'], LAB = ['read', 'unit', 'fight', 'gear'];
-const MODULES = ['base', 'patch', 'team', 'lab', ...LAB, 'tell', 'pick', 'draft', 'build', 'map', 'play', 'view', 'ui'];
-const AI = ['ask', 'ai'], AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html', LIMIT = 2_500_000;
+const CORE = ['champions', 'items', 'runes', 'spells'], VENDOR = ['preact', 'preact-hooks', 'htm'];
+const AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html', LIMIT = 2_500_000;
 
 const tables = (names, dir) => Object.fromEntries(names.map(t => [t, JSON.parse(text(`${dir}/${t}.json`))]));
 export const loadData = () => ({...tables(TABLES, 'data'), core: tables(CORE, '../core')});
 
-/** Mỗi module thành một hàm chạy ngay, trả về những gì nó export; nhờ vậy tên trùng nhau không đụng nhau. */
-function bundle(name) {
-  const names = [];
-  const code = text(LAB.includes(name) ? `../lab/${name}.js` : `src/${name}.js`)
-    .replace(/^import \{([^}]+)\} from '(?:\.\/|\.\.\/\.\.\/lab\/)(\w+)\.js';$/gm, 'const {$1} = $$$2;')
-    .replace(/^export (const|function) (\w+)/gm, (_, kind, id) => { names.push(id); return `${kind} ${id}`; });
-  if (/^(import|export) /m.test(code)) throw new Error(`${name}.js có kiểu import/export chưa hỗ trợ`);
-  return `const $${name} = (() => {\n${code}\nreturn {${names.join(', ')}};\n})();`;
+const ROOT = fileURLToPath(at('..')), IMPORT = /^import \{([^}]+)\} from '(\.[^']+\.js)';$/gm;
+const idOf = url => `$${fileURLToPath(url).slice(ROOT.length).replace(/^app\//, '').replace(/\.js$/, '').replace(/\W/g, '_')}`;
+/**
+ * Gộp một module và mọi module nó cần, cái được cần đứng trước. Mỗi module thành một hàm chạy ngay,
+ * trả về những gì nó export; nhờ vậy tên trùng nhau không đụng nhau.
+ */
+function bundle(entry, done = new Map(), open = new Set()) {
+  if (done.has(entry.href)) return done;
+  if (open.has(entry.href)) throw new Error(`${entry.pathname} nằm trong một vòng import`);
+  open.add(entry.href);
+  const source = fs.readFileSync(entry, 'utf8'), names = [], own = list => list.split(',').map(x => x.trim().split(/\s*:\s*/).at(-1)).filter(Boolean);
+  for (const [, , from] of source.matchAll(IMPORT)) bundle(new URL(from, entry), done, open);
+  const code = source
+    .replace(IMPORT, (_, list, from) => `const {${list.replace(/(\w+) as (\w+)/g, '$1: $2')}} = ${idOf(new URL(from, entry))};`)
+    .replace(/^export (const|(?:async )?function|class) (\w+)/gm, (_, kind, id) => { names.push(id); return `${kind} ${id}`; })
+    .replace(/^export const \{([^}]+)\} = /gm, (_, list) => { names.push(...own(list)); return `const {${list}} = `; })
+    .replace(/^export \{([^}]+)\};$/gm, (_, list) => { names.push(...own(list)); return ''; });
+  if (/^(import|export) /m.test(code)) throw new Error(`${entry.pathname} có kiểu import/export chưa hỗ trợ`);
+  return done.set(entry.href, `const ${idOf(entry)} = (() => {\n${code}\nreturn {${names.join(', ')}};\n})();`);
 }
 
 /** Trang trên claude.ai có chính sách riêng về nội dung được tải nên bỏ thẻ của bản offline, và có dòng mô tả để tìm thấy trong thư viện. */
 const forClaude = html => html.replace('<html lang="vi">', '<html lang="vi" class="ai">').replace(', viewport-fit=cover', '').replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, '')
   .replace('<title>Rift Suite</title>', '<title>Rift Strat AI</title>\n<meta name="claude:search" content="Trợ lý cấm chọn cho Liên Minh Huyền Thoại: Tốc Chiến (Wild Rift). Người chơi chạm vào lưới tướng hoặc gửi ảnh màn hình để nhập hai đội; Claude gợi ý chọn, cấm, trang bị và kế hoạch cho đúng trận đó, rồi trả lời câu hỏi thêm. Giao diện tối, có ảnh tướng và trang bị. Còn gọi là Strategist, draft helper, pre-match companion.">');
 
+/** Hai thư viện giao diện được nhúng nguyên bản, kèm giấy phép ngay trong file. */
+function vendor() {
+  const licence = text('assets/vendor/LICENSE-preact.txt').trim();
+  if (licence.includes('*/')) throw new Error('Giấy phép có dấu đóng chú thích');
+  return `/*! Preact 10.29.8, https://preactjs.com\n${licence}\n\nhtm 3.1.1, Apache-2.0, https://github.com/developit/htm */\n${VENDOR.map(n => text(`assets/vendor/${n}.js`)).join('\n')}`;
+}
+
 export function buildPage({ai = false} = {}) {
   const inline = v => JSON.stringify(v).replaceAll('<', '\\u003c');
   const fonts = JSON.parse(text('assets/fonts.json')).map(f =>
-    `@font-face{font-family:"Be Vietnam Pro";font-weight:${f.weight};font-display:swap;src:url(data:font/woff2;base64,${base64(`assets/${f.file}`)}) format("woff2");unicode-range:${f.range}}`).join('\n');
+    `@font-face{font-family:"${f.family ?? 'Be Vietnam Pro'}";font-weight:${f.weight};font-display:swap;src:url(data:font/woff2;base64,${base64(`assets/${f.file}`)}) format("woff2");unicode-range:${f.range}}`).join('\n');
   // Nhúng ảnh thẳng vào chỗ dùng. Đặt trong biến CSS thì mỗi lần vẽ lại trình duyệt phải chép cả megabyte chữ, chậm hơn nhiều lần.
-  const css = ['faces', 'posters', 'icons'].reduce((s, n) => s.replace(`var(--${n})`, () => `url(data:image/webp;base64,${base64(`assets/${n}.webp`)})`), `${text('src/style.css')}${ai ? text('src/ai.css') : ''}`);
-  const style = `${fonts}\n${css}`;
-  const script = `'use strict';\n${[...MODULES, ...ai ? AI : []].map(bundle).join('\n')}\n$ui.start(${inline(loadData())}, ${inline(JSON.parse(text('assets/pictures.json')))}${ai ? ', $ai.mount' : ''});\n`;
-  const html = text('src/index.html');
-  return (ai ? forClaude(html) : html).replace('/*STYLE*/', () => style).replace('/*SCRIPT*/', () => script);
+  const css = ['faces', 'posters', 'icons'].reduce((s, n) => s.replace(`var(--${n})`, () => `url(data:image/webp;base64,${base64(`assets/${n}.webp`)})`), `${text('ui/app.css')}${ai ? text('ui/ai.css') : ''}`);
+  const code = [...bundle(at(ai ? 'ui/ai.js' : 'ui/main.js')).values()].join('\n'), start = ai ? '$ui_ai.start' : '$ui_main.start';
+  const script = `${vendor()}\n(() => {\n'use strict';\n${code}\n${start}(${inline(loadData())}, ${inline(JSON.parse(text('assets/pictures.json')))});\n})();\n`;
+  if (/<\/script/i.test(script)) throw new Error('Mã có thẻ đóng script, trang sẽ hỏng');
+  const html = text('ui/index.html');
+  return (ai ? forClaude(html) : html).replace('/*STYLE*/', () => `${fonts}\n${css}`).replace('/*SCRIPT*/', () => script);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -1,10 +1,10 @@
 // Strat nói lại kết luận của Lab: đúng người, đúng chiêu, ngắn, không trái với phần còn lại của kế hoạch.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, LANES, draft, wordCount, randomDraft} from './load.mjs';
+import {data, LANES, draft, wordCount, randomDraft, seen} from './load.mjs';
 import {fightLines, laneLine, coreOf} from '../src/tell.js';
 import {makeBuild} from '../src/build.js';
-import {makePlan, makeBrief} from '../src/play.js';
+import {makePlan} from '../src/play.js';
 
 const YI = 'Master Yi', five = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
 const US = ['Ornn', null, 'Orianna', 'Jinx', 'Nami'], yi = (them, us = US, lane = 'jungle') => draft({lane, me: YI, allies: five(us), enemies: five(them)});
@@ -24,7 +24,7 @@ test('chỉ Master Yi dùng câu do Lab tính, tướng khác giữ câu viết 
 });
 
 test('câu giao tranh nêu đúng chiêu phải chờ, đúng mục tiêu và vì sao', () => {
-  assert.match(said(['Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona'])[0], /^Chờ \S.* dùng [QWER] và \S.* dùng [QWER], sau đó Q tới Ashe: /);
+  assert.match(said(['Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona'])[0], /^Chờ \S.*( dùng [QWER])? và \S.* dùng [QWER], sau đó Q tới Ashe: /);
   assert.match(said(['Tryndamere', 'Kindred', 'Katarina', 'Ezreal', 'Yuumi'])[0], /^Địch khó giữ chân bạn: .*Q tới Ezreal/);
   assert.match(said(['Dr. Mundo', 'Sion', 'Galio', "Cho'Gath", 'Braum'])[0], /đánh tướng đứng gần nhất.*không có mục tiêu mỏng/);
 });
@@ -49,9 +49,11 @@ test('800 trận của Yi: câu ngắn, đúng người, và cả kế hoạch c
     const r = randomDraft(i, {full: true}), d = {...r, me: YI};
     if ([...Object.values(r.allies), ...Object.values(r.enemies)].includes(YI)) continue;
     n++;
-    const plan = makePlan(data, d), shown = plan.phases.find(p => p.id === 'fight').lines, f = {lines: shown.slice(0, 1 + (plan.also ? 1 : 0))}, brief = makeBrief(data, d, plan), at = `#${i}`, foes = Object.values(d.enemies), mates = Object.values(d.allies);
+    const plan = makePlan(data, d), shown = plan.phases.find(p => p.id === 'fight').lines, f = {lines: shown.slice(0, 1 + (plan.also ? 1 : 0))}, at = `#${i}`, foes = Object.values(d.enemies), mates = Object.values(d.allies);
     assert.equal(plan.fight, fightLines(data, d).lines[0], at);
-    assert.deepEqual(brief.find(p => p.title === 'Giao tranh').lines.slice(0, 2), f.lines.slice(0, 2), at);
+    // Lý do chọn mục tiêu đứng ở nhiệm vụ, nên câu giao tranh nằm cạnh nhiệm vụ là đúng câu đó bỏ lý do.
+    const said = plan.bare, why = f.lines[0].match(/: (.+)\.$/)?.[1];
+    assert.ok(f.lines[0] === said || said === f.lines[0].replace(`: ${why}`, '') && why.replace(/^mục tiêu mỏng/, 'mỏng').split(', ').every(x => plan.task.why.toLowerCase().includes(x)), `${at} ${said} ${plan.task.why}`);
     for (const l of f.lines) { assert.ok(wordCount(l) <= 25, `${at} ${l}`); assert.match(l, /^[A-ZĐÀ-Ỹ].*\.$/, at); assert.doesNotMatch(l, /undefined|null|của bạn của/, at); }
     const aim = f.lines[0].match(/Q tới (.+?)(?::| trước)/)?.[1];
     if (aim) { assert.ok(foes.includes(aim), `${at} ${f.lines[0]}`); assert.ok(foes.filter(x => x !== aim).every(x => !plan.job.includes(x)), `${at}: "${plan.job}" trái với "${f.lines[0]}"`); }
@@ -75,9 +77,9 @@ test('đường Rồng: chiêu làm đòn đánh trượt còn tác dụng một
 });
 
 test('đã dặn cách xử lý R của Tryndamere ở đường thì giao tranh không dặn lại', () => {
-  const d = draft({lane: 'baron', me: YI, allies: five([null, 'Rammus', 'Veigar', 'Lucian', 'Thresh']), enemies: five(['Tryndamere', "Rek'Sai", 'Zyra', 'Ashe', 'Nautilus'])}), b = makeBrief(data, d, makePlan(data, d));
-  assert.match(b[0].lines[0], /Tryndamere bật R/);
-  assert.doesNotMatch(b[1].lines.join(' '), /Tryndamere/);
+  const d = draft({lane: 'baron', me: YI, allies: five([null, 'Rammus', 'Veigar', 'Lucian', 'Thresh']), enemies: five(['Tryndamere', "Rek'Sai", 'Zyra', 'Ashe', 'Nautilus'])}), {early, fight} = seen(d);
+  assert.match(early[0], /Tryndamere bật chiêu cuối/);
+  assert.doesNotMatch(fight.join(' '), /Tryndamere/);
 });
 
 test('dòng giới thiệu Yi chỉ nói Yi là tướng gì: lúc nào vào giao tranh là việc của từng trận', () => {
@@ -85,9 +87,9 @@ test('dòng giới thiệu Yi chỉ nói Yi là tướng gì: lúc nào vào gia
 });
 
 test('chiêu đã nhắc ở phần đấu đường thì phần giao tranh nói điều khác', () => {
-  const d = draft({lane: 'baron', me: YI, allies: five([null, 'Vi', 'Orianna', 'Jinx', 'Lulu']), enemies: five(['Shen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami'])}), b = makeBrief(data, d, makePlan(data, d));
-  assert.match(b[0].lines[0], /Shen dùng W/);
-  assert.doesNotMatch(b[1].lines.join(' '), /Shen dùng W/);
+  const d = draft({lane: 'baron', me: YI, allies: five([null, 'Vi', 'Orianna', 'Jinx', 'Lulu']), enemies: five(['Shen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami'])}), {early, fight} = seen(d);
+  assert.match(early[0], /Shen dùng chiêu 2/);
+  assert.doesNotMatch(fight.join(' '), /Shen dùng chiêu 2/);
 });
 
 test('trang bị của Yi: món nào khác bộ gốc hoặc mua sớm hơn đều ghi vì ai, tên có trong trận, chữ khớp với món', () => {
