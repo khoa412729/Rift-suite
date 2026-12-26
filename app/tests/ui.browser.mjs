@@ -158,7 +158,7 @@ test('không thanh nào đè lên nội dung: cuộn hết trang thì khối cu�
       await a.stage(s);
       await a.page.evaluate(() => scrollTo(0, 1e6));
       await a.still();
-      assert.ok((await a.box('.foot')).bottom <= await a.floor(), `${w} ${s}: khối cuối bị che`);
+      assert.ok((await a.box('main > :last-child')).bottom <= await a.floor(), `${w} ${s}: khối cuối bị che`);
     }
     await a.menu('new');
     assert.ok(await a.has('.toast'));
@@ -414,6 +414,28 @@ test('dán bản cập nhật có số liệu: cho biết lời khuyên nào đ�
   await a.page.reload();
   const saved = JSON.parse(await a.page.evaluate(() => Object.entries(localStorage).find(([, v]) => v.includes('"9.2"'))[1]));
   assert.deepEqual(saved.patches[0].champions[0].facts.map(f => f.key), ['Q', 'hp']);
+  await a.done();
+});
+
+test('người đi rừng được báo bản đồ xuôi hay ngược, không phải tự chọn phía Bùa Đỏ', async () => {
+  const yi = YI(), say = async state => { const a = await open(390, 844, {state}); await a.stage('ready'); const t = await a.text('#map-side'); assert.equal(await a.has('#map-side button'), false); await a.done(); return t; };
+  assert.match(await say(yi), /Bản đồ xuôi\s*Bùa Đỏ của đội ta ở phía Rồng, Bùa Xanh ở phía Baron\./);
+  const flip = id => (id[0] === 'B' ? 'R' : 'B') + id[1], second = {...yi, draftSide: 'second', draft: Object.fromEntries(ORDER.map(id => [flip(id), yi.draft[id]]))};
+  assert.match(await say(second), /Bản đồ ngược\s*Bùa Đỏ của đội ta ở phía Baron, Bùa Xanh ở phía Rồng\./);
+  const b = await open(390, 844, {state: {...yi, playerRole: 'dragon', pickOrder: 5}}); await b.stage('ready'); assert.equal(await b.has('#map-side'), false); await b.done();
+});
+
+test('nguồn dữ liệu chỉ nằm trong bảng cập nhật dữ liệu, không lặp lại ở từng màn', async () => {
+  const a = await open(390, 844, {state: match(3)});
+  for (const s of ['setup', 'ban', 'pick', 'ready']) { await a.stage(s); assert.doesNotMatch(await a.text('main'), /Nguồn dữ liệu|Tencent|Riot Games/, s); }
+  await a.page.click('#patch');
+  const box = await a.text('.update');
+  assert.match(box, /Tencent, Cao Thủ trở lên, tính tới ngày/);
+  assert.match(box, /không được Riot Games xác nhận hay tài trợ/);
+  assert.equal(box.match(/Tencent, Cao Thủ/g).length, 1);
+  await a.page.click('.update button:has-text("Thấp")');
+  await a.shut(); await a.page.click('#patch');
+  assert.equal(await a.page.locator('.update button:has-text("Thấp")').getAttribute('aria-pressed') ?? await a.page.locator('.update button:has-text("Thấp")').getAttribute('aria-checked'), 'true');
   await a.done();
 });
 

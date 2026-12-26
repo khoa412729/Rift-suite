@@ -1,11 +1,11 @@
 // Khung ứng dụng: thanh trên, bốn bước, thanh hành động, các bảng mở lên và phần lưu trận.
-import {html, App, Icon, Btn, Module, copy, cx, scrollBelowTop, date, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState} from './kit.js';
+import {html, App, Icon, Btn, copy, cx, scrollBelowTop, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState} from './kit.js';
 import {Picker} from './picker.js';
 import {Setup, missingSetup} from './setup.js';
 import {Ban} from './ban.js';
 import {Pick} from './pick.js';
 import {Ready, Look} from './ready.js';
-import {UpdateBox, Sources} from './update.js';
+import {UpdateBox} from './update.js';
 import {KEY, read, readJson, write, works, oldPool} from './store.js';
 import {STAGES, ORDER, banNames, canEnter, draftDone, history as step, isEmpty, isStale, mineOf, newState, nextSlot, readState, reduce, setupReady, slotOf} from '../src/state.js';
 import {applyUpdates, restoreUpdates} from '../src/patch.js';
@@ -113,7 +113,7 @@ export function Root({base, pictures, extra = null}) {
   return html`<${App.Provider} value=${ctx}><a class="skip" href="#main">Tới nội dung chính</a>
     <header class="top"><div class="top-in"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="#1C2632" stroke="#D9B66F" stroke-width="1.6" /><path d="M10.5 22.5h3.700v-2.200a5.600 5.600 0 1 1 3.600 0v2.200h3.700" fill="none" stroke="#D9B66F" stroke-width="2" stroke-linejoin="round" /></svg><h1>${extra?.name ?? 'Rift Suite'}<small>Trợ lý trước trận</small></h1></div>
       <button type="button" class="patch" id="patch" aria-label="Cập nhật dữ liệu" onClick=${() => show({kind: 'data'})}>Bản ${data.patches[0]?.v ?? '?'}</button><button type="button" class="icon-btn" id="undo" aria-label="Hoàn tác" disabled=${!h.past.length} onClick=${() => { setToast(null); act({type: 'UNDO'}); }}><${Icon} name="undo-2" size=${19} /></button><${Menu} onAct=${menu} /></div><${Stages} s=${s} act=${act} /></header>
-    <main id="main" ref=${main} tabindex="-1">${Top && html`<${Top} />`}<${View} key=${`${s.matchId}-${s.stage}`} />${!kept && html`<p class="note bad">Trình duyệt này không cho lưu. Trận sẽ mất khi đóng trang.</p>`}<div class="foot"><${Module} title="Nguồn dữ liệu" icon="database" fold open=${false} aside=${date(data.meta.date)} id="data-integrity"><${Sources} /><//></div></main>
+    <main id="main" ref=${main} tabindex="-1">${Top && html`<${Top} />`}<${View} key=${`${s.matchId}-${s.stage}`} />${!kept && html`<p class="note bad">Trình duyệt này không cho lưu. Trận sẽ mất khi đóng trang.</p>`}</main>
     <${Bar} s=${s} act=${act} extra=${extra} />
     ${layer?.kind === 'pick' && html`<${Picker} key=${JSON.stringify(layer.target)} target=${layer.target} onClose=${close} />`}
     ${layer?.kind === 'look' && html`<${Dialog} title=${layer.name} onClose=${close}><${Look} name=${layer.name} /><//>`}

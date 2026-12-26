@@ -130,3 +130,10 @@ test('thẻ từng tướng địch: một chiêu không dành cho hai người'
     for (const [k, l] of Object.entries(kept)) assert.equal(l.length, 1, `${m.me}: ${k} dành cho ${l.join(', ')} (trận ${seed})`);
   }
 });
+
+test('người đi rừng thấy ngay nên bắt đầu từ bùa nào: chọn trước và chọn sau cho hai câu khác nhau', () => {
+  const team = [['Garen', 'baron'], ['Zed', 'mid'], ['Yasuo', 'mid'], ['Master Yi', 'jungle'], ['Jinx', 'dragon'], ['Lucian', 'dragon'], ['Vi', 'jungle'], ['Ahri', 'mid'], ['Leona', 'support'], ['Malphite', 'baron']];
+  const at = draftSide => M.runMatch(data, {...build('jungle', 3, team), draftSide}).plan.path;
+  const first = at('first'), second = at('second'), color = p => (p.from === 'dragon') === (p === first) ? 'Đỏ' : 'Xanh';
+  for (const p of [first, second]) { assert.equal(p.start, color(p)); assert.match(p.text, new RegExp(`Bắt đầu từ Bùa ${p.start} phía (Rồng|Baron)`)); }
+});

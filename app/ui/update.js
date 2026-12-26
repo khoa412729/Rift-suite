@@ -1,5 +1,5 @@
 // Cập nhật dữ liệu ngay trong ứng dụng: dán patch notes hoặc bảng tỉ lệ thắng, thêm tướng và trang bị mới, bỏ trang bị đã bị xóa.
-import {html, Face, Glyph, Btn, Fold, Segmented, date, useApp, useEffect, useMemo, useRef, useState, cx, LANE_NAME} from './kit.js';
+import {html, Face, Glyph, Btn, Fold, Segmented, date, useApp, useEffect, useMemo, useRef, useState, LANE_NAME} from './kit.js';
 import {LANES, join} from '../src/base.js';
 import {readPaste, freshPatches, applyUpdates, withPatch, hasFacts} from '../src/patch.js';
 import {adviceShift} from '../src/shift.js';
@@ -34,7 +34,7 @@ function Found({x, onChange, onApply, onCancel}) {
 const Choice = ({id, label, list}) => html`<label><span>${label}</span><select id=${id} name=${id}>${list.map(([v, t]) => html`<option key=${v} value=${v}>${t}</option>`)}</select></label>`;
 
 export function UpdateBox() {
-  const {data, updates, setUpdates, say} = useApp(), [paste, setPaste] = useState(null), box = useRef(null), names = useMemo(() => roster(data), [data]), goods = useMemo(() => Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), [data]);
+  const {data, updates, setUpdates, say, s, act} = useApp(), [paste, setPaste] = useState(null), box = useRef(null), names = useMemo(() => roster(data), [data]), goods = useMemo(() => Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), [data]);
   const fresh = freshPatches(data), latest = data.patches[0], clear = () => { setPaste(null); box.current.value = ''; };
   const read = text => {
     if (!text.trim()) return setPaste(null);
@@ -65,7 +65,7 @@ export function UpdateBox() {
     ...updates.patches.map(p => [p.v, `Bản ${p.v}: ${p.champions.length} tướng, ${p.items.length} trang bị`, () => ({...updates, patches: updates.patches.filter(x => x.v !== p.v)})]),
     ...updates.meta ? [['meta', `Tỉ lệ thắng ngày ${date(updates.meta.date)}, ${updates.meta.source}`, () => ({...updates, meta: null})]] : [],
   ];
-  return html`<div class="update"><p>${latest ? html`Bản mới nhất đã ghi nhận: <strong>${latest.v}</strong>${latest.date ? `, ${date(latest.date)}` : ''}.` : 'Chưa ghi nhận bản cập nhật nào.'} Tỉ lệ thắng tính tới ngày ${date(data.meta.date)}.</p>
+  return html`<div class="update"><p>${latest ? html`Bản mới nhất đã ghi nhận: <strong>${latest.v}</strong>${latest.date ? `, ${date(latest.date)}` : ''}.` : 'Chưa ghi nhận bản cập nhật nào.'} Tỉ lệ thắng: ${data.meta.source}, ${data.meta.tier}, tính tới ngày ${date(data.meta.date)}.</p>
     ${fresh.length > 0 && html`<p class="note">Bản ${join(fresh.map(p => p.v))} chưa phản ánh đầy đủ trong tỉ lệ thắng, nên gợi ý được điều chỉnh theo các tướng được tăng hoặc bị giảm sức mạnh.</p>`}
     <h3 class="label">Dán bản cập nhật hoặc tỉ lệ thắng</h3>
     <p>Mở <${Out} to=${PAGE.notes}>trang cập nhật của Riot<//> hoặc <${Out} to=${PAGE.rates}>số liệu của Tencent<//>, sao chép toàn bộ trang rồi dán vào đây.</p>
@@ -76,14 +76,7 @@ export function UpdateBox() {
       <form id="new-item" onSubmit=${form(addItem)}><h4>Trang bị mới</h4><div class="fields"><label><span>Tên</span><input id="ni-name" name="ni-name" maxlength="30" autocomplete="off" /></label><${Choice} id="ni-like" label="Tương tự" list=${goods} /></div><button type="submit" class="btn gold"><span>Thêm trang bị</span></button></form>
       <form id="old-item" onSubmit=${form(dropItem)}><h4>Trang bị không còn trong trò chơi</h4><p class="note">Các bộ có trang bị này sẽ chuyển sang lựa chọn phù hợp nhất còn lại.</p><div class="fields"><${Choice} id="og-name" label="Trang bị" list=${goods} /></div><button type="submit" class="btn gold"><span>Loại bỏ</span></button></form>
     <//>
-    ${own.length > 0 && html`<h3 class="label">Thay đổi đã lưu</h3><ul class="changes" id="own-changes">${own.map(([k, text, next]) => html`<li key=${k + text}><span>${text}</span><${Btn} onClick=${() => setUpdates(next())} aria-label=${`Xóa ${text}`}>Xóa<//></li>`)}</ul>`}</div>`;
-}
-
-/** Khối cuối mỗi màn: đang dùng bản nào, số liệu ngày nào, lấy từ đâu. */
-export function Sources() {
-  const {data, s, act, show} = useApp();
-  return html`<p>Bản ${data.patches[0]?.v ?? 'không rõ'}. Tỉ lệ thắng: ${data.meta.source}, ${data.meta.tier}, ngày ${date(data.meta.date)}.</p>
+    ${own.length > 0 && html`<h3 class="label">Thay đổi đã lưu</h3><ul class="changes" id="own-changes">${own.map(([k, text, next]) => html`<li key=${k + text}><span>${text}</span><${Btn} onClick=${() => setUpdates(next())} aria-label=${`Xóa ${text}`}>Xóa<//></li>`)}</ul>`}
     <h3 class="label">Mức ưu tiên tỉ lệ thắng trong gợi ý</h3><${Segmented} label="Mức ưu tiên tỉ lệ thắng" value=${s.overrides.meta} onChange=${meta => act({type: 'OVERRIDE', change: {meta}})} options=${[{id: 0.4, name: 'Thấp'}, {id: 1, name: 'Vừa'}, {id: 1.6, name: 'Cao'}]} />
-    <${Btn} icon="database" onClick=${() => show({kind: 'data'})}>Cập nhật dữ liệu<//>
-    <p class=${cx('note', 'legal')}>Thay đổi sức mạnh được đọc từ thông báo cập nhật chính thức. Lời khuyên do Rift Suite tổng hợp, không phải của Riot. Ảnh tướng và trang bị thuộc Riot Games. Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ.</p>`;
+    <p class="note legal">Lời khuyên do Rift Suite tổng hợp, không phải của Riot. Ảnh tướng và trang bị thuộc Riot Games. Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ.</p></div>`;
 }

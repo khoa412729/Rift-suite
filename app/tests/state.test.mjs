@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES} from './load.mjs';
-import {ORDER, UNKNOWN, DEFAULT_POOL, newState, reduce, history, readState, slotOf, sideOf, mineOf, nextSlot, banNames, canEnter, draftDone, isEmpty, isStale, backupPool, following, outlook} from '../src/state.js';
+import {ORDER, UNKNOWN, DEFAULT_POOL, newState, reduce, history, readState, slotOf, sideOf, mineOf, nextSlot, banNames, canEnter, draftDone, isEmpty, isStale, backupPool, following, outlook, redSide} from '../src/state.js';
 
 const run = (s, ...l) => l.reduce(reduce, s);
 const setup = (change = {}) => run(newState(), {type: 'SETUP', change: {draftSide: 'first', pickOrder: 3, playerRole: 'support', ...change}}, {type: 'CONFIRM', stage: 'setup'}, {type: 'CONFIRM', stage: 'ban'});
@@ -92,7 +92,7 @@ test('trận mới giữ vị trí và tướng thường dùng, bỏ tướng d
 });
 
 test('lưu rồi mở lại vẫn nguyên trận; phần hỏng thì bỏ và nói rõ', () => {
-  const s = run(full(setup()), {type: 'BAN', side: 'ally', name: 'Nautilus', mine: true}, {type: 'BAN', side: 'enemy', i: 4, name: UNKNOWN}, {type: 'CONFIRM', stage: 'pick'}, {type: 'OVERRIDE', change: {scope: 'full', red: 'baron', meta: 1.6}});
+  const s = run(full(setup()), {type: 'BAN', side: 'ally', name: 'Nautilus', mine: true}, {type: 'BAN', side: 'enemy', i: 4, name: UNKNOWN}, {type: 'CONFIRM', stage: 'pick'}, {type: 'OVERRIDE', change: {scope: 'full', meta: 1.6}});
   const {state, issues} = readState(JSON.parse(JSON.stringify(s)), data);
   assert.deepEqual(state, s);
   assert.deepEqual(issues, []);
@@ -158,4 +158,21 @@ test('ghi liền: các lượt cấm còn trống của cùng đội, hai lượ
   assert.equal(following(s, {kind: 'slot', id: 'B1'}), null);
   assert.equal(following(s, {kind: 'slot', id: 'B2'}), null, 'B3 là lượt của bạn, cần xem gợi ý trước');
   assert.equal(following(s, {kind: 'primary'}), null);
+});
+
+test('phía của Bùa Đỏ suy từ lượt chọn: chọn trước là phía Rồng, chọn sau là phía Baron; lựa chọn cũ trong trận đã lưu bị bỏ', () => {
+  const at = draftSide => reduce(newState(), {type: 'SETUP', change: {draftSide}});
+  assert.deepEqual([newState(), at('first'), at('second')].map(redSide), [null, 'dragon', 'baron']);
+  const s = full(setup()), {state, issues} = readState(JSON.parse(JSON.stringify({...s, overrides: {...s.overrides, red: 'baron'}})), data);
+  assert.deepEqual([redSide(state), 'red' in state.overrides, issues], ['dragon', false, []]);
+});
+
+test('sửa bên chọn khi đã ghi tướng: đội ta vẫn là đội ta, bạn giữ tướng và vị trí của mình', () => {
+  const s = full(setup()), of = (x, side) => ORDER.filter(id => sideOf(x, id) === side).map(id => x.draft[id].champion).sort();
+  const t = reduce(s, {type: 'SETUP', change: {draftSide: 'second'}});
+  assert.deepEqual([of(t, 'ally'), of(t, 'enemy')], [of(s, 'ally'), of(s, 'enemy')]);
+  assert.deepEqual([slotOf(t), mineOf(t), t.draft.R3.role], ['R3', mineOf(s), 'support']);
+  assert.deepEqual(reduce(t, {type: 'SETUP', change: {draftSide: 'first'}}).draft, s.draft);
+  const both = reduce(s, {type: 'SETUP', change: {draftSide: 'second', pickOrder: 1}});
+  assert.deepEqual([slotOf(both), of(both, 'ally')], ['R1', of(s, 'ally')]);
 });

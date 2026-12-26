@@ -19,13 +19,15 @@ export const newState = ({matchId = 1, championPool = DEFAULT_POOL, playerRole =
   draftSide: null, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
   allyBans: five(), enemyBans: five(), myBan: null, draft: emptyDraft(),
   confirmed: {setup: false, ban: false, pick: false},
-  overrides: {scope: 'turn', poolAllRoles: false, red: null, meta},
+  overrides: {scope: 'turn', poolAllRoles: false, meta},
 });
 
 export const slotOf = s => s.draftSide && s.pickOrder ? `${s.draftSide === 'first' ? 'B' : 'R'}${s.pickOrder}` : null;
 /** Lượt này thuộc đội ta, đội địch, hay chưa biết vì chưa chọn bên. */
 export const sideOf = (s, id) => !s.draftSide ? null : (id[0] === 'B') === (s.draftSide === 'first') ? 'ally' : 'enemy';
 export const mineOf = s => s.draft[slotOf(s)]?.champion ?? null;
+/** Bùa Đỏ của đội ta nằm phía nào. Đội chọn trước là đội xanh, đội chọn sau là đội đỏ và thấy bản đồ xoay 180 độ. */
+export const redSide = s => ({first: 'dragon', second: 'baron'})[s.draftSide] ?? null;
 export const setupReady = s => Boolean(s.draftSide && s.pickOrder && s.playerRole);
 export const draftDone = s => ORDER.every(id => s.draft[id].champion);
 /** Tướng thường dùng, không lặp lại tướng dự định. */
@@ -74,7 +76,9 @@ const swapIn = (l, i, v) => l.map((x, k) => k === i ? v : x);
 export function reduce(s, a) {
   switch (a.type) {
     case 'SETUP': {
-      const before = slotOf(s), next = {...s, ...a.change};
+      const next = {...s, ...a.change}, flip = s.draftSide && next.draftSide && s.draftSide !== next.draftSide, across = id => id && flip ? (id[0] === 'B' ? 'R' : 'B') + id[1] : id, before = across(slotOf(s));
+      // Sửa bên chọn thì tướng đã ghi cho đội ta vẫn là của đội ta.
+      if (flip) next.draft = Object.fromEntries(ORDER.map(id => [id, s.draft[across(id)]]));
       // Đổi ghế thì ghế cũ không còn mang vị trí của người chơi.
       if (before && before !== slotOf(next)) next.draft = {...next.draft, [before]: {...next.draft[before], role: null}};
       return settle(next);
@@ -173,7 +177,7 @@ export function readState(given, data, {pool = null} = {}) {
     if (role) roles[id[0]].add(role);
   }
   s.confirmed = {setup: Boolean(raw.confirmed?.setup) && setupReady(s), ban: Boolean(raw.confirmed?.ban), pick: Boolean(raw.confirmed?.pick) && draftDone(s)};
-  s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), red: ['baron', 'dragon'].includes(o.red) ? o.red : null, meta: METAS.includes(o.meta) ? o.meta : 1};
+  s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), meta: METAS.includes(o.meta) ? o.meta : 1};
   s.stage = STAGES.includes(raw.stage) ? raw.stage : 'setup';
   return {state: settle(s), issues};
 }

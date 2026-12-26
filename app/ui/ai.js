@@ -5,7 +5,7 @@ import {start as open} from './main.js';
 import {Dialog} from './shell.js';
 import {KEY, readJson, write} from './store.js';
 import {LANES} from '../src/base.js';
-import {isEmpty, nextSlot} from '../src/state.js';
+import {isEmpty, nextSlot, redSide} from '../src/state.js';
 import {view} from '../src/advise.js';
 import {runMatch} from '../src/match.js';
 import {speak} from '../src/speak.js';
@@ -82,7 +82,7 @@ async function advise(what) {
 async function analyse() {
   const {data, s, say} = ai.app, m = runMatch(data, s);
   if (!m?.them.length) return;
-  const key = matchKey(m.draft), r = await run('analysis', key, analysisPrompt(data, m.draft, {red: s.overrides.red}));
+  const key = matchKey(m.draft, redSide(s)), r = await run('analysis', key, analysisPrompt(data, m.draft, {red: redSide(s)}));
   if (!r) return;
   if (!parse(r.got.text).thang) return fail('analysis', key, 'AI chưa viết được phân tích đúng dạng. Thử lại.');
   ai.mem.analysis = {key, text: r.got.text}; save(); tell();
@@ -97,7 +97,7 @@ async function readShot(shot) {
   if (x.unsure.length) more.push(`Chưa chắc chắn: ${x.unsure.join(', ')}.`);
   if (x.unknown.length) more.push(`Không có trong dữ liệu: ${x.unknown.join(', ')}.`);
   if (x.guessed) more.push(`Tạm xem ${runMatch(data, x.state)?.me} là tướng của bạn theo vị trí ${LANE_NAME[x.state.playerRole]}.`);
-  if (x.side) more.push('Chưa rõ bên nào chọn trước, tạm ghi đội ta chọn trước.');
+  if (x.side) more.push('Chưa rõ bên nào chọn trước, tạm ghi đội ta chọn trước; nếu sai, sửa ở bước Thiết lập.');
   if (x.state.stage === 'setup') more.push('Chọn vị trí và lượt của bạn để tiếp tục.');
   ai.note = {text: `Đã ghi ${x.count} tướng từ ảnh. ${more.join(' ')}`.trim()};
   doubt(x.unsure);
@@ -107,9 +107,9 @@ async function readShot(shot) {
 async function ask(q) {
   q = q.trim();
   if (!q || ai.off) return;
-  const {data, s} = ai.app, d = matchOf(data, s), key = matchKey(d), images = ai.file ? [ai.file] : undefined, past = ai.mem.asked.filter(x => x.key === key), analysis = ai.mem.analysis?.key === key ? ai.mem.analysis.text : '';
+  const {data, s} = ai.app, d = matchOf(data, s), key = matchKey(d, redSide(s)), images = ai.file ? [ai.file] : undefined, past = ai.mem.asked.filter(x => x.key === key), analysis = ai.mem.analysis?.key === key ? ai.mem.analysis.text : '';
   ai.typed = ''; ai.file = null;
-  const r = await run('ask', key, askTurns(data, d, {analysis, past, question: q, image: Boolean(images), red: s.overrides.red}), {images, q});
+  const r = await run('ask', key, askTurns(data, d, {analysis, past, question: q, image: Boolean(images), red: redSide(s)}), {images, q});
   if (!r) return;
   ai.mem.asked = [...ai.mem.asked, {key, q, a: r.got.text}].slice(-20); save(); tell();
 }
@@ -155,7 +155,7 @@ function Top() {
   useAi();
   ai.app = app;
   useEffect(() => {
-    const d = wide(data, s), full = matchKey(matchOf(data, s)), now = {analysis: full, ask: full, pick: adviceKey(d), ban: adviceKey(d)};
+    const d = wide(data, s), full = matchKey(matchOf(data, s), redSide(s)), now = {analysis: full, ask: full, pick: adviceKey(d), ban: adviceKey(d)};
     for (const [what, key] of Object.entries(now)) if (ai.jobs[what] && ai.jobs[what].key !== key) stop(what);
     if (isEmpty(s) && ai.mem.asked.length) { ai.mem.asked = []; save(); }
     const here = JSON.stringify([s.draft, s.allyBans, s.enemyBans]);
@@ -199,12 +199,12 @@ function Shopping({p, live}) {
 }
 const TITLES = {thang: 'Hướng thắng', duong: 'Đi đường', 'giao-tranh': 'Giao tranh', 'doi-thu': 'Đối thủ', 'trang-bi': 'Trang bị', 'dau-tran': 'Đầu trận', 'giua-tran': 'Giữa trận', 'cuoi-tran': 'Cuối trận', 'muc-tieu': 'Mục tiêu'};
 function Analysis({m}) {
-  const {data, show, say} = useApp(), {jobs, mem, off} = useAi(), [tab, setTab] = useState('ai-play'), key = matchKey(m.draft), job = jobs.analysis, live = job?.key === key && !job.error, text = live ? job.text : mem.analysis?.key === key ? mem.analysis.text : '';
+  const {data, s, show, say} = useApp(), {jobs, mem, off} = useAi(), [tab, setTab] = useState('ai-play'), key = matchKey(m.draft, redSide(s)), job = jobs.analysis, live = job?.key === key && !job.error, text = live ? job.text : mem.analysis?.key === key ? mem.analysis.text : '';
   const p = useMemo(() => parse(text, {done: !live}), [text, live]), foes = (p['doi-thu'] ?? []).map(([n, ...why]) => ({name: nameOf(data, n), why: why.join(' ')})).filter(f => f.name && f.why), road = m.draft.lane === 'jungle' ? 'Đi rừng' : 'Đi đường';
   if (off) return html`<${Module} title="Phân tích của AI" icon="sparkles" id="deep-read"><p class="note ai-off">${off}</p><//>`;
   const out = () => [`${m.me}, ${LANE_NAME[m.draft.lane]}`, ...Object.entries(TITLES).filter(([k]) => p[k]).map(([k, t]) => `${k === 'duong' ? road : t}\n${p[k].map(c => `- ${tidy(c.join(' | '))}`).join('\n')}`)].join('\n\n');
   return html`<${Module} title="Phân tích của AI" icon="sparkles" id="deep-read">
-    ${job ? html`<${Status} what="analysis" again=${analyse} />` : !p.thang && html`<p class="note">${mem.analysis ? 'Đội hình đã thay đổi so với lần phân tích trước.' : 'AI đọc cả mười tướng rồi viết kế hoạch riêng cho trận này.'}</p>`}
+    ${job ? html`<${Status} what="analysis" again=${analyse} />` : !p.thang && html`<p class="note">${mem.analysis ? 'Đội hình hoặc bên chọn đã thay đổi so với lần phân tích trước.' : 'AI đọc cả mười tướng rồi viết kế hoạch riêng cho trận này.'}</p>`}
     ${p.thang && html`<${Tabs} label="Phân tích của AI" tabs=${TABS} value=${tab} onChange=${setTab} /><div role="tabpanel" id=${`panel-${tab}`} aria-labelledby=${`tab-${tab}`} class="panel ai-text">
       ${tab === 'ai-play' ? html`<${Sec} title="Hướng thắng" rows=${p.thang} /><${Sec} title=${road} rows=${p.duong} /><${Sec} title="Giao tranh" rows=${p['giao-tranh']} /><${Sec} title="Đầu trận" rows=${p['dau-tran']} /><${Sec} title="Giữa trận" rows=${p['giua-tran']} /><${Sec} title="Cuối trận" rows=${p['cuoi-tran']} />`
       : tab === 'ai-foes' ? html`<ul class="pairs">${foes.map(f => html`<li key=${f.name}><${Face} name=${f.name} size=${40} tone="enemy" /><span><strong>${f.name}.</strong> <${Rich} text=${upper(f.why)} /></span></li>`)}</ul>`
@@ -217,7 +217,7 @@ const Rows = ({rows = []}) => html`<dl class="answers">${rows.map(([t, ...x], i)
 
 /** Bảng hỏi thêm: câu có sẵn đúng với người đang có trong trận, hoặc tự gõ. Câu vừa hỏi luôn đứng đầu. */
 function AskBox({onClose}) {
-  const {data, s} = useApp(), {jobs, mem, off, file} = useAi(), d = useMemo(() => matchOf(data, s), [data, s]), key = matchKey(d), job = jobs.ask, mine = mem.asked.filter(x => x.key === key), old = mem.asked.filter(x => x.key !== key), [q, setQ] = useState(ai.typed);
+  const {data, s} = useApp(), {jobs, mem, off, file} = useAi(), d = useMemo(() => matchOf(data, s), [data, s]), key = matchKey(d, redSide(s)), job = jobs.ask, mine = mem.asked.filter(x => x.key === key), old = mem.asked.filter(x => x.key !== key), [q, setQ] = useState(ai.typed);
   const foes = LANES.map(l => d.enemies[l]).filter(Boolean), send = text => { setQ(''); document.querySelector('.box')?.scrollTo(0, 0); ask(text); }, qa = (x, i) => html`<article key=${i} class="qa"><h3>${x.q}</h3><${Answer} text=${x.a} /></article>`;
   return html`<${Dialog} title="Hỏi AI" onClose=${onClose}><div id="ask"><p class="note">${d.me ? `Trả lời theo đội hình đang có: ${d.me}, ${LANE_NAME[d.lane]}${foes.length ? ` gặp ${foes.join(', ')}` : ''}.` : 'Chưa chọn tướng, AI trả lời theo vị trí và các tướng đã ghi.'}</p>
     ${off ? html`<p class="note ai-off">${off}</p>` : html`
@@ -237,7 +237,7 @@ function keepTyping() {
 }
 export function start(base, pictures) {
   /** Đủ mười tướng mà chưa có phân tích cho đúng đội hình này thì nút sang bước sau gọi AI luôn. */
-  const next = s => !ai.off && ai.app && matchKey(matchOf(ai.app.data, s)) !== ai.mem.analysis?.key;
+  const next = s => !ai.off && ai.app && matchKey(matchOf(ai.app.data, s), redSide(s)) !== ai.mem.analysis?.key;
   const parts = () => ({name: 'Rift Strat AI', Top, Ban: BanAdvice, Pick: PickAdvice, Ready: Analysis, Layer: AskBox, next, analyse, unsure: ai.unsure});
   keepTyping();
   const draw = open(base, pictures, parts());

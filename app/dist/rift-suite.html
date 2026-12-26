@@ -85,7 +85,6 @@ input, select, textarea { font-size: 16px; }
 main { max-width: 1240px; margin: 0 auto; padding: 14px 12px 120px; }
 .stage { display: grid; gap: 14px; }
 .col { display: grid; gap: 14px; align-content: start; min-width: 0; }
-.foot { margin-top: 14px; }
 .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; border-top-width: 1px; border-color: #303b49; background-color: #19212c; padding-bottom: env(safe-area-inset-bottom); }
 .bar-in { max-width: 1240px; margin: 0 auto; padding: 8px 12px 10px; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; }
 .bar p { grid-column: 1 / -1; order: -1; color: #c3ccd8; font-size: 13px; line-height: 1.3; }
@@ -2498,12 +2497,13 @@ v: VERSION, matchId, stage: 'setup',
 draftSide: null, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
 allyBans: five(), enemyBans: five(), myBan: null, draft: emptyDraft(),
 confirmed: {setup: false, ban: false, pick: false},
-overrides: {scope: 'turn', poolAllRoles: false, red: null, meta},
+overrides: {scope: 'turn', poolAllRoles: false, meta},
 });
 
 const slotOf = s => s.draftSide && s.pickOrder ? `${s.draftSide === 'first' ? 'B' : 'R'}${s.pickOrder}` : null;
 const sideOf = (s, id) => !s.draftSide ? null : (id[0] === 'B') === (s.draftSide === 'first') ? 'ally' : 'enemy';
 const mineOf = s => s.draft[slotOf(s)]?.champion ?? null;
+const redSide = s => ({first: 'dragon', second: 'baron'})[s.draftSide] ?? null;
 const setupReady = s => Boolean(s.draftSide && s.pickOrder && s.playerRole);
 const draftDone = s => ORDER.every(id => s.draft[id].champion);
 const backupPool = s => s.championPool.filter(n => n !== s.intendedPrimary);
@@ -2547,7 +2547,8 @@ const swapIn = (l, i, v) => l.map((x, k) => k === i ? v : x);
 function reduce(s, a) {
 switch (a.type) {
 case 'SETUP': {
-const before = slotOf(s), next = {...s, ...a.change};
+const next = {...s, ...a.change}, flip = s.draftSide && next.draftSide && s.draftSide !== next.draftSide, across = id => id && flip ? (id[0] === 'B' ? 'R' : 'B') + id[1] : id, before = across(slotOf(s));
+if (flip) next.draft = Object.fromEntries(ORDER.map(id => [id, s.draft[across(id)]]));
 if (before && before !== slotOf(next)) next.draft = {...next.draft, [before]: {...next.draft[before], role: null}};
 return settle(next);
 }
@@ -2639,7 +2640,7 @@ s.draft[id] = {champion: name ?? null, role: role && !roles[id[0]].has(role) ? r
 if (role) roles[id[0]].add(role);
 }
 s.confirmed = {setup: Boolean(raw.confirmed?.setup) && setupReady(s), ban: Boolean(raw.confirmed?.ban), pick: Boolean(raw.confirmed?.pick) && draftDone(s)};
-s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), red: ['baron', 'dragon'].includes(o.red) ? o.red : null, meta: METAS.includes(o.meta) ? o.meta : 1};
+s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), meta: METAS.includes(o.meta) ? o.meta : 1};
 s.stage = STAGES.includes(raw.stage) ? raw.stage : 'setup';
 return {state: settle(s), issues};
 }
@@ -2647,7 +2648,7 @@ return {state: settle(s), issues};
 const STALE = 3 * 36e5;
 const isStale = (saved, now) => Number.isFinite(saved?.at) && now - saved.at > STALE;
 
-return {VERSION, STAGES, UNKNOWN, ROUNDS, ORDER, DEFAULT_POOL, METAS, newState, slotOf, sideOf, mineOf, setupReady, draftDone, backupPool, banNames, slotHolding, outlook, following, nextSlot, isEmpty, canEnter, reduce, history, readState, isStale};
+return {VERSION, STAGES, UNKNOWN, ROUNDS, ORDER, DEFAULT_POOL, METAS, newState, slotOf, sideOf, mineOf, redSide, setupReady, draftDone, backupPool, banNames, slotHolding, outlook, following, nextSlot, isEmpty, canEnter, reduce, history, readState, isStale};
 })();
 const $src_advise = (() => {
 const {LANES, cap, join, damageOf, lanesOf} = $src_base;
@@ -2918,7 +2919,7 @@ ${!setupReady(s) && html`<p class="note">Còn thiếu ${lack.join(', ')}.</p>`}
 return {missingSetup, Setup};
 })();
 const $ui_ban = (() => {
-const {html, Module, Icon, Face, Btn, Src, Fold, Empty, Level, pct, date, useApp, useMemo, cx, LANE_NAME} = $ui_kit;
+const {html, Module, Icon, Face, Btn, Src, Fold, Empty, Level, pct, useApp, useMemo, cx, LANE_NAME} = $ui_kit;
 const {UNKNOWN, backupPool, banNames} = $src_state;
 const {rates, mainLane, rankBans, counterMatrix, banImpact, metaRows} = $src_advise;
 
@@ -2961,7 +2962,7 @@ ${s.myBan ? html`<div class="rec"><${Face} name=${s.myBan} size=${72} tone="enem
 : html`<${Empty}>Không còn tướng nào cần gợi ý cấm.<//>`}
 ${Extra && html`<${Extra} />`}
 ${list.length > 0 && html`<${Fold} label="Bảng khắc chế"><${Matrix} s=${s} data=${data} foes=${list.map(x => x.name)} /><//>`}
-<${Fold} label=${`Tướng phổ biến ở ${LANE_NAME[s.playerRole]}`}><div class="scroll-x"><table class="matrix meta"><caption class="sr">Số liệu các tướng ở vị trí ${LANE_NAME[s.playerRole]}</caption><thead><tr><th scope="col">Tướng</th><th scope="col">Thắng</th><th scope="col">Chọn</th><th scope="col">Cấm</th></tr></thead><tbody>${meta.map(r => html`<tr key=${r.name}><th scope="row"><${Face} name=${r.name} size=${28} /><span>${r.name}</span></th><td>${pct(r.win)}</td><td>${pct(r.pick)}</td><td>${pct(r.ban)}</td></tr>`)}</tbody></table></div><p class="note">${data.meta.source}, ${date(data.meta.date)}</p><//>
+<${Fold} label=${`Tướng phổ biến ở ${LANE_NAME[s.playerRole]}`}><div class="scroll-x"><table class="matrix meta"><caption class="sr">Số liệu các tướng ở vị trí ${LANE_NAME[s.playerRole]}</caption><thead><tr><th scope="col">Tướng</th><th scope="col">Thắng</th><th scope="col">Chọn</th><th scope="col">Cấm</th></tr></thead><tbody>${meta.map(r => html`<tr key=${r.name}><th scope="row"><${Face} name=${r.name} size=${28} /><span>${r.name}</span></th><td>${pct(r.win)}</td><td>${pct(r.pick)}</td><td>${pct(r.ban)}</td></tr>`)}</tbody></table></div><//>
 <//>`;
 }
 
@@ -3678,7 +3679,7 @@ function junglePath(data, draft, red, edges) {
 if (draft.lane !== 'jungle') return null;
 const rate = side => exposed(data, side, draft.enemies, draft.allies) + (edges.find(e => e.lane === side)?.edge ?? 0) * 0.3;
 const gank = rate('dragon') >= rate('baron') ? 'dragon' : 'baron', from = gank === 'dragon' ? 'baron' : 'dragon', start = red ? red === from ? 'Đỏ' : 'Xanh' : null, why = because(data, gank, draft.enemies, draft.allies);
-const say = l => `Bắt đầu từ bùa ${start ? `${start} ` : ''}phía ${WHERE[from]}, ${CLEAR[rhythm(data, draft.me).clear]} ${LANE_VN[gank]}${l.length ? `: ${l.join(', ')}` : ''}.`;
+const say = l => `Bắt đầu từ ${start ? `Bùa ${start}` : 'bùa'} phía ${WHERE[from]}, ${CLEAR[rhythm(data, draft.me).clear]} ${LANE_VN[gank]}${l.length ? `: ${l.join(', ')}` : ''}.`;
 return {gank, from, start, text: [why, why.slice(0, 1), []].map(say).find(s => wordCount(s) <= MAX)};
 }
 
@@ -4261,7 +4262,7 @@ const {readComp} = $src_team;
 const {STAGES: MARKS, laneCombo, traits} = $src_lab;
 const {rates, seats, resolveRoles, view, evaluate, pairs, clashes, damageProfile, wrongLane} = $src_advise;
 const {formation, rushers, targets} = $src_field;
-const {banNames, mineOf, slotOf} = $src_state;
+const {banNames, mineOf, redSide, slotOf} = $src_state;
 const {speak} = $src_speak;
 
 const vnOf = data => n => data.items[n]?.vn ?? data.runes[n]?.vn ?? data.spells[n] ?? n;
@@ -4333,7 +4334,7 @@ const me = mineOf(s);
 if (!me) return null;
 const all = seats(s), at = resolveRoles(data, s, all), of = side => all.filter(x => x.side === side && x.champion).map(x => ({name: x.champion, id: x.id, mine: x.mine, ...at[x.id]})).sort((a, b) => LANES.indexOf(a.role) - LANES.indexOf(b.role)), us = of('ally'), them = of('enemy');
 const map = l => Object.fromEntries(l.filter(x => !x.mine && x.role).map(x => [x.role, x.name])), draft = {lane: s.playerRole, me, allies: map(us), enemies: map(them), bans: banNames(s), pool: {}, plan: null, metaWeight: s.overrides.meta};
-const plan = makePlan(data, draft, {red: s.overrides.red}), names = us.map(x => x.name), foes = them.map(x => x.name), vn = vnOf(data);
+const plan = makePlan(data, draft, {red: redSide(s)}), names = us.map(x => x.name), foes = them.map(x => x.name), vn = vnOf(data);
 const mate = draft.allies[{dragon: 'support', support: 'dragon'}[draft.lane]], team = {pairs: pairs(data, names, me), foePairs: pairs(data, foes), clashes: clashes(data, names, foes)};
 const lane = mate && !team.pairs.some(p => p.who.includes(me) && p.who.includes(mate)) ? laneCombo(data, me, mate) : null;
 if (lane) team.pairs.splice(team.pairs[0]?.w > 2.5 ? 1 : 0, 0, {who: [me, mate], w: 2, text: lane});
@@ -4434,7 +4435,7 @@ const $ui_ready = (() => {
 const {html, Module, Icon, Face, Poster, Glyph, Btn, Tag, Src, Fold, Empty, Lane, Tabs, Segmented, useApp, useEffect, useMemo, useState, copy, cx, scrollBelowTop, pct, vnOf, LANE_NAME} = $ui_kit;
 const {runMatch, enemyCard, sandbox, lookAt, field, LENS, lensOn, MARKS} = $src_match;
 const {KEY} = $src_speak;
-const {ORDER} = $src_state;
+const {ORDER, redSide} = $src_state;
 const {Formation} = $ui_formation;
 
 function Verdict({m}) {
@@ -4495,9 +4496,9 @@ function Beat({marks, small}) {
 return html`<ol class=${cx('beat', small && 'small')}>${marks.map((x, i) => html`<li key=${i} class=${['down', 'even', 'up'][x + 1]}><i aria-hidden="true" />${small ? html`<span class="sr">${MARKS[i]}: ${['yếu hơn', 'cân sức', 'mạnh hơn'][x + 1]}</span>` : html`<span>${MARKS[i]}</span><b>${['Yếu hơn', 'Cân sức', 'Mạnh hơn'][x + 1]}</b>`}</li>`)}</ol>`;
 }
 function Course({m, phase, setPhase}) {
-const {s, act} = useApp(), {beat, lane} = m.rivals, {path} = m.plan;
+const {beat, lane} = m.rivals, {path} = m.plan, red = redSide(useApp().s);
 return html`${beat && html`<div class="beat-box"><h3 class="label">${lane === 'jungle' ? 'Sức mạnh so với tướng đi rừng địch' : 'Sức mạnh ở đường của bạn'}</h3><${Beat} marks=${beat.marks} /></div>`}
-${path && html`<h3 class="label">Bùa Đỏ của đội ta ở phía</h3><${Segmented} label="Bùa Đỏ của đội ta ở phía" value=${s.overrides.red} onChange=${v => act({type: 'OVERRIDE', change: {red: s.overrides.red === v ? null : v}})} options=${[{id: 'baron', name: 'Baron'}, {id: 'dragon', name: 'Rồng'}]} />`}
+${path && html`<div id="map-side"><h3 class="label">Bản đồ ${red === 'dragon' ? 'xuôi' : 'ngược'}</h3><p>Bùa Đỏ của đội ta ở phía ${red === 'dragon' ? 'Rồng, Bùa Xanh ở phía Baron' : 'Baron, Bùa Xanh ở phía Rồng'}.</p></div>`}
 <div class="phase-pick"><${Segmented} label="Giai đoạn của trận" value=${phase} onChange=${setPhase} options=${m.phases.map(p => ({id: p.id, name: p.title}))} /></div>
 <div class="phases">${m.phases.map(p => html`<section key=${p.id} data-phase=${p.id} class=${cx('phase', phase === p.id && 'on')}><h3><${Icon} name=${PHASE_ICON[p.id]} size=${17} />${p.title}</h3><${Rows} list=${p.lines} /></section>`)}</div>`;
 }
@@ -4637,7 +4638,7 @@ return out;
 return {adviceShift};
 })();
 const $ui_update = (() => {
-const {html, Face, Glyph, Btn, Fold, Segmented, date, useApp, useEffect, useMemo, useRef, useState, cx, LANE_NAME} = $ui_kit;
+const {html, Face, Glyph, Btn, Fold, Segmented, date, useApp, useEffect, useMemo, useRef, useState, LANE_NAME} = $ui_kit;
 const {LANES, join} = $src_base;
 const {readPaste, freshPatches, applyUpdates, withPatch, hasFacts} = $src_patch;
 const {adviceShift} = $src_shift;
@@ -4670,7 +4671,7 @@ ${patch.count?.read < patch.count?.all && html`<p class="note">Đọc được s
 const Choice = ({id, label, list}) => html`<label><span>${label}</span><select id=${id} name=${id}>${list.map(([v, t]) => html`<option key=${v} value=${v}>${t}</option>`)}</select></label>`;
 
 function UpdateBox() {
-const {data, updates, setUpdates, say} = useApp(), [paste, setPaste] = useState(null), box = useRef(null), names = useMemo(() => roster(data), [data]), goods = useMemo(() => Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), [data]);
+const {data, updates, setUpdates, say, s, act} = useApp(), [paste, setPaste] = useState(null), box = useRef(null), names = useMemo(() => roster(data), [data]), goods = useMemo(() => Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), [data]);
 const fresh = freshPatches(data), latest = data.patches[0], clear = () => { setPaste(null); box.current.value = ''; };
 const read = text => {
 if (!text.trim()) return setPaste(null);
@@ -4701,7 +4702,7 @@ const own = [
 ...updates.patches.map(p => [p.v, `Bản ${p.v}: ${p.champions.length} tướng, ${p.items.length} trang bị`, () => ({...updates, patches: updates.patches.filter(x => x.v !== p.v)})]),
 ...updates.meta ? [['meta', `Tỉ lệ thắng ngày ${date(updates.meta.date)}, ${updates.meta.source}`, () => ({...updates, meta: null})]] : [],
 ];
-return html`<div class="update"><p>${latest ? html`Bản mới nhất đã ghi nhận: <strong>${latest.v}</strong>${latest.date ? `, ${date(latest.date)}` : ''}.` : 'Chưa ghi nhận bản cập nhật nào.'} Tỉ lệ thắng tính tới ngày ${date(data.meta.date)}.</p>
+return html`<div class="update"><p>${latest ? html`Bản mới nhất đã ghi nhận: <strong>${latest.v}</strong>${latest.date ? `, ${date(latest.date)}` : ''}.` : 'Chưa ghi nhận bản cập nhật nào.'} Tỉ lệ thắng: ${data.meta.source}, ${data.meta.tier}, tính tới ngày ${date(data.meta.date)}.</p>
 ${fresh.length > 0 && html`<p class="note">Bản ${join(fresh.map(p => p.v))} chưa phản ánh đầy đủ trong tỉ lệ thắng, nên gợi ý được điều chỉnh theo các tướng được tăng hoặc bị giảm sức mạnh.</p>`}
 <h3 class="label">Dán bản cập nhật hoặc tỉ lệ thắng</h3>
 <p>Mở <${Out} to=${PAGE.notes}>trang cập nhật của Riot<//> hoặc <${Out} to=${PAGE.rates}>số liệu của Tencent<//>, sao chép toàn bộ trang rồi dán vào đây.</p>
@@ -4712,18 +4713,12 @@ ${paste && html`<${Found} x=${paste} onChange=${setPaste} onApply=${apply} onCan
 <form id="new-item" onSubmit=${form(addItem)}><h4>Trang bị mới</h4><div class="fields"><label><span>Tên</span><input id="ni-name" name="ni-name" maxlength="30" autocomplete="off" /></label><${Choice} id="ni-like" label="Tương tự" list=${goods} /></div><button type="submit" class="btn gold"><span>Thêm trang bị</span></button></form>
 <form id="old-item" onSubmit=${form(dropItem)}><h4>Trang bị không còn trong trò chơi</h4><p class="note">Các bộ có trang bị này sẽ chuyển sang lựa chọn phù hợp nhất còn lại.</p><div class="fields"><${Choice} id="og-name" label="Trang bị" list=${goods} /></div><button type="submit" class="btn gold"><span>Loại bỏ</span></button></form>
 <//>
-${own.length > 0 && html`<h3 class="label">Thay đổi đã lưu</h3><ul class="changes" id="own-changes">${own.map(([k, text, next]) => html`<li key=${k + text}><span>${text}</span><${Btn} onClick=${() => setUpdates(next())} aria-label=${`Xóa ${text}`}>Xóa<//></li>`)}</ul>`}</div>`;
-}
-
-function Sources() {
-const {data, s, act, show} = useApp();
-return html`<p>Bản ${data.patches[0]?.v ?? 'không rõ'}. Tỉ lệ thắng: ${data.meta.source}, ${data.meta.tier}, ngày ${date(data.meta.date)}.</p>
+${own.length > 0 && html`<h3 class="label">Thay đổi đã lưu</h3><ul class="changes" id="own-changes">${own.map(([k, text, next]) => html`<li key=${k + text}><span>${text}</span><${Btn} onClick=${() => setUpdates(next())} aria-label=${`Xóa ${text}`}>Xóa<//></li>`)}</ul>`}
 <h3 class="label">Mức ưu tiên tỉ lệ thắng trong gợi ý</h3><${Segmented} label="Mức ưu tiên tỉ lệ thắng" value=${s.overrides.meta} onChange=${meta => act({type: 'OVERRIDE', change: {meta}})} options=${[{id: 0.4, name: 'Thấp'}, {id: 1, name: 'Vừa'}, {id: 1.6, name: 'Cao'}]} />
-<${Btn} icon="database" onClick=${() => show({kind: 'data'})}>Cập nhật dữ liệu<//>
-<p class=${cx('note', 'legal')}>Thay đổi sức mạnh được đọc từ thông báo cập nhật chính thức. Lời khuyên do Rift Suite tổng hợp, không phải của Riot. Ảnh tướng và trang bị thuộc Riot Games. Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ.</p>`;
+<p class="note legal">Lời khuyên do Rift Suite tổng hợp, không phải của Riot. Ảnh tướng và trang bị thuộc Riot Games. Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ.</p></div>`;
 }
 
-return {UpdateBox, Sources};
+return {UpdateBox};
 })();
 const $ui_store = (() => {
 const KEY = {match: 'rift-suite-tran', pool: 'rift-suite-tuong-tu', updates: 'rift-suite-cap-nhat', ai: 'rift-suite-ai'};
@@ -4737,13 +4732,13 @@ const oldPool = raw => Array.isArray(raw) ? raw : raw && typeof raw === 'object'
 return {KEY, read, readJson, write, drop, works, oldPool};
 })();
 const $ui_shell = (() => {
-const {html, App, Icon, Btn, Module, copy, cx, scrollBelowTop, date, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState} = $ui_kit;
+const {html, App, Icon, Btn, copy, cx, scrollBelowTop, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState} = $ui_kit;
 const {Picker} = $ui_picker;
 const {Setup, missingSetup} = $ui_setup;
 const {Ban} = $ui_ban;
 const {Pick} = $ui_pick;
 const {Ready, Look} = $ui_ready;
-const {UpdateBox, Sources} = $ui_update;
+const {UpdateBox} = $ui_update;
 const {KEY, read, readJson, write, works, oldPool} = $ui_store;
 const {STAGES, ORDER, banNames, canEnter, draftDone, history: step, isEmpty, isStale, mineOf, newState, nextSlot, readState, reduce, setupReady, slotOf} = $src_state;
 const {applyUpdates, restoreUpdates} = $src_patch;
@@ -4843,7 +4838,7 @@ const ctx = useMemo(() => ({data, base, pictures, s, act, pick, show, close, say
 return html`<${App.Provider} value=${ctx}><a class="skip" href="#main">Tới nội dung chính</a>
 <header class="top"><div class="top-in"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="#1C2632" stroke="#D9B66F" stroke-width="1.6" /><path d="M10.5 22.5h3.700v-2.200a5.600 5.600 0 1 1 3.600 0v2.200h3.700" fill="none" stroke="#D9B66F" stroke-width="2" stroke-linejoin="round" /></svg><h1>${extra?.name ?? 'Rift Suite'}<small>Trợ lý trước trận</small></h1></div>
 <button type="button" class="patch" id="patch" aria-label="Cập nhật dữ liệu" onClick=${() => show({kind: 'data'})}>Bản ${data.patches[0]?.v ?? '?'}</button><button type="button" class="icon-btn" id="undo" aria-label="Hoàn tác" disabled=${!h.past.length} onClick=${() => { setToast(null); act({type: 'UNDO'}); }}><${Icon} name="undo-2" size=${19} /></button><${Menu} onAct=${menu} /></div><${Stages} s=${s} act=${act} /></header>
-<main id="main" ref=${main} tabindex="-1">${Top && html`<${Top} />`}<${View} key=${`${s.matchId}-${s.stage}`} />${!kept && html`<p class="note bad">Trình duyệt này không cho lưu. Trận sẽ mất khi đóng trang.</p>`}<div class="foot"><${Module} title="Nguồn dữ liệu" icon="database" fold open=${false} aside=${date(data.meta.date)} id="data-integrity"><${Sources} /><//></div></main>
+<main id="main" ref=${main} tabindex="-1">${Top && html`<${Top} />`}<${View} key=${`${s.matchId}-${s.stage}`} />${!kept && html`<p class="note bad">Trình duyệt này không cho lưu. Trận sẽ mất khi đóng trang.</p>`}</main>
 <${Bar} s=${s} act=${act} extra=${extra} />
 ${layer?.kind === 'pick' && html`<${Picker} key=${JSON.stringify(layer.target)} target=${layer.target} onClose=${close} />`}
 ${layer?.kind === 'look' && html`<${Dialog} title=${layer.name} onClose=${close}><${Look} name=${layer.name} /><//>`}
