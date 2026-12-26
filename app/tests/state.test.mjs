@@ -92,7 +92,7 @@ test('trận mới giữ vị trí và tướng thường dùng, bỏ tướng d
 });
 
 test('lưu rồi mở lại vẫn nguyên trận; phần hỏng thì bỏ và nói rõ', () => {
-  const s = run(full(setup()), {type: 'BAN', side: 'ally', name: 'Nautilus', mine: true}, {type: 'BAN', side: 'enemy', i: 4, name: UNKNOWN}, {type: 'CONFIRM', stage: 'pick'}, {type: 'OVERRIDE', change: {scope: 'full', red: 'baron', meta: 1.6}});
+  const s = run(full(setup()), {type: 'BAN', side: 'ally', name: 'Nautilus', mine: true}, {type: 'BAN', side: 'enemy', i: 4, name: UNKNOWN}, {type: 'CONFIRM', stage: 'pick'}, {type: 'OVERRIDE', change: {scope: 'full', meta: 1.6}});
   const {state, issues} = readState(JSON.parse(JSON.stringify(s)), data);
   assert.deepEqual(state, s);
   assert.deepEqual(issues, []);
@@ -160,14 +160,9 @@ test('ghi liền: các lượt cấm còn trống của cùng đội, hai lượ
   assert.equal(following(s, {kind: 'primary'}), null);
 });
 
-test('phía của Bùa Đỏ suy từ lượt chọn: chọn trước là phía Rồng, chọn sau là phía Baron, người chơi vẫn đổi được', () => {
+test('phía của Bùa Đỏ suy từ lượt chọn: chọn trước là phía Rồng, chọn sau là phía Baron; lựa chọn cũ trong trận đã lưu bị bỏ', () => {
   const at = draftSide => reduce(newState(), {type: 'SETUP', change: {draftSide}});
-  assert.equal(redSide(newState()), null);
-  assert.equal(redSide(at('first')), 'dragon');
-  assert.equal(redSide(at('second')), 'baron');
-  const turned = reduce(at('first'), {type: 'OVERRIDE', change: {red: 'baron'}});
-  assert.equal(redSide(turned), 'baron');
-  assert.equal(redSide(reduce(turned, {type: 'SETUP', change: {pickOrder: 2}})), 'baron');
-  assert.equal(redSide(reduce(turned, {type: 'SETUP', change: {draftSide: 'second'}})), 'baron');
-  assert.equal(redSide(reduce(reduce(turned, {type: 'SETUP', change: {draftSide: 'second'}}), {type: 'SETUP', change: {draftSide: 'first'}})), 'dragon', 'đổi bên thì bỏ lựa chọn cũ');
+  assert.deepEqual([newState(), at('first'), at('second')].map(redSide), [null, 'dragon', 'baron']);
+  const s = full(setup()), {state, issues} = readState(JSON.parse(JSON.stringify({...s, overrides: {...s.overrides, red: 'baron'}})), data);
+  assert.deepEqual([redSide(state), 'red' in state.overrides, issues], ['dragon', false, []]);
 });

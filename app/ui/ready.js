@@ -67,9 +67,9 @@ function Beat({marks, small}) {
   return html`<ol class=${cx('beat', small && 'small')}>${marks.map((x, i) => html`<li key=${i} class=${['down', 'even', 'up'][x + 1]}><i aria-hidden="true" />${small ? html`<span class="sr">${MARKS[i]}: ${['yếu hơn', 'cân sức', 'mạnh hơn'][x + 1]}</span>` : html`<span>${MARKS[i]}</span><b>${['Yếu hơn', 'Cân sức', 'Mạnh hơn'][x + 1]}</b>`}</li>`)}</ol>`;
 }
 function Course({m, phase, setPhase}) {
-  const {s, act} = useApp(), {beat, lane} = m.rivals, {path} = m.plan;
+  const {beat, lane} = m.rivals, {path} = m.plan, red = redSide(useApp().s);
   return html`${beat && html`<div class="beat-box"><h3 class="label">${lane === 'jungle' ? 'Sức mạnh so với tướng đi rừng địch' : 'Sức mạnh ở đường của bạn'}</h3><${Beat} marks=${beat.marks} /></div>`}
-    ${path && html`<h3 class="label">Bùa Đỏ của đội ta ở phía</h3><${Segmented} label="Bùa Đỏ của đội ta ở phía" value=${redSide(s)} onChange=${red => act({type: 'OVERRIDE', change: {red}})} options=${[{id: 'baron', name: 'Baron'}, {id: 'dragon', name: 'Rồng'}]} />`}
+    ${path && html`<div id="map-side"><h3 class="label">Bản đồ ${red === 'dragon' ? 'xuôi' : 'ngược'}</h3><p>Bùa Đỏ của đội ta ở phía ${red === 'dragon' ? 'Rồng, Bùa Xanh ở phía Baron' : 'Baron, Bùa Xanh ở phía Rồng'}.</p></div>`}
     <div class="phase-pick"><${Segmented} label="Giai đoạn của trận" value=${phase} onChange=${setPhase} options=${m.phases.map(p => ({id: p.id, name: p.title}))} /></div>
     <div class="phases">${m.phases.map(p => html`<section key=${p.id} data-phase=${p.id} class=${cx('phase', phase === p.id && 'on')}><h3><${Icon} name=${PHASE_ICON[p.id]} size=${17} />${p.title}</h3><${Rows} list=${p.lines} /></section>`)}</div>`;
 }

@@ -417,16 +417,12 @@ test('dán bản cập nhật có số liệu: cho biết lời khuyên nào đ�
   await a.done();
 });
 
-test('người đi rừng: phía Bùa Đỏ đã chọn sẵn theo lượt chọn và vẫn đổi được', async () => {
-  const a = await open(390, 844, {state: YI()}), group = a.page.locator('[aria-label="Bùa Đỏ của đội ta ở phía"]'), on = name => group.locator(`button:has-text("${name}")`).evaluate(b => [b.getAttribute('aria-pressed'), b.getAttribute('aria-checked')].includes('true'));
-  await a.stage('ready'); await a.page.waitForSelector('[aria-label="Bùa Đỏ của đội ta ở phía"]');
-  assert.deepEqual([await on('Rồng'), await on('Baron')], [true, false]);
-  const line = async () => (await a.text('main')).match(/Bắt đầu từ bùa (Đỏ|Xanh)/)?.[1], before = await line();
-  assert.ok(before);
-  await group.locator('button:has-text("Baron")').click();
-  assert.deepEqual([await on('Rồng'), await on('Baron')], [false, true]);
-  assert.notEqual(await line(), before);
-  await a.done();
+test('người đi rừng được báo bản đồ xuôi hay ngược, không phải tự chọn phía Bùa Đỏ', async () => {
+  const yi = YI(), say = async state => { const a = await open(390, 844, {state}); await a.stage('ready'); const t = await a.text('#map-side'); assert.equal(await a.has('#map-side button'), false); await a.done(); return t; };
+  assert.match(await say(yi), /Bản đồ xuôi\s*Bùa Đỏ của đội ta ở phía Rồng, Bùa Xanh ở phía Baron\./);
+  const flip = id => (id[0] === 'B' ? 'R' : 'B') + id[1], second = {...yi, draftSide: 'second', draft: Object.fromEntries(ORDER.map(id => [flip(id), yi.draft[id]]))};
+  assert.match(await say(second), /Bản đồ ngược\s*Bùa Đỏ của đội ta ở phía Baron, Bùa Xanh ở phía Rồng\./);
+  const b = await open(390, 844, {state: {...yi, playerRole: 'dragon', pickOrder: 5}}); await b.stage('ready'); assert.equal(await b.has('#map-side'), false); await b.done();
 });
 
 test('nguồn dữ liệu chỉ nằm trong bảng cập nhật dữ liệu, không lặp lại ở từng màn', async () => {

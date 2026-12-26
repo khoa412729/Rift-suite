@@ -25,7 +25,7 @@ export function junglePath(data, draft, red, edges) {
   if (draft.lane !== 'jungle') return null;
   const rate = side => exposed(data, side, draft.enemies, draft.allies) + (edges.find(e => e.lane === side)?.edge ?? 0) * 0.3;
   const gank = rate('dragon') >= rate('baron') ? 'dragon' : 'baron', from = gank === 'dragon' ? 'baron' : 'dragon', start = red ? red === from ? 'Đỏ' : 'Xanh' : null, why = because(data, gank, draft.enemies, draft.allies);
-  const say = l => `Bắt đầu từ bùa ${start ? `${start} ` : ''}phía ${WHERE[from]}, ${CLEAR[rhythm(data, draft.me).clear]} ${LANE_VN[gank]}${l.length ? `: ${l.join(', ')}` : ''}.`;
+  const say = l => `Bắt đầu từ ${start ? `Bùa ${start}` : 'bùa'} phía ${WHERE[from]}, ${CLEAR[rhythm(data, draft.me).clear]} ${LANE_VN[gank]}${l.length ? `: ${l.join(', ')}` : ''}.`;
   return {gank, from, start, text: [why, why.slice(0, 1), []].map(say).find(s => wordCount(s) <= MAX)};
 }
 

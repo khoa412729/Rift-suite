@@ -2497,13 +2497,13 @@ v: VERSION, matchId, stage: 'setup',
 draftSide: null, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
 allyBans: five(), enemyBans: five(), myBan: null, draft: emptyDraft(),
 confirmed: {setup: false, ban: false, pick: false},
-overrides: {scope: 'turn', poolAllRoles: false, red: null, meta},
+overrides: {scope: 'turn', poolAllRoles: false, meta},
 });
 
 const slotOf = s => s.draftSide && s.pickOrder ? `${s.draftSide === 'first' ? 'B' : 'R'}${s.pickOrder}` : null;
 const sideOf = (s, id) => !s.draftSide ? null : (id[0] === 'B') === (s.draftSide === 'first') ? 'ally' : 'enemy';
 const mineOf = s => s.draft[slotOf(s)]?.champion ?? null;
-const redSide = s => s.overrides.red ?? {first: 'dragon', second: 'baron'}[s.draftSide] ?? null;
+const redSide = s => ({first: 'dragon', second: 'baron'})[s.draftSide] ?? null;
 const setupReady = s => Boolean(s.draftSide && s.pickOrder && s.playerRole);
 const draftDone = s => ORDER.every(id => s.draft[id].champion);
 const backupPool = s => s.championPool.filter(n => n !== s.intendedPrimary);
@@ -2549,7 +2549,6 @@ switch (a.type) {
 case 'SETUP': {
 const before = slotOf(s), next = {...s, ...a.change};
 if (before && before !== slotOf(next)) next.draft = {...next.draft, [before]: {...next.draft[before], role: null}};
-if (next.draftSide !== s.draftSide) next.overrides = {...next.overrides, red: null};
 return settle(next);
 }
 case 'POOL_TOGGLE': return {...s, championPool: s.championPool.includes(a.name) ? s.championPool.filter(n => n !== a.name) : [...s.championPool, a.name]};
@@ -2640,7 +2639,7 @@ s.draft[id] = {champion: name ?? null, role: role && !roles[id[0]].has(role) ? r
 if (role) roles[id[0]].add(role);
 }
 s.confirmed = {setup: Boolean(raw.confirmed?.setup) && setupReady(s), ban: Boolean(raw.confirmed?.ban), pick: Boolean(raw.confirmed?.pick) && draftDone(s)};
-s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), red: ['baron', 'dragon'].includes(o.red) ? o.red : null, meta: METAS.includes(o.meta) ? o.meta : 1};
+s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), meta: METAS.includes(o.meta) ? o.meta : 1};
 s.stage = STAGES.includes(raw.stage) ? raw.stage : 'setup';
 return {state: settle(s), issues};
 }
@@ -3679,7 +3678,7 @@ function junglePath(data, draft, red, edges) {
 if (draft.lane !== 'jungle') return null;
 const rate = side => exposed(data, side, draft.enemies, draft.allies) + (edges.find(e => e.lane === side)?.edge ?? 0) * 0.3;
 const gank = rate('dragon') >= rate('baron') ? 'dragon' : 'baron', from = gank === 'dragon' ? 'baron' : 'dragon', start = red ? red === from ? 'Đỏ' : 'Xanh' : null, why = because(data, gank, draft.enemies, draft.allies);
-const say = l => `Bắt đầu từ bùa ${start ? `${start} ` : ''}phía ${WHERE[from]}, ${CLEAR[rhythm(data, draft.me).clear]} ${LANE_VN[gank]}${l.length ? `: ${l.join(', ')}` : ''}.`;
+const say = l => `Bắt đầu từ ${start ? `Bùa ${start}` : 'bùa'} phía ${WHERE[from]}, ${CLEAR[rhythm(data, draft.me).clear]} ${LANE_VN[gank]}${l.length ? `: ${l.join(', ')}` : ''}.`;
 return {gank, from, start, text: [why, why.slice(0, 1), []].map(say).find(s => wordCount(s) <= MAX)};
 }
 
@@ -4496,9 +4495,9 @@ function Beat({marks, small}) {
 return html`<ol class=${cx('beat', small && 'small')}>${marks.map((x, i) => html`<li key=${i} class=${['down', 'even', 'up'][x + 1]}><i aria-hidden="true" />${small ? html`<span class="sr">${MARKS[i]}: ${['yếu hơn', 'cân sức', 'mạnh hơn'][x + 1]}</span>` : html`<span>${MARKS[i]}</span><b>${['Yếu hơn', 'Cân sức', 'Mạnh hơn'][x + 1]}</b>`}</li>`)}</ol>`;
 }
 function Course({m, phase, setPhase}) {
-const {s, act} = useApp(), {beat, lane} = m.rivals, {path} = m.plan;
+const {beat, lane} = m.rivals, {path} = m.plan, red = redSide(useApp().s);
 return html`${beat && html`<div class="beat-box"><h3 class="label">${lane === 'jungle' ? 'Sức mạnh so với tướng đi rừng địch' : 'Sức mạnh ở đường của bạn'}</h3><${Beat} marks=${beat.marks} /></div>`}
-${path && html`<h3 class="label">Bùa Đỏ của đội ta ở phía</h3><${Segmented} label="Bùa Đỏ của đội ta ở phía" value=${redSide(s)} onChange=${red => act({type: 'OVERRIDE', change: {red}})} options=${[{id: 'baron', name: 'Baron'}, {id: 'dragon', name: 'Rồng'}]} />`}
+${path && html`<div id="map-side"><h3 class="label">Bản đồ ${red === 'dragon' ? 'xuôi' : 'ngược'}</h3><p>Bùa Đỏ của đội ta ở phía ${red === 'dragon' ? 'Rồng, Bùa Xanh ở phía Baron' : 'Baron, Bùa Xanh ở phía Rồng'}.</p></div>`}
 <div class="phase-pick"><${Segmented} label="Giai đoạn của trận" value=${phase} onChange=${setPhase} options=${m.phases.map(p => ({id: p.id, name: p.title}))} /></div>
 <div class="phases">${m.phases.map(p => html`<section key=${p.id} data-phase=${p.id} class=${cx('phase', phase === p.id && 'on')}><h3><${Icon} name=${PHASE_ICON[p.id]} size=${17} />${p.title}</h3><${Rows} list=${p.lines} /></section>`)}</div>`;
 }
