@@ -15,6 +15,9 @@ const AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html', LIMIT = 
 const tables = (names, dir) => Object.fromEntries(names.map(t => [t, JSON.parse(text(`${dir}/${t}.json`))]));
 export const loadData = () => ({...tables(TABLES, 'data'), core: tables(CORE, '../core')});
 
+/** Bỏ những dòng chỉ có chú thích: chúng dành cho người đọc mã nguồn, trong file dựng ra chỉ thêm nặng. */
+export const bare = code => code.replace(/^[ \t]*(?:\/\/.*|\/\*[\s\S]*?\*\/[ \t]*)\n/gm, '');
+
 const ROOT = fileURLToPath(at('..')), IMPORT = /^import \{([^}]+)\} from '(\.[^']+\.js)';$/gm;
 const idOf = url => `$${fileURLToPath(url).slice(ROOT.length).replace(/^app\//, '').replace(/\.js$/, '').replace(/\W/g, '_')}`;
 /**
@@ -25,7 +28,7 @@ function bundle(entry, done = new Map(), open = new Set()) {
   if (done.has(entry.href)) return done;
   if (open.has(entry.href)) throw new Error(`${entry.pathname} nằm trong một vòng import`);
   open.add(entry.href);
-  const source = fs.readFileSync(entry, 'utf8'), names = [], own = list => list.split(',').map(x => x.trim().split(/\s*:\s*/).at(-1)).filter(Boolean);
+  const source = bare(fs.readFileSync(entry, 'utf8')), names = [], own = list => list.split(',').map(x => x.trim().split(/\s*:\s*/).at(-1)).filter(Boolean);
   for (const [, , from] of source.matchAll(IMPORT)) bundle(new URL(from, entry), done, open);
   const code = source
     .replace(IMPORT, (_, list, from) => `const {${list.replace(/(\w+) as (\w+)/g, '$1: $2')}} = ${idOf(new URL(from, entry))};`)

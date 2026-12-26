@@ -53,6 +53,21 @@ test('chọn: lượt kế tiếp không phải của bạn thì gợi ý cho đ
   assert.equal(foe.next.side, 'enemy');
 });
 
+test('chọn: các lựa chọn khác chỉ nêu điểm khác với tướng đứng đầu, không lặp lại câu đã nói', () => {
+  let told = 0, options = 0;
+  for (let i = 0; i < 80; i++) {
+    const t = A.pickTurn(data, randomMatch(i, {upTo: 3 + i % 7, mine: false})), said = new Set([...t.why.good, ...t.why.bad].map(r => r.text));
+    for (const x of [...t.alternatives, ...t.ranks.outside].filter(x => x !== t.best)) {
+      const {good, risk} = A.brief(x, t.why); options++;
+      assert.ok(good.length <= 2 && new Set(good.map(r => r.text)).size === good.length);
+      if (good.length && !said.has(good[0].text)) told++;
+      if (risk) assert.ok(risk.score < 0 && !said.has(risk.text), risk.text);
+      if (good.some(r => said.has(r.text))) assert.fail(`#${i} ${x.name}: ${good.map(r => r.text).join(' ')}`);
+    }
+  }
+  assert.ok(told > options * 0.8, `${told}/${options} lựa chọn có điểm riêng`);
+});
+
 test('500 trận ở mọi lượt: không gợi ý tướng đã cấm hoặc đã chọn, câu gọn, không còn chữ Q, W, E, R', () => {
   for (let i = 0; i < 500; i++) {
     const s = randomMatch(i, {upTo: i % 11, mine: i % 3 > 0}), t = A.pickTurn(data, s), out = new Set([...banNames(s), ...A.view(data, s).seen.map(x => x.champion)]), tag = `#${i}`;

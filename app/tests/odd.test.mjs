@@ -7,6 +7,8 @@ import {makeBuild} from '../src/build.js';
 import {makePlan, planText} from '../src/play.js';
 import {readTeam} from '../src/team.js';
 import {isSquishyCarry, damageOf} from '../src/base.js';
+import {coreOf} from '../src/tell.js';
+import {role} from '../../lab/role.js';
 
 const team = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
 const tag = (n, t) => data.champions[n].tags.includes(t), some = (l, t) => l.some(n => tag(n, t));
@@ -73,7 +75,7 @@ test('gợi ý chọn tướng đổi theo đội dị và nói vì sao', () => 
   const top = (them, lane) => suggestPicks(data, draft({lane, enemies: team(them)}), 3).picks;
   const heavy = top(ODD[0][1], 'mid');
   assert.ok(heavy.some(p => tag(p.name, 'ranged') && p.all.some(r => /khoảng cách với đội hình đánh gần/.test(r.text))), heavy.map(p => p.name).join(', '));
-  assert.ok(top(ODD[5][1], 'jungle').every(p => tag(p.name, 'dive') || tag(p.name, 'engage')), 'địch không có người cản thì chọn tướng áp sát được');
+  assert.ok(top(ODD[5][1], 'jungle').every(p => { const r = role(coreOf(data), p.name, 'jungle'); return r.reach > 0.7 || r.open > 0.7; }), 'địch không có người cản thì chọn tướng áp sát được');
   assert.ok(top(ODD[4][1], 'baron').some(p => tag(p.name, 'front')), 'nhiều sát thủ thì cần tướng bền');
   for (const [id, them] of ODD) for (const lane of LANES) for (const p of top(them, lane)) assert.ok(p.reasons.length, `${id} ${lane} ${p.name} phải có lý do`);
   assert.ok(top(ODD[4][1], 'dragon').every(p => tag(p.name, 'dashes') || tag(p.name, 'peel') || !tag(p.name, 'immobile')), 'gặp sát thủ thì xạ thủ phải tự thoát thân được');

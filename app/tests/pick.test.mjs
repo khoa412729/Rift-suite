@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
+import {coreOf} from '../src/tell.js';
+import {measure} from '../../lab/measure.js';
 import {scorePick, suggestPicks, suggestBans, assignLanes} from '../src/pick.js';
 import {lanesOf} from '../src/base.js';
 
@@ -27,7 +29,8 @@ test('địch có Yasuo và Jinx, đội chưa có người đỡ đòn: gợi �
   const r = suggestPicks(data, draft({lane: 'jungle', allies: {mid: 'Orianna', dragon: 'Ezreal', support: 'Lux'}, enemies: {mid: 'Yasuo', dragon: 'Jinx'}}));
   assert.equal(r.picks.length, 3);
   assert.ok(data.champions[r.picks[0].name].tags.includes('front'), r.picks[0].name);
-  assert.match(r.picks[0].reasons.map(x => x.text).join(' '), /đỡ đòn/);
+  // Bước chọn hiện ba lý do nặng nhất; khắc chế thẳng Jinx có thể đứng trước chỗ thiếu của đội.
+  assert.match(r.picks[0].all.slice(0, 3).map(x => x.text).join(' '), /Đội chưa có tướng đỡ đòn/);
 });
 
 test('không gợi ý tướng đã bị cấm, đã có người chọn, hoặc không đi đường đó', () => {
@@ -179,6 +182,16 @@ test('cấm: chỉ có một lượt cấm nên tướng đứng đầu phải l
   }
 });
 
+test('chọn: hợp vì loại sát thương và hợp vì tính theo máu trên cùng một địch thì gộp thành một câu', () => {
+  const l = scorePick(data, draft({lane: 'support', enemies: {baron: 'Shen'}}), 'Galio').reasons.filter(r => /hiệu quả lên/.test(r.text));
+  assert.deepEqual(l.map(r => r.text), ['Sát thương phép và theo máu hiệu quả lên Shen.']);
+});
+test('cấm: cặp chưa có trong bảng khắc chế thì Lab nói chiêu nào gây khó cho tướng dự định', () => {
+  const known = new Set(data.counters.map(c => `${c.by}|${c.vs}`)), ban = plan => suggestBans(data, {...draft({lane: 'mid'}), plan}, 8);
+  assert.ok(!known.has('Morgana|Ahri'));
+  assert.match(ban('Ahri').find(b => b.name === 'Morgana').reasons[0].text, /^Gây khó cho Ahri: E .*E của Morgana chặn/);
+  for (const plan of ['Ahri', 'Orianna', 'Zed', 'Yasuo']) for (const b of ban(plan)) if (/^Gây khó/.test(b.reasons[0].text)) assert.ok(b.reasons[0].text.includes(plan) && !known.has(`${b.name}|${plan}`), b.reasons[0].text);
+});
 test('cấm: tướng bị cấm nhiều nhất phải được nhắc tới, kể cả khi tỉ lệ thắng của nó chỉ quanh 50%', () => {
   const most = Object.keys(data.champions).map(n => [n, Math.max(0, ...LANES.map(l => data.meta.lanes[l][n]?.[2] ?? 0))]).sort((a, b) => b[1] - a[1]).slice(0, 3);
   for (const lane of LANES) {
@@ -210,4 +223,22 @@ test('lý do không nhắc lại con số thắng đã hiện sẵn, và không 
       for (const r of s.all) if (/Tỉ lệ thắng (cao|thấp)/.test(r.text)) assert.equal(/cao/.test(r.text), r.score > 0, `${s.name} ${s.win}`);
     }
   }
+});
+
+test('lý do nói địch không có hoặc có ít thứ gì thì đúng như vậy, kể cả thứ nằm ở tướng đã ghi trong bảng khắc chế', () => {
+  const core = coreOf(data), m = n => measure(core, n), can = (n, ...words) => m(n).kit.some(k => words.some(w => k.f.has.has(w))), said = new Set();
+  const further = (a, b) => !m(a).near && !m(b).near && m(b).range > m(a).range, stuns = n => m(n).locks.filter(l => l.key !== 'P' && !l.cond && l.w >= 0.5).length > 0;
+  const rules = me => [
+    [/^Địch không có câm lặng/, f => can(f, 'silence'), 0], [/^Địch ít câm lặng/, f => can(f, 'silence'), 1],
+    [/^Địch không có tướng đánh xa hơn/, f => further(me, f), 0], [/^Địch ít tướng đánh xa hơn/, f => further(me, f), 1], [/^Không có lợi thế về tầm đánh/, f => further(f, me), 0], [/^Ít có lợi thế về tầm đánh/, f => further(f, me), 1],
+    [/^Địch không đánh cắp được/, f => f === 'Sylas', 0], [/^Địch ít tướng bền/, f => m(f).bulk > 7000, 1], [/^Địch ít khống chế, /, stuns, 2], [/^Địch ít chiêu cản được áp sát/, f => m(f).locks.some(l => l.key !== 'P' && !l.dash && l.kind !== 'root' && l.grip >= 0.7), 1], [/^Địch ít tướng áp sát/, f => m(f).near && m(f).gap >= 500, 2],
+  ];
+  for (let i = 0; i < 700; i++) {
+    const d = randomDraft(i, {full: true}), foes = Object.values(d.enemies);
+    for (const {text} of scorePick(data, d, d.me).reasons) for (const [re, ok, most] of rules(d.me)) if (re.test(text)) {
+      said.add(String(re));
+      assert.ok(foes.filter(ok).length <= most, `${d.me} gặp ${foes.join(', ')}: ${text} Nhưng có ${foes.filter(ok).join(', ')}`);
+    }
+  }
+  assert.ok(said.size >= 6, [...said].join(' '));
 });

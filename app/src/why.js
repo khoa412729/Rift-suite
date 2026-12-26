@@ -1,0 +1,76 @@
+// Viết kết luận của Lab thành lý do chọn và cấm. Câu nào cũng ứng với một kết luận của lab/meet.js hoặc lab/team.js; không tự thêm lời khuyên.
+import {join} from './base.js';
+import {coreOf} from './tell.js';
+import {pair} from '../../lab/pair.js';
+
+const label = s => s === 'P' ? 'nội tại' : s, slots = l => join(l.map(label)), upper = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+const DENIED = {dodge: 'vô hiệu hóa', blind: 'vô hiệu hóa', guard: 'chặn', thorns: 'phản lại', weaken: 'làm yếu', drattack: 'giảm'}, KIND = {p: 'vật lý', m: 'phép'};
+const named = foes => join(foes.slice(0, 3).map(f => f.name));
+/** Nêu đúng chiêu của từng địch khi còn gọn, không thì chỉ nêu tên. */
+function exact(foes, general) {
+  const s = foes.length < 3 && foes.every(f => f.vs.length) ? foes.map(f => `${slots(f.vs)} của ${f.name}`).join(' và ') : null;
+  return s && s.split(' ').length < 9 ? s : `${general} của ${named(foes)}`;
+}
+
+/** Điều tướng này làm được trước địch. */
+const CAN = {
+  shrug: (by, l, how) => how === 'guard' ? `${by} chặn được ${exact(l, 'khống chế')}.` : how === 'immune' ? `${by} miễn khống chế của ${named(l)}.` : `${by} giải được khống chế của ${named(l)}.`,
+  evade: (by, l) => `${by} né được ${exact(l, 'khống chế')}.`, ground: (by, l) => `${by} chặn được ${exact(l, 'chiêu lướt')}.`, deny: (by, l, how) => `${by} ${DENIED[how]} đòn đánh của ${named(l)}.`,
+  stop: (by, l) => `${by} ngắt được ${exact(l, 'chiêu')}.`, wall: (by, l, how) => how === 'far' ? `${by} chặn sát thương tầm xa của ${named(l)}.` : `${by} chặn được ${exact(l, 'đạn')}.`, steal: (by, l) => `Đánh cắp được R của ${named(l)}.`,
+  silence: (by, l) => `${by} gây câm lặng, hạn chế ${named(l)} dùng chiêu.`, outrange: (by, l) => `Tầm đánh xa hơn ${named(l)}.`, tank: (by, l) => `Sát thương hiệu quả lên tướng bền như ${named(l)}.`, mshield: (by, l) => `${by} giảm sát thương phép của ${named(l)}.`,
+  suits: (by, l, how) => `Sát thương ${KIND[how]} hiệu quả lên ${named(l)}.`, repel: (by, l) => `${by} ngăn được ${named(l)} áp sát.`, grab: (by, l) => `${by} giữ chân được ${named(l)}.`, dive: (by, l) => `${by} áp sát được ${named(l)}.`,
+};
+/** Địch thiếu thứ mà tướng này trị được nên chiêu đó kém giá trị. */
+const WASTED = {
+  shrug: by => `Địch ít khống chế, ${by} kém giá trị.`, evade: by => `Địch ít khống chế, ${by} kém giá trị.`, ground: by => `Địch ít chiêu lướt, ${by} kém giá trị.`, deny: by => `Địch ít tướng đánh thường, ${by} kém giá trị.`, stop: by => `Địch ít chiêu cần vận, ${by} kém giá trị.`,
+  wall: by => `Địch ít chiêu tầm xa, ${by} kém giá trị.`, steal: () => 'Địch ít R đáng đánh cắp.', silence: by => `Địch ít dựa vào chiêu, ${by} kém giá trị.`, outrange: (by, none) => `${none ? 'Không' : 'Ít'} có lợi thế về tầm đánh.`, tank: () => 'Địch ít tướng bền, sát thương theo máu kém giá trị.',
+  mshield: by => `Địch ít sát thương phép, ${by} kém giá trị.`, repel: by => `Địch ít tướng áp sát, ${by} kém giá trị.`, grab: by => `Khó giữ chân địch bằng ${by}.`, dive: () => 'Khó áp sát tuyến sau của địch.',
+};
+/** Điều địch làm được trước tướng này. `vs` là chiêu của tướng này bị khắc. */
+const SUFFERS = {
+  shrug: (mine, who, l, how) => how === 'guard' ? `${mine} bị ${who} chặn.` : how === 'immune' ? `Khống chế kém hiệu quả trước ${named(l)}.` : `Khống chế bị ${who} giải.`, evade: (mine, who) => `${mine} dễ bị ${who} né.`, ground: (mine, who) => `${mine} bị ${who} chặn.`,
+  deny: (mine, who, l, how) => `Đòn đánh bị ${who} ${l.length === 1 ? DENIED[how] : 'hạn chế'}.`, stop: (mine, who, l) => `${mine} dễ bị ${named(l)} ngắt.`, wall: (mine, who, l, how) => how === 'far' || !mine ? `Sát thương tầm xa bị ${who} chặn.` : `${mine} bị ${who} chặn.`, steal: (mine, who, l) => `R dễ bị ${named(l)} đánh cắp.`,
+  silence: (mine, who) => `Dễ bị ${who} câm lặng.`, outrange: (mine, who, l) => `Tầm đánh ngắn hơn ${named(l)}.`, tank: (mine, who, l) => `Độ bền kém tác dụng trước sát thương theo máu của ${named(l)}.`, mshield: (mine, who) => `Sát thương phép bị ${who} giảm.`,
+  suits: (mine, who, l, how) => `${how === 'p' ? 'Giáp' : 'Kháng phép'} thấp trước ${named(l)}.`, repel: (mine, who) => `Khó áp sát do ${who}.`, grab: (mine, who) => `Dễ bị ${who} giữ chân.`, dive: (mine, who, l) => `Dễ bị ${named(l)} áp sát.`,
+};
+/** Địch thiếu thứ thường gây khó cho tướng này. */
+const SPARED = {
+  shrug: l => `Địch ít chiêu chặn khống chế${l && ` từ ${l}`}.`, evade: l => `Địch ít chiêu né được ${l || 'khống chế'}.`, ground: l => `Địch ít chiêu chặn được ${l || 'chiêu lướt'}.`, deny: () => 'Địch ít chiêu hạn chế đòn đánh.', stop: l => `Địch ít chiêu ngắt được ${l || 'chiêu cần vận'}.`, wall: l => `Địch ít chiêu chặn được ${l || 'đạn'}.`,
+  steal: (l, none) => none ? 'Địch không đánh cắp được R.' : 'Địch khó đánh cắp R.', silence: (l, none) => `Địch ${none ? 'không có' : 'ít'} câm lặng.`, outrange: (l, none) => `Địch ${none ? 'không có' : 'ít'} tướng đánh xa hơn.`, tank: () => 'Địch ít sát thương theo máu, dễ đỡ đòn.', mshield: () => 'Địch ít chiêu giảm sát thương phép.', repel: () => 'Địch ít chiêu cản được áp sát.', grab: () => 'Địch ít khống chế tầm xa.', dive: () => 'Địch ít tướng áp sát được tuyến sau.',
+};
+/** Một kết luận của `against` thành lý do. */
+export function faceText({id, mine, w, foes, how, by, high, none}) {
+  const me = upper(slots(mine && foes[0]?.by.length ? foes[0].by : by));
+  // Loại sát thương: bên nào cũng có thể hợp hoặc không hợp.
+  if (id === 'suits') return mine ? w > 0 ? CAN.suits(me, foes, how) : `Sát thương ${KIND[how]} kém hiệu quả lên ${named(foes)}.` : w < 0 ? SUFFERS.suits(null, null, foes, how) : high ? `${how === 'p' ? 'Giáp' : 'Kháng phép'} cao, chịu được ${named(foes)}.` : `Ít sợ sát thương ${KIND[how]} của ${named(foes)}.`;
+  if (!foes.length) return (mine ? WASTED : SPARED)[id](slots(by), none);
+  if (mine) return CAN[id](me, foes, how);
+  const who = foes.length === 1 && foes[0].by.length ? `${slots(foes[0].by)} của ${foes[0].name}` : named(foes);
+  return SUFFERS[id](upper(slots([...new Set(foes.flatMap(f => f.vs))].slice(0, 2))), who, foes, how);
+}
+
+const WAY = {reach: 'áp sát', far: 'cấu rỉa từ xa', clash: 'giao tranh tổng', protect: 'bảo vệ chủ lực', line: 'giao tranh chính diện'};
+const ANSWER = {reach: 'Cản được lối áp sát của địch.', far: 'Áp sát được đội hình cấu rỉa của địch.', clash: 'Bảo vệ tốt đồng đội khi địch giao tranh tổng.', spread: 'Cấu rỉa từ xa trước khi địch kịp giao tranh tổng.', protect: 'Phá được thế bảo vệ chủ lực của địch.', line: 'Hạ được tuyến trước của địch.'};
+/** Một kết luận của `joins` thành lý do. `kind` để màn hình xếp vào đúng nhóm. */
+export const joinText = {
+  guard: x => ['plus', `Bảo vệ được ${x.whom} trước ${join(x.who.slice(0, 3))}.`], style: x => ['style', `Phù hợp lối ${WAY[x.way]} của đội.`], answer: x => ['answer', ANSWER[x.way]],
+  frontopen: () => ['need', 'Đội chưa có tướng đỡ đòn và mở giao tranh.'], front: () => ['need', 'Đội chưa có tướng đỡ đòn.'], open: () => ['need', 'Đội thiếu tướng mở giao tranh.'], nofront: () => ['minus', 'Đội vẫn chưa có tướng đỡ đòn.'],
+  magic: () => ['need', 'Đội thiếu sát thương phép.'], physical: () => ['need', 'Đội thiếu sát thương vật lý.'], surplus: x => ['minus', `Đội đã thiên về sát thương ${x.type === 'physical' ? 'vật lý' : 'phép'}, địch dễ chống đỡ.`],
+  steady: () => ['need', 'Đội thiếu sát thương liên tục để hạ tướng đỡ đòn.'], frail: () => ['minus', 'Đội đã nhiều tướng mỏng, kém cơ động.'], lock: () => ['need', 'Đội thiếu khống chế.'],
+  melt: x => ['plus', `Hạ được tướng đỡ đòn: ${join(x.who.slice(0, 3))}.`], blunt: () => ['minus', 'Địch nhiều tướng đỡ đòn, khó hạ gục.'],
+  kite: () => ['answer', 'Giữ được khoảng cách với đội hình đánh gần.'], brittle: () => ['minus', 'Phải áp sát một đội hình toàn tướng bền.'], weak: () => ['answer', 'Địch ít sát thương, dễ áp sát từ sớm.'], sturdy: () => ['answer', 'Đủ bền trước đội hình dồn sát thương.'],
+  escape: () => ['answer', 'Tự thoát thân được khi địch áp sát.'], 'open field': () => ['answer', 'Địch không có tướng đỡ đòn để cản đường.'], onetype: x => ['answer', `Địch gần như chỉ có sát thương ${x.type === 'physical' ? 'vật lý, lên giáp' : 'phép, lên kháng phép'} là đủ.`],
+};
+
+/** Hai tướng cùng đội phối hợp thế nào; `a` tạo điều kiện, `b` hưởng lợi. */
+const WITH = {
+  air: ({by, how}, a, b) => `${a} ${how === 'knockup' ? 'hất tung' : 'đẩy văng địch'} bằng ${by}, ${b} nối R.`, ball: (x, a, b) => `${b} đặt quả cầu lên ${a}, dùng R khi ${a} áp sát.`,
+  follow: ({by, how}, a, b) => how === 'cage' ? `${a} giam địch bằng R, ${b} nối R.` : `${a} khống chế cả nhóm bằng ${by}, ${b} nối R.`, escort: ({how}, a, b) => how === 'save' ? `${b} dùng R bảo vệ ${a} khi áp sát.` : `${a} áp sát trước, ${b} dùng R bay theo.`,
+  chain: ({by, to, how}, a, b) => how === 'trap' ? `${a} giữ chân bằng ${by}, ${b} đặt bẫy ${to} nối tiếp.` : `${a} khống chế bằng ${by}, ${b} dùng ${to} trói nối tiếp.`,
+  speed: ({by}, a, b) => `${a} dùng ${by} tăng tốc đánh cho ${b}.`, reach: ({by}, a, b) => `${a} dùng ${by} tăng tầm bắn cho ${b}.`, proc: (x, a, b) => `${b} đánh nhanh, kích hoạt choáng từ nội tại của ${a}.`,
+  cover: ({by, how}, a, b) => how === 'guard' ? `${a} dùng ${by} để ${b} áp sát mà không bị khống chế.` : `${a} dùng ${by} giải khống chế để ${b} áp sát.`, save: ({by}, a, b) => `${a} giữ ${by} để cứu ${b} giữa giao tranh.`,
+  ferry: ({by}, a, b) => `${a} dùng ${by} đưa ${b} vào giữa đội hình địch.`, fetch: ({by}, a, b) => `${a} dùng ${by} đưa ${b} về vị trí an toàn.`,
+  peel: ({by, how}, a, b) => how === 'wall' ? `${a} dùng ${by} chắn đạn cho ${b}.` : how ? `${a} bảo vệ ${b} bằng ${by}.` : `${a} ngăn địch áp sát ${b}.`, hold: ({by, how}, a, b) => `${a} giữ chân địch bằng ${by} để ${b} ${how === 'reach' ? 'áp sát' : 'dồn sát thương'}.`,
+};
+/** Những cách phối hợp của hai tướng, tốt nhất đứng trước. */
+export const combos = (data, a, b) => data.core ? pair(coreOf(data), a, b).map(x => ({id: x.id, w: x.w, who: x.who, text: WITH[x.id](x, ...x.who)})) : [];

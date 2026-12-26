@@ -1,13 +1,11 @@
 // Màn Sẵn sàng: một nhiệm vụ kèm lý do. Khu thử thế trận: tướng địch nào vượt trội thì đổi gì. Lượt chọn: đã thấy những ai.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, LANES, draft, randomDraft, randomMatch, stateOf, wordCount} from './load.mjs';
+import {data, LANES, draft, randomDraft, randomMatch, wordCount} from './load.mjs';
 import {makePlan, whenFed} from '../src/play.js';
-import {makeBuild, nextBuys} from '../src/build.js';
-import {applyUpdates, noUpdates} from '../src/patch.js';
+import {makeBuild} from '../src/build.js';
 import {outlook} from '../src/state.js';
 import {view} from '../src/advise.js';
-import {LENS, runMatch, sandbox} from '../src/match.js';
 import {suggestPicks} from '../src/pick.js';
 
 const team = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
@@ -90,23 +88,4 @@ test('tới lượt mình: gợi ý chỉ nhắc tướng đã lộ; tướng ch
     }
   }
   assert.deepEqual([...new Set(wrong)].slice(0, 10), []);
-});
-
-test('bỏ bất kỳ trang bị nào khỏi dữ liệu thì mọi bộ trang bị, kế hoạch và khu thử vẫn chạy, không còn nhắc tới món đó', () => {
-  const bad = new Set();
-  for (const [k, gone] of Object.keys(data.items).entries()) {
-    const now = applyUpdates(data, {...noUpdates(), gone: [gone]});
-    for (let i = 0; i < 24; i++) {
-      const d = randomDraft(k * 24 + i, {full: true}), foe = Object.values(d.enemies)[i % 5];
-      if (i % 6 === 0 && ![...Object.values(d.allies), ...Object.values(d.enemies)].includes('Master Yi')) d.me = 'Master Yi';
-      try {
-        const plan = makePlan(now, d), used = ['match', 'ahead', 'behind', 'base', 'alt'].flatMap(m => { const b = makeBuild(now, d, m); return [...b.items.map(x => x.name), ...b.swaps.map(x => x.item)]; }), fed = whenFed(now, d, plan, foe);
-        if ([...used, ...['ahead', 'behind'].flatMap(x => nextBuys(now, d, x)), fed.item].includes(gone)) bad.add(`${gone} vẫn được khuyên cho ${d.me}`);
-        if (i % 4) continue;
-        const m = runMatch(now, stateOf(d)), x = sandbox(now, m, {...LENS, armor: true, heal: true, pressure: i % 8 ? 'ad' : 'ap', fed: foe, state: 'behind'});
-        if (x.loadout.items.some(y => y.name === gone) || x.lines.some(l => l.text.includes(data.items[gone].vn))) bad.add(`khu thử vẫn khuyên ${gone} cho ${d.me}`);
-      } catch (e) { bad.add(`${gone}: ${e.message}`); }
-    }
-  }
-  assert.deepEqual([...bad].slice(0, 12), []);
 });

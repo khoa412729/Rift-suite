@@ -2,9 +2,10 @@
 import {LANES, BOT, LANE_VN, damageOf, isSquishyCarry, join, facing, softTarget, carryOf} from './base.js';
 import {versus} from './pick.js';
 import {nextBuys, answerTo} from './build.js';
-import {handle, combos, how, wave, stages, stageText, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} from './lab.js';
+import {handle, how, wave, stages, stageText, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} from './lab.js';
 import {WHERE, junglePath, jungleTalk, mapPlan} from './map.js';
 import {readTeam, peakOf, powerOf, rolesOf, gapsOf} from './team.js';
+import {combos} from './why.js';
 import {fightLines, laneLine, jungleReason, supportLine, untilOver} from './tell.js';
 
 const MAX_WORDS = 25;

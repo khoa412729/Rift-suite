@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES, draft, randomDraft} from './load.mjs';
-import {suggestTurn, suggestPairs, suggestPicks, scorePick} from '../src/pick.js';
+import {suggestTurn, suggestPairs, suggestPicks, scorePick, chores} from '../src/pick.js';
 import {readComp, bestStyle, powerOf} from '../src/team.js';
+import {coreOf} from '../src/tell.js';
+import {role} from '../../lab/role.js';
 
 const tag = (n, t) => data.champions[n].tags.includes(t), names = r => r.picks.map(p => p.name);
 const count = (l, f) => l.filter(f).length;
+const core = coreOf(data);
 const openOf = side => LANES.filter(l => !side[l]);
 
 test('lượt đồng đội: gợi ý cho các đường còn trống, không lấn đường của mình, không dồn hết vào một đường', () => {
@@ -61,7 +64,8 @@ const LOPSIDED = [
   ['không ai đỡ đòn, còn đi rừng', {lane: 'jungle', allies: {baron: 'Teemo', mid: 'Lux', dragon: 'Jhin', support: 'Nami'}, enemies: {}}, n => tag(n, 'front'), 2],
   ['không ai đỡ đòn, còn hỗ trợ', {lane: 'support', allies: {baron: 'Fiora', jungle: 'Master Yi', mid: 'Zed', dragon: 'Vayne'}, enemies: {}}, n => tag(n, 'front') || tag(n, 'engage'), 2],
   ['không ai đỡ đòn, còn Baron', {lane: 'baron', allies: {jungle: "Kha'Zix", mid: 'Ahri', dragon: 'Ezreal', support: 'Lulu'}, enemies: {}}, n => tag(n, 'front'), 2],
-  ['địch ba tướng trâu, còn xạ thủ', {lane: 'dragon', allies: {baron: 'Shen'}, enemies: {baron: 'Ornn', jungle: 'Rammus', support: 'Leona'}}, n => tag(n, 'antitank') || tag(n, 'dps'), 3],
+  // Ba tướng này lên giáp là chính nên sát thương phép cũng là câu trả lời đúng.
+  ['địch ba tướng trâu, còn xạ thủ', {lane: 'dragon', allies: {baron: 'Shen'}, enemies: {baron: 'Ornn', jungle: 'Rammus', support: 'Leona'}}, n => tag(n, 'antitank') || tag(n, 'dps') || data.champions[n].dmg === 'ap', 3],
   ['địch ba tướng trâu, còn Baron', {lane: 'baron', allies: {mid: 'Ahri'}, enemies: {baron: 'Malphite', jungle: 'Amumu', support: 'Nautilus'}}, n => tag(n, 'antitank'), 2],
   ['địch toàn đánh thường', {lane: 'jungle', allies: {mid: 'Orianna'}, enemies: {baron: 'Tryndamere', jungle: 'Master Yi', mid: 'Yasuo', dragon: 'Jinx'}}, n => tag(n, 'stopsAttacks') || tag(n, 'front'), 2],
   ['địch chuyên lao vào xạ thủ mình', {lane: 'support', allies: {dragon: 'Jinx', mid: 'Lux'}, enemies: {baron: 'Camille', jungle: 'Vi', mid: 'Zed'}}, n => tag(n, 'peel') || tag(n, 'shield'), 2],
@@ -74,20 +78,21 @@ for (const [title, d, good, least] of LOPSIDED) test(`đội hình lệch: ${tit
   assert.ok(count(picks, good) >= least, picks.join(', '));
 });
 
-test('chỗ thiếu của đội được bù tốt hơn hẳn so với chỉ nhìn tỉ lệ thắng', () => {
-  let need = 0, ours = 0, plain = 0;
+test('chỗ thiếu của đội được bù tốt hơn hẳn so với khi không biết đồng đội là ai', () => {
+  let need = 0, ours = 0, blind = 0;
   for (let i = 0; i < 700; i++) {
-    const d = randomDraft(i + 5000, {me: false, full: true}), mates = Object.values(d.allies), foes = Object.values(d.enemies), used = [...mates, ...foes, ...d.bans];
+    const d = randomDraft(i + 5000, {me: false, full: true});
     if (d.lane === 'dragon') continue;
     const wants = [];
-    if (!mates.some(n => tag(n, 'front'))) wants.push(n => tag(n, 'front'));
-    if (!mates.some(n => tag(n, 'engage'))) wants.push(n => tag(n, 'engage'));
-    if (count(foes, n => tag(n, 'front')) > 2) wants.push(n => tag(n, 'antitank') || tag(n, 'dps'));
+    const level = side => Object.entries(side).map(([l, n]) => role(core, n, l)), mates = level(d.allies), foes = level(d.enemies);
+    if (!mates.some(r => r.tough > 0.7)) wants.push(r => r.tough > 0.7);
+    if (!mates.some(r => r.open > 0.7)) wants.push(r => r.open > 0.7);
+    if (count(foes, r => r.tough > 0.7) > 2) wants.push(r => r.grind > 0.6 && r.pierce > 0.4);
     if (!wants.length) continue;
-    const best = suggestPicks(data, d).picks[0].name, top = Object.entries(data.meta.lanes[d.lane]).filter(([n]) => !used.includes(n)).sort((a, b) => b[1][0] - a[1][0])[0][0];
-    for (const w of wants) { need++; ours += w(best); plain += w(top); }
+    const best = suggestPicks(data, d).picks[0].name, alone = suggestPicks(data, {...d, allies: {}, bans: [...d.bans, ...Object.values(d.allies)]}).picks[0].name;
+    for (const w of wants) { need++; ours += w(role(core, best, d.lane)); blind += w(role(core, alone, d.lane)); }
   }
-  assert.ok(need > 300 && ours / need > 0.65 && ours > plain * 1.4, `${ours} so với ${plain} trên ${need}`);
+  assert.ok(need > 300 && ours / need > 0.65 && ours > blind * 1.4, `${ours} so với ${blind} trên ${need}`);
 });
 
 test('đọc lối đánh của cả đội, chưa đủ ba tướng thì chưa phán', () => {
@@ -121,4 +126,18 @@ test('đoán lượt địch: câu lý do nói từ phía mình, không gọi đ
   for (let i = 0; i < 200; i++) {
     for (const p of suggestTurn(data, randomDraft(i, {full: false}), 'enemies', 10).picks) for (const r of [...p.all, ...p.reasons]) assert.doesNotMatch(r.text, /địch|Địch|^Đội (?!ta)| của đội\./, r.text);
   }
+});
+
+test('tính sẵn lúc rảnh: chia thành việc nhỏ, làm xong thì lượt chọn đầu tiên nhanh hơn hẳn và lời khuyên không đổi', () => {
+  const time = f => { const t = performance.now(), out = f(); return [performance.now() - t, out]; }, fresh = () => ({...data}), d = randomDraft(5, {me: false, full: true});
+  const ratios = [1, 2, 3].map(() => {
+    const cold = fresh(), warm = fresh(), jobs = chores(warm);
+    assert.ok(jobs.length >= 100, `${jobs.length} việc`);
+    for (const j of jobs) j();
+    const [slow, a] = time(() => suggestPicks(cold, d)), [quick, b] = time(() => suggestPicks(warm, d));
+    assert.deepEqual(b, a);
+    return quick / slow;
+  }).sort((a, b) => a - b);
+  assert.ok(ratios[0] < 0.7, `còn ${ratios.map(x => x.toFixed(2))}`);
+  assert.deepEqual(chores({...data, core: undefined}), []);
 });

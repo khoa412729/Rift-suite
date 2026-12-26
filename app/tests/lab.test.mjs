@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, draft, wordCount, randomDraft, seen} from './load.mjs';
-import {answers, combos, duel, adapt, tipFor, handle} from '../src/lab.js';
+import {answers, duel, adapt, tipFor, handle} from '../src/lab.js';
+import {combos} from '../src/why.js';
 import {suggestPicks, scorePick} from '../src/pick.js';
 import {makePlan, planText} from '../src/play.js';
 import {makeBuild} from '../src/build.js';

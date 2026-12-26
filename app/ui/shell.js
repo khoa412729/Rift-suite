@@ -9,6 +9,7 @@ import {UpdateBox, Sources} from './update.js';
 import {KEY, read, readJson, write, works, oldPool} from './store.js';
 import {STAGES, ORDER, banNames, canEnter, draftDone, history as step, isEmpty, isStale, mineOf, newState, nextSlot, readState, reduce, setupReady, slotOf} from '../src/state.js';
 import {applyUpdates, restoreUpdates} from '../src/patch.js';
+import {chores} from '../src/pick.js';
 
 const NAMES = {setup: 'Thiết lập', ban: 'Cấm', pick: 'Chọn', ready: 'Sẵn sàng'}, VIEW = {setup: Setup, ban: Ban, pick: Pick, ready: Ready};
 
@@ -91,6 +92,13 @@ export function Root({base, pictures, extra = null}) {
     if (popped.current === s.stage) popped.current = null; else mark('pushState', {stage: s.stage});
     scrollTo(0, 0); main.current?.focus({preventScroll: true});
   }, [s.stage]);
+  // Lab tính dần cho từng tướng trong lúc người chơi còn ở bước đầu, để lượt chọn đầu tiên không bị chậm.
+  useEffect(() => {
+    const jobs = chores(data), ask = window.requestIdleCallback ?? (f => setTimeout(f, 40)), stop = window.cancelIdleCallback ?? clearTimeout;
+    const work = left => { do jobs.shift()?.(); while (jobs.length && left?.timeRemaining() > 8); if (jobs.length) id = ask(work); };
+    let id = ask(work);
+    return () => stop(id);
+  }, [data]);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), toast.undo ? 8000 : 4000); return () => clearTimeout(t); }, [toast]);
   const restart = useCallback(kind => { act({type: kind === 'new' ? 'NEW_MATCH' : 'RESET'}); say(kind === 'new' ? 'Đã mở trận mới.' : 'Đã đưa mọi thứ về mặc định.', true); }, []);
   const load = json => {
