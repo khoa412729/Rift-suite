@@ -42,12 +42,12 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 | Tướng | Trang bị | Ngọc | Phép | Đầu trận | Giao tranh | Hướng thắng |
 |---|---|---|---|---|---|---|
 | Master Yi, rừng | 25% (31%) | 99% | 100% | 31% | 13% (13%) | 26% |
-| Master Yi, Baron | 25% (36%) | 99% | 84% | 27% | 13% (13%) | 23% |
-| Rammus, rừng | 58% (61%) | 100% | 100% | 13% | 5% (39%) | 16% |
-| Volibear, rừng | 38% | 100% | 100% | 25% | 3% | 14% |
-| Darius, Baron | 35% (58%) | 96% | 100% | 15% | 12% (87%) | 16% |
-| Ahri, giữa | 47% (70%) | 100% | 95% | 20% | 9% (43%) | 24% |
-| Jinx, Rồng | 43% (76%) | 82% | 96% | 19% | 7% (38%) | 23% |
+| Master Yi, Baron | 25% (36%) | 99% | 84% | 27% | 14% (13%) | 23% |
+| Rammus, rừng | 58% (61%) | 100% | 100% | 13% | 10% (39%) | 16% |
+| Volibear, rừng | 38% | 100% | 100% | 25% | 7% | 14% |
+| Darius, Baron | 35% (58%) | 96% | 100% | 15% | 11% (87%) | 16% |
+| Ahri, giữa | 47% (70%) | 100% | 95% | 20% | 8% (43%) | 25% |
+| Jinx, Rồng | 43% (76%) | 82% | 96% | 19% | 5% (38%) | 23% |
 | Leona, hỗ trợ | 29% (47%) | 85% | 85% | 10% | 9% (76%) | 28% |
 | Yuumi, hỗ trợ | 56% | 100% | 100% | 25% | 39% (39%) | 43% |
 
@@ -162,7 +162,7 @@ Lab chọn trang bị, giày, ngọc và phép cho cả 144 tướng thay cho c�
 ### 7. Cách giao tranh của mọi tướng (xong ngày 26/12/2026)
 Lab trả lời cho từng trận: việc của mình là gì, đánh ai và vì sao, chờ chiêu nào của ai, giữ chiêu nào của mình cho lúc nào, ở lại với đồng đội nào. Thay câu giao tranh viết tay của 142 tướng. Volibear là tướng mẫu của nhóm lao vào (chủ dự án chọn).
 **Xong khi:** đạt bộ đề viết trước; không tướng mẫu nào lặp một câu ở quá 35% số trận; Yi 42/42 và Yuumi 28/28 không tụt.
-**Kết quả:** bộ đề 79/79, câu viết tay cũ đúng 24/79. Tướng mẫu lặp nhiều nhất là Lulu, 32% trên 300 trận; Volibear 3%. Trước đó Garen lặp 100%, Darius 82%, Leona 78%. Yi 42/42, Yuumi 28/28.
+**Kết quả:** bộ đề 79/79, câu viết tay cũ đúng 24/79. Tướng mẫu lặp nhiều nhất là Lulu, 32% trên 300 trận; Volibear 7%. Trước đó Garen lặp 100%, Darius 82%, Leona 78%. Yi 42/42, Yuumi 28/28.
 
 **Cách tính:**
 - Lối chơi suy ra từ chiêu và trang bị: đánh gần, hỗ trợ đỡ đòn, hỗ trợ bảo vệ, sát thương đều từ xa, dồn chiêu từ xa. Từ đó ra việc trong trận: mở giao tranh, vào sau, ở lại, bảo vệ, đứng xa.
@@ -173,7 +173,9 @@ Lab trả lời cho từng trận: việc của mình là gì, đánh ai và vì
 
 **Lộ ra và đã sửa:**
 - Sơ đồ, phân công và nhiệm vụ nói khác nhau: được dặn ở lại nhưng vẫn vẽ ở tuyến trước hoặc vẫn bị giao mở giao tranh.
-- Một chiêu bị giao hai việc: giữ cho người này ở câu trên, dành cho người khác ở câu phối hợp.
+- Một chiêu bị giao hai việc: giữ cho người này ở câu trên, dành cho người khác ở câu phối hợp, bảng mục tiêu hoặc khu dành chiêu. Khoảng một phần ba số trận bị như vậy.
+- Câu "địch không có mục tiêu mỏng" chỉ nhìn người được chọn, nên sai khi người đó không mỏng mà đội địch vẫn có người mỏng. Nay xét cả đội, kể cả với Master Yi.
+- Yasuo bị dặn hất tung bằng chiêu cuối. Nay chiêu này chờ đồng đội hoặc chiêu 1 của Yasuo hất tung địch trước.
 - Khu "Tình huống trong trận" hỏi điều đội hình địch đã có sẵn. Nay chỉ hỏi điều làm đổi trang bị.
 - Tướng không tự tiếp cận được, như Yuumi, bị bảo vòng từ cánh. Nay việc đó ghi tên đồng đội làm được.
 - Bản AI viết văn nói, nhắc phép bổ trợ không mang theo, lặp ý giữa các phần. Nay lời dặn cho Claude chặt hơn, và chữ được sửa bằng luật trước khi hiện.

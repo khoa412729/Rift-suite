@@ -117,7 +117,7 @@ function closeLines(p, heard, front, me) {
   const reason = near ? walls.length ? `${join(walls.slice(0, 2))} đứng trước, bạn không có chiêu để vượt qua` : 'địch không có mục tiêu mỏng' : because(why), {wait} = p, led = opener && !wait.length, plain = near ? 'đánh tướng đứng gần nhất' : go ? `dùng ${go.key} áp sát ${t}` : `đánh ${t} trước`;
   const after = n => n ? `Chờ ${uses(wait.slice(0, n))}, sau đó ` : led ? `Để ${opener.who} mở giao tranh bằng ${opener.key}, sau đó ` : '', say = (n, body, tail = '') => `${upper(after(n) + body)}${tail ? `: ${tail}` : ''}.`, n = wait.length, one = Math.min(1, n);
   const spoils = p.spoil.filter(x => SPOIL[x.kind] && !heard(x) && (x.kind === 'ground' || pin) && (p.job !== 'stay' || p.divers.some(d => d.who === x.who))).slice(0, 1).map(x => [x.w, SPOIL[x.kind](x, pin?.key, go?.key)]);
-  const [a, b] = p.divers.map(x => x.who), rescue = p.rescue && !heard(p.rescue) && !near && [1.55, TROUBLE.save({...p.rescue, to: t})], trait = TRAIT[me] && [1.15, TRAIT[me]()], curb = p.curb && !heard(p.curb) && [1.25, curbLine(p.curb)];
+  const [a, b] = p.divers.map(x => x.who), rescue = p.rescue && !heard(p.rescue) && !near && [1.55, TROUBLE.save({...p.rescue, to: t})], trait = TRAIT[me] && [1.15, TRAIT[me]()], curb = p.curb && !heard(p.curb) && [1.25, curbLine(p.curb)], air = p.air && [1.7, p.air.who ? `Dùng ${p.air.key} ngay khi ${p.air.by} của ${p.air.who} hất tung địch.` : `Dùng ${p.air.key} ngay khi ${p.air.by} hất tung được địch.`];
   if (p.job === 'stay') {
     const first = `Đứng cạnh ${ward}, giữ ${CHAIN[me] ? 'E và Q' : pin.key} để ${VERB[pin.soft]} ${b ? `${a} hoặc ${b}` : a} ngay khi áp sát.`;
     return {lines: [first, ...rank([[1, `Chỉ rời ${ward} khi ${b ? `${a} và ${b}` : a} đã lao vào hoặc đã bị hạ gục.`], ...spoils])], bare: first, kind: 'hold', ward, task: {title: `Bảo vệ ${ward}`, why: reachable(p.divers)}, guard: {act: `Giữ ${pin.key} chờ sẵn`, who: p.divers.slice(0, 2).map(x => x.who), rush: p.divers.map(x => x.who), why: null}};
@@ -134,7 +134,7 @@ function closeLines(p, heard, front, me) {
   const more = rank([
     p.known > 2 && !front && !p.tough && [2, 'Đội không có tướng đỡ đòn: không vào trước, chỉ dọn mục tiêu đã thấp máu.'],
     last && !heard(last) && [1.8, `Khi ${last.who} dùng ${last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`], ...spoils, ...kept.map(x => [1.6, ANSWER[x.kind](x)]), rescue, ...p.deny.filter(x => x.w > 1 && !heard(x)).slice(0, 1).map(x => [1.5, HALT[x.kind](x)]),
-    curb, trait, opener && !led && [1, `Để ${opener.who} mở giao tranh bằng ${opener.key}, sau đó bạn mới vào.`], saver && [saver.kind === 'save' ? 0.95 : 0.8, SAVES[saver.kind](saver)],
+    curb, air, trait, opener && !led && [1, `Để ${opener.who} mở giao tranh bằng ${opener.key}, sau đó bạn mới vào.`], saver && [saver.kind === 'save' ? 0.95 : 0.8, SAVES[saver.kind](saver)],
   ]);
   return {
     lines: [brief(say(n, act, reason), say(n, act), say(one, act, reason), say(one, act), say(n, plain), say(one, plain)), ...more], bare: brief(say(n, act), say(one, act), say(one, plain)), kind: p.tough ? 'brawl' : 'burst',

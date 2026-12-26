@@ -4,6 +4,9 @@ import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
 import {makePlan, planText} from '../src/play.js';
 import {lanesOf} from '../src/base.js';
 import {formation, targets} from '../src/field.js';
+import {fightLines} from '../src/fight.js';
+import {coreOf} from '../src/tell.js';
+import {isThin} from '../../lab/fight.js';
 
 const five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
 const plan = (lane, me, allies, enemies, opt) => makePlan(data, draft({lane, me, allies: five(allies), enemies: five(enemies)}), opt);
@@ -174,4 +177,18 @@ test('bảng mục tiêu và khu dành chiêu dùng đúng chiêu mà câu giao 
   for (let i = 0; i < 600; i++) check(randomDraft(i + 9000, {full: true}), i);
   assert.ok(held > 200, `${held}`);
   assert.deepEqual(bad.slice(0, 6), [], `${bad.length} trên ${held} câu`);
+});
+
+test('câu "địch không có mục tiêu mỏng" đúng với cả đội địch, và chiêu cuối của Yasuo chờ có người hất tung', () => {
+  const core = coreOf(data), wrong = [];
+  for (let i = 0; i < 1500; i++) {
+    const d = randomDraft(i, {full: true}), x = fightLines(data, d), thin = Object.entries(d.enemies).filter(([l, n]) => isThin(core, n, l)).map(([, n]) => n);
+    if (thin.length && [...x?.lines ?? [], x?.task?.why ?? ''].some(t => /không có mục tiêu mỏng/i.test(t))) wrong.push(`#${i} ${d.me}: ${thin}`);
+  }
+  assert.deepEqual(wrong.slice(0, 5), [], `${wrong.length} trận`);
+  const yasuo = baron => { const d = draft({lane: 'mid', me: 'Yasuo', allies: {baron, jungle: 'Master Yi', dragon: 'Jinx', support: 'Sona'}, enemies: five(['Renekton', 'Lee Sin', 'Lux', 'Ashe', 'Soraka'])}); return makePlan(data, d).phases.find(p => p.id === 'fight').lines; };
+  assert.ok(yasuo('Garen').includes('Dùng R ngay khi Q hất tung được địch.'), yasuo('Garen').join(' '));
+  assert.ok(yasuo('Malphite').includes('Dùng R ngay khi R của Malphite hất tung địch.'), yasuo('Malphite').join(' '));
+  assert.doesNotMatch(yasuo('Garen').join(' '), /hất tung bằng R/);
+  assert.equal(yasuo('Malphite').filter(t => /hất tung địch|tạo điều kiện/.test(t)).length, 1, 'không nói hai lần cùng một cách phối hợp');
 });

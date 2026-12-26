@@ -48,3 +48,27 @@ test('chỉ nói một tướng không có chiêu cơ động khi đúng là kh�
   assert.ok(!plan('dragon', US, DIVE).why.includes('still'), 'chiêu 3 của Samira là chiêu lướt');
   assert.ok(plan('jungle', US, ['Garen', 'Lee Sin', 'Galio', 'Ashe', 'Nami']).why.includes('still'), 'Ashe không có chiêu nào để thoát');
 });
+
+const against = (me, mates, foes) => clashPlan(core, {lane: 'mid', me, allies: {baron: mates[0], jungle: mates[1], dragon: mates[2], support: mates[3]}, enemies: {baron: foes[0], jungle: foes[1], mid: foes[2], dragon: foes[3], support: foes[4]}});
+const SOFT = ['Renekton', 'Lee Sin', 'Lux', 'Ashe', 'Soraka'];
+
+test('chiêu cần địch đang bị hất tung thì không phải khống chế tự dùng được', () => {
+  const alone = against('Yasuo', ['Garen', 'Master Yi', 'Jinx', 'Sona'], SOFT), helped = against('Yasuo', ['Malphite', 'Master Yi', 'Jinx', 'Sona'], SOFT);
+  assert.equal(alone.pin.key, 'Q');
+  assert.deepEqual(alone.air, {key: 'R', who: null, by: 'Q'});
+  assert.deepEqual(helped.air, {key: 'R', who: 'Malphite', by: 'R'});
+  assert.equal(against('Zed', ['Malphite', 'Master Yi', 'Jinx', 'Sona'], SOFT).air, null);
+});
+
+test('chiêu chặn lướt không chặn được dịch chuyển tức thời', () => {
+  const foes = ['Poppy', 'Lee Sin', 'Lux', 'Ashe', 'Soraka'], ground = me => against(me, ['Ornn', 'Vi', 'Jinx', 'Lulu'], foes).spoil.some(x => x.kind === 'ground');
+  assert.equal(ground('Katarina'), false);
+  assert.equal(ground('Akali'), true);
+});
+
+test('chỉ nói địch không có mục tiêu mỏng khi cả đội địch không có ai mỏng', () => {
+  const p = against('Kennen', ['Sion', 'Vi', 'Jinx', 'Senna'], ["Cho'Gath", 'Diana', 'Swain', 'Smolder', 'Galio']);
+  assert.equal(p.thin, true);
+  assert.equal(p.target, 'Smolder');
+  assert.equal(against('Kennen', ['Sion', 'Vi', 'Jinx', 'Senna'], ['Malphite', 'Amumu', 'Galio', 'Ornn', 'Braum']).thin, false);
+});

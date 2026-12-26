@@ -88,14 +88,16 @@ const reachOf = (core, me) => kitOf(core, me).find(({key, f}) => key !== 'P' && 
 
 const mobile = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)));
 const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)) && !f.has.has('aimed') && !f.has.has('needshit'));
-/** Đáng đánh trước hay không: gây nhiều sát thương, nhanh hạ, khó thoát, và không có chiêu làm mình phí sát thương. `skew` là phần cân thêm của từng lối đánh, như tường chặn đạn với người bắn từ xa. Kèm những lý do nổi bật so với cả đội địch. */
+/** Đáng đánh trước hay không: gây nhiều sát thương, nhanh hạ, khó thoát, và không có chiêu làm mình phí sát thương. `skew` là phần cân thêm của từng lối đánh, như tường chặn đạn với người bắn từ xa. Kèm những lý do nổi bật so với cả đội địch; `thin` cho biết đội địch có ai mỏng không. */
 export function targetOf(core, me, foes, skew = () => 1) {
   const rows = foes.map(([lane, who]) => {
     const stuck = trouble(core, me, who), deny = Math.max(0, ...stuck.filter(x => x.group === 'deny').map(x => x.w)), last = stuck.some(x => x.kind === 'undying'), still = !escapes(core, who);
     return {who, bulk: bulk(core, who, lane), damage: damageOf(core, who, lane), still, thin: isThin(core, who, lane), w: damageOf(core, who, lane) ** 0.6 / bulk(core, who, lane) * (still ? 1.25 : 1) / (1 + deny * 0.5) * (last ? 0.6 : 1) * skew(who)};
-  }).sort((a, b) => b.w - a.w), [best] = rows, mean = k => rows.reduce((s, r) => s + r[k], 0) / rows.length;
-  const why = [best.thin && ['thin', mean('bulk') / best.bulk], rows.length > 1 && rows.every(r => r.damage <= best.damage) && ['damage', best.damage / mean('damage')], best.still && !mobile(core, best.who) && rows.some(r => !r.still) && ['still', 1.25]].filter(Boolean).sort((a, b) => b[1] - a[1]).map(x => x[0]);
-  return {who: best.who, thin: best.thin, why};
+  }).sort((a, b) => b.w - a.w), soft = rows.find(r => r.thin), top = r => rows.every(x => x.damage <= r.damage);
+  // Người không mỏng chỉ đáng đánh trước người mỏng khi gây nhiều sát thương hơn hẳn.
+  const best = rows[0].thin || !soft || top(rows[0]) && rows[0].damage > soft.damage * 1.15 ? rows[0] : soft, mean = k => rows.reduce((s, r) => s + r[k], 0) / rows.length;
+  const why = [best.thin && ['thin', mean('bulk') / best.bulk], rows.length > 1 && top(best) && ['damage', best.damage / mean('damage')], best.still && !mobile(core, best.who) && rows.some(r => !r.still) && ['still', 1.25]].filter(Boolean).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  return {who: best.who, thin: Boolean(soft), why};
 }
 
 /** Khống chế đủ xa hoặc kèm lướt, do một tướng bền dùng: người mở giao tranh. */

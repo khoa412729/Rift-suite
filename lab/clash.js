@@ -11,12 +11,19 @@ const byHit = f => has(f, 'hit') || f.damage.some(d => d.when[0] === 'n');
 
 /** Khống chế chắc nhất của một tướng, không tính loại phải đủ điều kiện. Chỉ có loại đó thì đành dùng. */
 export function pinOf(core, me) {
-  const rows = own(kitOf(core, me)).flatMap(({key, f}) => { const [kind] = Object.keys(LOCK).filter(k => has(f, k)).sort((a, b) => LOCK[b] - LOCK[a]); return kind ? [{key, kind, hit: byHit(f), shot: has(f, 'shot'), group: has(f, 'group'), dash: has(f, 'dash'), soft: has(f, 'push') && has(f, 'cond') ? 'push' : kind, sure: has(f, 'aimed') && has(f, 'dash', 'blink'), range: f.range ?? 300, ally: has(f, 'ally'), w: LOCK[kind] * Math.min(2, lasts(f, kind)) * lands(f) * (key === 'R' ? 0.9 : Math.min(1.2, 14 / coolOf(f)))}] : []; });
+  const rows = own(kitOf(core, me)).filter(({f}) => !has(f, 'needsAir')).flatMap(({key, f}) => { const [kind] = Object.keys(LOCK).filter(k => has(f, k)).sort((a, b) => LOCK[b] - LOCK[a]); return kind ? [{key, kind, hit: byHit(f), shot: has(f, 'shot'), group: has(f, 'group'), dash: has(f, 'dash'), soft: has(f, 'push') && has(f, 'cond') ? 'push' : kind, sure: has(f, 'aimed') && has(f, 'dash', 'blink'), range: f.range ?? 300, ally: has(f, 'ally'), w: LOCK[kind] * Math.min(2, lasts(f, kind)) * lands(f) * (key === 'R' ? 0.9 : Math.min(1.2, 14 / coolOf(f)))}] : []; });
   return rows.sort((a, b) => b.w - a.w)[0] ?? null;
+}
+/** Chiêu chỉ dùng được khi địch đang bị hất tung, và ai hất tung cho mình: đồng đội trước, không có thì chiêu của chính mình (`who` là null). */
+export function airOf(core, me, mates) {
+  const key = own(kitOf(core, me)).find(({f}) => has(f, 'needsAir'))?.key, lift = n => own(kitOf(core, n)).filter(({f}) => has(f, 'knockup') && !has(f, 'needsAir')).map(({key: by, f}) => ({by, w: lands(f) * (has(f, 'group') ? 1.4 : 1) * lasts(f, 'knockup')}));
+  if (!key) return null;
+  const [help] = mates.flatMap(([, who]) => lift(who).map(x => ({who, ...x}))).sort((a, b) => b.w - a.w), [self] = lift(me).sort((a, b) => b.w - a.w), x = help ?? self;
+  return x ? {key, who: help?.who ?? null, by: x.by} : null;
 }
 /** Chiêu đưa mình tới mục tiêu. Chiêu cuối dùng để kết liễu thì không phải chiêu để vào. */
 export function goOf(core, me) {
-  const rows = own(kitOf(core, me)).filter(({key, f}) => !has(f, 'ally', 'needshit', 'needsAir') && !(key === 'R' && has(f, 'reset', 'finish')) && (has(f, 'dash', 'blink') && (f.range ?? 450) >= 300 || most(f, 'ms') >= 30)).map(({key, f}) => ({key, dash: has(f, 'dash', 'blink'), aimed: has(f, 'aimed'), firm: has(f, 'unstoppable'), w: (has(f, 'dash', 'blink') ? 2 + Math.min(1, (f.range ?? 450) / 1000) : 0.5) * (key === 'R' ? 0.7 : 1) * (has(f, 'aimed') ? 1.2 : 1)}));
+  const rows = own(kitOf(core, me)).filter(({key, f}) => !has(f, 'ally', 'needshit', 'needsAir') && !(key === 'R' && has(f, 'reset', 'finish')) && (has(f, 'dash', 'blink') && (f.range ?? 450) >= 300 || most(f, 'ms') >= 30)).map(({key, f}) => ({key, dash: has(f, 'dash', 'blink'), leap: has(f, 'dash'), aimed: has(f, 'aimed'), firm: has(f, 'unstoppable'), w: (has(f, 'dash', 'blink') ? 2 + Math.min(1, (f.range ?? 450) / 1000) : 0.5) * (key === 'R' ? 0.7 : 1) * (has(f, 'aimed') ? 1.2 : 1)}));
   return rows.sort((a, b) => b.w - a.w)[0] ?? null;
 }
 /** Chiêu giúp một tướng thoát khỏi người đang áp sát: chiêu thường dùng được trước, chiêu cuối xét sau. */
@@ -35,7 +42,8 @@ export function spoilOf(core, foes, target, pin, go, shoots = false) {
     if (pin && has(f, 'immune')) add('immune', 1.2);
     if (pin?.hit && has(f, 'dodge')) add('dodge', 1.2);
     if (pin?.hit && has(f, 'blind')) add('blind', 1);
-    if (go?.dash && go.key !== 'R' && has(f, 'ground')) add('ground', 1.3);
+    // Dịch chuyển tức thời không phải cú lướt nên không bị chặn.
+    if (go?.leap && go.key !== 'R' && has(f, 'ground')) add('ground', 1.3);
     if ((shoots || pin?.shot) && has(f, 'wall')) add('wall', most(f, 'wall') >= 3 || most(f, 'for') >= 3 ? 1.3 : 0.9);
   }
   return out.sort((a, b) => b.w - a.w);
@@ -126,6 +134,7 @@ export function clashPlan(core, {me, lane, allies, enemies}) {
     job, style, pin, go, target, thin: aim.thin, why: aim.why, near: !aim.thin || stuck, walls: stuck ? walls : [], flee: pin?.sure ? null : fleeOf(core, target), wait, divers, ward, helper, sturdy, answers, burst: mine.burst >= 0.6, melee,
     spoil: spoilOf(core, foes, target, pin, melee ? go : null, style === 'shoot'), deny: of('deny'), last: stuns.find(x => x.kind === 'undying') ?? null, rescue: stuns.find(x => x.kind === 'save' && x.who !== target && !['guard', 'shield'].includes(style)) ?? null,
     opener: job === 'open' ? null : leadOf(core, mates), saver: saverOf(core, mates), front: Boolean(sturdy), tough, known: mates.length, follow: job === 'open' ? chase[0]?.who ?? null : null, cut, grabs: catchOf(core, locks), curb: curbOf(core, me, foes), crowd: divers.length > 2 || divers.length > 1 && !helper,
+    air: airOf(core, me, mates),
     // Chiêu tự thoát thân của người đứng xa.
     away: melee ? null : fleeOf(core, me), tools: helps ? toolsOf(core, me) : null, hits: ward ? leansOnAttacks(core, ward) : false, heavy: locks.find(x => x.w >= HEAVY) ?? null,
   };
