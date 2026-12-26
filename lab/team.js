@@ -65,7 +65,7 @@ export function joins(core, who, mates, foes) {
   const slow = count(r => r.near && !r.moves.length && r.tough > 0.5) >= many, killers = count(r => r.near && r.burst > 0.55 && r.tough < 0.7 && r.reach > 0.55) > 2, all = them.length > 3, total = damage(them), far = count(r => !r.near);
   // Đội địch lệch hẳn về một phía thì cách trị do chính điều đó quyết định.
   if (slow) { if (!me.near && firm(me) < 0.5) add('kite', me.moves.length || me.grip > 0.5 || guards(me) ? 1.6 : 0.6); else if (me.near && firm(me) < 0.5 && me.steady < 0.85) add('brittle', -1.2); }
-  else if (all && count(r => r.harm > 0.45) < 2) { if (comes(me)) add('weak', 1.2); }
+  else if (all && count(r => r.harm > 0.45 || r.burst > 0.55) < 2) { if (comes(me)) add('weak', 1.2); }
   else if (killers) { if (firm(me) > 0.6) add('sturdy', 1); else if (!me.near && me.moves.length) add('escape', 1.2); }
   else if (all && !fronts.length && far >= many) { if (comes(me)) add('open field', 1.4); }
   else { const {way, by} = lean(core, them); if (by > 0.9 && ANSWER[way](me) > 0.2 && !(way === 'line' && fronts.length > 1)) add('answer', Math.min(1.5, 0.6 * by) * ANSWER[way](me), {way: way === 'clash' && much(me.guard) < 0.5 * ramp(me.far, 0.8, 0.95) ? 'spread' : way}); }

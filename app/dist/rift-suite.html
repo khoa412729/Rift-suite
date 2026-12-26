@@ -1199,13 +1199,15 @@ const edge = (core, a, b) => known(core, a) && known(core, b) && a !== b ? raw(c
 const usual = (core, a) => once(core, `usual gains ${a}`, () => {
   const out = {true: {}, false: {}}, all = sum(crowd(core), x => x[1]);
   for (const [n, use] of crowd(core)) for (const mine of n === a ? [] : [true, false]) for (const g of gains(core, ...mine ? [a, n] : [n, a])) {
-    const row = out[mine][g.id] ??= {w: 0, by: null, how: g.how, best: 0};
+    const row = out[mine][g.id] ??= {w: 0, by: null, how: g.how, best: 0, sum: 0, use: 0};
     row.w += g.w * use / all;
+    if (g.w > 0) { row.sum += g.w * use; row.use += use; }
     if (mine ? g.w > row.best && g.by.length : g.w > row.best && g.vs.length) Object.assign(row, {best: g.w, by: mine ? g.by : g.vs, how: g.how});
   }
   return out;
 });
 const TEAM = 3;
+const HALF = 0.5, holders = (core, a, foes, mine, id, {sum: s, use}) => foes.filter(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > (id === 'outrange' ? 0 : HALF * s / use))).length;
 const plated = (core, a, type) => taken[type](measure(core, a)) < mix(core).taken[TYPES.indexOf(type)] * 0.95;
 function against(core, a, foes, skip = new Set()) {
   if (!known(core, a)) return [];
@@ -1218,7 +1220,7 @@ function against(core, a, foes, skip = new Set()) {
       const l = (rows[id] ?? []).sort((x, y) => y.w - x.w), w = sum(l, x => x.w) - (base[id]?.w ?? 0) * reach(list.filter(f => !told(id, f))), side = l.filter(x => x.w * w > 0 && Math.abs(x.w) > Math.abs(l[w > 0 ? 0 : l.length - 1].w) * 0.25);
       if (Math.abs(w) < 0.02 || !list.length) continue;
       if (w > 0 || id === 'suits') { if (side.length) out.push({id, mine, w: w * sign, foes: w > 0 ? side : side.reverse(), how: side[0].how, by: base[id]?.by ?? side[0].by, ...id === 'suits' && !mine ? {high: plated(core, a, side[0].how)} : {}}); }
-      else if (list.length >= TEAM) out.push({id, mine, w: w * sign, foes: [], how: base[id].how, by: base[id].by ?? []});
+      else if (list.length >= TEAM && holders(core, a, met, mine, id, base[id]) < 2) out.push({id, mine, w: w * sign, foes: [], how: base[id].how, by: base[id].by ?? [], none: !met.some(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > 0))});
     }
   }
   return out;
@@ -1617,7 +1619,7 @@ function joins(core, who, mates, foes) {
   if (them.length < 3) return out;
   const slow = count(r => r.near && !r.moves.length && r.tough > 0.5) >= many, killers = count(r => r.near && r.burst > 0.55 && r.tough < 0.7 && r.reach > 0.55) > 2, all = them.length > 3, total = damage(them), far = count(r => !r.near);
   if (slow) { if (!me.near && firm(me) < 0.5) add('kite', me.moves.length || me.grip > 0.5 || guards(me) ? 1.6 : 0.6); else if (me.near && firm(me) < 0.5 && me.steady < 0.85) add('brittle', -1.2); }
-  else if (all && count(r => r.harm > 0.45) < 2) { if (comes(me)) add('weak', 1.2); }
+  else if (all && count(r => r.harm > 0.45 || r.burst > 0.55) < 2) { if (comes(me)) add('weak', 1.2); }
   else if (killers) { if (firm(me) > 0.6) add('sturdy', 1); else if (!me.near && me.moves.length) add('escape', 1.2); }
   else if (all && !fronts.length && far >= many) { if (comes(me)) add('open field', 1.4); }
   else { const {way, by} = lean(core, them); if (by > 0.9 && ANSWER[way](me) > 0.2 && !(way === 'line' && fronts.length > 1)) add('answer', Math.min(1.5, 0.6 * by) * ANSWER[way](me), {way: way === 'clash' && much(me.guard) < 0.5 * ramp(me.far, 0.8, 0.95) ? 'spread' : way}); }
@@ -2037,7 +2039,7 @@ const CAN = {
 };
 const WASTED = {
   shrug: by => `Địch ít khống chế, ${by} kém giá trị.`, evade: by => `Địch ít khống chế, ${by} kém giá trị.`, ground: by => `Địch ít chiêu lướt, ${by} kém giá trị.`, deny: by => `Địch ít tướng đánh thường, ${by} kém giá trị.`, stop: by => `Địch ít chiêu cần vận, ${by} kém giá trị.`,
-  wall: by => `Địch ít chiêu tầm xa, ${by} kém giá trị.`, steal: () => 'Địch không có R đáng đánh cắp.', silence: by => `Địch ít dựa vào chiêu, ${by} kém giá trị.`, outrange: () => 'Không có lợi thế về tầm đánh.', tank: () => 'Địch ít tướng bền, sát thương theo máu kém giá trị.',
+  wall: by => `Địch ít chiêu tầm xa, ${by} kém giá trị.`, steal: () => 'Địch ít R đáng đánh cắp.', silence: by => `Địch ít dựa vào chiêu, ${by} kém giá trị.`, outrange: (by, none) => `${none ? 'Không' : 'Ít'} có lợi thế về tầm đánh.`, tank: () => 'Địch ít tướng bền, sát thương theo máu kém giá trị.',
   mshield: by => `Địch ít sát thương phép, ${by} kém giá trị.`, repel: by => `Địch ít tướng áp sát, ${by} kém giá trị.`, grab: by => `Khó giữ chân địch bằng ${by}.`, dive: () => 'Khó áp sát tuyến sau của địch.',
 };
 const SUFFERS = {
@@ -2048,12 +2050,12 @@ const SUFFERS = {
 };
 const SPARED = {
   shrug: l => `Địch ít chiêu chặn khống chế${l && ` từ ${l}`}.`, evade: l => `Địch ít chiêu né được ${l || 'khống chế'}.`, ground: l => `Địch ít chiêu chặn được ${l || 'chiêu lướt'}.`, deny: () => 'Địch ít chiêu hạn chế đòn đánh.', stop: l => `Địch ít chiêu ngắt được ${l || 'chiêu cần vận'}.`, wall: l => `Địch ít chiêu chặn được ${l || 'đạn'}.`,
-  steal: () => 'Địch không đánh cắp được R.', silence: () => 'Địch không có câm lặng.', outrange: () => 'Địch không có tướng đánh xa hơn.', tank: () => 'Địch ít sát thương theo máu, dễ đỡ đòn.', mshield: () => 'Địch ít chiêu giảm sát thương phép.', repel: () => 'Địch ít khống chế, dễ áp sát.', grab: () => 'Địch ít khống chế tầm xa.', dive: () => 'Địch ít tướng áp sát được tuyến sau.',
+  steal: (l, none) => none ? 'Địch không đánh cắp được R.' : 'Địch khó đánh cắp R.', silence: (l, none) => `Địch ${none ? 'không có' : 'ít'} câm lặng.`, outrange: (l, none) => `Địch ${none ? 'không có' : 'ít'} tướng đánh xa hơn.`, tank: () => 'Địch ít sát thương theo máu, dễ đỡ đòn.', mshield: () => 'Địch ít chiêu giảm sát thương phép.', repel: () => 'Địch ít chiêu cản được áp sát.', grab: () => 'Địch ít khống chế tầm xa.', dive: () => 'Địch ít tướng áp sát được tuyến sau.',
 };
-function faceText({id, mine, w, foes, how, by, high}) {
+function faceText({id, mine, w, foes, how, by, high, none}) {
   const me = upper(slots(mine && foes[0]?.by.length ? foes[0].by : by));
   if (id === 'suits') return mine ? w > 0 ? CAN.suits(me, foes, how) : `Sát thương ${KIND[how]} kém hiệu quả lên ${named(foes)}.` : w < 0 ? SUFFERS.suits(null, null, foes, how) : high ? `${how === 'p' ? 'Giáp' : 'Kháng phép'} cao, chịu được ${named(foes)}.` : `Ít sợ sát thương ${KIND[how]} của ${named(foes)}.`;
-  if (!foes.length) return (mine ? WASTED : SPARED)[id](slots(by));
+  if (!foes.length) return (mine ? WASTED : SPARED)[id](slots(by), none);
   if (mine) return CAN[id](me, foes, how);
   const who = foes.length === 1 && foes[0].by.length ? `${slots(foes[0].by)} của ${foes[0].name}` : named(foes);
   return SUFFERS[id](upper(slots([...new Set(foes.flatMap(f => f.vs))].slice(0, 2))), who, foes, how);

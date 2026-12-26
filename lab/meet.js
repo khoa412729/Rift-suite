@@ -76,18 +76,22 @@ export const edge = (core, a, b) => known(core, a) && known(core, b) && a !== b 
 const usual = (core, a) => once(core, `usual gains ${a}`, () => {
   const out = {true: {}, false: {}}, all = sum(crowd(core), x => x[1]);
   for (const [n, use] of crowd(core)) for (const mine of n === a ? [] : [true, false]) for (const g of gains(core, ...mine ? [a, n] : [n, a])) {
-    const row = out[mine][g.id] ??= {w: 0, by: null, how: g.how, best: 0};
+    const row = out[mine][g.id] ??= {w: 0, by: null, how: g.how, best: 0, sum: 0, use: 0};
     row.w += g.w * use / all;
+    if (g.w > 0) { row.sum += g.w * use; row.use += use; }
     if (mine ? g.w > row.best && g.by.length : g.w > row.best && g.vs.length) Object.assign(row, {best: g.w, by: mine ? g.by : g.vs, how: g.how});
   }
   return out;
 });
 const TEAM = 3;
+/** Có bao nhiêu địch thật sự có điều `id`: mức ít nhất bằng nửa mức thường gặp ở những tướng có điều đó. Tầm đánh thì hơn bao nhiêu cũng tính. */
+const HALF = 0.5, holders = (core, a, foes, mine, id, {sum: s, use}) => foes.filter(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > (id === 'outrange' ? 0 : HALF * s / use))).length;
 /** Giáp (hoặc kháng phép) của `a` cao hơn hẳn mức thường của các tướng. */
 const plated = (core, a, type) => taken[type](measure(core, a)) < mix(core).taken[TYPES.indexOf(type)] * 0.95;
 /**
  * `a` gặp cả đội `foes` ([{name, near}], `near` là mức tiếp xúc: cùng đường thì lớn hơn). Mỗi kết quả là một điều `a` có trước địch (`mine`) hoặc địch có trước `a`,
- * `w` dương là có lợi cho `a`, tính phần hơn kém so với gặp một đội bình thường. `foes` là những địch gây ra; để trống nghĩa là địch thiếu thứ đó, và chỉ nói khi đã biết từ ba địch.
+ * `w` dương là có lợi cho `a`, tính phần hơn kém so với gặp một đội bình thường. `foes` là những địch gây ra; để trống nghĩa là địch thiếu thứ đó:
+ * chỉ nói khi đã xét từ ba địch, khi nhiều nhất một địch thật sự có, và tính cả những cặp đã ghi tay. `none`: không địch nào có dù chỉ một chút.
  * `high`: giáp hoặc kháng phép của `a` cao thật, chỉ có ở điều về loại sát thương.
  * `skip`: các cặp "a|b" đã được ghi tay là a khắc b nên không tính lại.
  */
@@ -104,7 +108,7 @@ export function against(core, a, foes, skip = new Set()) {
       if (Math.abs(w) < 0.02 || !list.length) continue;
       // Loại sát thương hợp hay không hợp thì địch nào cũng có một mức; những điều khác chỉ có hoặc không.
       if (w > 0 || id === 'suits') { if (side.length) out.push({id, mine, w: w * sign, foes: w > 0 ? side : side.reverse(), how: side[0].how, by: base[id]?.by ?? side[0].by, ...id === 'suits' && !mine ? {high: plated(core, a, side[0].how)} : {}}); }
-      else if (list.length >= TEAM) out.push({id, mine, w: w * sign, foes: [], how: base[id].how, by: base[id].by ?? []});
+      else if (list.length >= TEAM && holders(core, a, met, mine, id, base[id]) < 2) out.push({id, mine, w: w * sign, foes: [], how: base[id].how, by: base[id].by ?? [], none: !met.some(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > 0))});
     }
   }
   return out;

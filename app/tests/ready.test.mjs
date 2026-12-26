@@ -89,4 +89,3 @@ test('tới lượt mình: gợi ý chỉ nhắc tướng đã lộ; tướng ch
   }
   assert.deepEqual([...new Set(wrong)].slice(0, 10), []);
 });
-

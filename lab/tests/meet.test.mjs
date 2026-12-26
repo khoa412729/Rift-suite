@@ -74,3 +74,12 @@ test('cặp đã có trong bảng khắc chế thì Lab không nói lại, cũng
   assert.ok(!malphite.some(x => x.w > 0 && x.id === 'suits'), JSON.stringify(malphite));
   assert.ok(against(core, 'Malphite', foes(['Urgot'])).some(x => x.w > 0 && x.id === 'suits'));
 });
+
+test('nói địch thiếu gì thì phải thiếu thật: tính cả cặp đã ghi tay, và phân biệt "không có" với "có ít"', () => {
+  const lack = (a, l, id, skip) => against(core, a, l.map(name => ({name, near: 1})), new Set(skip)).find(x => x.id === id && !x.mine && !x.foes.length);
+  assert.equal(lack('Lux', ['Fiora', 'Master Yi', 'Ziggs', 'Ezreal', 'Soraka'], 'silence')?.none ?? false, false, 'Soraka có câm lặng');
+  assert.equal(lack('Lux', ['Fiora', 'Master Yi', 'Ziggs', 'Ezreal', 'Nami'], 'silence').none, true);
+  assert.equal(lack('Lux', ['Fiora', 'Master Yi', 'Ziggs', 'Ezreal', 'Soraka'], 'silence', ['Soraka|Lux'])?.none ?? false, false, 'cặp đã ghi tay vẫn là địch trong trận');
+  assert.equal(lack('Alistar', ['Poppy', 'Maokai', 'Brand', 'Nilah', 'Morgana'], 'repel', ['Poppy|Alistar', 'Morgana|Alistar']), undefined, 'ba tướng khống chế thì không phải là ít');
+  assert.equal(lack('Tristana', ['Sett', 'Kayn', 'Viktor', 'Vayne', 'Karma'], 'outrange'), undefined);
+});

@@ -23,7 +23,7 @@ const CAN = {
 /** Địch thiếu thứ mà tướng này trị được nên chiêu đó kém giá trị. */
 const WASTED = {
   shrug: by => `Địch ít khống chế, ${by} kém giá trị.`, evade: by => `Địch ít khống chế, ${by} kém giá trị.`, ground: by => `Địch ít chiêu lướt, ${by} kém giá trị.`, deny: by => `Địch ít tướng đánh thường, ${by} kém giá trị.`, stop: by => `Địch ít chiêu cần vận, ${by} kém giá trị.`,
-  wall: by => `Địch ít chiêu tầm xa, ${by} kém giá trị.`, steal: () => 'Địch không có R đáng đánh cắp.', silence: by => `Địch ít dựa vào chiêu, ${by} kém giá trị.`, outrange: () => 'Không có lợi thế về tầm đánh.', tank: () => 'Địch ít tướng bền, sát thương theo máu kém giá trị.',
+  wall: by => `Địch ít chiêu tầm xa, ${by} kém giá trị.`, steal: () => 'Địch ít R đáng đánh cắp.', silence: by => `Địch ít dựa vào chiêu, ${by} kém giá trị.`, outrange: (by, none) => `${none ? 'Không' : 'Ít'} có lợi thế về tầm đánh.`, tank: () => 'Địch ít tướng bền, sát thương theo máu kém giá trị.',
   mshield: by => `Địch ít sát thương phép, ${by} kém giá trị.`, repel: by => `Địch ít tướng áp sát, ${by} kém giá trị.`, grab: by => `Khó giữ chân địch bằng ${by}.`, dive: () => 'Khó áp sát tuyến sau của địch.',
 };
 /** Điều địch làm được trước tướng này. `vs` là chiêu của tướng này bị khắc. */
@@ -36,14 +36,14 @@ const SUFFERS = {
 /** Địch thiếu thứ thường gây khó cho tướng này. */
 const SPARED = {
   shrug: l => `Địch ít chiêu chặn khống chế${l && ` từ ${l}`}.`, evade: l => `Địch ít chiêu né được ${l || 'khống chế'}.`, ground: l => `Địch ít chiêu chặn được ${l || 'chiêu lướt'}.`, deny: () => 'Địch ít chiêu hạn chế đòn đánh.', stop: l => `Địch ít chiêu ngắt được ${l || 'chiêu cần vận'}.`, wall: l => `Địch ít chiêu chặn được ${l || 'đạn'}.`,
-  steal: () => 'Địch không đánh cắp được R.', silence: () => 'Địch không có câm lặng.', outrange: () => 'Địch không có tướng đánh xa hơn.', tank: () => 'Địch ít sát thương theo máu, dễ đỡ đòn.', mshield: () => 'Địch ít chiêu giảm sát thương phép.', repel: () => 'Địch ít khống chế, dễ áp sát.', grab: () => 'Địch ít khống chế tầm xa.', dive: () => 'Địch ít tướng áp sát được tuyến sau.',
+  steal: (l, none) => none ? 'Địch không đánh cắp được R.' : 'Địch khó đánh cắp R.', silence: (l, none) => `Địch ${none ? 'không có' : 'ít'} câm lặng.`, outrange: (l, none) => `Địch ${none ? 'không có' : 'ít'} tướng đánh xa hơn.`, tank: () => 'Địch ít sát thương theo máu, dễ đỡ đòn.', mshield: () => 'Địch ít chiêu giảm sát thương phép.', repel: () => 'Địch ít chiêu cản được áp sát.', grab: () => 'Địch ít khống chế tầm xa.', dive: () => 'Địch ít tướng áp sát được tuyến sau.',
 };
 /** Một kết luận của `against` thành lý do. */
-export function faceText({id, mine, w, foes, how, by, high}) {
+export function faceText({id, mine, w, foes, how, by, high, none}) {
   const me = upper(slots(mine && foes[0]?.by.length ? foes[0].by : by));
   // Loại sát thương: bên nào cũng có thể hợp hoặc không hợp.
   if (id === 'suits') return mine ? w > 0 ? CAN.suits(me, foes, how) : `Sát thương ${KIND[how]} kém hiệu quả lên ${named(foes)}.` : w < 0 ? SUFFERS.suits(null, null, foes, how) : high ? `${how === 'p' ? 'Giáp' : 'Kháng phép'} cao, chịu được ${named(foes)}.` : `Ít sợ sát thương ${KIND[how]} của ${named(foes)}.`;
-  if (!foes.length) return (mine ? WASTED : SPARED)[id](slots(by));
+  if (!foes.length) return (mine ? WASTED : SPARED)[id](slots(by), none);
   if (mine) return CAN[id](me, foes, how);
   const who = foes.length === 1 && foes[0].by.length ? `${slots(foes[0].by)} của ${foes[0].name}` : named(foes);
   return SUFFERS[id](upper(slots([...new Set(foes.flatMap(f => f.vs))].slice(0, 2))), who, foes, how);

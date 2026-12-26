@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
+import {coreOf} from '../src/tell.js';
+import {measure} from '../../lab/measure.js';
 import {scorePick, suggestPicks, suggestBans, assignLanes} from '../src/pick.js';
 import {lanesOf} from '../src/base.js';
 
@@ -221,4 +223,22 @@ test('lý do không nhắc lại con số thắng đã hiện sẵn, và không 
       for (const r of s.all) if (/Tỉ lệ thắng (cao|thấp)/.test(r.text)) assert.equal(/cao/.test(r.text), r.score > 0, `${s.name} ${s.win}`);
     }
   }
+});
+
+test('lý do nói địch không có hoặc có ít thứ gì thì đúng như vậy, kể cả thứ nằm ở tướng đã ghi trong bảng khắc chế', () => {
+  const core = coreOf(data), m = n => measure(core, n), can = (n, ...words) => m(n).kit.some(k => words.some(w => k.f.has.has(w))), said = new Set();
+  const further = (a, b) => !m(a).near && !m(b).near && m(b).range > m(a).range, stuns = n => m(n).locks.filter(l => l.key !== 'P' && !l.cond && l.w >= 0.5).length > 0;
+  const rules = me => [
+    [/^Địch không có câm lặng/, f => can(f, 'silence'), 0], [/^Địch ít câm lặng/, f => can(f, 'silence'), 1],
+    [/^Địch không có tướng đánh xa hơn/, f => further(me, f), 0], [/^Địch ít tướng đánh xa hơn/, f => further(me, f), 1], [/^Không có lợi thế về tầm đánh/, f => further(f, me), 0], [/^Ít có lợi thế về tầm đánh/, f => further(f, me), 1],
+    [/^Địch không đánh cắp được/, f => f === 'Sylas', 0], [/^Địch ít tướng bền/, f => m(f).bulk > 7000, 1], [/^Địch ít khống chế, /, stuns, 2], [/^Địch ít chiêu cản được áp sát/, f => m(f).locks.some(l => l.key !== 'P' && !l.dash && l.kind !== 'root' && l.grip >= 0.7), 1], [/^Địch ít tướng áp sát/, f => m(f).near && m(f).gap >= 500, 2],
+  ];
+  for (let i = 0; i < 700; i++) {
+    const d = randomDraft(i, {full: true}), foes = Object.values(d.enemies);
+    for (const {text} of scorePick(data, d, d.me).reasons) for (const [re, ok, most] of rules(d.me)) if (re.test(text)) {
+      said.add(String(re));
+      assert.ok(foes.filter(ok).length <= most, `${d.me} gặp ${foes.join(', ')}: ${text} Nhưng có ${foes.filter(ok).join(', ')}`);
+    }
+  }
+  assert.ok(said.size >= 6, [...said].join(' '));
 });

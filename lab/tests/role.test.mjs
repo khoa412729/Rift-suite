@@ -69,3 +69,9 @@ test('mới biết một đồng đội thì không kết luận về cả độ
   for (const n of ['Amumu', 'Ahri', 'Jinx']) assert.deepEqual(joins(core, {name: n, lane: 'jungle'}, [{name: 'Lux', lane: 'mid'}], []), []);
   assert.deepEqual(joins(core, {name: 'Tướng lạ', lane: 'jungle'}, seats(['Ornn', null, 'Ahri', 'Jinx', 'Nami']), []), []);
 });
+
+test('đội ít sát thương là đội nhiều nhất một người gây sát thương, kể cả sát thương dồn của pháp sư', () => {
+  const weak = l => 'weak' in ids('Alistar', 'support', ['Garen', 'Lee Sin', 'Ahri', 'Jinx'], l);
+  for (const l of [['Malphite', 'Amumu', 'Galio', 'Ornn', 'Leona'], ['Lulu', 'Janna', 'Karma', 'Soraka', 'Nami']]) assert.ok(weak(l), l.join(', '));
+  for (const l of [['Kayle', 'Fiddlesticks', "Vel'Koz", 'Zeri', 'Zyra'], ['Singed', 'Amumu', 'Lux', 'Vayne', 'Janna'], ['Kayle', 'Skarner', 'Mel', 'Jinx', 'Veigar']]) assert.ok(!weak(l), l.join(', '));
+});
