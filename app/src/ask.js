@@ -11,6 +11,7 @@ import {search} from './search.js';
 import {speak} from './speak.js';
 import {makeBuild} from './build.js';
 import {makePlan, planText} from './play.js';
+import {rideLines} from './tell.js';
 
 const DMG = {ad: 'vật lý', ap: 'phép', mix: 'hỗn hợp'};
 /** Nghĩa của từng từ trong abilities.json. */
@@ -65,13 +66,14 @@ export function factsText(data, draft, {red = null} = {}) {
 
   const mine = readTeam(data, names(us), names(them)), foe = readTeam(data, names(them), names(us)), notes = [];
   if (mine) notes.push(`- Lối chơi của đội ta: ${mine.plan}. ${mine.win}`);
-  if (foe) notes.push(`- Lối chơi của đội địch: ${foe.name}. Cách đối phó: ${foe.beat}`);
+  if (foe) notes.push(`- Lối chơi của đội địch: ${foe.name}. Cách đối phó: ${me ? makePlan(data, draft, {red}).theirs?.beat ?? foe.beat : foe.beat}`);
+  if (me && rideLines(data, draft)) notes.push(`- ${me} bám vào đồng đội: khi đang bám thì địch không nhắm tới được. Lời khuyên về chỗ đứng, lùi hay né là của người được bám; việc của ${me} là bám ai, dùng chiêu lúc nào, rời ra lúc nào.`);
   if (names(us).length > 1) for (const g of gapsOf(data, names(us), names(them))) notes.push(`- Điểm yếu của đội ta: ${g.text}`);
   if (all.length > 5 && names(us).length > 2 && names(them).length > 2) { const p = (at, x) => powerOf(data, names(at))[x].toFixed(1); notes.push(`- Sức mạnh đầu, giữa, cuối trận (thang 3): đội ta ${[0, 1, 2].map(i => p(us, i)).join(', ')}; đội địch ${[0, 1, 2].map(i => p(them, i)).join(', ')}.`); }
   notes.push(`- Mốc thời gian: ${data.map.times.map(t => `${t.what} ${t.at}`).join(', ')}. Rồng và Sứ Giả xuất hiện cùng lúc ở hai phía sông.`);
   if (me) {
     const p = makePlan(data, draft, {red}), edge = {1: 'đội ta có lợi thế', 0: 'cân bằng', [-1]: 'đội ta bất lợi'};
-    notes.push(...planText(data, draft, p).split('\n').slice(1).map(x => `- ${x}`), ...p.threats.filter(t => t.tip).map(t => `- Trước ${t.name}: ${t.tip}`), ...p.lanes.map(l => `- ${LANE[l.lane]}: ${edge[l.edge]}${l.why ? `. ${l.why}` : '.'}`), ...p.map.times.filter(t => t.id !== 'first').map(t => `- ${t.what} (${t.at}): ${t.lines.join(' ')}`), ...[p.map.target, ...p.map.wards].filter(Boolean).map(x => `- ${x}`), `- Khi địch đang lấy mục tiêu lớn: ${p.map.steal}`, `- Khi bất lợi: ${p.states.behind}`, `- Khi lợi thế: ${p.states.ahead}`);
+    notes.push(...planText(data, draft, p).split('\n').slice(1).map(x => `- ${x}`), ...p.threats.filter(t => t.tip).map(t => `- Trước ${t.name}: ${t.tip}`), ...p.lanes.map(l => `- ${LANE[l.lane]}: ${edge[l.edge]}${l.why ? `. ${l.why}` : '.'}`), ...p.map.times.filter(t => t.id !== 'first').map(t => `- ${t.what} (${t.at}): ${t.lines.join(' ')}`), ...[p.map.target, ...p.map.wards].filter(Boolean).map(x => `- ${x}`), `- Chỉ khi địch đang đánh Rồng hoặc Baron: ${p.map.steal}`, `- Khi bất lợi: ${p.states.behind}`, `- Khi lợi thế: ${p.states.ahead}`);
     if (!data.builds[me]?.[lane]) notes.push(`- ${me} hiếm khi đi vị trí này, trang bị bên dưới mượn từ ${LANE_VN[lanesOf(data, me)[0]]}.`);
   }
   out.push(box('NHẬN ĐỊNH SẴN', [...new Set(notes)]));
@@ -83,6 +85,7 @@ export function factsText(data, draft, {red = null} = {}) {
   return speak(blocks(out));
 }
 
+const SPOKEN = 'đừng, hay (nghĩa là thường), tung chiêu, cú lướt, lên đồ, nhé, cô ấy, anh ấy, nó';
 const RULES = `Bạn là trợ lý trước trận cho một người chơi Liên Minh Huyền Thoại: Tốc Chiến (Wild Rift). Người chơi đang ở màn hình cấm chọn hoặc tải trận, đọc trên điện thoại và chỉ có dưới một phút.
 
 Cách suy nghĩ
@@ -91,10 +94,14 @@ Cách suy nghĩ
 - Phần dữ liệu bên dưới đúng với phiên bản đang chơi. Nhiều tướng trong Tốc Chiến có bộ chiêu và trang bị khác bản máy tính, nên khi trí nhớ của bạn khác dữ liệu thì theo dữ liệu.
 - Phần NHẬN ĐỊNH SẴN và TRANG BỊ TÍNH SẴN do một bộ luật viết tay tạo ra. Dùng làm điểm xuất phát, kiểm tra lại, và chọn khác đi khi trận này có lý do cụ thể.
 - Chỗ chưa biết, chẳng hạn địch chưa chọn đủ, thì nói theo khả năng dễ xảy ra nhất và ghi rõ là dự đoán.
+- Chỉ nói một tướng áp sát, lướt, kéo hay khống chế được khi dòng của tướng đó có ghi, và gọi đúng số chiêu ghi ở đó. Tướng hỗ trợ không ăn lính.
+- Chỉ nhắc phép bổ trợ có trong TRANG BỊ TÍNH SẴN: người chơi không mang phép nào khác.
+- Mỗi ý chỉ viết một lần trong cả bài: phần sau không nhắc lại điều phần trước đã nói. Không có gì mới thì viết ít dòng hơn.
 - Không tự đặt ra con số: chỉ nêu tỉ lệ thắng, sát thương, thời gian hồi chiêu khi con số đó có trong dữ liệu.
 
 Cách viết
 - Tiếng Việt, văn viết, câu ngắn, mỗi dòng tối đa 25 từ. Gọi người chơi là "bạn".
+- Không dùng từ văn nói như ${SPOKEN}. Nhắc tới tướng thì gọi tên, không dùng đại từ.
 - Dùng thống nhất: đội ta, đội địch, tướng đỡ đòn, chiêu cơ động, cấu rỉa, áp sát, khống chế, trang bị, giao tranh, lợi thế, bất lợi. Giữ nguyên tên tướng tiếng Anh.
 - Gọi chiêu theo bản tiếng Việt của trò chơi: nội tại, chiêu 1, chiêu 2, chiêu 3, chiêu cuối. Không viết Q, W, E, R.
 - Không mở đầu, không kết luận, không nhắc tới dữ liệu, bộ luật hay chính bạn.
@@ -164,8 +171,18 @@ Chỉ trả lời một đối tượng JSON đúng dạng sau, không kèm ch�
 {"allies":[{"name":"Garen","lane":"baron"}],"enemies":[{"name":"Ahri","lane":null}],"bans":{"allies":["Zed"],"enemies":[]},"me":null,"unsure":["Ahri"]}`;
 }
 
+/** Từ của văn nói mà Claude vẫn hay viết dù đã được dặn. */
+const WRITTEN = [[/(?<!\p{L})đừng(?!\p{L})/gu, 'không'], [/(?<!\p{L})Đừng(?!\p{L})/gu, 'Không'], [/(?<!\p{L})hay (?=gank|đi |áp sát|xâm nhập|bắt )/gu, 'thường '], [/(?<!\p{L})tung (?=chiêu)/gu, 'dùng '], [/tăng tốc đánh/g, 'tăng tốc độ đánh'], [/(?<!\p{L})cú lướt/gu, 'chiêu lướt'], [/lên đồ/g, 'mua trang bị'], [/(?<!\p{L})(?:món|bộ) đồ/gu, 'trang bị'], [/đội mình/g, 'đội ta'], [/(?<![Cc]ấu )(?<!\p{L})rỉa(?!\p{L})/gu, 'cấu rỉa'], [/ (?:nhé|nha)(?=[.!,]|$)/g, '']];
+const THEM = /(?<!\p{L})(?:cô ấy|anh ấy|cô ta|anh ta|gã này|hắn)(?!\p{L})/giu;
+/** Sửa chữ của Claude trước khi hiện. `spells` là phép bổ trợ người chơi mang theo: vế nào bảo dùng phép khác thì bỏ. `who` là tướng mà dòng đó nói tới. */
+export function proof(data, spells = []) {
+  const lost = Object.entries(data.spells).filter(([k, vn]) => !spells.includes(k) && !spells.includes(vn)).map(([, vn]) => vn), uses = lost.length && spells.length ? new RegExp(`^(?!.*(?:địch|đối thủ)).*(?:giữ|dùng|dành|còn|tiết kiệm|kích hoạt)[^,]*(?:${lost.join('|')})`, 'iu') : null, up = s => s.replace(/^\p{Ll}/u, c => c.toUpperCase());
+  const keep = line => line.split(/(?<=[.!?])\s+/).map(one => { const end = one.match(/[.!?]$/)?.[0] ?? '', bits = one.slice(0, one.length - end.length).split(/, /), left = bits.filter(b => !uses.test(b)); return left.length === bits.length ? one : left.length ? up(left.join(', ')) + end : ''; }).filter(Boolean).join(' ');
+  return (text, who = null) => WRITTEN.reduce((s, [bad, good]) => s.replace(bad, good), uses ? text.split('\n').map(keep).join('\n') : text).replace(THEM, m => who ?? (m[0] === m[0].toUpperCase() ? 'Tướng này' : 'tướng này'));
+}
+
 /** Tách câu trả lời thành từng phần; mỗi phần là danh sách dòng, mỗi dòng là danh sách ô. `done`: đã viết xong chưa. */
-export function parse(text, {done = true} = {}) {
+export function parse(text, {done = true, fix = s => s} = {}) {
   const out = {}, lines = text.split('\n');
   let key = null;
   lines.forEach((raw, i) => {
@@ -174,7 +191,7 @@ export function parse(text, {done = true} = {}) {
     // Còn đang viết thì chờ hết dòng mới hiện, để màn hình không nhảy theo từng chữ.
     if (!key || !line || !done && i === lines.length - 1) return;
     const cells = line.replace(/^(?:[-*•]|\d+[.)])\s+/, '').split('|').map(s => s.trim()).filter(Boolean);
-    if (cells.length) (out[key] ??= []).push(speak(cells));
+    if (cells.length) { const clean = cells.map((c, k) => k || key !== 'doi-thu' ? fix(c, key === 'doi-thu' ? cells[0] : null) : c).filter(Boolean); if (clean.length) (out[key] ??= []).push(speak(clean)); }
   });
   return out;
 }

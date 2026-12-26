@@ -9,7 +9,7 @@ import {isEmpty, nextSlot, redSide} from '../src/state.js';
 import {view} from '../src/advise.js';
 import {runMatch} from '../src/match.js';
 import {speak} from '../src/speak.js';
-import {analysisPrompt, picksPrompt, askTurns, readPrompt, parse, goodOf, nameOf, itemsOf, readBuild, readPicks, applyReading, matchKey, questions, failure, tidy} from '../src/ask.js';
+import {analysisPrompt, picksPrompt, askTurns, readPrompt, parse, goodOf, nameOf, itemsOf, readBuild, readPicks, applyReading, matchKey, questions, failure, tidy, proof} from '../src/ask.js';
 
 const WAIT = 'Đang suy nghĩ…', NOBODY = new Set();
 /** Mọi thứ của phần AI: kết nối, việc đang chạy, câu trả lời đã có. `app` là trạng thái ứng dụng ở lần vẽ gần nhất. */
@@ -200,7 +200,7 @@ function Shopping({p, live}) {
 const TITLES = {thang: 'Hướng thắng', duong: 'Đi đường', 'giao-tranh': 'Giao tranh', 'doi-thu': 'Đối thủ', 'trang-bi': 'Trang bị', 'dau-tran': 'Đầu trận', 'giua-tran': 'Giữa trận', 'cuoi-tran': 'Cuối trận', 'muc-tieu': 'Mục tiêu'};
 function Analysis({m}) {
   const {data, s, show, say} = useApp(), {jobs, mem, off} = useAi(), [tab, setTab] = useState('ai-play'), key = matchKey(m.draft, redSide(s)), job = jobs.analysis, live = job?.key === key && !job.error, text = live ? job.text : mem.analysis?.key === key ? mem.analysis.text : '';
-  const p = useMemo(() => parse(text, {done: !live}), [text, live]), foes = (p['doi-thu'] ?? []).map(([n, ...why]) => ({name: nameOf(data, n), why: why.join(' ')})).filter(f => f.name && f.why), road = m.draft.lane === 'jungle' ? 'Đi rừng' : 'Đi đường';
+  const fix = useMemo(() => proof(data, m.loadout.spells), [data, m]), p = useMemo(() => parse(text, {done: !live, fix}), [text, live, fix]), foes = (p['doi-thu'] ?? []).map(([n, ...why]) => ({name: nameOf(data, n), why: why.join(' ')})).filter(f => f.name && f.why), road = m.draft.lane === 'jungle' ? 'Đi rừng' : 'Đi đường';
   if (off) return html`<${Module} title="Phân tích của AI" icon="sparkles" id="deep-read"><p class="note ai-off">${off}</p><//>`;
   const out = () => [`${m.me}, ${LANE_NAME[m.draft.lane]}`, ...Object.entries(TITLES).filter(([k]) => p[k]).map(([k, t]) => `${k === 'duong' ? road : t}\n${p[k].map(c => `- ${tidy(c.join(' | '))}`).join('\n')}`)].join('\n\n');
   return html`<${Module} title="Phân tích của AI" icon="sparkles" id="deep-read">
@@ -218,10 +218,10 @@ const Rows = ({rows = []}) => html`<dl class="answers">${rows.map(([t, ...x], i)
 /** Bảng hỏi thêm: câu có sẵn đúng với người đang có trong trận, hoặc tự gõ. Câu vừa hỏi luôn đứng đầu. */
 function AskBox({onClose}) {
   const {data, s} = useApp(), {jobs, mem, off, file} = useAi(), d = useMemo(() => matchOf(data, s), [data, s]), key = matchKey(d, redSide(s)), job = jobs.ask, mine = mem.asked.filter(x => x.key === key), old = mem.asked.filter(x => x.key !== key), [q, setQ] = useState(ai.typed);
-  const foes = LANES.map(l => d.enemies[l]).filter(Boolean), send = text => { setQ(''); document.querySelector('.box')?.scrollTo(0, 0); ask(text); }, qa = (x, i) => html`<article key=${i} class="qa"><h3>${x.q}</h3><${Answer} text=${x.a} /></article>`;
+  const fix = useMemo(() => proof(data, runMatch(data, s)?.loadout.spells), [data, s]), foes = LANES.map(l => d.enemies[l]).filter(Boolean), send = text => { setQ(''); document.querySelector('.box')?.scrollTo(0, 0); ask(text); }, qa = (x, i) => html`<article key=${i} class="qa"><h3>${x.q}</h3><${Answer} text=${fix(x.a)} /></article>`;
   return html`<${Dialog} title="Hỏi AI" onClose=${onClose}><div id="ask"><p class="note">${d.me ? `Trả lời theo đội hình đang có: ${d.me}, ${LANE_NAME[d.lane]}${foes.length ? ` gặp ${foes.join(', ')}` : ''}.` : 'Chưa chọn tướng, AI trả lời theo vị trí và các tướng đã ghi.'}</p>
     ${off ? html`<p class="note ai-off">${off}</p>` : html`
-    ${job && html`<article class="qa" id="ask-now" aria-live="polite"><h3>${job.q}</h3>${job.text && html`<${Answer} text=${job.text.replace(/\[\[[^\]]*$/, '')} />`}<${Status} what="ask" again=${() => send(job.q)} /></article>`}
+    ${job && html`<article class="qa" id="ask-now" aria-live="polite"><h3>${job.q}</h3>${job.text && html`<${Answer} text=${fix(job.text.replace(/\[\[[^\]]*$/, ''))} />`}<${Status} what="ask" again=${() => send(job.q)} /></article>`}
     ${!job && mine.length > 0 && html`<div id="ask-last">${qa(mine.at(-1), 'last')}</div>`}
     <div class="asks" id="ask-chips" role="group" aria-label="Câu hỏi có sẵn">${questions(data, d, mine.map(x => x.q)).map(x => html`<button key=${x} type="button" onClick=${() => send(x)}>${x}</button>`)}</div>
     <form id="ask-form" onSubmit=${e => { e.preventDefault(); send(q); }}>${ai.canShow && html`<${Shot} id="ask-shot" label="Kèm ảnh" />`}<input id="ask-q" type="text" value=${q} onInput=${e => { ai.typed = e.target.value; setQ(e.target.value); }} placeholder="Câu hỏi khác" aria-label="Câu hỏi khác" autocomplete="off" enterkeyhint="send" maxlength="500" /><button type="submit" class="btn gold"><span>Hỏi</span></button></form>

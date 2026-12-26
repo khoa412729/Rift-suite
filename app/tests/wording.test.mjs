@@ -27,7 +27,8 @@ test('lời khuyên trong dữ liệu viết bằng văn viết', () => {
 });
 
 test('chữ trong mã và trên trang cũng viết bằng văn viết', () => {
-  for (const [f, text] of SOURCES) text.split('\n').forEach((line, i) => check(line, `${f} dòng ${i + 1}`));
+  // Ba bảng này ghi lại chính những từ phải tránh, để dặn Claude và để sửa chữ Claude viết.
+  for (const [f, text] of SOURCES) text.split('\n').forEach((line, i) => /^const (SPOKEN|WRITTEN|THEM) = /.test(line) || check(line, `${f} dòng ${i + 1}`));
 });
 
 test('mọi tiêu đề, nhãn và nút trên giao diện là tiếng Việt', () => {
