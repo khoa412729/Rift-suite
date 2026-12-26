@@ -2,6 +2,7 @@
 // hai tướng cùng đội nối chiêu ra sao, hai tướng gặp nhau ở đường thì chơi thế nào, lựa chọn này hỏng ở đâu trong trận này.
 // Hàm thuần, chỉ nói điều suy ra được từ bộ chiêu của cả hai bên. Tướng chưa có chi tiết chiêu thì không kết luận.
 import {has, join, cap, facing, isSquishyCarry, damageShare} from './base.js';
+import {combos} from './why.js';
 
 /** Khống chế làm mất hoàn toàn quyền điều khiển, ngắt được chiêu đang vận. Trói và giam thì không ngắt được. */
 const STOPS = ['suppress', 'stasis', 'banish', 'knockup', 'stun', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'pull', 'push'];
@@ -163,32 +164,6 @@ function dodge(data, me, allies, foe, {soft, alone, spent}) {
   if (flee && !(f.has('group') && s === 'R')) return say(`Giữ ${flee} để né ${s} của ${foe}.`, [flee]);
   if (f.has('shot')) return say(`Không đứng thẳng hàng với ${foe} khi ${foe} còn ${s}.`);
   return say(f.has('group') && s === 'R' && !alone ? `Tránh đứng gần đồng đội khi ${foe} còn R.` : `Giữ khoảng cách khi ${foe} còn ${s}.`);
-}
-
-/** `a` và `b` cùng đội thì nối chiêu ra sao. */
-export function combos(data, a, b) {
-  if (!kit(data, a).length || !kit(data, b).length) return [];
-  return [...oneWay(data, a, b), ...oneWay(data, b, a)].sort((x, y) => y.w - x.w);
-}
-function oneWay(data, a, b) {
-  const out = [], add = (w, text) => out.push({w, text, who: [a, b]}), is = (n, t) => has(data, n, t), sure = kinds => top(locksOf(data, a, {kinds, not: ['cond', 'hit']}), 1)[0];
-  const diver = is(a, 'engage') || is(a, 'dive'), jump = slots(data, a, ['dash', 'blink'], ['cond']).find(s => s !== 'P');
-  const air = sure(['knockup']), group = kit(data, a).filter(([s, f]) => s !== 'P' && f.has('group') && some(f, LOCKS) && !some(f, ['cond', 'channel'])).sort(([x], [y]) => (y === 'R') - (x === 'R'))[0]?.[0];
-  if (air && slots(data, b, ['needsAir']).length) add(3, `${a} hất tung bằng ${air}, ${b} nối R.`);
-  if (slots(data, b, ['ball']).length && diver && jump) add(3, `${b} đặt quả cầu lên ${a}, dùng R khi ${a} áp sát.`);
-  else if (group && (is(a, 'engage') || group === 'R') && slots(data, b, ['follow']).length) add(2.5, `${a} khống chế cả nhóm bằng ${group}, ${b} nối R.`);
-  if (slots(data, b, ['escort']).length && diver && jump) add(2, is(b, 'bigUlt') ? `${a} áp sát trước, ${b} dùng R bay theo.` : `${b} dùng R bảo vệ ${a} khi áp sát.`);
-  const hold = top(locksOf(data, a, {not: ['cond', 'hit', 'push']}).filter(([, f]) => f.has('long') || is(b, 'burst')), 1)[0], [link] = slots(data, b, ['link']);
-  if (hold && link) add(2.5, b === 'Caitlyn' ? `${a} giữ chân bằng ${hold}, ${b} đặt bẫy ${link} nối tiếp.` : `${a} khống chế bằng ${hold}, ${b} dùng ${link} trói nối tiếp.`);
-  const shooter = is(b, 'attacks') && is(b, 'dps'), needy = shooter && (is(b, 'immobile') || is(b, 'dive') || is(b, 'reset'));
-  const [haste] = slots(data, a, ['haste']), [reach] = slots(data, a, ['reach']), [guard] = slots(data, a, ['guard']).filter(s => slots(data, a, ['ally']).includes(s)), [save] = slots(data, a, ['save']);
-  if (haste && shooter) add(2.5, `${a} dùng ${haste} tăng tốc đánh cho ${b}.`);
-  if (reach && shooter && is(b, 'ranged')) add(2.5, `${a} dùng ${reach} tăng tầm bắn cho ${b}.`);
-  if (guard && is(b, 'dive') && !slots(data, b, ['guard', 'immune']).length) add(2.5, `${a} dùng ${guard} để ${b} áp sát mà không bị khống chế.`);
-  if (save && needy && !slots(data, a, ['escort']).length) add(2, `${a} giữ ${save} để cứu ${b} giữa giao tranh.`);
-  if (slots(data, a, ['ferry']).length && is(b, 'engage') && is(b, 'front')) add(2.5, `${a} dùng R đưa ${b} vào giữa đội hình địch.`);
-  if (slots(data, a, ['proc']).length && shooter && is(b, 'ranged')) add(2, `${b} đánh nhanh, kích hoạt choáng từ nội tại của ${a}.`);
-  return out;
 }
 
 const tempo = (data, n) => (has(data, n, 'early') ? 1 : 0) - (has(data, n, 'late') ? 1 : 0);

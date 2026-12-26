@@ -1,0 +1,41 @@
+// Thước đo cho phần tướng gặp tướng: trong những cặp khắc chế đã đối chiếu, một cách chấm có đặt đúng tướng khắc chế lên cao không.
+// Dùng khi khớp trọng số (lab/fit.mjs) và khi kiểm thử. App không nạp file này.
+const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
+/** Trộn tên thành một số, để chia nhóm lần nào cũng như nhau. */
+const mix = s => { let x = 7; for (const c of s) x = Math.imul(x, 31) + c.charCodeAt(0) >>> 0; x = Math.imul(x ^ x >>> 15, 2246822519) >>> 0; return (x ^ x >>> 13) >>> 0; };
+export const fold = (c, seed, n = 5) => mix(`${c.vs}${seed}`) % n;
+/** Khoảng một phần năm số cặp, chia theo tướng bị khắc, không được dùng khi khớp trọng số. */
+export const held = c => fold(c, '#4') === 0;
+
+export function counterBench(data) {
+  const names = Object.keys(data.champions), listed = new Set(data.counters.flatMap(c => [`${c.by}|${c.vs}`, `${c.vs}|${c.by}`]));
+  const lanes = n => LANES.filter(l => data.meta.lanes[l][n]), home = n => [...lanes(n)].sort((a, b) => data.meta.lanes[b][n][1] - data.meta.lanes[a][n][1])[0] ?? Object.keys(data.builds[n])[0];
+  /** Đường hai tướng gặp nhau: cùng đường nếu có, không thì đường quen của mỗi người. */
+  const where = (a, b) => { const both = lanes(a).find(l => lanes(b).includes(l)); return both ? [both, both] : [home(a), home(b)]; };
+  /** Những tướng cùng đường chưa được ghi là khắc hay bị khắc: đem ra so. */
+  const others = c => { const [lane] = where(c.by, c.vs); return names.filter(n => n !== c.by && n !== c.vs && !listed.has(`${n}|${c.vs}`) && data.builds[n]?.[lane]); };
+  /** `rank`: tướng khắc chế được chấm cao hơn bao nhiêu phần tướng khác khi cùng gặp một địch. `side`: chiều khắc chế đúng bao nhiêu phần. */
+  const run = (score, only = () => true) => {
+    const list = data.counters.filter(only), beats = (x, y) => x > y ? 1 : x === y ? 0.5 : 0, out = {n: list.length, rank: 0, side: 0};
+    for (const c of list) {
+      const [a, b] = where(c.by, c.vs), mine = score(c.by, c.vs, a, b), rest = others(c);
+      out.rank += rest.reduce((s, n) => s + beats(mine, score(n, c.vs, a, b)), 0) / rest.length / list.length;
+      out.side += beats(mine, score(c.vs, c.by, b, a)) / list.length;
+    }
+    return out;
+  };
+  return {where, others, run};
+}
+
+/** Tương tự cho các cặp phối hợp trong một đội. */
+export function pairBench(data) {
+  const names = Object.keys(data.champions), known = new Set(data.synergies.flatMap(s => [`${s.a}|${s.b}`, `${s.b}|${s.a}`]));
+  return score => {
+    let rank = 0, n = 0;
+    for (const s of data.synergies) for (const [a, b] of [[s.a, s.b], [s.b, s.a]]) {
+      const lane = LANES.find(l => data.meta.lanes[l][a]) ?? Object.keys(data.builds[a])[0], rest = names.filter(x => x !== a && x !== b && data.builds[x]?.[lane] && !known.has(`${x}|${b}`)), mine = score(a, b);
+      rank += rest.reduce((t, x) => { const v = score(x, b); return t + (mine > v ? 1 : mine === v ? 0.5 : 0); }, 0) / rest.length; n++;
+    }
+    return {n, rank: rank / n};
+  };
+}

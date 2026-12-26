@@ -2,7 +2,7 @@
 import {html, Module, Icon, Face, Btn, Tag, Src, Fold, Empty, Rail, Segmented, useApp, useMemo, cx, LANE_NAME} from './kit.js';
 import {LANES} from '../src/base.js';
 import {ORDER, ROUNDS, UNKNOWN, banNames, nextSlot, sideOf, slotHolding, slotOf} from '../src/state.js';
-import {pickTurn, resolveRoles, seats, quickPicks} from '../src/advise.js';
+import {brief, pickTurn, resolveRoles, seats, quickPicks} from '../src/advise.js';
 
 function Recap() {
   const {s} = useApp(), row = (list, side) => html`<div class=${cx('recap', side)}><span>${side === 'ally' ? 'Đội ta' : 'Đội địch'}</span>${list.map((n, i) => n === UNKNOWN ? html`<span key=${i} class="pic face void unknown" style=${{width: 34, height: 34}} title="Không rõ"><b>?</b></span>` : n ? html`<${Face} key=${i} name=${n} size=${34} dead title=${n} />` : html`<span key=${i} class="pic face void" style=${{width: 34, height: 34}} title="Chưa ghi" />`)}</div>`;
@@ -35,10 +35,10 @@ const TONE = ['bad', 'mid', 'good', 'best'];
 export const Fit = ({x}) => html`<span class=${cx('fit', TONE[x.level])}><span class="fit-bar"><i style=${{width: `${Math.max(4, x.fit)}%`}} /></span><b>${x.tier}</b></span>`;
 export const Reasons = ({list}) => html`<ul class="why">${list.map((r, i) => html`<li key=${i} class=${r.score < 0 ? 'neg' : 'pos'}><${Icon} name=${r.score < 0 ? 'triangle-alert' : 'check'} size=${15} /><span>${r.text}</span><${Src} src=${r.src} /></li>`)}</ul>`;
 
-function Option({x, onTake, mine}) {
-  const {s} = useApp(), good = x.reasons.filter(r => r.score > 0 && !['main', 'meta'].includes(r.kind)).slice(0, 2), text = good.map(r => r.text).join(' ') || x.reasons.find(r => r.kind === 'meta')?.text, risk = x.reasons.find(r => r.score < -0.4 && r.kind !== 'meta');
+function Option({x, onTake, mine, why}) {
+  const {s} = useApp(), {good, risk} = brief(x, why), text = good.map(r => r.text).join(' ') || null;
   return html`<li class="option"><div class="option-top"><${Face} name=${x.name} size=${42} tone=${x.primary ? 'own' : null} /><div class="option-text"><strong>${x.name}${x.primary && html`<${Tag} tone="gold">Dự định<//>`}${x.offRole && html`<${Tag}>Trái vị trí<//>`}</strong><${Fit} x=${x} /></div><button type="button" class="icon-btn" disabled=${Boolean(x.taken)} onClick=${() => onTake(x.name)} aria-label=${x.taken ? `${x.name} đã được chọn ở ${x.taken}` : `Chọn ${x.name} ở ${mine}`}><${Icon} name=${s.draft[mine].champion === x.name ? 'check' : 'plus'} /></button></div>
-    <p>${x.taken ? `Lúc tới lượt bạn vẫn còn, sau đó ${x.taken} đã chọn.` : text ?? 'Không có lý do nổi bật.'}${risk ? html` <span class="risk">${risk.text}</span>` : ''}</p></li>`;
+    <p>${x.taken ? `Lúc tới lượt bạn vẫn còn, sau đó ${x.taken} đã chọn.` : text ?? 'Không có điểm nào nổi bật hơn.'}${risk ? html` <span class="risk">${risk.text}</span>` : ''}</p></li>`;
 }
 function Engine({turn: t}) {
   const {s, act, extra} = useApp(), mine = slotOf(s), {best, ranks} = t, take = name => act({type: 'PICK', id: mine, name}), {scope} = s.overrides, chosen = s.draft[mine].champion, Extra = extra?.Pick;
@@ -54,8 +54,8 @@ function Engine({turn: t}) {
       ${Extra && html`<${Extra} />`}
       ${(t.warnings.length > 0 || t.avoid) && html`<h3 class="label">Cần lưu ý</h3><${Reasons} list=${[...t.warnings, ...t.avoid ? [{score: -1, src: 'counter', text: `Không nên chọn ${t.avoid.name}. ${t.avoid.text}`}] : []]} />`}
       ${t.synergies.length > 0 && html`<h3 class="label">Phối hợp với đồng đội</h3><${Reasons} list=${t.synergies} />`}
-      ${t.alternatives.length > 0 && html`<h3 class="label">Lựa chọn khác của bạn</h3><ol class="options" id="pick-alternatives">${t.alternatives.map(x => html`<${Option} key=${x.name} x=${x} onTake=${take} mine=${mine} />`)}</ol>`}
-      ${ranks.outside.length > 0 && html`<${Fold} label="Ngoài danh sách thường dùng" count=${ranks.outside.length}><ol class="options">${ranks.outside.map(x => html`<${Option} key=${x.name} x=${x} onTake=${take} mine=${mine} />`)}</ol><//>`}` : html`<${Empty}>Không còn tướng nào chọn được ở vị trí này.<//>`}
+      ${t.alternatives.length > 0 && html`<h3 class="label">Lựa chọn khác của bạn</h3><p class="note">Chỉ nêu điểm khác với ${best.name}.</p><ol class="options" id="pick-alternatives">${t.alternatives.map(x => html`<${Option} key=${x.name} x=${x} onTake=${take} mine=${mine} why=${t.why} />`)}</ol>`}
+      ${ranks.outside.length > 0 && html`<${Fold} label="Ngoài danh sách thường dùng" count=${ranks.outside.length}><ol class="options">${ranks.outside.map(x => html`<${Option} key=${x.name} x=${x} onTake=${take} mine=${mine} why=${t.why} />`)}</ol><//>`}` : html`<${Empty}>Không còn tướng nào chọn được ở vị trí này.<//>`}
   <//>`;
 }
 function Status() {

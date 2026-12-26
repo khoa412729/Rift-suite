@@ -1,0 +1,80 @@
+// Một tướng ở một đường góp gì cho cả đội: bền tới đâu, gây sát thương kiểu gì, áp sát, mở giao tranh, bảo vệ đồng đội.
+// Mỗi điều là một mức từ 0 tới 1: phần tướng mà người này hơn, so trên mọi tướng ở mọi đường. Tính từ chiêu và bộ trang bị thường dùng
+// ở đúng đường đó, nên một tướng có thể đỡ đòn ở đường này mà không đỡ đòn ở đường khác. Không có nhãn nào được gán tay.
+import {once, known, kitOf, most, mid, unit, worth, usualOf} from './unit.js';
+import {LOCK, measure} from './measure.js';
+import {strike} from './gear.js';
+
+const SOFT = {hp: 2700, armor: 75, mr: 50, sum: () => 0}, WALL = {hp: 5000, armor: 200, mr: 130, sum: () => 0}, STURDY = 6500, CARRY = 2700, FIGHT = 8;
+const some = (f, ...words) => words.some(w => f.has.has(w)), coolOf = (f, key) => f.cd ? mid(f.cd) : key === 'P' ? 6 : 10, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const HARD = Object.keys(LOCK).filter(w => LOCK[w] >= 1), goes = f => some(f, 'dash', 'blink');
+
+/** Độ bền trong một giao tranh, kể cả lá chắn, hồi máu và giảm sát thương từ chiêu của chính mình. */
+function toughness(kit, u, near) {
+  let hp = u.hp, less = 0, resist = u.armor + u.mr;
+  for (const {key, f} of kit) {
+    if (some(f, 'cond') && key !== 'P' && !some(f, 'shield')) continue;
+    const casts = key === 'R' || key === 'P' ? 0.7 : 1 + Math.floor(FIGHT / Math.max(3, coolOf(f, key))) * 0.6, up = Math.min(1, (most(f, 'for') || 2.5) * (key === 'R' ? 1 : casts) / 10), mine = some(f, 'ally') && !near ? 0.4 : 1;
+    for (const w of ['shield', 'heal', 'hp']) for (const e of f.effects[w] ?? []) hp += Math.min(u.hp * 0.6, worth(u, e.terms, SOFT) * (w === 'hp' ? 0.7 : casts) * (some(f, 'cond') ? 0.4 : 1)) * mine;
+    less += most(f, 'dr') / 100 * up;
+    resist += (most(f, 'armor') + most(f, 'mr') + most(f, 'resist') * 2) * up;
+  }
+  return hp * (1 + resist / 200) / (1 - Math.min(0.5, less));
+}
+/** Phần sát thương còn lại sau giáp và kháng phép của một mục tiêu mỏng, đã tính xuyên. */
+function through(u) {
+  const pct = w => u.sum(w) + u.sum(w, true), left = (v, shred, pen, flat) => 100 / (100 + Math.max(0, v * (1 - pct(shred) / 125) * (1 - Math.min(0.8, pct(pen) / 100)) - u.sum(flat)));
+  return {p: left(SOFT.armor, 'shred', 'pen', 'flatpen'), m: left(SOFT.mr, 'mshred', 'mpen', 'flatmpen'), t: 1};
+}
+/** Sát thương của một lần dùng chiêu lên mục tiêu mỏng, chỉ tính ba giây đầu của chiêu kéo dài. */
+const cast = (u, cut, {f}) => f.damage.reduce((s, d) => {
+  const [when] = d.when, every = Number(when), part = cut[d.type === 'a' ? u.phys ? 'p' : 'm' : d.type];
+  return part ? s + worth(u, d.terms, SOFT) * d.times * part * (when === 'a' ? 2 : every ? 3 / every : when === 's' ? Math.min(3, most(f, 'for') || 2.5) : 1) : s;
+}, 0) * (f.over > 3 ? 3 / f.over : 1);
+const held = f => Math.max(some(f, 'trap', 'lock') && some(f, 'aimed') ? 1.1 : 0, ...Object.keys(LOCK).filter(w => some(f, w)).map(w => (HARD.includes(w) || w === 'pull' && some(f, 'group') ? 1 : w === 'root' ? 0.7 : 0.6) * Math.min(1.5, 0.5 + (most(f, w) || 0.8) / 2)));
+/** Khống chế mở giao tranh của một chiêu. Nội tại làm choáng nhờ chiêu gây sát thương thì đi theo chiêu cuối. */
+const opens = (kit, {key, f}) => { const own = held(f) * (some(f, 'cond') ? goes(f) ? 0.85 : 0.6 : 1), p = kit[0].f; return key === 'R' && f.damage.length && some(p, 'cond') && !p.range ? Math.max(own, held(p) * 0.85) : own; };
+
+/** Các mức thô, chưa so với tướng khác. */
+export const amounts = (core, name, lane) => once(core, `amounts ${name} ${lane}`, () => {
+  const m = measure(core, name, lane), b = usualOf(core, name, lane), kit = kitOf(core, name), own = kit.filter(k => k.key !== 'P');
+  const u = unit(core, name, b ? [...b.runes, b.boots, ...b.items.slice(0, 4)] : []), cut = through(u), hit = strike(core, u, SOFT), hard = strike(core, u, WALL), harm = hit.p + hit.m + hit.t, haste = 1 + u.sum('haste') / 100;
+  const tough = toughness(kit, unit(core, name, b ? b.items : []), m.near), one = own.map(k => ({...k, v: cast(u, cut, k) * Math.min(2, k.f.charges), cool: coolOf(k.f, k.key)}));
+  // Loạt chiêu đầu: mỗi chiêu một lần, chiêu hồi nhanh được dùng lại.
+  const rush = one.reduce((s, k) => s + k.v * (k.key !== 'R' && k.cool <= 4 ? 1.5 : 1) * (some(k.f, 'finish') ? 1.25 : 1) * (some(k.f, 'reset') && k.key !== 'R' ? 1.3 : 1), 0);
+  const lasting = one.filter(k => k.key !== 'R').reduce((s, k) => s + k.f.damage.filter(d => !['a', 'n'].includes(d.when[0]) && !Number(d.when[0])).reduce((x, d) => x + worth(u, d.terms, SOFT) * d.times * (d.when[0] === 's' ? Math.min(k.cool, 5) : 1), 0) / Math.max(1.5, k.cool / haste), 0);
+  const jump = Math.max(own.some(({f}) => most(f, 'ms') >= 40) ? 550 : 0, ...kit.filter(({f}) => goes(f) && !some(f, 'ally') || some(f, 'unstoppable')).map(({f}) => Math.min(1100, f.range ?? 450)));
+  const arrive = Math.max(0, ...own.filter(({key, f}) => (goes(f) || some(f, 'untouchable')) && !(key === 'R' && some(f, 'ally'))).map(({key, f}) => Math.min(1000, f.range ?? 450) * (key === 'R' ? 0.8 : 1) * (some(f, 'aimed', 'unstoppable', 'blink') ? 1.2 : 1)));
+  return {
+    // Sát thương lên tướng đỡ đòn đã đủ giáp, và phần giữ được so với khi đánh mục tiêu mỏng: cao nhờ sát thương chuẩn, theo máu hoặc xuyên giáp.
+    grind: (hard.p + hard.m + hard.t) * (m.near ? 0.85 : 1), pierce: (hard.p + hard.m + hard.t) / harm,
+    tough, harm, magic: hit.m / harm, steady: (hit.hits / FIGHT + lasting * 0.55) * (m.near ? 0.85 : 1),
+    burst: rush * (1 - Math.max(0, hit.hits / harm - 0.35) * 0.7) * (m.near && !m.moves.length ? 0.7 : 1) * (tough > 7500 ? 0.7 : 1),
+    far: m.near ? 0 : one.filter(k => k.key !== 'R' && !goes(k.f) && (k.f.range ?? 0) >= 700).reduce((s, k) => s + k.v * Math.min(1, FIGHT / k.cool), 0) / 700 + Math.max(0, m.range - 600) / 200,
+    reach: arrive * (m.near ? 1 : 0.55) * Math.sqrt(Math.min(1.6, harm / 3000)),
+    open: Math.max(0, ...own.filter(({f}) => !some(f, 'needsAir', 'proc')).map(k => {
+      const {key, f} = k, self = Math.min(1300, f.range ?? 300);
+      return opens(kit, k) * (some(f, 'group') ? 1.4 : 1) * (key === 'R' ? 1.25 : 1) * Math.max(self, Math.min(1200, jump + self * 0.4)) * (some(f, 'unstoppable') ? 1.15 : 1);
+    })) * clamp(tough / STURDY, 0.55, 1.4),
+    guard: own.reduce((s, {key, f}) => {
+      const aid = some(f, 'ally') ? 0.1 + (some(f, 'save') ? 1.5 : 0) + (some(f, 'guard', 'cleanse', 'immune') ? 1 : 0) + (some(f, 'shield', 'mshield') ? 0.8 : 0) + (some(f, 'mend') ? 0.6 : 0) + (some(f, 'untouchable', 'stasis') ? 0.8 : 0) : some(f, 'mend') ? 0.6 : 0;
+      const stop = some(f, ...HARD, 'push') ? (some(f, 'aimed', 'group') ? 0.5 : 0.35) * Math.min(1.3, 14 / coolOf(f, key)) : some(f, 'root', 'pull', 'ground') ? 0.3 : 0;
+      return s + aid * (key === 'R' ? 0.8 : 1) + (some(f, 'wall') ? 0.8 : 0) + stop * (some(f, 'cond') ? 0.4 : 1);
+    }, 0) - (rush > CARRY * 0.75 ? 0.6 : 0),
+    grip: m.locks.reduce((s, l) => s + l.w, 0),
+    // Sát thương của chiêu cuối diện rộng.
+    flood: some(kit[4].f, 'group') ? one[3].v : 0,
+    // Chiêu cuối trúng cả nhóm: khống chế hoặc sát thương lớn.
+    wide: (({f}, k) => (some(f, 'group') ? 1 : 0.3) * (held(f) * 0.8 + (some(kit[0].f, 'cond') ? held(kit[0].f) * 0.3 : 0) + k.v / 1500) + Math.min(1, (f.range ?? 400) / 1300) * 0.2)(kit[4], one[3]),
+  };
+});
+const PARTS = ['tough', 'harm', 'grind', 'pierce', 'steady', 'burst', 'far', 'reach', 'open', 'guard', 'grip', 'flood', 'wide'];
+const seats = core => once(core, 'seats', () => Object.entries(core.builds).filter(([n]) => known(core, n)).flatMap(([n, lanes]) => Object.keys(lanes).map(l => amounts(core, n, l))));
+const scale = (core, part) => once(core, `scale ${part}`, () => seats(core).map(x => x[part]).sort((a, b) => a - b));
+
+/** Mức của một tướng ở một đường. Đường chưa rõ thì lấy đường quen. */
+export const role = (core, name, lane) => !known(core, name) ? null : once(core, `role ${name} ${lane}`, () => {
+  const x = amounts(core, name, lane), m = measure(core, name, lane), out = {name, lane, near: m.near, magic: x.magic, moves: m.moves.filter(k => k.key !== 'R').map(k => k.key), lock: m.locks.find(l => l.key !== 'P' && !l.cond)?.key ?? null, force: x.harm};
+  for (const p of PARTS) { const l = scale(core, p); let a = 0, b = l.length; while (a < b) { const c = a + b >> 1; if (l[c] < x[p]) a = c + 1; else b = c; } out[p] = a / l.length; }
+  return out;
+});

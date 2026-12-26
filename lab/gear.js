@@ -18,8 +18,8 @@ function rhythm({key, f}, haste) {
 }
 
 /** Sát thương `x` gây lên `y` trong một lượt giao tranh sau khi trừ giáp và kháng phép, và lượng máu `x` tự hồi được từ đó. */
-function strike(core, x, y) {
-  const out = {p: 0, m: 0, t: 0, hits: 0, heal: 0}, crit = Math.min(1, x.sum('crit') / 100), pct = w => x.sum(w) + x.sum(w, true), kit = x.kit ??= kitOf(core, x.name).map(k => ({...k, ...rhythm(k, x.sum('haste')), vamp: most(k.f, 'vamp'), leech: most(k.f, 'leech'), as: most(k.f, 'as')}));
+export function strike(core, x, y) {
+  const out = {p: 0, m: 0, t: 0, hits: 0, heal: 0}, crit = Math.min(1, x.sum('crit') / 100), pct = w => x.sum(w) + x.sum(w, true), kit = x.kit ??= kitOf(core, x.name).map(k => ({...k, ...rhythm(k, x.sum('haste')), vamp: most(k.f, 'vamp'), leech: most(k.f, 'leech'), as: k.f.has.has('ally') ? 0 : most(k.f, 'as')}));
   const big = x.fx.some((f, i) => (f.effects.crit ?? []).length > 1 && x.kept('crit', i)) ? 1.3 : 1, echo = 1 + pct('onhit') / 100, less = y.sum('weaken') ? 0.82 : 1;
   const speed = Math.min(3, x.as + x.ratio * kit.reduce((s, k) => s + k.as / 100 * k.share, 0)) * less, swings = speed * T * (x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0);
   const armor = Math.max(0, y.armor * (1 - Math.min(0.5, pct('shred') / 100 * 0.8)) * (1 - Math.min(0.8, pct('pen') / 100)) - x.sum('flatpen')), mr = Math.max(0, y.mr * (1 - Math.min(0.5, (pct('mshred') + pct('mamp')) / 100 * 0.8)) * (1 - Math.min(0.8, pct('mpen') / 100)) - x.sum('flatmpen'));

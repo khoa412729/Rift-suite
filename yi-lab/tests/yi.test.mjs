@@ -5,7 +5,7 @@ import {grade, spread} from '../run.mjs';
 import {loadData} from '../../app/build.mjs';
 
 /** Những câu Strat hiện chưa trả lời được. Làm được câu nào thì xóa câu đó khỏi đây; không được thêm câu mới vào. */
-const OPEN = ['C2'];
+const OPEN = [];
 
 test('bộ đề hợp lệ: mã không trùng, tướng có thật, không tướng nào ở hai bên', () => {
   const {champions} = loadData();

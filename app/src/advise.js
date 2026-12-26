@@ -2,7 +2,7 @@
 // Điểm và lý do lấy từ pick.js và Lab; file này chỉ ghép lại theo từng ô của màn hình.
 import {LANES, cap, join, damageOf, lanesOf} from './base.js';
 import {versus, scorePick, suggestBans, suggestPairs, suggestPicks, suggestTurn, assignLanes} from './pick.js';
-import {combos} from './lab.js';
+import {combos} from './why.js';
 import {ORDER, ROUNDS, UNKNOWN, slotOf, sideOf, mineOf, banNames, backupPool, nextSlot, slotHolding} from './state.js';
 import {speak} from './speak.js';
 
@@ -123,6 +123,11 @@ export function explain(data, x) {
   if (good.length < 2 && meta) good.push(meta);
   if (!good.length) good.push({text: `${data.champions[x.name].role}.`, src: 'kit', score: 0});
   return {good, bad};
+}
+/** Một lựa chọn khác, đặt cạnh tướng đứng đầu (`why` là lời giải thích của tướng đó): chỉ nêu điểm khác, vì điểm chung không giúp quyết định. */
+export function brief(x, why) {
+  const said = new Set(why ? [...why.good, ...why.bad].map(r => r.text) : []), own = x.reasons.filter(r => !said.has(r.text) && !['main', 'meta'].includes(r.kind)), good = own.filter(r => r.score > 0).slice(0, 2), meta = x.reasons.find(r => r.kind === 'meta' && r.score > 0.3 && !said.has(r.text));
+  return {good: good.length || !meta ? good : [meta], risk: own.find(r => r.score < -0.4) ?? null};
 }
 /** Lượt kế tiếp không phải của bạn: gợi ý cho đồng đội hoặc đoán lượt của đội địch, kèm cách đáp trả. */
 function nextTurn(data, s) {

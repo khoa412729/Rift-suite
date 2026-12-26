@@ -3,7 +3,8 @@
 import {LANES, LANE_VN, LANE_NAME as LANE, lanesOf, facing, join, plain, num, date} from './base.js';
 import {patchEffect} from './patch.js';
 import {readTeam, gapsOf, powerOf} from './team.js';
-import {combos, duel} from './lab.js';
+import {duel} from './lab.js';
+import {combos} from './why.js';
 import {scorePick, suggestPicks, suggestBans, assignLanes} from './pick.js';
 import {ORDER, mineOf, banNames, readState} from './state.js';
 import {search} from './search.js';

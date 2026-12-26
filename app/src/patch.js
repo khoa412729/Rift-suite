@@ -157,7 +157,7 @@ export const noUpdates = () => ({v: 1, patches: [], champions: {}, items: {}, go
 function newcomer(data, name, {like, lanes}) {
   const from = data.champions[like], is = t => has(data, like, t);
   const fight = is('engage') || is('front') ? 'Áp sát khi đồng đội ở gần, giữ chân {t} để cả đội dồn sát thương.' : is('peel') ? 'Đứng cạnh {c}, giữ chiêu cho lúc địch áp sát.' : is('dive') ? 'Chờ địch dùng hết khống chế rồi mới áp sát {t}.' : 'Đứng sau tướng đỡ đòn, tấn công mục tiêu gần nhất trước rồi mới tới {t}.';
-  return {...from, alias: [], role: `Tướng mới, tạm tính theo ${like}`, early: 'Chưa có hướng dẫn riêng cho tướng mới. Trao đổi ngắn tới khi quen bộ chiêu.', fight,
+  return {...from, like, alias: [], role: `Tướng mới, tạm tính theo ${like}`, early: 'Chưa có hướng dẫn riêng cho tướng mới. Trao đổi ngắn tới khi quen bộ chiêu.', fight,
     threat: `${name} là tướng mới. Tìm hiểu khống chế và chiêu cơ động trước khi trao đổi.`, lanes};
 }
 

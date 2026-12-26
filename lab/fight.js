@@ -19,7 +19,7 @@ const outputOf = (core, name, lane) => once(core, `output ${name} ${lane}`, () =
   let hit = u.ad, speed = u.as, spells = 0;
   for (const {key, f} of kit) {
     const cd = f.cd ? mid(f.cd) : key === 'P' ? 0 : SPELL, last = most(f, 'for'), up = key === 'P' || !last ? 1 : Math.min(1, last / Math.max(cd, 1)), share = key === 'R' ? 0.7 : up;
-    speed += u.ratio * most(f, 'as') / 100 * share;
+    if (!f.has.has('ally')) speed += u.ratio * most(f, 'as') / 100 * share;
     for (const d of f.damage) {
       const v = worth(u, d.terms, DUMMY) * d.times, every = Number(d.when[0]);
       if (d.when[0] === 'a') hit += v * share; else if (every) hit += v / every * share;

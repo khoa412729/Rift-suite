@@ -27,7 +27,8 @@ test('địch có Yasuo và Jinx, đội chưa có người đỡ đòn: gợi �
   const r = suggestPicks(data, draft({lane: 'jungle', allies: {mid: 'Orianna', dragon: 'Ezreal', support: 'Lux'}, enemies: {mid: 'Yasuo', dragon: 'Jinx'}}));
   assert.equal(r.picks.length, 3);
   assert.ok(data.champions[r.picks[0].name].tags.includes('front'), r.picks[0].name);
-  assert.match(r.picks[0].reasons.map(x => x.text).join(' '), /đỡ đòn/);
+  // Bước chọn hiện ba lý do nặng nhất; khắc chế thẳng Jinx có thể đứng trước chỗ thiếu của đội.
+  assert.match(r.picks[0].all.slice(0, 3).map(x => x.text).join(' '), /Đội chưa có tướng đỡ đòn/);
 });
 
 test('không gợi ý tướng đã bị cấm, đã có người chọn, hoặc không đi đường đó', () => {
@@ -179,6 +180,16 @@ test('cấm: chỉ có một lượt cấm nên tướng đứng đầu phải l
   }
 });
 
+test('chọn: hợp vì loại sát thương và hợp vì tính theo máu trên cùng một địch thì gộp thành một câu', () => {
+  const l = scorePick(data, draft({lane: 'support', enemies: {baron: 'Shen'}}), 'Galio').reasons.filter(r => /hiệu quả lên/.test(r.text));
+  assert.deepEqual(l.map(r => r.text), ['Sát thương phép và theo máu hiệu quả lên Shen.']);
+});
+test('cấm: cặp chưa có trong bảng khắc chế thì Lab nói chiêu nào gây khó cho tướng dự định', () => {
+  const known = new Set(data.counters.map(c => `${c.by}|${c.vs}`)), ban = plan => suggestBans(data, {...draft({lane: 'mid'}), plan}, 8);
+  assert.ok(!known.has('Morgana|Ahri'));
+  assert.match(ban('Ahri').find(b => b.name === 'Morgana').reasons[0].text, /^Gây khó cho Ahri: E .*E của Morgana chặn/);
+  for (const plan of ['Ahri', 'Orianna', 'Zed', 'Yasuo']) for (const b of ban(plan)) if (/^Gây khó/.test(b.reasons[0].text)) assert.ok(b.reasons[0].text.includes(plan) && !known.has(`${b.name}|${plan}`), b.reasons[0].text);
+});
 test('cấm: tướng bị cấm nhiều nhất phải được nhắc tới, kể cả khi tỉ lệ thắng của nó chỉ quanh 50%', () => {
   const most = Object.keys(data.champions).map(n => [n, Math.max(0, ...LANES.map(l => data.meta.lanes[l][n]?.[2] ?? 0))]).sort((a, b) => b[1] - a[1]).slice(0, 3);
   for (const lane of LANES) {

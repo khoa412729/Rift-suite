@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, draft} from './load.mjs';
 import {readPatch, readRates, readPaste, applyUpdates, restoreUpdates, noUpdates, patchEffect} from '../src/patch.js';
-import {scorePick} from '../src/pick.js';
+import {scorePick, chores} from '../src/pick.js';
 
 // Đoạn mẫu tự viết theo đúng bố cục trang của Riot, không chép nguyên văn.
 const EN = `WILD RIFT PATCH NOTES 7.9X
@@ -195,4 +195,10 @@ test('tên chiêu viết hoa có chữ cái trong ngoặc không bị nhầm là
 test('bản chỉ đổi chế độ phụ hoặc mới chép phần đầu: nói rõ là không thấy tướng hay đồ nào, không báo lỗi đọc', () => {
   assert.deepEqual(readPaste(data, 'WILD RIFT PATCH NOTES 9.2B\nNew augments.\nGAME MODE CHANGE\nAAA ARAM\nAatrox\nDamage Taken: 75% → 85%', '2027-05-01'), {kind: 'empty', v: '9.2b'});
   assert.deepEqual(readPaste(data, 'hôm nay trời đẹp', '2027-05-01'), {kind: 'none'});
+});
+
+test('tướng tự thêm chưa có trong Core: phần tính sẵn bỏ qua, các tướng khác vẫn tính', () => {
+  const d = applyUpdates(data, {...noUpdates(), champions: {Zaahen: {like: 'Aatrox', lanes: ['baron']}}});
+  assert.equal(chores(d).length, chores(data).length);
+  for (const job of chores(d)) job();
 });
