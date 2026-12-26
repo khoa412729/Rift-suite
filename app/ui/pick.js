@@ -41,8 +41,8 @@ function Option({x, onTake, mine, why}) {
     <p>${x.taken ? `Lúc tới lượt bạn vẫn còn, sau đó ${x.taken} đã chọn.` : text ?? 'Không có điểm nào nổi bật hơn.'}${risk ? html` <span class="risk">${risk.text}</span>` : ''}</p></li>`;
 }
 function Engine({turn: t}) {
-  const {s, act, extra} = useApp(), mine = slotOf(s), {best, ranks} = t, take = name => act({type: 'PICK', id: mine, name}), {scope} = s.overrides, chosen = s.draft[mine].champion, Extra = extra?.Pick;
-  const seen = Object.keys(t.v.draft.enemies).length, mates = Object.keys(t.v.draft.allies).length;
+  const {s, act, extra} = useApp(), mine = slotOf(s), {best} = t, take = name => act({type: 'PICK', id: mine, name}), {scope} = s.overrides, chosen = s.draft[mine].champion, Extra = extra?.Pick;
+  const others = html`<ol class="options" id="pick-others">${t.others.map(x => html`<${Option} key=${x.name} x=${x} onTake=${take} mine=${mine} why=${t.why} />`)}</ol>`, seen = Object.keys(t.v.draft.enemies).length, mates = Object.keys(t.v.draft.allies).length;
   return html`<${Module} title="Gợi ý chọn" icon="brain" id="pick-engine">
     <${Segmented} label="Tính theo" value=${scope} onChange=${v => act({type: 'OVERRIDE', change: {scope: v}})} options=${[{id: 'turn', name: 'Lượt của bạn'}, {id: 'full', name: 'Cả đội hình'}]} />
     <p class="note" id="scope-note">${scope === 'turn' ? `Trước lượt ${mine}: ${seen} tướng địch, ${mates} đồng đội.${t.v.hidden.length ? ` Chưa tính ${t.v.hidden.length} tướng chọn sau bạn.` : ''}` : `Toàn bộ đội hình đang ghi: ${seen} tướng địch, ${mates} đồng đội.`}</p>
@@ -55,13 +55,13 @@ function Engine({turn: t}) {
       ${(t.warnings.length > 0 || t.avoid) && html`<h3 class="label">Cần lưu ý</h3><${Reasons} list=${[...t.warnings, ...t.avoid ? [{score: -1, src: 'counter', text: `Không nên chọn ${t.avoid.name}. ${t.avoid.text}`}] : []]} />`}
       ${t.synergies.length > 0 && html`<h3 class="label">Phối hợp với đồng đội</h3><${Reasons} list=${t.synergies} />`}
       ${t.alternatives.length > 0 && html`<h3 class="label">Lựa chọn khác của bạn</h3><p class="note">Chỉ nêu điểm khác với ${best.name}.</p><ol class="options" id="pick-alternatives">${t.alternatives.map(x => html`<${Option} key=${x.name} x=${x} onTake=${take} mine=${mine} why=${t.why} />`)}</ol>`}
-      ${ranks.outside.length > 0 && html`<${Fold} label="Ngoài danh sách thường dùng" count=${ranks.outside.length}><ol class="options">${ranks.outside.map(x => html`<${Option} key=${x.name} x=${x} onTake=${take} mine=${mine} why=${t.why} />`)}</ol><//>`}` : html`<${Empty}>Không còn tướng nào chọn được ở vị trí này.<//>`}
+      ${t.others.length > 0 && (s.championPool.length ? html`<${Fold} label="Ngoài danh sách thường dùng" count=${t.others.length}>${others}<//>` : html`<h3 class="label">Lựa chọn khác ở ${LANE_NAME[s.playerRole]}</h3><p class="note">Chỉ nêu điểm khác với ${best.name}.</p>${others}`)}` : html`<${Empty}>Không còn tướng nào chọn được ở vị trí này.<//>`}
   <//>`;
 }
 function Status() {
-  const {s} = useApp(), n = ORDER.filter(id => s.draft[id].champion).length, r = ORDER.filter(id => s.draft[id].role).length, next = nextSlot(s), bans = banNames(s), pool = [...new Set([s.intendedPrimary, ...s.championPool].filter(Boolean))], left = pool.filter(x => !bans.includes(x) && [null, slotOf(s)].includes(slotHolding(s, x))).length;
+  const {s} = useApp(), n = ORDER.filter(id => s.draft[id].champion).length, r = ORDER.filter(id => s.draft[id].role).length, next = nextSlot(s), bans = banNames(s), own = s.championPool.length > 0, pool = [...new Set([s.intendedPrimary, ...s.championPool].filter(Boolean))], left = pool.filter(x => !bans.includes(x) && [null, slotOf(s)].includes(slotHolding(s, x))).length;
   return html`<${Module} title="Tiến độ" icon="list-checks" id="draft-status">
-    <dl class="numbers four"><div><dt>Tướng</dt><dd id="recorded-champions">${n}<small>/10</small></dd></div><div><dt>Vị trí</dt><dd id="recorded-roles">${r}<small>/10</small></dd></div><div><dt>Thường dùng</dt><dd>${left}<small>/${pool.length}</small></dd></div><div><dt>Lượt kế tiếp</dt><dd class=${next && sideOf(s, next)}>${next ?? 'Xong'}</dd></div></dl>
+    <dl class=${cx('numbers', own && 'four')}><div><dt>Tướng</dt><dd id="recorded-champions">${n}<small>/10</small></dd></div><div><dt>Vị trí</dt><dd id="recorded-roles">${r}<small>/10</small></dd></div>${own && html`<div><dt>Thường dùng</dt><dd>${left}<small>/${pool.length}</small></dd></div>`}<div><dt>Lượt kế tiếp</dt><dd class=${next && sideOf(s, next)}>${next ?? 'Xong'}</dd></div></dl>
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow=${n} aria-label="Số tướng đã ghi">${ORDER.map(id => html`<i key=${id} class=${cx(s.draft[id].champion && (id === slotOf(s) ? 'own' : sideOf(s, id)))} />`)}</div>
   <//>`;
 }

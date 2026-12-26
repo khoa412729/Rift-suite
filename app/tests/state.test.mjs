@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES} from './load.mjs';
-import {ORDER, UNKNOWN, DEFAULT_POOL, newState, reduce, history, readState, slotOf, sideOf, mineOf, nextSlot, banNames, canEnter, draftDone, isEmpty, isStale, backupPool, following, outlook, redSide} from '../src/state.js';
+import {ORDER, UNKNOWN, VERSION, newState, reduce, history, readState, slotOf, sideOf, mineOf, nextSlot, banNames, canEnter, draftDone, isEmpty, isStale, backupPool, following, outlook, redSide} from '../src/state.js';
 
 const run = (s, ...l) => l.reduce(reduce, s);
 const setup = (change = {}) => run(newState(), {type: 'SETUP', change: {draftSide: 'first', pickOrder: 3, playerRole: 'support', ...change}}, {type: 'CONFIRM', stage: 'setup'}, {type: 'CONFIRM', stage: 'ban'});
@@ -91,6 +91,21 @@ test('trận mới giữ vị trí và tướng thường dùng, bỏ tướng d
   assert.ok(!backupPool(reduce(s, {type: 'SETUP', change: {intendedPrimary: 'Lulu'}})).includes('Lulu'));
 });
 
+test('app không tự điền tướng thường dùng: lần đầu mở và sau khi đặt lại đều trống', () => {
+  assert.deepEqual(newState().championPool, []);
+  assert.deepEqual(run(newState(), {type: 'POOL_TOGGLE', name: 'Lulu'}, {type: 'RESET'}).championPool, []);
+  assert.deepEqual(readState({v: 2, lane: 'support', allies: [], enemies: []}, data).state.championPool, []);
+});
+
+test('trận lưu bởi bản còn điền sẵn bảy tướng hỗ trợ: bỏ phần app tự điền, giữ phần người chơi đã chọn', () => {
+  const filled = ['Brand', 'Braum', 'Blitzcrank', 'Alistar', 'Hwei', 'Janna', 'Karma'], open = (championPool, v = 3) => readState({...setup(), v, championPool}, data).state;
+  assert.deepEqual(open(filled).championPool, []);
+  assert.deepEqual(open([...filled, 'Lulu', 'Vi']).championPool, ['Lulu', 'Vi']);
+  assert.deepEqual(open(['Brand', 'Hwei', 'Lulu']).championPool, ['Brand', 'Hwei', 'Lulu'], 'người chơi đã sửa danh sách thì không đụng vào');
+  assert.deepEqual(open(filled, VERSION).championPool, filled, 'tự chọn đúng bảy tướng này ở bản mới thì giữ');
+  assert.equal(open(filled).v, VERSION);
+});
+
 test('lưu rồi mở lại vẫn nguyên trận; phần hỏng thì bỏ và nói rõ', () => {
   const s = run(full(setup()), {type: 'BAN', side: 'ally', name: 'Nautilus', mine: true}, {type: 'BAN', side: 'enemy', i: 4, name: UNKNOWN}, {type: 'CONFIRM', stage: 'pick'}, {type: 'OVERRIDE', change: {scope: 'full', meta: 1.6}});
   const {state, issues} = readState(JSON.parse(JSON.stringify(s)), data);
@@ -130,8 +145,7 @@ test('trận để quá ba tiếng thì coi là trận cũ', () => {
   assert.ok(!isStale(null, now) && !isStale({}, now));
 });
 
-test('mọi thao tác đều trả trận mới, không sửa trận cũ; tướng mặc định có thật', () => {
-  for (const n of DEFAULT_POOL) assert.ok(data.champions[n], n);
+test('mọi thao tác đều trả trận mới, không sửa trận cũ', () => {
   const s = full(setup()), was = JSON.stringify(s);
   for (const a of [{type: 'PICK', id: 'B1', name: null}, {type: 'ROLE', id: 'R1', role: 'mid'}, {type: 'BAN', side: 'ally', name: 'Lux'}, {type: 'SETUP', change: {pickOrder: 5}}, {type: 'NEW_MATCH'}]) reduce(s, a);
   assert.equal(JSON.stringify(s), was);

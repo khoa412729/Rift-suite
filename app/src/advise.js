@@ -85,14 +85,14 @@ export function banImpact(data, s) {
   const lane = s.playerRole ?? 'support', bans = banNames(s), pool = s.championPool, left = pool.filter(n => !bans.includes(n)), lost = pool.filter(n => bans.includes(n)), primary = s.intendedPrimary, gone = Boolean(primary && bans.includes(primary));
   const targets = [...new Set([...(primary && !gone ? [primary] : []), ...left])], removed = bans.map(b => ({name: b, eases: targets.filter(t => severity(data, t, lane, b).value >= HURT)})).filter(x => x.eases.length).sort((a, b) => b.eases.length - a.eases.length);
   const remain = rankBans(data, s, 6).filter(x => x.own?.value >= HURT || x.hurt.length).slice(0, 3), unknown = [...s.allyBans, ...s.enemyBans].filter(n => n === UNKNOWN).length, lines = [];
-  if (gone) lines.push(`${primary} đã bị cấm. ${left.length ? `Chuyển sang ${join(left.slice(0, 3))}.` : 'Không còn tướng thường dùng nào, cần chọn thêm.'}`);
+  if (gone) lines.push(`${primary} đã bị cấm. ${left.length ? `Chuyển sang ${join(left.slice(0, 3))}.` : pool.length ? 'Không còn tướng thường dùng nào, cần chọn thêm.' : 'Cần chọn tướng dự định khác.'}`);
   else if (primary) {
     const eased = removed.filter(x => x.eases.includes(primary)).map(x => x.name), worst = remain.find(x => x.own?.value >= HURT);
     if (eased.length) lines.push(`${primary} không còn phải lo ${join(eased.slice(0, 3))}, chọn sớm an toàn hơn.`); else if (bans.length) lines.push(`Các lượt cấm chưa loại tướng nào khắc chế ${primary}.`);
     if (worst) lines.push(`${worst.name} chưa bị cấm, là mối lo lớn nhất cho ${primary}.`);
   } else {
     if (removed[0]) lines.push(`${removed[0].name} gây khó cho ${removed[0].eases.length} tướng thường dùng của bạn, nay đã bị cấm.`);
-    if (!left.length) lines.push('Không còn tướng thường dùng nào, cần chọn thêm.');
+    if (pool.length && !left.length) lines.push('Không còn tướng thường dùng nào, cần chọn thêm.');
   }
   if (lost.length) lines.push(`Không dùng được ${join(lost)} vì đã bị cấm.`);
   if (unknown) lines.push(`${unknown} lượt cấm không rõ tướng: gợi ý có thể nêu tướng đã bị cấm.`);
@@ -143,7 +143,7 @@ function nextTurn(data, s) {
 export function pickTurn(data, s) {
   const v = view(data, s), ranks = rankPicks(data, s, v), me = mineOf(s), {best} = ranks, why = best && explain(data, best), said = new Set(why ? [...why.good, ...why.bad].map(r => r.text) : []), more = (...kinds) => best ? best.reasons.filter(r => kinds.includes(r.kind) && !said.has(r.text) && Math.abs(r.score) >= 0.3).slice(0, 3) : [];
   const {avoid} = suggestPicks(data, v.draft, 3);
-  return {v, ranks, best, why, mine: me ? evaluate(data, v, me) : null, alternatives: ranks.pool.filter(x => x !== best).slice(0, 5), warnings: more('countered', 'open', 'minus'), synergies: more('synergy', 'style'), avoid: avoid && avoid.name !== best?.name ? {name: avoid.name, text: speak(avoid.reasons[0].text)} : null, next: nextTurn(data, s)};
+  return {v, ranks, best, others: ranks.outside.filter(x => x !== best), why, mine: me ? evaluate(data, v, me) : null, alternatives: ranks.pool.filter(x => x !== best).slice(0, 5), warnings: more('countered', 'open', 'minus'), synergies: more('synergy', 'style'), avoid: avoid && avoid.name !== best?.name ? {name: avoid.name, text: speak(avoid.reasons[0].text)} : null, next: nextTurn(data, s)};
 }
 /** Chọn tướng không đi vị trí đã thiết lập thì phần lớn là quên đổi vị trí. */
 export const wrongLane = (data, name, lane) => name && lane && !playsRole(data, name, lane) ? {name, to: lanesOf(data, name)[0]} : null;
