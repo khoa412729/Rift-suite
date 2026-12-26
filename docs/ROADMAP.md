@@ -13,7 +13,7 @@ Một file HTML chạy offline. Trong 30–60 giây trước trận, người ch
 | **Core** (`core/`) | Đầu vào: dữ kiện của tướng, chiêu, trang bị, ngọc, phép, bản đồ, tỉ lệ thắng | Kết luận, chấm điểm, gán nhãn |
 | **Lab** (`lab/`) | Tương tác: cho các dữ kiện tác động lên nhau rồi rút ra kết luận kèm nguyên nhân | Tự thêm dữ kiện, viết câu cho người chơi |
 | **Strat** (`app/`) | Đầu ra: hiện kết luận của Lab đúng lúc, đúng chỗ, bằng câu ngắn | Tự nghĩ ra lời khuyên |
-| **Yi Lab** (`yi-lab/`) | Thước đo: đặt Master Yi, và từ chặng 6 cả Yuumi, vào nhiều trận khác nhau, xem cả suite có thích ứng không | Có mô hình riêng |
+| **Yi Lab** (`yi-lab/`) | Thước đo: đặt Master Yi, từ chặng 6 cả Yuumi, từ chặng 7 thêm 22 cặp tướng và đường đại diện cho mọi lối chơi, vào nhiều trận khác nhau, xem cả suite có thích ứng không | Có mô hình riêng |
 
 Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất mạnh theo trận: sợ khống chế, sống nhờ đòn đánh, đi được nhiều đường, gặp Jax, Rammus hay Teemo thì phải chơi khác hẳn. Yuumi được chọn làm tướng thử thứ hai (chủ dự án quyết định ngày 26/12/2026) vì gần như ngược hẳn: tự mình không gây sát thương, giá trị nằm ở người được bám.
 
@@ -26,7 +26,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 ## Đang ở đâu
 
-**Yi Lab: Yi đạt 42/42 câu từ chặng 4 tới nay; Yuumi đạt 28/28 câu ở chặng 6.** Lúc đầu là 22/41, sau chặng 1 là 37/41, sau chặng 2 là 41/42. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
+**Yi Lab: Yi đạt 42/42 câu từ chặng 4 tới nay; Yuumi đạt 28/28 câu từ chặng 6; bộ đề giao tranh cho mọi lối chơi đạt 79/79 ở chặng 7.** Lúc đầu là 22/41, sau chặng 1 là 37/41, sau chặng 2 là 41/42. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
 
 | Phần | Lúc đầu | Sau chặng 1 | Sau chặng 2 | Sau chặng 4 | Nhận xét |
 |---|---|---|---|---|---|
@@ -37,24 +37,25 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 | Giao tranh | 1/7 | 7/7 | 7/7 | 7/7 | Nêu chiêu phải chờ, mục tiêu và lý do; địch không có khống chế thì khuyên vào ngay |
 | Chọn tướng | 1/2 | 1/2 | 1/2 | 2/2 | Địch không có khống chế cứng thì Yi nằm trong gợi ý |
 
-**Độ thích ứng: giữ một tướng, đổi cả chín người còn lại, 300 trận, mỗi dòng một đường cố định.** Con số là tỉ lệ trận ra đúng phương án hay gặp nhất; càng thấp càng thích ứng. Từ chặng 3, phép đo đọc đúng chữ đang hiện ở bước Sẵn sàng. Số trong bảng đo lại sau chặng 6; cột trang bị ghi kèm số của chặng 5.
+**Độ thích ứng: giữ một tướng, đổi cả chín người còn lại, 300 trận, mỗi dòng một đường cố định.** Con số là tỉ lệ trận ra đúng phương án hay gặp nhất; càng thấp càng thích ứng. Từ chặng 3, phép đo đọc đúng chữ đang hiện ở bước Sẵn sàng. Số trong bảng đo lại sau chặng 7; cột trang bị ghi kèm số của chặng 5, cột giao tranh ghi kèm số của chặng 6.
 
 | Tướng | Trang bị | Ngọc | Phép | Đầu trận | Giao tranh | Hướng thắng |
 |---|---|---|---|---|---|---|
-| Master Yi, rừng | 25% (31%) | 99% | 100% | 31% | 13% | 26% |
-| Master Yi, Baron | 25% (36%) | 99% | 84% | 27% | 13% | 23% |
-| Rammus, rừng | 58% (61%) | 100% | 100% | 13% | 39% | 24% |
-| Darius, Baron | 35% (58%) | 96% | 100% | 15% | **87%** | 19% |
-| Ahri, giữa | 47% (70%) | 100% | 95% | 20% | 43% | 25% |
-| Jinx, Rồng | 43% (76%) | 82% | 96% | 19% | 38% | 23% |
-| Leona, hỗ trợ | 29% (47%) | 85% | 85% | 10% | **76%** | 29% |
-| Yuumi, hỗ trợ | 56% | 100% | 100% | 25% | 39% | 43% |
+| Master Yi, rừng | 25% (31%) | 99% | 100% | 31% | 13% (13%) | 26% |
+| Master Yi, Baron | 25% (36%) | 99% | 84% | 27% | 14% (13%) | 23% |
+| Rammus, rừng | 58% (61%) | 100% | 100% | 13% | 10% (39%) | 16% |
+| Volibear, rừng | 38% | 100% | 100% | 25% | 7% | 14% |
+| Darius, Baron | 35% (58%) | 96% | 100% | 15% | 11% (87%) | 16% |
+| Ahri, giữa | 47% (70%) | 100% | 95% | 20% | 8% (43%) | 25% |
+| Jinx, Rồng | 43% (76%) | 82% | 96% | 19% | 5% (38%) | 23% |
+| Leona, hỗ trợ | 29% (47%) | 85% | 85% | 10% | 9% (76%) | 28% |
+| Yuumi, hỗ trợ | 56% | 100% | 100% | 25% | 39% (39%) | 43% |
 
-Nguyên nhân của cột giao tranh: ngoài Yi và Yuumi, 142 tướng còn lại vẫn dùng câu viết tay, mỗi tướng một câu cho mọi trận. Phần còn lại của bước Sẵn sàng dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay; bước Cấm và Chọn thì không.
+Câu giao tranh của cả 144 tướng nay do Lab tính. Phần đi đường và cách thắng của đội ở bước Sẵn sàng vẫn dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay; bước Cấm và Chọn thì không.
 
 **Core** đã đủ 144 tướng, 116 trang bị, 34 ngọc, 9 phép, theo bản 7.3i. Còn thiếu: 188 chiêu mới có tầm ước lượng, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), mức tăng sức mạnh của từng loại Rồng.
 
-**Lab** đã đưa vào app phần trang bị, ngọc, phép cho cả 144 tướng (`lab/gear.js`, `score.js`, `aid.js`); phần cách đánh của Yi (`lab/fight.js`) và của Yuumi (`lab/aid.js`); phần cấm và chọn (`lab/meet.js`, `role.js`, `team.js`, `pair.js`) dùng cho cả 144 tướng. Từ ngày 26/12/2026 có thêm `lab/clear.js`: tính vòng dọn rừng đầu để biết tướng nào phải lấy Bùa Xanh trước, nên kế hoạch đổi theo bên chọn. Bản thử trước chặng 2 cho thấy nên tính theo cách nào:
+**Lab** đã đưa vào app phần trang bị, ngọc, phép cho cả 144 tướng (`lab/gear.js`, `score.js`, `aid.js`); phần giao tranh của mọi tướng (`lab/clash.js`), riêng Yi dùng `lab/fight.js` và Yuumi dùng `lab/aid.js`; phần cấm và chọn (`lab/meet.js`, `role.js`, `team.js`, `pair.js`) dùng cho cả 144 tướng. Từ ngày 26/12/2026 có thêm `lab/clear.js`: tính vòng dọn rừng đầu để biết tướng nào phải lấy Bùa Xanh trước, nên kế hoạch đổi theo bên chọn. Bản thử trước chặng 2 cho thấy nên tính theo cách nào:
 
 - Hỏi "ai thắng khi đấu tay đôi" thì chỉ đúng khoảng 54–58% trên 500 cặp khắc chế đã biết. Chưa đủ tin.
 - Hỏi "trong trận này món nào đáng giá hơn bình thường" thì tốt hơn nhiều. Trên 25 phép so sánh, thử ở bốn mức giả định: loại sát thương đúng 10/10 ở cả bốn mức; khống chế 5–6/6; địch đỡ đòn 2–4/4; hồi máu chỉ 2/5. Đáp án của 25 phép này là kiến thức phổ thông, nhưng được viết sau khi đã xem một phần kết quả, nên chỉ coi là dấu hiệu tốt, chưa phải bằng chứng.
@@ -136,7 +137,7 @@ Trọng số của Lab được khớp lại sau khi sửa Core, không kém ch�
 - Gợi ý cấm không để ý bản cập nhật, dù một tướng vừa được tăng mạnh. Nay tướng đó được cộng thêm và lý do hiện ngay ở bước Cấm.
 - Mức độ khó của kèo vẫn giữ kết quả cũ sau khi áp dụng bản mới.
 
-**Chỗ còn yếu:** tỉ lệ thắng không tự đổi theo patch notes, nên mức cộng trừ cho tướng vừa bị chỉnh là ước lượng, và hết tác dụng khi dán bảng tỉ lệ thắng mới hơn. Nên dán các bản theo thứ tự ra; dán thiếu một bản ở giữa thì những số chỉ có ở bản đó không khớp và bị bỏ qua. Câu giao tranh viết sẵn của các tướng ngoài Yi và Yuumi không đọc số nên không đổi theo bản cập nhật.
+**Chỗ còn yếu:** tỉ lệ thắng không tự đổi theo patch notes, nên mức cộng trừ cho tướng vừa bị chỉnh là ước lượng, và hết tác dụng khi dán bảng tỉ lệ thắng mới hơn. Nên dán các bản theo thứ tự ra; dán thiếu một bản ở giữa thì những số chỉ có ở bản đó không khớp và bị bỏ qua.
 
 ### 6. Trang bị cho mọi tướng, và Yuumi (xong ngày 26/12/2026)
 Lab chọn trang bị, giày, ngọc và phép cho cả 144 tướng thay cho các luật đổi món viết sẵn theo từng kiểu. Yuumi là tướng thử thứ hai: ngoài trang bị, Lab còn trả lời bám ai, giữ chiêu cho lúc nào, khi nào được rời ra.
@@ -158,8 +159,31 @@ Lab chọn trang bị, giày, ngọc và phép cho cả 144 tướng thay cho c�
 
 **Chỗ còn yếu:** 1.361 câu do Claude viết từ kiến thức phổ thông, trước khi viết phép tính, nhưng các con số giả định được chỉnh trong lúc xem điểm của chính bộ đề này. Điểm vì thế cho thấy Lab hơn luật cũ, chưa cho thấy Lab đúng tới đâu trong trận thật. 43 câu còn sai nằm nhiều nhất ở pháp sư sát thương dồn (123/136), đấu sĩ phép (90/96) và xạ thủ chí mạng có xuyên giáp (45/49).
 
+### 7. Cách giao tranh của mọi tướng (xong ngày 26/12/2026)
+Lab trả lời cho từng trận: việc của mình là gì, đánh ai và vì sao, chờ chiêu nào của ai, giữ chiêu nào của mình cho lúc nào, ở lại với đồng đội nào. Thay câu giao tranh viết tay của 142 tướng. Volibear là tướng mẫu của nhóm lao vào (chủ dự án chọn).
+**Xong khi:** đạt bộ đề viết trước; không tướng mẫu nào lặp một câu ở quá 35% số trận; Yi 42/42 và Yuumi 28/28 không tụt.
+**Kết quả:** bộ đề 79/79, câu viết tay cũ đúng 24/79. Tướng mẫu lặp nhiều nhất là Lulu, 32% trên 300 trận; Volibear 7%. Trước đó Garen lặp 100%, Darius 82%, Leona 78%. Yi 42/42, Yuumi 28/28.
+
+**Cách tính:**
+- Lối chơi suy ra từ chiêu và trang bị: đánh gần, hỗ trợ đỡ đòn, hỗ trợ bảo vệ, sát thương đều từ xa, dồn chiêu từ xa. Từ đó ra việc trong trận: mở giao tranh, vào sau, ở lại, bảo vệ, đứng xa.
+- Mở giao tranh chỉ dành cho người tự tới được đội hình địch, hoặc khống chế từ rất xa, và không phải nguồn sát thương chính. Cảnh báo "Thiếu tướng mở giao tranh" và bảng phân công hỏi cùng một chỗ này.
+- Nhiều tướng địch tới được tuyến sau thì người khống chế được ở lại giữ xạ thủ thay vì lao vào.
+- Người đứng xa được nhắc chiêu bắt được mình trước, rồi mới tới mục tiêu. Mục tiêu có tường chặn đạn bị xếp sau.
+- Tám tướng có cơ chế mà bộ chiêu không nói hết (Darius, Fiora, Gnar, Samira, Viego, Urgot, Heimerdinger, Annie) có thêm một câu riêng; Jarvan IV được dặn ghép chiêu 3 với chiêu 1.
+
+**Lộ ra và đã sửa:**
+- Sơ đồ, phân công và nhiệm vụ nói khác nhau: được dặn ở lại nhưng vẫn vẽ ở tuyến trước hoặc vẫn bị giao mở giao tranh.
+- Một chiêu bị giao hai việc: giữ cho người này ở câu trên, dành cho người khác ở câu phối hợp, bảng mục tiêu hoặc khu dành chiêu. Khoảng một phần ba số trận bị như vậy.
+- Câu "địch không có mục tiêu mỏng" chỉ nhìn người được chọn, nên sai khi người đó không mỏng mà đội địch vẫn có người mỏng. Nay xét cả đội, kể cả với Master Yi.
+- Yasuo bị dặn hất tung bằng chiêu cuối. Nay chiêu này chờ đồng đội hoặc chiêu 1 của Yasuo hất tung địch trước.
+- Khu "Tình huống trong trận" hỏi điều đội hình địch đã có sẵn. Nay chỉ hỏi điều làm đổi trang bị.
+- Tướng không tự tiếp cận được, như Yuumi, bị bảo vòng từ cánh. Nay việc đó ghi tên đồng đội làm được.
+- Bản AI viết văn nói, nhắc phép bổ trợ không mang theo, lặp ý giữa các phần. Nay lời dặn cho Claude chặt hơn, và chữ được sửa bằng luật trước khi hiện.
+- Nhãn gán tay sót vài tướng mở giao tranh được: Braum, Poppy, Volibear, Shen.
+
+**Chỗ còn yếu:** 79 câu do Claude viết từ dữ kiện chiêu trước khi viết mã, nhưng mã được chỉnh trong lúc xem điểm, và ba câu được sửa hoặc bỏ vì chính câu đó viết sai. Điểm vì thế cho thấy Lab trả lời theo trận, chưa cho thấy Lab đúng tới đâu trong trận thật. Hỗ trợ bảo vệ vẫn là nhóm lặp nhiều nhất vì ít chiêu để chọn. Tầm của 188 chiêu là ước lượng, nên câu "đứng ngoài tầm" có thể lệch.
+
 ### Đề xuất tiếp theo, chưa duyệt
-7. Lab tính cách giao tranh cho mọi tướng theo năm lối chơi, thay câu viết tay.
 8. Lab tính nhịp đi đường, thay bảng chấm tay `rhythm.json`.
 9. Bỏ dần các nhãn gán tay còn lại ở bước Sẵn sàng.
 

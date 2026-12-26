@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, draft, randomDraft, LANES} from './load.mjs';
 import {ORDER, mineOf, newState, reduce, slotOf} from '../src/state.js';
-import {about, factsText, analysisPrompt, picksPrompt, askTurns, readPrompt, parse, goodOf, nameOf, itemsOf, readBuild, readPicks, applyReading, matchKey, questions, failure, tidy} from '../src/ask.js';
+import {about, factsText, analysisPrompt, picksPrompt, askTurns, readPrompt, parse, goodOf, nameOf, itemsOf, readBuild, readPicks, applyReading, matchKey, questions, failure, tidy, proof} from '../src/ask.js';
 
 const rammus = draft({lane: 'jungle', me: 'Rammus', allies: {baron: 'Garen', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Mordekaiser', jungle: "Kha'Zix", mid: 'Ahri', dragon: 'Ziggs', support: 'Thresh'}, bans: ['Zed']});
 const vn = n => data.items[n].vn;
@@ -177,4 +177,28 @@ test('AI biết rừng địch dễ tới đường nào trước, theo đúng b
   const [first, second] = ['dragon', 'baron'].map(red => factsText(data, d, {red}));
   assert.match(first, /Lillia cần Bùa Xanh.*phía Rồng: đường của bạn dễ bị gank đầu tiên/);
   assert.match(second, /Lillia cần Bùa Xanh.*phía Baron/);
+});
+
+const yuumi = draft({lane: 'support', me: 'Yuumi', allies: {baron: 'Malphite', jungle: 'Amumu', mid: 'Yasuo', dragon: 'Ezreal'}, enemies: {baron: 'Nautilus', jungle: 'Jarvan IV', mid: 'Galio', dragon: 'Miss Fortune', support: 'Braum'}});
+test('chữ của AI: văn nói thành văn viết, bỏ vế nhắc phép bổ trợ mà người chơi không mang', () => {
+  const fix = proof(data, ['Heal', 'Exhaust']);
+  assert.equal(fix('Đừng đứng dồn một chỗ, đừng rời Ezreal.'), 'Không đứng dồn một chỗ, không rời Ezreal.');
+  assert.equal(fix('Cấu rỉa ngoài tầm chiêu 1 của cô ấy.', 'Miss Fortune'), 'Cấu rỉa ngoài tầm chiêu 1 của Miss Fortune.');
+  assert.equal(fix('Jarvan IV hay gank từ cấp 3. Khi Malphite tung chiêu cuối, dùng chiêu 3 tăng tốc đánh cho Ezreal.'), 'Jarvan IV thường gank từ cấp 3. Khi Malphite dùng chiêu cuối, dùng chiêu 3 tăng tốc độ đánh cho Ezreal.');
+  assert.equal(fix('Tránh đường thẳng tới cờ, giữ Tốc Biến khỏi chiêu cuối giam. Cắm mắt bụi sông.'), 'Tránh đường thẳng tới cờ. Cắm mắt bụi sông.');
+  assert.equal(fix('Giữ [[Tốc Biến]] để né. Đứng sau Malphite.'), 'Đứng sau Malphite.');
+  assert.equal(fix('Dùng Kiệt Sức lên Jarvan IV.'), 'Dùng Kiệt Sức lên Jarvan IV.');
+  assert.equal(fix('Khi địch dùng Tốc Biến, lùi lại.'), 'Khi địch dùng Tốc Biến, lùi lại.', 'phép của địch thì vẫn nhắc được');
+  assert.equal(proof(data, ['Flash', 'Heal'])('Giữ Tốc Biến để né.'), 'Giữ Tốc Biến để né.');
+  assert.deepEqual(parse('## doi-thu\nMiss Fortune | Tránh chiêu 1 của cô ấy.', {fix})['doi-thu'], [['Miss Fortune', 'Tránh chiêu 1 của Miss Fortune.']]);
+});
+
+test('Claude được báo trước: tướng bám vào đồng đội, phép đang mang, hỗ trợ không ăn lính, mỗi ý nói một lần', () => {
+  const t = analysisPrompt(data, yuumi);
+  assert.match(t, /Yuumi bám vào đồng đội/);
+  assert.doesNotMatch(factsText(data, rammus), /bám vào đồng đội/);
+  assert.match(t, /Chỉ nhắc phép bổ trợ/);
+  assert.match(t, /Tướng hỗ trợ không ăn lính/);
+  assert.match(t, /Mỗi ý chỉ viết một lần/);
+  assert.doesNotMatch(factsText(data, yuumi), /: tiếp cận Miss Fortune từ cánh/);
 });

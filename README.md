@@ -20,7 +20,7 @@ Menu ở góc trên có phần cập nhật dữ liệu (dán patch notes của 
 | [Core](core/README.md) | Đầu vào: dữ kiện của tướng, chiêu, trang bị, ngọc, phép |
 | Lab (`lab/`, `app/src/lab.js`) | Tương tác: cho các dữ kiện tác động lên nhau để rút ra kết luận |
 | Strat (`app/`) | Đầu ra: file HTML người chơi mở trước trận |
-| Yi Lab (`yi-lab/`) | Đặt Master Yi và Yuumi vào nhiều trận khác nhau để đo xem cả suite có thích ứng không: `node yi-lab/run.mjs` |
+| Yi Lab (`yi-lab/`) | Đặt Master Yi, Yuumi và 22 cặp tướng mẫu của mọi lối chơi vào nhiều trận khác nhau để đo xem cả suite có thích ứng không: `node yi-lab/run.mjs` |
 
 Việc đang làm và thứ tự các chặng: [road map](docs/ROADMAP.md).
 

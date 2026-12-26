@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
 import {makePlan, planText} from '../src/play.js';
 import {lanesOf} from '../src/base.js';
+import {formation, targets} from '../src/field.js';
+import {fightLines} from '../src/fight.js';
+import {coreOf} from '../src/tell.js';
+import {isThin} from '../../lab/fight.js';
 
 const five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
 const plan = (lane, me, allies, enemies, opt) => makePlan(data, draft({lane, me, allies: five(allies), enemies: five(enemies)}), opt);
@@ -67,7 +71,7 @@ test('1.500 đội hình: câu nào cũng ngắn, trọn câu, không lặp lạ
     const flow = p.phases.flatMap(x => x.lines);
     assert.equal(new Set(flow).size, flow.length, `${at} lặp: ${flow.join(' | ')}`);
     const t = planText(data, d, p);
-    assert.ok(t.includes(d.me) && t.length < 1500, at);
+    assert.ok(t.includes(d.me) && t.length < 1650, `${at} ${t.length}`);
   }
 });
 
@@ -109,8 +113,82 @@ test('đội thiếu tướng mở giao tranh thì không câu nào bảo mở g
 
 test('tướng đỡ đòn không có chiêu mở giao tranh: nhường việc đó cho đồng đội, còn mình đứng trước đỡ đòn', () => {
   const p = plan('baron', 'Garen', [null, 'Vi', 'Orianna', 'Jhin', 'Leona'], ['Shen', 'Lee Sin', 'Ahri', 'Jinx', 'Soraka']);
-  assert.equal(p.kind, 'hold');
+  assert.ok(['hold', 'brawl'].includes(p.kind), p.kind);
   assert.notEqual(p.roles.engage, 'Garen');
-  assert.match(p.job, /đỡ đòn/);
+  assert.match(p.job, /đỡ đòn|cùng đội|cùng đồng đội/);
   assert.equal(plan('baron', 'Malphite', [null, 'Vi', 'Orianna', 'Jhin', 'Lulu'], ['Shen', 'Lee Sin', 'Ahri', 'Jinx', 'Soraka']).kind, 'open');
+});
+
+test('câu giao tranh, sơ đồ và phân công nói cùng một điều: được dặn ở lại thì không bị vẽ lên trước, không bị giao mở giao tranh', () => {
+  const dive = ['Camille', "Kha'Zix", 'Zed', 'Samira', 'Pyke'];
+  for (const [lane, us] of [['jungle', ['Ornn', 'Volibear', 'Orianna', 'Jinx', 'Lulu']], ['support', ['Ornn', 'Vi', 'Orianna', 'Jinx', 'Leona']]]) {
+    const {[LANES.indexOf(lane)]: me} = us, d = draft({lane, me, allies: Object.fromEntries(LANES.map((l, i) => [l, us[i]]).filter(([l]) => l !== lane)), enemies: Object.fromEntries(LANES.map((l, i) => [l, dive[i]]))}), p = makePlan(data, d), f = formation(data, d, p);
+    assert.equal(p.task.title, 'Bảo vệ Jinx', me);
+    assert.equal(f.ring, 'Jinx', me);
+    assert.match(f.links.find(x => x.kind === 'mine').text, /^Bạn chặn /, me);
+    assert.notEqual(p.roles.engage, me);
+  }
+  for (let i = 0; i < 400; i++) {
+    const d = randomDraft(i + 500, {full: true}), p = makePlan(data, d), l = p.phases.find(x => x.id === 'fight').lines.join(' '), [, who] = l.match(/Để ([^.,]+?) mở giao tranh bằng/) ?? [];
+    if (who) assert.equal(p.roles.engage, who, `#${i} ${d.me}: ${l}`);
+    if (/^Đứng cạnh /.test(p.bare)) assert.notEqual(p.roles.engage, d.me, `#${i} ${d.me}: ${l}`);
+  }
+});
+
+test('câu giao tranh không tự mâu thuẫn, không nhắc lại một chiêu cứu mạng, và đúng cách dùng chiêu', () => {
+  for (let i = 0; i < 700; i++) {
+    const d = randomDraft(i + 2000, {full: true}), p = makePlan(data, d), l = p.phases.find(x => x.id === 'fight').lines, all = l.join(' '), at = `#${i} ${d.me}: ${all}`, away = p.task.title.match(/^Giữ khoảng cách với (.*)$/)?.[1];
+    if (away) assert.ok(!all.includes(`chuyển sang ${away} khi`), at);
+    assert.doesNotMatch(all, /Đứng gần (Shen|Soraka): R/, at);
+    const [, key, who] = all.match(/([QWER]) của (Shen|Soraka|Zilean|Kayle|Taric|Lulu) (?:giữ mạng cho bạn|cứu được từ xa)/) ?? [];
+    if (who) assert.ok(!l.some(t => t.startsWith(`${who} `) && new RegExp(`(?<![\\p{L}])${key}(?![\\p{L}])`, 'u').test(t)), at);
+    if (d.me === 'Jarvan IV' && /hất tung/.test(l[0])) assert.match(l[0], /E (rồi|và) Q/, at);
+  }
+});
+
+test('một chiêu đã dặn giữ cho việc này thì câu phối hợp không giao thêm việc khác', () => {
+  let held = 0;
+  for (let i = 0; i < 700; i++) {
+    const d = randomDraft(i + 4000, {full: true}), l = makePlan(data, d).phases.find(x => x.id === 'fight').lines, pair = l.find(t => t.startsWith(`${d.me} `)), keys = [...l.filter(t => t !== pair).join(' ').matchAll(/(?<!\p{L})giữ (?:([QWER]) và )?([QWER]) để/giu)].flatMap(x => [x[1], x[2]]).filter(Boolean);
+    if (keys.length) held++;
+    if (pair) for (const k of keys) assert.doesNotMatch(pair, new RegExp(`(?<![\\p{L}'])${k}(?![\\p{L}'])`, 'u'), `#${i} ${d.me}: ${l.join(' ')}`);
+  }
+  assert.ok(held > 200, `${held}`);
+});
+
+test('bảng mục tiêu và khu dành chiêu dùng đúng chiêu mà câu giao tranh đã giao', () => {
+  const bad = [], keysIn = t => [...t.matchAll(/(?<![\p{L}'])[QWER](?![\p{L}'])/gu)].map(x => x[0]);
+  let held = 0;
+  const check = (d, i) => {
+    const p = makePlan(data, d), foes = Object.values(d.enemies), rows = targets(data, d, p);
+    const given = {};
+    for (const line of p.phases.find(x => x.id === 'fight').lines) {
+      // "Giữ W để biến hình Zed khi áp sát", "Dành R cho lúc Kha'Zix dồn sát thương": chiêu này đã có người nhận.
+      const [, key, rest] = line.match(/(?:giữ|dành) ([QWER]) (.+)/i) ?? [], who = key && foes.filter(n => rest.includes(n));
+      if (!who?.length || line.startsWith(`${d.me} `)) continue;
+      held++;
+      if (/áp sát|dồn sát thương/.test(rest)) for (const n of who) (given[n] ??= []).push(key);
+      for (const t of p.threats) if (!who.includes(t.name) && new RegExp(`^Giữ ${key} `).test(t.tip ?? '')) bad.push(`#${i} ${d.me}: ${line} | ${t.tip}`);
+    }
+    // Một người có thể nhận hai chiêu (khống chế và cứu mạng): bảng ghi một trong hai là đủ.
+    for (const [n, keys] of Object.entries(given)) { const {act} = rows.find(r => r.name === n); if (/^Giữ [QWER]/.test(act) && !keysIn(act).some(k => keys.includes(k))) bad.push(`#${i} ${d.me}: dành ${keys.join(', ')} cho ${n} | ${act}`); }
+  };
+  check(draft({lane: 'support', me: 'Lulu', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx'}, enemies: {baron: 'Camille', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Samira', support: 'Pyke'}}), 'Lulu');
+  for (let i = 0; i < 600; i++) check(randomDraft(i + 9000, {full: true}), i);
+  assert.ok(held > 200, `${held}`);
+  assert.deepEqual(bad.slice(0, 6), [], `${bad.length} trên ${held} câu`);
+});
+
+test('câu "địch không có mục tiêu mỏng" đúng với cả đội địch, và chiêu cuối của Yasuo chờ có người hất tung', () => {
+  const core = coreOf(data), wrong = [];
+  for (let i = 0; i < 1500; i++) {
+    const d = randomDraft(i, {full: true}), x = fightLines(data, d), thin = Object.entries(d.enemies).filter(([l, n]) => isThin(core, n, l)).map(([, n]) => n);
+    if (thin.length && [...x?.lines ?? [], x?.task?.why ?? ''].some(t => /không có mục tiêu mỏng/i.test(t))) wrong.push(`#${i} ${d.me}: ${thin}`);
+  }
+  assert.deepEqual(wrong.slice(0, 5), [], `${wrong.length} trận`);
+  const yasuo = baron => { const d = draft({lane: 'mid', me: 'Yasuo', allies: {baron, jungle: 'Master Yi', dragon: 'Jinx', support: 'Sona'}, enemies: five(['Renekton', 'Lee Sin', 'Lux', 'Ashe', 'Soraka'])}); return makePlan(data, d).phases.find(p => p.id === 'fight').lines; };
+  assert.ok(yasuo('Garen').includes('Dùng R ngay khi Q hất tung được địch.'), yasuo('Garen').join(' '));
+  assert.ok(yasuo('Malphite').includes('Dùng R ngay khi R của Malphite hất tung địch.'), yasuo('Malphite').join(' '));
+  assert.doesNotMatch(yasuo('Garen').join(' '), /hất tung bằng R/);
+  assert.equal(yasuo('Malphite').filter(t => /hất tung địch|tạo điều kiện/.test(t)).length, 1, 'không nói hai lần cùng một cách phối hợp');
 });

@@ -1,7 +1,7 @@
 // Bước sẵn sàng: mọi khối dựng được từ mười tướng bất kỳ, chỉ nói về tướng có trong trận, chữ theo bản tiếng Việt.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, randomMatch, wordCount} from './load.mjs';
+import {data, draft, randomMatch, stateOf, wordCount} from './load.mjs';
 import {newState, reduce, ORDER} from '../src/state.js';
 import * as M from '../src/match.js';
 import {speak} from '../src/speak.js';
@@ -17,6 +17,9 @@ function lines(m) {
   return out;
 }
 const build = (lane, order, l) => [{type: 'SETUP', change: {draftSide: 'first', pickOrder: order, playerRole: lane}}, {type: 'CONFIRM', stage: 'setup'}, {type: 'CONFIRM', stage: 'ban'}, ...l.map(([name, role], i) => ({type: 'PICK', id: ORDER[i], name, role}))].reduce(reduce, newState());
+
+/** Trận người dùng gửi: Yuumi đi cùng Ezreal, địch có bốn tướng đỡ đòn. */
+const YUUMI = draft({lane: 'support', me: 'Yuumi', allies: {baron: 'Malphite', jungle: 'Amumu', mid: 'Yasuo', dragon: 'Ezreal'}, enemies: {baron: 'Nautilus', jungle: 'Jarvan IV', mid: 'Galio', dragon: 'Miss Fortune', support: 'Braum'}});
 
 test('600 trận đủ mười tướng: chỉ nhắc tướng có trong trận, câu gọn, không còn chữ Q, W, E, R và tên trang bị tiếng Anh', () => {
   for (let i = 0; i < 600; i++) {
@@ -136,4 +139,29 @@ test('người đi rừng thấy ngay nên bắt đầu từ bùa nào: chọn t
   const at = draftSide => M.runMatch(data, {...build('jungle', 3, team), draftSide}).plan.path;
   const first = at('first'), second = at('second'), color = p => (p.from === 'dragon') === (p === first) ? 'Đỏ' : 'Xanh';
   for (const p of [first, second]) { assert.equal(p.start, color(p)); assert.match(p.text, new RegExp(`Bắt đầu từ Bùa ${p.start} phía (Rồng|Baron)`)); }
+});
+
+test('khu tình huống: điều đội hình địch đã có sẵn, hoặc không làm đổi trang bị, thì không đem ra hỏi', () => {
+  const m = M.runMatch(data, stateOf(YUUMI)), ask = M.lensChoices(data, m), all = m => { const {more, damage} = M.lensChoices(data, m); return [...more.map(x => x.id), ...damage.map(x => x.id)]; };
+  assert.ok(!ask.more.some(x => x.id === 'armor'), 'địch đã có Nautilus, Jarvan IV, Galio và Braum');
+  const seen = {armor: 0, heal: 0, ad: 0, ap: 0};
+  for (let i = 0; i < 150; i++) {
+    const m = M.runMatch(data, randomMatch(i + 60)), dmg = m.comps.them.damage;
+    for (const id of all(m).filter(k => k && k !== 'alt')) {
+      seen[id]++;
+      const x = M.sandbox(data, m, {...M.LENS, ...id === 'ad' || id === 'ap' ? {pressure: id} : {[id]: true}});
+      assert.ok(x.diff.into.length, `#${i} ${m.me}: bật "${id}" mà không đổi trang bị`);
+      if (id === 'ad' || id === 'ap') assert.ok(dmg[id] < 70, `#${i} ${m.me}: địch vốn đã dồn ${id} ${dmg[id]}%`);
+    }
+  }
+  for (const [k, n] of Object.entries(seen)) assert.ok(n > 5, `${k} chỉ hiện ${n} lần`);
+});
+
+test('người không tự tiếp cận được thì không bị bảo tiếp cận từ cánh: việc đó giao cho đồng đội làm được', () => {
+  const text = M.runMatch(data, stateOf(YUUMI)).phases.flatMap(p => p.lines).join(' ');
+  assert.doesNotMatch(text, /(^|[:.] |, )tiếp cận [^.]*từ cánh/i, text);
+  for (let i = 0; i < 150; i++) {
+    const m = M.runMatch(data, randomMatch(i + 60)), l = m.phases.flatMap(p => p.lines).filter(t => /từ cánh/.test(t));
+    if (['dragon', 'support'].includes(m.draft.lane) && data.champions[m.me].tags.includes('ranged')) for (const t of l) assert.match(t, new RegExp(`để (${Object.values(m.draft.allies).join('|')}) `), `#${i} ${m.me}: ${t}`);
+  }
 });

@@ -67,7 +67,7 @@ const WITH = {
   air: ({by, how}, a, b) => `${a} ${how === 'knockup' ? 'hất tung' : 'đẩy văng địch'} bằng ${by}, ${b} nối R.`, ball: (x, a, b) => `${b} đặt quả cầu lên ${a}, dùng R khi ${a} áp sát.`,
   follow: ({by, how}, a, b) => how === 'cage' ? `${a} giam địch bằng R, ${b} nối R.` : `${a} khống chế cả nhóm bằng ${by}, ${b} nối R.`, escort: ({how}, a, b) => how === 'save' ? `${b} dùng R bảo vệ ${a} khi áp sát.` : `${a} áp sát trước, ${b} dùng R bay theo.`,
   chain: ({by, to, how}, a, b) => how === 'trap' ? `${a} giữ chân bằng ${by}, ${b} đặt bẫy ${to} nối tiếp.` : `${a} khống chế bằng ${by}, ${b} dùng ${to} trói nối tiếp.`,
-  speed: ({by}, a, b) => `${a} dùng ${by} tăng tốc đánh cho ${b}.`, reach: ({by}, a, b) => `${a} dùng ${by} tăng tầm bắn cho ${b}.`, proc: (x, a, b) => `${b} đánh nhanh, kích hoạt choáng từ nội tại của ${a}.`,
+  speed: ({by}, a, b) => `${a} dùng ${by} tăng tốc độ đánh cho ${b}.`, reach: ({by}, a, b) => `${a} dùng ${by} tăng tầm bắn cho ${b}.`, proc: (x, a, b) => `${b} đánh nhanh, kích hoạt choáng từ nội tại của ${a}.`,
   cover: ({by, how}, a, b) => how === 'guard' ? `${a} dùng ${by} để ${b} áp sát mà không bị khống chế.` : `${a} dùng ${by} giải khống chế để ${b} áp sát.`, save: ({by}, a, b) => `${a} giữ ${by} để cứu ${b} giữa giao tranh.`,
   ferry: ({by}, a, b) => `${a} dùng ${by} đưa ${b} vào giữa đội hình địch.`, fetch: ({by}, a, b) => `${a} dùng ${by} đưa ${b} về vị trí an toàn.`,
   peel: ({by, how}, a, b) => how === 'wall' ? `${a} dùng ${by} chắn đạn cho ${b}.` : how ? `${a} bảo vệ ${b} bằng ${by}.` : `${a} ngăn địch áp sát ${b}.`, hold: ({by, how}, a, b) => `${a} giữ chân địch bằng ${by} để ${b} ${how === 'reach' ? 'áp sát' : 'dồn sát thương'}.`,

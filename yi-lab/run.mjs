@@ -1,4 +1,4 @@
-// Chạy bộ đề của Yi và của Yuumi trên Strat hiện tại: node yi-lab/run.mjs (thêm "de" để chỉ chấm đề)
+// Chạy bộ đề của Yi, của Yuumi và bộ đề giao tranh cho mọi lối chơi trên Strat hiện tại: node yi-lab/run.mjs (thêm "de" để chỉ chấm đề)
 // Phần sau đo độ thích ứng: giữ nguyên một tướng, đổi cả chín người còn lại, xem lời khuyên lặp lại bao nhiêu.
 import {fileURLToPath} from 'node:url';
 import {loadData} from '../app/build.mjs';
@@ -7,6 +7,7 @@ import {suggestPicks} from '../app/src/pick.js';
 import {seen as shown} from '../app/tests/load.mjs';
 import {CASES, ME} from './cases.mjs';
 import {YUUMI, YUUMI_CASES} from './yuumi.mjs';
+import {CLASH_CASES} from './clash.mjs';
 
 const data = loadData(), LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
 /** Bộ đề viết tên chiêu bằng phím như trong Core, còn màn hình ghi "chiêu 1", "chiêu cuối". */
@@ -35,7 +36,7 @@ export function spread(me, lane, count = 300) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  for (const [me, cases] of [[ME, CASES], [YUUMI, YUUMI_CASES]]) {
+  for (const [me, cases] of [[ME, CASES], [YUUMI, YUUMI_CASES], ['giao tranh, mọi lối chơi', CLASH_CASES]]) {
     const all = grade(cases), of = l => `${l.filter(c => c.ok).length}/${l.length}`;
     console.log(`\n${me.toUpperCase()}: ${of(all)}`);
     for (const g of new Set(all.map(c => c.group))) {
@@ -46,5 +47,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   if (process.argv.includes('de')) process.exit();
   console.log(`\nĐổi cả chín tướng còn lại, 300 trận mỗi dòng: số phương án, và tỉ lệ trận dùng phương án hay gặp nhất`);
-  for (const [n, l] of [[ME, 'jungle'], [ME, 'baron'], ['Rammus', 'jungle'], ['Darius', 'baron'], ['Ahri', 'mid'], ['Jinx', 'dragon'], ['Leona', 'support'], [YUUMI, 'support']]) console.log(`  ${n}, ${l}: ${Object.entries(spread(n, l)).map(([k, v]) => `${k} ${v.kinds} (${v.top}%)`).join(', ')}`);
+  for (const [n, l] of [[ME, 'jungle'], [ME, 'baron'], ['Rammus', 'jungle'], ['Volibear', 'jungle'], ['Darius', 'baron'], ['Ahri', 'mid'], ['Jinx', 'dragon'], ['Leona', 'support'], [YUUMI, 'support']]) console.log(`  ${n}, ${l}: ${Object.entries(spread(n, l)).map(([k, v]) => `${k} ${v.kinds} (${v.top}%)`).join(', ')}`);
 }

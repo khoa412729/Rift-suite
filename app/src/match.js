@@ -112,6 +112,13 @@ export const field = (data, m, focus = null) => speak(formation(data, m.draft, m
 // ---- Thử tình huống: mọi thứ ở đây là giả định, không ghi vào trận.
 export const LENS = {state: 'even', fed: null, alt: false, armor: false, heal: false, pressure: null};
 export const lensOn = l => Object.keys(LENS).some(k => l[k] !== LENS[k]);
+/** Những thay đổi đáng hỏi trong trận này. Điều đội hình địch đã có sẵn thì trang bị đã tính rồi; điều không làm đổi trang bị thì hỏi cũng bằng thừa. */
+export function lensChoices(data, m) {
+  const foes = Object.entries(m.draft.enemies), count = (...t) => foes.filter(([, n]) => t.some(x => data.champions[n].tags.includes(x))).length, {ad = 0, ap = 0} = m.comps.them.damage ?? {}, moves = c => sandbox(data, m, {...LENS, ...c}).diff.into.length > 0;
+  const more = [count('front') < 3 && moves({armor: true}) && {id: 'armor', name: 'Địch mua thêm giáp và kháng phép'}, count('heal', 'bigHeal') < 3 && moves({heal: true}) && {id: 'heal', name: 'Địch hồi máu nhiều hơn dự kiến'}, m.loadout.alt && {id: 'alt', name: 'Lối lên trang bị khác'}].filter(Boolean);
+  const [left, right] = [ad < 70 && moves({pressure: 'ad'}) && {id: 'ad', name: 'Dồn vật lý'}, ap < 70 && moves({pressure: 'ap'}) && {id: 'ap', name: 'Dồn phép'}];
+  return {more, damage: left || right ? [left, {id: null, name: 'Theo đội hình'}, right].filter(Boolean) : []};
+}
 const CUTS = ['Thornmail', 'Morellonomicon', 'Mortal Reminder', 'Chempunk Chainsword'], PIERCE = ['Black Cleaver', "Lord Dominik's Regard", "Serylda's Grudge", 'Void Staff', "Liandry's Torment"];
 export function sandbox(data, m, lens) {
   const {draft, plan} = m, vn = vnOf(data), out = [], add = (tag, text) => text && out.push({tag, text}), gives = (n, x) => data.items[n].gives.includes(x) && !data.items[n].boots;

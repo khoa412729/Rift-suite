@@ -21,22 +21,25 @@ export function coreOf(data) {
 const ready = (data, me) => Boolean(data.core) && READY.includes(me);
 
 const MAX = 25, WHY = {thin: 'mỏng', still: 'không có chiêu cơ động', damage: 'gây nhiều sát thương nhất'};
-const because = why => why.length < 2 && why[0] === 'thin' ? 'mục tiêu mỏng' : Object.keys(WHY).filter(k => why.includes(k)).map(k => WHY[k]).join(', ');
+export const because = why => why.length < 2 && why[0] === 'thin' ? 'mục tiêu mỏng' : Object.keys(WHY).filter(k => why.includes(k)).map(k => WHY[k]).join(', ');
 /** Câu đầu tiên trong các cách viết, từ đủ nhất tới gọn nhất, còn nằm trong giới hạn chữ. */
-const brief = (...l) => l.find(s => wordCount(speak(s)) <= MAX) ?? l.at(-1);
+export const brief = (...l) => l.find(s => wordCount(speak(s)) <= MAX) ?? l.at(-1);
 /** Hai tướng cùng một ô chiêu thì gộp lại: "Malphite và Leona dùng R". */
-const uses = l => new Set(l.map(x => x.key)).size === 1 ? `${join(l.map(x => x.who))} dùng ${l[0].key}` : join(l.map(x => `${x.who} dùng ${x.key}`));
+export const uses = l => new Set(l.map(x => x.key)).size === 1 ? `${join(l.map(x => x.who))} dùng ${l[0].key}` : join(l.map(x => `${x.who} dùng ${x.key}`));
 
 /** Điều phải làm khi địch có chiêu làm đòn đánh mất tác dụng, nói trong giao tranh. */
-const HALT = {
+export const HALT = {
   dodge: x => x.wide ? `Ngừng đánh khi ${x.who} dùng ${x.key}: đòn đánh vào cả nhóm địch đều trượt.` : `Khi ${x.who} dùng ${x.key}, đánh mục tiêu khác: đòn đánh vào ${x.who} đều trượt.`,
   thorns: x => `Khi ${x.who} dùng ${x.key}, đánh mục tiêu khác: sát thương bị phản lại.`, guard: x => `Khi ${x.who} dùng ${x.key}, đánh mục tiêu khác: chiêu này chặn gần hết sát thương.`,
   blind: x => `Khi trúng ${x.key} của ${x.who}, lùi lại: đòn đánh của bạn sẽ trượt.`, weaken: x => `Khi trúng ${x.key} của ${x.who}, lùi lại tới khi tốc độ đánh hồi phục.`,
 };
-const SAVES = {
-  save: x => `Đứng gần ${x.who}: ${x.key} của ${x.who} giữ mạng cho bạn khi bị dồn sát thương.`, guard: x => `Vào giao tranh cùng ${x.who}: ${x.key} của ${x.who} chặn khống chế cho bạn.`, dodge: x => `Vào giao tranh cùng ${x.who}: ${x.key} của ${x.who} chặn đòn đánh cho bạn.`,
+export const SAVES = {
+  save: x => x.far ? `Khi bạn bị dồn sát thương, ${x.key} của ${x.who} cứu được từ xa.` : `Đứng gần ${x.who}: ${x.key} của ${x.who} giữ mạng cho bạn khi bị dồn sát thương.`, guard: x => `Vào giao tranh cùng ${x.who}: ${x.key} của ${x.who} chặn khống chế cho bạn.`, dodge: x => `Vào giao tranh cùng ${x.who}: ${x.key} của ${x.who} chặn đòn đánh cho bạn.`,
   cleanse: x => `Đứng gần ${x.who}: ${x.key} của ${x.who} giải khống chế cho bạn.`, immune: x => `Vào giao tranh cùng ${x.who}: ${x.key} của ${x.who} giúp bạn miễn khống chế.`,
 };
+
+/** Chiêu này đã được nhắc trong phần khác của kế hoạch chưa. */
+export const heardIn = covered => x => new RegExp(`(?<![\\p{L}])${x.key} của ${x.who}|${x.who} (đã )?(dùng|còn|bật) [QWER, và]*${x.key}`, 'u').test(covered);
 
 /** Cách đánh giao tranh: câu đầu là lúc vào và mục tiêu, các câu sau là điều đáng nhớ, quan trọng nhất đứng trước. Chiêu đã nhắc trong `covered`, tức phần khác của kế hoạch, thì không nhắc lại. */
 export function fightLines(data, draft, covered = '') {
@@ -46,7 +49,7 @@ export function fightLines(data, draft, covered = '') {
   const wait = (l, k) => `Chờ ${uses(p.wait.slice(0, l))}, sau đó ${thin ? `${go}${k ? `: ${because(why.slice(0, k))}` : ''}` : `đánh tướng đứng gần nhất${k ? ': địch không có mục tiêu mỏng' : ''}`}.`;
   const many = p.wait.length > 1 && wordCount(speak(wait(2, 1))) <= MAX ? 2 : 1, first = p.wait.length ? brief(wait(many, 2), wait(many, 1))
     : thin ? `Địch khó giữ chân bạn: vào giao tranh ngay sau đồng đội, ${go} trước.` : 'Địch khó giữ chân bạn nhưng không có mục tiêu mỏng: vào sau đồng đội, đánh tướng đứng gần nhất.';
-  const heard = x => new RegExp(`(?<![\\p{L}])${x.key} của ${x.who}|${x.who} (đã )?(dùng|còn|bật) [QWER, và]*${x.key}`, 'u').test(covered), deny = p.deny.find(x => x.w > 1 && !heard(x)), {last, saver, opener} = p;
+  const heard = heardIn(covered), deny = p.deny.find(x => x.w > 1 && !heard(x)), {last, saver, opener} = p;
   const more = [
     p.known > 2 && !p.front && !fronts && 'Đội không có tướng đỡ đòn: không vào trước, chỉ dọn mục tiêu đã thấp máu.',
     last?.kind === 'undying' && !heard(last) && `Khi ${last.who} dùng ${last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`,
