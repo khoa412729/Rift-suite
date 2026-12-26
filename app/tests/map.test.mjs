@@ -162,8 +162,8 @@ test('rừng địch cần Bùa Xanh trước: bên chọn cho biết địch d�
 test('rừng địch cần Bùa Xanh mà yếu hơn: xâm nhập đúng phía có Bùa Xanh của địch', () => {
   const us = ['Garen', 'Lee Sin', 'Orianna', 'Jinx', 'Lulu'], them = ['Garen', 'Lillia', 'Orianna', 'Jinx', 'Lulu'], at = red => plan('jungle', us, them, {red});
   assert.ok(at('dragon').beat.marks[1] > 0);
-  assert.match(forest(at('dragon')), /Lillia cần Bùa Xanh.*xâm nhập rừng địch phía Rồng/);
-  assert.match(forest(at('baron')), /Lillia cần Bùa Xanh.*xâm nhập rừng địch phía Baron/);
+  assert.match(forest(at('dragon')), /xâm nhập rừng địch phía Rồng lấy Bùa Xanh khi .* đã đẩy lính: Lillia cần bùa này/);
+  assert.match(forest(at('baron')), /xâm nhập rừng địch phía Baron lấy Bùa Xanh khi .* đã đẩy lính: Lillia cần bùa này/);
 });
 
 test('bùa của địch xuất hiện và hồi lại lúc nào: có trong dữ liệu, có nguồn', () => {
@@ -176,7 +176,7 @@ test('xâm nhập rừng địch: tên dài tới đâu cũng còn điều kiệ
   for (let i = 0; i < 1500; i++) {
     const d = randomDraft(i + 9000, {full: true});
     if (d.lane !== 'jungle') continue;
-    const l = makePlan(data, d, {red: i % 2 ? 'baron' : 'dragon'}).phases.find(x => x.id === 'gank').lines.find(x => /lấy Bùa/.test(x));
+    const l = makePlan(data, d, {red: i % 2 ? 'baron' : 'dragon'}).phases.find(x => x.id === 'gank').lines.find(x => /xâm nhập rừng địch/.test(x));
     if (l) { n++; assert.match(l, /khi .* đã đẩy lính/, l); }
   }
   assert.ok(n > 20, `${n}`);

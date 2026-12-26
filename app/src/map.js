@@ -48,11 +48,11 @@ const refill = data => { const [a, b] = [data.map.buff.first, data.map.buff.agai
  * Địch cần Bùa Xanh thì lấy đúng bùa đó, trừ khi đường ở phía ấy đang yếu hơn.
  */
 function invade(data, draft, path, edges, red) {
-  const foe = draft.enemies.jungle, mark = l => edges.find(e => e.lane === l)?.marks[1] ?? 0, minute = refill(data), go = side => `xâm nhập rừng địch phía ${WHERE[side]}`;
-  if (red && mark(red) >= 0 && needsBlue(coreOf(data), foe)) return `${foe} cần Bùa Xanh và yếu hơn bạn ở cấp 3–4: từ phút ${minute}, ${go(red)} để lấy bùa này.`;
-  const side = ['dragon', 'baron'].find(l => mark(l) > 0) ?? path.gank, lane = on(draft.allies, side), pushed = lane.length ? [` khi ${join(lane)} đã đẩy lính`, ` khi ${LANE_VN[side]} đã đẩy lính`] : [''];
-  if (!red) return short(pushed.map(x => `Bạn mạnh hơn ${foe} ở cấp 3–4: ${go(side)}${x}.`));
-  return short(pushed.map(x => `Từ phút ${minute}, ${go(side)} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: bạn mạnh hơn ${foe}.`));
+  const foe = draft.enemies.jungle, mark = l => edges.find(e => e.lane === l)?.marks[1] ?? 0, thirsty = Boolean(red) && needsBlue(coreOf(data), foe);
+  const side = thirsty && mark(red) >= 0 ? red : ['dragon', 'baron'].find(l => mark(l) > 0) ?? path.gank, lane = on(draft.allies, side), go = `xâm nhập rừng địch phía ${WHERE[side]}`;
+  const pushed = lane.length ? [` khi ${join(lane)} đã đẩy lính`, ` khi ${LANE_VN[side]} đã đẩy lính`] : [''];
+  if (!red) return short(pushed.map(x => `Bạn mạnh hơn ${foe} ở cấp 3–4: ${go}${x}.`));
+  return short(pushed.map(x => `Từ phút ${refill(data)}, ${go} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: ${thirsty && side === red ? `${foe} cần bùa này` : `bạn mạnh hơn ${foe}`}.`));
 }
 
 /** Hai câu về rừng ở đầu trận. Người đi rừng: đi đâu, đối đầu hay tránh rừng địch. Người đi đường: rừng địch gank lúc nào. */
