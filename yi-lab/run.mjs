@@ -2,16 +2,18 @@
 // Phần sau đo độ thích ứng: giữ nguyên một tướng, đổi cả chín người còn lại, xem lời khuyên lặp lại bao nhiêu.
 import {fileURLToPath} from 'node:url';
 import {loadData} from '../app/build.mjs';
-import {makeBuild} from '../app/src/build.js';
-import {makePlan, makeBrief} from '../app/src/play.js';
+import {LENS, sandbox} from '../app/src/match.js';
 import {suggestPicks} from '../app/src/pick.js';
+import {seen as shown} from '../app/tests/load.mjs';
 import {CASES, ME} from './cases.mjs';
 
 const data = loadData(), LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
-/** Những gì người chơi đọc được cho một trận. `frame` là câu giao tranh sau khi bỏ tên tướng và tên chiêu. */
+/** Bộ đề viết tên chiêu bằng phím như trong Core, còn màn hình ghi "chiêu 1", "chiêu cuối". */
+const keys = s => s.replace(/chiêu (1|2|3|cuối)(?![\p{L}\p{N}])/giu, (_, k) => ({1: 'Q', 2: 'W', 3: 'E'})[k] ?? 'R');
+/** Những gì người chơi đọc được ở bước sẵn sàng cho một trận. `frame` là câu giao tranh sau khi bỏ tên tướng và tên chiêu. */
 export function advice(d, mode = 'match') {
-  const plan = makePlan(data, d), build = makeBuild(data, d, mode), parts = makeBrief(data, d, plan), text = p => p.lines.join(' '), fight = text(parts.find(p => p.title === 'Giao tranh'));
-  return {items: build.items.map(i => i.name), runes: build.runes, spells: build.spells, parts, fight, frame: strip(fight, d), brief: parts.map(text).join(' ')};
+  const {m, ...x} = shown(d), build = mode === 'match' ? m.loadout : sandbox(data, m, {...LENS, state: mode}).loadout, fight = keys(x.fight.join(' '));
+  return {items: build.items.map(i => i.name), runes: build.runes, spells: build.spells, early: keys(x.early.join(' ')), fight, frame: strip(fight, d), win: keys(m.endings.win.slice(0, 2).map(l => l.text).join(' ')), brief: keys([...x.all, m.reminder].join(' '))};
 }
 const strip = (s, d) => [...Object.values(d.enemies), ...Object.values(d.allies)].filter(Boolean).sort((a, b) => b.length - a.length).reduce((t, n) => t.replaceAll(n, '•'), s).replace(/\b[QWER]\b/g, '◦');
 
@@ -25,7 +27,7 @@ export function spread(me, lane, count = 300) {
   for (let i = 0; i < count; i++) {
     const used = new Set([me]), take = l => { const pool = Object.keys(data.builds).filter(n => data.builds[n][l] && !used.has(n)), n = pool[rnd(pool.length)]; used.add(n); return n; }, d = {lane, me, allies: {}, enemies: {}, bans: []};
     for (const l of LANES) { if (l !== lane) d.allies[l] = take(l); d.enemies[l] = take(l); }
-    const o = advice(d), first = strip(o.parts[0].lines.join(' '), d), last = strip(o.parts.at(-1).lines.join(' '), d);
+    const o = advice(d), first = strip(o.early, d), last = strip(o.win, d);
     for (const [k, v] of Object.entries({'trang bị': [...o.items].sort().join(), 'ngọc': o.runes.join(), 'phép': o.spells.join(), 'đầu trận': first, 'giao tranh': o.frame, 'hướng thắng': last})) (seen[k] ??= {})[v] = (seen[k][v] ?? 0) + 1;
   }
   return Object.fromEntries(Object.entries(seen).map(([k, c]) => [k, {kinds: Object.keys(c).length, top: Math.round(100 * Math.max(...Object.values(c)) / count)}]));

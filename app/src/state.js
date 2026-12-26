@@ -1,0 +1,182 @@
+// Trạng thái của một trận: một nơi duy nhất giữ những gì người chơi đã nhập. Mọi gợi ý đều tính lại từ đây. Hàm thuần.
+import {LANES} from './base.js';
+
+export const VERSION = 3;
+export const STAGES = ['setup', 'ban', 'pick', 'ready'];
+/** Lượt cấm có thật nhưng không ghi lại được. Khác với null là chưa ghi. */
+export const UNKNOWN = '?';
+/** Mười lượt chọn theo sáu vòng. B là đội chọn trước, R là đội chọn sau. */
+export const ROUNDS = [['B1'], ['R1', 'R2'], ['B2', 'B3'], ['R3', 'R4'], ['B4', 'B5'], ['R5']];
+export const ORDER = ROUNDS.flat();
+export const DEFAULT_POOL = ['Brand', 'Braum', 'Blitzcrank', 'Alistar', 'Hwei', 'Janna', 'Karma'];
+export const METAS = [0.4, 1, 1.6];
+
+const five = () => [null, null, null, null, null];
+const emptyDraft = () => Object.fromEntries(ORDER.map(id => [id, {champion: null, role: null}]));
+
+export const newState = ({matchId = 1, championPool = DEFAULT_POOL, playerRole = null, meta = 1} = {}) => ({
+  v: VERSION, matchId, stage: 'setup',
+  draftSide: null, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
+  allyBans: five(), enemyBans: five(), myBan: null, draft: emptyDraft(),
+  confirmed: {setup: false, ban: false, pick: false},
+  overrides: {scope: 'turn', poolAllRoles: false, red: null, meta},
+});
+
+export const slotOf = s => s.draftSide && s.pickOrder ? `${s.draftSide === 'first' ? 'B' : 'R'}${s.pickOrder}` : null;
+/** Lượt này thuộc đội ta, đội địch, hay chưa biết vì chưa chọn bên. */
+export const sideOf = (s, id) => !s.draftSide ? null : (id[0] === 'B') === (s.draftSide === 'first') ? 'ally' : 'enemy';
+export const mineOf = s => s.draft[slotOf(s)]?.champion ?? null;
+export const setupReady = s => Boolean(s.draftSide && s.pickOrder && s.playerRole);
+export const draftDone = s => ORDER.every(id => s.draft[id].champion);
+/** Tướng thường dùng, không lặp lại tướng dự định. */
+export const backupPool = s => s.championPool.filter(n => n !== s.intendedPrimary);
+export const banNames = s => [...new Set([...s.allyBans, ...s.enemyBans].filter(n => n && n !== UNKNOWN))];
+export const slotHolding = (s, name) => ORDER.find(id => s.draft[id].champion === name) ?? null;
+/** Tới lượt của bạn thì đã thấy mấy tướng địch, mấy đồng đội, và đội địch còn mấy lượt để đáp trả. */
+export function outlook(s) {
+  const id = slotOf(s), before = ORDER.slice(0, ORDER.indexOf(id)), foes = before.filter(x => sideOf(s, x) === 'enemy').length;
+  return id ? {id, foes, mates: before.length - foes, left: 5 - foes} : null;
+}
+/** Ghi xong một lượt còn trống thì lượt nào ghi tiếp trong cùng một lần mở bảng: các lượt cấm còn trống của đội đó, hoặc lượt chọn liền nhau. */
+export function following(s, t) {
+  if (t.mine) return null;
+  if (t.kind === 'ban') {
+    const list = t.side === 'ally' ? s.allyBans : s.enemyBans, i = list.findIndex((n, k) => !n && k > t.i);
+    return list[t.i] || i < 0 ? null : {...t, i};
+  }
+  if (t.kind !== 'slot' || s.draft[t.id].champion) return null;
+  const id = ROUNDS.find(r => r.includes(t.id)).find(x => x !== t.id && !s.draft[x].champion);
+  return id && id !== slotOf(s) && ORDER.indexOf(id) > ORDER.indexOf(t.id) ? {...t, id} : null;
+}
+export const nextSlot = s => ORDER.find(id => !s.draft[id].champion) ?? null;
+export const isEmpty = s => !s.intendedPrimary && !ORDER.some(id => s.draft[id].champion) && ![...s.allyBans, ...s.enemyBans].some(Boolean);
+
+/** Bước sẵn sàng mở được từ lúc bạn đã có tướng, để đặt ngọc và xem trước kế hoạch khi đội hình chưa đủ. */
+export function canEnter(s, stage) {
+  if (stage === 'setup') return true;
+  if (!s.confirmed.setup || !setupReady(s)) return false;
+  if (stage === 'ban') return true;
+  if (!s.confirmed.ban) return false;
+  return stage === 'pick' || Boolean(mineOf(s));
+}
+
+/** Giữ các phần liên quan khớp nhau sau mỗi thay đổi: ghế của người chơi, vị trí trùng trong đội, tướng bạn đã cấm. */
+function settle(s) {
+  const mine = slotOf(s), draft = {...s.draft};
+  if (mine && draft[mine].role !== s.playerRole) draft[mine] = {...draft[mine], role: s.playerRole};
+  if (mine && s.playerRole) for (const id of ORDER) if (id !== mine && sideOf(s, id) === 'ally' && draft[id].role === s.playerRole) draft[id] = {...draft[id], role: null};
+  const next = {...s, draft, myBan: s.allyBans.includes(s.myBan) ? s.myBan : null, confirmed: {...s.confirmed, pick: s.confirmed.pick && ORDER.every(id => draft[id].champion)}};
+  if (!canEnter(next, next.stage)) next.stage = [...STAGES].reverse().find(x => canEnter(next, x));
+  return next;
+}
+const swapIn = (l, i, v) => l.map((x, k) => k === i ? v : x);
+
+export function reduce(s, a) {
+  switch (a.type) {
+    case 'SETUP': {
+      const before = slotOf(s), next = {...s, ...a.change};
+      // Đổi ghế thì ghế cũ không còn mang vị trí của người chơi.
+      if (before && before !== slotOf(next)) next.draft = {...next.draft, [before]: {...next.draft[before], role: null}};
+      return settle(next);
+    }
+    case 'POOL_TOGGLE': return {...s, championPool: s.championPool.includes(a.name) ? s.championPool.filter(n => n !== a.name) : [...s.championPool, a.name]};
+    // `mine`: tướng do chính bạn cấm. Mỗi người chỉ cấm một tướng, nên tướng mới thay tướng cũ.
+    case 'BAN': {
+      const key = a.side === 'ally' ? 'allyBans' : 'enemyBans', real = a.name && a.name !== UNKNOWN, at = a.i ?? (a.mine && s.myBan ? s[key].indexOf(s.myBan) : s[key].indexOf(null));
+      if (at < 0 || real && (s[key].some((n, i) => n === a.name && i !== at) || slotHolding(s, a.name))) return s;
+      return settle({...s, [key]: swapIn(s[key], at, a.name), myBan: a.mine ? a.name : s.myBan});
+    }
+    case 'PICK': {
+      const at = a.name && slotHolding(s, a.name);
+      if (a.name && (banNames(s).includes(a.name) || at && at !== a.id)) return s;
+      const role = a.id === slotOf(s) ? s.playerRole : a.name ? a.role ?? s.draft[a.id].role : null;
+      const draft = {...s.draft, [a.id]: {champion: a.name, role}};
+      if (a.role) for (const id of ORDER) if (id !== a.id && id[0] === a.id[0] && draft[id].role === a.role) draft[id] = {...draft[id], role: null};
+      return settle({...s, draft});
+    }
+    case 'ROLE': {
+      if (a.role && !LANES.includes(a.role)) return s;
+      if (a.id === slotOf(s)) return a.role ? settle({...s, playerRole: a.role}) : s;
+      if (a.role && sideOf(s, a.id) === 'ally' && a.role === s.playerRole) return s;
+      // Mỗi vị trí chỉ thuộc một tướng trong đội: ai đang giữ thì trở về trạng thái chưa xác định.
+      const draft = {...s.draft};
+      if (a.role) for (const id of ORDER) if (id !== a.id && id[0] === a.id[0] && draft[id].role === a.role) draft[id] = {...draft[id], role: null};
+      draft[a.id] = {...draft[a.id], role: a.role};
+      return settle({...s, draft});
+    }
+    case 'CONFIRM': {
+      if (a.stage === 'setup' && !setupReady(s) || a.stage === 'pick' && !draftDone(s)) return s;
+      return {...s, confirmed: {...s.confirmed, [a.stage]: true}, stage: STAGES[STAGES.indexOf(a.stage) + 1]};
+    }
+    case 'GOTO': return canEnter(s, a.stage) ? {...s, stage: a.stage} : s;
+    case 'OVERRIDE': return {...s, overrides: {...s.overrides, ...a.change}};
+    case 'NEW_MATCH': return newState({matchId: s.matchId + 1, championPool: s.championPool, playerRole: s.playerRole, meta: s.overrides.meta});
+    case 'RESET': return newState();
+    case 'LOAD': return settle(a.state);
+    default: return s;
+  }
+}
+
+const PAST = 30, QUIET = ['GOTO', 'CONFIRM', 'OVERRIDE'];
+/** Trận kèm các bước trước đó để hoàn tác. Chuyển bước hay đổi cách xem thì không tính là một thay đổi. */
+export function history(h, a) {
+  if (a.type === 'UNDO') return h.past.length ? {now: h.past.at(-1), past: h.past.slice(0, -1)} : h;
+  if (a.type === 'FORGET') return {...h, past: []};
+  const now = reduce(h.now, a);
+  return now === h.now ? h : {now, past: QUIET.includes(a.type) ? h.past : [...h.past.slice(1 - PAST), h.now]};
+}
+
+const list = x => Array.isArray(x) ? x : [];
+/** Trận lưu bởi bản trước: năm ghế mỗi đội, danh sách cấm chung, danh sách tướng để riêng. */
+function fromV2(raw, pool) {
+  const first = raw.first !== false, us = first ? 'B' : 'R', them = first ? 'R' : 'B', foes = list(raw.foeBans), ours = list(raw.bans).filter(n => !foes.includes(n)), draft = {};
+  for (const [side, mark] of [['allies', us], ['enemies', them]]) for (let i = 0; i < 5; i++) {
+    const champion = list(raw[side])[i] ?? null;
+    draft[`${mark}${i + 1}`] = {champion, role: LANES.find(l => champion && raw.fixed?.[side]?.[l] === champion) ?? null};
+  }
+  const picked = Object.values(draft).some(x => x.champion), begun = picked || list(raw.bans).length > 0;
+  return {draftSide: first ? 'first' : 'second', pickOrder: (raw.slot ?? 0) + 1, playerRole: raw.lane, intendedPrimary: raw.plan ?? null, championPool: pool, allyBans: ours, enemyBans: foes, myBan: raw.myBan, draft, confirmed: {setup: begun, ban: picked}, stage: picked ? 'pick' : begun ? 'ban' : 'setup'};
+}
+
+/** Đọc lại một trận đã lưu hoặc được nhập vào. Phần sai thì bỏ và ghi lại lý do, không làm hỏng cả trận. */
+export function readState(given, data, {pool = null} = {}) {
+  if (!given || typeof given !== 'object' || Array.isArray(given)) return {state: null, issues: ['Nội dung này không phải một trận đã lưu.']};
+  const raw = given.v === 2 ? fromV2(given, pool ?? DEFAULT_POOL) : given;
+  if (!raw.draft && !raw.championPool && !raw.allyBans) return {state: null, issues: ['Không tìm thấy dữ liệu trận trong nội dung này.']};
+  const issues = [], known = n => typeof n === 'string' && Object.hasOwn(data.champions, n), o = raw.overrides ?? {}, short = n => String(n).slice(0, 24);
+  const s = newState({matchId: Number.isInteger(raw.matchId) && raw.matchId > 0 ? raw.matchId : 1});
+  s.draftSide = ['first', 'second'].includes(raw.draftSide) ? raw.draftSide : null;
+  s.pickOrder = [1, 2, 3, 4, 5].includes(raw.pickOrder) ? raw.pickOrder : null;
+  s.playerRole = LANES.includes(raw.playerRole) ? raw.playerRole : null;
+  s.intendedPrimary = known(raw.intendedPrimary) ? raw.intendedPrimary : null;
+  if (raw.intendedPrimary && !s.intendedPrimary) issues.push('Đã bỏ tướng dự định không có trong dữ liệu.');
+  if (Array.isArray(raw.championPool)) s.championPool = [...new Set(raw.championPool.filter(known))];
+  for (const key of ['allyBans', 'enemyBans']) {
+    const seen = new Set();
+    s[key] = five().map((_, i) => {
+      const n = list(raw[key])[i];
+      if (n === UNKNOWN) return n;
+      if (!n) return null;
+      if (!known(n) || seen.has(n)) { issues.push(`Đã bỏ lượt cấm không hợp lệ: ${short(n)}.`); return null; }
+      seen.add(n);
+      return n;
+    });
+  }
+  s.myBan = s.allyBans.includes(raw.myBan) && known(raw.myBan) ? raw.myBan : null;
+  const bans = banNames(s), used = new Set(), roles = {B: new Set(), R: new Set()};
+  for (const id of ORDER) {
+    const row = raw.draft?.[id], name = row?.champion, role = LANES.includes(row?.role) ? row.role : null;
+    if (name && (!known(name) || bans.includes(name) || used.has(name))) { issues.push(`Đã bỏ tướng không hợp lệ ở lượt ${id}: ${short(name)}.`); continue; }
+    if (name) used.add(name);
+    s.draft[id] = {champion: name ?? null, role: role && !roles[id[0]].has(role) ? role : null};
+    if (role) roles[id[0]].add(role);
+  }
+  s.confirmed = {setup: Boolean(raw.confirmed?.setup) && setupReady(s), ban: Boolean(raw.confirmed?.ban), pick: Boolean(raw.confirmed?.pick) && draftDone(s)};
+  s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), red: ['baron', 'dragon'].includes(o.red) ? o.red : null, meta: METAS.includes(o.meta) ? o.meta : 1};
+  s.stage = STAGES.includes(raw.stage) ? raw.stage : 'setup';
+  return {state: settle(s), issues};
+}
+
+const STALE = 3 * 36e5;
+/** Trận lưu từ ba tiếng trước thì chắc đã kết thúc. */
+export const isStale = (saved, now) => Number.isFinite(saved?.at) && now - saved.at > STALE;

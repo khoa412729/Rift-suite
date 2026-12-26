@@ -36,6 +36,12 @@ function top(rows, n = 2) {
   return l.sort((a, b) => 'QWER'.indexOf(a) - 'QWER'.indexOf(b));
 }
 
+/** Hai điều cần biết về bộ chiêu của một tướng: chiêu nào khống chế, chiêu nào cơ động. */
+export function traits(data, name) {
+  const lock = slots(data, name, LOCKS), move = slots(data, name, ['dash', 'blink']);
+  return [lock.length ? `Khống chế: ${list(lock)}.` : 'Không có khống chế cứng.', move.length ? `Cơ động: ${list(move)}.` : 'Không có chiêu cơ động.'];
+}
+
 /** Hai khống chế chính của một tướng, để nói tướng đó đóng góp bằng chiêu nào. */
 export const mainLocks = (data, name) => top(locksOf(data, name, {not: ['push']})).map(label);
 

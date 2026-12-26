@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, draft, wordCount, randomDraft} from './load.mjs';
+import {data, draft, wordCount, randomDraft, seen} from './load.mjs';
 import {answers, combos, duel, adapt, tipFor, handle} from '../src/lab.js';
 import {suggestPicks, scorePick} from '../src/pick.js';
-import {makePlan, makeBrief, planText} from '../src/play.js';
+import {makePlan, planText} from '../src/play.js';
 import {makeBuild} from '../src/build.js';
 
 const NAMES = Object.keys(data.champions), SLOT = {P: 'nội tại', Q: 'Q', W: 'W', E: 'E', R: 'R'};
@@ -111,10 +111,9 @@ test('Rammus chọn sớm mà địch nhiều phép: đổi từ món đầu và
   assert.ok(items.includes("Mercury's Treads"));
   assert.ok(items.filter(n => GIVES(n).includes('mr')).length >= 4, items.join());
   assert.ok(items.some(n => GIVES(n).includes('armor')), 'vẫn còn giáp cho sát thủ vật lý');
-  const said = makeBrief(data, rammus, makePlan(data, rammus)).flatMap(x => x.lines).join(' ');
-  assert.match(said, /W/);
-  assert.match(said, /kháng phép/);
-  assert.match(said, /Kha'Zix/);
+  const {m, ends} = seen(rammus);
+  for (const said of [ends.join(' '), m.reminder]) { assert.match(said, /sát thương phép.*chiêu 2 ít tác dụng/); assert.match(said, /kháng phép/); }
+  assert.match(m.reminder, /Kha'Zix/);
 });
 
 const j4 = draft({lane: 'jungle', me: 'Jarvan IV', allies: {baron: 'Garen', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Darius', jungle: 'Lee Sin', mid: 'Ahri', dragon: "Kai'Sa", support: 'Leona'}});
@@ -130,7 +129,7 @@ test('Jarvan IV: lợi thế và bất lợi là hai bộ khác nhau', () => {
 
 const yi = draft({lane: 'baron', me: 'Master Yi', allies: {jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Vayne', jungle: 'Lee Sin', mid: 'Ahri', dragon: "Kai'Sa", support: 'Leona'}});
 test('Master Yi đường Baron gặp Vayne: nói đúng đường, đúng đối thủ, đúng chiêu', () => {
-  const p = makePlan(data, yi), said = [...p.phases[0].lines, ...makeBrief(data, yi, p)[0].lines].join(' ');
+  const said = makePlan(data, yi).phases[0].lines.join(' ');
   assert.doesNotMatch(said, /[Dd]ọn rừng|gank khi địch/);
   assert.match(said, /Vayne đánh xa/);
   assert.match(said, /Q.*né.*E/);
@@ -181,7 +180,7 @@ test('lời khuyên bám trận: cùng một tướng, đổi đội hình thì 
     b.allies = {...b.allies}; b.enemies = {...b.enemies};
     if (b.allies[a.lane]) continue;
     if ([...Object.values(b.allies), ...Object.values(b.enemies)].includes(a.me) || Object.keys(b.allies).length !== 4) continue;
-    const say = d => makeBrief(data, d, makePlan(data, d)).flatMap(x => x.lines), la = say(a), lb = new Set(say(b));
+    const say = d => seen(d).all, la = say(a), lb = new Set(say(b));
     all += la.length;
     same += la.filter(l => lb.has(l)).length;
   }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
 import {stages, stageText, how, wave} from '../src/lab.js';
-import {makePlan, makeBrief, planText} from '../src/play.js';
+import {makePlan, planText} from '../src/play.js';
 
 const SOLO = ['baron', 'mid'], at = (me, foe, lane) => stages(data, [me], [foe], lane);
 const early = m => m[0] + m[1];
@@ -64,7 +64,6 @@ test('kế hoạch: bốn mốc đi cùng tương quan đường của mình, b�
     const sum = p.beat.marks.reduce((s, x) => s + x, 0);
     assert.equal(p.beat.marks.length, 4);
     assert.ok(mine.edge * sum >= 0 && !(mine.edge && !sum), `#${i}: ${mine.edge} nhưng ${p.beat.marks}`);
-    assert.equal(makeBrief(data, d, p)[0].marks, p.beat.marks);
     if (sum) assert.ok(planText(data, d, p).includes(p.beat.text), `#${i}`);
   }
   assert.ok(seen > 700);

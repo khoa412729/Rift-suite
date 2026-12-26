@@ -33,8 +33,8 @@ test('phút 6: người ở phía đó đi cùng, người ở phía kia giữ �
 
 test('cua: mạnh hơn thì tranh, yếu hơn thì nhường; người đi đường xa sông không nhận câu này', () => {
   const us = ['Garen', 'Lee Sin', 'Orianna', 'Jinx', 'Lulu'], weak = ['Garen', 'Master Yi', 'Orianna', 'Jinx', 'Lulu'];
-  assert.match(at(plan('jungle', us, ['Darius', 'Master Yi', 'Ahri', 'Ezreal', 'Leona']), 'crab').lines[0], /^Tranh cua/);
-  assert.match(at(plan('jungle', weak, ['Darius', 'Lee Sin', 'Ahri', 'Ezreal', 'Leona']), 'crab').lines[0], /^Nhường cua/);
+  assert.match(at(plan('jungle', us, ['Darius', 'Master Yi', 'Ahri', 'Ezreal', 'Leona']), 'crab').lines[0], /^Tranh Cua Kỳ Cục/);
+  assert.match(at(plan('jungle', weak, ['Darius', 'Lee Sin', 'Ahri', 'Ezreal', 'Leona']), 'crab').lines[0], /^Nhường Cua Kỳ Cục/);
   assert.equal(at(plan('dragon', us, ['Darius', 'Master Yi', 'Ahri', 'Ezreal', 'Leona']), 'crab'), undefined);
 });
 
@@ -83,8 +83,8 @@ test('đi rừng: nhịp dọn rừng theo từng tướng, và chỉ xâm nhậ
     if (d.lane !== 'jungle') continue;
     const p = makePlan(data, d), marks = p.beat.marks, all = [...p.phases.flatMap(x => x.lines), ...said(p)].join(' '), tag = `#${i} ${d.me} ${d.enemies.jungle}`;
     if (/xâm nhập rừng/i.test(all)) assert.ok(marks[1] >= 0, `${tag}: ${marks}`);
-    if (/^Tranh cua/m.test(said(p).join('\n'))) assert.ok(marks[1] > 0, tag);
-    assert.ok(!(/tránh đối đầu (trong|với)/i.test(all) && /^Tranh cua|xâm nhập rừng/im.test(said(p).join('\n'))), `${tag}: ${all}`);
+    if (/^Tranh Cua Kỳ Cục/m.test(said(p).join('\n'))) assert.ok(marks[1] > 0, tag);
+    assert.ok(!(/tránh đối đầu (trong|với)/i.test(all) && /^Tranh Cua Kỳ Cục|xâm nhập rừng/im.test(said(p).join('\n'))), `${tag}: ${all}`);
   }
 });
 

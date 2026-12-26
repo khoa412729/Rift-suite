@@ -1,11 +1,12 @@
 // Màn Sẵn sàng: một nhiệm vụ kèm lý do. Khu thử thế trận: tướng địch nào vượt trội thì đổi gì. Lượt chọn: đã thấy những ai.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
-import {makePlan, makeBrief, whenFed} from '../src/play.js';
+import {data, LANES, draft, randomDraft, randomMatch, wordCount} from './load.mjs';
+import {makePlan, whenFed} from '../src/play.js';
 import {makeBuild, nextBuys} from '../src/build.js';
 import {applyUpdates, noUpdates} from '../src/patch.js';
-import {newMatch, nextTurn, outlook, seat, setUp, toDraft} from '../src/draft.js';
+import {outlook} from '../src/state.js';
+import {view} from '../src/advise.js';
 import {suggestPicks} from '../src/pick.js';
 
 const team = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
@@ -39,18 +40,18 @@ test('800 đội hình ngẫu nhiên: nhiệm vụ ngắn, chỉ nhắc người
     assert.doesNotMatch(`${title} ${why}`, /undefined|\bnull (?!$)|NaN/, at);
     let left = `${title}. ${why ?? ''}`;
     for (const n of names) if (left.includes(n)) { left = left.replaceAll(n, ''); assert.ok(here.includes(n), `${at} nhắc ${n} không có trong trận`); }
-    const said = makeBrief(data, d, p).flatMap(x => x.lines);
+    const said = p.phases.flatMap(x => x.lines);
     if (why) assert.ok(!said.includes(why), at);
     if (i % 2 === 0) { assert.ok(why, at); seen[title] = (seen[title] ?? 0) + 1; }
   }
   assert.ok(Math.max(...Object.values(seen)) <= 400 * 0.1, `nhiệm vụ lặp lại nhiều nhất: ${JSON.stringify(Object.entries(seen).sort((a, b) => b[1] - a[1])[0])}`);
 });
 
-test('tóm tắt của Master Yi không nói lý do chọn mục tiêu hai lần', () => {
-  const p = plan('jungle', ['Ornn', 'Master Yi', 'Orianna', 'Jinx', 'Lulu'], ['Malphite', 'Lee Sin', 'Lissandra', 'Ashe', 'Leona']), fight = makeBrief(data, p.d, p).find(x => x.title === 'Giao tranh').lines[0];
+test('câu giao tranh cạnh nhiệm vụ của Master Yi không nói lý do chọn mục tiêu lần nữa', () => {
+  const p = plan('jungle', ['Ornn', 'Master Yi', 'Orianna', 'Jinx', 'Lulu'], ['Malphite', 'Lee Sin', 'Lissandra', 'Ashe', 'Leona']), fight = p.bare;
   assert.match(fight, /^Chờ .*Ashe/);
   assert.doesNotMatch(fight, /mỏng/);
-  assert.match(p.fight, /mỏng/, 'trang Kế hoạch đứng riêng nên vẫn giữ lý do');
+  assert.match(p.fight, /mỏng/, 'phần diễn biến đứng riêng nên vẫn giữ lý do');
 });
 
 test('tướng địch vượt trội: nói cách đối phó và món cần mua, đúng vì tướng đó', () => {
@@ -81,25 +82,14 @@ test('400 đội hình đủ mười tướng: chọn tướng địch nào cũn
   }
 });
 
-test('lượt chọn: đếm đúng đã thấy bao nhiêu người và địch còn mấy lượt', () => {
-  const at = (first, slot) => outlook(setUp(newMatch({}), {first, slot}));
-  assert.deepEqual(at(true, 0), {n: 1, foes: 0, mates: 0, left: 5});
-  assert.deepEqual(at(true, 2), {n: 5, foes: 2, mates: 2, left: 3});
-  assert.deepEqual(at(false, 0), {n: 2, foes: 1, mates: 0, left: 4});
-  assert.deepEqual(at(false, 4), {n: 10, foes: 5, mates: 4, left: 0});
-});
-
 test('tới lượt mình: gợi ý chỉ nhắc tướng đã lộ; tướng chưa ai chọn chỉ được nêu như rủi ro', () => {
   const all = Object.keys(data.champions), wrong = [];
   for (let i = 0; i < 400; i++) {
-    let m = setUp(newMatch({}), {first: i % 2 === 0, slot: i % 5, lane: LANES[(i >> 1) % 5]});
-    const d = randomDraft(i, {full: true}), us = Object.values(d.allies), them = Object.values(d.enemies);
-    for (let t = nextTurn(m); !(t.side === 'allies' && t.i === m.slot); t = nextTurn(m)) m = seat(m, (t.side === 'allies' ? us : them).pop(), t.side, t.i);
-    const now = toDraft(data, m), on = [...Object.values(now.allies), ...Object.values(now.enemies)], o = outlook(m), {picks} = suggestPicks(data, now);
+    const s = randomMatch(i, {mine: false}), {draft: now} = view(data, s, 'turn'), on = [...Object.values(now.allies), ...Object.values(now.enemies)], o = outlook(s), {picks} = suggestPicks(data, now);
     assert.deepEqual([Object.keys(now.enemies).length, Object.keys(now.allies).length], [o.foes, o.mates], `#${i}`);
     for (const p of picks) for (const x of [...p.all, ...p.reasons]) {
       const names = all.filter(n => n !== p.name && new RegExp(`(?<![\\p{L}'])${n}(?![\\p{L}'])`, 'u').test(x.text));
-      if (x.kind === 'open' ? o.left === 0 || names.some(n => on.includes(n)) : names.some(n => !on.includes(n))) wrong.push(`#${i} lượt ${o.n} ${p.name}: ${x.text}`);
+      if (x.kind === 'open' ? o.left === 0 || names.some(n => on.includes(n)) : names.some(n => !on.includes(n))) wrong.push(`#${i} lượt ${o.id} ${p.name}: ${x.text}`);
     }
   }
   assert.deepEqual([...new Set(wrong)].slice(0, 10), []);

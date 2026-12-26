@@ -4,13 +4,14 @@ Trợ lý lúc cấm chọn cho Tốc Chiến: nên cấm hay chọn ai ở từ
 
 **Dùng:** tải `app/dist/rift-suite.html` rồi mở bằng trình duyệt trên điện thoại hay máy tính. App chạy không cần mạng, không gửi gì ra ngoài.
 
-| Trang | Có gì |
+| Bước | Có gì |
 |---|---|
-| Chọn tướng | Ba bước: Thiết lập, Cấm, Chọn. Bước cấm nêu một tướng bạn nên cấm, kèm hai tướng dự phòng khi tướng đó đã bị cấm; tướng đồng đội và đội địch cấm chỉ cần ghi lại. Bước chọn nhập theo mười lượt. Lượt của bạn, của đồng đội hay của địch đều có gợi ý kèm lý do. Chốt tướng xong, phép và ngọc hiện ngay để đặt trong trò chơi. Có thể chuyển sang nhập tự do |
-| Trước trận | Những điều cần nhớ khi vào trận, gom vào một màn: phép, ngọc, cách đấu với đối thủ cùng đường, việc cần làm khi giao tranh, tướng cần đề phòng hoặc cách điều chỉnh khi đội hình địch khắc chế lựa chọn của bạn, và hướng thắng |
-| Trang bị | Ba bước: Thứ tự mua, Ngọc và chiêu, Tình huống. Có bộ theo trận, bộ khi lợi thế, bộ khi bất lợi, bộ mặc định và phương án khác; nêu rõ trang bị cần đổi khi gặp từng tướng địch. Tùy chỉnh được bộ trang bị |
-| Kế hoạch | Năm bước: Giai đoạn, Đối thủ, Hai đội, Bản đồ, Thế trận. Gồm bốn mốc mạnh yếu khi đấu đường, việc cần làm từng giai đoạn, cách đối phó từng tướng địch bằng chiêu của bạn hoặc của đồng đội, tương quan từng đường, việc cần làm ở phút 1:30, 6, 11 và 19, hướng gank của rừng địch và chỗ cắm mắt |
-| Dữ liệu | Mở từ bước Thiết lập trên điện thoại, nằm trên thanh trang ở màn rộng. Dán patch notes của Riot hoặc bảng tỉ lệ thắng, thêm tướng mới và trang bị mới, chọn tướng sở trường, sao lưu |
+| Thiết lập | Đội chọn trước hay sau, lượt của bạn, vị trí, tướng dự định và các tướng thường dùng. Cho biết tới lượt mình thì đã thấy những ai |
+| Cấm | Một tướng bạn nên cấm kèm lý do và hai tướng dự phòng, mức gây khó của từng tướng với tướng dự định, ghi lại lượt cấm của hai đội và ảnh hưởng của chúng |
+| Chọn | Mười lượt chọn theo sáu vòng. Gợi ý tính lại sau mỗi lượt, theo lượt của bạn hoặc cả đội hình, kèm lý do. Đổi tướng, đổi vị trí và nhập trước lượt nào cũng được |
+| Sẵn sàng | Nhiệm vụ của bạn trong trận và lý do; hai đội hình; trang bị, ngọc, phép và thứ tự nâng chiêu; kế hoạch gồm diễn biến, đối đầu, giao tranh có sơ đồ và so sánh; điều kiện thắng và thua; lời nhắc cuối để sao chép; khu thử tình huống như một tướng địch vượt trội hay đội ta bất lợi |
+
+Menu ở góc trên có phần cập nhật dữ liệu (dán patch notes của Riot hoặc bảng tỉ lệ thắng, thêm tướng và trang bị mới), sao lưu ra tệp, mở lại tệp và trận mới.
 
 ## Bốn phần của suite
 
@@ -29,7 +30,7 @@ Cùng giao diện, mở trên claude.ai dưới dạng artifact riêng tư. Gõ 
 
 ## Khi game ra bản mới
 
-Mở phần **Dữ liệu** ở bước Thiết lập, mở bài patch notes của Riot (tiếng Anh hay tiếng Việt), chọn tất cả, chép rồi dán vào. App tự đọc tướng nào, món nào mạnh lên hay yếu đi, cho xem lại rồi mới tính vào gợi ý. Không cần đợi file app mới.
+Mở phần cập nhật dữ liệu trong menu, mở bài patch notes của Riot (tiếng Anh hay tiếng Việt), chọn tất cả, chép rồi dán vào. App tự đọc tướng nào, món nào mạnh lên hay yếu đi, cho xem lại rồi mới tính vào gợi ý. Không cần đợi file app mới.
 
 ## Sửa mã và dữ liệu gốc
 

@@ -14,6 +14,8 @@ const SPOKEN = [
   [/tướng tủ/iu, 'viết "tướng sở trường"'],
   [/(?<![\p{L}.-])app (?=[\p{L}])/iu, 'bỏ chữ "app" khỏi câu'],
 ];
+const ENGLISH = /(?<!\p{L})(setup|bans?|picks?|ready|drafts?|match|teams?|enemy|ally|loadout|overview|engine|status|sandbox|builds?|runes?|items?|lanes?|jungle|support|dragon|mid|top|carry|tank|poke|engage|peel|roam|split|combo|burst|damage|win|loss|reset|undo|new|save|open|copy|patch|notes?|summary|primary|pool|full|check|integrity|command|reminder)(?!\p{L})/iu;
+const SOURCES = ['src', 'ui'].flatMap(d => fs.readdirSync(new URL(`../${d}/`, import.meta.url)).filter(x => /\.(js|html)$/.test(x)).map(f => [`${d}/${f}`, fs.readFileSync(new URL(`../${d}/${f}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/<!--[\s\S]*?-->/g, '')]));
 const check = (text, at) => { for (const [bad, why] of SPOKEN) assert.doesNotMatch(text, bad, `${at}: ${why}`); };
 
 test('lời khuyên trong dữ liệu viết bằng văn viết', () => {
@@ -25,11 +27,18 @@ test('lời khuyên trong dữ liệu viết bằng văn viết', () => {
 });
 
 test('chữ trong mã và trên trang cũng viết bằng văn viết', () => {
-  const dir = new URL('../src/', import.meta.url);
-  for (const f of fs.readdirSync(dir).filter(x => /\.(js|html)$/.test(x))) {
-    const text = fs.readFileSync(new URL(f, dir), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/<!--[\s\S]*?-->/g, '');
-    text.split('\n').forEach((line, i) => check(line, `${f} dòng ${i + 1}`));
+  for (const [f, text] of SOURCES) text.split('\n').forEach((line, i) => check(line, `${f} dòng ${i + 1}`));
+});
+
+test('mọi tiêu đề, nhãn và nút trên giao diện là tiếng Việt', () => {
+  let n = 0;
+  for (const [f, text] of SOURCES.filter(([f]) => f.startsWith('ui/'))) for (const [, a, b, c] of text.matchAll(/(?:title|label|placeholder|aria-label)="([^"]+)"|(?:name|text|title): '([^']+)'|<h[2-4][^>]*>([^<$]+)/g)) {
+    const shown = (a ?? b ?? c).trim();
+    if (!shown || shown === 'Rift Strat AI' || shown === 'Rift Suite') continue;
+    n++;
+    assert.doesNotMatch(shown, ENGLISH, `${f}: ${shown}`);
   }
+  assert.ok(n > 80, `chỉ đọc được ${n} nhãn`);
 });
 
 test('câu đầu của lời cảnh báo mở bằng tên tướng, vì phần cấm bỏ tên rồi hiện câu đó', () => {

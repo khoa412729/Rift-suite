@@ -216,12 +216,6 @@ export function patchEffect(data, name, lane) {
   return dir ? {dir: Math.max(-2, Math.min(2, dir)), v} : null;
 }
 
-/** Món vừa được chỉnh ở bản mới nhất chưa phản ánh vào số liệu. */
-export function itemChange(data, name) {
-  for (const p of freshPatches(data)) { const i = p.items.find(x => x.name === name && x.dir); if (i) return {dir: i.dir, v: p.v}; }
-  return null;
-}
-
 export function restoreUpdates(data, text) {
   let raw;
   try { raw = JSON.parse(text); } catch { raw = null; }
