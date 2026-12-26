@@ -5,7 +5,8 @@ import {data, LANES, randomMatch, wordCount} from './load.mjs';
 import {ORDER, newState, reduce, slotOf, banNames, mineOf} from '../src/state.js';
 import * as A from '../src/advise.js';
 
-const play = (...steps) => steps.reduce(reduce, newState());
+const POOL = ['Brand', 'Braum', 'Blitzcrank', 'Alistar', 'Hwei', 'Janna', 'Karma'];
+const from = championPool => (...steps) => steps.reduce(reduce, newState({championPool})), play = from(POOL), bare = from([]);
 const setup = (change = {}) => [{type: 'SETUP', change: {draftSide: 'second', pickOrder: 3, playerRole: 'support', intendedPrimary: 'Brand', ...change}}, {type: 'CONFIRM', stage: 'setup'}];
 const LETTER = /(?<![\p{L}\p{N}'’&.-])[PQWER](?![\p{L}\p{N}'’])/u;
 
@@ -33,6 +34,16 @@ test('ảnh hưởng của lượt cấm: biết tướng nào hết đáng lo, 
   const gone = A.banImpact(data, play(...setup(), {type: 'BAN', side: 'enemy', name: 'Brand'}));
   assert.ok(gone.gone);
   assert.match(gone.lines[0], /^Brand đã bị cấm/);
+});
+
+test('chưa có tướng thường dùng: vẫn có gợi ý cấm và chọn, không nhắc tới danh sách trống', () => {
+  for (const intendedPrimary of [null, 'Brand']) {
+    const s = bare(...setup({intendedPrimary}), {type: 'BAN', side: 'enemy', name: 'Brand'}, {type: 'CONFIRM', stage: 'ban'}), bans = A.rankBans(data, s), t = A.pickTurn(data, s);
+    assert.equal(bans.length, 3);
+    assert.doesNotMatch(JSON.stringify([bans.map(b => b.why), A.banImpact(data, s).lines]), /thường dùng/);
+    assert.ok(t.best && t.others.length >= 4 && !t.others.includes(t.best), 'tướng đã đứng đầu thì không nhắc lại ở phần lựa chọn khác');
+  }
+  assert.match(A.banImpact(data, bare(...setup(), {type: 'BAN', side: 'enemy', name: 'Brand'})).lines[0], /^Brand đã bị cấm\. Cần chọn tướng dự định khác\.$/);
 });
 
 test('chọn: theo lượt của bạn thì không tính các lượt sau, xem cả đội hình thì có', () => {

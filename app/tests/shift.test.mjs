@@ -58,7 +58,7 @@ test('kèo do Lab tính: chiêu của địch đổi thì báo địch thôi gâ
 
 test('không quá dài: mỗi loại vài dòng, câu nào cũng là câu trọn vẹn', () => {
   const after = patched(Object.keys(data.champions).slice(0, 40).map((name, i) => ({name, dir: i % 2 ? 2 : -2})));
-  for (const s of [me(null), me('support', newState().championPool), me('dragon', ['Jinx', 'Ashe', 'Ezreal'], 'Jinx')]) {
+  for (const s of [me(null), me('support', ['Brand', 'Braum', 'Blitzcrank', 'Alistar', 'Hwei', 'Janna', 'Karma']), me('support'), me('dragon', ['Jinx', 'Ashe', 'Ezreal'], 'Jinx')]) {
     const l = adviceShift(data, after, s);
     assert.ok(l.length && l.length <= 8, String(l.length));
     for (const x of l) assert.match(x.text, /^\S.*\.$/);

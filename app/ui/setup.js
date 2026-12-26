@@ -31,9 +31,9 @@ export function Setup() {
       <div class="roles" role="group" aria-label="Vị trí">${LANES.map(l => html`<button key=${l} type="button" class=${cx('role', s.playerRole === l && 'on')} aria-pressed=${s.playerRole === l} data-role=${l} onClick=${() => set({playerRole: l})}><${Icon} name=${LANE_ICON[l]} size=${22} /><span>${LANE_NAME[l]}</span></button>`)}</div>
       <h3 class="label">Tướng dự định</h3>
       <button type="button" class="select" onClick=${() => pick({kind: 'primary'})} aria-haspopup="dialog" id="primary-pick">${s.intendedPrimary ? html`<${Face} name=${s.intendedPrimary} size=${36} />` : html`<span class="pic face void" style=${{width: 36, height: 36}}><${Icon} name="search" size=${16} /></span>`}<span class="select-text"><strong>${s.intendedPrimary ?? 'Chưa chọn tướng'}</strong>${s.intendedPrimary && s.playerRole && !playsRole(data, s.intendedPrimary, s.playerRole) && html`<small>Trái vị trí ở ${LANE_NAME[s.playerRole]}: trang bị sẽ dựa theo vị trí chính của tướng này.</small>`}</span><${Icon} name="chevron-down" /></button>
-      <h3 class="label">Tướng thường dùng <em>${pool.length}</em></h3>
+      <h3 class="label">Tướng thường dùng${pool.length > 0 && html` <em>${pool.length}</em>`}</h3>
       <div class="chips" id="pool-chips">${pool.map(n => html`<span key=${n} class="chip"><${Face} name=${n} size=${26} /><span>${n}</span><button type="button" aria-label=${`Bỏ ${n} khỏi tướng thường dùng`} onClick=${() => act({type: 'POOL_TOGGLE', name: n})}><${Icon} name="x" size=${14} /></button></span>`)}<${Btn} icon="plus" kind="dash" onClick=${() => pick({kind: 'pool'})} aria-haspopup="dialog" id="pool-add">Thêm tướng<//></div>
-      ${!pool.length && html`<${Empty}>Thêm vài tướng để có gợi ý khi tướng dự định bị cấm hoặc bị khắc chế.<//>`}
+      ${!pool.length && html`<${Empty}>Không bắt buộc. Khi có danh sách này, gợi ý chọn sẽ ưu tiên những tướng bạn chơi được.<//>`}
     <//>
     <${Module} title="Tóm tắt thiết lập" icon="list-checks" id="match-configuration" class="config">
       <dl class="config-grid">

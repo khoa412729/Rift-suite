@@ -2694,18 +2694,18 @@ return {chores, versus, scorePick, suggestPicks, suggestBans, suggestTurn, sugge
 const $src_state = (() => {
 const {LANES} = $src_base;
 
-const VERSION = 3;
+const VERSION = 4;
 const STAGES = ['setup', 'ban', 'pick', 'ready'];
 const UNKNOWN = '?';
 const ROUNDS = [['B1'], ['R1', 'R2'], ['B2', 'B3'], ['R3', 'R4'], ['B4', 'B5'], ['R5']];
 const ORDER = ROUNDS.flat();
-const DEFAULT_POOL = ['Brand', 'Braum', 'Blitzcrank', 'Alistar', 'Hwei', 'Janna', 'Karma'];
+const PREFILLED = ['Brand', 'Braum', 'Blitzcrank', 'Alistar', 'Hwei', 'Janna', 'Karma'];
 const METAS = [0.4, 1, 1.6];
 
 const five = () => [null, null, null, null, null];
 const emptyDraft = () => Object.fromEntries(ORDER.map(id => [id, {champion: null, role: null}]));
 
-const newState = ({matchId = 1, championPool = DEFAULT_POOL, playerRole = null, meta = 1} = {}) => ({
+const newState = ({matchId = 1, championPool = [], playerRole = null, meta = 1} = {}) => ({
 v: VERSION, matchId, stage: 'setup',
 draftSide: null, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
 allyBans: five(), enemyBans: five(), myBan: null, draft: emptyDraft(),
@@ -2822,7 +2822,7 @@ return {draftSide: first ? 'first' : 'second', pickOrder: (raw.slot ?? 0) + 1, p
 
 function readState(given, data, {pool = null} = {}) {
 if (!given || typeof given !== 'object' || Array.isArray(given)) return {state: null, issues: ['Nội dung này không phải một trận đã lưu.']};
-const raw = given.v === 2 ? fromV2(given, pool ?? DEFAULT_POOL) : given;
+const raw = given.v === 2 ? fromV2(given, pool ?? []) : given;
 if (!raw.draft && !raw.championPool && !raw.allyBans) return {state: null, issues: ['Không tìm thấy dữ liệu trận trong nội dung này.']};
 const issues = [], known = n => typeof n === 'string' && Object.hasOwn(data.champions, n), o = raw.overrides ?? {}, short = n => String(n).slice(0, 24);
 const s = newState({matchId: Number.isInteger(raw.matchId) && raw.matchId > 0 ? raw.matchId : 1});
@@ -2832,6 +2832,7 @@ s.playerRole = LANES.includes(raw.playerRole) ? raw.playerRole : null;
 s.intendedPrimary = known(raw.intendedPrimary) ? raw.intendedPrimary : null;
 if (raw.intendedPrimary && !s.intendedPrimary) issues.push('Đã bỏ tướng dự định không có trong dữ liệu.');
 if (Array.isArray(raw.championPool)) s.championPool = [...new Set(raw.championPool.filter(known))];
+if (raw.v === 3 && PREFILLED.every((n, i) => s.championPool[i] === n)) s.championPool = s.championPool.slice(PREFILLED.length);
 for (const key of ['allyBans', 'enemyBans']) {
 const seen = new Set();
 s[key] = five().map((_, i) => {
@@ -2861,7 +2862,7 @@ return {state: settle(s), issues};
 const STALE = 3 * 36e5;
 const isStale = (saved, now) => Number.isFinite(saved?.at) && now - saved.at > STALE;
 
-return {VERSION, STAGES, UNKNOWN, ROUNDS, ORDER, DEFAULT_POOL, METAS, newState, slotOf, sideOf, mineOf, redSide, setupReady, draftDone, backupPool, banNames, slotHolding, outlook, following, nextSlot, isEmpty, canEnter, reduce, history, readState, isStale};
+return {VERSION, STAGES, UNKNOWN, ROUNDS, ORDER, METAS, newState, slotOf, sideOf, mineOf, redSide, setupReady, draftDone, backupPool, banNames, slotHolding, outlook, following, nextSlot, isEmpty, canEnter, reduce, history, readState, isStale};
 })();
 const $src_advise = (() => {
 const {LANES, cap, join, damageOf, lanesOf} = $src_base;
@@ -2940,14 +2941,14 @@ function banImpact(data, s) {
 const lane = s.playerRole ?? 'support', bans = banNames(s), pool = s.championPool, left = pool.filter(n => !bans.includes(n)), lost = pool.filter(n => bans.includes(n)), primary = s.intendedPrimary, gone = Boolean(primary && bans.includes(primary));
 const targets = [...new Set([...(primary && !gone ? [primary] : []), ...left])], removed = bans.map(b => ({name: b, eases: targets.filter(t => severity(data, t, lane, b).value >= HURT)})).filter(x => x.eases.length).sort((a, b) => b.eases.length - a.eases.length);
 const remain = rankBans(data, s, 6).filter(x => x.own?.value >= HURT || x.hurt.length).slice(0, 3), unknown = [...s.allyBans, ...s.enemyBans].filter(n => n === UNKNOWN).length, lines = [];
-if (gone) lines.push(`${primary} đã bị cấm. ${left.length ? `Chuyển sang ${join(left.slice(0, 3))}.` : 'Không còn tướng thường dùng nào, cần chọn thêm.'}`);
+if (gone) lines.push(`${primary} đã bị cấm. ${left.length ? `Chuyển sang ${join(left.slice(0, 3))}.` : pool.length ? 'Không còn tướng thường dùng nào, cần chọn thêm.' : 'Cần chọn tướng dự định khác.'}`);
 else if (primary) {
 const eased = removed.filter(x => x.eases.includes(primary)).map(x => x.name), worst = remain.find(x => x.own?.value >= HURT);
 if (eased.length) lines.push(`${primary} không còn phải lo ${join(eased.slice(0, 3))}, chọn sớm an toàn hơn.`); else if (bans.length) lines.push(`Các lượt cấm chưa loại tướng nào khắc chế ${primary}.`);
 if (worst) lines.push(`${worst.name} chưa bị cấm, là mối lo lớn nhất cho ${primary}.`);
 } else {
 if (removed[0]) lines.push(`${removed[0].name} gây khó cho ${removed[0].eases.length} tướng thường dùng của bạn, nay đã bị cấm.`);
-if (!left.length) lines.push('Không còn tướng thường dùng nào, cần chọn thêm.');
+if (pool.length && !left.length) lines.push('Không còn tướng thường dùng nào, cần chọn thêm.');
 }
 if (lost.length) lines.push(`Không dùng được ${join(lost)} vì đã bị cấm.`);
 if (unknown) lines.push(`${unknown} lượt cấm không rõ tướng: gợi ý có thể nêu tướng đã bị cấm.`);
@@ -2990,7 +2991,7 @@ return speak({id, side, picks: picks.map(p => ({name: p.name, lane: p.lane, text
 function pickTurn(data, s) {
 const v = view(data, s), ranks = rankPicks(data, s, v), me = mineOf(s), {best} = ranks, why = best && explain(data, best), said = new Set(why ? [...why.good, ...why.bad].map(r => r.text) : []), more = (...kinds) => best ? best.reasons.filter(r => kinds.includes(r.kind) && !said.has(r.text) && Math.abs(r.score) >= 0.3).slice(0, 3) : [];
 const {avoid} = suggestPicks(data, v.draft, 3);
-return {v, ranks, best, why, mine: me ? evaluate(data, v, me) : null, alternatives: ranks.pool.filter(x => x !== best).slice(0, 5), warnings: more('countered', 'open', 'minus'), synergies: more('synergy', 'style'), avoid: avoid && avoid.name !== best?.name ? {name: avoid.name, text: speak(avoid.reasons[0].text)} : null, next: nextTurn(data, s)};
+return {v, ranks, best, others: ranks.outside.filter(x => x !== best), why, mine: me ? evaluate(data, v, me) : null, alternatives: ranks.pool.filter(x => x !== best).slice(0, 5), warnings: more('countered', 'open', 'minus'), synergies: more('synergy', 'style'), avoid: avoid && avoid.name !== best?.name ? {name: avoid.name, text: speak(avoid.reasons[0].text)} : null, next: nextTurn(data, s)};
 }
 const wrongLane = (data, name, lane) => name && lane && !playsRole(data, name, lane) ? {name, to: lanesOf(data, name)[0]} : null;
 const quickPicks = s => [...new Set([s.intendedPrimary, ...backupPool(s)].filter(Boolean))].filter(n => !banNames(s).includes(n) && [null, slotOf(s)].includes(slotHolding(s, n)));
@@ -3112,9 +3113,9 @@ return html`<div class="stage setup">
 <div class="roles" role="group" aria-label="Vị trí">${LANES.map(l => html`<button key=${l} type="button" class=${cx('role', s.playerRole === l && 'on')} aria-pressed=${s.playerRole === l} data-role=${l} onClick=${() => set({playerRole: l})}><${Icon} name=${LANE_ICON[l]} size=${22} /><span>${LANE_NAME[l]}</span></button>`)}</div>
 <h3 class="label">Tướng dự định</h3>
 <button type="button" class="select" onClick=${() => pick({kind: 'primary'})} aria-haspopup="dialog" id="primary-pick">${s.intendedPrimary ? html`<${Face} name=${s.intendedPrimary} size=${36} />` : html`<span class="pic face void" style=${{width: 36, height: 36}}><${Icon} name="search" size=${16} /></span>`}<span class="select-text"><strong>${s.intendedPrimary ?? 'Chưa chọn tướng'}</strong>${s.intendedPrimary && s.playerRole && !playsRole(data, s.intendedPrimary, s.playerRole) && html`<small>Trái vị trí ở ${LANE_NAME[s.playerRole]}: trang bị sẽ dựa theo vị trí chính của tướng này.</small>`}</span><${Icon} name="chevron-down" /></button>
-<h3 class="label">Tướng thường dùng <em>${pool.length}</em></h3>
+<h3 class="label">Tướng thường dùng${pool.length > 0 && html` <em>${pool.length}</em>`}</h3>
 <div class="chips" id="pool-chips">${pool.map(n => html`<span key=${n} class="chip"><${Face} name=${n} size=${26} /><span>${n}</span><button type="button" aria-label=${`Bỏ ${n} khỏi tướng thường dùng`} onClick=${() => act({type: 'POOL_TOGGLE', name: n})}><${Icon} name="x" size=${14} /></button></span>`)}<${Btn} icon="plus" kind="dash" onClick=${() => pick({kind: 'pool'})} aria-haspopup="dialog" id="pool-add">Thêm tướng<//></div>
-${!pool.length && html`<${Empty}>Thêm vài tướng để có gợi ý khi tướng dự định bị cấm hoặc bị khắc chế.<//>`}
+${!pool.length && html`<${Empty}>Không bắt buộc. Khi có danh sách này, gợi ý chọn sẽ ưu tiên những tướng bạn chơi được.<//>`}
 <//>
 <${Module} title="Tóm tắt thiết lập" icon="list-checks" id="match-configuration" class="config">
 <dl class="config-grid">
@@ -3137,17 +3138,18 @@ const {UNKNOWN, backupPool, banNames} = $src_state;
 const {rates, mainLane, rankBans, counterMatrix, banImpact, metaRows} = $src_advise;
 
 function PrimaryCard() {
-const {data, s, pick} = useApp(), n = s.intendedPrimary, banned = n && banNames(s).includes(n), r = n && rates(data, n, s.playerRole);
+const {data, s, pick} = useApp(), n = s.intendedPrimary, own = s.championPool.length > 0, banned = n && banNames(s).includes(n), r = n && rates(data, n, s.playerRole);
 return html`<section class=${cx('primary-card', banned && 'is-banned')} aria-label="Tướng dự định">
 ${n ? html`<${Face} name=${n} size=${76} dead=${banned} />` : html`<span class="pic face void" style=${{width: 76, height: 76}}><${Icon} name="crown" size=${28} /></span>`}
-<div class="primary-text"><span class="eyebrow gold">Tướng dự định</span><h2>${n ?? 'Chưa chọn tướng'}</h2><p>${banned ? 'Đã bị cấm. Hãy dùng tướng thường dùng hoặc chọn lại.' : n ? data.champions[n].role : 'Gợi ý cấm đang tính theo các tướng thường dùng.'}</p>${r && !banned && html`<p class="stats">${LANE_NAME[s.playerRole]}: thắng ${pct(r.win)}, được chọn ${pct(r.pick)}</p>`}</div>
+<div class="primary-text"><span class="eyebrow gold">Tướng dự định</span><h2>${n ?? 'Chưa chọn tướng'}</h2><p>${banned ? own ? 'Đã bị cấm. Hãy dùng tướng thường dùng hoặc chọn lại.' : 'Đã bị cấm. Hãy chọn tướng khác.' : n ? data.champions[n].role : own ? 'Gợi ý cấm đang tính theo các tướng thường dùng.' : 'Gợi ý cấm đang tính theo tỉ lệ thắng, chọn và cấm chung.'}</p>${r && !banned && html`<p class="stats">${LANE_NAME[s.playerRole]}: thắng ${pct(r.win)}, được chọn ${pct(r.pick)}</p>`}</div>
 <button type="button" class="icon-btn" aria-label=${n ? 'Đổi tướng dự định' : 'Chọn tướng dự định'} onClick=${() => pick({kind: 'primary'})}><${Icon} name="chevron-right" size=${20} /></button>
 </section>`;
 }
 function PoolOverview() {
 const {data, s, pick} = useApp(), bans = banNames(s), pool = backupPool(s), alive = pool.filter(n => !bans.includes(n)).length;
+if (!pool.length) return null;
 return html`<${Module} title="Tướng thường dùng" icon="users" aside=${`Còn ${alive}/${pool.length}`} id="pool-overview">
-${pool.length ? html`<ul class="pool-grid">${pool.map(n => { const r = rates(data, n, s.playerRole), out = bans.includes(n); return html`<li key=${n} class=${cx('pool-tile', out && 'out')}><${Face} name=${n} size=${44} dead=${out} /><div><strong>${n}</strong><small>${out ? 'Đã bị cấm' : r ? `Thắng ${pct(r.win)} · Chọn ${pct(r.pick)}` : `Chưa có số liệu ở ${LANE_NAME[s.playerRole]}`}</small></div></li>`; })}</ul>` : html`<${Empty}>Chưa có tướng thường dùng nào.<//>`}
+<ul class="pool-grid">${pool.map(n => { const r = rates(data, n, s.playerRole), out = bans.includes(n); return html`<li key=${n} class=${cx('pool-tile', out && 'out')}><${Face} name=${n} size=${44} dead=${out} /><div><strong>${n}</strong><small>${out ? 'Đã bị cấm' : r ? `Thắng ${pct(r.win)} · Chọn ${pct(r.pick)}` : `Chưa có số liệu ở ${LANE_NAME[s.playerRole]}`}</small></div></li>`; })}</ul>
 <${Btn} icon="plus" kind="dash" onClick=${() => pick({kind: 'pool'})}>Sửa danh sách<//>
 <//>`;
 }
@@ -3155,7 +3157,6 @@ const Why = ({list}) => html`<ul class="why">${list.map((w, i) => html`<li key=$
 const PART = [['primary', 'Khắc chế tướng dự định'], ['pool', 'Khắc chế tướng thường dùng'], ['meta', 'Hay bị cấm']];
 function Matrix({s, data, foes}) {
 const m = counterMatrix(data, s, foes);
-if (!m.cols.length) return html`<${Empty}>Cần tướng dự định hoặc tướng thường dùng để lập bảng.<//>`;
 return html`<div class="scroll-x"><table class="matrix"><caption class="sr">Mức gây khó của từng tướng nên cấm với tướng của bạn</caption><thead><tr><th scope="col">Tướng địch</th>${m.cols.map(c => html`<th key=${c} scope="col"><${Face} name=${c} size=${28} title=${c} /></th>`)}</tr></thead>
 <tbody>${m.rows.map(r => html`<tr key=${r.name}><th scope="row"><${Face} name=${r.name} size=${28} /><span>${r.name}</span></th>${r.cells.map(c => html`<td key=${c.name} class=${`lv${c.level}`} title=${c.text ?? 'Không có khắc chế đáng kể'}>${['·', 'Nhẹ', 'Vừa', 'Nặng'][c.level]}</td>`)}</tr>`)}</tbody></table></div>`;
 }
@@ -3174,7 +3175,7 @@ ${s.myBan ? html`<div class="rec"><${Face} name=${s.myBan} size=${72} tone="enem
 <${Btn} icon="search" id="ban-other" disabled=${full} aria-haspopup="dialog" onClick=${() => pick({kind: 'ban', side: 'ally', i: s.allyBans.indexOf(null), mine: true})}>Bạn cấm tướng khác<//>`
 : html`<${Empty}>Không còn tướng nào cần gợi ý cấm.<//>`}
 ${Extra && html`<${Extra} />`}
-${list.length > 0 && html`<${Fold} label="Bảng khắc chế"><${Matrix} s=${s} data=${data} foes=${list.map(x => x.name)} /><//>`}
+${list.length > 0 && (s.intendedPrimary || s.championPool.length > 0) && html`<${Fold} label="Bảng khắc chế"><${Matrix} s=${s} data=${data} foes=${list.map(x => x.name)} /><//>`}
 <${Fold} label=${`Tướng phổ biến ở ${LANE_NAME[s.playerRole]}`}><div class="scroll-x"><table class="matrix meta"><caption class="sr">Số liệu các tướng ở vị trí ${LANE_NAME[s.playerRole]}</caption><thead><tr><th scope="col">Tướng</th><th scope="col">Thắng</th><th scope="col">Chọn</th><th scope="col">Cấm</th></tr></thead><tbody>${meta.map(r => html`<tr key=${r.name}><th scope="row"><${Face} name=${r.name} size=${28} /><span>${r.name}</span></th><td>${pct(r.win)}</td><td>${pct(r.pick)}</td><td>${pct(r.ban)}</td></tr>`)}</tbody></table></div><//>
 <//>`;
 }
@@ -3186,9 +3187,10 @@ ${n === UNKNOWN ? html`<span class="pic face void unknown" style=${{width: 48, h
 }
 function Impact() {
 const {data, s} = useApp(), x = useMemo(() => banImpact(data, s), [data, s]);
-if (!x.unique) return null;
+const pool = s.championPool.length;
+if (!x.unique || !s.intendedPrimary && !pool && !x.lines.length) return null;
 return html`<${Module} title="Ảnh hưởng của lượt cấm" icon="scan-line" id="ban-impact">
-<dl class="numbers"><div><dt>Tướng đã cấm</dt><dd id="unique-bans">${x.unique}</dd></div><div><dt>Tướng thường dùng còn lại</dt><dd>${x.left.length}<small>/${s.championPool.length}</small></dd></div><div><dt>Khắc chế đã loại</dt><dd class=${x.removed.length ? 'ok' : ''}>${x.removed.length}</dd></div></dl>
+<dl class="numbers"><div><dt>Tướng đã cấm</dt><dd id="unique-bans">${x.unique}</dd></div>${pool > 0 && html`<div><dt>Tướng thường dùng còn lại</dt><dd>${x.left.length}<small>/${pool}</small></dd></div>`}<div><dt>Khắc chế đã loại</dt><dd class=${x.removed.length ? 'ok' : ''}>${x.removed.length}</dd></div></dl>
 ${x.lines.length > 0 && html`<ul class="bullets">${x.lines.map((l, i) => html`<li key=${i}>${l}</li>`)}</ul>`}
 ${x.removed.length > 0 && html`<h3 class="label">Khắc chế đã bị loại</h3><ul class="mini">${x.removed.slice(0, 4).map(r => html`<li key=${r.name}><${Face} name=${r.name} size=${30} dead /><span><strong>${r.name}</strong> từng gây khó cho ${r.eases.slice(0, 3).join(', ')}${r.eases.length > 3 ? ` và ${r.eases.length - 3} tướng khác` : ''}</span></li>`)}</ul>`}
 ${x.remain.length > 0 && html`<h3 class="label">Mối lo còn lại</h3><ul class="mini">${x.remain.map(r => html`<li key=${r.name}><${Face} name=${r.name} size=${30} tone="enemy" /><span><strong>${r.name}</strong> ${r.own?.value >= 1.5 ? `khắc chế ${s.intendedPrimary}` : `gây khó cho ${r.hurt.length} tướng thường dùng`}${mainLane(data, r.name) ? `, thường ở vị trí ${LANE_NAME[mainLane(data, r.name)]}` : ''}</span></li>`)}</ul>`}
@@ -3242,8 +3244,8 @@ return html`<li class="option"><div class="option-top"><${Face} name=${x.name} s
 <p>${x.taken ? `Lúc tới lượt bạn vẫn còn, sau đó ${x.taken} đã chọn.` : text ?? 'Không có điểm nào nổi bật hơn.'}${risk ? html` <span class="risk">${risk.text}</span>` : ''}</p></li>`;
 }
 function Engine({turn: t}) {
-const {s, act, extra} = useApp(), mine = slotOf(s), {best, ranks} = t, take = name => act({type: 'PICK', id: mine, name}), {scope} = s.overrides, chosen = s.draft[mine].champion, Extra = extra?.Pick;
-const seen = Object.keys(t.v.draft.enemies).length, mates = Object.keys(t.v.draft.allies).length;
+const {s, act, extra} = useApp(), mine = slotOf(s), {best} = t, take = name => act({type: 'PICK', id: mine, name}), {scope} = s.overrides, chosen = s.draft[mine].champion, Extra = extra?.Pick;
+const others = html`<ol class="options" id="pick-others">${t.others.map(x => html`<${Option} key=${x.name} x=${x} onTake=${take} mine=${mine} why=${t.why} />`)}</ol>`, seen = Object.keys(t.v.draft.enemies).length, mates = Object.keys(t.v.draft.allies).length;
 return html`<${Module} title="Gợi ý chọn" icon="brain" id="pick-engine">
 <${Segmented} label="Tính theo" value=${scope} onChange=${v => act({type: 'OVERRIDE', change: {scope: v}})} options=${[{id: 'turn', name: 'Lượt của bạn'}, {id: 'full', name: 'Cả đội hình'}]} />
 <p class="note" id="scope-note">${scope === 'turn' ? `Trước lượt ${mine}: ${seen} tướng địch, ${mates} đồng đội.${t.v.hidden.length ? ` Chưa tính ${t.v.hidden.length} tướng chọn sau bạn.` : ''}` : `Toàn bộ đội hình đang ghi: ${seen} tướng địch, ${mates} đồng đội.`}</p>
@@ -3256,13 +3258,13 @@ ${Extra && html`<${Extra} />`}
 ${(t.warnings.length > 0 || t.avoid) && html`<h3 class="label">Cần lưu ý</h3><${Reasons} list=${[...t.warnings, ...t.avoid ? [{score: -1, src: 'counter', text: `Không nên chọn ${t.avoid.name}. ${t.avoid.text}`}] : []]} />`}
 ${t.synergies.length > 0 && html`<h3 class="label">Phối hợp với đồng đội</h3><${Reasons} list=${t.synergies} />`}
 ${t.alternatives.length > 0 && html`<h3 class="label">Lựa chọn khác của bạn</h3><p class="note">Chỉ nêu điểm khác với ${best.name}.</p><ol class="options" id="pick-alternatives">${t.alternatives.map(x => html`<${Option} key=${x.name} x=${x} onTake=${take} mine=${mine} why=${t.why} />`)}</ol>`}
-${ranks.outside.length > 0 && html`<${Fold} label="Ngoài danh sách thường dùng" count=${ranks.outside.length}><ol class="options">${ranks.outside.map(x => html`<${Option} key=${x.name} x=${x} onTake=${take} mine=${mine} why=${t.why} />`)}</ol><//>`}` : html`<${Empty}>Không còn tướng nào chọn được ở vị trí này.<//>`}
+${t.others.length > 0 && (s.championPool.length ? html`<${Fold} label="Ngoài danh sách thường dùng" count=${t.others.length}>${others}<//>` : html`<h3 class="label">Lựa chọn khác ở ${LANE_NAME[s.playerRole]}</h3><p class="note">Chỉ nêu điểm khác với ${best.name}.</p>${others}`)}` : html`<${Empty}>Không còn tướng nào chọn được ở vị trí này.<//>`}
 <//>`;
 }
 function Status() {
-const {s} = useApp(), n = ORDER.filter(id => s.draft[id].champion).length, r = ORDER.filter(id => s.draft[id].role).length, next = nextSlot(s), bans = banNames(s), pool = [...new Set([s.intendedPrimary, ...s.championPool].filter(Boolean))], left = pool.filter(x => !bans.includes(x) && [null, slotOf(s)].includes(slotHolding(s, x))).length;
+const {s} = useApp(), n = ORDER.filter(id => s.draft[id].champion).length, r = ORDER.filter(id => s.draft[id].role).length, next = nextSlot(s), bans = banNames(s), own = s.championPool.length > 0, pool = [...new Set([s.intendedPrimary, ...s.championPool].filter(Boolean))], left = pool.filter(x => !bans.includes(x) && [null, slotOf(s)].includes(slotHolding(s, x))).length;
 return html`<${Module} title="Tiến độ" icon="list-checks" id="draft-status">
-<dl class="numbers four"><div><dt>Tướng</dt><dd id="recorded-champions">${n}<small>/10</small></dd></div><div><dt>Vị trí</dt><dd id="recorded-roles">${r}<small>/10</small></dd></div><div><dt>Thường dùng</dt><dd>${left}<small>/${pool.length}</small></dd></div><div><dt>Lượt kế tiếp</dt><dd class=${next && sideOf(s, next)}>${next ?? 'Xong'}</dd></div></dl>
+<dl class=${cx('numbers', own && 'four')}><div><dt>Tướng</dt><dd id="recorded-champions">${n}<small>/10</small></dd></div><div><dt>Vị trí</dt><dd id="recorded-roles">${r}<small>/10</small></dd></div>${own && html`<div><dt>Thường dùng</dt><dd>${left}<small>/${pool.length}</small></dd></div>`}<div><dt>Lượt kế tiếp</dt><dd class=${next && sideOf(s, next)}>${next ?? 'Xong'}</dd></div></dl>
 <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow=${n} aria-label="Số tướng đã ghi">${ORDER.map(id => html`<i key=${id} class=${cx(s.draft[id].champion && (id === slotOf(s) ? 'own' : sideOf(s, id)))} />`)}</div>
 <//>`;
 }

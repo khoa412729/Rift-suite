@@ -358,14 +358,14 @@ test('nút Quay lại của máy đóng bảng trước, rồi về bước trư
 
 test('tướng thường dùng: thêm, bỏ, còn nguyên khi mở lại và khi sang trận mới', async () => {
   const a = await open(), chips = () => a.page.$$eval('#pool-chips .chip > span:nth-child(2)', l => l.map(x => x.textContent));
+  assert.deepEqual(await chips(), [], 'app không tự điền tướng nào');
   await a.page.click('#pool-add');
   await a.page.click('[data-filter=all]');
-  await a.page.fill('#champion-search', 'vi');
-  await a.page.click('[data-champion=Vi]');
+  for (const n of ['Vi', 'Brand', 'Garen']) { await a.page.fill('#champion-search', n); await a.page.click(`[data-champion=${n}]`); }
   await a.page.click('.sheet-foot .btn');
   await a.page.click('#pool-chips [aria-label^="Bỏ Brand"]');
   const now = await chips();
-  assert.ok(now.includes('Vi') && !now.includes('Brand'));
+  assert.deepEqual(now, ['Vi', 'Garen']);
   await a.setup({role: 'support', order: 4});
   await a.page.reload();
   assert.deepEqual(await chips(), now);
@@ -373,7 +373,7 @@ test('tướng thường dùng: thêm, bỏ, còn nguyên khi mở lại và khi
   assert.deepEqual(await chips(), now);
   assert.equal(await a.page.getAttribute('[data-role=support]', 'aria-pressed'), 'true', 'trận mới giữ vị trí');
   await a.menu('reset');
-  assert.ok((await chips()).includes('Brand'), 'đặt lại thì về mặc định');
+  assert.deepEqual(await chips(), [], 'đặt lại thì trống');
   await a.page.click('#toast-undo');
   assert.deepEqual(await chips(), now, 'hoàn tác được');
   await a.done();
@@ -420,8 +420,12 @@ test('dán bản cập nhật có số liệu: cho biết lời khuyên nào đ�
   await a.page.waitForFunction(() => !/Nasus lên/.test(document.querySelector('#advice-shift').textContent) && !/Đang so sánh/.test(document.querySelector('#advice-shift').textContent));
   await a.page.selectOption('.changes li:has-text("Nasus") select', '1');
   await a.page.click('#paste-apply');
+  const kept = () => a.page.evaluate(() => Object.values(localStorage).find(v => v.includes('"9.2"')) ?? null);
+  assert.ok(await kept(), 'ghi ngay trong lượt chạm');
+  // Tải lại ngay sau khi ghi thì đôi khi Chromium vẫn đưa bộ nhớ cũ cho trang mới; tải thêm một lần là thấy. App không ghi thì cả hai lần đều thiếu.
   await a.page.reload();
-  const saved = JSON.parse(await a.page.evaluate(() => Object.entries(localStorage).find(([, v]) => v.includes('"9.2"'))[1]));
+  if (!await kept()) await a.page.reload();
+  const saved = JSON.parse(await kept());
   assert.deepEqual(saved.patches[0].champions[0].facts.map(f => f.key), ['Q', 'hp']);
   await a.done();
 });
@@ -505,6 +509,22 @@ test('xóa một tướng tự thêm đang nằm trong tướng thường dùng:
   assert.match(await a.text('#pool-chips'), /Lee Sin/, 'vẫn hoàn tác được');
   assert.doesNotMatch(await a.text('#pool-chips'), /Tướng Thử/);
   await a.done();
+});
+
+test('chưa có tướng thường dùng: các bước vẫn gợi ý đủ, không hiện danh sách trống hay số 0/0', async () => {
+  for (const primary of [null, 'Vi']) {
+    const a = await open(393, 727), clean = async where => { assert.doesNotMatch(await a.text('main'), /0\/0|thường dùng/i, where); await a.fits(where); };
+    assert.match(await a.text('#player-setup'), /Không bắt buộc\. Khi có danh sách này, gợi ý chọn sẽ ưu tiên những tướng bạn chơi được\./);
+    if (primary) { await a.page.click('#primary-pick'); await a.type('vi'); }
+    await a.setup({role: 'jungle', order: 2}); await a.next();
+    await clean('cấm');
+    assert.equal(await a.has('#pool-overview'), false);
+    await a.page.click('#ban-now'); await a.ban('enemy', 'blitz', 'yasuo'); await clean('đã cấm');
+    await a.next(); await a.pick('B1', 'garen'); await clean('chọn');
+    const best = await a.text('#recommended-pick'), others = await a.page.$$eval('#pick-others .option-text strong', l => l.map(x => x.textContent));
+    assert.ok(others.length >= 4 && !others.some(n => n.startsWith(best)), `${best} / ${others}`);
+    await a.done();
+  }
 });
 
 test('lưu ra tệp rồi mở lại trên máy khác: đủ trận, tướng thường dùng, cập nhật; tệp lạ thì báo; mở được tệp của bản cũ', async () => {

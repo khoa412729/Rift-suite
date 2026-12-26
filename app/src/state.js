@@ -1,20 +1,21 @@
 // Trạng thái của một trận: một nơi duy nhất giữ những gì người chơi đã nhập. Mọi gợi ý đều tính lại từ đây. Hàm thuần.
 import {LANES} from './base.js';
 
-export const VERSION = 3;
+export const VERSION = 4;
 export const STAGES = ['setup', 'ban', 'pick', 'ready'];
 /** Lượt cấm có thật nhưng không ghi lại được. Khác với null là chưa ghi. */
 export const UNKNOWN = '?';
 /** Mười lượt chọn theo sáu vòng. B là đội chọn trước, R là đội chọn sau. */
 export const ROUNDS = [['B1'], ['R1', 'R2'], ['B2', 'B3'], ['R3', 'R4'], ['B4', 'B5'], ['R5']];
 export const ORDER = ROUNDS.flat();
-export const DEFAULT_POOL = ['Brand', 'Braum', 'Blitzcrank', 'Alistar', 'Hwei', 'Janna', 'Karma'];
+/** Bản 3 trở về trước tự điền sẵn bảy tướng này làm tướng thường dùng. */
+const PREFILLED = ['Brand', 'Braum', 'Blitzcrank', 'Alistar', 'Hwei', 'Janna', 'Karma'];
 export const METAS = [0.4, 1, 1.6];
 
 const five = () => [null, null, null, null, null];
 const emptyDraft = () => Object.fromEntries(ORDER.map(id => [id, {champion: null, role: null}]));
 
-export const newState = ({matchId = 1, championPool = DEFAULT_POOL, playerRole = null, meta = 1} = {}) => ({
+export const newState = ({matchId = 1, championPool = [], playerRole = null, meta = 1} = {}) => ({
   v: VERSION, matchId, stage: 'setup',
   draftSide: null, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
   allyBans: five(), enemyBans: five(), myBan: null, draft: emptyDraft(),
@@ -146,7 +147,7 @@ function fromV2(raw, pool) {
 /** Đọc lại một trận đã lưu hoặc được nhập vào. Phần sai thì bỏ và ghi lại lý do, không làm hỏng cả trận. */
 export function readState(given, data, {pool = null} = {}) {
   if (!given || typeof given !== 'object' || Array.isArray(given)) return {state: null, issues: ['Nội dung này không phải một trận đã lưu.']};
-  const raw = given.v === 2 ? fromV2(given, pool ?? DEFAULT_POOL) : given;
+  const raw = given.v === 2 ? fromV2(given, pool ?? []) : given;
   if (!raw.draft && !raw.championPool && !raw.allyBans) return {state: null, issues: ['Không tìm thấy dữ liệu trận trong nội dung này.']};
   const issues = [], known = n => typeof n === 'string' && Object.hasOwn(data.champions, n), o = raw.overrides ?? {}, short = n => String(n).slice(0, 24);
   const s = newState({matchId: Number.isInteger(raw.matchId) && raw.matchId > 0 ? raw.matchId : 1});
@@ -156,6 +157,8 @@ export function readState(given, data, {pool = null} = {}) {
   s.intendedPrimary = known(raw.intendedPrimary) ? raw.intendedPrimary : null;
   if (raw.intendedPrimary && !s.intendedPrimary) issues.push('Đã bỏ tướng dự định không có trong dữ liệu.');
   if (Array.isArray(raw.championPool)) s.championPool = [...new Set(raw.championPool.filter(known))];
+  // Còn nguyên cả bảy ở đầu danh sách là do app điền, không phải người chơi chọn: bỏ đúng phần đó.
+  if (raw.v === 3 && PREFILLED.every((n, i) => s.championPool[i] === n)) s.championPool = s.championPool.slice(PREFILLED.length);
   for (const key of ['allyBans', 'enemyBans']) {
     const seen = new Set();
     s[key] = five().map((_, i) => {
