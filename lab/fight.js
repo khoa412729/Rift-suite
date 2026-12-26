@@ -89,6 +89,8 @@ const reachOf = (core, me) => kitOf(core, me).find(({key, f}) => key !== 'P' && 
 const mobile = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)));
 const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)) && !f.has.has('aimed') && !f.has.has('needshit'));
 /** Đáng đánh trước hay không: gây nhiều sát thương, nhanh hạ, khó thoát, và không có chiêu làm mình phí sát thương. `skew` là phần cân thêm của từng lối đánh, như tường chặn đạn với người bắn từ xa. Kèm những lý do nổi bật so với cả đội địch; `thin` cho biết đội địch có ai mỏng không. */
+/** Tướng đang mạnh hơn hẳn phần còn lại, tức hơn khoảng hai món trang bị: đáng hạ hơn, đáng đề phòng hơn và đáng bảo vệ hơn chừng này. */
+export const swell = strong => n => strong.includes(n) ? 1.6 : 1;
 export function targetOf(core, me, foes, skew = () => 1) {
   const rows = foes.map(([lane, who]) => {
     const stuck = trouble(core, me, who), deny = Math.max(0, ...stuck.filter(x => x.group === 'deny').map(x => x.w)), last = stuck.some(x => x.kind === 'undying'), still = !escapes(core, who);
@@ -113,13 +115,13 @@ export function saverOf(core, mates) {
 }
 
 /** Cách đánh giao tranh của `me` trong trận này. Không có trong Core hoặc chưa biết địch là ai thì trả về null. */
-export function fightPlan(core, {me, allies, enemies}) {
+export function fightPlan(core, {me, allies, enemies, strong = []}) {
   const [foes, mates] = [enemies, allies].map(side => Object.entries(side).filter(([, n]) => known(core, n)));
   if (!known(core, me) || !foes.length) return null;
   const all = foes.flatMap(([, n]) => trouble(core, me, n)), first = g => all.filter(x => x.group === g).sort((a, b) => b.w - a.w);
   const wait = first('lock').filter((x, i, l) => x.w >= 0.6 && l.findIndex(y => y.who === x.who) === i);
   return {
-    when: wait.length ? 'wait' : 'early', wait: wait.slice(0, 2), reach: reachOf(core, me), target: targetOf(core, me, foes), front: mates.some(([lane, n]) => isFrontline(core, n, lane)), known: mates.length,
+    when: wait.length ? 'wait' : 'early', wait: wait.slice(0, 2), reach: reachOf(core, me), target: targetOf(core, me, foes, swell(strong)), front: mates.some(([lane, n]) => isFrontline(core, n, lane)), known: mates.length,
     opener: openerOf(core, mates), saver: saverOf(core, mates), deny: first('deny'), last: first('last').sort((a, b) => (b.kind === 'undying') - (a.kind === 'undying'))[0] ?? null,
   };
 }

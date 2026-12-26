@@ -1,8 +1,8 @@
 // Bước sẵn sàng: ghép kết luận của Lab, kế hoạch và trang bị thành từng khối của màn hình. Không tự nghĩ thêm lời khuyên.
 import {LANES, LANE_VN, facing, join, lanesOf, wordCount} from './base.js';
 import {versus} from './pick.js';
-import {makeBuild, roomFor} from './build.js';
-import {makePlan, whenFed, howTo, planText, specific} from './play.js';
+import {makeBuild} from './build.js';
+import {makePlan, howTo, planText, specific} from './play.js';
 import {readComp} from './team.js';
 import {STAGES as MARKS, laneCombo, traits} from './lab.js';
 import {rates, seats, resolveRoles, view, evaluate, pairs, clashes, damageProfile, wrongLane} from './advise.js';
@@ -23,9 +23,6 @@ export function loadout(data, draft, mode = 'match') {
     swaps: b.swaps.filter(x => !names.includes(x.item)), alt: alt && alt.items.some(i => !names.includes(i.name)) ? {items: alt.items.map(tagged), why: alt.why, rune: alt.runes[0]} : null,
   };
 }
-/** Món nào vào, món nào ra giữa hai bộ. */
-export const diff = (a, b) => { const x = a.items.map(i => i.name), y = b.items.map(i => i.name); return {into: y.filter(n => !x.includes(n)), out: x.filter(n => !y.includes(n)), sooner: y.filter((n, i) => x.indexOf(n) > i)}; };
-
 /** Mở đầu trận: đi rừng thì lộ trình đứng trước, rồi tới tướng đi rừng địch; ở đường thì cách gặp đối thủ. */
 const opener = (plan, lane) => { const talk = plan.phases.find(p => p.id === 'gank').lines, own = specific(plan); return lane === 'jungle' && plan.path ? [...own.some(l => /đối đầu với/.test(l)) ? talk.filter(l => !/tránh đối đầu trong rừng/.test(l)) : talk, ...own] : own; };
 /** Diễn biến ba giai đoạn: mỗi dòng có nhãn cho biết nói về việc gì. */
@@ -108,23 +105,6 @@ export function runMatch(data, s) {
   return {...speak(shown), text: m.text.split('\n').map(speak).join('\n'), draft: d, plan: p};
 }
 export const field = (data, m, focus = null) => speak(formation(data, m.draft, m.plan, focus));
-
-// ---- Thử tình huống: mọi thứ ở đây là giả định, không ghi vào trận. Chỉ hỏi hai điều đội hình không cho biết: thế trận và ai đang vượt trội.
-export const LENS = {state: 'even', fed: null};
-export const lensOn = l => Object.keys(LENS).some(k => l[k] !== LENS[k]);
-export function sandbox(data, m, lens) {
-  const {draft, plan} = m, vn = vnOf(data), out = [], add = (tag, text) => text && out.push({tag, text});
-  const base = loadout(data, draft, lens.state === 'even' ? 'match' : lens.state), fed = Object.values(draft.enemies).includes(lens.fed) ? whenFed(data, draft, plan, lens.fed) : null;
-  const need = fed?.item, had = base.items.some(i => i.name === need), at = need && !had ? roomFor(data, base.items, need) : -1, ready = had || at >= 0;
-  const items = at < 0 ? base.items : base.items.map((i, k) => k === at ? {name: need, note: null, tag: null} : i);
-  if (lens.state !== 'even') add(lens.state === 'ahead' ? 'Khi có lợi thế' : 'Khi bất lợi', plan.states[lens.state]);
-  fed?.lines.forEach((text, i) => add(i ? null : `${lens.fed} đang vượt trội`, text));
-  if (ready) add('Trang bị', `${fed.why} ${had ? `${vn(need)} đã có trong bộ, giữ nguyên.` : `Mua ${vn(need)} thay ${vn(base.items[at].name)}.`}`);
-  const b = {...base, items, swaps: base.swaps.filter(x => !items.some(i => i.name === x.item) && items.some(i => i.name === x.out))};
-  // Món đầu và giày trận nào cũng giữ, nên danh sách mua tiếp bắt đầu từ món sau đó.
-  const rest = items.map(i => i.name).filter(n => !data.items[n].boots && data.items[n].group !== 'quest').slice(1), buys = fed && lens.state !== 'even' ? [...new Set([...ready ? [need] : [], ...rest])].slice(0, 2) : null;
-  return speak({lines: out, loadout: b, diff: diff(m.loadout, b), buys: buys?.map(vn) ?? null});
-}
 
 /** Xem một tướng bất kỳ: trang bị, cách chơi và lý do, tính theo đội hình đang ghi. Đủ dữ kiện thì có cả nhiệm vụ của tướng đó. */
 export function lookAt(data, s, name, lane = null) {

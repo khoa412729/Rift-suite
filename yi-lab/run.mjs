@@ -2,7 +2,7 @@
 // Phần sau đo độ thích ứng: giữ nguyên một tướng, đổi cả chín người còn lại, xem lời khuyên lặp lại bao nhiêu.
 import {fileURLToPath} from 'node:url';
 import {loadData} from '../app/build.mjs';
-import {LENS, sandbox} from '../app/src/match.js';
+import {loadout} from '../app/src/match.js';
 import {suggestPicks} from '../app/src/pick.js';
 import {seen as shown} from '../app/tests/load.mjs';
 import {CASES, ME} from './cases.mjs';
@@ -14,7 +14,7 @@ const data = loadData(), LANES = ['baron', 'jungle', 'mid', 'dragon', 'support']
 const keys = s => s.replace(/chiêu (1|2|3|cuối)(?![\p{L}\p{N}])/giu, (_, k) => ({1: 'Q', 2: 'W', 3: 'E'})[k] ?? 'R');
 /** Những gì người chơi đọc được ở bước sẵn sàng cho một trận. `frame` là câu giao tranh sau khi bỏ tên tướng và tên chiêu. */
 export function advice(d, mode = 'match') {
-  const {m, ...x} = shown(d), build = mode === 'match' ? m.loadout : sandbox(data, m, {...LENS, state: mode}).loadout, fight = keys(x.fight.join(' '));
+  const {m, ...x} = shown(d), build = mode === 'match' ? m.loadout : loadout(data, m.draft, mode), fight = keys(x.fight.join(' '));
   return {title: m.verdict.title, items: build.items.map(i => i.name), runes: build.runes, spells: build.spells, early: keys(x.early.join(' ')), fight, frame: strip(fight, d), win: keys(m.endings.win.slice(0, 2).map(l => l.text).join(' ')), brief: keys([...x.all, m.reminder].join(' '))};
 }
 const strip = (s, d) => [...Object.values(d.enemies), ...Object.values(d.allies)].filter(Boolean).sort((a, b) => b.length - a.length).reduce((t, n) => t.replaceAll(n, '•'), s).replace(/\b[QWER]\b/g, '◦');

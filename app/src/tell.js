@@ -64,7 +64,7 @@ export function kitOffers(data, me) { const o = data.core ? offers(coreOf(data),
 
 /** Vì sao bám người này. Mới biết một đồng đội thì chưa so được với ai nên không nêu lý do. */
 const RIDE = {
-  attacks: p => `${p.host} tận dụng tốc độ đánh và lượng máu hồi tốt nhất đội.`, damage: p => `${p.host} tận dụng lá chắn và lượng máu hồi tốt nhất đội.`,
+  strong: p => `${p.host} đang mạnh nhất đội.`, attacks: p => `${p.host} tận dụng tốc độ đánh và lượng máu hồi tốt nhất đội.`, damage: p => `${p.host} tận dụng lá chắn và lượng máu hồi tốt nhất đội.`,
   safe: p => `${p.host} đứng xa, khó bị khống chế hơn ${p.than}.`, lasts: p => `${p.host} trụ lâu hơn ${p.than} trong giao tranh nên nhận được nhiều máu hồi hơn.`,
 };
 /** Tướng bám vào đồng đội: bám ai, để dành chiêu cho lúc nào, người đó gục thì chuyển sang ai. Tướng khác, hoặc chưa có đồng đội nào, thì trả về null. */

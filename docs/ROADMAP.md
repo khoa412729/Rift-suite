@@ -4,7 +4,7 @@ Lập ngày 25/12/2026, sau khi mở lại đủ bốn phần. Đây là bản k
 
 ## Đích
 
-Một file HTML chạy offline. Trong 30–60 giây trước trận, người chơi nhận được lời khuyên đúng cho trận đó: đội hình, cấm chọn, đối thủ, kế hoạch. Giao diện đi theo bốn bước của Rift Strat Ω: Thiết lập, Cấm, Chọn, Sẵn sàng. Kết luận do Lab tính ra, không dựa vào nhãn gán tay.
+Một file HTML chạy offline. Trong 30–60 giây trước trận, người chơi nhận được lời khuyên đúng cho trận đó: đội hình, cấm chọn, đối thủ, kế hoạch. Giao diện đi theo bốn bước của Rift Strat Ω: Thiết lập, Cấm, Chọn, Sẵn sàng; sau đó là bước Trong trận. Kết luận do Lab tính ra, không dựa vào nhãn gán tay.
 
 ## Bốn phần
 
@@ -182,6 +182,16 @@ Lab trả lời cho từng trận: việc của mình là gì, đánh ai và vì
 - Nhãn gán tay sót vài tướng mở giao tranh được: Braum, Poppy, Volibear, Shen.
 
 **Chỗ còn yếu:** 79 câu do Claude viết từ dữ kiện chiêu trước khi viết mã, nhưng mã được chỉnh trong lúc xem điểm, và ba câu được sửa hoặc bỏ vì chính câu đó viết sai. Điểm vì thế cho thấy Lab trả lời theo trận, chưa cho thấy Lab đúng tới đâu trong trận thật. Hỗ trợ bảo vệ vẫn là nhóm lặp nhiều nhất vì ít chiêu để chọn. Tầm của 188 chiêu là ước lượng, nên câu "đứng ngoài tầm" có thể lệch.
+
+### Ngoài chặng: bước Trong trận (xong ngày 26/12/2026)
+Khu "Tình huống trong trận" ở cuối bước Sẵn sàng thành một bước riêng (chủ dự án yêu cầu). Người chơi ghi điều đội hình không cho biết: thế trận, tướng mạnh nhất mỗi bên, ai vắng mặt, đã mua gì. Lab tính lại việc nên làm, món mua tiếp và cách giao tranh từ những điều đó.
+
+- Tướng địch đang mạnh thành mục tiêu và mối đe dọa được xét trước. Đồng đội đang mạnh thành người được bảo vệ nếu gây đủ sát thương; tướng đỡ đòn và hỗ trợ thì chỉ có lời khuyên phối hợp.
+- Tướng vắng mặt biến mất khỏi mọi câu: không chờ chiêu, không nhắm tới, không nhờ bảo vệ.
+- Hơn hay kém người, và ai còn Trừng Phạt, quyết định lấy Baron, lấy Rồng, phá trụ hay lùi.
+- Món đã mua giữ nguyên, phần còn lại tính lại; đủ sáu món thì chỉ nói đổi món nào.
+
+**Chỗ còn yếu:** câu cho lúc người chơi đang mạnh hoặc đang yếu vẫn là câu viết sẵn theo tám lối chơi. Mức ảnh hưởng của một tướng "đang mạnh" (nặng gấp 1,6 lần) là con số ước lượng, chưa đo được từ trận thật.
 
 ### Đề xuất tiếp theo, chưa duyệt
 8. Lab tính nhịp đi đường, thay bảng chấm tay `rhythm.json`.

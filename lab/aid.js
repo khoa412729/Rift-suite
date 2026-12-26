@@ -83,16 +83,16 @@ function followOf(core, mates) {
   return rows.sort((a, b) => b.w - a.w)[0] ?? null;
 }
 /** Tướng bám được vào đồng đội thì bám ai, vì sao, người đó gục thì chuyển sang ai, để dành chiêu cho lúc nào, và ở đường thì khi nào được rời ra.
- *  Tướng không bám được thì trả về null. Chưa đủ đội địch thì phần còn thiếu lấy theo các trận hay gặp. */
-export function ridePlan(core, {me, lane, allies, enemies}) {
+ *  Tướng không bám được thì trả về null. Chưa đủ đội địch thì phần còn thiếu lấy theo các trận hay gặp; `live`: trận đang diễn ra, người không có tên là đang vắng mặt. */
+export function ridePlan(core, {me, lane, allies, enemies, strong = [], live = false}) {
   if (!known(core, me) || !attaches(core, me)) return null;
   const mates = only(core, allies), foes = only(core, enemies), b = usualOf(core, me, lane), u = unit(core, me, b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : []), kit = kitOf(core, me).filter(k => k.key !== 'P');
-  const full = LANES.every(l => foes[l]), taken = Object.values({...mates, ...foes}), teams = full ? [foes] : usualTeams(core, me).filter((_, i) => i % STEP === 0).map(t => Object.fromEntries(LANES.filter(l => foes[l] || !taken.includes(t[l])).map(l => [l, foes[l] ?? t[l]])));
-  const all = teams.map(t => hosts(core, u, mates, t, foes)), of = (who, k) => mean(all.map(l => Number(l.find(x => x.who === who)[k]))), names = Object.values(mates).sort((x, y) => of(y, 'gain') - of(x, 'gain')), [host = null, next = null] = names, [top = null] = [...names].sort((x, y) => of(y, 'lift') - of(x, 'lift'));
+  const full = live && Object.keys(foes).length > 0 || LANES.every(l => foes[l]), taken = Object.values({...mates, ...foes}), teams = full ? [foes] : usualTeams(core, me).filter((_, i) => i % STEP === 0).map(t => Object.fromEntries(LANES.filter(l => foes[l] || !taken.includes(t[l])).map(l => [l, foes[l] ?? t[l]])));
+  const all = teams.map(t => hosts(core, u, mates, t, foes)), of = (who, k) => mean(all.map(l => Number(l.find(x => x.who === who)[k]))), names = Object.values(mates).sort((x, y) => strong.includes(y) - strong.includes(x) || of(y, 'gain') - of(x, 'gain')), [host = null, next = null] = names, [top = null] = [...names].sort((x, y) => of(y, 'lift') - of(x, 'lift'));
   const near = Object.values(foes), locks = near.flatMap(n => trouble(core, host ?? me, n)).filter(x => x.group === 'lock').sort((x, y) => y.w - x.w), team = near.length && host ? teamOf(core, host, foes, foes) : null;
   const rush = team ? team.foes.filter(f => f.dives).sort((x, y) => y.force - x.force).map(f => f.u.name) : [], [danger] = locks, across = BOT.map(l => foes[l]).filter(Boolean);
   return {
-    host, next, why: !host ? null : top !== host && of(top, 'near') && !of(host, 'near') ? 'safe' : leansOnAttacks(core, host) ? 'attacks' : top === host ? 'damage' : 'lasts', than: top,
+    host, next, why: !host ? null : strong.includes(host) ? 'strong' : top !== host && of(top, 'near') && !of(host, 'near') ? 'safe' : leansOnAttacks(core, host) ? 'attacks' : top === host ? 'damage' : 'lasts', than: top,
     shield: kit.find(({f}) => f.has.has('ally') && f.effects.shield)?.key ?? null, ult: kit.at(-1).key,
     when: team && team.rush >= DIVE && rush.length > 1 ? 'dive' : danger?.w >= HEAVY ? 'lock' : 'calm', rush, danger: danger ?? null, follow: followOf(core, Object.values(mates)),
     leave: leaveOf(core, me, across),

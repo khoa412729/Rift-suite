@@ -35,6 +35,8 @@ export function softTarget(data, enemies) {
   const worth = ([lane, n]) => (isSquishyCarry(data, n) ? 2 : 0) + (has(data, n, 'immobile') ? 1.5 : 0) + (has(data, n, 'dps') ? 1 : 0) + (lane === 'dragon' ? 1 : lane === 'mid' ? 0.5 : 0) - (has(data, n, 'front') ? 3 : 0);
   return Object.entries(enemies).sort((a, b) => worth(b) - worth(a))[0]?.[1] ?? null;
 }
+/** Đồng đội gây nhiều sát thương đang mạnh hơn hẳn phần còn lại. Chỉ biết khi trận đã bắt đầu, nên trước trận luôn là null. */
+export const starOf = draft => Object.values(draft.allies).find(n => draft.strong?.includes(n)) ?? null;
 /** Đồng đội cần giữ mạng nhất. */
 export function carryOf(data, allies) {
   const l = Object.values(allies);
