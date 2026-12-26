@@ -104,7 +104,7 @@ function guardLines(p, heard, me) {
   return {
     lines: [first, ...bare, ...rest.slice(0, spoil.length + bare.length ? 1 : 2).map(l => `${upper(l)}.`), ...spoil], bare: first, kind: 'peel', ward: p.ward, near: false, keys: [...used],
     task: {title: `Bảo vệ ${ward}`, why: divers.length ? reachable(divers) : worst ? `${worst.key} của ${worst.who} là khống chế nguy hiểm nhất với ${ward}.` : p.ward ? hit : null},
-    guard: {act: pin && divers.length ? `Giữ ${pin.key} chờ sẵn` : 'Đề phòng', who: divers.length ? divers.slice(0, 2).map(d => d.who) : worst ? [worst.who] : [], rush: divers.map(d => d.who), why: divers.length || !worst ? null : `Có khống chế nguy hiểm nhất với ${ward}: ${worst.key}.`},
+    guard: {acts: second ? {[second]: `Giữ ${k.save} chờ sẵn`} : {}, act: pin && divers.length ? `Giữ ${pin.key} chờ sẵn` : 'Đề phòng', who: divers.length ? divers.slice(0, 2).map(d => d.who) : worst ? [worst.who] : [], rush: divers.map(d => d.who), why: divers.length || !worst ? null : `Có khống chế nguy hiểm nhất với ${ward}: ${worst.key}.`},
   };
 }
 

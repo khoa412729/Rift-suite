@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
 import {makePlan, planText} from '../src/play.js';
 import {lanesOf} from '../src/base.js';
-import {formation} from '../src/field.js';
+import {formation, targets} from '../src/field.js';
 
 const five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
 const plan = (lane, me, allies, enemies, opt) => makePlan(data, draft({lane, me, allies: five(allies), enemies: five(enemies)}), opt);
@@ -151,4 +151,27 @@ test('một chiêu đã dặn giữ cho việc này thì câu phối hợp khôn
     if (pair) for (const k of keys) assert.doesNotMatch(pair, new RegExp(`(?<![\\p{L}'])${k}(?![\\p{L}'])`, 'u'), `#${i} ${d.me}: ${l.join(' ')}`);
   }
   assert.ok(held > 200, `${held}`);
+});
+
+test('bảng mục tiêu và khu dành chiêu dùng đúng chiêu mà câu giao tranh đã giao', () => {
+  const bad = [], keysIn = t => [...t.matchAll(/(?<![\p{L}'])[QWER](?![\p{L}'])/gu)].map(x => x[0]);
+  let held = 0;
+  const check = (d, i) => {
+    const p = makePlan(data, d), foes = Object.values(d.enemies), rows = targets(data, d, p);
+    const given = {};
+    for (const line of p.phases.find(x => x.id === 'fight').lines) {
+      // "Giữ W để biến hình Zed khi áp sát", "Dành R cho lúc Kha'Zix dồn sát thương": chiêu này đã có người nhận.
+      const [, key, rest] = line.match(/(?:giữ|dành) ([QWER]) (.+)/i) ?? [], who = key && foes.filter(n => rest.includes(n));
+      if (!who?.length || line.startsWith(`${d.me} `)) continue;
+      held++;
+      if (/áp sát|dồn sát thương/.test(rest)) for (const n of who) (given[n] ??= []).push(key);
+      for (const t of p.threats) if (!who.includes(t.name) && new RegExp(`^Giữ ${key} `).test(t.tip ?? '')) bad.push(`#${i} ${d.me}: ${line} | ${t.tip}`);
+    }
+    // Một người có thể nhận hai chiêu (khống chế và cứu mạng): bảng ghi một trong hai là đủ.
+    for (const [n, keys] of Object.entries(given)) { const {act} = rows.find(r => r.name === n); if (/^Giữ [QWER]/.test(act) && !keysIn(act).some(k => keys.includes(k))) bad.push(`#${i} ${d.me}: dành ${keys.join(', ')} cho ${n} | ${act}`); }
+  };
+  check(draft({lane: 'support', me: 'Lulu', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx'}, enemies: {baron: 'Camille', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Samira', support: 'Pyke'}}), 'Lulu');
+  for (let i = 0; i < 600; i++) check(randomDraft(i + 9000, {full: true}), i);
+  assert.ok(held > 200, `${held}`);
+  assert.deepEqual(bad.slice(0, 6), [], `${bad.length} trên ${held} câu`);
 });

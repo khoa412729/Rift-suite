@@ -125,7 +125,16 @@ export function makePlay(data, draft) {
 }
 
 /** Các tướng địch, nguy hiểm với mình nhất đứng trước. */
-function threatsTo(data, draft) {
+/** Chiêu mà câu giao tranh đã giao cho một tướng địch: chiêu → những tướng đó. Phần khác không được dành chiêu này cho người khác. */
+const reserved = (lines, foes) => {
+  const out = {};
+  for (const l of lines ?? []) {
+    const [, a, b, rest] = l.match(/(?<!\p{L})(?:giữ|dành) ([QWER])(?: và ([QWER]))? (.+)/iu) ?? [], who = foes.filter(n => rest?.includes(n));
+    if (who.length) for (const k of [a, b]) if (k) out[k] = [...out[k] ?? [], ...who];
+  }
+  return out;
+};
+function threatsTo(data, draft, kept = {}) {
   const {me, lane} = draft, allies = Object.values(draft.allies), has = (n, t) => data.champions[n].tags.includes(t), soft = isSquishyCarry(data, me);
   // Một chiêu chỉ dành được cho một người: đối thủ cùng đường giữ đúng lời khuyên ở đầu trận, sau đó tới người nguy hiểm nhất; người sau thì nói chiêu khác.
   const {foe: first, said} = rival(data, draft), used = [...said.own ?? []];
@@ -134,7 +143,7 @@ function threatsTo(data, draft) {
     const heat = lost + (has(name, 'dive') && soft ? 1 : 0) + (has(name, 'burst') ? 0.4 : 0) + (has(name, 'dps') ? 0.4 : 0) + (has(name, 'cc') && has(name, 'engage') ? 0.4 : 0) + (facing(l, lane) ? 0.6 : 0);
     return {name, lane: l, text: data.champions[name].threat, heat, high: heat >= 2};
   }).sort((a, b) => b.heat - a.heat).map(t => {
-    const {tip, warn, own, plain} = t.name === first ? said : handle(data, me, allies, t.name, {soft, spent: used});
+    const taken = Object.keys(kept).filter(k => !kept[k].includes(t.name)), {tip, warn, own, plain} = t.name === first && !said.own?.some(k => taken.includes(k)) ? said : handle(data, me, allies, t.name, {soft, spent: [...used, ...taken]});
     if (own) used.push(...own);
     return {...t, tip: plain ? null : tip, plain: plain ? tip : null, warn};
   });
@@ -223,7 +232,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   const ride = rideLines(data, draft), roles = rolesOf(data, team, lanes, ride?.host), style = readTeam(data, team, enemies, ride?.host), theirs = readTeam(data, enemies, team), gaps = gapsOf(data, team, enemies);
   const flank = flanker(data, draft);
   if (theirs) theirs.beat = flank(theirs.beat);
-  const threats = threatsTo(data, draft), edges = laneEdges(data, draft), path = junglePath(data, draft, red, edges), worry = adapt(data, draft), start = opening(data, draft, r), lab = fightLines(data, draft, [worry?.problem, ...draft.lane === 'jungle' ? start : start.slice(0, 1)].join(' ')), prey = lab?.target ?? preyOf(data, draft), usual = kindOf(data, draft, roles), kind = !lab?.kind || usual === 'split' || lab.kind === 'carry' && usual === 'poke' ? usual : lab.kind === 'cast' ? ['poke', 'carry'].includes(usual) ? usual : 'burst' : lab.kind;
+  const edges = laneEdges(data, draft), path = junglePath(data, draft, red, edges), worry = adapt(data, draft), start = opening(data, draft, r), lab = fightLines(data, draft, [worry?.problem, ...draft.lane === 'jungle' ? start : start.slice(0, 1)].join(' ')), prey = lab?.target ?? preyOf(data, draft), usual = kindOf(data, draft, roles), kind = !lab?.kind || usual === 'split' || lab.kind === 'carry' && usual === 'poke' ? usual : lab.kind === 'cast' ? ['poke', 'carry'].includes(usual) ? usual : 'burst' : lab.kind, threats = threatsTo(data, draft, reserved((lab ?? ride)?.lines, enemies));
   const locks = kitOffers(data, me)?.lock ?? has(me, 'cc'), carry = lab?.ward ? lab.ward : !ride && roles.carry && roles.carry !== me ? roles.carry : allyCarry(data, draft) ?? 'xạ thủ của đội', diver = enemies.find(n => has(n, 'dive')), thin = lab ? lab.thin : !enemies.length || isSquishyCarry(data, prey);
   // Lab đã chỉ ra ai mở giao tranh thì bảng phân công ghi đúng người đó; được dặn ở lại hoặc vào sau thì không phải mình.
   if (kind === 'open') roles.engage = me;
