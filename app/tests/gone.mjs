@@ -19,7 +19,7 @@ export function tryGone(half) {
         const plan = makePlan(now, d), used = ['match', 'ahead', 'behind', 'base', 'alt'].flatMap(m => { const b = makeBuild(now, d, m); return [...b.items.map(x => x.name), ...b.swaps.map(x => x.item)]; }), fed = whenFed(now, d, plan, foe);
         if ([...used, ...['ahead', 'behind'].flatMap(x => nextBuys(now, d, x)), fed.item].includes(gone)) bad.add(`${gone} vẫn được khuyên cho ${d.me}`);
         if (i % 4) continue;
-        const m = runMatch(now, stateOf(d)), x = sandbox(now, m, {...LENS, armor: true, pressure: i % 8 ? 'ad' : 'ap', fed: foe, state: 'behind'});
+        const m = runMatch(now, stateOf(d)), x = sandbox(now, m, {...LENS, armor: true, fed: foe, state: 'behind'});
         if (x.loadout.items.some(y => y.name === gone) || x.lines.some(l => l.text.includes(data.items[gone].vn))) bad.add(`khu thử vẫn khuyên ${gone} cho ${d.me}`);
       } catch (e) { bad.add(`${gone}: ${e.message}`); }
     }

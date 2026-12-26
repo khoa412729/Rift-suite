@@ -110,24 +110,20 @@ export function runMatch(data, s) {
 export const field = (data, m, focus = null) => speak(formation(data, m.draft, m.plan, focus));
 
 // ---- Thử tình huống: mọi thứ ở đây là giả định, không ghi vào trận.
-export const LENS = {state: 'even', fed: null, alt: false, armor: false, pressure: null};
+export const LENS = {state: 'even', fed: null, alt: false, armor: false};
 export const lensOn = l => Object.keys(LENS).some(k => l[k] !== LENS[k]);
-/** Những thay đổi đáng hỏi trong trận này. Điều đội hình địch đã có sẵn thì trang bị đã tính rồi; điều không làm đổi trang bị thì hỏi cũng bằng thừa. */
+/** Những thay đổi đáng hỏi trong trận này. Điều thấy được từ đội hình địch thì trang bị đã tính rồi; điều đã có câu trả lời ở phần đổi trang bị thì hỏi lại là thừa. */
 export function lensChoices(data, m) {
-  const foes = Object.entries(m.draft.enemies), front = foes.filter(([, n]) => data.champions[n].tags.includes('front')).length, {ad = 0, ap = 0} = m.comps.them.damage ?? {}, moves = c => sandbox(data, m, {...LENS, ...c}).diff.into.length > 0;
-  const more = [front < 3 && moves({armor: true}) && {id: 'armor', name: 'Địch mua thêm giáp và kháng phép'}, m.loadout.alt && {id: 'alt', name: 'Lối lên trang bị khác'}].filter(Boolean);
-  const [left, right] = [ad < 70 && moves({pressure: 'ad'}) && {id: 'ad', name: 'Dồn vật lý'}, ap < 70 && moves({pressure: 'ap'}) && {id: 'ap', name: 'Dồn phép'}];
-  return {more, damage: left || right ? [left, {id: null, name: 'Theo đội hình'}, right].filter(Boolean) : []};
+  const front = Object.values(m.draft.enemies).filter(n => data.champions[n].tags.includes('front')).length, fresh = c => sandbox(data, m, {...LENS, ...c}).diff.into.some(n => !m.loadout.swaps.some(x => x.item === n));
+  return [front < 3 && fresh({armor: true}) && {id: 'armor', name: 'Địch mua thêm giáp và kháng phép'}, m.loadout.alt && {id: 'alt', name: 'Lối lên trang bị khác'}].filter(Boolean);
 }
 const PIERCE = ['Black Cleaver', "Lord Dominik's Regard", "Serylda's Grudge", 'Void Staff', "Liandry's Torment"];
 export function sandbox(data, m, lens) {
-  const {draft, plan} = m, vn = vnOf(data), out = [], add = (tag, text) => text && out.push({tag, text}), gives = (n, x) => data.items[n].gives.includes(x) && !data.items[n].boots;
+  const {draft, plan} = m, vn = vnOf(data), out = [], add = (tag, text) => text && out.push({tag, text});
   const base = loadout(data, draft, lens.alt && m.loadout.alt ? makeBuild(data, draft).useAlt ? 'base' : 'alt' : lens.state === 'even' ? 'match' : lens.state), fed = Object.values(draft.enemies).includes(lens.fed) ? whenFed(data, draft, plan, lens.fed) : null;
   let items = base.items;
   const told = new Set(), had = n => base.items.some(i => i.name === n), own = n => n === fed?.item, asks = [
     lens.armor && {tag: 'Địch tăng chống chịu', want: n => PIERCE.includes(n) || ['armorPen', 'magicPen'].includes(data.items[n].group), why: 'front', none: 'Kiểu trang bị này không có món xuyên chống chịu phù hợp: ưu tiên hạ mục tiêu mỏng.'},
-    lens.pressure === 'ad' && {tag: 'Địch dồn sát thương vật lý', want: n => gives(n, 'armor'), why: 'ad', none: 'Kiểu trang bị này không có món giáp phù hợp: đứng xa hơn và đi cùng đồng đội.'},
-    lens.pressure === 'ap' && {tag: 'Địch dồn sát thương phép', want: n => gives(n, 'mr'), why: 'ap', none: 'Kiểu trang bị này không có món kháng phép phù hợp: đứng xa hơn và đi cùng đồng đội.'},
     fed?.item && {fed: true, want: own},
   ].filter(Boolean), met = asks.filter(x => items.some(i => x.want(i.name)));
   // Món đang đáp ứng một tình huống chỉ bị thay khi món mới đáp ứng luôn tình huống đó.

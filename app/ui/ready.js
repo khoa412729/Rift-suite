@@ -129,11 +129,10 @@ function Reminder({m}) {
 }
 function Sandbox({m}) {
   const {data} = useApp(), [lens, setLens] = useState(LENS), set = c => setLens(l => ({...l, ...c})), x = useMemo(() => lensOn(lens) && sandbox(data, m, lens), [data, m, lens]), vn = vnOf(data);
-  const {more, damage} = useMemo(() => lensChoices(data, m), [data, m]);
+  const more = useMemo(() => lensChoices(data, m), [data, m]);
   return html`<${Module} title="Tình huống trong trận" icon="flask-conical" id="tactical-sandbox" class="sandbox">
     <h3 class="label">Thế trận của đội ta</h3><${Segmented} label="Thế trận của đội ta" value=${lens.state} onChange=${state => set({state})} options=${[{id: 'ahead', name: 'Có lợi thế'}, {id: 'even', name: 'Cân bằng'}, {id: 'behind', name: 'Bất lợi'}]} />
     ${m.them.length > 0 && html`<h3 class="label">Tướng địch đang vượt trội</h3><${EnemyPick} m=${m} value=${lens.fed} onChange=${n => set({fed: lens.fed === n ? null : n})} />`}
-    ${damage.length > 0 && html`<h3 class="label">Sát thương của địch</h3><${Segmented} label="Sát thương của địch" value=${lens.pressure} onChange=${pressure => set({pressure})} options=${damage} />`}
     ${more.length > 0 && html`<h3 class="label">Thay đổi khác</h3><div class="toggles">${more.map(({id: k, name}) => html`<button key=${k} type="button" aria-pressed=${lens[k]} class=${cx(lens[k] && 'on')} data-lens=${k} onClick=${() => set({[k]: !lens[k]})}><span class=${cx('check', lens[k] && 'on')}>${lens[k] && html`<${Icon} name="check" size=${14} />`}</span>${name}</button>`)}</div>`}
     ${x && html`<div class="hypo-out" id="sandbox-result"><div class="hypo-head"><${Tag} tone="hypo" icon="flask-conical">Nên làm<//><button type="button" class="linkish" onClick=${() => setLens(LENS)}>Bỏ chọn tất cả</button></div>
       <${Rows} list=${x.lines} />${x.buys && html`<p class="note">Ưu tiên mua tiếp: ${x.buys.join(', ')}.</p>`}
