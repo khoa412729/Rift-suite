@@ -33,7 +33,7 @@ test('gặp đối thủ khắc mình thì dặn nhường, khắc được đ�
 });
 
 test('M01 Master Yi, đội không có người mở: không bảo Yi vào trước, không lao vào hang Rồng mù', () => {
-  const p = play('jungle', 'Master Yi', ['Shen', null, 'Veigar', 'Jinx', 'Lulu'], ['Darius', 'Vi', 'Ahri', 'Ashe', 'Nautilus']);
+  const p = play('jungle', 'Master Yi', ['Garen', null, 'Veigar', 'Jinx', 'Lulu'], ['Darius', 'Vi', 'Ahri', 'Ashe', 'Nautilus']);
   assert.match(p.fight, /^Chờ/);
   assert.match(p.goal, /kiểm soát tầm nhìn/);
 });
@@ -71,7 +71,9 @@ test('M07, M08, H11, H12, H13: coi chừng đúng một mối nguy có thật b�
 });
 
 test('H17 Nautilus vừa mở vừa bảo vệ: nói rõ thứ tự', () => {
-  assert.match(play('support', 'Nautilus', ['Garen', 'Master Yi', 'Lux', 'Jinx'], ['Camille', 'Nocturne', 'Fizz', 'Ashe', 'Soraka']).fight, /sau đó quay lại bảo vệ Jinx/);
+  const said = makePlan(data, draft({lane: 'support', me: 'Nautilus', allies: five(['Garen', 'Master Yi', 'Lux', 'Jinx']), enemies: five(['Camille', 'Nocturne', 'Fizz', 'Ashe', 'Soraka'])})).phases.find(x => x.id === 'fight').lines;
+  assert.match(said[0], /^Mở giao tranh/);
+  assert.match(said.join(' '), /Mở giao tranh xong, quay lại giữ Jinx: (Fizz|Camille|Nocturne)/);
 });
 
 test('đi rừng: chỉ ra đường nên gank khi có lý do cụ thể', () => {
@@ -106,7 +108,8 @@ test('M09 Kindred, đội mạnh về sau gặp đội mạnh sớm: tránh đá
 
 test('H18 Fiora, đội nhiều người đánh lẻ: vẫn nói rõ đánh ai khi giao tranh', () => {
   const p = play('baron', 'Fiora', [null, 'Lee Sin', 'Yasuo'], ['Garen', 'Vi', 'Ahri']);
-  assert.match(p.fight, /đánh đủ điểm yếu trên tướng/);
+  assert.match(p.fight, /Q áp sát (Garen|Vi|Ahri)/);
+  assert.ok(makePlan(data, draft({lane: 'baron', me: 'Fiora', allies: {jungle: 'Lee Sin', mid: 'Yasuo'}, enemies: {baron: 'Garen', jungle: 'Vi', mid: 'Ahri'}})).phases.find(x => x.id === 'fight').lines.some(l => /điểm yếu/.test(l)), 'cơ chế riêng của Fiora vẫn được nhắc');
 });
 
 // B05 và H08 của bộ mẫu cũ kiểm tra việc người chơi tự khóa một lối lên đồ. App mới bỏ nút khóa đó nên hai mẫu này không còn áp dụng.

@@ -1,5 +1,7 @@
 // Đọc cả một đội: lối đánh, chỗ thiếu, ai làm việc gì, mạnh lúc nào.
 import {has, damageOf, isSquishyCarry, join} from './base.js';
+import {coreOf} from './tell.js';
+import {leadOf} from '../../lab/clash.js';
 
 /** Mỗi lối đánh cộng điểm theo đặc điểm tướng. `rare`: ít tướng có đặc điểm này nên phải hãm bớt. */
 const STYLES = {
@@ -163,18 +165,20 @@ export function powerOf(data, names) {
 export function rolesOf(data, names, lanes = {}, lead = null) {
   const is = (n, t) => has(data, n, t), best = (rate, ok) => names.filter(ok).sort((a, b) => rate(b) - rate(a))[0] ?? null;
   const carry = ['dps', 'burst', 'poke'].some(t => lead && is(lead, t)) ? lead : best(n => (is(n, 'dps') ? 2 : 0) + (is(n, 'late') ? 1 : 0) + (lanes.dragon === n ? 1.5 : 0) + (is(n, 'front') ? -1.5 : 0) + (is(n, 'burst') ? 0.6 : 0), n => is(n, 'dps') || is(n, 'burst') || is(n, 'poke'));
-  const engage = best(n => (is(n, 'front') ? 2 : 0) + (is(n, 'bigUlt') ? 1 : 0) + (is(n, 'cc') ? 1 : 0) + (n === carry ? -2 : 0), n => is(n, 'engage'));
+  const engage = [n => is(n, 'engage'), n => n !== carry && ableToOpen(data, n)].reduce((who, ok) => who ?? best(n => (is(n, 'front') ? 2 : 0) + (is(n, 'bigUlt') ? 1 : 0) + (is(n, 'cc') ? 1 : 0) + (n === carry ? -2 : 0), ok), null);
   const peel = best(n => (is(n, 'shield') ? 1 : 0) + (lanes.support === n ? 1 : 0) + (n === engage ? -1.5 : 0), n => n !== carry && is(n, 'peel'));
   return {carry, engage, peel};
 }
 
+/** Nhãn gán tay bỏ sót vài tướng mở giao tranh được như Braum, Poppy, Volibear: hỏi thêm Lab ở những đường tướng này hay đi. */
+export const ableToOpen = (data, n) => Boolean(data.core) && Object.keys(data.builds[n] ?? {}).some(l => leadOf(coreOf(data), [[l, n]]));
 /** Những chỗ đội còn thiếu, kèm việc nên làm để đỡ. Chưa đủ ba tướng thì chưa nói. */
 export function gapsOf(data, names, others = []) {
   if (names.length < 3) return [];
   const wall = others.length > 2 && SHAPES.find(s => s.is(tally(data, others)))?.id === 'wall';
   const none = t => !names.some(n => has(data, n, t)), many = t => names.filter(n => has(data, n, t)), {ad, ap} = damageOf(data, names), out = [];
   if (none('front')) out.push({id: 'front', text: wall ? 'Không có tướng đỡ đòn: giữ khoảng cách, không để địch khống chế cả nhóm.' : 'Không có tướng đỡ đòn: giao tranh nhanh rồi rút, tránh kéo dài.'});
-  if (none('engage')) out.push({id: 'engage', text: 'Thiếu tướng mở giao tranh: chiếm vị trí trước, buộc địch chủ động.'});
+  if (none('engage') && !names.some(n => ableToOpen(data, n))) out.push({id: 'engage', text: 'Thiếu tướng mở giao tranh: chiếm vị trí trước, buộc địch chủ động.'});
   if (many('cc').length < 2) out.push({id: 'cc', text: 'Ít khống chế: khó giữ chân mục tiêu, chỉ truy đuổi khi hơn quân số.'});
   if (ad + ap > 1.8 && ap < 0.6) out.push({id: 'ap', text: 'Gần như chỉ có sát thương vật lý, địch dễ lên giáp.'});
   if (ad + ap > 1.8 && ad < 0.6) out.push({id: 'ad', text: 'Gần như chỉ có sát thương phép, địch dễ lên kháng phép.'});

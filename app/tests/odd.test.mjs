@@ -9,6 +9,7 @@ import {readTeam} from '../src/team.js';
 import {isSquishyCarry, damageOf} from '../src/base.js';
 import {coreOf} from '../src/tell.js';
 import {role} from '../../lab/role.js';
+import {isThin} from '../../lab/fight.js';
 
 const team = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
 const tag = (n, t) => data.champions[n].tags.includes(t), some = (l, t) => l.some(n => tag(n, t));
@@ -100,6 +101,8 @@ test('ba gợi ý cạnh nhau không lặp cùng một lý do khi vẫn còn lý
 
 /** Mỗi câu nói về một thứ thì thứ đó phải có thật trong trận. */
 function claims(text, us, them, at) {
+  // Mỏng hay không là do Lab tính từ chiêu và trang bị; nhãn gán tay bỏ sót vài tướng như Fiddlesticks.
+  const thin = them.some(n => isSquishyCarry(data, n) || LANES.some(l => isThin(coreOf(data), n, l)));
   const say = (re, ok, why) => { if (re.test(text)) assert.ok(ok, `${at}: "${text}" nhưng ${why}`); };
   say(/xạ thủ và pháp sư địch|tiếp cận xạ thủ|mục tiêu mỏng rồi/i, them.some(n => isSquishyCarry(data, n)), 'địch không có tướng mỏng');
   say(/giao tranh lâu với tướng đỡ đòn/, some(them, 'front'), 'địch không có tướng đỡ đòn');
@@ -113,8 +116,8 @@ function claims(text, us, them, at) {
   say(/Buộc địch dùng hết chiêu bảo vệ/, some(them, 'peel') || some(them, 'shield'), 'địch không có chiêu bảo vệ');
   say(/^Địch gần như chỉ có sát thương vật lý/, damageOf(data, them).ap < damageOf(data, them).ad / 2, 'địch có sát thương phép');
   say(/^Địch gần như chỉ có sát thương phép/, damageOf(data, them).ad < damageOf(data, them).ap / 2, 'địch có sát thương vật lý');
-  say(/Hạ gục một chủ lực địch/, them.some(n => isSquishyCarry(data, n)), 'địch không có chủ lực mỏng');
-  say(/Kết liễu/, them.some(n => isSquishyCarry(data, n)), 'địch không có mục tiêu mỏng');
+  say(/Hạ gục một chủ lực địch/, thin, 'địch không có chủ lực mỏng');
+  say(/Kết liễu/, thin, 'địch không có mục tiêu mỏng');
 }
 
 /** Hai câu trong cùng một kế hoạch không được bảo làm hai việc ngược nhau. */

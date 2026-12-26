@@ -24,7 +24,7 @@ export const TEAMS = {
 const RESIST = ["Wit's End", 'Maw of Malmortius', 'Mercurial Scimitar'], PLATE = ["Death's Dance", 'Guardian Angel', 'Plated Steelcaps', "Randuin's Omen", "Dead Man's Plate", 'Frozen Heart'], ANTIHEAL = ['Mortal Reminder', 'Chempunk Chainsword', 'Thornmail'];
 const some = (l, w) => l.some(x => w.includes(x)), none = (l, w) => !some(l, w), slots = o => o.items.filter(i => !/Greaves|Treads|Steelcaps|Boots/.test(i));
 /** Có nhắc đúng chiêu của đúng tướng không: "E của Jax", "khi Jax đã dùng E". */
-const names = (text, who, keys) => new RegExp(`\\b[${keys}]\\b[^.]{0,12} của ${who}|${who}[^.]{0,30}\\b[${keys}]\\b`).test(text);
+export const names = (text, who, keys) => new RegExp(`\\b[${keys}]\\b[^.]{0,12} của ${who}|${who}[^.]{0,30}\\b[${keys}]\\b`).test(text);
 /** Nói bằng tác dụng thay cho tên chiêu cũng tính là đã nhắc. */
 const blinds = o => names(o.brief, 'Teemo', 'Q') || /Teemo gây mù/.test(o.brief);
 const says = (who, keys) => o => names(o.brief, who, keys);
