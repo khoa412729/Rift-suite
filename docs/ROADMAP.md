@@ -80,12 +80,25 @@ Lab tính giá trị của từng trang bị, ngọc, phép trong trận này so
 **Cách chọn:** ba món đầu là bộ lõi của lối chơi, chỉ đổi thứ tự chứ không thay. Các món còn lại chỉ lấy từ danh sách người chơi Yi hay mua thêm (`pool` trong `builds.json`). Mỗi trận đổi tối đa ba món, và chỉ đổi khi chênh lệch lớn hơn mức vẫn dao động giữa các trận bình thường. Tên tướng nêu ra là tướng mà khi thay bằng người khác thì món đó mất giá trị.
 **Chỗ còn yếu:** các con số giả định trong phép tính là ước lượng. Đổi từng con số một, thử 12 lần, thì 25 phép so sánh vẫn đúng cả; đề của Yi hỏng một câu ở ba lần (Kiên Cường hai lần, Gươm Suy Vong sớm một lần). Đáp án của 25 phép này đã biết trước khi viết phép tính, nên đây là dấu hiệu tốt chứ chưa phải bằng chứng.
 
-### 3. Giao diện theo Ω (tiếp theo)
-Bốn bước Thiết lập, Cấm, Chọn, Sẵn sàng trong cùng một file offline. Lấy từ Ω: một nhiệm vụ rõ ràng kèm lý do, gợi ý chỉ dựa trên những gì đã lộ ở lượt của mình, thứ tự chọn, nhóm tướng sở trường, khu thử tình huống. Tính năng cũ giữ lại, bỏ gì thì ghi lý do.
+### 3. Giao diện theo Ω (xong ngày 25/12/2026)
+Bốn bước Thiết lập, Cấm, Chọn, Sẵn sàng trong cùng một file offline, theo bản Ω mới nhất. Lấy từ Ω: một nhiệm vụ rõ ràng kèm lý do, gợi ý chỉ dựa trên những gì đã lộ ở lượt của mình, thứ tự chọn, nhóm tướng sở trường, khu thử tình huống. Phần suy luận dựa vào nhãn của Ω không lấy.
 **Xong khi:** các bài kiểm tra màn hình hiện có vẫn đạt, màn Sẵn sàng đọc hết trong một màn 393×727.
-Đặt sau chặng 2 vì khi đó mới biết màn Sẵn sàng cần chỗ cho những gì.
+**Kết quả:** đo trên 260 đội hình ngẫu nhiên, nhiệm vụ và cả bốn phần tóm tắt đều nằm gọn trong một màn 393×727. Các bài kiểm tra màn hình cũ được viết lại cho khung mới, giữ nguyên điều phải đạt, và thêm bài cho menu, thanh che nội dung, dãy lượt, lưới tướng, khu thử.
+**Có thêm:**
+- Đầu màn Sẵn sàng là một nhiệm vụ kèm lý do, ví dụ "Bảo vệ Nilah: Ekko chuyên áp sát, Nilah là nguồn sát thương chính". Với Yi, nhiệm vụ lấy từ Lab.
+- Dãy mười lượt ở Thiết lập và câu cho biết tới lượt mình thì đã thấy những ai, địch còn mấy lượt để đáp trả.
+- Một lưới ảnh tướng dùng chung cho lượt chọn, lượt cấm, tướng dự định và nhóm tướng của mình.
+- Khu thử ở Kế hoạch, phần Thế trận: chọn tướng địch đang vượt trội thì có cách đối phó và món mua tiếp cho riêng tướng đó.
 
-### 4. Mười tướng, cấm và chọn
+**Bỏ, và lý do:**
+- Thanh trang dưới cùng ở lúc cấm chọn: bốn bước phía trên đã thay chỗ, phía dưới dành cho nút sang bước sau.
+- Số lượng tướng ghi trên thanh bước: đã thấy trên bảng hai đội và trên nút của từng bên cấm.
+- Hộp chọn dạng danh sách cho tướng dự định và nhóm tướng: lưới ảnh nhanh hơn. Nhóm tướng chuyển từ trang dữ liệu về Thiết lập.
+- Từ Ω không lấy: bảng khắc chế, bảng meta, tác động của lượt cấm, danh sách luật kiểm tra, quy trình phân tích, lời chú thích cách tính và tiêu đề tiếng Anh. Những phần đó không đổi lời khuyên nào, hoặc chỉ giải thích máy tính ra sao.
+
+**Lỗi cũ lộ ra khi làm:** loại một trang bị khỏi dữ liệu thì bộ trang bị lúc lợi thế và bất lợi bị hỏng. Đã sửa, và có bài kiểm tra bỏ lần lượt từng trang bị.
+
+### 4. Mười tướng, cấm và chọn (tiếp theo)
 Lab tính diễn biến giao tranh của hai đội: ai mở, ai bảo vệ ai, đội nào mạnh lúc nào, vì sao. Cấm và chọn dùng chính kết quả đó, cộng tỉ lệ thắng thật. Nhãn gán tay và bảng nhịp độ ở phần này được bỏ từng nhóm một, chỉ khi kết quả của Lab khớp số liệu thật ít nhất bằng bản chấm tay.
 **Xong khi:** chọn tướng 2/2 trong Yi Lab; so với khắc chế đã biết không kém bảng chấm tay; phần cấm chọn không còn đọc nhãn gán tay.
 

@@ -35,8 +35,8 @@ export function fightLines(data, draft, covered = '') {
   const p = ready(data, draft.me) ? fightPlan(coreOf(data), draft) : null;
   if (!p) return null;
   const {who, thin, why} = p.target, go = p.reach ? `${p.reach} tới ${who}` : `đánh ${who}`, fronts = Object.values(draft.allies).some(n => data.champions[n].tags.includes('front'));
-  const wait = (l, k) => `Chờ ${uses(p.wait.slice(0, l))}, sau đó ${thin ? `${go}: ${because(why.slice(0, k))}` : 'đánh tướng đứng gần nhất: địch không có mục tiêu mỏng'}.`;
-  const first = p.wait.length ? brief(wait(2, 2), wait(2, 1), wait(1, 1))
+  const wait = (l, k) => `Chờ ${uses(p.wait.slice(0, l))}, sau đó ${thin ? `${go}${k ? `: ${because(why.slice(0, k))}` : ''}` : `đánh tướng đứng gần nhất${k ? ': địch không có mục tiêu mỏng' : ''}`}.`;
+  const many = p.wait.length > 1 && wordCount(wait(2, 1)) <= MAX ? 2 : 1, first = p.wait.length ? brief(wait(many, 2), wait(many, 1))
     : thin ? `Địch khó giữ chân bạn: vào giao tranh ngay sau đồng đội, ${go} trước.` : 'Địch khó giữ chân bạn nhưng không có mục tiêu mỏng: vào sau đồng đội, đánh tướng đứng gần nhất.';
   const heard = x => new RegExp(`(?<![\\p{L}])${x.key} của ${x.who}|${x.who} (đã )?(dùng|còn|bật) [QWER, và]*${x.key}`, 'u').test(covered), deny = p.deny.find(x => x.w > 1 && !heard(x)), {last, saver, opener} = p;
   const more = [
@@ -44,7 +44,8 @@ export function fightLines(data, draft, covered = '') {
     last?.kind === 'undying' && !heard(last) && `Khi ${last.who} dùng ${last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`,
     deny && HALT[deny.kind](deny), saver && SAVES[saver.kind](saver), opener && `Để ${opener.who} mở giao tranh bằng ${opener.key}, sau đó bạn mới vào.`,
   ].filter(Boolean);
-  return {lines: [first, ...more].slice(0, 3), target: who, thin};
+  // `bare`: câu đầu bỏ phần lý do, dùng ở nơi lý do đã đứng ngay phía trên.
+  return {lines: [first, ...more].slice(0, 3), bare: p.wait.length ? wait(many, 0) : first, target: who, thin, why: thin ? because(why) : null};
 }
 
 const LANE = {

@@ -27,12 +27,13 @@ async function open(opt = {}, width = 390, height = 844) {
   page.on('console', m => m.type() === 'error' && bad.push(m.text()));
   page.on('request', r => { if (!/^(file|data|blob):/.test(r.url())) bad.push(`gọi mạng ${r.url()}`); });
   await page.goto(pathToFileURL(file).href);
-  await page.evaluate(() => { window.pad = x => x.closest('#tabs,.strip') ? -1 : 4; });
+  await page.evaluate(() => { window.pad = x => x.closest('#tabs,#stages,.strip') ? -1 : 4; });
   const a = {
     page, text: s => page.innerText(s), calls: () => page.evaluate(() => calls),
     row: side => page.$$eval(`#${side} .tile`, l => l.map(x => x.dataset.name ?? null)),
     read: async () => { await page.setInputFiles('#shot', shot); await page.waitForSelector('#us .tile.full'); },
-    go: p => page.click(`#tabs [data-page=${p}]`),
+    stage: s => page.click(`#stages [data-stage=${s}]`), step: s => page.click(`#steps [data-step=${s}]`), next: () => page.click('#tabs .next'), grid: () => page.click('[data-do=grid] >> visible=true'), shut: () => page.click('#grid [data-do=shut]'),
+    go: async p => { if (!await page.isVisible(`#tabs [data-page=${p}]`)) await a.stage('ready'); await page.click(`#tabs [data-page=${p}]`); },
     pick: name => page.click(`#grid-list [data-put="${name}"]`),
     fits: () => page.evaluate(() => ({
       over: Math.max(0, document.documentElement.scrollWidth - innerWidth),
@@ -50,7 +51,7 @@ describe('bản dùng với AI', {concurrency: 4}, () => {
 test('ô gõ luôn có sẵn ở bước cấm và bước chọn: nhập được tướng không nằm trong gợi ý, gõ liên tiếp không phải chạm lại', async () => {
   for (const [w, h] of [[360, 616], [1280, 800]]) {
     const a = await open({}, w, h), focus = () => a.page.evaluate(() => document.activeElement.id);
-    await a.page.click('[data-stage=ban]');
+    await a.stage('ban');
     assert.equal(await a.page.isVisible('#qb'), true);
     const top = () => a.page.$eval('#ban-side', x => Math.round(x.getBoundingClientRect().top)), was = await top();
     await a.page.click('#qb');
@@ -64,7 +65,7 @@ test('ô gõ luôn có sẵn ở bước cấm và bước chọn: nhập đư�
     assert.equal(await focus(), 'qb');
     for (const n of ['zed', 'yone']) { await a.page.keyboard.type(n); await a.page.keyboard.press('Enter'); }
     assert.match(await a.text('#ban-side'), /Đội địch 2\/5/);
-    await a.page.click('[data-stage=pick]');
+    await a.stage('pick');
     assert.equal(await a.page.isVisible('#q'), true);
     await a.page.click('#q');
     await a.page.keyboard.type('singed');
@@ -74,23 +75,23 @@ test('ô gõ luôn có sẵn ở bước cấm và bước chọn: nhập đư�
     await a.page.keyboard.type('ahri');
     await a.page.keyboard.press('Enter');
     assert.equal((await a.row('them'))[0], 'Ahri');
-    const at = await a.page.evaluate(() => ['#q', '#grid-open', '#shot-label'].map(s => document.querySelector(s).getBoundingClientRect()).map(r => ({top: r.top, bottom: r.bottom, width: r.width})));
-    assert.ok(at[0].width >= Math.min(w - 32, 460), 'ô gõ dài hết hàng');
-    assert.ok(at[1].top >= at[0].bottom && at[1].top - at[0].bottom <= 12 && at[2].bottom <= h, 'hai cách nhập còn lại nằm ngay dưới ô gõ');
-    assert.deepEqual([await a.text('#grid-open'), await a.text('#shot-label')], ['Tất cả tướng', 'Đọc ảnh'], 'nút phải nói rõ bấm vào sẽ thấy gì');
+    const at = await a.page.evaluate(() => ['#q', '#find [data-do=grid]', '#find #shot-label'].map(s => document.querySelector(s).getBoundingClientRect()).map(r => ({top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width})));
+    if (w < 700) assert.ok(at[0].width >= w - 32 && at[1].top >= at[0].bottom && at[1].top - at[0].bottom <= 12 && at[2].bottom <= h, 'ô gõ dài hết hàng, hai cách nhập còn lại nằm ngay dưới');
+    else assert.ok(at[0].width >= 320 && at[1].left > at[0].right && at[2].left > at[1].right && at[2].top < at[0].bottom, 'màn rộng thì ba cách nhập nằm trên một hàng');
+    assert.deepEqual([await a.text('#find [data-do=grid]'), await a.text('#shot-label')], ['Tất cả tướng', 'Đọc ảnh'], 'nút phải nói rõ bấm vào sẽ thấy gì');
     await a.done();
   }
 });
 
 test('chạm là đủ: chọn mười tướng bằng lưới, không phải gõ, lưới tự sang lượt kế tiếp rồi đóng khi đủ', async () => {
   const a = await open();
-  await a.page.click('[data-stage=pick]');
-  await a.page.click('#grid-open');
-  assert.match(await a.text('#grid-title'), /Tướng bạn chọn/);
+  await a.stage('pick');
+  await a.grid();
+  assert.match(await a.text('#grid-title'), /Tướng bạn chọn/i);
   assert.notEqual(await a.page.evaluate(() => document.activeElement.tagName), 'INPUT', 'không tự bật bàn phím');
   const all = ['Rammus', 'Ahri', 'Ziggs', 'Garen', 'Orianna', "Kha'Zix", 'Thresh', 'Jinx', 'Lulu', 'Mordekaiser'];
   await a.pick(all[0]);
-  assert.match(await a.text('#grid-title'), /địch chọn ở lượt 2/);
+  assert.match(await a.text('#grid-title'), /địch chọn ở lượt 2/i);
   assert.equal(await a.page.isDisabled('#grid-list [data-put="Rammus"]'), true);
   for (const n of all.slice(1)) await a.pick(n);
   assert.equal(await a.page.isVisible('#grid'), false);
@@ -101,34 +102,34 @@ test('chạm là đủ: chọn mười tướng bằng lưới, không phải g�
 
 test('chạm vào ô thì mở lưới cho đúng ô đó, lọc theo vị trí và tìm theo tên được', async () => {
   const a = await open();
-  await a.page.click('[data-stage=pick]');
+  await a.stage('pick');
   await a.page.click('#them .tile:nth-child(3)');
-  assert.match(await a.text('#grid-title'), /địch chọn ở lượt/);
+  assert.match(await a.text('#grid-title'), /địch chọn ở lượt/i);
   const many = await a.page.$$eval('#grid-list button', l => l.length);
   assert.ok(many > 140);
-  await a.page.click('#grid-lanes [data-v=support]');
+  await a.page.click('#grid-lanes [data-filter=support]');
   assert.ok(await a.page.$$eval('#grid-list button', l => l.length) < many);
   await a.page.fill('#grid-q', 'mf');
   await a.page.click('#grid-list button');
   assert.equal((await a.row('them'))[2], 'Miss Fortune');
-  await a.page.click('#grid [data-ai=close]');
+  await a.shut();
   await a.done();
 });
 
 test('cấm bằng lưới: bạn chọn một tướng là xong; ghi cho đồng đội đủ bốn thì tự sang đội địch', async () => {
   const a = await open();
-  await a.page.click('[data-stage=ban]');
-  await a.page.click('#grid-open');
-  assert.match(await a.text('#grid-title'), /Bạn cấm/);
+  await a.stage('ban');
+  await a.grid();
+  assert.match(await a.text('#grid-title'), /Bạn cấm/i);
   await a.page.click('#grid-list [data-putban="Lux"]');
   assert.equal(await a.page.isVisible('#grid'), false);
   assert.match(await a.text('#ban .yours'), /Bạn cấm\s+Lux/);
   await a.page.click('[data-banfor=allies]');
   assert.equal(await a.page.locator('#ban [data-ai=ban]').count(), 0, 'phần ghi lại không có gợi ý');
-  await a.page.click('#grid-open');
+  await a.grid();
   for (const n of ['Zed', 'Yasuo', 'Yone', 'Vayne']) await a.page.click(`#grid-list [data-putban="${n}"]`);
-  assert.match(await a.text('#grid-title'), /Đội địch cấm/);
-  await a.page.click('#grid [data-ai=close]');
+  assert.match(await a.text('#grid-title'), /Đội địch cấm/i);
+  await a.shut();
   assert.match(await a.text('#ban-side'), /Đồng đội 4\/4/);
   await a.done();
 });
@@ -153,26 +154,26 @@ test('gửi ảnh: điền đủ hai đội, đánh dấu tướng chưa chắc 
 test('phân tích: một chạm ra đủ ba trang, nội dung của AI thay bản tính sẵn', async () => {
   const a = await open();
   await a.read();
-  assert.equal(await a.text('#onward'), 'Phân tích trận này bằng AI');
-  await a.page.click('#onward');
+  assert.match(await a.text('#tabs .next'), /^Phân tích bằng AI$/i);
+  await a.next();
   await a.page.waitForSelector('#brief .ai-foot');
   const brief = await a.text('#brief');
   assert.match(brief, /Giữ Jinx sống sót/);
-  assert.match(brief, /Đề phòng/);
+  assert.match(brief, /Đề phòng/i);
   await a.go('build');
   assert.deepEqual(await a.page.$$eval('#build .items span', l => l.map(x => x.textContent)), ['Áo Choàng Hắc Quang', 'Giày Thủy Ngân', 'Giáp Thiên Nhiên', 'Giáp Gai', 'Vòng Sắt Cổ Tự', 'Chiến Giáp Rực Đỏ']);
   assert.equal(await a.page.isVisible('#build .issue'), false);
-  await a.page.click('[data-stage=swaps]');
+  await a.step('swaps');
   assert.match(await a.text('#build .swaps'), /Khiên Băng Randuin thay Chiến Giáp Rực Đỏ/);
-  await a.page.click('[data-stage=runes]');
+  await a.step('runes');
   assert.match(await a.text('#build'), /Trừng Phạt/);
   await a.go('plan');
   assert.match(await a.text('#plan .phases'), /Dọn đủ sáu bãi/);
-  await a.page.click('[data-stage=foes]');
+  await a.step('foes');
   assert.equal(await a.page.$$eval('#plan .threats li', l => l.length), 5);
-  await a.page.click('[data-stage=map]');
+  await a.step('map');
   assert.match(await a.text('#plan .when'), /Phút 6[\s\S]*Tranh Rồng cùng Jinx[\s\S]*Cắm mắt[\s\S]*phía Rồng/);
-  await a.page.click('[data-stage=cases]');
+  await a.step('cases');
   assert.match(await a.text('#plan'), /Xâm nhập rừng Kha'Zix cùng Lulu[\s\S]*Trái Tim Khổng Thần/);
   assert.equal((await a.calls()).filter(c => c.kind === 'analysis').length, 1, 'một lần gọi cho cả ba trang');
   await a.page.reload();
@@ -185,9 +186,9 @@ test('trong lúc AI viết: vẫn có bản tính sẵn, phần nào xong hiện
   const a = await open({slow: 25});
   await a.read();
   await a.page.evaluate(() => { hold.stuck = true; });
-  await a.page.click('#onward');
+  await a.next();
   await a.page.waitForSelector('#brief .aibar.on');
-  assert.match(await a.text('#brief .brief'), /Đi rừng/);
+  assert.match(await a.text('#brief .brief'), /Đi rừng/i);
   await a.page.evaluate(() => { hold.stuck = false; hold.slow = 60; });
   await a.page.waitForFunction(() => document.querySelector('#brief')?.innerText.includes('Giữ Jinx sống sót'));
   assert.equal(await a.page.isVisible('#brief .aibar.on'), true);
@@ -200,9 +201,9 @@ test('trong lúc AI viết: vẫn có bản tính sẵn, phần nào xong hiện
 test('đội hình đổi thì không dùng phân tích cũ', async () => {
   const a = await open();
   await a.read();
-  await a.page.click('#onward');
+  await a.next();
   await a.page.waitForSelector('#brief .ai-foot');
-  await a.go('draft');
+  await a.stage('pick');
   await a.page.click('#them .tile:nth-child(3)');
   await a.page.click('#chosen [data-do=replace]');
   await a.pick('Lux');
@@ -214,15 +215,15 @@ test('đội hình đổi thì không dùng phân tích cũ', async () => {
 
 test('hỏi AI nên chọn và nên cấm ai: thẻ chạm được, tướng không có thật bị loại', async () => {
   const a = await open();
-  await a.page.click('[data-stage=ban]');
+  await a.stage('ban');
   await a.page.click('#ban [data-ai=ban]');
   await a.page.waitForSelector('#ban .aiby');
   assert.deepEqual(await a.page.$$eval('#ban .banpick h3, #ban .worst p:first-child b', l => l.map(x => x.textContent)), ['Zed', 'Nocturne', 'Master Yi']);
   assert.match((await a.calls())[0].input, /chỉ được cấm một tướng/);
   await a.page.click('#ban .banpick .go');
   await a.page.waitForSelector('#ban .yours');
-  assert.equal(await a.page.locator('#ban [data-ai]:not(#tools *)').count(), 0);
-  await a.page.click('[data-stage=pick]');
+  assert.equal(await a.page.locator('#ban-body [data-ai]').count(), 0);
+  await a.stage('pick');
   await a.page.click('#advice [data-ai=pick]');
   await a.page.waitForSelector('#advice .aiby');
   assert.deepEqual(await a.page.$$eval('.card h3', l => l.map(x => x.textContent)), ['Rammus', 'Vi', 'Amumu']);
@@ -259,10 +260,10 @@ test('hỏi thêm: chạm câu có sẵn, giữ lại câu trả lời, câu sau
 test('Claude hỏng hoặc hết hạn mức: báo rõ, vẫn dùng được bản tính sẵn, bấm thử lại được', async () => {
   const a = await open({fail: {analysis: {code: 'rate_limited', reason: 'usage_limit'}, read: null}});
   await a.read();
-  await a.page.click('#onward');
+  await a.next();
   await a.page.waitForSelector('#brief .aibar.bad');
   assert.match(await a.text('#brief .aibar'), /hết hạn mức/);
-  assert.match(await a.text('#brief .brief'), /Giao tranh/);
+  assert.match(await a.text('#brief .brief'), /Giao tranh/i);
   assert.equal((await a.calls()).filter(c => c.kind === 'analysis').length, 1, 'không tự gọi lại');
   await a.page.evaluate(() => { hold.fail = {}; });
   await a.page.click('#brief .aibar button');
@@ -273,7 +274,7 @@ test('Claude hỏng hoặc hết hạn mức: báo rõ, vẫn dùng được b�
 test('không được phép hoặc không có Claude: tắt phần AI, phần còn lại của Strat vẫn chạy', async () => {
   for (const opt of [{missing: true}, {fail: {pick: {code: 'not_granted'}}}]) {
     const a = await open(opt);
-    await a.page.click('[data-stage=pick]');
+    await a.stage('pick');
     if (!opt.missing) await a.page.click('#advice [data-ai=pick]');
     await a.page.waitForSelector('#advice .ai-off');
     assert.equal(await a.page.$$eval('.ai-off', l => l.filter(x => x.offsetParent).length), 1, 'chỉ báo một lần');
@@ -300,22 +301,22 @@ test('ảnh không có tướng nào hoặc câu trả lời sai dạng: giữ n
 for (const [w, h] of [[360, 616], [393, 727], [720, 900], [1280, 800], [802, 293]]) test(`rộng ${w}: trang nào cũng vừa màn hình, nút đủ to`, async () => {
   const a = await open({}, w, h), check = async at => assert.deepEqual({at, ...await a.fits()}, {at, ...FITS});
   await check('thiết lập');
-  await a.page.click('[data-stage=ban]');
+  await a.stage('ban');
   await check('cấm');
-  await a.page.click('[data-stage=pick]');
+  await a.stage('pick');
   await check('chọn, chưa có tướng');
   await a.read();
   await check('chọn');
-  await a.page.click('#onward');
+  await a.next();
   await a.page.waitForSelector('#brief .ai-foot');
   await check('trước trận');
-  for (const [p, steps] of [['build', ['items', 'runes', 'swaps']], ['plan', ['phases', 'foes', 'teams', 'map', 'cases']]]) { await a.go(p); for (const s of steps) { await a.page.click(`[data-stage=${s}]`); await check(`${p} ${s}`); } }
+  for (const [p, steps] of [['build', ['items', 'runes', 'swaps']], ['plan', ['phases', 'foes', 'teams', 'map', 'cases']]]) { await a.go(p); for (const s of steps) { await a.step(s); await check(`${p} ${s}`); } }
   await a.go('ask');
   await a.page.click('#ask-chips button:first-child');
   await a.page.waitForSelector('#ask-top .qa');
   await check('hỏi');
   assert.equal(await a.page.evaluate(() => { const r = document.querySelector('#ask-top .a').getBoundingClientRect(); return r.top >= 0 && r.top + 40 <= innerHeight - (innerWidth < 1000 && innerHeight > 500 ? 64 : 0); }), true, 'thấy câu trả lời mà không phải cuộn');
-  await a.go('draft');
+  await a.stage('pick');
   await a.page.click('#them .tile:nth-child(1)');
   await a.page.click('#chosen [data-do=replace]');
   await check('lưới');

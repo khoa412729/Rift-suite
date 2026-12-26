@@ -26,9 +26,12 @@ const STAND_IN = {ench: "Rabadon's Deathcap", msup: "Rabadon's Deathcap", tsup: 
 
 /** Mượn bộ của đường khác: món nhiệm vụ chỉ đường hỗ trợ mới dùng được, nên bỏ ra hoặc thêm vào cho đúng. */
 function refit(data, {type, items}, lane) {
-  const quest = n => data.items[n].group === 'quest', main = items.filter(n => !quest(n));
-  if (lane === 'support') return [TANK.includes(type) || MELEE_AD.includes(type) ? 'Bulwark of the Mountain' : 'Black Mist Scythe', ...main].slice(0, 5);
-  return main.length < 5 ? [...main, STAND_IN[type]] : main;
+  const quest = n => data.items[n].group === 'quest', main = items.filter(n => !quest(n)), group = n => data.items[n].group;
+  if (lane === 'support') return [TANK.includes(type) || MELEE_AD.includes(type) ? 'Bulwark of the Mountain' : 'Black Mist Scythe', ...main].filter(n => data.items[n]).slice(0, 5);
+  if (main.length > 4) return main;
+  // Món thay đã bị bỏ khỏi trò chơi thì lấy món mà tướng khác cùng kiểu lên đồ đang dùng.
+  const same = Object.values(data.builds).flatMap(l => Object.values(l)).filter(b => b.type === type).flatMap(b => b.items);
+  return [...main, [STAND_IN[type], ...same].find(n => data.items[n] && !quest(n) && !main.some(m => m === n || group(m) && group(m) === group(n)))];
 }
 
 function pickBase(data, draft) {
@@ -61,8 +64,8 @@ export function startItem(type, lane) {
 }
 
 const CUT = {tank: 'Thornmail', mage: 'Morellonomicon', marksman: 'Mortal Reminder', other: 'Chempunk Chainsword'};
-/** Món nên đổi khi gặp đúng tình huống đó trong trận: vì ai, mua gì, bỏ gì. */
-function swapsFor(data, type, items, enemies) {
+/** Những lý do phải đổi trang bị vì `enemies`, và món đáp ứng từng lý do với kiểu trang bị này. */
+function needs(data, type, enemies) {
   const kind = TANK.includes(type) ? 'tank' : type === 'ench' ? 'ench' : [...MAGE, 'apf'].includes(type) ? 'mage' : MARKSMAN.includes(type) ? 'marksman' : LETHAL.includes(type) ? 'lethal' : 'fighter';
   const by = (...tags) => enemies.filter(n => tags.some(t => data.champions[n].tags.includes(t))), dealers = dmg => enemies.filter(n => data.champions[n].dmg === dmg && damageShare(data, n) === 1);
   const rules = [
@@ -73,13 +76,16 @@ function swapsFor(data, type, items, enemies) {
     [by('shield'), {mage: "Oceanid's Trident", marksman: "Serpent's Fang", lethal: "Serpent's Fang", fighter: "Serpent's Fang"}, l => `Lá chắn của ${l} cản nhiều sát thương`],
     [by('front'), {mage: 'Void Staff', marksman: "Lord Dominik's Regard", lethal: "Serylda's Grudge", fighter: 'Black Cleaver'}, l => `Không hạ được ${l}`],
   ];
+  return rules.map(([who, wants, when]) => ({item: wants[kind], who, when: when(join(who.slice(0, 2)))})).filter(r => r.who.length && data.items[r.item]);
+}
+/** Món nên đổi khi gặp đúng tình huống đó trong trận: vì ai, mua gì, bỏ gì. */
+function swapsFor(data, type, items, enemies) {
   const have = items.map(i => i.name), group = n => data.items[n].group, out = [];
-  for (const [who, wants, when] of rules) {
-    const item = wants[kind];
-    if (!who.length || !item || !data.items[item] || have.includes(item) || out.some(s => s.item === item)) continue;
+  for (const {item, when} of needs(data, type, enemies)) {
+    if (have.includes(item) || out.some(s => s.item === item)) continue;
     const old = items.find(i => group(item) && group(i.name) === group(item)) ?? items.filter(i => !data.items[i.name].boots && group(i.name) !== 'quest').findLast(i => !i.note) ?? items.at(-1);
     if (group(old.name) === 'quest') continue;
-    out.push({item, out: old.name, when: `${when(join(who.slice(0, 2)))}.`});
+    out.push({item, out: old.name, when: `${when}.`});
   }
   return out.slice(0, 4);
 }
@@ -121,7 +127,7 @@ function stateWhy(data, draft, type, side) {
 /** Giữ món đầu, ngọc và phép như bộ theo trận; từ món thứ hai đổi theo thế trận. */
 function byState(data, draft, parts, side) {
   const {type} = parts, foe = readTeam(data, Object.values(draft.enemies)), items = parts.items.map(i => ({...i})), keep = lockedOf(data, draft, items), group = n => data.items[n].group, gives = n => data.items[n].gives;
-  const guard = n => gives(n).includes('armor') || gives(n).includes('mr'), pure = n => guard(n) && !gives(n).includes('ad') && !gives(n).includes('ap'), byLab = side === 'behind' ? sturdyItems(data, draft, [...new Set([...parts.base.items, ...parts.base.pool ?? []])])?.slice(0, 2) : null, wants = (byLab ?? stateItems(data, draft, type, foe, side)).filter(n => n !== items[keep].name && !(group(n) && group(n) === group(items[keep].name)));
+  const guard = n => gives(n).includes('armor') || gives(n).includes('mr'), pure = n => guard(n) && !gives(n).includes('ad') && !gives(n).includes('ap'), byLab = side === 'behind' ? sturdyItems(data, draft, [...new Set([...parts.base.items, ...parts.base.pool ?? []])])?.slice(0, 2) : null, wants = (byLab ?? stateItems(data, draft, type, foe, side)).filter(n => data.items[n] && n !== items[keep].name && !(group(n) && group(n) === group(items[keep].name)));
   const best = t => Object.values(draft.enemies).find(n => data.champions[n].dmg === t && damageShare(data, n) === 1);
   const ward = carryOf(data, draft.allies), reason = n => { if (ward && side === 'behind' && ["Knight's Vow", 'Locket of the Iron Solari', "Mikael's Blessing"].includes(n)) return `bảo vệ ${ward}`; const who = gives(n).includes('mr') && !gives(n).includes('armor') ? best('ap') : gives(n).includes('armor') && !gives(n).includes('mr') ? best('ad') : null; return side === 'behind' && who ? `chống ${who}` : null; };
   wants.forEach((name, k) => {
@@ -173,6 +179,7 @@ function matched(data, draft) {
 
   /** Đưa món `name` vào bộ, ưu tiên bỏ các món trong `outs`. Hai món đầu là món chính nên giữ. */
   const put = (name, note, outs = []) => {
+    if (!data.items[name]) return;
     const have = items.find(i => i.name === name);
     if (have) { have.note ??= note; return early(name, note); }
     if (changes >= most) return;
@@ -195,7 +202,7 @@ function matched(data, draft) {
   };
   const shoes = (name, note) => {
     if (boots.name === name) { boots.note = note; return; }
-    if (changes >= most) return;
+    if (changes >= most || !data.items[name]) return;
     boots = {name, note};
     changes++;
   };
@@ -213,7 +220,7 @@ function matched(data, draft) {
     if (foe.heavy === 'ap') {
       // Món đầu chỉ cho giáp thì gần như vô ích trước đội phép: đổi sang món dọn lính có kháng phép.
       const flat = i => data.items[i.name].gives.includes('armor') && !data.items[i.name].gives.includes('mr');
-      if (flat(items[0]) && ['Sunfire Aegis', 'Thornmail'].includes(items[0].name)) {
+      if (data.items['Hollow Radiance'] && flat(items[0]) && ['Sunfire Aegis', 'Thornmail'].includes(items[0].name)) {
         const twin = items.findIndex(i => i.name === 'Sunfire Aegis');
         if (twin > 0) items[twin] = items[0];
         items[0] = {name: 'Hollow Radiance', note: AP};
@@ -223,7 +230,7 @@ function matched(data, draft) {
       put('Kaenic Rookern', AP, ["Randuin's Omen", 'Frozen Heart', 'Thornmail', "Amaranth's Twinguard"]);
       // Chỉ giữ một món giáp, đúng loại chống được người gây sát thương vật lý còn lại.
       const killer = enemies.find(n => data.champions[n].dmg === 'ad' && damageShare(data, n) === 1), plate = items.find(i => flat(i)), right = foe.heal.length + foe.bigHeal.length ? 'Thornmail' : foe.attacks.includes(killer) ? "Randuin's Omen" : "Dead Man's Plate";
-      if (killer && plate) { if (!items.some(i => i.name === right)) { plate.name = right; changes++; } plate.note = `chống ${killer}`; }
+      if (killer && plate) { if (data.items[right] && !items.some(i => i.name === right)) { plate.name = right; changes++; } plate.note = `chống ${killer}`; }
       if (items[0].note) for (const i of [...items, boots]) if (i.note === AP) i.note = 'chống phép';
       if (items[0].note) shift = `Kháng phép ngay từ trang bị đầu tiên${killer && plate ? `, giữ một trang bị giáp để chống ${killer}` : ''}.`;
     }
@@ -271,13 +278,13 @@ function matched(data, draft) {
   }
 
   const vn = n => data.items[n].vn, last = items.findLast(i => !i.note)?.name;
-  const canPut = n => last && !items.some(i => i.name === n || i.name !== last && group(n) && group(i.name) === group(n));
+  const canPut = n => last && data.items[n] && !items.some(i => i.name === n || i.name !== last && group(n) && group(i.name) === group(n));
   let swap = null;
   if ([...MAGE, 'apf', 'ench'].includes(t) && foe.bigHeal.length && canPut('Morellonomicon')) swap = `${foe.bigHeal[0]} hồi máu nhiều: ${vn('Morellonomicon')} thay ${vn(last)}.`;
   if (MAGE.includes(t) && foe.shield.length > 1 && foe.shield.length >= foe.bigHeal.length && canPut("Oceanid's Trident")) swap = `Địch nhiều lá chắn: ${vn("Oceanid's Trident")} thay ${vn(last)}.`;
   if (!swap && !healers && foe.bigHeal.length && [...MARKSMAN, ...MELEE_AD, ...LETHAL].includes(t)) {
-    const cut = MARKSMAN.includes(t) ? 'Mortal Reminder' : 'Chempunk Chainsword', out = items.find(i => group(cut) && group(i.name) === group(cut))?.name ?? last;
-    if (out && !items.some(i => i.name === cut)) swap = `${foe.bigHeal[0]} hồi máu nhiều: ${vn(cut)} thay ${vn(out)}.`;
+    const cut = MARKSMAN.includes(t) ? 'Mortal Reminder' : 'Chempunk Chainsword', out = items.find(i => data.items[cut]?.group && group(i.name) === group(cut))?.name ?? last;
+    if (out && data.items[cut] && !items.some(i => i.name === cut)) swap = `${foe.bigHeal[0]} hồi máu nhiều: ${vn(cut)} thay ${vn(out)}.`;
   }
 
   const spells = [...b.spells];
@@ -292,4 +299,15 @@ function finish(data, draft, {type, items, boots, runes, spells, notes, base, wh
   const order = items.slice(), {skill} = base;
   order.splice(1, 0, boots);
   return {type, start: startItem(type, draft.lane), items: order, runes, spells, notes, skill: skill.join(''), levels: [...(base.open ?? skill.join('')), skill[0], 'R'], why, swap, swaps: swapsFor(data, type, order, Object.values(draft.enemies)), changes, hasAlt: Boolean(base.alt), useAlt, own: Boolean(base.own)};
+}
+
+/** Các món mua sau món đầu, không tính giày và món nhiệm vụ; món đầu trận nào cũng giữ. */
+const later = (data, draft, side) => { const [first, ...rest] = makeBuild(data, draft, side).items.map(i => i.name).filter(n => !data.items[n].boots && data.items[n].group !== 'quest'); return {first, rest}; };
+/** Hai món mua ngay sau món đầu khi thắng thế hoặc thua thế. */
+export const nextBuys = (data, draft, side) => later(data, draft, side).rest.slice(0, 2);
+/** Một tướng địch vượt trội thì món nào đáp ứng đúng tướng đó, và danh sách mua tiếp khi món ấy đứng đầu. */
+export function answerTo(data, draft, foe) {
+  const {type} = makeBuild(data, draft), lists = {behind: later(data, draft, 'behind'), ahead: later(data, draft, 'ahead')}, clash = (a, b) => a === b || Boolean(data.items[a].group && data.items[a].group === data.items[b].group);
+  const need = needs(data, type, [foe]).find(r => !Object.values(lists).some(l => clash(r.item, l.first))) ?? null;
+  return {item: need?.item ?? null, why: need ? `${need.when}.` : null, buys: Object.fromEntries(Object.entries(lists).map(([side, {rest}]) => [side, need ? [need.item, ...rest.filter(n => !clash(n, need.item))].slice(0, 2) : rest.slice(0, 2)]))};
 }

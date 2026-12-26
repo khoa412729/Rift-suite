@@ -189,7 +189,7 @@ export function applyUpdates(data, u) {
     const fix = (b, type) => {
       const list = [...b.items];
       list.forEach((n, i) => { if (!items[n]) list[i] = standIn(tally, items, type, list, i) ?? list[i]; });
-      return {...b, items: list, ...b.boots && !items[b.boots] ? {boots: Object.keys(items).find(n => items[n].boots)} : {}};
+      return {...b, items: list, ...b.pool ? {pool: b.pool.filter(n => items[n])} : {}, ...b.boots && !items[b.boots] ? {boots: Object.keys(items).find(n => items[n].boots)} : {}};
     };
     for (const [n, ls] of Object.entries(builds)) {
       builds[n] = Object.fromEntries(Object.entries(ls).map(([l, b]) => [l, {...fix(b, b.type), ...b.alt ? {alt: fix(b.alt, b.alt.type ?? b.type)} : {}}]));

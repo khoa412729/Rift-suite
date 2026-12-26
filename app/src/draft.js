@@ -14,6 +14,11 @@ export const mineOf = m => m.allies[m.slot];
 export const isEmpty = m => ![...m.allies, ...m.enemies, ...m.bans, m.plan].some(Boolean);
 export const turnsOf = m => ORDER.map(([first, i], n) => ({n: n + 1, side: first === m.first ? 'allies' : 'enemies', i}));
 export const nextTurn = m => turnsOf(m).find(t => !m[t.side][t.i]) ?? null;
+/** Tới lượt của bạn thì đã thấy mấy tướng địch, mấy đồng đội, và địch còn mấy lượt để đáp trả. */
+export function outlook(m) {
+  const turns = turnsOf(m), mine = turns.find(t => t.side === 'allies' && t.i === m.slot), before = side => turns.filter(t => t.side === side && t.n < mine.n).length;
+  return {n: mine.n, foes: before('enemies'), mates: before('allies'), left: 5 - before('enemies')};
+}
 /** Lượt này đội đó được chọn liền hai tướng. */
 export function isDouble(m) {
   const t = nextTurn(m), after = t && turnsOf(m)[t.n];

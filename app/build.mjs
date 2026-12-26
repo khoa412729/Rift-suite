@@ -10,7 +10,7 @@ const base64 = p => fs.readFileSync(at(p)).toString('base64');
 const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'items', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'map', 'meta'];
 /** Dữ kiện của Core và phần tính của Lab nằm ở thư mục riêng của chúng, dùng chung với Yi Lab. */
 const CORE = ['champions', 'items', 'runes', 'spells'], LAB = ['read', 'unit', 'fight', 'gear'];
-const MODULES = ['base', 'patch', 'team', 'lab', ...LAB, 'tell', 'pick', 'draft', 'build', 'map', 'play', 'view', 'ui'];
+const MODULES = ['base', 'patch', 'team', 'lab', ...LAB, 'tell', 'pick', 'draft', 'build', 'map', 'play', 'view', 'grid', 'ui'];
 const AI = ['ask', 'ai'], AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html', LIMIT = 2_500_000;
 
 const tables = (names, dir) => Object.fromEntries(names.map(t => [t, JSON.parse(text(`${dir}/${t}.json`))]));
@@ -33,7 +33,7 @@ const forClaude = html => html.replace('<html lang="vi">', '<html lang="vi" clas
 export function buildPage({ai = false} = {}) {
   const inline = v => JSON.stringify(v).replaceAll('<', '\\u003c');
   const fonts = JSON.parse(text('assets/fonts.json')).map(f =>
-    `@font-face{font-family:"Be Vietnam Pro";font-weight:${f.weight};font-display:swap;src:url(data:font/woff2;base64,${base64(`assets/${f.file}`)}) format("woff2");unicode-range:${f.range}}`).join('\n');
+    `@font-face{font-family:"${f.family ?? 'Be Vietnam Pro'}";font-weight:${f.weight};font-display:swap;src:url(data:font/woff2;base64,${base64(`assets/${f.file}`)}) format("woff2");unicode-range:${f.range}}`).join('\n');
   // Nhúng ảnh thẳng vào chỗ dùng. Đặt trong biến CSS thì mỗi lần vẽ lại trình duyệt phải chép cả megabyte chữ, chậm hơn nhiều lần.
   const css = ['faces', 'posters', 'icons'].reduce((s, n) => s.replace(`var(--${n})`, () => `url(data:image/webp;base64,${base64(`assets/${n}.webp`)})`), `${text('src/style.css')}${ai ? text('src/ai.css') : ''}`);
   const style = `${fonts}\n${css}`;

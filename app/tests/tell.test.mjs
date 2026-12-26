@@ -51,7 +51,10 @@ test('800 trận của Yi: câu ngắn, đúng người, và cả kế hoạch c
     n++;
     const plan = makePlan(data, d), shown = plan.phases.find(p => p.id === 'fight').lines, f = {lines: shown.slice(0, 1 + (plan.also ? 1 : 0))}, brief = makeBrief(data, d, plan), at = `#${i}`, foes = Object.values(d.enemies), mates = Object.values(d.allies);
     assert.equal(plan.fight, fightLines(data, d).lines[0], at);
-    assert.deepEqual(brief.find(p => p.title === 'Giao tranh').lines.slice(0, 2), f.lines.slice(0, 2), at);
+    // Lý do chọn mục tiêu đứng ở nhiệm vụ, nên câu giao tranh của phần tóm tắt là đúng câu đó bỏ lý do.
+    const [said, ...rest] = brief.find(p => p.title === 'Giao tranh').lines, why = f.lines[0].match(/: (.+)\.$/)?.[1];
+    assert.ok(f.lines[0] === said || said === f.lines[0].replace(`: ${why}`, '') && why.replace(/^mục tiêu mỏng/, 'mỏng').split(', ').every(x => plan.task.why.toLowerCase().includes(x)), `${at} ${said} ${plan.task.why}`);
+    assert.equal(rest[0], plan.also ? f.lines[1] : rest.length ? plan.pair : undefined, at);
     for (const l of f.lines) { assert.ok(wordCount(l) <= 25, `${at} ${l}`); assert.match(l, /^[A-ZĐÀ-Ỹ].*\.$/, at); assert.doesNotMatch(l, /undefined|null|của bạn của/, at); }
     const aim = f.lines[0].match(/Q tới (.+?)(?::| trước)/)?.[1];
     if (aim) { assert.ok(foes.includes(aim), `${at} ${f.lines[0]}`); assert.ok(foes.filter(x => x !== aim).every(x => !plan.job.includes(x)), `${at}: "${plan.job}" trái với "${f.lines[0]}"`); }
