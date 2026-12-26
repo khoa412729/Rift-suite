@@ -30,7 +30,7 @@ export function scale(core, {me, lane, enemies, allies = {}}, base) {
   const matesOf = (i, foes, have) => { const out = {}, used = new Set([me, ...Object.values(foes), ...Object.values(have)]); for (const l of LANES) if (l !== lane) { out[l] = have[l] ?? Array.from({length: usual.length}, (_, k) => usual[(i * 4 + 7 + k) % usual.length][l]).find(n => !used.has(n)); used.add(out[l]); } return out; };
   // Người đi cùng đường luôn được tính: cả giai đoạn đi đường chỉ giúp được người đó.
   const helped = list => rides ? list.slice(0, 1) : lane !== 'support' || list.findIndex(h => h.lane === 'dragon') < 2 ? list.slice(0, 2) : [list.find(h => h.lane === 'dragon'), list[0]];
-  const match = (i, foes, have, real) => ({team: teamOf(core, me, foes, real), mates: aids ? helped(hosts(core, plain, matesOf(i, foes, have), foes, real)).map((h, k) => ({...h, part: rides ? 1 : MATES[k], team: teamOf(core, h.who, foes, real)})) : []});
+  const match = (i, foes, have, real) => ({team: teamOf(core, me, foes, real), mates: aids ? helped(hosts(core, plain, matesOf(i, foes, have), foes, real, have)).map((h, k) => ({...h, part: rides ? 1 : MATES[k], team: teamOf(core, h.who, foes, real)})) : []});
   const teams = (left, step = 1) => LANES.every(l => left[l]) ? [match(0, left, near, left)] : usual.map((t, i) => [t, i]).filter(([, i]) => i % step === 0).map(([t, i]) => match(i, Object.fromEntries(LANES.map(l => [l, left[l] ?? t[l]])), near, left)), now = teams(seen), refs = once(core, `refs ${me} ${lane} ${aids}`, () => usual.map((t, i) => match(i, t, {}, {})));
   const units = new Map(), id = (parts, drop) => `${parts.join()}|${drop ?? ''}`;
   // Mỗi cặp tướng chỉ đánh thử một lần với một bộ trang bị, rồi dùng lại cho mọi đội có tướng đó.
@@ -38,7 +38,7 @@ export function scale(core, {me, lane, enemies, allies = {}}, base) {
     const k = id(parts, drop);
     if (!units.has(k)) { const u = unit(core, me, parts, drop); units.set(k, {u: {...u, met: new Map()}, given: aids ? gift(core, u) : '', close: aids ? gift(core, u, true) : ''}); }
     const {u, given, close} = units.get(k);
-    return list.map(({team, mates}) => (rides ? 0 : (aids ? front ? FRONT : SELF : 1) * score(effort(core, u, team, front), front)) + mates.reduce((s, m) => s + m.part * score(effort(core, hosted(core, m.who, m.lane, m.lane === 'dragon' ? close : given), m.team, m.front), m.front), 0));
+    return list.map(({team, mates}) => (rides ? 0 : (aids ? front ? FRONT : SELF : 1) * score(effort(core, u, team, front), front)) + mates.reduce((s, m) => { const x = hosted(core, m.who, m.lane, m.lane === 'dragon' ? close : given, m.present); return s + m.part * score(effort(x.core, x, m.team, m.front), m.front); }, 0));
   };
   const here = (parts, drop) => { const k = id(parts, drop); if (!memo.has(k)) memo.set(k, over(now, parts, drop)); return memo.get(k); }, normal = (parts, drop) => once(core, `normal ${me} ${lane} ${id(parts, drop)}`, () => over(refs, parts, drop));
   const beside = (have, name) => have.filter(n => n !== name && !(isBoots(core, name) && isBoots(core, n)));

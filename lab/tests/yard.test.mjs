@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {usualOf} from '../unit.js';
+import {unit, usualOf} from '../unit.js';
 import {meet, edge, against} from '../meet.js';
 import {role} from '../role.js';
 import {lean} from '../team.js';
 import {fightPlan, isThin} from '../fight.js';
 import {gearPlan, gearShift} from '../gear.js';
+import {hosts, ridePlan} from '../aid.js';
 import {revised} from '../revise.js';
 
 const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'], data = loadData(), at = core => ({...core, builds: data.builds, meta: data.meta});
@@ -49,4 +50,24 @@ test('Yi: đội hình không có tướng bị chỉnh thì cách đánh và tr
     assert.deepEqual(gearShift(next, draft, base.items), gearShift(old, draft, base.items));
     assert.deepEqual(fightPlan(next, draft), fightPlan(old, draft));
   }
+});
+
+test('tướng hỗ trợ: đồng đội giả định trong các trận mẫu bị chỉnh thì trang bị và người được bám vẫn giữ nguyên', () => {
+  const base = (me, lane) => { const b = usualOf(old, me, lane); return {...b, pool: data.pools[b.type].filter(n => n !== ITEM)}; };
+  const lulu = {me: 'Lulu', lane: 'support', allies: {baron: 'Dr. Mundo', jungle: 'Diana', mid: 'Vladimir', dragon: 'Miss Fortune'}, enemies: {baron: 'Volibear', jungle: 'Rammus', mid: 'Ryze', dragon: 'Lucian', support: 'Shen'}};
+  assert.deepEqual(gearPlan(next, lulu, base('Lulu', 'support')), gearPlan(old, lulu, base('Lulu', 'support')));
+  for (const me of ['Yuumi', 'Lulu', 'Nami', 'Soraka', 'Janna', 'Milio']) for (let i = 0; i < 2; i++) {
+    const used = new Set([me]), foes = team(used, same), mates = {...team(used, same), support: null}, draft = {me, lane: 'support', enemies: i ? {...foes, jungle: null} : foes, allies: i ? {...mates, baron: null} : mates};
+    assert.deepEqual(gearPlan(next, draft, base(me, 'support')), gearPlan(old, draft, base(me, 'support')), `${me} ${i}`);
+    assert.deepEqual(gearShift(next, draft, base(me, 'support').items), gearShift(old, draft, base(me, 'support').items), `${me} ${i}`);
+    assert.deepEqual(ridePlan(next, draft), ridePlan(old, draft), `${me} ${i}`);
+  }
+});
+
+test('đồng đội có thật trong trận bị chỉnh thì phần giúp cho người đó tính theo số mới, và mỗi lần chỉnh tính riêng', () => {
+  const u = c => unit(c, 'Lulu', []), foes = {baron: 'Volibear', jungle: 'Rammus', mid: 'Ryze', dragon: 'Lucian', support: 'Shen'}, at = (c, real) => hosts(c, u(c), {dragon: 'Caitlyn'}, foes, foes, real ? {dragon: 'Caitlyn'} : {})[0].work;
+  assert.ok(at(next, true) > at(old, true) * 1.2);
+  assert.equal(at(next, false), at(old, true));
+  const more = revised(old, {...list, champions: [...list.champions.slice(0, 2), {name: 'Caitlyn', facts: [big('Caitlyn', 'Q', 'p50~200+125~185ad', 'p5000~20000+125~185ad')]}]});
+  assert.ok(at(more, true) > at(next, true));
 });

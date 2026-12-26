@@ -1,5 +1,5 @@
 // Giúp đồng đội: một tướng trao được gì cho đồng đội, và trao cho ai thì đội được lợi nhất.
-import {once, known, kitOf, most, mid, unit, worth, usualOf} from './unit.js';
+import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 import {HARD, LOCK, isFrontline, lasts, leansOnAttacks, trouble} from './fight.js';
 import {rhythm, teamOf, usualTeams, effort, strike, mean} from './score.js';
 
@@ -48,18 +48,19 @@ export function gift(core, u, friend = false) {
 /** Tướng đánh gần phải vào giữa đội địch nên bị nhắm tới nhiều hơn tướng đứng xa. */
 const CLOSE = 0.34, AWAY = 0.24;
 const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'], BOT = ['dragon', 'support'];
-/** Đồng đội với bộ thường dùng, có thêm phần được trao. */
-export const hosted = (core, name, lane, given) => once(core, `hosted ${name} ${lane} ${given}`, () => { const b = usualOf(core, name, lane); return {...unit(core, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...given ? [`=${given}`] : []]), met: new Map()}; });
+/** Đồng đội với bộ thường dùng, có thêm phần được trao. Đồng đội giả định của trận mẫu (`real` sai) luôn tính theo Core trước khi chỉnh, như địch giả định trong `teamOf`. */
+export const hosted = (core, name, lane, given, real = true) => once(core, `hosted ${name} ${lane} ${given} ${real}`, () => { const home = real && moved(core, name, lane) ? core : yard(core), b = usualOf(home, name, lane); return {...unit(home, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...given ? [`=${given}`] : []]), core: home, met: new Map()}; });
 /** Đồng đội nào nhận sự giúp đỡ của `u` thì đội được lợi nhất trước đội địch này. `gain` là phần sức đánh tăng thêm, tính bằng số tướng địch hạ thêm được.
+ *  `mine`: đồng đội có thật trong trận, những người khác là giả định.
  *  Người bám vào đồng đội chỉ dùng được chiêu chừng nào người đó còn sống (`own`), nên người trụ lâu giữa giao tranh cũng đáng bám. */
-export function hosts(core, u, allies, enemies, seen = enemies) {
+export function hosts(core, u, allies, enemies, seen = enemies, mine = allies) {
   const given = gift(core, u), close = gift(core, u, true), me = u.name, rides = attaches(core, me);
-  return once(core, `hosts ${me} ${LANES.map(l => allies[l]).join()} ${LANES.map(l => `${enemies[l]}${seen[l] ? '' : '~'}`).join()} ${u.parts}`, () => {
+  return once(core, `hosts ${me} ${LANES.map(l => `${allies[l]}${mine[l] ? '' : '~'}`).join()} ${LANES.map(l => `${enemies[l]}${seen[l] ? '' : '~'}`).join()} ${u.parts}`, () => {
     const own = rides ? mean(teamOf(core, me, enemies, seen).foes.map(f => { const d = strike(core, u, f.u); return (d.p + d.m + d.t) / f.u.hp; })) / 8 : 0;
     return LANES.filter(l => known(core, allies[l]) && allies[l] !== me).map(lane => {
-      const who = allies[lane], front = isFrontline(core, who, lane), team = teamOf(core, who, enemies, seen), of = g => { const x = hosted(core, who, lane, g), e = effort(core, x, team, front, x.near ? CLOSE : AWAY); return {...e, work: e.pace * e.real}; };
+      const who = allies[lane], real = Boolean(mine[lane]), body = hosted(core, who, lane, '', real), front = isFrontline(body.core, who, lane), team = teamOf(core, who, enemies, seen), of = g => { const x = hosted(core, who, lane, g, real), e = effort(x.core, x, team, front, x.near ? CLOSE : AWAY); return {...e, work: e.pace * e.real}; };
       const alone = of(''), helped = of(lane === 'dragon' ? close : given);
-      return {who, lane, front, near: hosted(core, who, lane, '').near, work: alone.work, lift: helped.work - alone.work, gain: helped.work - alone.work + own * helped.real, real: helped.real, pace: helped.pace};
+      return {who, lane, present: real, front, near: body.near, work: alone.work, lift: helped.work - alone.work, gain: helped.work - alone.work + own * helped.real, real: helped.real, pace: helped.pace};
     }).sort((a, b) => b.gain - a.gain);
   });
 }

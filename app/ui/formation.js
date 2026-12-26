@@ -20,7 +20,7 @@ export function Formation({shape, focus, onPick}) {
       </svg>
       ${nodes.map(n => { const foe = n.side === 'enemy', body = html`<${Face} name=${n.name} size=${42} tone=${n.name === me && !foe ? 'own' : foe ? 'enemy' : 'ally'} /><small>${n.name === me && !foe ? 'Bạn' : n.name}</small>`, style = {left: `${n.x / W * 100}%`, top: `${n.y / H * 100}%`};
         return foe && onPick ? html`<button key=${n.name} type="button" class=${cx('node foe', focus === n.name && 'on')} style=${style} aria-pressed=${focus === n.name} aria-label=${`Xem cách đối phó ${n.name}`} onClick=${() => onPick(n.name)}>${body}</button>` : html`<span key=${n.name} class=${cx('node', foe && 'foe')} style=${style}>${body}</span>`; })}
-      <span class="side-tag top">Đội địch</span><span class="side-tag bottom">Đội ta</span>
+      <span class="side-tag foes">Đội địch</span><span class="side-tag ours">Đội ta</span>
     </div>
     <figcaption>${kinds.map(k => html`<span key=${k} class=${cx('fkey', `f-${k}`)}>${NAME[k]}</span>`)}${ring && html`<span class="fkey f-hold">Vùng cần bảo vệ</span>`}</figcaption>
     <ul class="link-list">${links.map((l, i) => html`<li key=${i} class=${`f-${l.kind}`}>${l.text}</li>`)}</ul>

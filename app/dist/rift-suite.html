@@ -534,8 +534,8 @@ dialog::backdrop { background: rgb(6 9 13 / .72); }
 .node small { font-size: 11.5px; line-height: 1.2; padding: 0 4px; border-radius: 4px; background: rgb(16 21 29 / .78); white-space: nowrap; }
 .node.on .face { outline: 2px solid #E9EEF5; outline-offset: 1px; }
 .side-tag { position: absolute; left: 9px; font-family: "Saira Condensed", "Arial Narrow", sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .07em; pointer-events: none; }
-.side-tag.top { top: calc(50% - 22px); color: #fca5a5; }
-.side-tag.bottom { top: calc(50% + 4px); color: #9cc7fc; }
+.side-tag.foes { top: calc(50% - 22px); color: #fca5a5; }
+.side-tag.ours { top: calc(50% + 4px); color: #9cc7fc; }
 .formation figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; margin-top: 9px; color: #c3ccd8; font-size: 13px; }
 .fkey::before { content: ''; display: inline-block; width: 16px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 4px; background: #F87171; }
 .fkey.f-mine::before { background: #D9B66F; }
@@ -2021,7 +2021,7 @@ return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, speak(v)]));
 return {ABILITY, KEY, speak};
 })();
 const $lab_aid = (() => {
-const {once, known, kitOf, most, mid, unit, worth, usualOf} = $lab_unit;
+const {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} = $lab_unit;
 const {HARD, LOCK, isFrontline, lasts, leansOnAttacks, trouble} = $lab_fight;
 const {rhythm, teamOf, usualTeams, effort, strike, mean} = $lab_score;
 
@@ -2063,15 +2063,15 @@ return [...words, ...Object.entries(sum).filter(([, v]) => v >= 1).map(([w, v]) 
 
 const CLOSE = 0.34, AWAY = 0.24;
 const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'], BOT = ['dragon', 'support'];
-const hosted = (core, name, lane, given) => once(core, `hosted ${name} ${lane} ${given}`, () => { const b = usualOf(core, name, lane); return {...unit(core, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...given ? [`=${given}`] : []]), met: new Map()}; });
-function hosts(core, u, allies, enemies, seen = enemies) {
+const hosted = (core, name, lane, given, real = true) => once(core, `hosted ${name} ${lane} ${given} ${real}`, () => { const home = real && moved(core, name, lane) ? core : yard(core), b = usualOf(home, name, lane); return {...unit(home, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...given ? [`=${given}`] : []]), core: home, met: new Map()}; });
+function hosts(core, u, allies, enemies, seen = enemies, mine = allies) {
 const given = gift(core, u), close = gift(core, u, true), me = u.name, rides = attaches(core, me);
-return once(core, `hosts ${me} ${LANES.map(l => allies[l]).join()} ${LANES.map(l => `${enemies[l]}${seen[l] ? '' : '~'}`).join()} ${u.parts}`, () => {
+return once(core, `hosts ${me} ${LANES.map(l => `${allies[l]}${mine[l] ? '' : '~'}`).join()} ${LANES.map(l => `${enemies[l]}${seen[l] ? '' : '~'}`).join()} ${u.parts}`, () => {
 const own = rides ? mean(teamOf(core, me, enemies, seen).foes.map(f => { const d = strike(core, u, f.u); return (d.p + d.m + d.t) / f.u.hp; })) / 8 : 0;
 return LANES.filter(l => known(core, allies[l]) && allies[l] !== me).map(lane => {
-const who = allies[lane], front = isFrontline(core, who, lane), team = teamOf(core, who, enemies, seen), of = g => { const x = hosted(core, who, lane, g), e = effort(core, x, team, front, x.near ? CLOSE : AWAY); return {...e, work: e.pace * e.real}; };
+const who = allies[lane], real = Boolean(mine[lane]), body = hosted(core, who, lane, '', real), front = isFrontline(body.core, who, lane), team = teamOf(core, who, enemies, seen), of = g => { const x = hosted(core, who, lane, g, real), e = effort(x.core, x, team, front, x.near ? CLOSE : AWAY); return {...e, work: e.pace * e.real}; };
 const alone = of(''), helped = of(lane === 'dragon' ? close : given);
-return {who, lane, front, near: hosted(core, who, lane, '').near, work: alone.work, lift: helped.work - alone.work, gain: helped.work - alone.work + own * helped.real, real: helped.real, pace: helped.pace};
+return {who, lane, present: real, front, near: body.near, work: alone.work, lift: helped.work - alone.work, gain: helped.work - alone.work + own * helped.real, real: helped.real, pace: helped.pace};
 }).sort((a, b) => b.gain - a.gain);
 });
 }
@@ -2127,14 +2127,14 @@ const front = isFrontline(core, me, lane), usual = usualTeams(core, me), only = 
 const plain = aids ? unit(core, me, [...base.runes, base.boots, ...base.items.slice(0, 3)]) : null;
 const matesOf = (i, foes, have) => { const out = {}, used = new Set([me, ...Object.values(foes), ...Object.values(have)]); for (const l of LANES) if (l !== lane) { out[l] = have[l] ?? Array.from({length: usual.length}, (_, k) => usual[(i * 4 + 7 + k) % usual.length][l]).find(n => !used.has(n)); used.add(out[l]); } return out; };
 const helped = list => rides ? list.slice(0, 1) : lane !== 'support' || list.findIndex(h => h.lane === 'dragon') < 2 ? list.slice(0, 2) : [list.find(h => h.lane === 'dragon'), list[0]];
-const match = (i, foes, have, real) => ({team: teamOf(core, me, foes, real), mates: aids ? helped(hosts(core, plain, matesOf(i, foes, have), foes, real)).map((h, k) => ({...h, part: rides ? 1 : MATES[k], team: teamOf(core, h.who, foes, real)})) : []});
+const match = (i, foes, have, real) => ({team: teamOf(core, me, foes, real), mates: aids ? helped(hosts(core, plain, matesOf(i, foes, have), foes, real, have)).map((h, k) => ({...h, part: rides ? 1 : MATES[k], team: teamOf(core, h.who, foes, real)})) : []});
 const teams = (left, step = 1) => LANES.every(l => left[l]) ? [match(0, left, near, left)] : usual.map((t, i) => [t, i]).filter(([, i]) => i % step === 0).map(([t, i]) => match(i, Object.fromEntries(LANES.map(l => [l, left[l] ?? t[l]])), near, left)), now = teams(seen), refs = once(core, `refs ${me} ${lane} ${aids}`, () => usual.map((t, i) => match(i, t, {}, {})));
 const units = new Map(), id = (parts, drop) => `${parts.join()}|${drop ?? ''}`;
 const over = (list, parts, drop) => {
 const k = id(parts, drop);
 if (!units.has(k)) { const u = unit(core, me, parts, drop); units.set(k, {u: {...u, met: new Map()}, given: aids ? gift(core, u) : '', close: aids ? gift(core, u, true) : ''}); }
 const {u, given, close} = units.get(k);
-return list.map(({team, mates}) => (rides ? 0 : (aids ? front ? FRONT : SELF : 1) * score(effort(core, u, team, front), front)) + mates.reduce((s, m) => s + m.part * score(effort(core, hosted(core, m.who, m.lane, m.lane === 'dragon' ? close : given), m.team, m.front), m.front), 0));
+return list.map(({team, mates}) => (rides ? 0 : (aids ? front ? FRONT : SELF : 1) * score(effort(core, u, team, front), front)) + mates.reduce((s, m) => { const x = hosted(core, m.who, m.lane, m.lane === 'dragon' ? close : given, m.present); return s + m.part * score(effort(x.core, x, m.team, m.front), m.front); }, 0));
 };
 const here = (parts, drop) => { const k = id(parts, drop); if (!memo.has(k)) memo.set(k, over(now, parts, drop)); return memo.get(k); }, normal = (parts, drop) => once(core, `normal ${me} ${lane} ${id(parts, drop)}`, () => over(refs, parts, drop));
 const beside = (have, name) => have.filter(n => n !== name && !(isBoots(core, name) && isBoots(core, n)));
@@ -4569,7 +4569,7 @@ ${links.map((l, i) => html`<path key=${i} class=${cx('link', l.kind)} d=${curve(
 </svg>
 ${nodes.map(n => { const foe = n.side === 'enemy', body = html`<${Face} name=${n.name} size=${42} tone=${n.name === me && !foe ? 'own' : foe ? 'enemy' : 'ally'} /><small>${n.name === me && !foe ? 'Bạn' : n.name}</small>`, style = {left: `${n.x / W * 100}%`, top: `${n.y / H * 100}%`};
 return foe && onPick ? html`<button key=${n.name} type="button" class=${cx('node foe', focus === n.name && 'on')} style=${style} aria-pressed=${focus === n.name} aria-label=${`Xem cách đối phó ${n.name}`} onClick=${() => onPick(n.name)}>${body}</button>` : html`<span key=${n.name} class=${cx('node', foe && 'foe')} style=${style}>${body}</span>`; })}
-<span class="side-tag top">Đội địch</span><span class="side-tag bottom">Đội ta</span>
+<span class="side-tag foes">Đội địch</span><span class="side-tag ours">Đội ta</span>
 </div>
 <figcaption>${kinds.map(k => html`<span key=${k} class=${cx('fkey', `f-${k}`)}>${NAME[k]}</span>`)}${ring && html`<span class="fkey f-hold">Vùng cần bảo vệ</span>`}</figcaption>
 <ul class="link-list">${links.map((l, i) => html`<li key=${i} class=${`f-${l.kind}`}>${l.text}</li>`)}</ul>

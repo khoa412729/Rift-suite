@@ -27,6 +27,15 @@ const clipboard = () => { Object.defineProperty(navigator, 'clipboard', {value: 
 
 // Mỗi bài mở một trang riêng nên chạy bốn bài cùng lúc được.
 describe('app trong trình duyệt', {concurrency: 4}, () => {
+test('không thứ gì trong nội dung đè lên thanh đầu trang hay thanh mục lục khi cuộn', async () => {
+  const a = await open(393, 727, {state: YI()});
+  for (const t of ['course', 'matchup', 'combat', 'draft']) {
+    await a.page.click(`#tab-${t}`);
+    const over = await a.page.evaluate(() => { const z = e => Number(getComputedStyle(e).zIndex) || 0, bars = Math.min(...['.top', '.jump'].map(q => z(document.querySelector(q)))); return [...document.querySelectorAll('main *')].filter(e => !e.closest('.jump') && z(e) >= bars).map(e => `${e.className}: ${e.textContent.slice(0, 30)}`); });
+    assert.deepEqual(over, [], `thẻ ${t}`);
+  }
+  await a.done();
+});
 for (const [w, h] of [[360, 740], [390, 844], [820, 1100], [1280, 800]]) {
   test(`rộng ${w}: ba bước đầu và mọi bảng không phải kéo ngang, không bị cắt, nút đủ to để chạm`, async () => {
     const a = await open(w, h);
