@@ -76,7 +76,7 @@ function cures(type) {
     front: {mage: 'Void Staff', marksman: "Lord Dominik's Regard", lethal: "Serylda's Grudge", fighter: 'Black Cleaver'},
   }).map(([why, x]) => [why, x[kind]]));
 }
-/** Món đáp ứng một tình huống giả định, dù trong trận chưa ai gây ra. */
+/** Món đáp ứng một lý do, dù trong trận chưa tướng nào gây ra. */
 export const cureFor = (data, type, why) => { const n = cures(type)[why]; return data.items[n] ? n : null; };
 /** Những lý do phải đổi trang bị vì `enemies`, và món đáp ứng từng lý do với kiểu trang bị này. */
 function needs(data, type, enemies) {
@@ -91,9 +91,9 @@ function needs(data, type, enemies) {
   ];
   return rules.map(([who, item, when]) => ({item, who, when: when(join(who.slice(0, 2)))})).filter(r => r.who.length && data.items[r.item]);
 }
-/** Vị trí của món nên nhường chỗ cho `item`: món cùng nhóm, không có thì món cuối chưa gắn với lý do nào. `free`: vị trí được phép bỏ. Không có chỗ thì -1. */
-export function roomFor(data, items, item, free = () => true) {
-  const group = n => data.items[n].group, can = k => !data.items[items[k].name].boots && group(items[k].name) !== 'quest' && free(k), same = group(item) ? items.findIndex(i => group(i.name) === group(item)) : -1;
+/** Vị trí của món nên nhường chỗ cho `item`: món cùng nhóm, không có thì món cuối chưa gắn với lý do nào. Không có chỗ thì -1. */
+export function roomFor(data, items, item) {
+  const group = n => data.items[n].group, can = k => !data.items[items[k].name].boots && group(items[k].name) !== 'quest', same = group(item) ? items.findIndex(i => group(i.name) === group(item)) : -1;
   if (same >= 0) return can(same) ? same : -1;
   const spots = items.map((_, k) => k).filter(can);
   return spots.filter(k => !items[k].note).at(-1) ?? spots.at(-1) ?? -1;
@@ -106,7 +106,10 @@ function swapsFor(data, type, items, enemies) {
     const at = roomFor(data, items, item);
     if (at >= 0) out.push({item, out: items[at].name, when: `${when}.`});
   }
-  return out.slice(0, 4);
+  const list = out.slice(0, 4), late = cureFor(data, type, 'front'), at = late ? roomFor(data, items, late) : -1, pierce = n => ['armorPen', 'magicPen'].includes(data.items[n].group);
+  // Đội hình không cho biết địch sẽ mua gì, nên bộ chưa có món xuyên thì luôn kèm một món, kể cả khi đã đủ bốn lý do khác.
+  if (enemies.length && at >= 0 && ![...items, ...list.map(x => ({name: x.item}))].some(i => pierce(i.name))) list.push(out.find(x => x.item === late) ?? {item: late, out: items[at].name, when: `Địch mua thêm ${data.items[late].group === 'magicPen' ? 'kháng phép' : 'giáp'}.`});
+  return list;
 }
 
 const lockedOf = (data, draft, items) => draft.lane === 'support' && data.items[items[0].name].group === 'quest' ? 1 : 0;

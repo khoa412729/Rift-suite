@@ -255,8 +255,6 @@ dialog::backdrop { background: rgb(6 9 13 / .72); }
 .pick-name { flex: 1; min-width: 0; }
 .pick-name strong { display: block; font-weight: 600; line-height: 1.3; }
 .pick-name small { display: block; color: #8995a6; font-size: 12.5px; }
-.check { flex: none; width: 21px; height: 21px; border-radius: 6px; border: 1.5px solid #5b6879; display: grid; place-items: center; }
-.check.on { border-color: #d9b66f; background-color: #d9b66f; color: #10151d; }
 .sheet-foot { display: flex; align-items: center; justify-content: space-between; margin: 0 -12px; padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); border-top-width: 1px; border-color: #303b49; color: #c3ccd8; }
 .box { width: calc(100% - 24px); max-width: 560px; max-height: 88vh; margin: auto; padding: 0; border-radius: 16px; }
 .box { border-width: 1px; border-color: #303b49; background-color: #19212c; color: #e9eef5; }
@@ -575,9 +573,6 @@ dialog::backdrop { background: rgb(6 9 13 / .72); }
 .sandbox { border-style: dashed; border-color: #8a7850; }
 .hypo { display: flex; gap: 9px; color: #c3ccd8; font-size: 14px; line-height: 1.5; }
 .hypo .ico { margin-top: 2px; color: #d9b66f; }
-.toggles { display: flex; flex-wrap: wrap; gap: 7px; }
-.toggles button { min-height: 44px; padding: 6px 13px; display: flex; align-items: center; gap: 8px; border-radius: 10px; border-width: 1px; border-color: #303b49; background-color: #1c2632; color: #c3ccd8; font-size: 14px; }
-.toggles button.on { border-color: #D9B66F; color: #d9b66f; }
 .hypo-out { margin-top: 16px; padding: 12px; border: 1px dashed #8a7850; border-radius: 13px; }
 .hypo-head { display: flex; align-items: center; justify-content: space-between; }
 .field > span { font-size: 13.5px; }

@@ -274,8 +274,6 @@ dialog::backdrop { background: rgb(6 9 13 / .72); }
 .pick-name { flex: 1; min-width: 0; }
 .pick-name strong { display: block; font-weight: 600; line-height: 1.3; }
 .pick-name small { display: block; color: #8995a6; font-size: 12.5px; }
-.check { flex: none; width: 21px; height: 21px; border-radius: 6px; border: 1.5px solid #5b6879; display: grid; place-items: center; }
-.check.on { border-color: #d9b66f; background-color: #d9b66f; color: #10151d; }
 .sheet-foot { display: flex; align-items: center; justify-content: space-between; margin: 0 -12px; padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); border-top-width: 1px; border-color: #303b49; color: #c3ccd8; }
 .box { width: calc(100% - 24px); max-width: 560px; max-height: 88vh; margin: auto; padding: 0; border-radius: 16px; }
 .box { border-width: 1px; border-color: #303b49; background-color: #19212c; color: #e9eef5; }
@@ -594,9 +592,6 @@ dialog::backdrop { background: rgb(6 9 13 / .72); }
 .sandbox { border-style: dashed; border-color: #8a7850; }
 .hypo { display: flex; gap: 9px; color: #c3ccd8; font-size: 14px; line-height: 1.5; }
 .hypo .ico { margin-top: 2px; color: #d9b66f; }
-.toggles { display: flex; flex-wrap: wrap; gap: 7px; }
-.toggles button { min-height: 44px; padding: 6px 13px; display: flex; align-items: center; gap: 8px; border-radius: 10px; border-width: 1px; border-color: #303b49; background-color: #1c2632; color: #c3ccd8; font-size: 14px; }
-.toggles button.on { border-color: #D9B66F; color: #d9b66f; }
 .hypo-out { margin-top: 16px; padding: 12px; border: 1px dashed #8a7850; border-radius: 13px; }
 .hypo-head { display: flex; align-items: center; justify-content: space-between; }
 .field > span { font-size: 13.5px; }
@@ -3645,8 +3640,8 @@ const rules = [
 ];
 return rules.map(([who, item, when]) => ({item, who, when: when(join(who.slice(0, 2)))})).filter(r => r.who.length && data.items[r.item]);
 }
-function roomFor(data, items, item, free = () => true) {
-const group = n => data.items[n].group, can = k => !data.items[items[k].name].boots && group(items[k].name) !== 'quest' && free(k), same = group(item) ? items.findIndex(i => group(i.name) === group(item)) : -1;
+function roomFor(data, items, item) {
+const group = n => data.items[n].group, can = k => !data.items[items[k].name].boots && group(items[k].name) !== 'quest', same = group(item) ? items.findIndex(i => group(i.name) === group(item)) : -1;
 if (same >= 0) return can(same) ? same : -1;
 const spots = items.map((_, k) => k).filter(can);
 return spots.filter(k => !items[k].note).at(-1) ?? spots.at(-1) ?? -1;
@@ -3658,7 +3653,9 @@ if (items.some(i => i.name === item) || out.some(s => s.item === item)) continue
 const at = roomFor(data, items, item);
 if (at >= 0) out.push({item, out: items[at].name, when: `${when}.`});
 }
-return out.slice(0, 4);
+const list = out.slice(0, 4), late = cureFor(data, type, 'front'), at = late ? roomFor(data, items, late) : -1, pierce = n => ['armorPen', 'magicPen'].includes(data.items[n].group);
+if (enemies.length && at >= 0 && ![...items, ...list.map(x => ({name: x.item}))].some(i => pierce(i.name))) list.push(out.find(x => x.item === late) ?? {item: late, out: items[at].name, when: `Địch mua thêm ${data.items[late].group === 'magicPen' ? 'kháng phép' : 'giáp'}.`});
+return list;
 }
 
 const lockedOf = (data, draft, items) => draft.lane === 'support' && data.items[items[0].name].group === 'quest' ? 1 : 0;
@@ -4701,7 +4698,7 @@ return {rushers, targets, formation};
 const $src_match = (() => {
 const {LANES, LANE_VN, facing, join, lanesOf, wordCount} = $src_base;
 const {versus} = $src_pick;
-const {makeBuild, roomFor, cureFor} = $src_build;
+const {makeBuild, roomFor} = $src_build;
 const {makePlan, whenFed, howTo, planText, specific} = $src_play;
 const {readComp} = $src_team;
 const {STAGES: MARKS, laneCombo, traits} = $src_lab;
@@ -4714,12 +4711,12 @@ const vnOf = data => n => data.items[n]?.vn ?? data.runes[n]?.vn ?? data.spells[
 const PHYSIC = {ad: 'Vật lý', ap: 'Phép', mix: 'Hỗn hợp'};
 
 function loadout(data, draft, mode = 'match') {
-const b = makeBuild(data, draft, mode), vn = vnOf(data), alt = b.hasAlt ? makeBuild(data, draft, b.useAlt ? 'base' : 'alt') : null, names = b.items.map(i => i.name);
+const b = makeBuild(data, draft, mode), vn = vnOf(data), alt = b.hasAlt ? makeBuild(data, draft, b.useAlt ? 'base' : 'alt') : null, names = b.items.map(i => i.name), tagged = i => ({...i, tag: data.items[i.name].boots ? 'Giày' : data.items[i.name].group === 'quest' ? 'Nhiệm vụ' : null});
 return {
 mode, type: b.type, start: b.start, runes: b.runes, spells: b.spells, skill: [...b.skill], levels: b.levels, why: b.why, own: b.own,
-items: b.items.map(i => ({...i, tag: data.items[i.name].boots ? 'Giày' : data.items[i.name].group === 'quest' ? 'Nhiệm vụ' : null})),
+items: b.items.map(tagged),
 notes: [...b.items.filter(i => i.note).map(i => ({thing: i.name, text: `${vn(i.name)}: ${i.note}.`})), ...Object.entries(b.notes).map(([n, why]) => ({thing: n, text: `${vn(n)}: ${why}.`}))],
-swaps: b.swaps.filter(x => !names.includes(x.item)), alt: alt && alt.items.some(i => !names.includes(i.name)) ? {items: alt.items.map(i => i.name), why: alt.why} : null,
+swaps: b.swaps.filter(x => !names.includes(x.item)), alt: alt && alt.items.some(i => !names.includes(i.name)) ? {items: alt.items.map(tagged), why: alt.why, rune: alt.runes[0]} : null,
 };
 }
 const diff = (a, b) => { const x = a.items.map(i => i.name), y = b.items.map(i => i.name); return {into: y.filter(n => !x.includes(n)), out: x.filter(n => !y.includes(n)), sooner: y.filter((n, i) => x.indexOf(n) > i)}; };
@@ -4798,40 +4795,18 @@ return {...speak(shown), text: m.text.split('\n').map(speak).join('\n'), draft: 
 }
 const field = (data, m, focus = null) => speak(formation(data, m.draft, m.plan, focus));
 
-const LENS = {state: 'even', fed: null, alt: false, armor: false};
+const LENS = {state: 'even', fed: null};
 const lensOn = l => Object.keys(LENS).some(k => l[k] !== LENS[k]);
-function lensChoices(data, m) {
-const front = Object.values(m.draft.enemies).filter(n => data.champions[n].tags.includes('front')).length, fresh = c => sandbox(data, m, {...LENS, ...c}).diff.into.some(n => !m.loadout.swaps.some(x => x.item === n));
-return [front < 3 && fresh({armor: true}) && {id: 'armor', name: 'Địch mua thêm giáp và kháng phép'}, m.loadout.alt && {id: 'alt', name: 'Lối lên trang bị khác'}].filter(Boolean);
-}
-const PIERCE = ['Black Cleaver', "Lord Dominik's Regard", "Serylda's Grudge", 'Void Staff', "Liandry's Torment"];
 function sandbox(data, m, lens) {
 const {draft, plan} = m, vn = vnOf(data), out = [], add = (tag, text) => text && out.push({tag, text});
-const base = loadout(data, draft, lens.alt && m.loadout.alt ? makeBuild(data, draft).useAlt ? 'base' : 'alt' : lens.state === 'even' ? 'match' : lens.state), fed = Object.values(draft.enemies).includes(lens.fed) ? whenFed(data, draft, plan, lens.fed) : null;
-let items = base.items;
-const told = new Set(), had = n => base.items.some(i => i.name === n), own = n => n === fed?.item, asks = [
-lens.armor && {tag: 'Địch tăng chống chịu', want: n => PIERCE.includes(n) || ['armorPen', 'magicPen'].includes(data.items[n].group), why: 'front', none: 'Kiểu trang bị này không có món xuyên chống chịu phù hợp: ưu tiên hạ mục tiêu mỏng.'},
-fed?.item && {fed: true, want: own},
-].filter(Boolean), met = asks.filter(x => items.some(i => x.want(i.name)));
-for (const x of asks.filter(x => !met.includes(x))) for (const name of [...base.swaps.map(y => y.item), x.fed ? fed.item : cureFor(data, base.type, x.why)].filter(n => n && x.want(n))) {
-const put = k => items.map((i, at) => at === k ? {name, note: null, tag: null} : i), k = roomFor(data, items, name, k => met.every(y => put(k).some(i => y.want(i.name))));
-if (k < 0) continue;
-items = put(k); met.push(x);
-break;
-}
-const said = want => {
-const good = items.filter(i => want(i.name)), {name} = good.find(i => had(i.name)) ?? good[0], first = !told.has(name);
-told.add(name);
-return had(name) ? `${vn(name)} đã có trong bộ, giữ nguyên.` : first ? `Mua ${vn(name)} thay ${vn(base.items[items.findIndex(i => i.name === name)].name)}.` : `${vn(name)} cũng đáp ứng.`;
-};
+const base = loadout(data, draft, lens.state === 'even' ? 'match' : lens.state), fed = Object.values(draft.enemies).includes(lens.fed) ? whenFed(data, draft, plan, lens.fed) : null;
+const need = fed?.item, had = base.items.some(i => i.name === need), at = need && !had ? roomFor(data, base.items, need) : -1, ready = had || at >= 0;
+const items = at < 0 ? base.items : base.items.map((i, k) => k === at ? {name: need, note: null, tag: null} : i);
 if (lens.state !== 'even') add(lens.state === 'ahead' ? 'Khi có lợi thế' : 'Khi bất lợi', plan.states[lens.state]);
-if (lens.alt) add('Lối lên trang bị khác', m.loadout.alt ? m.loadout.alt.why ?? 'Bộ trang bị thứ hai của tướng này.' : `${m.me} chỉ có một lối lên trang bị ở vị trí này.`);
-for (const x of asks.filter(x => !x.fed)) add(x.tag, met.includes(x) ? said(x.want) : x.none);
 fed?.lines.forEach((text, i) => add(i ? null : `${lens.fed} đang vượt trội`, text));
-const ready = met.some(x => x.fed);
-if (ready) add('Trang bị', `${fed.why} ${said(own)}`);
+if (ready) add('Trang bị', `${fed.why} ${had ? `${vn(need)} đã có trong bộ, giữ nguyên.` : `Mua ${vn(need)} thay ${vn(base.items[at].name)}.`}`);
 const b = {...base, items, swaps: base.swaps.filter(x => !items.some(i => i.name === x.item) && items.some(i => i.name === x.out))};
-const rest = items.map(i => i.name).filter(n => !data.items[n].boots && data.items[n].group !== 'quest').slice(1), buys = fed && lens.state !== 'even' ? [...new Set([...ready ? [fed.item] : [], ...rest])].slice(0, 2) : null;
+const rest = items.map(i => i.name).filter(n => !data.items[n].boots && data.items[n].group !== 'quest').slice(1), buys = fed && lens.state !== 'even' ? [...new Set([...ready ? [need] : [], ...rest])].slice(0, 2) : null;
 return speak({lines: out, loadout: b, diff: diff(m.loadout, b), buys: buys?.map(vn) ?? null});
 }
 
@@ -4844,7 +4819,7 @@ return speak({name, lane: role, lanes: lanesOf(data, name), seat: seat?.id ?? nu
 }
 
 
-return {loadout, diff, enemyCard, runMatch, field, LENS, lensOn, lensChoices, sandbox, lookAt, MARKS, PHYSIC};
+return {loadout, diff, enemyCard, runMatch, field, LENS, lensOn, sandbox, lookAt, MARKS, PHYSIC};
 })();
 const $ui_formation = (() => {
 const {html, Face, cx, useId} = $ui_kit;
@@ -4879,7 +4854,7 @@ return {Formation};
 })();
 const $ui_ready = (() => {
 const {html, Module, Icon, Face, Poster, Glyph, Btn, Tag, Src, Fold, Empty, Lane, Tabs, Segmented, useApp, useEffect, useMemo, useState, copy, cx, scrollBelowTop, pct, vnOf, LANE_NAME} = $ui_kit;
-const {runMatch, enemyCard, lensChoices, sandbox, lookAt, field, LENS, lensOn, MARKS} = $src_match;
+const {runMatch, enemyCard, sandbox, lookAt, field, LENS, lensOn, MARKS} = $src_match;
 const {KEY} = $src_speak;
 const {ORDER, redSide} = $src_state;
 const {Formation} = $ui_formation;
@@ -4932,6 +4907,7 @@ ${b.notes.length > 0 && html`<h3 class="label">Điều chỉnh cho trận này</
 ${b.why && html`<p class="note">${b.why}</p>`}
 <${Kit} b=${b} />
 ${b.swaps.length > 0 && html`<${Fold} label="Thay đổi khi cần" count=${b.swaps.length}><ul class="swaps">${b.swaps.map(x => html`<li key=${x.item}><${Glyph} name=${x.out} size=${34} /><${Icon} name="arrow-right" size=${15} /><${Glyph} name=${x.item} size=${34} /><span>${x.when}<small>${vn(x.item)} thay ${vn(x.out)}</small></span></li>`)}</ul><//>`}
+${b.alt && html`<${Fold} label="Lối lên trang bị khác"><div id="other-build">${b.alt.why && html`<p>${b.alt.why}</p>`}<${Items} b=${{items: b.alt.items, swaps: []}} />${b.alt.rune !== b.runes[0] && html`<p class="note">Ngọc chính: ${vn(b.alt.rune)}.</p>`}</div><//>`}
 ${data.builds[m.me]?.[m.draft.lane] && html`<${OwnBuild} key=${`${m.me}${b.own}`} m=${m} b=${b} />`}
 <//>`;
 }
@@ -5004,11 +4980,9 @@ return html`<${Module} title="Ghi nhớ trước trận" icon="flag" id="final-r
 }
 function Sandbox({m}) {
 const {data} = useApp(), [lens, setLens] = useState(LENS), set = c => setLens(l => ({...l, ...c})), x = useMemo(() => lensOn(lens) && sandbox(data, m, lens), [data, m, lens]), vn = vnOf(data);
-const more = useMemo(() => lensChoices(data, m), [data, m]);
 return html`<${Module} title="Tình huống trong trận" icon="flask-conical" id="tactical-sandbox" class="sandbox">
 <h3 class="label">Thế trận của đội ta</h3><${Segmented} label="Thế trận của đội ta" value=${lens.state} onChange=${state => set({state})} options=${[{id: 'ahead', name: 'Có lợi thế'}, {id: 'even', name: 'Cân bằng'}, {id: 'behind', name: 'Bất lợi'}]} />
 ${m.them.length > 0 && html`<h3 class="label">Tướng địch đang vượt trội</h3><${EnemyPick} m=${m} value=${lens.fed} onChange=${n => set({fed: lens.fed === n ? null : n})} />`}
-${more.length > 0 && html`<h3 class="label">Thay đổi khác</h3><div class="toggles">${more.map(({id: k, name}) => html`<button key=${k} type="button" aria-pressed=${lens[k]} class=${cx(lens[k] && 'on')} data-lens=${k} onClick=${() => set({[k]: !lens[k]})}><span class=${cx('check', lens[k] && 'on')}>${lens[k] && html`<${Icon} name="check" size=${14} />`}</span>${name}</button>`)}</div>`}
 ${x && html`<div class="hypo-out" id="sandbox-result"><div class="hypo-head"><${Tag} tone="hypo" icon="flask-conical">Nên làm<//><button type="button" class="linkish" onClick=${() => setLens(LENS)}>Bỏ chọn tất cả</button></div>
 <${Rows} list=${x.lines} />${x.buys && html`<p class="note">Ưu tiên mua tiếp: ${x.buys.join(', ')}.</p>`}
 <h3 class="label">Trang bị khi đó</h3><${Items} b=${x.loadout} marks=${x.diff.into} /><p class="note">${x.diff.into.length ? `Thêm ${x.diff.into.map(vn).join(', ')}. Bỏ ${x.diff.out.map(vn).join(', ')}.` : x.diff.sooner.length ? `Giữ nguyên sáu trang bị, mua ${vn(x.diff.sooner[0])} sớm hơn.` : 'Không cần đổi trang bị.'}</p></div>`}
