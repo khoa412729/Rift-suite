@@ -1,6 +1,6 @@
 // Số liệu của một tướng ở giữa trận: gây sát thương kiểu gì, bền tới đâu, khống chế và di chuyển bằng chiêu nào.
 // Mọi con số đều tính từ chiêu, chỉ số gốc và ba trang bị đầu của bộ thường dùng. Không có nhãn nào được gán tay ở đây.
-import {once, known, kitOf, most, mid, unit, worth, usualOf} from './unit.js';
+import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
 export const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
@@ -38,7 +38,7 @@ function dealt(u, kit) {
 }
 
 /** Hồ sơ của một tướng ở một đường. Không có trong Core thì trả về null. */
-export const measure = (core, name, lane) => !known(core, name) ? null : once(core, `measure ${name} ${lane ?? ''}`, () => {
+export const measure = (now, name, lane) => { const core = moved(now, name, lane) ? now : yard(now); return !known(core, name) ? null : once(core, `measure ${name} ${lane ?? ''}`, () => {
   const u = unit(core, name, (usualOf(core, name, lane)?.items ?? []).slice(0, 3)), kit = kitOf(core, name), own = kit.filter(k => k.key !== 'P'), near = u.range < 400;
   const locks = kit.filter(({key, f}) => key !== 'P' || f.has.has('cond')).flatMap(({key, f}) => Object.keys(LOCK).filter(k => f.has.has(k)).map(kind => {
     // `grip`: khống chế này bắt được một mục tiêu đang di chuyển tới mức nào.
@@ -50,4 +50,4 @@ export const measure = (core, name, lane) => !known(core, name) ? null : once(co
     name, kit, near, range: u.range, armor: u.armor, mr: u.mr, bulk: u.hp * (1 + (u.armor + u.mr) / 200), deal: dealt(u, kit), locks, moves,
     gap: near ? Math.max(0, ...moves.map(m => m.range)) : 0, slow: Math.max(0, ...kit.map(k => most(k.f, 'slow'))), stays: !moves.some(m => m.free),
   };
-});
+}); };

@@ -3,6 +3,7 @@
 import {LANES, cap, join, damageOf, lanesOf} from './base.js';
 import {versus, scorePick, suggestBans, suggestPairs, suggestPicks, suggestTurn, assignLanes} from './pick.js';
 import {combos} from './why.js';
+import {patchEffect} from './patch.js';
 import {ORDER, ROUNDS, UNKNOWN, slotOf, sideOf, mineOf, banNames, backupPool, nextSlot, slotHolding} from './state.js';
 import {speak} from './speak.js';
 
@@ -46,8 +47,8 @@ export function view(data, s, scope = s.overrides.scope) {
 const HURT = 1.5, cache = new WeakMap();
 /** `foe` gây khó cho `me` tới mức nào ở đường đang đi: phần bị khắc chế trừ bớt phần khắc chế lại. */
 export function severity(data, me, lane, foe) {
-  if (!cache.has(data.counters)) cache.set(data.counters, new Map());
-  const seen = cache.get(data.counters), key = `${me}|${lane}|${foe}`;
+  if (!cache.has(data)) cache.set(data, new Map());
+  const seen = cache.get(data), key = `${me}|${lane}|${foe}`;
   if (!seen.has(key)) {
     const l = versus(data, me, lane, {[mainLane(data, foe) ?? lane]: foe}), sum = sign => l.filter(r => Math.sign(r.score) === sign).reduce((x, r) => x + Math.abs(r.score), 0);
     seen.set(key, {value: Math.max(0, sum(-1) - 0.5 * sum(1)), reasons: l.filter(r => r.score < 0).sort((a, b) => a.score - b.score)});
@@ -67,6 +68,8 @@ export function rankBans(data, s, limit = 3) {
     add(x.reasons[0].text, x.reasons[0].kind === 'countered' ? 'counter' : 'kit');
     if (own?.value >= HURT && x.reasons[0].kind !== 'countered') add(own.reasons[0].text.replace(/^Bị .*? khắc chế: (.)/, (_, c) => `Khắc chế ${primary}: ${c}`), 'counter');
     if (hurt.length > 1 || hurt.length && !why.some(w => w.text.includes(hurt[0].name))) add(`Gây khó cho ${hurt.length}/${pool.length} tướng thường dùng của bạn: ${join(hurt.slice(0, 4).map(p => p.name))}.`, 'counter');
+    const patch = patchEffect(data, x.name, x.lane);
+    if (patch?.dir > 0) add(`Được tăng sức mạnh ở bản ${patch.v}.`, 'stat');
     if (flex > 1) add(`Đi được ${flex} vị trí, khó đoán trước.`, 'stat');
     if (after > 2 && (own?.value >= HURT || hurt.length > 1)) add(`Đội địch còn ${after} lượt chọn sau bạn, dễ nhắm vào lựa chọn của bạn.`, 'turn');
     return speak({name: x.name, lane: x.lane, win: x.win, pick: x.pick, ban: x.ban, own, hurt, why, parts: {primary: level(own?.value ?? 0), pool: pool.length ? Math.ceil(hurt.length / pool.length * 3) : 0, meta: x.ban >= 40 ? 3 : x.ban >= 20 ? 2 : x.ban >= 8 ? 1 : 0}});

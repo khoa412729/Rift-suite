@@ -15,8 +15,8 @@ const AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html', LIMIT = 
 const tables = (names, dir) => Object.fromEntries(names.map(t => [t, JSON.parse(text(`${dir}/${t}.json`))]));
 export const loadData = () => ({...tables(TABLES, 'data'), core: tables(CORE, '../core')});
 
-/** Bỏ những dòng chỉ có chú thích: chúng dành cho người đọc mã nguồn, trong file dựng ra chỉ thêm nặng. */
-export const bare = code => code.replace(/^[ \t]*(?:\/\/.*|\/\*[\s\S]*?\*\/[ \t]*)\n/gm, '');
+/** Bỏ những dòng chỉ có chú thích và khoảng thụt đầu dòng: chúng dành cho người đọc mã nguồn, trong file dựng ra chỉ thêm nặng. */
+export const bare = code => code.replace(/^[ \t]*(?:\/\/.*|\/\*[\s\S]*?\*\/[ \t]*)\n/gm, '').replace(/^[ \t]+/gm, '');
 
 const ROOT = fileURLToPath(at('..')), IMPORT = /^import \{([^}]+)\} from '(\.[^']+\.js)';$/gm;
 const idOf = url => `$${fileURLToPath(url).slice(ROOT.length).replace(/^app\//, '').replace(/\.js$/, '').replace(/\W/g, '_')}`;

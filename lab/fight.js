@@ -1,6 +1,6 @@
 // Giao tranh: cho bộ chiêu của mười tướng gặp nhau rồi trả lời bốn câu. Chiêu nào của địch cản được mình, phải chờ chiêu nào,
 // đánh ai trước, đồng đội nào giữ mạng cho mình. Hàm thuần, chỉ đọc dữ kiện của Core, trả về kết luận kèm nguyên nhân chứ không viết câu.
-import {once, known, kitOf, most, mid, unit, worth, usualOf} from './unit.js';
+import {once, known, kitOf, most, mid, unit, worth, usualOf, yard} from './unit.js';
 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
 const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
@@ -35,7 +35,7 @@ export const leansOnAttacks = (core, name) => known(core, name) && once(core, `l
 
 /** Lượng sát thương phải gây ra để hạ một tướng. */
 export const bulk = (core, name, lane) => { const u = unitOf(core, name, lane); return u.hp * (1 + (u.armor + u.mr) / 200); };
-const ranked = core => once(core, 'bulks', () => Object.keys(core.champions).map(n => bulk(core, n)).sort((a, b) => a - b));
+const ranked = now => { const core = yard(now); return once(core, 'bulks', () => Object.keys(core.champions).map(n => bulk(core, n)).sort((a, b) => a - b)); };
 /** Vị trí về độ bền trong 144 tướng: 0 là mỏng nhất, 1 là bền nhất. */
 const rankOf = (core, name, lane) => { const at = ranked(core).findIndex(x => x >= bulk(core, name, lane)); return (at < 0 ? ranked(core).length : at) / ranked(core).length; };
 export const isThin = (core, name, lane) => rankOf(core, name, lane) < 0.55;

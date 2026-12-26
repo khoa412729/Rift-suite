@@ -154,7 +154,8 @@ export function suggestBans(data, draft, limit = 3) {
     const lanes = LANES.filter(l => data.meta.lanes[l][n]);
     if (used.has(n) || !lanes.length) continue;
     const main = lanesOf(data, n).find(l => data.meta.lanes[l][n]), [win, pick] = data.meta.lanes[main][n], ban = Math.max(...lanes.map(l => data.meta.lanes[l][n][2]));
-    const gain = lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
+    // Bảng tỉ lệ thắng chưa có bản mới: tướng vừa được tăng một mức thì coi như thắng thêm khoảng một điểm phần trăm.
+    const gain = lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] + (patchEffect(data, n, l)?.dir ?? 0) - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
     // Tướng khó chịu nhất thường chỉ thắng quanh 50% vì hay bị cấm và ai cũng biết đề phòng, nên tỉ lệ bị cấm được tính riêng.
     const reasons = [{score: Math.max(0, gain / 10 * (facing(main, draft.lane) ? 1.25 : 1)) + ban * (mains.length ? 0.05 : 0.08), text: sentence(firstWords(n, c.threat)), kind: 'meta'}];
     const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0), often = 1.6 * cap(total / 6, 1) / Math.sqrt(mains.length);

@@ -1,7 +1,7 @@
 // Một tướng ở một đường góp gì cho cả đội: bền tới đâu, gây sát thương kiểu gì, áp sát, mở giao tranh, bảo vệ đồng đội.
 // Mỗi điều là một mức từ 0 tới 1: phần tướng mà người này hơn, so trên mọi tướng ở mọi đường. Tính từ chiêu và bộ trang bị thường dùng
 // ở đúng đường đó, nên một tướng có thể đỡ đòn ở đường này mà không đỡ đòn ở đường khác. Không có nhãn nào được gán tay.
-import {once, known, kitOf, most, mid, unit, worth, usualOf} from './unit.js';
+import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 import {LOCK, measure} from './measure.js';
 import {strike} from './gear.js';
 
@@ -36,7 +36,7 @@ const held = f => Math.max(some(f, 'trap', 'lock') && some(f, 'aimed') ? 1.1 : 0
 const opens = (kit, {key, f}) => { const own = held(f) * (some(f, 'cond') ? goes(f) ? 0.85 : 0.6 : 1), p = kit[0].f; return key === 'R' && f.damage.length && some(p, 'cond') && !p.range ? Math.max(own, held(p) * 0.85) : own; };
 
 /** Các mức thô, chưa so với tướng khác. */
-export const amounts = (core, name, lane) => once(core, `amounts ${name} ${lane}`, () => {
+export const amounts = (now, name, lane) => { const core = moved(now, name, lane) ? now : yard(now); return once(core, `amounts ${name} ${lane}`, () => {
   const m = measure(core, name, lane), b = usualOf(core, name, lane), kit = kitOf(core, name), own = kit.filter(k => k.key !== 'P');
   const u = unit(core, name, b ? [...b.runes, b.boots, ...b.items.slice(0, 4)] : []), cut = through(u), hit = strike(core, u, SOFT), hard = strike(core, u, WALL), harm = hit.p + hit.m + hit.t, haste = 1 + u.sum('haste') / 100;
   const tough = toughness(kit, unit(core, name, b ? b.items : []), m.near), one = own.map(k => ({...k, v: cast(u, cut, k) * Math.min(2, k.f.charges), cool: coolOf(k.f, k.key)}));
@@ -67,13 +67,13 @@ export const amounts = (core, name, lane) => once(core, `amounts ${name} ${lane}
     // Chiêu cuối trúng cả nhóm: khống chế hoặc sát thương lớn.
     wide: (({f}, k) => (some(f, 'group') ? 1 : 0.3) * (held(f) * 0.8 + (some(kit[0].f, 'cond') ? held(kit[0].f) * 0.3 : 0) + k.v / 1500) + Math.min(1, (f.range ?? 400) / 1300) * 0.2)(kit[4], one[3]),
   };
-});
+}); };
 const PARTS = ['tough', 'harm', 'grind', 'pierce', 'steady', 'burst', 'far', 'reach', 'open', 'guard', 'grip', 'flood', 'wide'];
 const seats = core => once(core, 'seats', () => Object.entries(core.builds).filter(([n]) => known(core, n)).flatMap(([n, lanes]) => Object.keys(lanes).map(l => amounts(core, n, l))));
-const scale = (core, part) => once(core, `scale ${part}`, () => seats(core).map(x => x[part]).sort((a, b) => a - b));
+const scale = (now, part) => { const core = yard(now); return once(core, `scale ${part}`, () => seats(core).map(x => x[part]).sort((a, b) => a - b)); };
 
 /** Mức của một tướng ở một đường. Đường chưa rõ thì lấy đường quen. */
-export const role = (core, name, lane) => !known(core, name) ? null : once(core, `role ${name} ${lane}`, () => {
+export const role = (core, name, lane) => !known(core, name) ? null : once(moved(core, name, lane) ? core : yard(core), `role ${name} ${lane}`, () => {
   const x = amounts(core, name, lane), m = measure(core, name, lane), out = {name, lane, near: m.near, magic: x.magic, moves: m.moves.filter(k => k.key !== 'R').map(k => k.key), lock: m.locks.find(l => l.key !== 'P' && !l.cond)?.key ?? null, force: x.harm};
   for (const p of PARTS) { const l = scale(core, p); let a = 0, b = l.length; while (a < b) { const c = a + b >> 1; if (l[c] < x[p]) a = c + 1; else b = c; } out[p] = a / l.length; }
   return out;

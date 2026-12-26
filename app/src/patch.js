@@ -1,13 +1,15 @@
 // Cập nhật dữ liệu ngay trên máy, không cần mạng: đọc patch notes của Riot hoặc bảng tỉ lệ thắng do người dùng dán vào,
 // rồi chồng lên dữ liệu gốc. Dữ liệu gốc không bao giờ bị sửa, nên lúc nào cũng quay lại được.
 import {LANES, has, plain} from './base.js';
+import {change, locate, revised, sound} from '../../lab/revise.js';
 
 const DAY = 864e5;
 const HEAD = {
   champions: ['champion', 'champions', 'champion adjustments', 'champion changes', 'new champion', 'new champions', 'new', 'tuong', 'tuong moi', 'dieu chinh tuong', 'thay doi tuong'],
   items: ['item', 'items', 'item adjustments', 'item changes', 'new items', 'trang bi', 'dieu chinh trang bi', 'thay doi trang bi'],
-  off: ['systems', 'system changes', 'runes', 'summoner spells', 'spells', 'rift', 'the rift', 'battlefield', 'map', 'ranked', 'bug fixes', 'game modes', 'related articles', 'features', 'events', 'skins',
-    'phep bo tro', 'ngoc', 'ngoc bo tro', 'chien truong', 'he thong', 'thay doi ve he thong', 'xep hang', 'sua loi', 'bai viet lien quan', 'su kien'],
+  runes: ['runes', 'rune adjustments', 'rune changes', 'ngoc', 'ngoc bo tro', 'dieu chinh ngoc'],
+  off: ['systems', 'system changes', 'summoner spells', 'spells', 'rift', 'the rift', 'battlefield', 'map', 'ranked', 'bug fixes', 'game modes', 'related articles', 'features', 'events', 'skins',
+    'phep bo tro', 'chien truong', 'he thong', 'thay doi ve he thong', 'xep hang', 'sua loi', 'bai viet lien quan', 'su kien'],
 };
 const LESS_IS_MORE = /cooldown|hoi chieu|cast time|windup|delay|\bprice\b|\bcost\b|\bgia$|tieu hao|damage taken|sat thuong (nhan|ganh)|falloff/;
 const REFUND = /reduc|refund|giam|hoan/;
@@ -35,7 +37,7 @@ function lineWorth(line) {
 function verdict({worth, intro}) {
   const up = worth.filter(x => x > 0).reduce((a, b) => a + b, 0), down = -worth.filter(x => x < 0).reduce((a, b) => a + b, 0);
   const said = plain(intro), word = NERF.test(said) - BUFF.test(said);
-  if (!up && !down) return -word;
+  if (!up && !down) return -word || 0;
   if (up && down && Math.min(up, down) / Math.max(up, down) >= 0.4) return 0;
   return Math.sign(up - down) * (Math.abs(up - down) >= 2 && !(up && down && SHIFT.test(said)) ? 2 : 1);
 }
@@ -53,6 +55,14 @@ function dateIn(text, vietnamese) {
   return mo > 12 || d > 31 ? null : `${s[3]}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
+/** Bài không ghi số bản thì coi là bản mới nhất. */
+const age = v => order(v ?? '') || Infinity;
+export const older = (a, b) => age(a.v) === age(b.v) ? 0 : age(a.v) - age(b.v);
+/** Những bản đã dán mà Core của file này chưa có (`since`) và ra trước `before`, cũ trước mới sau. */
+const between = (list, since, before = null) => list.filter(p => age(p.v) > order(since) && (!before || age(p.v) < before)).sort(older);
+const coreWith = (core, list) => list.some(hasFacts) ? revised(core, Object.fromEntries(KINDS.map(k => [k, list.flatMap(p => p[k] ?? [])]))) : core;
+const KINDS = ['champions', 'items', 'runes'];
+
 const titleOf = text => text.match(/(patch notes|cập nhật|patch)\s+(\d+\.\d+[a-z]?)\b/i);
 
 /** Đọc trang patch notes người dùng chép vào, tiếng Anh hay tiếng Việt. Không ra được gì thì trả null. */
@@ -61,13 +71,14 @@ export function readPatch(data, text) {
   const title = titleOf(text), v = title?.[2].toLowerCase() ?? null, date = dateIn(text, /cập nhật/i.test(title?.[1] ?? ''));
   const champ = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
   const item = new Map(Object.entries(data.items).filter(([, i]) => !i.start).flatMap(([n, i]) => [[plain(n), n], [plain(i.vn), n]]));
-  const found = {champions: new Map(), items: new Map()}, unknown = [];
-  let part = null, now = null, waiting = null, lost = null;
-  const open = (kind, name) => { if (!found[kind].has(name)) found[kind].set(name, {name, worth: [], monsters: [], intro: ''}); now = found[kind].get(name); };
+  const rune = new Map(Object.entries(data.runes).flatMap(([n, r]) => [[plain(n), n], [plain(r.vn), n]]));
+  const found = {champions: new Map(), items: new Map(), runes: new Map()}, unknown = [];
+  let part = null, now = null, waiting = null, lost = null, heading = '';
+  const open = (kind, name) => { if (!found[kind].has(name)) found[kind].set(name, {name, worth: [], monsters: [], intro: '', blocks: []}); now = found[kind].get(name); heading = ''; };
   for (const [i, line] of lines.entries()) {
     const p = plain(line), arrow = line.includes('→'), next = lines[i + 1] ?? '';
     if (/^(aaa )?aram\b/.test(p) || HEAD.off.includes(p)) { part = now = waiting = lost = null; if (p === 'related articles' || p === 'bai viet lien quan') break; continue; }
-    const head = ['champions', 'items'].find(k => HEAD[k].includes(p));
+    const head = KINDS.find(k => HEAD[k].includes(p));
     if (head) { part = head; now = waiting = lost = null; continue; }
     if (!part || /^\([a-z0-9]\)/i.test(line) && !arrow) continue;
     if (waiting && !arrow) {
@@ -88,16 +99,27 @@ export function readPatch(data, text) {
       }
     }
     if (!arrow && part === 'items' && item.has(p)) { open('items', item.get(p)); continue; }
+    if (!arrow && part === 'runes') { if (rune.has(p)) open('runes', rune.get(p)); else if (line.split(' ').length < 7) now = null; continue; }
     // Món app không dùng tới (đồ ghép, đồ của chế độ khác): đóng món trước lại để khỏi tính nhầm cho nó.
     if (!arrow && part === 'items' && line.split(' ').length < 7 && !/^(base stats|chi so co ban)/.test(p) && (/^(base stats|chi so co ban)/.test(plain(next)) || !next.includes('→') && next.split(' ').length > 8)) { now = null; continue; }
     if (!now) { if (arrow && lost) { unknown.push(lost); lost = null; } continue; }
-    if (!arrow) { if (!now.worth.length && line.split(' ').length > 6) now.intro += ` ${line}`; continue; }
+    if (!arrow) { if (line.split(' ').length > 6) { if (!now.worth.length) now.intro += ` ${line}`; } else heading = line; continue; }
+    if (now.blocks.at(-1)?.title !== heading) now.blocks.push({title: heading, lines: []});
+    now.blocks.at(-1).lines.push(change(line));
     now.worth.push(...lineWorth(line));
     now.monsters.push(/monster|quai/.test(p.split(':')[0]));
   }
-  const list = kind => [...found[kind].values()].map(x => ({name: x.name, dir: verdict(x), ...x.monsters.length && x.monsters.every(Boolean) ? {lanes: ['jungle']} : {}}));
-  const champions = list('champions'), items = list('items');
-  return champions.length || items.length ? {v: v ?? 'không rõ', date, champions, items, unknown} : null;
+  // Đối chiếu với Core ngay trước bản này. Bản mà Core đã có sẵn thì thôi.
+  const since = data.since ?? data.patches?.[0]?.v ?? '', fresh = data.core && age(v) > order(since), core = fresh && coreWith(data.core.yard ?? data.core, between(data.mine ?? [], since, age(v))), count = fresh ? {all: 0, read: 0} : null;
+  const facts = (kind, x) => {
+    if (!fresh) return {};
+    const entry = core[kind][x.name], r = entry ? locate(entry, x.blocks) : {facts: []};
+    count.all += x.blocks.reduce((s, b) => s + b.lines.length, 0); count.read += r.facts.length;
+    return r.facts.length ? {facts: r.facts} : {};
+  };
+  const list = kind => [...found[kind].values()].map(x => ({name: x.name, dir: verdict(x), ...x.monsters.length && x.monsters.every(Boolean) ? {lanes: ['jungle']} : {}, ...facts(kind, x)}));
+  const champions = list('champions'), items = list('items'), runes = [...found.runes.values()].map(x => ({name: x.name, ...facts('runes', x)})).filter(x => x.facts);
+  return champions.length || items.length || runes.length ? {v: v ?? 'không rõ', date, champions, items, ...runes.length ? {runes} : {}, unknown, count} : null;
 }
 
 const TIER = '2', LANE_ID = {1: 'mid', 2: 'baron', 3: 'dragon', 4: 'support', 5: 'jungle'};
@@ -152,6 +174,10 @@ export function readPaste(data, text, today) {
   return {kind: 'patch', patch};
 }
 
+/** Thêm một bản vừa đọc vào phần đã lưu. Bản đã có thì thay; phần chỉ để hiện thì bỏ. */
+export const withPatch = (u, {unknown, count, ...p}) => ({...u, patches: [...u.patches.filter(x => x.v !== p.v), p]});
+export const hasFacts = p => KINDS.some(k => p[k]?.some(x => x.facts));
+
 export const noUpdates = () => ({v: 1, patches: [], champions: {}, items: {}, gone: [], builds: {}, meta: null});
 
 function newcomer(data, name, {like, lanes}) {
@@ -200,7 +226,8 @@ export function applyUpdates(data, u) {
     if (builds[name]?.[lane] && b.items.every(i => items[i]) && items[b.boots]) builds[name] = {...builds[name], [lane]: {...builds[name][lane], items: b.items, boots: b.boots, alt: undefined, note: undefined, own: true}};
   }
   const patches = [...(data.patches ?? []).filter(p => !u.patches.some(x => x.v === p.v)), ...u.patches].sort((a, b) => order(b.v) - order(a.v) || (b.date ?? '').localeCompare(a.date ?? ''));
-  return {...data, champions, builds, rhythm, items, patches, added, meta: u.meta ?? data.meta};
+  const since = data.patches?.[0]?.v ?? '', core = data.core && coreWith(data.core, between(u.patches, since));
+  return {...data, champions, builds: added.length || u.gone.length || Object.keys(u.builds).length ? builds : data.builds, rhythm, items, patches, added, meta: u.meta ?? data.meta, since, mine: u.patches, ...core ? {core} : {}};
 }
 
 /** Bản cập nhật nào mới hơn bảng tỉ lệ thắng thì còn phải tính thêm. Cũ hơn thì tỉ lệ thắng đã phản ánh rồi. */
@@ -227,8 +254,10 @@ export function restoreUpdates(data, text) {
   for (const [n, i] of dict(raw.items)) if (name(n) && !own(data.items, n) && own(data.items, i?.like)) out.items[n] = {like: i.like};
   const champ = n => own(data.champions, n) || own(out.champions, n), thing = n => own(data.items, n) || own(out.items, n);
   out.gone = [...new Set(list(raw.gone))].filter(n => own(data.items, n));
-  const rows = (l, ok) => list(l).filter(x => ok(x?.name) && Number.isInteger(x.dir) && Math.abs(x.dir) <= 2).map(({name: n, dir, lanes}) => ({name: n, dir, ...Array.isArray(lanes) && lanes.every(k => LANES.includes(k)) ? {lanes} : {}}));
-  for (const p of list(raw.patches)) if (typeof p?.v === 'string' && p.v.length < 20 && (p.date === null || /^\d{4}-\d\d-\d\d$/.test(p.date))) out.patches.push({v: p.v, date: p.date, champions: rows(p.champions, champ), items: rows(p.items, thing)});
+  const facts = (l, champion) => { const good = list(l).filter(f => sound(champion, f)).map(({key, was, now}) => ({key, was, now})); return good.length ? {facts: good} : {}; };
+  const rows = (l, ok, champion) => list(l).filter(x => ok(x?.name) && Number.isInteger(x.dir) && Math.abs(x.dir) <= 2).map(({name: n, dir, lanes, facts: f}) => ({name: n, dir, ...Array.isArray(lanes) && lanes.every(k => LANES.includes(k)) ? {lanes} : {}, ...facts(f, champion)}));
+  const runes = l => { const good = list(l).filter(x => own(data.runes, x?.name)).map(x => ({name: x.name, ...facts(x.facts, false)})).filter(x => x.facts); return good.length ? {runes: good} : {}; };
+  for (const p of list(raw.patches)) if (typeof p?.v === 'string' && p.v.length < 20 && (p.date === null || /^\d{4}-\d\d-\d\d$/.test(p.date))) out.patches.push({v: p.v, date: p.date, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false), ...runes(p.runes)});
   for (const [k, b] of dict(raw.builds)) {
     const [n, l] = k.split('|');
     if (champ(n) && LANES.includes(l) && list(b?.items).length === 5 && b.items.every(thing) && thing(b.boots)) out.builds[k] = {items: b.items, boots: b.boots};

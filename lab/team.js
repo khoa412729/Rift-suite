@@ -1,5 +1,5 @@
 // Thêm một tướng vào đội thì đội được gì, mất gì, khi biết địch là ai. Chỉ so các mức trong lab/role.js; không viết câu nào ở đây.
-import {once, known} from './unit.js';
+import {once, known, yard} from './unit.js';
 import {role} from './role.js';
 
 const sum = (l, f) => l.reduce((s, x) => s + f(x), 0), ramp = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a))), top = (l, k) => Math.max(0, ...l.map(x => x[k]));
@@ -12,10 +12,10 @@ const damage = l => ({magic: sum(l, r => deal(r) * r.magic), physical: sum(l, r 
 
 /** Các lối đánh, mỗi lối là một mức ghép từ những việc tạo nên nó. */
 const WAYS = {reach: r => r.reach, far: r => r.far, clash: r => (r.open + r.wide) / 2, protect: r => r.guard, line: r => (r.tough + r.steady) / 2};
-const norm = (core, way) => once(core, `way ${way}`, () => {
+const norm = (now, way) => { const core = yard(now); return once(core, `way ${way}`, () => {
   const l = Object.keys(core.builds).filter(n => known(core, n)).flatMap(n => Object.keys(core.builds[n]).map(k => WAYS[way](role(core, n, k)))), m = sum(l, x => x) / l.length;
   return {m, sd: Math.sqrt(sum(l, x => (x - m) ** 2) / l.length)};
-});
+}); };
 const above = (core, way, r) => (WAYS[way](r) - norm(core, way).m) / norm(core, way).sd;
 /** Lối đánh rõ nhất của một đội và mức nghiêng, tính theo độ lệch chuẩn của một đội ngẫu nhiên. */
 export function lean(core, l) {
