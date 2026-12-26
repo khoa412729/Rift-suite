@@ -3,7 +3,7 @@
 // ở đúng đường đó, nên một tướng có thể đỡ đòn ở đường này mà không đỡ đòn ở đường khác. Không có nhãn nào được gán tay.
 import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 import {LOCK, measure} from './measure.js';
-import {strike} from './gear.js';
+import {strike} from './score.js';
 
 const SOFT = {hp: 2700, armor: 75, mr: 50, sum: () => 0}, WALL = {hp: 5000, armor: 200, mr: 130, sum: () => 0}, STURDY = 6500, CARRY = 2700, FIGHT = 8;
 const some = (f, ...words) => words.some(w => f.has.has(w)), coolOf = (f, key) => f.cd ? mid(f.cd) : key === 'P' ? 6 : 10, clamp = (x, a, b) => Math.max(a, Math.min(b, x));

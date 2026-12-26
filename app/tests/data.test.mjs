@@ -156,4 +156,7 @@ test('ảnh: tướng, đồ, ngọc, phép nào cũng có hình', () => {
 test('món mua thêm mà Lab được chọn: có thật, chưa nằm trong bộ gốc, không phải giày hay món khởi đầu', () => {
   for (const [n, ls] of Object.entries(builds)) for (const b of Object.values(ls)) for (const i of b.pool ?? []) assert.ok(items[i] && data.core.items[i] && !items[i].boots && !items[i].start && !b.items.includes(i), `${n}: ${i}`);
   assert.ok(builds['Master Yi'].jungle.pool.length > 5);
+  // Danh sách theo kiểu lên đồ: kiểu nào đang dùng cũng có, và không thừa kiểu nào.
+  assert.deepEqual(Object.keys(data.pools).sort(), [...new Set(Object.values(builds).flatMap(l => Object.values(l).flatMap(b => [b.type, b.alt?.type ?? b.type])))].sort());
+  for (const [type, l] of Object.entries(data.pools)) { assert.equal(new Set(l).size, l.length, type); for (const i of l) assert.ok(items[i] && data.core.items[i] && !items[i].boots && !items[i].start && items[i].group !== 'quest', `${type}: ${i}`); }
 });

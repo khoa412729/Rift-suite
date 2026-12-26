@@ -18,7 +18,8 @@ export const known = (core, name) => Boolean(name && core.champions[name]);
 export const kitOf = (core, name) => once(core, `kit ${name}`, () => ['P', ...KEYS].map(key => ({key, f: read(core.champions[name][key])})));
 /** Con số lớn nhất của một hiệu ứng, bỏ qua phần tính theo chỉ số. */
 export const most = (f, word) => Math.max(0, ...(f.effects[word] ?? []).flatMap(e => e.terms.filter(t => !t.unit).map(t => mid(t.v))));
-const partOf = (core, name) => once(core, `part ${name}`, () => read(core.items[name] ?? core.runes?.[name] ?? core.spells?.[name] ?? ''));
+/** Trang bị, ngọc, phép theo tên. Phần mở đầu bằng "=" là hiệu ứng viết thẳng bằng ký hiệu của Core, như những gì đồng đội trao cho. */
+const partOf = (core, name) => once(core, `part ${name}`, () => read(name[0] === '=' ? name.slice(1) : core.items[name] ?? core.runes?.[name] ?? core.spells?.[name] ?? ''));
 /** Bộ trang bị thường dùng ở đường đó. */
 export const usualOf = (core, name, lane) => core.builds[name]?.[lane] ?? Object.values(core.builds[name] ?? {})[0] ?? null;
 
@@ -34,12 +35,13 @@ export const from = (core, ...names) => names.some(n => moved(core, n)) ? core :
 export function unit(core, name, parts, drop = null) {
   const b = baseOf(core.champions[name].base), grown = v => v[0] + (v[1] - v[0]) * GROWN, near = b.range[1] <= 330, num = t => mid(near || !t.far ? t.v : t.far);
   const fx = parts.map(p => partOf(core, p)), last = fx.length - 1, kept = (word, i) => !(drop && i === last && drop.includes(word));
-  const sums = new Map(), sum = (word, percent = false) => { const k = percent ? `${word}%` : word; if (!sums.has(k)) sums.set(k, total(word, percent)); return sums.get(k); };
+  const plain = new Map(), percents = new Map(), sum = (word, percent = false) => { const seen = percent ? percents : plain; let v = seen.get(word); if (v === undefined) seen.set(word, v = total(word, percent)); return v; };
   const total = (word, percent) => fx.reduce((s, f, i) => s + (kept(word, i) ? (f.effects[word] ?? []).filter(e => !e.when.length && e.percent === percent).reduce((a, e) => a + e.terms.filter(t => !t.unit).reduce((x, t) => x + num(t), 0), 0) : 0), 0);
   const up = word => 1 + sum(word, true) / 100, base = grown(b.ad), own = {hp: grown(b.hp), armor: grown(b.armor), mr: grown(b.mr)};
-  const u = {name, parts, fx, drop, near, range: b.range[1], ratio: b.ratio, base, mana: 900 + sum('mana'), sum, kept, num};
+  // Jhin: tốc độ đánh không làm đòn đánh nhanh hơn.
+  const slow = kitOf(core, name)[0].f.has.has('slowatk'), u = {name, parts, fx, drop, near, range: b.range[1], ratio: slow ? 0 : b.ratio, base, mana: 900 + sum('mana'), sum, kept, num};
   for (const k of ['hp', 'armor', 'mr']) u[k] = (own[k] + sum(k)) * up(k);
-  Object.assign(u, {bhp: u.hp - own.hp, bar: u.armor - own.armor, bmr: u.mr - own.mr, bad: sum('ad'), ap: sum('ap') * up('ap'), as: grown(b.as) + b.ratio * sum('as') / 100});
+  Object.assign(u, {bhp: u.hp - own.hp, bar: u.armor - own.armor, bmr: u.mr - own.mr, bad: sum('ad'), ap: sum('ap') * up('ap'), as: grown(b.as) + (slow ? 0 : b.ratio * sum('as') / 100)});
   // Trang bị đổi chỉ số này thành chỉ số khác, và ngọc cộng chỉ số thích ứng.
   const from = {mana: u.mana, bhp: u.bhp, base};
   for (const f of fx) for (const k of ['ad', 'ap']) for (const t of (f.effects[k] ?? []).filter(e => !e.when.length).flatMap(e => e.terms)) if (from[t.unit]) u[k === 'ad' ? 'bad' : 'ap'] += mid(t.v) / 100 * from[t.unit];

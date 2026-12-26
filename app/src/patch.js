@@ -226,7 +226,7 @@ export function applyUpdates(data, u) {
     if (builds[name]?.[lane] && b.items.every(i => items[i]) && items[b.boots]) builds[name] = {...builds[name], [lane]: {...builds[name][lane], items: b.items, boots: b.boots, alt: undefined, note: undefined, own: true}};
   }
   const patches = [...(data.patches ?? []).filter(p => !u.patches.some(x => x.v === p.v)), ...u.patches].sort((a, b) => order(b.v) - order(a.v) || (b.date ?? '').localeCompare(a.date ?? ''));
-  const since = data.patches?.[0]?.v ?? '', core = data.core && coreWith(data.core, between(u.patches, since));
+  const since = data.patches?.[0]?.v ?? '', sold = data.core && coreWith(data.core, between(u.patches, since)), core = sold && u.gone.length ? {...sold, items: Object.fromEntries(Object.entries(sold.items).filter(([n]) => items[n])), yard: sold.yard ?? sold} : sold;
   return {...data, champions, builds: added.length || u.gone.length || Object.keys(u.builds).length ? builds : data.builds, rhythm, items, patches, added, meta: u.meta ?? data.meta, since, mine: u.patches, ...core ? {core} : {}};
 }
 

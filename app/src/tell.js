@@ -92,12 +92,16 @@ export function supportLine(data, me, mate, across) {
 const GEAR = {
   magic: () => ['chống phép của', 'thêm kháng phép'], physical: () => ['thêm giáp chống', 'thêm giáp'], heal: () => ['giảm hồi máu của', 'giảm hồi máu'],
   lock: name => name === 'Mercurial Scimitar' ? ['giải khống chế của', 'giải khống chế'] : ['giảm khống chế của', 'giảm thời gian bị khống chế'],
+  shield: () => ['phá lá chắn của', 'phá lá chắn'], burst: name => name === 'Guardian Angel' ? ['hồi sinh khi bị', 'hồi sinh một lần'] : ['sống sót trước', 'sống sót khi bị dồn sát thương'],
+  hits: () => ['tăng tốc độ đánh cho', 'tăng tốc độ đánh cho đồng đội'], spells: () => ['tăng sức mạnh phép cho', 'tăng sức mạnh phép cho đồng đội'],
   tough: (name, data) => data.items[name].group === 'armorPen' ? ['xuyên giáp của', 'xuyên giáp'] : ['hạ nhanh', 'hạ nhanh tướng nhiều máu'],
 };
-const KIT = {lock: 'có khống chế mạnh', magic: 'gây nhiều sát thương phép', physical: 'gây nhiều sát thương vật lý'};
-/** Trang bị, ngọc và phép do Lab chọn cho trận này, mỗi thay đổi ghi vì ai. Trả về null khi tướng chưa dùng Lab hoặc chưa biết địch. */
-export function gearLines(data, draft, base) {
-  const group = n => data.items[n].group, plan = ready(data, draft.me) ? gearPlan(coreOf(data), draft, base, {clash: (a, b) => Boolean(group(a) && group(a) === group(b))}) : null, told = new Set();
+const KIT = {heal: 'hồi máu nhiều', burst: 'chuyên áp sát', lock: 'có khống chế mạnh', magic: 'gây nhiều sát thương phép', physical: 'gây nhiều sát thương vật lý'};
+/** Tướng mới thêm theo bản cập nhật chưa có trong Core thì tính như tướng mà nó được cho là giống. */
+const alike = (data, name) => data.core.champions[name] ? name : data.champions[name].like ?? name;
+/** Trang bị, ngọc và phép do Lab chọn cho trận này, mỗi thay đổi ghi vì ai. Trả về null khi chưa biết gì về trận. */
+export function gearLines(data, draft, base, size) {
+  const group = n => data.items[n].group, plan = data.core ? gearPlan(coreOf(data), {...draft, me: alike(data, draft.me)}, base, {...size, clash: (a, b) => Boolean(group(a) && group(a) === group(b))}) : null, told = new Set();
   if (!plan) return null;
   const note = ({name, cause}) => {
     if (!cause) return {name, note: null};

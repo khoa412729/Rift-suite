@@ -13,7 +13,6 @@ test('chưa biết địch: đúng bộ gốc, giày đứng thứ hai, không b
   const b = build('dragon', 'Jinx', [], []);
   assert.deepEqual(names(b), ['Yun Tal Wildarrows', "Berserker's Greaves", 'Infinity Edge', "Runaan's Hurricane", "Lord Dominik's Regard", 'Bloodthirster']);
   assert.equal(noted(b).length, 0);
-  assert.equal(b.swap, null);
   assert.equal(b.runes.length, 5);
   assert.deepEqual(b.spells, ['Flash', 'Barrier']);
   assert.equal(b.skill, 'QWE');
@@ -38,13 +37,16 @@ test('B03, B04 Jarvan IV: đội không có người đỡ đòn thì lên trâu
   assert.equal(build('jungle', 'Jarvan IV', ['Malphite', null, 'Lux', 'Jinx', 'Soraka'], ['Nasus', 'Evelynn', 'Veigar', 'Ashe', 'Janna']).type, 'fig');
 });
 
-test('B06, B07 Lux: giảm hồi máu và phá khiên chỉ là món thay khi cần, không ép mua', () => {
+test('B06, B07 Lux: ba tướng hồi máu thì mua giảm hồi máu, hai nguồn lá chắn thì mua phá lá chắn, ghi rõ vì ai; đội thường thì không', () => {
+  const note = (b, item) => b.items.find(i => i.name === item)?.note ?? '';
   const heal = build('mid', 'Lux', ['Garen', 'Vi', null, 'Ashe', 'Lulu'], ['Aatrox', 'Warwick', 'Veigar', 'Jinx', 'Soraka']);
-  assert.match(heal.swap, /Quỷ Thư Morello/);
-  assert.ok(!names(heal).includes('Morellonomicon'));
+  assert.match(note(heal, 'Morellonomicon'), /giảm hồi máu của .*Soraka/);
+  assert.ok(!names(heal).includes("Oceanid's Trident"));
   const shield = build('mid', 'Lux', ['Garen', 'Vi', null, 'Ashe', 'Janna'], ['Sett', 'Lee Sin', 'Orianna', 'Jinx', 'Lulu']);
-  assert.match(shield.swap, /Đinh Ba Hải Tinh/);
-  assert.ok(!names(shield).includes("Oceanid's Trident"));
+  assert.match(note(shield, "Oceanid's Trident"), /phá lá chắn của .*(Orianna|Lulu)/);
+  assert.ok(!names(shield).includes('Morellonomicon'));
+  const plain = names(build('mid', 'Lux', [], ['Teemo', "Kha'Zix", 'Ziggs', 'Ezreal', 'Zyra']));
+  assert.ok(!plain.includes('Morellonomicon') && !plain.includes("Oceanid's Trident"), plain.join());
 });
 
 test('H07 Kayn gặp nhiều tướng trâu: dạng Darkin, còn lại là Sát Thủ', () => {
@@ -97,7 +99,6 @@ test('1.000 đội hình ngẫu nhiên: bộ đồ mua được, tối đa ba m�
     for (const it of noted(b)) assert.ok(wordCount(it.note) <= 6, it.note);
     if (d.lane === 'support') assert.equal(data.items[l[0]].group, 'quest', at);
     assert.ok(!b.why || wordCount(b.why) <= 20, b.why);
-    assert.ok(!b.swap || wordCount(b.swap) <= 20, b.swap);
     assert.doesNotMatch(JSON.stringify(b), /undefined|NaN/);
   }
 });
@@ -125,10 +126,10 @@ test('tướng không dùng năng lượng phép thì không mua đồ cộng n�
   }
 });
 
-test('tướng buff: xạ thủ đánh thường thì mua Lư Hương trước, xạ thủ dùng chiêu thì mua Trượng Lưu Thủy trước', () => {
+test('tướng tăng cường: xạ thủ đánh thường thì mua Lư Hương trước, xạ thủ dùng phép thì mua Trượng Lưu Thủy trước', () => {
   const at = (dragon, item) => makeBuild(data, draft({lane: 'support', me: 'Lulu', allies: {dragon}})).items.findIndex(i => i.name === item);
   assert.ok(at("Kog'Maw", 'Ardent Censer') < at("Kog'Maw", 'Staff of Flowing Water'));
-  assert.ok(at('Ezreal', 'Staff of Flowing Water') < at('Ezreal', 'Ardent Censer'));
+  assert.ok(at('Ziggs', 'Staff of Flowing Water') < at('Ziggs', 'Ardent Censer'));
   const b = makeBuild(data, draft({lane: 'support', me: 'Karma', allies: {dragon: "Kog'Maw"}}));
   assert.match(b.items.find(i => i.name === 'Ardent Censer').note, /Kog'Maw/);
 });

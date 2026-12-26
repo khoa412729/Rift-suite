@@ -1,0 +1,23 @@
+{
+  "tank": ["Thornmail", "Randuin's Omen", "Frozen Heart", "Dead Man's Plate", "Force of Nature", "Kaenic Rookern", "Hollow Radiance", "Sunfire Aegis", "Abyssal Mask", "Unending Despair", "Amaranth's Twinguard", "Heartsteel", "Warmog's Armor", "Gargoyle Stoneplate"],
+  "tsup": ["Thornmail", "Randuin's Omen", "Frozen Heart", "Dead Man's Plate", "Force of Nature", "Kaenic Rookern", "Abyssal Mask", "Locket of the Iron Solari", "Knight's Vow", "Zeke's Convergence", "Amaranth's Twinguard", "Warmog's Armor", "Mikael's Blessing"],
+  "tpeel": ["Thornmail", "Randuin's Omen", "Frozen Heart", "Dead Man's Plate", "Force of Nature", "Kaenic Rookern", "Abyssal Mask", "Locket of the Iron Solari", "Knight's Vow", "Zeke's Convergence", "Amaranth's Twinguard", "Warmog's Armor", "Mikael's Blessing"],
+  "fig": ["Black Cleaver", "Death's Dance", "Sterak's Gage", "Guardian Angel", "Sundered Sky", "Spear of Shojin", "Chempunk Chainsword", "Maw of Malmortius", "Serpent's Fang", "Mercurial Scimitar", "Blade of the Ruined King", "Force of Nature", "Randuin's Omen", "Dead Man's Plate"],
+  "jug": ["Black Cleaver", "Death's Dance", "Sterak's Gage", "Chempunk Chainsword", "Dead Man's Plate", "Randuin's Omen", "Frozen Heart", "Force of Nature", "Kaenic Rookern", "Amaranth's Twinguard", "Thornmail", "Mercurial Scimitar"],
+  "due": ["Black Cleaver", "Death's Dance", "Sterak's Gage", "Guardian Angel", "Sundered Sky", "Chempunk Chainsword", "Maw of Malmortius", "Wit's End", "Mercurial Scimitar", "Serpent's Fang", "Blade of the Ruined King"],
+  "critm": ["Mortal Reminder", "Lord Dominik's Regard", "Death's Dance", "Immortal Shieldbow", "Guardian Angel", "Maw of Malmortius", "Mercurial Scimitar", "Bloodthirster", "Blade of the Ruined King", "Wit's End"],
+  "crit": ["Mortal Reminder", "Lord Dominik's Regard", "Bloodthirster", "Immortal Shieldbow", "Guardian Angel", "Maw of Malmortius", "Mercurial Scimitar", "Serpent's Fang", "The Collector"],
+  "critaa": ["Mortal Reminder", "Lord Dominik's Regard", "Bloodthirster", "Immortal Shieldbow", "Guardian Angel", "Maw of Malmortius", "Mercurial Scimitar", "Wit's End"],
+  "onh": ["Mortal Reminder", "Lord Dominik's Regard", "Death's Dance", "Guardian Angel", "Mercurial Scimitar", "Wit's End", "Maw of Malmortius", "Bloodthirster", "Kraken Slayer"],
+  "sad": ["Mortal Reminder", "Lord Dominik's Regard", "Serylda's Grudge", "Black Cleaver", "Bloodthirster", "Guardian Angel", "Maw of Malmortius", "Mercurial Scimitar", "Chempunk Chainsword", "Serpent's Fang"],
+  "ada": ["Serylda's Grudge", "Black Cleaver", "Edge of Night", "Serpent's Fang", "Chempunk Chainsword", "Maw of Malmortius", "Guardian Angel", "Death's Dance", "Mercurial Scimitar"],
+  "adsup": ["Serylda's Grudge", "Black Cleaver", "Edge of Night", "Serpent's Fang", "Chempunk Chainsword", "Maw of Malmortius", "Guardian Angel", "Mercurial Scimitar"],
+  "senna": ["Serylda's Grudge", "Black Cleaver", "Edge of Night", "Serpent's Fang", "Chempunk Chainsword", "Mortal Reminder", "Maw of Malmortius", "Guardian Angel", "Mercurial Scimitar"],
+  "mburst": ["Void Staff", "Morellonomicon", "Banshee's Veil", "Zhonya's Hourglass", "Oceanid's Trident", "Liandry's Torment", "Cryptbloom", "Horizon Focus"],
+  "mdps": ["Void Staff", "Morellonomicon", "Banshee's Veil", "Zhonya's Hourglass", "Oceanid's Trident", "Rylai's Crystal Scepter", "Cryptbloom", "Horizon Focus"],
+  "apa": ["Void Staff", "Morellonomicon", "Banshee's Veil", "Zhonya's Hourglass", "Oceanid's Trident", "Liandry's Torment", "Cryptbloom"],
+  "msup": ["Void Staff", "Cryptbloom", "Morellonomicon", "Banshee's Veil", "Zhonya's Hourglass", "Oceanid's Trident", "Rylai's Crystal Scepter", "Imperial Mandate"],
+  "mvlad": ["Void Staff", "Morellonomicon", "Banshee's Veil", "Zhonya's Hourglass", "Oceanid's Trident", "Liandry's Torment"],
+  "apf": ["Void Staff", "Morellonomicon", "Banshee's Veil", "Zhonya's Hourglass", "Oceanid's Trident", "Liandry's Torment", "Rylai's Crystal Scepter", "Force of Nature", "Bloodletter's Curse"],
+  "ench": ["Ardent Censer", "Staff of Flowing Water", "Redemption", "Mikael's Blessing", "Locket of the Iron Solari", "Imperial Mandate", "Morellonomicon", "Echoes of Helia", "Shurelya's Battlesong"]
+}
