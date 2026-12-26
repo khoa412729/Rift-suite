@@ -2289,11 +2289,12 @@ safe: p => `${p.host} đứng xa, khó bị khống chế hơn ${p.than}.`, last
 function rideLines(data, draft) {
 const p = data.core ? ridePlan(coreOf(data), draft) : null;
 if (!p?.host) return null;
-const {host, next, shield, ult, danger, follow} = p, rush = p.rush.slice(0, 2).join(' hoặc ');
+const {host, next, shield, ult, danger, follow} = p, two = p.rush.slice(0, 2), rush = two.join(' hoặc ');
 const first = p.when === 'dive' ? `Bám ${host}, giữ ${shield} và ${ult} tới khi ${rush} áp sát.` : p.when === 'lock' ? `Bám ${host}, giữ ${shield} để tạo lá chắn khi ${danger.who} dùng ${danger.key}.`
 : p.why === 'attacks' ? `Bám ${host}, dùng ${shield} ngay khi ${host} bắt đầu đánh để tăng tốc độ đánh.` : `Bám ${host}, dùng ${shield} khi ${host} tiến lên để tăng tốc độ di chuyển và tạo lá chắn.`;
 return {
-host, next, why: next ? RIDE[p.why](p) : null, guard: p.when === 'dive' ? `Giữ ${shield} chờ sẵn` : null,
+host, next, why: next ? RIDE[p.why](p) : null, // Lá chắn chỉ dành được cho một, hai người: danh sách mục tiêu phải nêu đúng những người mà câu giao tranh nhắc tới.
+guard: {act: `Giữ ${shield} chờ sẵn`, who: p.when === 'dive' ? two : p.when === 'lock' ? [danger.who] : [], rush: p.when === 'dive' ? p.rush : [], why: p.when === 'lock' ? `Có khống chế nguy hiểm nhất với ${host}: ${danger.key}.` : null},
 lines: [first, p.when !== 'dive' && follow && `Dùng ${ult} ngay sau ${follow.key} của ${follow.who}, khi địch còn bị khống chế.`, next && `Khi ${host} bị hạ gục, chuyển sang ${next} ngay.`].filter(Boolean),
 };
 }
@@ -4348,13 +4349,13 @@ const $src_field = (() => {
 const {has, isSquishyCarry, softTarget, carryOf} = $src_base;
 
 const is = (data, n, ...t) => t.some(x => has(data, n, x));
-const rushers = (data, plan) => plan.threats.map(t => t.name).filter(n => is(data, n, 'dive') || is(data, n, 'burst') && is(data, n, 'leap', 'dashes', 'stealth'));
+const rushers = (data, plan) => [...new Set([...plan.guard?.rush ?? [], ...plan.threats.map(t => t.name).filter(n => is(data, n, 'dive') || is(data, n, 'burst') && is(data, n, 'leap', 'dashes', 'stealth'))])];
 
 function targets(data, draft, plan) {
-const {me} = draft, foes = Object.values(draft.enemies), prey = plan.prey ?? softTarget(data, draft.enemies), rush = rushers(data, plan), guard = ['peel', 'hold'].includes(plan.kind), ward = plan.ward ?? (plan.roles.carry && plan.roles.carry !== me ? plan.roles.carry : carryOf(data, draft.allies));
+const {me} = draft, foes = Object.values(draft.enemies), prey = plan.prey ?? softTarget(data, draft.enemies), held = plan.guard?.who ?? [], rush = [...new Set([...held, ...rushers(data, plan)])], guard = ['peel', 'hold'].includes(plan.kind), ward = plan.ward ?? (plan.roles.carry && plan.roles.carry !== me ? plan.roles.carry : carryOf(data, draft.allies));
 const one = n => {
 const frail = isSquishyCarry(data, n), fixed = is(data, n, 'immobile'), first = rush[0] === n;
-if (guard && ward && rush.includes(n)) return {rank: first ? 5 : 4, act: plan.guard ?? (plan.locks === false ? 'Đề phòng trước' : 'Khống chế trước'), why: first ? `Đe dọa ${ward} nhiều nhất.` : `Có thể áp sát ${ward}.`};
+if (guard && ward && rush.includes(n)) return {rank: first ? 5 : held.includes(n) ? 4.5 : 4, act: held.includes(n) ? plan.guard.act : plan.locks === false ? 'Đề phòng' : 'Khống chế trước', why: held.includes(n) && plan.guard.why ? plan.guard.why : first ? `Đe dọa ${ward} nhiều nhất.` : `Có thể áp sát ${ward}.`};
 if (is(data, n, 'front') && !(n === prey && plan.thin)) return {rank: is(data, me, 'antitank') ? 1.6 : 0.4, act: is(data, me, 'antitank') ? 'Hạ khi đứng gần nhất' : 'Không dồn chiêu', why: 'Chống chịu cao, hạ gục lâu.'};
 if (!guard && is(data, me, 'ranged') && isSquishyCarry(data, me) && rush.includes(n) && n !== prey) return {rank: 2.4, act: 'Hạ khi lao vào', why: 'Tự tiến vào tầm của bạn, đồng đội khống chế là hạ được.'};
 const rank = (frail ? 2 : 0) + (fixed ? 1 : 0) + (is(data, n, 'dps') ? 0.6 : 0) + (is(data, n, 'peel') ? 0.7 : 0) + (n === prey ? guard ? 1 : 6 : 0);

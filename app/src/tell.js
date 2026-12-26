@@ -68,11 +68,12 @@ const RIDE = {
 export function rideLines(data, draft) {
   const p = data.core ? ridePlan(coreOf(data), draft) : null;
   if (!p?.host) return null;
-  const {host, next, shield, ult, danger, follow} = p, rush = p.rush.slice(0, 2).join(' hoặc ');
+  const {host, next, shield, ult, danger, follow} = p, two = p.rush.slice(0, 2), rush = two.join(' hoặc ');
   const first = p.when === 'dive' ? `Bám ${host}, giữ ${shield} và ${ult} tới khi ${rush} áp sát.` : p.when === 'lock' ? `Bám ${host}, giữ ${shield} để tạo lá chắn khi ${danger.who} dùng ${danger.key}.`
     : p.why === 'attacks' ? `Bám ${host}, dùng ${shield} ngay khi ${host} bắt đầu đánh để tăng tốc độ đánh.` : `Bám ${host}, dùng ${shield} khi ${host} tiến lên để tăng tốc độ di chuyển và tạo lá chắn.`;
   return {
-    host, next, why: next ? RIDE[p.why](p) : null, guard: p.when === 'dive' ? `Giữ ${shield} chờ sẵn` : null,
+    host, next, why: next ? RIDE[p.why](p) : null, // Lá chắn chỉ dành được cho một, hai người: danh sách mục tiêu phải nêu đúng những người mà câu giao tranh nhắc tới.
+    guard: {act: `Giữ ${shield} chờ sẵn`, who: p.when === 'dive' ? two : p.when === 'lock' ? [danger.who] : [], rush: p.when === 'dive' ? p.rush : [], why: p.when === 'lock' ? `Có khống chế nguy hiểm nhất với ${host}: ${danger.key}.` : null},
     lines: [first, p.when !== 'dive' && follow && `Dùng ${ult} ngay sau ${follow.key} của ${follow.who}, khi địch còn bị khống chế.`, next && `Khi ${host} bị hạ gục, chuyển sang ${next} ngay.`].filter(Boolean),
   };
 }

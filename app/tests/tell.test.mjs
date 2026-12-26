@@ -153,3 +153,12 @@ test('Yuumi chưa đủ hai đội vẫn có lời khuyên đọc được: chư
     assert.ok(m.plan.task.title && all.every(l => !/undefined|null|\{[tc]\}/.test(l)), JSON.stringify(d));
   }
 });
+test('Yuumi: lá chắn chỉ để dành cho đúng những người mà câu giao tranh nhắc tới, và những người đó đứng đầu danh sách', () => {
+  for (const [enemies, count] of [[{baron: 'Camille', jungle: "Kha'Zix", mid: 'Ahri', dragon: 'Samira', support: 'Leona'}, 2], [CONTROL, 1]]) {
+    const {m} = seen(RIDER('Master Yi', 'Jinx', enemies)), held = m.targets.filter(t => /^Giữ chiêu 3/.test(t.act)).map(t => t.name), [fight] = m.plan.phases.find(p => p.id === 'fight').lines;
+    assert.equal(held.length, count, JSON.stringify(m.targets));
+    assert.ok(held.every(n => fight.includes(n)), `${held} | ${fight}`);
+    assert.deepEqual(m.targets.slice(0, count).map(t => t.name), held);
+    assert.ok(m.targets.every(t => !/[Kk]hống chế trước/.test(t.act)));
+  }
+});
