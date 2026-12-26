@@ -66,7 +66,7 @@ test('đội hình chưa đủ vẫn xem trước được, chưa chọn tướn
 test('thử tình huống không đổi trận thật, và nói rõ món nào vào, món nào ra', () => {
   for (let i = 0; i < 200; i++) {
     const m = M.runMatch(data, randomMatch(i + 300)), before = JSON.stringify(m.loadout);
-    for (const lens of [{state: 'behind'}, {state: 'ahead'}, {heal: true}, {armor: true}, {pressure: 'ap'}, {pressure: 'ad'}, {alt: true}, {fed: m.them[i % 5].name}, {state: 'behind', fed: m.them[0].name, armor: true, heal: true}]) {
+    for (const lens of [{state: 'behind'}, {state: 'ahead'}, {armor: true}, {pressure: 'ap'}, {pressure: 'ad'}, {alt: true}, {fed: m.them[i % 5].name}, {state: 'behind', fed: m.them[0].name, armor: true}]) {
       const x = M.sandbox(data, m, {...M.LENS, ...lens});
       assert.ok(x.lines.length, `#${i} ${JSON.stringify(lens)}`);
       assert.equal(new Set(x.loadout.items.map(y => y.name)).size, 6, `#${i} ${JSON.stringify(lens)}`);
@@ -79,7 +79,7 @@ test('thử tình huống không đổi trận thật, và nói rõ món nào v�
 
 test('thử nhiều tình huống cùng lúc: bộ trang bị đang hiện luôn đúng với lời khuyên bên trên', () => {
   const VN = Object.fromEntries(Object.entries(data.items).map(([n, x]) => [x.vn, n])), combos = [];
-  for (const state of ['even', 'ahead', 'behind']) for (const alt of [false, true]) for (const armor of [false, true]) for (const heal of [false, true]) for (const pressure of [null, 'ad', 'ap']) combos.push({state, alt, armor, heal, pressure});
+  for (const state of ['even', 'ahead', 'behind']) for (const alt of [false, true]) for (const armor of [false, true]) for (const pressure of [null, 'ad', 'ap']) combos.push({state, alt, armor, pressure});
   for (let i = 0; i < 90; i++) {
     const m = M.runMatch(data, randomMatch(i + 900));
     combos.forEach((c, k) => {
@@ -144,7 +144,7 @@ test('người đi rừng thấy ngay nên bắt đầu từ bùa nào: chọn t
 test('khu tình huống: điều đội hình địch đã có sẵn, hoặc không làm đổi trang bị, thì không đem ra hỏi', () => {
   const m = M.runMatch(data, stateOf(YUUMI)), ask = M.lensChoices(data, m), all = m => { const {more, damage} = M.lensChoices(data, m); return [...more.map(x => x.id), ...damage.map(x => x.id)]; };
   assert.ok(!ask.more.some(x => x.id === 'armor'), 'địch đã có Nautilus, Jarvan IV, Galio và Braum');
-  const seen = {armor: 0, heal: 0, ad: 0, ap: 0};
+  const seen = {armor: 0, ad: 0, ap: 0};
   for (let i = 0; i < 150; i++) {
     const m = M.runMatch(data, randomMatch(i + 60)), dmg = m.comps.them.damage;
     for (const id of all(m).filter(k => k && k !== 'alt')) {
@@ -155,6 +155,19 @@ test('khu tình huống: điều đội hình địch đã có sẵn, hoặc kh�
     }
   }
   for (const [k, n] of Object.entries(seen)) assert.ok(n > 5, `${k} chỉ hiện ${n} lần`);
+});
+
+test('địch hồi máu nhiều hay không đã thấy từ đội hình: trang bị tự tính, không đem ra hỏi', () => {
+  assert.ok(!('heal' in M.LENS));
+  let healing = 0;
+  for (let i = 0; i < 120; i++) {
+    const m = M.runMatch(data, randomMatch(i + 60)), who = Object.values(m.draft.enemies).filter(n => ['heal', 'bigHeal'].some(t => data.champions[n].tags.includes(t)));
+    assert.ok(!M.lensChoices(data, m).more.some(x => /hồi máu/.test(x.name)), `#${i}`);
+    if (!who.length) continue;
+    healing++;
+    assert.ok([...m.loadout.items.map(x => x.name), ...m.loadout.swaps.map(x => x.item)].some(n => data.items[n].gives.includes('antiheal')) || m.loadout.spells.includes('Ignite'), `#${i} ${m.me} gặp ${who.join(', ')}`);
+  }
+  assert.ok(healing > 40, `chỉ ${healing} trận có tướng hồi máu`);
 });
 
 test('người không tự tiếp cận được thì không bị bảo tiếp cận từ cánh: việc đó giao cho đồng đội làm được', () => {
