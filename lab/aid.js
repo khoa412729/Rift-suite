@@ -1,7 +1,7 @@
 // Giúp đồng đội: một tướng trao được gì cho đồng đội, và trao cho ai thì đội được lợi nhất.
 import {once, known, kitOf, most, mid, unit, worth, usualOf} from './unit.js';
-import {isFrontline} from './fight.js';
-import {rhythm, teamOf, effort, strike, mean} from './score.js';
+import {HARD, LOCK, isFrontline, lasts, leansOnAttacks, trouble} from './fight.js';
+import {rhythm, teamOf, usualTeams, effort, strike, mean} from './score.js';
 
 /** Bám hẳn vào một đồng đội thì mọi chiêu đều dành cho người đó; tướng khác chia cho cả nhóm (SPREAD). LAND là phần máu và lá chắn tới đúng lúc cần. */
 const SPREAD = 0.55, LAND = 0.75, UP = 0.7;
@@ -47,7 +47,7 @@ export function gift(core, u, friend = false) {
 
 /** Tướng đánh gần phải vào giữa đội địch nên bị nhắm tới nhiều hơn tướng đứng xa. */
 const CLOSE = 0.34, AWAY = 0.24;
-const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
+const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'], BOT = ['dragon', 'support'];
 /** Đồng đội với bộ thường dùng, có thêm phần được trao. */
 export const hosted = (core, name, lane, given) => once(core, `hosted ${name} ${lane} ${given}`, () => { const b = usualOf(core, name, lane); return {...unit(core, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...given ? [`=${given}`] : []]), met: new Map()}; });
 /** Đồng đội nào nhận sự giúp đỡ của `u` thì đội được lợi nhất trước đội địch này. `gain` là phần sức đánh tăng thêm, tính bằng số tướng địch hạ thêm được.
@@ -59,7 +59,41 @@ export function hosts(core, u, allies, enemies, seen = enemies) {
     return LANES.filter(l => known(core, allies[l]) && allies[l] !== me).map(lane => {
       const who = allies[lane], front = isFrontline(core, who, lane), team = teamOf(core, who, enemies, seen), of = g => { const x = hosted(core, who, lane, g), e = effort(core, x, team, front, x.near ? CLOSE : AWAY); return {...e, work: e.pace * e.real}; };
       const alone = of(''), helped = of(lane === 'dragon' ? close : given);
-      return {who, lane, front, work: alone.work, lift: helped.work - alone.work, gain: helped.work - alone.work + own * helped.real, real: helped.real, pace: helped.pace};
+      return {who, lane, front, near: hosted(core, who, lane, '').near, work: alone.work, lift: helped.work - alone.work, gain: helped.work - alone.work + own * helped.real, real: helped.real, pace: helped.pace};
     }).sort((a, b) => b.gain - a.gain);
   });
+}
+
+/** Từ mức nào thì cả đội địch được coi là áp sát, và khống chế nào đáng để dành lá chắn. */
+const DIVE = 0.45, HEAVY = 1, STEP = 3;
+/** Rời khỏi người đang bám thì chiêu nào của đối thủ cùng đường bắt được mình: chiêu bắn xa, chiêu lướt tới, chiêu kéo.
+ *  Chiêu phải áp sát mới trúng chỉ đáng ngại khi tướng đó có cách tới gần, nên tính vào chiêu dùng để tới gần. */
+const PULLED = 2.5, SHORT = 0.4, OUT = 0.3;
+function leaveOf(core, me, across) {
+  return across.flatMap(who => {
+    const rows = trouble(core, me, who).filter(x => x.group === 'lock' && x.key !== 'R').map(x => ({...x, f: kitOf(core, who).find(k => k.key === x.key).f})), far = x => x.f.range >= 600 || ['dash', 'shot', 'pull'].some(w => x.f.has.has(w)), short = rows.filter(x => !far(x)).reduce((s, x) => s + x.w, 0);
+    return rows.map(({f, ...x}) => ({...x, w: far({f}) ? x.w * (f.has.has('pull') ? PULLED : 1) + (f.has.has('dash') || f.has.has('pull') ? short : 0) : x.w * SHORT}));
+  }).filter(x => x.w >= OUT).sort((x, y) => y.w - x.w)[0] ?? null;
+}
+const only = (core, m) => Object.fromEntries(LANES.filter(l => known(core, m[l])).map(l => [l, m[l]]));
+/** Khống chế trúng cả nhóm của đồng đội: lúc chắc chắn nhất để dùng chiêu cuối ngay sau đó. */
+function followOf(core, mates) {
+  const rows = mates.flatMap(who => kitOf(core, who).filter(({key, f}) => key !== 'P' && f.has.has('group') && !f.has.has('cond')).flatMap(({key, f}) => HARD.filter(k => f.has.has(k)).map(k => ({who, key, w: LOCK[k] * lasts(f, k) * (f.has.has('unstoppable') ? 1.3 : 1)}))));
+  return rows.sort((a, b) => b.w - a.w)[0] ?? null;
+}
+/** Tướng bám được vào đồng đội thì bám ai, vì sao, người đó gục thì chuyển sang ai, để dành chiêu cho lúc nào, và ở đường thì khi nào được rời ra.
+ *  Tướng không bám được thì trả về null. Chưa đủ đội địch thì phần còn thiếu lấy theo các trận hay gặp. */
+export function ridePlan(core, {me, lane, allies, enemies}) {
+  if (!known(core, me) || !attaches(core, me)) return null;
+  const mates = only(core, allies), foes = only(core, enemies), b = usualOf(core, me, lane), u = unit(core, me, b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : []), kit = kitOf(core, me).filter(k => k.key !== 'P');
+  const full = LANES.every(l => foes[l]), taken = Object.values({...mates, ...foes}), teams = full ? [foes] : usualTeams(core, me).filter((_, i) => i % STEP === 0).map(t => Object.fromEntries(LANES.filter(l => foes[l] || !taken.includes(t[l])).map(l => [l, foes[l] ?? t[l]])));
+  const all = teams.map(t => hosts(core, u, mates, t, foes)), of = (who, k) => mean(all.map(l => Number(l.find(x => x.who === who)[k]))), names = Object.values(mates).sort((x, y) => of(y, 'gain') - of(x, 'gain')), [host = null, next = null] = names, [top = null] = [...names].sort((x, y) => of(y, 'lift') - of(x, 'lift'));
+  const near = Object.values(foes), locks = near.flatMap(n => trouble(core, host ?? me, n)).filter(x => x.group === 'lock').sort((x, y) => y.w - x.w), team = near.length && host ? teamOf(core, host, foes, foes) : null;
+  const rush = team ? team.foes.filter(f => f.dives).sort((x, y) => y.force - x.force).map(f => f.u.name) : [], [danger] = locks, across = BOT.map(l => foes[l]).filter(Boolean);
+  return {
+    host, next, why: !host ? null : top !== host && of(top, 'near') && !of(host, 'near') ? 'safe' : leansOnAttacks(core, host) ? 'attacks' : top === host ? 'damage' : 'lasts', than: top,
+    shield: kit.find(({f}) => f.has.has('ally') && f.effects.shield)?.key ?? null, ult: kit.at(-1).key,
+    when: team && team.rush >= DIVE && rush.length > 1 ? 'dive' : danger?.w >= HEAVY ? 'lock' : 'calm', rush, danger: danger ?? null, follow: followOf(core, Object.values(mates)),
+    leave: leaveOf(core, me, across),
+  };
 }

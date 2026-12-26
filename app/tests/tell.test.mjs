@@ -5,6 +5,7 @@ import {data, LANES, draft, wordCount, randomDraft, seen} from './load.mjs';
 import {fightLines, laneLine, coreOf} from '../src/tell.js';
 import {makeBuild} from '../src/build.js';
 import {makePlan} from '../src/play.js';
+import {field} from '../src/match.js';
 
 const YI = 'Master Yi', five = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
 const US = ['Ornn', null, 'Orianna', 'Jinx', 'Nami'], yi = (them, us = US, lane = 'jungle') => draft({lane, me: YI, allies: five(us), enemies: five(them)});
@@ -125,4 +126,30 @@ test('trang bị của Yi đổi theo trận, tướng khác vẫn theo luật c
   assert.match(lock.notes.Cleanse, /khống chế/);
   assert.deepEqual(names(at([])), names(makeBuild(data, draft({lane: 'jungle', me: YI}), 'base')), 'chưa biết địch thì giữ bộ gốc');
   assert.equal(new Set([tanks, heal, at(['Rumble', 'Amumu', 'Syndra', 'Ziggs', 'Zyra'])].map(b => names(b).join())).size, 3);
+});
+
+const RIDER = (jungle, dragon, enemies = {}) => ({lane: 'support', me: 'Yuumi', allies: {baron: 'Shen', jungle, mid: 'Orianna', dragon}, enemies, bans: [], pool: {}, plan: null});
+const CONTROL = {baron: 'Malphite', jungle: 'Rammus', mid: 'Lissandra', dragon: 'Ashe', support: 'Leona'};
+test('Yuumi: nhiệm vụ, hướng thắng, phân công và sơ đồ đều nói về cùng một người được bám', () => {
+  const d = RIDER('Master Yi', 'Jhin', CONTROL), {m, all} = seen(d), host = m.plan.ward;
+  assert.equal(host, 'Jhin', 'Master Yi lao vào giữa năm tướng khống chế');
+  assert.equal(m.plan.task.title, 'Bám Jhin');
+  assert.equal(m.plan.roles.carry, 'Jhin');
+  assert.ok(field(data, m).links.some(l => l.from === 'Yuumi' && l.to === 'Jhin' && l.text === 'Bạn bám Jhin'));
+  assert.ok(!/Cả đội bảo vệ Master Yi|bám theo Master Yi|cạnh chủ lực/.test(all.join(' ')), all.filter(l => /Master Yi/.test(l)).join('\n'));
+});
+test('tướng không có khống chế thì không bị bảo giữ khống chế; không có chiêu cơ động thì không bị bảo giữ chiêu đó', () => {
+  const assassins = {baron: 'Akali', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Ezreal', support: 'Pyke'};
+  for (const [me, lane] of [['Yuumi', 'support'], ["Kog'Maw", 'dragon'], ['Sivir', 'dragon'], ['Nasus', 'baron'], ['Olaf', 'baron'], ['Kayle', 'baron']]) {
+    const allies = {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Nami'}; delete allies[lane];
+    const text = seen({lane, me, allies, enemies: assassins, bans: [], pool: {}, plan: null}).all.join('\n');
+    assert.ok(!/(giữ|dành) khống chế cho/i.test(text), `${me}: ${text.match(/.*(?:giữ|dành) khống chế cho.*/i)?.[0]}`);
+    if (me !== 'Kayle') assert.ok(!/giữ chiêu cơ động/.test(text), `${me}: ${text.match(/.*giữ chiêu cơ động.*/)?.[0]}`);
+  }
+});
+test('Yuumi chưa đủ hai đội vẫn có lời khuyên đọc được: chưa có đồng đội, chưa có địch, đi đường khác', () => {
+  for (const d of [{lane: 'support', me: 'Yuumi', allies: {}, enemies: {}}, {lane: 'support', me: 'Yuumi', allies: {dragon: 'Jinx'}, enemies: {}}, {lane: 'support', me: 'Yuumi', allies: {}, enemies: CONTROL}, {lane: 'mid', me: 'Yuumi', allies: {baron: 'Ornn'}, enemies: {mid: 'Ahri'}}]) {
+    const {m, all} = seen({bans: [], pool: {}, plan: null, ...d});
+    assert.ok(m.plan.task.title && all.every(l => !/undefined|null|\{[tc]\}/.test(l)), JSON.stringify(d));
+  }
 });

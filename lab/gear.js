@@ -52,7 +52,7 @@ export function scale(core, {me, lane, enemies, allies = {}}, base) {
   /** Món tăng giá trị là do điều gì của địch: bỏ từng nhóm hiệu ứng của món, nhóm nào làm mất giá trị nhiều nhất.
    *  Chọn một món thay cho món đối nghịch `old`, như kháng phép thay cho giáp, còn có lý do thứ hai: món kia kém hữu ích hơn bình thường. */
   const why = (have, name, least = 0.015, old = null) => {
-    const [best] = Object.keys(aids ? {...AGAINST, ...TOWARD} : AGAINST).filter(kind => !['magic', 'physical'].includes(kind) || !plates(core, name) || plates(core, name) >= 25).map(kind => { const by = worth(have, name, kind); return {kind, by: by - (by > 0.006 && old && TWIN[kind] ? Math.min(0, worth(have, old, TWIN[kind])) : 0)}; }).sort((a, b) => b.by - a.by);
+    const [best] = Object.keys(aids ? {...AGAINST, ...TOWARD} : AGAINST).filter(kind => !['magic', 'physical'].includes(kind) || !plates(core, name) || plates(core, name) >= 25).map(kind => { const by = worth(have, name, kind); return {kind, by: by - (by > (TOWARD[kind] ? 0.006 : 0) && old && TWIN[kind] ? Math.min(0, worth(have, old, TWIN[kind])) : 0)}; }).sort((a, b) => b.by - a.by);
     return best.by < (best.kind === 'tough' || TOWARD[best.kind] ? Math.min(least, 0.007) : least) ? null : best;
   };
   /** Kèm tên những tướng gây ra: thay từng tướng địch bằng tướng hay gặp ở đường đó, thay ai mà món mất giá nhiều nhất thì do người đó. */

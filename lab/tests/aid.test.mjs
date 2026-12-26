@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {attaches, gives, gift, hosts} from '../aid.js';
+import {attaches, gives, gift, hosts, ridePlan} from '../aid.js';
 import {gearPlan} from '../gear.js';
 import {strike, effort, teamOf, usualTeams, score} from '../score.js';
 import {unit, usualOf} from '../unit.js';
@@ -53,4 +53,29 @@ test('Kiệt Sức và ngưng đọng đáng giá khi địch áp sát được;
   assert.ok(left(zed, 'Thornmail') < left(syndra, 'Thornmail') - 0.15);
   assert.ok(left(syndra, 'Kaenic Rookern') < left(zed, 'Kaenic Rookern') - 0.15);
   assert.equal(usualTeams(core, 'Jinx').every(t => !Object.values(t).includes('Jinx')), true);
+});
+
+const MATES = {baron: 'Ornn', jungle: 'Amumu', mid: 'Galio', dragon: "Kog'Maw"}, ride = (allies, enemies) => ridePlan(core, {me: 'Yuumi', lane: 'support', allies, enemies});
+test('kế hoạch của người bám: bám ai, vì sao, chuyển sang ai, và lá chắn để dành cho lúc nào', () => {
+  const p = ride({...MATES, jungle: 'Master Yi'}, CALM);
+  assert.deepEqual([p.host, p.next].sort(), ["Kog'Maw", 'Master Yi']);
+  assert.equal(p.why, 'attacks');
+  assert.deepEqual([p.shield, p.ult], ['E', 'R']);
+  assert.equal(ride({baron: 'Olaf', jungle: 'Amumu', mid: 'Lux', dragon: 'Seraphine'}, CALM).host, 'Olaf');
+  assert.equal(ridePlan(core, {me: 'Lulu', lane: 'support', allies: MATES, enemies: CALM}), null, 'Lulu không bám được vào ai');
+  assert.equal(ride({}, CALM).host, null, 'chưa có đồng đội nào thì chưa có người để bám');
+  assert.equal(ride(MATES, {}).host, "Kog'Maw", 'chưa biết địch vẫn chọn được người đáng bám');
+});
+test('kế hoạch của người bám: gặp đội áp sát, đội khống chế và đội đánh xa thì để dành chiêu cho việc khác nhau', () => {
+  const dive = ride(MATES, {baron: 'Camille', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Samira', support: 'Pyke'}), lock = ride(MATES, CONTROL), far = ride(MATES, {baron: 'Teemo', jungle: 'Nidalee', mid: 'Ziggs', dragon: 'Ezreal', support: 'Janna'});
+  assert.equal(dive.when, 'dive'); assert.ok(dive.rush.length > 1 && dive.rush.every(n => ['Camille', "Kha'Zix", 'Zed', 'Samira', 'Pyke'].includes(n)));
+  assert.equal(lock.when, 'lock'); assert.ok(['Ashe', 'Lissandra', 'Rammus', 'Leona'].includes(lock.danger.who));
+  assert.equal(far.when, 'calm');
+  assert.deepEqual([ride({...MATES, baron: 'Malphite', jungle: 'Vi'}, CALM).follow.who, ride({...MATES, baron: 'Malphite', jungle: 'Vi'}, CALM).follow.key], ['Malphite', 'R']);
+});
+test('rời đồng đội lúc nào ở đầu trận: chờ chiêu khống chế thường của đối thủ, không có chiêu đó thì rời ra mỗi khi nội tại hồi', () => {
+  const out = (dragon, support) => ride(MATES, {dragon, support}).leave;
+  assert.deepEqual([out('Jinx', 'Blitzcrank').who, out('Jinx', 'Blitzcrank').key], ['Blitzcrank', 'Q']);
+  assert.equal(out('Sivir', 'Leona').who, 'Leona'); assert.ok(['Q', 'E'].includes(out('Sivir', 'Leona').key));
+  assert.equal(out('Sivir', 'Sona'), null);
 });

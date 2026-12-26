@@ -128,16 +128,17 @@ export function peakOf(data, us, them) {
 }
 
 /** Lối đánh đội này dùng được trong trận: thứ câu đó nhắc tới phải có thật và không bị đội kia hóa giải sẵn. */
-function wayOf(data, names, others) {
-  const t = tally(data, names), u = tally(data, others), shape = SHAPES.find(s => s.is(t)), foe = others.length > 2 ? SHAPES.find(s => s.is(u)) : null, order = lean(data, names);
+function wayOf(data, names, others, lead = null) {
+  const t = tally(data, names); if (t.deals.includes(lead)) t.carry = [lead, ...t.carry.filter(n => n !== lead)];
+  const u = tally(data, others), shape = SHAPES.find(s => s.is(t)), foe = others.length > 2 ? SHAPES.find(s => s.is(u)) : null, order = lean(data, names);
   const fits = order.map(({id}) => ({id, more: TRUE[id] ? TRUE[id](t, u) : {}})).filter(x => x.more), found = fits.find(x => !UNFIT[foe?.id]?.includes(x.id)) ?? fits[0];
   return {t, shape, top: order[0], style: {...STYLES[found.id], ...found.more}, plan: shape?.name ?? STYLES[found.id].name, way: shape?.like ?? found.id};
 }
 
-/** Đọc đội `names` khi gặp đội `others`: nghiêng về đâu (`name`), nên đánh lối nào trong trận này (`plan`), thắng bằng cách nào, đội kia nên đối phó ra sao và cần lưu ý gì. */
-export function readTeam(data, names, others = []) {
+/** Đọc đội `names` khi gặp đội `others`: nghiêng về đâu (`name`), nên đánh lối nào trong trận này (`plan`), thắng bằng cách nào, đội kia nên đối phó ra sao và cần lưu ý gì. `lead`: người cả đội dồn sự bảo vệ vào, khi đã biết. */
+export function readTeam(data, names, others = [], lead = null) {
   if (names.length < 3) return null;
-  const {t, shape, top, style, plan} = wayOf(data, names, others), u = tally(data, others), peak = peakOf(data, others, names);
+  const {t, shape, top, style, plan} = wayOf(data, names, others, lead), u = tally(data, others), peak = peakOf(data, others, names);
   const we = {way: others.length > 2 ? wayOf(data, others, names).way : null, early: peak === 'early', late: peak === 'late'};
   if (we.way === 'late') we.late = true;
   const type = oneType(t), hidden = t.stealth;
@@ -159,9 +160,9 @@ export function powerOf(data, names) {
 }
 
 /** Người gây sát thương chính, người mở giao tranh, người bảo vệ. Không có thì null. */
-export function rolesOf(data, names, lanes = {}) {
+export function rolesOf(data, names, lanes = {}, lead = null) {
   const is = (n, t) => has(data, n, t), best = (rate, ok) => names.filter(ok).sort((a, b) => rate(b) - rate(a))[0] ?? null;
-  const carry = best(n => (is(n, 'dps') ? 2 : 0) + (is(n, 'late') ? 1 : 0) + (lanes.dragon === n ? 1.5 : 0) + (is(n, 'front') ? -1.5 : 0) + (is(n, 'burst') ? 0.6 : 0), n => is(n, 'dps') || is(n, 'burst') || is(n, 'poke'));
+  const carry = ['dps', 'burst', 'poke'].some(t => lead && is(lead, t)) ? lead : best(n => (is(n, 'dps') ? 2 : 0) + (is(n, 'late') ? 1 : 0) + (lanes.dragon === n ? 1.5 : 0) + (is(n, 'front') ? -1.5 : 0) + (is(n, 'burst') ? 0.6 : 0), n => is(n, 'dps') || is(n, 'burst') || is(n, 'poke'));
   const engage = best(n => (is(n, 'front') ? 2 : 0) + (is(n, 'bigUlt') ? 1 : 0) + (is(n, 'cc') ? 1 : 0) + (n === carry ? -2 : 0), n => is(n, 'engage'));
   const peel = best(n => (is(n, 'shield') ? 1 : 0) + (lanes.support === n ? 1 : 0) + (n === engage ? -1.5 : 0), n => n !== carry && is(n, 'peel'));
   return {carry, engage, peel};

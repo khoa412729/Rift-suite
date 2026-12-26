@@ -2,6 +2,7 @@
 import {join, wordCount} from './base.js';
 import {speak} from './speak.js';
 import {fightPlan, duelPlan, offers, trouble} from '../../lab/fight.js';
+import {ridePlan} from '../../lab/aid.js';
 import {gearPlan, gearShift} from '../../lab/gear.js';
 
 /** Những tướng đã dùng cách chơi do Lab tính. Tướng khác giữ câu viết sẵn. */
@@ -53,6 +54,34 @@ export function fightLines(data, draft, covered = '') {
   ].filter(Boolean);
   // `bare`: câu đầu bỏ phần lý do, dùng ở nơi lý do đã đứng ngay phía trên.
   return {lines: [first, ...more].slice(0, 3), bare: p.wait.length ? wait(many, 0) : first, target: who, thin, why: thin ? because(why) : null};
+}
+
+/** Mình góp được gì cho đồng đội, theo bộ chiêu. Chưa có trong Core thì trả về null. */
+export function kitOffers(data, me) { const o = data.core ? offers(coreOf(data), me) : null; return o?.known ? o : null; }
+
+/** Vì sao bám người này. Mới biết một đồng đội thì chưa so được với ai nên không nêu lý do. */
+const RIDE = {
+  attacks: p => `${p.host} tận dụng tốc độ đánh và lượng máu hồi tốt nhất đội.`, damage: p => `${p.host} tận dụng lá chắn và lượng máu hồi tốt nhất đội.`,
+  safe: p => `${p.host} đứng xa, khó bị khống chế hơn ${p.than}.`, lasts: p => `${p.host} trụ lâu hơn ${p.than} trong giao tranh nên nhận được nhiều máu hồi hơn.`,
+};
+/** Tướng bám vào đồng đội: bám ai, để dành chiêu cho lúc nào, người đó gục thì chuyển sang ai. Tướng khác, hoặc chưa có đồng đội nào, thì trả về null. */
+export function rideLines(data, draft) {
+  const p = data.core ? ridePlan(coreOf(data), draft) : null;
+  if (!p?.host) return null;
+  const {host, next, shield, ult, danger, follow} = p, rush = p.rush.slice(0, 2).join(' hoặc ');
+  const first = p.when === 'dive' ? `Bám ${host}, giữ ${shield} và ${ult} tới khi ${rush} áp sát.` : p.when === 'lock' ? `Bám ${host}, giữ ${shield} để tạo lá chắn khi ${danger.who} dùng ${danger.key}.`
+    : p.why === 'attacks' ? `Bám ${host}, dùng ${shield} ngay khi ${host} bắt đầu đánh để tăng tốc độ đánh.` : `Bám ${host}, dùng ${shield} khi ${host} tiến lên để tăng tốc độ di chuyển và tạo lá chắn.`;
+  return {
+    host, next, why: next ? RIDE[p.why](p) : null, guard: p.when === 'dive' ? `Giữ ${shield} chờ sẵn` : null,
+    lines: [first, p.when !== 'dive' && follow && `Dùng ${ult} ngay sau ${follow.key} của ${follow.who}, khi địch còn bị khống chế.`, next && `Khi ${host} bị hạ gục, chuyển sang ${next} ngay.`].filter(Boolean),
+  };
+}
+/** Đi đường khi bám được vào đồng đội: điều quan trọng nhất là lúc nào được rời ra. Tướng khác thì trả về null. */
+export function rideLane(data, draft, mate, foes, marks) {
+  const p = data.core && draft.lane === 'support' && foes.length ? ridePlan(coreOf(data), draft) : null;
+  if (!p) return null;
+  const them = join(foes), edge = marks[0] + marks[1], who = mate ?? 'đồng đội', lead = edge > 0 ? `${mate ? `Bạn và ${mate}` : 'Bạn'} mạnh hơn ${them} ở đầu trận` : edge < 0 ? `${them} mạnh hơn ở đầu trận` : `Cân sức với ${them}`;
+  return p.leave ? {text: `${lead}: chỉ rời ${who} khi ${p.leave.who} đã dùng ${p.leave.key}.`, free: false} : {text: `${lead}: rời ${who} đánh một đòn mỗi khi nội tại hồi xong, sau đó bám lại ngay.`, free: true};
 }
 
 const LANE = {
