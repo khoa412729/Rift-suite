@@ -13,7 +13,7 @@ import {sides} from '../../lab/role.js';
 /** Master Yi sống nhờ đòn đánh và lao vào bằng một chiêu không thể bị chọn làm mục tiêu nên có cách giao tranh riêng. */
 const CHASER = 'Master Yi';
 /** Những tướng đã đọc và sửa từng câu ở mọi bước, lần lượt theo thứ tự chữ cái. Tướng khác giữ câu viết sẵn ở phần đi đường và phần tự đánh giá. */
-export const DONE = ['Aatrox', 'Ahri', 'Master Yi', 'Yuumi'];
+export const DONE = ['Aatrox', 'Ahri', 'Akali', 'Master Yi', 'Yuumi'];
 const cores = new WeakMap(), plain = new WeakMap();
 const full = (core, {builds, meta}) => {
   const seen = plain.get(core) ?? [], old = seen.find(x => x.builds === builds && x.meta === meta), x = old ?? {...core, builds, meta};
@@ -153,7 +153,7 @@ export function untilOver(data, me, foes, line) {
 export function supportLine(data, me, mate, across) {
   const o = done(data, me) ? offers(coreOf(data), me) : null;
   if (!o?.known || o.lock || o.guard) return null;
-  const [lock] = across.flatMap(n => trouble(coreOf(data), me, n)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), lack = `Bạn không có khống chế và chiêu bảo vệ ${mate ?? 'xạ thủ'}`;
+  const [lock] = across.flatMap(n => trouble(coreOf(data), me, n)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), lack = `Bạn không có khống chế hay chiêu bảo vệ ${mate ?? 'xạ thủ'}`;
   return lock ? `${lack}: chỉ giao tranh khi ${lock.who} đã dùng ${lock.key}.` : brief(`${lack}: chỉ giao tranh với ${join(across)} khi lính của đội đông hơn.`, `${lack}: chỉ giao tranh với ${across[0]} khi lính đông hơn.`);
 }
 

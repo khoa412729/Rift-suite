@@ -3,6 +3,7 @@
 import {damageOf, damageShare, lanesOf, facing, join, softTarget, carryOf, starOf} from './base.js';
 import {mainLocks} from './lab.js';
 import {gearLines, sturdyItems, rideLines, easyTower} from './tell.js';
+import {fightLines} from './fight.js';
 
 const MAX_CHANGES = 3, MAX_TANK = 5, FIRST = ['Hollow Radiance'];
 const LANE_VN = {baron: 'Baron', jungle: 'rừng', mid: 'giữa', dragon: 'Rồng', support: 'hỗ trợ'};
@@ -139,7 +140,7 @@ function stateItems(data, draft, type, foe, side) {
 /** Người cần trang bị bảo vệ: người được bám nếu tướng này bám vào đồng đội, nếu không thì chủ lực của đội. */
 const wardOf = (data, draft) => rideLines(data, draft)?.host ?? starOf(draft) ?? carryOf(data, draft.allies);
 function stateWhy(data, draft, type, side) {
-  const {me} = draft, is = t => data.champions[me].tags.includes(t), prey = softTarget(data, draft.enemies) ?? 'chủ lực địch', carry = wardOf(data, draft) ?? 'chủ lực', cc = join(mainLocks(data, me));
+  const {me} = draft, is = t => data.champions[me].tags.includes(t), prey = fightLines(data, draft)?.target ?? softTarget(data, draft.enemies) ?? 'chủ lực địch', carry = wardOf(data, draft) ?? 'chủ lực', cc = join(mainLocks(data, me));
   const tanky = [...TANK, 'ench'].includes(type), sturdy = is('front') || is('engage');
   if (side === 'ahead') return tanky ? type === 'ench' ? `Tăng thêm sức mạnh cho ${carry} để ép mục tiêu lớn.` : type === 'tank' ? `Đã đủ chống chịu: thêm sát thương để ép ${prey} và giao tranh liên tục.` : `Tăng sát thương cho cả đội để ép ${prey} liên tục.` : `Thêm sát thương để hạ gục ${prey} trước khi địch có đủ trang bị phòng thủ.`;
   if (tanky) return `Ưu tiên trang bị bảo vệ ${carry}, không cố gây sát thương.`;

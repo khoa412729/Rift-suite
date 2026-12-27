@@ -98,6 +98,11 @@ test('loại sát thương: chỉ nêu là kém hiệu quả trước người c
   assert.ok(hard.w < 0 && !hard.faint && hard.foes[0].name === 'Rammus');
 });
 
+test('giáp cao: chỉ tướng đỡ đòn mới được khen là chịu được, sát thủ có giáp gốc cao thì không', () => {
+  const high = me => against(core, me, facing(['Talon', 'Zed', "Kha'Zix"])).find(x => x.id === 'suits' && !x.mine).high;
+  assert.deepEqual([high('Malphite'), high('Akali'), high('Ahri')], ['firm', 'some', null]);
+});
+
 test('hạ tướng bền: nói rõ là nhờ sát thương chuẩn hay sát thương theo máu', () => {
   const how = me => against(core, me, facing(['Dr. Mundo'])).find(x => x.id === 'tank' && x.mine)?.how;
   assert.deepEqual([how('Ahri'), how('Vayne'), how('Brand')], ['true', 'share', 'share']);

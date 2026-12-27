@@ -69,7 +69,7 @@ test('800 trận của Yi: câu ngắn, đúng người, và cả kế hoạch c
 
 test('đi hỗ trợ: chỉ một điều kiện để giao tranh, không có câu nào nói khác đi', () => {
   const d = draft({lane: 'support', me: YI, allies: five(['Nautilus', 'Rammus', 'Lux', 'Xayah', null]), enemies: five(['Darius', 'Twitch', 'Ahri', 'Smolder', 'Soraka'])}), said = makePlan(data, d).phases[0].lines;
-  assert.match(said[0], /^Bạn không có khống chế và chiêu bảo vệ Xayah: chỉ giao tranh khi Soraka đã dùng E/);
+  assert.match(said[0], /^Bạn không có khống chế hay chiêu bảo vệ Xayah: chỉ giao tranh khi Soraka đã dùng E/);
   assert.equal(said.filter(l => /giao tranh khi|trao đổi khi|khó giữ chân/.test(l)).length, 1, said.join(' '));
 });
 

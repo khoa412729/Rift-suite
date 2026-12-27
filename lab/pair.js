@@ -1,5 +1,5 @@
 // Hai tướng cùng đội phối hợp nhờ chiêu nào. Mỗi luật là một chỗ hai bộ chiêu ăn khớp, đọc từ dữ kiện trong Core và mức trong lab/role.js; không viết câu nào ở đây.
-import {once, known, kitOf, most} from './unit.js';
+import {once, known, kitOf, mid, most} from './unit.js';
 import {LOCK, measure} from './measure.js';
 import {role} from './role.js';
 
@@ -27,8 +27,8 @@ function oneWay(core, a, b) {
   if (maybe && chain) add('chain', 2.5 * Math.min(1, 0.5 + maybe.w / 2) * (first ? 1 : 0.6) * (has(chain.f, 'trap') ? 1 : 0.65), maybe.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root');
   // Chiêu mạnh lên khi mục tiêu đang bị làm chậm hoặc đang bị trói: chậm thành trói, trói thành choáng.
   const rise = kb.find(({f}) => has(f, 'root') && has(f, 'stun') && has(f, 'cond')), bind = x.locks.find(l => l.kind === 'root' && !l.cond);
-  // Làm chậm thì gần như tướng nào cũng có: chỉ tính chiêu chắc chắn trúng hoặc làm chậm thật nặng.
-  const drag = ka.filter(k => most(k.f, 'slow') >= (k.key === 'P' || has(k.f, 'aimed') ? 20 : 45)).sort((m, n) => (m.key === 'R') - (n.key === 'R') || most(n.f, 'slow') - most(m.f, 'slow'))[0];
+  // Làm chậm thì gần như tướng nào cũng có: chỉ tính chiêu chắc chắn trúng hoặc làm chậm thật nặng, và đủ một giây để chiêu nối tiếp tới nơi.
+  const drag = ka.filter(k => (k.f.effects.slow ?? []).some(e => !e.for || mid(e.for) >= 1) && most(k.f, 'slow') >= (k.key === 'P' || has(k.f, 'aimed') ? 20 : 45)).sort((m, n) => (m.key === 'R') - (n.key === 'R') || most(n.f, 'slow') - most(m.f, 'slow'))[0];
   if (rise && bind) add('deepen', 2, bind.key, rise.key, 'stun');
   else if (rise && drag) add('deepen', drag.key === 'R' ? 0.8 : 1.3, drag.key, rise.key, 'root');
   // Đồng đội sống nhờ đòn đánh.

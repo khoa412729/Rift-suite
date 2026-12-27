@@ -44,7 +44,7 @@ const SPARED = {
 export function faceText({id, mine, w, foes, how, by, high, none}) {
   const me = upper(slots(mine && foes[0]?.by.length ? foes[0].by : by));
   // Loại sát thương: bên nào cũng có thể hợp hoặc không hợp.
-  if (id === 'suits') return mine ? w > 0 ? CAN.suits(me, foes, how) : `Sát thương ${KIND[how]} kém hiệu quả lên ${named(foes)}.` : w < 0 ? SUFFERS.suits(null, null, foes, how) : high ? `${how === 'p' ? 'Giáp' : 'Kháng phép'} cao, chịu được ${named(foes)}.` : `Ít sợ sát thương ${KIND[how]} của ${named(foes)}.`;
+  if (id === 'suits') return mine ? w > 0 ? CAN.suits(me, foes, how) : `Sát thương ${KIND[how]} kém hiệu quả lên ${named(foes)}.` : w < 0 ? SUFFERS.suits(null, null, foes, how) : high ? `${how === 'p' ? 'Giáp' : 'Kháng phép'} ${high === 'firm' ? 'cao, chịu được' : 'khá cao trước'} ${named(foes)}.` : `Ít sợ sát thương ${KIND[how]} của ${named(foes)}.`;
   if (!foes.length) return (mine ? WASTED : SPARED)[id](slots(by), none, how);
   if (mine) return CAN[id](me, foes, how);
   const who = foes.length === 1 && foes[0].by.length ? `${slots(foes[0].by)} của ${foes[0].name}` : named(foes);

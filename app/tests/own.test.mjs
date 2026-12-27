@@ -52,6 +52,12 @@ for (const me of DONE) {
       for (const l of shown(m)) if (/[Cc]ắm mắt/.test(l)) assert.ok(Object.values(m.draft.allies).some(n => l.includes(n)), l);
     }
   });
+  test(`${me}: đã chọn xong thì mọi câu gọi người chơi là "bạn", không gọi bằng tên tướng`, () => {
+    const name = new RegExp(`(?<!\\p{L})${me}(?!\\p{L})`, 'u');
+    // Câu đầu của lời nhắc cuối là dòng tiêu đề: tên tướng, vị trí, việc cần làm.
+    for (const m of all) for (const l of shown(m).filter(l => !l.startsWith(`${me}, `))) { assert.doesNotMatch(l, name, l); assert.doesNotMatch(l, /(^|[.!?] )bạn(?!\p{L})/u, `đầu câu phải viết hoa: ${l}`); }
+  });
+
   test(`${me}: không câu nào lặp "để … để"; trang bị thêm giáp chỉ nêu tướng gây sát thương vật lý, thêm kháng phép chỉ nêu tướng gây sát thương phép`, () => {
     for (const m of all) {
       for (const l of shown(m)) assert.doesNotMatch(l, /(?<!\p{L})để (\S+ ){1,3}để /u, l);
@@ -132,7 +138,8 @@ for (const me of DONE) {
   test(`${me}: đã nói một tướng địch không có chiêu thoát thì không câu nào khác nói tướng đó còn chiêu để thoát`, () => {
     for (const m of all) {
       const said = [...m.phases.flatMap(p => p.lines.map(l => l.text)), m.plan.task.why ?? '', ...[...m.endings.win, ...m.endings.lose].map(l => l.text)];
-      for (const {name} of m.them) if (said.some(l => l.includes(`${name} không có chiêu`) || l.includes('tướng này không có chiêu') && l.includes(name))) {
+      // Câu "Trước cấp 5" chỉ nói về lúc địch chưa có chiêu cuối, nên không trái với câu dặn chờ chiêu cuối.
+      for (const {name} of m.them) if (said.some(l => !/[Tt]rước cấp 5, /.test(l) && l.includes(`${name} không có chiêu`) || l.includes('tướng này không có chiêu') && l.includes(name))) {
         const other = said.find(l => new RegExp(`${name} dùng chiêu \\S+ lướt qua lính`).test(l) || new RegExp(`${name} còn chiêu \\S+ để thoát`).test(l) || new RegExp(`${name} khi ${name} đã dùng chiêu \\S+\\.$|: ${name} (?:lướt|chạy) được ra khỏi`).test(l));
         assert.ok(!other, `${name}: ${other}`);
       }
