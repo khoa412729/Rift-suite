@@ -498,7 +498,8 @@ test('dán bản cập nhật có số liệu: cho biết lời khuyên nào đ�
   await a.page.click('#paste-apply');
   const kept = () => a.page.evaluate(() => Object.values(localStorage).find(v => v.includes('"9.2"')) ?? null);
   assert.ok(await kept(), 'ghi ngay trong lượt chạm');
-  await a.page.reload();
+  // Bộ nhớ có lúc trống ngay sau khi tải lại: app phải ghi trả số liệu đã dán, không thì đóng thẻ là mất.
+  await a.page.evaluate(() => localStorage.clear()); await a.page.reload();
   const saved = JSON.parse(await kept());
   assert.deepEqual(saved.patches[0].champions[0].facts.map(f => f.key), ['Q', 'hp']);
   await a.done();

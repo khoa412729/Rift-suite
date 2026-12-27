@@ -5,7 +5,15 @@ export const KEY = {match: 'rift-suite-tran', pool: 'rift-suite-tuong-tu', updat
 const TAB = 'rift-suite ', top = () => { try { return window.self === window.top; } catch { return false; } };
 const copy = () => { try { return top() && window.name.startsWith(TAB) ? JSON.parse(window.name.slice(TAB.length)) : {}; } catch { return {}; } };
 const mirror = (key, v) => { try { if (!top()) return; const {[key]: _, ...rest} = copy(); window.name = TAB + JSON.stringify(v === null ? rest : {...rest, [key]: v}); } catch { /* không có bản sao thì vẫn còn bộ nhớ chính */ } };
-export const read = key => { let v = null; try { v = localStorage.getItem(key); } catch { /* trình duyệt chặn lưu */ } return v ?? copy()[key] ?? null; };
+/** Bộ nhớ trống mà bản sao còn thì ghi trả ngay, không thì đóng thẻ là mất. */
+export const read = key => {
+  let v = null;
+  try { v = localStorage.getItem(key); } catch { /* trình duyệt chặn lưu */ }
+  if (v !== null) return v;
+  v = copy()[key] ?? null;
+  if (v !== null) try { localStorage.setItem(key, v); } catch { /* vẫn còn bản sao trong thẻ */ }
+  return v;
+};
 export const readJson = key => { try { return JSON.parse(read(key)); } catch { return null; } };
 export const write = (key, v) => { const raw = JSON.stringify(v); mirror(key, raw); try { localStorage.setItem(key, raw); return true; } catch { return false; } };
 export const drop = key => { mirror(key, null); try { localStorage.removeItem(key); } catch { /* không có gì để xóa */ } };
