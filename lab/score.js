@@ -11,7 +11,7 @@ const T = 8, FOCUS = 0.28, CUT = 0.45, BURN = 0.2, REFS = 15, SOULS = 5;
 /** Khống chế không rút ngắn hay giải được bằng kháng hiệu ứng. */
 const FIRM = ['knockup', 'suppress', 'push', 'pull'];
 
-const chance = f => f.has.has('aimed') || (f.range ?? 0) <= 300 ? 0.95 : f.has.has('shot') ? 0.6 : 0.75;
+const chance = f => f.has.has('aimed') || (f.range ?? 0) <= 300 ? 0.95 : f.has.has('shot') ? f.has.has('first') ? 0.6 : 0.7 : 0.75;
 /** Chiêu này được dùng mấy lần, và có tác dụng bao nhiêu phần thời gian trong một lượt giao tranh. Đánh mục tiêu lớn (`time` dài hơn) thì chiêu nào hồi xong cũng dùng lại ngay. */
 export function rhythm({key, f}, haste, time = T) {
   if (key === 'P') return {casts: 1, share: 1};

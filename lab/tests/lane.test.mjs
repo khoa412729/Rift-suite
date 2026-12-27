@@ -12,7 +12,16 @@ test('chiêu chính là chiêu thường gây nhiều sát thương nhất, kèm
 
 test('chiêu thoát thân: phải trúng ai mới lướt được thì không tính', () => {
   assert.equal(slipOf(core, 'Fiora').key, 'Q');
-  for (const n of ['Garen', 'Malphite', 'Jayce']) assert.equal(slipOf(core, n), null, n);
+  for (const n of ['Garen', 'Malphite', 'Jayce', 'Amumu', 'Leona', 'Nautilus']) assert.equal(slipOf(core, n), null, n);
+  assert.equal(slipOf(core, 'Lee Sin').key, 'W');
+  assert.equal(slipOf(core, 'Rammus').fast, true, 'lăn là chạy nhanh lên, không phải cú lướt');
+});
+
+test('chặn đạn: chỉ chiêu chính là đạn bay mới bị tường gió chặn, dù chọn thẳng mục tiêu hay phải nhắm hướng', () => {
+  assert.equal(vs('Morgana', 'Yasuo', 'mid').block, 'W');
+  assert.equal(vs('Annie', 'Yasuo', 'mid').block, 'W', 'chiêu 1 của Annie là quả cầu lửa bay tới mục tiêu');
+  assert.equal(vs('Vi', 'Yasuo', 'jungle').block, null);
+  assert.equal(vs('Galio', 'Yasuo', 'mid').block, null);
 });
 
 test('đối thủ làm chiêu chính trượt hay mất tác dụng bằng chiêu nào', () => {

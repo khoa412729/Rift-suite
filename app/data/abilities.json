@@ -86,7 +86,7 @@
   "Poppy": {"W": "ground", "E": "stun aimed dash cond long", "R": "push knockup group"},
   "Pyke": {"W": "invis sneak", "Q": "pull shot", "E": "stun group dash long", "R": "blink finish"},
   "Rakan": {"Q": "shot", "W": "knockup group dash", "E": "dash", "R": "charm group"},
-  "Rammus": {"Q": "push dash", "W": "thorns", "E": "taunt aimed lock", "R": "dash"},
+  "Rammus": {"Q": "push", "W": "thorns", "E": "taunt aimed lock", "R": "dash"},
   "Rek'Sai": {"R": "dash untouchable"},
   "Rell": {"Q": "stun", "W": "knockup group dash", "R": "pull group long"},
   "Renekton": {"W": "stun hit", "E": "dash"},

@@ -21,7 +21,7 @@ const keyOf = (core, me, lane) => once(core, `key ${me} ${lane}`, () => {
   const main = mainOf(core, me, lane), kind = f => HARD.filter(k => has(f, k)).sort((a, c) => LOCK[c] * lasts(f, c) - LOCK[a] * lasts(f, a))[0];
   if (!main || main.lock) return main;
   const [top] = basic(kitOf(core, me)).filter(({f}) => kind(f) && !has(f, 'aimed', 'proc', 'cond', 'needsAir', 'channel')).sort((a, b) => lasts(b.f, kind(b.f)) - lasts(a.f, kind(a.f)));
-  return top ? {key: top.key, loose: true, lock: kind(top.f), then: main.key, shot: has(top.f, 'shot'), stops: has(top.f, 'shot') && !has(top.f, 'group', 'dash')} : main;
+  return top ? {key: top.key, loose: true, lock: kind(top.f), then: main.key, stops: has(top.f, 'first')} : main;
 });
 /** Chiêu thường đưa một tướng ra khỏi chỗ đang đứng mà không cần trúng ai: lướt, biến mất, tàng hình, hoặc chạy nhanh hẳn lên. */
 export const slipOf = (core, who) => {
@@ -49,7 +49,7 @@ function sharpOf(core, me, foe) {
   // Bị kéo tới nơi thì chịu luôn mọi chiêu còn lại; chiêu đi kèm đòn đánh của người có chiêu kéo chỉ là phần nối tiếp.
   const kit = kitOf(core, foe), of = key => kit.find(k => k.key === key).f, pulls = rows.some(x => x.kind === 'pull'), swings = key => has(of(key), 'hit') || of(key).damage.some(d => d.when[0] === 'n');
   // Chiêu hồi dưới bốn giây thì không có lúc nào để chờ.
-  return rows.filter(x => coolOf(of(x.key)) >= 4).map(x => ({...x, w: x.w * (x.kind === 'pull' ? PULLED : pulls && swings(x.key) ? AFTER : 1), dodge: !has(of(x.key), 'aimed'), swing: swings(x.key), stops: has(of(x.key), 'shot') && !has(of(x.key), 'group', 'dash')})).sort((a, b) => b.w - a.w);
+  return rows.filter(x => coolOf(of(x.key)) >= 4).map(x => ({...x, w: x.w * (x.kind === 'pull' ? PULLED : pulls && swings(x.key) ? AFTER : 1), dodge: !has(of(x.key), 'aimed'), swing: swings(x.key), stops: has(of(x.key), 'first')})).sort((a, b) => b.w - a.w);
 }
 
 /** Kèo giữa `me` và `foe`: `block` là chiêu chặn được khống chế của mình (`wall`: chỉ chặn đạn bay tới), `slip` là chiêu giúp địch ra khỏi chiêu chính của mình, `hop` là chiêu lướt qua lính, `gone` là chiêu biến mất trong chốc lát, `net` là chiêu chặn mình lướt, `first` là nội tại chặn khống chế đầu tiên. Không có trong Core thì trả về null. */
@@ -58,7 +58,7 @@ export function lanePlan(core, me, foe, lane) {
   const main = keyOf(core, me, lane), theirs = kitOf(core, foe), slip = slipOf(core, foe), step = slipOf(core, me), [passive] = theirs, ranged = n => unit(core, n, []).range >= FAR, far = ranged(foe) && !ranged(me);
   // Chiêu chặn được đúng một chiêu hay một khống chế: phải đợi địch dùng rồi mới ra chiêu chính.
   const guard = main ? basic(theirs).find(({f}) => has(f, 'guard', 'immune') && !(has(f, 'ally') && !has(f, 'shield', 'mshield')) && most(f, 'dr') < 80 && (main.lock || most(f, 'guard') > 0))?.key ?? null : null;
-  const wall = !guard && main?.shot ? basic(theirs).find(({f}) => has(f, 'wall', 'reflect'))?.key ?? null : null, block = guard ?? wall;
+  const wall = !guard && main && has(kitOf(core, me).find(k => k.key === main.key).f, 'bolt') ? basic(theirs).find(({f}) => has(f, 'wall', 'reflect'))?.key ?? null : null, block = guard ?? wall;
   // Lướt bằng cách chọn mục tiêu và hồi nhanh: còn lính đứng gần là còn chỗ để lướt đi.
   const hop = !slip && basic(theirs).find(({f}) => has(f, 'dash') && has(f, 'aimed') && (has(f, 'reset') || coolOf(f) <= 7))?.key || null;
   return {

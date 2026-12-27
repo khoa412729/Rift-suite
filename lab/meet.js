@@ -8,8 +8,8 @@ const has = (k, w) => k.f.has.has(w), of = (m, ...words) => m.kit.filter(k => wo
 const HARD = l => l.kind !== 'root', NOCLEAR = ['knockup', 'push', 'pull', 'suppress'], DENY = {dodge: 1.6, blind: 1.3, thorns: 1.8}, DEEP = 0.12;
 /** Tướng cận chiến có chiêu lao tới. Chỉ tính quãng vượt quá tầm đánh: lao ngắn hơn thế thì vẫn phải đi bộ tới. */
 const comes = m => m.near ? Math.min(1, Math.max(0, m.gap - m.range) / 325) : 0;
-/** Khống chế dùng được ngay khi địch lao tới, không cần lao theo. */
-const stopping = m => m.locks.filter(l => HARD(l) && l.key !== 'P' && !l.dash);
+/** Khống chế dùng được ngay khi địch lao tới: không cần lao theo, hoặc húc thẳng vào người vừa tới để đẩy ra. */
+const stopping = m => m.locks.filter(l => HARD(l) && l.key !== 'P' && (!l.dash || l.shove));
 const taken = {p: m => 100 / (100 + m.armor), m: m => 100 / (100 + m.mr), t: () => 1}, TYPES = Object.keys(taken);
 const mix = now => { const core = yard(now); return once(core, 'usual mix', () => { const l = Object.keys(core.champions).map(n => measure(core, n)); return {deal: TYPES.map(k => sum(l, m => m.deal[k] / m.deal.all) / l.length), taken: TYPES.map(k => sum(l, m => taken[k](m)) / l.length)}; }); };
 
@@ -32,8 +32,8 @@ const FACETS = {
   stop(a, b) { const k = of(b, 'channel').filter(k => k.key !== 'P'), l = a.locks.filter(l => HARD(l) && !l.cond); return k.length && l.length ? [Math.min(1, sum(l, x => x.w)) * Math.min(1, 0.25 + b.deal.channel / b.deal.all), [l[0].key], keys(k)] : null; },
   // Chặn đạn, hoặc không chịu sát thương từ ngoài một vòng tròn.
   wall(a, b) {
-    const k = of(a, 'wall', 'reflect'), [ring] = of(a, 'guardfar', 'untargetfar'), shots = keys(of(b, 'shot')).filter(x => x !== 'P').slice(0, 2);
-    return k.length ? [b.deal.shot / b.deal.all + (b.near ? 0 : b.deal.hits / b.deal.all * 0.5), keys(k).slice(0, 1), shots] : ring && !b.near ? [0.6, [ring.key], [], 'far'] : null;
+    const k = of(a, 'wall', 'reflect'), [ring] = of(a, 'guardfar', 'untargetfar'), shots = keys(of(b, 'bolt')).filter(x => x !== 'P').slice(0, 2);
+    return k.length ? [b.deal.bolt / b.deal.all + (b.near ? 0 : b.deal.hits / b.deal.all * 0.5), keys(k).slice(0, 1), shots] : ring && !b.near ? [0.6, [ring.key], [], 'far'] : null;
   },
   // Lấy chiêu cuối của b: đáng giá khi chiêu đó trúng cả nhóm hoặc khống chế.
   steal(a, b) { const {f} = a.kit[4], r = b.kit[4]; return f.effects.steal?.some(e => !e.terms.length) ? [(has(r, 'group') ? 1 : 0.3) * (0.4 + (b.locks.find(l => l.key === 'R')?.w ?? 0)), ['R'], ['R']] : null; },
@@ -57,7 +57,7 @@ export const FACET_IDS = Object.keys(FACETS);
 export const facets = (core, a, b) => compare(core, measure(core, a), measure(core, b));
 const compare = (core, x, y) => FACET_IDS.map(id => FACETS[id](x, y, core));
 /** Đơn vị: logit. Chép từ kết quả của lab/fit.mjs; đổi cách tính một điều ở trên thì phải khớp lại. */
-const WEIGHTS = {shrug: 1.09, evade: 0.31, ground: 1.85, deny: 1.99, stop: 1.34, wall: 1.91, steal: 1.06, silence: 1.18, outrange: 0.38, tank: 1.35, mshield: 1.46, suits: 4.72, repel: 0.63, grab: 0.12, dive: 0.16};
+const WEIGHTS = {shrug: 1.09, evade: 0.34, ground: 1.81, deny: 1.97, stop: 1.38, wall: 2.04, steal: 1.03, silence: 1.21, outrange: 0.4, tank: 1.38, mshield: 1.46, suits: 4.8, repel: 0.61, grab: 0.1, dive: 0.1};
 const SCALES = FACET_IDS.map(id => WEIGHTS[id]);
 const weigh = rows => { const out = []; rows.forEach((x, i) => { const w = x ? x[0] * SCALES[i] : 0; if (w) out.push({id: FACET_IDS[i], w, by: x[1], vs: x[2], how: x[3] ?? null}); }); return out; };
 const gains = (now, a, b) => { const core = from(now, a, b); return once(core, `gains ${a} ${b}`, () => weigh(facets(core, a, b))); };

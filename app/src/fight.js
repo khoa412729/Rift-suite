@@ -99,7 +99,7 @@ function guardLines(p, heard, me) {
   if (x) {
     add(k.guard, `dùng ${k.guard} lên ${ward} khi ${x.who} dùng ${x.key}: chiêu này chặn khống chế`);
     x = next(); if (x) add(k.cleanse, `giữ ${k.cleanse} để giải khống chế cho ${ward} khi ${x.who} dùng ${x.key}`);
-    x = locks.find(l => l.stops && l === next()); if (x) add(k.wall, `giữ ${k.wall} để chặn ${x.key} của ${x.who}`);
+    x = locks.find(l => l.bolt && l === next()); if (x) add(k.wall, `giữ ${k.wall} để chặn ${x.key} của ${x.who}`);
   }
   x = next();
   // Có hai người áp sát thì chia chiêu: khống chế cho người nguy hiểm nhất, chiêu cứu mạng cho người còn lại.

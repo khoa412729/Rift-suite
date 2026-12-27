@@ -17,7 +17,6 @@ export function read(text) {
     const when = [];
     let t = token, m;
     while (m = t.match(WHEN)) { when.push(m[0].slice(0, -1)); t = t.slice(m[0].length); }
-    if (t === 'cd?') continue;
     if (m = t.match(/^cd([\d.~]+)\??$/)) f.cd = span(m[1]);
     else if (m = t.match(/^ch(\d)$/)) f.charges = Number(m[1]);
     else if (m = t.match(/^over([\d.]+)$/)) f.over = Number(m[1]);
