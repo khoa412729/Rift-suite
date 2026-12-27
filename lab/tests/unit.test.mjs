@@ -11,3 +11,13 @@ test('nội tại đổi chỉ số này thành chỉ số khác thì tính mộ
   assert.ok(heart.ap > 30, 'máu cộng thêm cho sức mạnh phép thuật'); near(heart.ap, plain.bhp * 0.05);
   assert.equal(plain.ap, 0, 'tướng khác không đổi');
 });
+
+test('trang bị cộng sức mạnh phép thuật theo phần trăm thì nhân mọi nguồn: đổi từ máu, đổi từ năng lượng, chỉ số thích ứng', () => {
+  const CAP = "Rabadon's Deathcap", ap = (name, ...parts) => unit(core, name, parts).ap, heart = unit(core, 'Vladimir', ["Warmog's Armor", CAP]);
+  near(heart.ap, (130 + heart.sum('hp') * 0.05) * 1.3);
+  near(heart.bhp, heart.sum('hp') + 130 * 1.3 * 1.5);
+  near(ap('Ahri', "Archangel's Staff", CAP), (ap('Ahri', "Archangel's Staff") + 130) * 1.3);
+  const mage = ["Archangel's Staff", 'Eyeball Collector'];
+  assert.ok(ap('Ahri', ...mage) > ap('Ahri', mage[0]), 'có trang bị phép thì chỉ số thích ứng thành sức mạnh phép thuật');
+  near(ap('Ahri', ...mage, CAP), (ap('Ahri', ...mage) + 130) * 1.3);
+});
