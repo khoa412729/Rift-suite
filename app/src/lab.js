@@ -3,6 +3,9 @@
 // Hàm thuần, chỉ nói điều suy ra được từ bộ chiêu của cả hai bên. Tướng chưa có chi tiết chiêu thì không kết luận.
 import {has, join, cap, facing, isSquishyCarry, damageShare} from './base.js';
 import {combos} from './why.js';
+import {coreOf} from './tell.js';
+import {known} from '../../lab/unit.js';
+import {swings} from '../../lab/role.js';
 
 /** Khống chế làm mất hoàn toàn quyền điều khiển, ngắt được chiêu đang vận. Trói và giam thì không ngắt được. */
 const STOPS = ['suppress', 'stasis', 'banish', 'knockup', 'stun', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'pull', 'push'];
@@ -50,24 +53,32 @@ const shotsOf = (data, name) => {
   const rows = kit(data, name).filter(([, f]) => f.has('shot')), main = rows.filter(([s, f]) => s === 'R' || some(f, LOCKS));
   return top(main.length ? main.sort((a, b) => some(b[1], LOCKS) - some(a[1], LOCKS)) : has(data, name, 'projectile') ? rows : []);
 };
+/** Khống chế đến từ nội tại, tính khi tướng đó không có chiêu khống chế nào khác. Chỉ dùng cho phía miễn hoặc giải khống chế: khiên chặn chiêu thì phải nói rõ là chặn chiêu nào. */
+const orPassive = (data, b, l, kinds = LOCKS) => l.length ? l : slots(data, b, kinds).filter(s => s === 'P');
+/** Sống nhờ đòn đánh: có nhãn, hoặc Core cho thấy phần lớn sát thương đáng kể đến từ đòn đánh. */
+const hitter = (data, n) => has(data, n, 'attacks') || Boolean(data.core) && known(coreOf(data), n) && swings(coreOf(data), n);
 const flying = (data, n) => (has(data, n, 'dashes') || kit(data, n).some(([s, f]) => s !== 'P' && s !== 'R' && f.has('blink'))) && !has(data, n, 'front') && (has(data, n, 'dps') || has(data, n, 'burst'));
 
+/** Những khống chế gỡ được. Hất tung thì chỉ tự gỡ được cho mình. */
+const FREED = ['stun', 'root', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'suppress'];
 /** Mỗi luật: `by` là chiêu của mình, `vs` là chiêu của họ mà nó xử lý được; `w` là trọng số khi tính gợi ý. */
 const RULES = [
   {id: 'stop', w: 0.5, by: (d, a) => top([...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))], 1), vs: (d, b) => slots(d, b, ['channel'])},
   {id: 'guard', w: 0.6, by: (d, a) => slots(d, a, ['guard']), vs: (d, b) => top(locksOf(d, b))},
   {id: 'ground', w: 0.7, by: (d, a) => slots(d, a, ['ground'], ['cond']), vs: (d, b) => slots(d, b, ['dash'], ['unstoppable', 'untouchable']).filter(s => s !== 'P').slice(0, 2)},
-  {id: 'deny', w: 0.8, by: (d, a) => slots(d, a, DENY), vs: () => [], ok: (d, a, b) => has(d, b, 'attacks')},
+  {id: 'deny', w: 0.8, by: (d, a) => slots(d, a, DENY), vs: () => [], ok: (d, a, b) => hitter(d, b)},
   {id: 'wall', w: 0.4, by: (d, a) => slots(d, a, ['wall']), vs: shotsOf},
-  {id: 'immune', w: 0.6, by: (d, a) => slots(d, a, ['immune']), vs: (d, b) => top(locksOf(d, b, {not: []}))},
-  {id: 'cleanse', w: 0.6, by: (d, a) => slots(d, a, ['cleanse']), vs: (d, b, a) => top(locksOf(d, b, {not: ['push', 'pull', ...slots(d, a, ['ally']).length ? ['knockup'] : []], kinds: ['stun', 'root', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'suppress']}))},
+  {id: 'immune', w: 0.6, by: (d, a) => slots(d, a, ['immune']), vs: (d, b) => orPassive(d, b, top(locksOf(d, b, {not: []})))},
+  {id: 'cleanse', w: 0.6, by: (d, a) => slots(d, a, ['cleanse']), vs: (d, b, a) => orPassive(d, b, top(locksOf(d, b, {not: ['push', 'pull', ...slots(d, a, ['ally']).length ? ['knockup'] : []], kinds: FREED})), FREED)},
   {id: 'evade', w: 0.35, by: (d, a) => kit(d, a).filter(([s, f]) => f.has('untouchable') && !(s === 'R' && f.has('dash'))).map(([s]) => s).slice(0, 1), vs: (d, b) => top(locksOf(d, b), 1)},
   {id: 'hold', w: 0.5, by: (d, a) => slots(d, a, ['lock']), vs: () => [], ok: (d, a, b) => flying(d, b)},
+  {id: 'outlast', w: 0.5, by: (d, a) => slots(d, a, ['undying']), vs: (d, b) => slots(d, b, ['finish'])},
+  {id: 'far', w: 0.4, by: (d, a) => slots(d, a, ['far']), vs: () => [], ok: (d, a, b) => has(d, b, 'ranged') && (has(d, b, 'dps') || has(d, b, 'burst') || has(d, b, 'poke'))},
   {id: 'save', w: 0.5, by: (d, a) => slots(d, a, ['save']), vs: () => [], ok: (d, a, b) => has(d, b, 'burst') && has(d, b, 'dive')},
   {id: 'see', w: 0.3, by: (d, a) => slots(d, a, ['sight']), vs: (d, b) => slots(d, b, ['invis'])},
   {id: 'steal', w: 0.8, by: (d, a) => slots(d, a, ['steal']), vs: () => ['R'], ok: (d, a, b) => has(d, b, 'bigUlt')},
 ];
-const LINKED = new Set(['stop', 'guard', 'ground', 'wall', 'immune', 'cleanse', 'evade', 'see']);
+const LINKED = new Set(['stop', 'outlast', 'guard', 'ground', 'wall', 'immune', 'cleanse', 'evade', 'see']);
 
 /** Bộ chiêu của `a` xử lý được gì của `b`. Kết luận mạnh nhất đứng trước. */
 export function answers(data, a, b) {
@@ -78,30 +89,12 @@ export function answers(data, a, b) {
     const by = r.by(data, a), vs = by.length ? r.vs(data, b, a) : [];
     if (!by.length || LINKED.has(r.id) && !vs.length) continue;
     const how = r.id === 'deny' ? DENY.find(x => slots(data, a, [x]).length) : null;
-    out.push({id: r.id, by: r.id === 'deny' ? slots(data, a, [how]) : by, vs, how, w: how === 'weaken' && !has(data, a, 'stopsAttacks') ? 0.5 : r.w, helps: slots(data, a, ['ally']).some(s => by.includes(s)) || ['stop', 'ground', 'wall', 'hold', 'see'].includes(r.id) || how === 'blind'});
+    out.push({id: r.id, by: r.id === 'deny' ? slots(data, a, [how]) : by, vs, how, w: how === 'weaken' && !has(data, a, 'stopsAttacks') ? 0.5 : r.w, self: !slots(data, a, ['ally']).some(s => by.includes(s)), helps: slots(data, a, ['ally']).some(s => by.includes(s)) || ['stop', 'ground', 'wall', 'hold', 'see'].includes(r.id) || how === 'blind'});
   }
   return out;
 }
 
 const DENIED = {dodge: 'vô hiệu hóa', blind: 'vô hiệu hóa', thorns: 'phản lại', weaken: 'làm yếu'};
-/** Lý do chọn tướng, nhìn từ phía tướng đang được cân nhắc. `foes`: [{name, vs}]. */
-export function reasonFor(x, foes) {
-  const by = upper(list(x.by)), names = join(foes.slice(0, 3).map(f => f.name)), exact = foes.length < 3 ? foes.map(f => `${list(f.vs)} của ${f.name}`).join(' và ') : null;
-  const what = general => exact && exact.split(' ').length < 9 ? exact : `${general} của ${names}`;
-  return {
-    stop: () => `${by} ngắt được ${what('chiêu')}.`, guard: () => `${by} chặn được ${what('khống chế')}.`, ground: () => `${by} chặn được ${what('chiêu lướt')}.`, wall: () => `${by} chặn được ${what('đạn')}.`,
-    immune: () => `${by} miễn khống chế của ${names}.`, cleanse: () => `${by} giải được khống chế của ${names}.`, evade: () => `${by} né được ${what('khống chế')}.`, deny: () => `${by} ${DENIED[x.how]} đòn đánh của ${names}.`,
-    hold: () => `${by} giữ chân được ${names}.`, save: () => `${by} giữ mạng đồng đội trước ${names}.`, see: () => `${by} phát hiện được ${names}.`, steal: () => `Đánh cắp được R của ${names}.`,
-  }[x.id]();
-}
-/** Điều đáng ngại khi chọn tướng này: chiêu của mình bị họ xử lý. `foes`: [{name, by, vs}]. */
-export function worryFor(x, foes) {
-  const names = join(foes.slice(0, 3).map(f => f.name)), who = foes.length === 1 ? `${list(foes[0].by)} của ${names}` : names, mine = upper(list([...new Set(foes.flatMap(f => f.vs))].slice(0, 2)));
-  return {
-    stop: () => `${mine} dễ bị ${names} ngắt.`, guard: () => `${mine} bị ${who} chặn.`, ground: () => `${mine} bị ${who} chặn.`, wall: () => `${mine} bị ${who} chặn.`, immune: () => `Khống chế kém hiệu quả trước ${names}.`,
-    cleanse: () => `Khống chế bị ${who} giải.`, evade: () => `${mine} dễ bị ${who} né.`, deny: () => `Đòn đánh bị ${who} ${foes.length === 1 ? DENIED[x.how] : 'hạn chế'}.`, hold: () => `Khó thoát khỏi ${who}.`,
-  }[x.id]?.() ?? null;
-}
 /** Việc cần làm trong trận. `who`: 'me' là chiêu của bạn, 'ally' là chiêu của đồng đội `a`, 'foe' là chiêu của địch `a` khắc bạn (`b`). */
 export function tipFor(x, a, b, who) {
   const by = list(x.by), vs = list(x.vs), passive = x.by[0] === 'P';
@@ -109,7 +102,8 @@ export function tipFor(x, a, b, who) {
     stop: () => `Giữ ${by} để ngắt ${vs} của ${b}.`, guard: () => `Giữ ${by} để chặn ${vs} của ${b}.`, wall: () => `Giữ ${by} để chặn ${vs} của ${b}.`, evade: () => `Giữ ${by} để né ${vs} của ${b}.`,
     ground: () => passive ? `Nội tại sẵn sàng thì chặn được ${vs} của ${b}.` : `Giữ ${by} để chặn ${vs} của ${b}.`, deny: () => `Dùng ${by} khi ${b} đánh thường để ${DENIED[x.how]} đòn đánh.`,
     immune: () => passive ? `Nội tại chặn được khống chế đầu tiên của ${b}.` : `Dùng ${by} để không bị ${vs} của ${b} khống chế.`, cleanse: () => `Giữ ${by} để giải ${vs} của ${b}.`,
-    hold: () => `Dùng ${by} để giữ chân ${b}, không cần đuổi theo.`, save: () => `Giữ ${by} cho người bị ${b} dồn sát thương.`, see: () => `Dùng ${by} để phát hiện ${b} khi tàng hình.`, steal: () => `Đánh cắp R của ${b} ngay khi có R.`,
+    hold: () => `Dùng ${by} để giữ chân ${b}, không cần đuổi theo.`, save: () => x.self ? `Giữ ${by} cho lúc ${b} dồn sát thương vào bạn.` : `Giữ ${by} cho người bị ${b} dồn sát thương.`, outlast: () => `Giữ ${by} cho lúc ${b} dùng ${vs} để kết liễu.`,
+    far: () => `Dùng ${by} để chặn sát thương ${b} gây ra từ ngoài vùng.`, see: () => `Dùng ${by} để phát hiện ${b} khi tàng hình.`, steal: () => `Đánh cắp R của ${b} ngay khi có R.`,
   }[x.id]();
   if (who === 'ally') return {
     stop: () => `${a} có ${by} ngắt được ${vs} của ${b}.`, guard: () => `${a} có ${by} chặn được ${vs} của ${b}.`, wall: () => `${a} có ${by} chặn được ${vs} của ${b}.`, ground: () => `${a} có ${by} chặn được ${vs} của ${b}.`,
@@ -120,11 +114,12 @@ export function tipFor(x, a, b, who) {
     stop: () => `${upper(vs)} của bạn dễ bị ${its} ngắt.`, guard: () => `${upper(vs)} của bạn bị ${its} chặn.`, wall: () => `${upper(vs)} của bạn bị ${its} chặn.`, ground: () => `${upper(vs)} của bạn bị ${its} chặn.`,
     deny: () => x.how === 'weaken' ? `Đòn đánh của bạn yếu đi khi trúng ${its}.` : x.how === 'blind' ? `Đòn đánh của bạn trượt khi trúng ${its}.` : `Ngừng đánh thường khi ${its} đang hoạt động.`,
     immune: () => passive ? `${upper(its)} chặn khống chế đầu tiên của bạn.` : `Khống chế không có tác dụng khi ${its} hoạt động.`, cleanse: () => `Giữ thêm một khống chế cho lúc ${a} đã dùng ${by}.`, evade: () => `Chờ ${a} dùng ${by} rồi mới dùng ${vs} của bạn.`,
-    hold: () => `Khó thoát khỏi ${its}: không đứng một mình.`, save: () => `Chờ ${its} hết hiệu lực rồi mới dồn sát thương.`, steal: () => `R của bạn có thể bị ${a} đánh cắp.`,
+    hold: () => `Khó thoát khỏi ${its}: không đứng một mình.`, save: () => `Chờ ${its} hết hiệu lực rồi mới dồn sát thương.`, outlast: () => `Không dùng ${vs} khi ${its} còn hiệu lực: không kết liễu được.`,
+    far: () => `Đợi ${its} kết thúc: đánh từ ngoài vùng vô hiệu.`, steal: () => `R của bạn có thể bị ${a} đánh cắp.`,
   }[x.id]?.() ?? null;
 }
 
-const ORDER = ['stop', 'guard', 'evade', 'wall', 'ground', 'cleanse', 'deny', 'immune', 'hold', 'save', 'steal', 'see'];
+const ORDER = ['stop', 'outlast', 'guard', 'evade', 'wall', 'far', 'ground', 'cleanse', 'deny', 'immune', 'hold', 'save', 'steal', 'see'];
 const rank = x => ORDER.indexOf(x.id);
 /** Một địch, gọn trong hai câu: đội ta xử lý chiêu nào của họ, và chiêu nào của mình bị họ khắc. `alone`: đang đấu đường một mình; `spent`: các chiêu của mình đã dành cho địch khác. Trả về thêm `own`: các chiêu của mình được nhắc tới; `plain`: câu né tránh chung, chỉ dùng khi không có lời khuyên viết riêng. `team`: việc của mình đã nói ở chỗ khác, chỉ nêu việc của đồng đội và chiêu nào của mình ngắt được chiêu của họ. */
 export function handle(data, me, allies, foe, {soft = isSquishyCarry(data, me), alone = false, spent = [], team = false} = {}) {

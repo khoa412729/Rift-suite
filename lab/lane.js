@@ -40,11 +40,11 @@ const plateOf = (core, who) => basic(kitOf(core, who)).find(({f}) => Math.max(mo
 /** Chiêu thường của `foe` đáng tránh nhất với `me`. `dodge`: không nhắm thẳng nên né được bằng cách di chuyển; `swing`: đi kèm đòn đánh kế tiếp, lùi ra khỏi tầm đánh là thoát; `stops`: dừng ở mục tiêu trúng đầu tiên nên lính chắn được. */
 const PULLED = 2.5, AFTER = 0.5;
 function sharpOf(core, me, foe) {
-  const hush = leansOnAttacks(core, me) ? 0.35 : 0.9, rows = trouble(core, me, foe).filter(x => x.group === 'lock' && x.key !== 'R' && x.key !== 'P').map(({key, kind, w}) => ({key, kind, w}));
+  const hush = leansOnAttacks(core, me) ? 0.35 : 0.9, free = basic(kitOf(core, me)).some(({f}) => has(f, 'noslow')) ? 0.4 : 1, rows = trouble(core, me, foe).filter(x => x.group === 'lock' && x.key !== 'R' && x.key !== 'P').map(({key, kind, w}) => ({key, kind, w}));
   for (const {key, f} of basic(kitOf(core, foe))) {
     if (has(f, 'silence') && !has(f, 'self')) rows.push({key, kind: 'silence', w: hush * lasts(f, 'silence') * lands(f)});
     // Không né được nhưng hết ngay sau một giây thì không đáng phải chờ.
-    if (most(f, 'slow') >= 30 && (!has(f, 'aimed') || f.effects.slow.some(e => e.for && mid(e.for) >= 2))) rows.push({key, kind: 'slow', w: most(f, 'slow') / 100 * lands(f) * 0.9});
+    if (most(f, 'slow') >= 30 && (!has(f, 'aimed') || f.effects.slow.some(e => e.for && mid(e.for) >= 2))) rows.push({key, kind: 'slow', w: most(f, 'slow') / 100 * lands(f) * 0.9 * free});
   }
   // Bị kéo tới nơi thì chịu luôn mọi chiêu còn lại; chiêu đi kèm đòn đánh của người có chiêu kéo chỉ là phần nối tiếp.
   const kit = kitOf(core, foe), of = key => kit.find(k => k.key === key).f, pulls = rows.some(x => x.kind === 'pull'), swings = key => has(of(key), 'hit') || of(key).damage.some(d => d.when[0] === 'n');

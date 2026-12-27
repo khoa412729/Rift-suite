@@ -24,7 +24,7 @@ function Overview({m}) {
 export function Items({b, marks = []}) {
   const {data} = useApp(), vn = vnOf(data), [at, setAt] = useState(null), x = b.items.find(i => i.name === at), swap = x && b.swaps.find(w => w.out === x.name);
   return html`<ol class="items">${b.items.map((i, k) => html`<li key=${i.name}><button type="button" class=${cx('item', at === i.name && 'on', marks.includes(i.name) && 'new')} aria-expanded=${at === i.name} data-item=${i.name} onClick=${() => setAt(at === i.name ? null : i.name)}><span class="item-n">${k + 1}</span><${Glyph} name=${i.name} size=${48} /><small>${vn(i.name)}</small>${i.tag && html`<em>${i.tag}</em>`}</button></li>`)}</ol>
-    ${x && html`<div class="item-info" aria-live="polite"><strong>${vn(x.name)}</strong>${x.note && html`<p class="gold">Trong trận này: ${x.note}.</p>`}${swap && html`<p>${swap.when} Khi đó đổi sang ${vn(swap.item)}.</p>`}</div>`}`;
+    ${x && html`<div class="item-info" aria-live="polite"><strong>${vn(x.name)}</strong>${x.note && html`<p class="gold">Trong trận này: ${x.note}.</p>`}${x.early && html`<p class="buy-early"><${Glyph} name=${x.early.name} size=${30} /><span>${x.early.text}</span></p>`}${swap && html`<p>${swap.when} Khi đó đổi sang ${vn(swap.item)}.</p>`}</div>`}`;
 }
 export function Kit({b}) {
   const {data} = useApp(), vn = vnOf(data);

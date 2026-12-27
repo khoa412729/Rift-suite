@@ -1,7 +1,7 @@
 // Đọc ký hiệu của Core thành dữ kiện Lab dùng được. Ký hiệu được mô tả trong core/README.md.
 const UNIT = 'bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|base', NUM = '-?[\\d.]+(?:~[\\d.]+)?';
 const TERM = new RegExp(`^(L?)(${NUM})(?:/(${NUM}))?(${UNIT})?$`), DAMAGE = /^([pmtax])(L?-?[\d.].*?)(?:\*([\d.]+))?(\?)?$/, WORD = /^([A-Za-z]+?)(?:(L?-?\d(?:max|[^x%?])*?)(%?)(?:x([\d.~]+))?)?(\?)?$/;
-const WHEN = /^(?:[naso2-6ubc]|low):/, REACH = [0, 300, 650, 900, 1300];
+const WHEN = /^(?:[naso2-6ubck]|low):/, REACH = [0, 300, 650, 900, 1300];
 
 /** "20~140" là từ bậc đầu tới bậc cuối; một số duy nhất là không đổi. */
 export const span = s => { const [a, b] = s.split('~').map(Number); return [a, b ?? a]; };
@@ -18,7 +18,7 @@ export function read(text) {
     let t = token, m;
     while (m = t.match(WHEN)) { when.push(m[0].slice(0, -1)); t = t.slice(m[0].length); }
     if (t === 'cd?') continue;
-    if (m = t.match(/^cd([\d.~]+)$/)) f.cd = span(m[1]);
+    if (m = t.match(/^cd([\d.~]+)\??$/)) f.cd = span(m[1]);
     else if (m = t.match(/^ch(\d)$/)) f.charges = Number(m[1]);
     else if (m = t.match(/^over([\d.]+)$/)) f.over = Number(m[1]);
     else if (m = t.match(/^r(\d+)$/)) f.range = Number(m[1]);
@@ -29,6 +29,8 @@ export function read(text) {
       (f.effects[m[1]] ??= []).push({when, terms: m[2] ? termsOf(m[2]) : [], percent: m[3] === '%', for: m[4] ? span(m[4]) : null, guess: Boolean(m[5])});
     } else f.unknown.push(token);
   }
+  // Ảnh trong game không nói phần chuẩn là bao nhiêu, nên tính một nửa.
+  if (f.has.has('truehalf')) f.damage = f.damage.flatMap(d => d.type === 't' ? [d] : [{...d, times: d.times / 2}, {...d, type: 't', times: d.times / 2}]);
   return f;
 }
 

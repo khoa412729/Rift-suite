@@ -13,13 +13,14 @@ import {makeBuild} from './build.js';
 import {makePlan, planText} from './play.js';
 import {rideLines} from './tell.js';
 import {runLive} from './live.js';
+import {timesOf} from './map.js';
 
 const DMG = {ad: 'vật lý', ap: 'phép', mix: 'hỗn hợp'};
 /** Nghĩa của từng từ trong abilities.json. */
 const ABILITY = {
   suppress: 'áp chế', stasis: 'ngưng đọng', banish: 'đưa đi nơi khác', knockup: 'hất tung', stun: 'làm choáng', charm: 'mê hoặc', fear: 'gây sợ hãi', taunt: 'khiêu khích', sleep: 'ru ngủ', polymorph: 'biến hình', pull: 'kéo', push: 'đẩy lùi', root: 'trói chân', trap: 'giam mục tiêu', silence: 'câm lặng',
   cond: 'khống chế cần điều kiện', hit: 'kèm theo đòn đánh', aimed: 'chỉ định mục tiêu', group: 'trúng nhiều người', shot: 'đạn bay, chặn được', long: 'giữ chân lâu', lock: 'giữ chân chắc chắn', dash: 'lướt', onhit: 'chỉ lướt được khi trúng mục tiêu', blink: 'dịch chuyển tức thời', unstoppable: 'không thể bị ngắt', channel: 'phải vận chiêu, ngắt được',
-  guard: 'chặn chiêu', immune: 'miễn khống chế', cleanse: 'giải khống chế', ally: 'dùng được cho đồng đội', wall: 'chặn đạn bay', ground: 'chặn lướt', dodge: 'né đòn đánh', blind: 'làm mù', weaken: 'giảm sức mạnh đòn đánh', thorns: 'phản sát thương đòn đánh', untouchable: 'không thể bị nhắm tới', save: 'cứu mạng',
+  guard: 'chặn chiêu', immune: 'miễn khống chế', cleanse: 'giải khống chế', ally: 'dùng được cho đồng đội', wall: 'chặn đạn bay', ground: 'chặn lướt', dodge: 'né đòn đánh', blind: 'làm mù', weaken: 'giảm sức mạnh đòn đánh', thorns: 'phản sát thương đòn đánh', untouchable: 'không thể bị nhắm tới', save: 'cứu mạng', undying: 'giữ không chết trong vài giây', finish: 'kết liễu mục tiêu thấp máu', far: 'miễn sát thương từ ngoài vùng',
   steal: 'cướp chiêu cuối', sight: 'phát hiện tàng hình', invis: 'tàng hình', sneak: 'di chuyển trên bản đồ khi tàng hình', follow: 'mạnh khi mục tiêu đã bị khống chế', escort: 'bay tới đồng đội', ferry: 'đưa đồng đội vào giao tranh', haste: 'tăng tốc đồng đội', reach: 'tăng tầm bắn cho đồng đội', link: 'nối theo khống chế của đồng đội', needsAir: 'cần mục tiêu bị hất tung', ball: 'đặt lên đồng đội rồi kích hoạt', proc: 'đồng đội cùng đánh để kích hoạt',
 };
 /** Nghĩa của từng nhãn trong champions.json. */
@@ -44,7 +45,7 @@ export function about(data, name) {
 
 const rate = (data, n, lane) => { const r = data.meta.lanes[lane]?.[n]; return r ? `thắng ${num(r[0])}%, chọn ${num(r[1])}%, cấm ${num(r[2])}%` : 'ít được chọn ở vị trí này nên chưa có số liệu'; };
 const patched = (data, n, lane) => { const p = patchEffect(data, n, lane); return p ? `, ${p.dir > 0 ? 'được tăng' : 'bị giảm'} sức mạnh ở bản ${p.v}` : ''; };
-const buy = (data, b) => b.items.map((i, k) => `${k + 1}. ${data.items[i.name].vn}${i.note ? ` (${i.note})` : ''}`).join('; ');
+const buy = (data, b) => b.items.map((i, k) => `${k + 1}. ${data.items[i.name].vn}${i.note ? ` (${i.note}${i.early ? `; mua ${data.parts[i.early.name]} trước` : ''})` : ''}`).join('; ');
 
 /** Mọi điều Core và Lab biết về trận đang có. */
 export function factsText(data, draft, {red = null} = {}) {
@@ -71,7 +72,7 @@ export function factsText(data, draft, {red = null} = {}) {
   if (me && rideLines(data, draft)) notes.push(`- ${me} bám vào đồng đội: khi đang bám thì địch không nhắm tới được. Lời khuyên về chỗ đứng, lùi hay né là của người được bám; việc của ${me} là bám ai, dùng chiêu lúc nào, rời ra lúc nào.`);
   if (names(us).length > 1) for (const g of gapsOf(data, names(us), names(them))) notes.push(`- Điểm yếu của đội ta: ${g.text}`);
   if (all.length > 5 && names(us).length > 2 && names(them).length > 2) { const p = (at, x) => powerOf(data, names(at))[x].toFixed(1); notes.push(`- Sức mạnh đầu, giữa, cuối trận (thang 3): đội ta ${[0, 1, 2].map(i => p(us, i)).join(', ')}; đội địch ${[0, 1, 2].map(i => p(them, i)).join(', ')}.`); }
-  notes.push(`- Mốc thời gian: ${data.map.times.map(t => `${t.what} ${t.at}`).join(', ')}. Rồng và Sứ Giả xuất hiện cùng lúc ở hai phía sông.`);
+  notes.push(`- Mốc thời gian: ${timesOf(data).map(t => `${t.what} ${t.at}`).join(', ')}. Rồng và Sứ Giả xuất hiện cùng lúc ở hai phía sông.`);
   if (me) {
     const p = makePlan(data, draft, {red}), edge = {1: 'đội ta có lợi thế', 0: 'cân bằng', [-1]: 'đội ta bất lợi'};
     notes.push(...planText(data, draft, p).split('\n').slice(1).map(x => `- ${x}`), ...p.threats.filter(t => t.tip).map(t => `- Trước ${t.name}: ${t.tip}`), ...p.lanes.map(l => `- ${LANE[l.lane]}: ${edge[l.edge]}${l.why ? `. ${l.why}` : '.'}`), ...p.map.times.filter(t => t.id !== 'first').map(t => `- ${t.what} (${t.at}): ${t.lines.join(' ')}`), ...[p.map.target, ...p.map.wards].filter(Boolean).map(x => `- ${x}`), `- Chỉ khi địch đang đánh Rồng hoặc Baron: ${p.map.steal}`, `- Khi bất lợi: ${p.states.behind}`, `- Khi lợi thế: ${p.states.ahead}`);
@@ -147,15 +148,16 @@ export function picksPrompt(data, draft, kind) {
 
 /** Trận đang diễn ra: những gì người chơi vừa ghi ở bước trong trận, kèm phần Lab tính từ đó. */
 function situation(data, draft, live, red) {
-  const {advice, clash, kit} = runLive(data, {draft, plan: makePlan(data, draft, {red}), them: names(draft.enemies)}, live), item = n => data.items[n].vn, foes = names(draft.enemies), of = l => live.away.filter(n => foes.includes(n) === l).join(', ');
+  const {advice, clash, kit, dragon} = runLive(data, {draft, plan: makePlan(data, draft, {red}), them: names(draft.enemies)}, live), item = n => data.items[n].vn, foes = names(draft.enemies), of = l => live.away.filter(n => foes.includes(n) === l).join(', ');
   return speak(box('TÌNH HÌNH LÚC NÀY', [
     '- Trận đấu đang diễn ra: chỉ trả lời việc cần làm từ lúc này.',
     `- Đội ta ${{ahead: 'có lợi thế', even: 'cân bằng với địch', behind: 'bất lợi'}[live.team]}. Người chơi ${{ahead: 'đang mạnh', even: 'có sức mạnh bình thường', behind: 'đang yếu'}[live.self]}.`,
     live.foe && `- Đang mạnh nhất đội địch: ${live.foe}.`, live.ally && `- Đang mạnh nhất đội ta: ${live.ally}.`,
     live.away.length && `- Vắng mặt: ${[of(true) && `${of(true)} của đội địch`, of(false) && `${of(false)} của đội ta`].filter(Boolean).join('; ')}.`,
+    live.dragon && `- Rồng kế tiếp: ${data.map.dragons.find(d => d.id === live.dragon).vn}.`,
     live.bought.length && `- Đã mua: ${live.bought.map(item).join(', ')}.`,
-    `- Tính sẵn: ${[...advice.map(l => l.text), clash?.verdict, ...clash?.lines ?? []].filter(Boolean).join(' ')}`,
-    kit.next && `- Món mua tiếp tính sẵn: ${item(kit.next.name)}.${kit.next.why ? ` ${kit.next.why}` : ''}`,
+    `- Tính sẵn: ${[...advice.map(l => l.text), clash?.verdict, ...clash?.lines ?? [], ...dragon].filter(Boolean).join(' ')}`,
+    kit.next && `- Món mua tiếp tính sẵn: ${item(kit.next.name)}.${[kit.next.why, kit.next.early?.text].filter(Boolean).map(s => ` ${s}`).join('')}`,
   ].filter(Boolean)));
 }
 

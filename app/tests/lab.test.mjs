@@ -1,18 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, draft, wordCount, randomDraft, seen} from './load.mjs';
-import {answers, duel, adapt, tipFor, handle} from '../src/lab.js';
+import {answers, duel, adapt, tipFor, handle, traits} from '../src/lab.js';
 import {combos} from '../src/why.js';
 import {suggestPicks, scorePick} from '../src/pick.js';
 import {makePlan, planText} from '../src/play.js';
 import {makeBuild} from '../src/build.js';
+import {coreOf} from '../src/tell.js';
+import {swings} from '../../lab/role.js';
 
-const NAMES = Object.keys(data.champions), SLOT = {P: 'nội tại', Q: 'Q', W: 'W', E: 'E', R: 'R'};
+const core = coreOf(data), NAMES = Object.keys(data.champions), SLOT = {P: 'nội tại', Q: 'Q', W: 'W', E: 'E', R: 'R'};
 const does = (n, s, ...f) => f.some(x => (data.abilities[n]?.[s] ?? '').split(' ').includes(x));
 const any = (n, ...f) => Object.keys(data.abilities[n]).some(s => does(n, s, ...f));
 const tag = (n, t) => data.champions[n].tags.includes(t);
 const HARD = ['stun', 'knockup', 'push', 'pull', 'fear', 'charm', 'taunt', 'sleep', 'suppress', 'polymorph', 'stasis', 'banish'], LOCKS = [...HARD, 'root', 'trap'];
-const WORDS = new Set([...LOCKS, 'silence', 'cond', 'hit', 'aimed', 'group', 'shot', 'long', 'lock', 'dash', 'onhit', 'blink', 'unstoppable', 'channel', 'guard', 'immune', 'cleanse', 'ally', 'wall', 'ground', 'dodge', 'blind', 'weaken', 'thorns', 'untouchable', 'save', 'steal', 'sight', 'invis', 'sneak', 'follow', 'escort', 'ferry', 'haste', 'reach', 'link', 'needsAir', 'ball', 'proc']);
+const WORDS = new Set([...LOCKS, 'silence', 'cond', 'hit', 'aimed', 'group', 'shot', 'long', 'lock', 'dash', 'onhit', 'blink', 'unstoppable', 'channel', 'guard', 'immune', 'cleanse', 'ally', 'wall', 'ground', 'dodge', 'blind', 'weaken', 'thorns', 'untouchable', 'save', 'undying', 'finish', 'far', 'steal', 'sight', 'invis', 'sneak', 'follow', 'escort', 'ferry', 'haste', 'reach', 'link', 'needsAir', 'ball', 'proc']);
 
 test('Core: đủ 144 tướng, chỉ dùng những từ đã định nghĩa', () => {
   assert.deepEqual(Object.keys(data.abilities).sort(), NAMES.slice().sort());
@@ -49,15 +51,15 @@ test('Lab: chiêu nào gặp chiêu nào', () => {
 });
 
 test('Lab: kết luận nào cũng đúng với bộ chiêu của cả hai tướng', () => {
-  const mine = {wall: ['wall'], guard: ['guard'], immune: ['immune'], cleanse: ['cleanse'], ground: ['ground'], deny: ['dodge', 'blind', 'weaken', 'thorns'], stop: [...HARD, 'silence'], evade: ['untouchable'], save: ['save'], hold: ['lock'], see: ['sight'], steal: ['steal']};
-  const theirs = {wall: ['shot'], guard: LOCKS, immune: LOCKS, cleanse: LOCKS, ground: ['dash'], stop: ['channel'], evade: LOCKS, see: ['invis']};
+  const mine = {wall: ['wall'], guard: ['guard'], immune: ['immune'], cleanse: ['cleanse'], ground: ['ground'], deny: ['dodge', 'blind', 'weaken', 'thorns'], stop: [...HARD, 'silence'], evade: ['untouchable'], save: ['save'], outlast: ['undying'], far: ['far'], hold: ['lock'], see: ['sight'], steal: ['steal']};
+  const theirs = {wall: ['shot'], guard: LOCKS, immune: LOCKS, cleanse: LOCKS, ground: ['dash'], stop: ['channel'], evade: LOCKS, outlast: ['finish'], see: ['invis']};
   let n = 0;
   for (const a of NAMES) for (const b of NAMES) if (a !== b) for (const x of answers(data, a, b)) {
     n++;
     assert.ok(x.by.length && x.by.every(s => does(a, s, ...mine[x.id])), `${a} gặp ${b} ${x.id} ${x.by}`);
     if (theirs[x.id]) assert.ok(x.vs.length && x.vs.every(s => does(b, s, ...theirs[x.id])), `${a} gặp ${b} ${x.id} ${x.vs}`);
     if (x.id === 'ground') assert.ok(x.vs.every(s => !does(b, s, 'unstoppable')), `${a} gặp ${b}`);
-    if (x.id === 'deny') assert.ok(tag(b, 'attacks'), `${b} không đánh thường`);
+    if (x.id === 'deny') assert.ok(tag(b, 'attacks') || swings(core, b), `${b} không đánh thường`);
     if (x.id === 'cleanse' && a === 'Milio') assert.ok(x.vs.every(s => !does(b, s, 'knockup', 'push', 'pull') || does(b, s, 'stun', 'root', 'charm')), `Milio không gỡ được hất tung của ${b}`);
     for (const t of [tipFor(x, a, b, 'me'), tipFor(x, a, b, 'ally'), tipFor(x, a, b, 'foe')]) if (t) assert.ok(wordCount(t) <= 14 && /^\p{Lu}.*\.$/u.test(t), t);
   }
@@ -229,4 +231,38 @@ test('Lab: chiêu phải trúng địch hoặc phải nhắm vào địch mới 
     if (away) assert.ok(free(data.abilities[foe][away]), `${me} gặp ${foe}: ${said}`);
   }
   assert.doesNotMatch(handle(data, 'Lee Sin', [], 'Ahri').tip, /Giữ Q/);
+});
+
+test('Lab: khống chế đến từ nội tại cũng tính khi địch miễn hoặc giải được khống chế', () => {
+  for (const [a, b, id, by] of [['Alistar', 'Annie', 'cleanse', 'R'], ['Milio', 'Kennen', 'cleanse', 'R'], ['Rengar', 'Kennen', 'cleanse', 'W'], ['Olaf', 'Kennen', 'immune', 'R'], ['Dr. Mundo', 'Kennen', 'immune', 'P']]) {
+    const x = find(a, b, id);
+    assert.deepEqual([x?.by, x?.vs], [[by], ['P']], `${a} gặp ${b}`);
+  }
+  assert.match(handle(data, 'Annie', [], 'Alistar').warn, /Alistar đã dùng R/);
+  assert.match(handle(data, 'Annie', [], 'Olaf').warn, /R của Olaf/);
+});
+
+test('Lab: chiêu cuối kết liễu gặp chiêu giữ mạng, nói cho cả hai phía', () => {
+  for (const [a, b] of [['Tryndamere', 'Darius'], ['Kindred', 'Pyke'], ['Zilean', 'Darius'], ['Kayle', "Cho'Gath"], ['Zilean', 'Urgot'], ['Kindred', 'Garen']]) {
+    assert.deepEqual([find(a, b, 'outlast')?.by, find(a, b, 'outlast')?.vs], [['R'], ['R']], `${a} gặp ${b}`);
+    assert.match(handle(data, a, [], b).tip, new RegExp(`Giữ R .*${b} dùng R`), `${a} gặp ${b}`);
+    assert.match(handle(data, b, [], a).warn, new RegExp(`R của ${a} còn hiệu lực`), `${b} gặp ${a}`);
+  }
+  assert.equal(find('Tryndamere', 'Lux', 'outlast'), undefined);
+  assert.equal(find('Shen', 'Darius', 'outlast'), undefined, 'lá chắn không giữ được mạng trước chiêu kết liễu');
+});
+
+test('Lab: vùng miễn sát thương từ xa chỉ đáng nói với người đánh từ xa', () => {
+  assert.deepEqual(find('Gwen', 'Vayne', 'far')?.by, ['W']); assert.deepEqual(find('Xin Zhao', 'Jinx', 'far')?.by, ['R']);
+  assert.equal(find('Gwen', 'Darius', 'far'), undefined);
+  assert.match(handle(data, 'Gwen', [], 'Vayne').tip, /W .*Vayne/); assert.match(handle(data, 'Vayne', [], 'Gwen').warn, /W của Gwen/);
+});
+
+test('Lab: tướng nào sống nhờ đòn đánh thì hỏi Core, không chỉ dựa vào nhãn', () => {
+  for (const b of ['Graves', 'Varus', 'Nasus', 'Shyvana', 'Camille', 'Rengar']) assert.ok(find('Teemo', b, 'deny'), `Teemo gặp ${b}`);
+  for (const b of ['Lux', 'Janna', 'Alistar', 'Leona']) assert.equal(find('Teemo', b, 'deny'), undefined, `Teemo gặp ${b}`);
+});
+
+test('Lab: tướng bay hoặc lăn được thì không bị ghi là thiếu cơ động', () => {
+  for (const [n, k] of [['Smolder', 'E'], ['Teemo', 'W'], ['Sylas', 'W'], ['Ziggs', 'W'], ['Zoe', 'R']]) assert.match(traits(data, n)[1], new RegExp(k), n);
 });

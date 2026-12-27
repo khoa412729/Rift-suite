@@ -53,7 +53,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 Câu giao tranh của cả 144 tướng nay do Lab tính. Phần đi đường và cách thắng của đội ở bước Sẵn sàng vẫn dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay; bước Cấm và Chọn thì không. Chặng 8 bỏ dần chỗ này theo từng tướng.
 
-**Core** đã đủ 144 tướng, 116 trang bị, 34 ngọc, 9 phép, theo bản 7.3i. Còn thiếu: 188 chiêu mới có tầm ước lượng, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), mức tăng sức mạnh của từng loại Rồng.
+**Core** đã đủ 144 tướng, 118 trang bị, 48 thành phần, 52 ngọc, 9 phép và bản đồ, theo bản 7.3i. Còn thiếu: 188 chiêu mới có tầm ước lượng, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), và những chỗ các nguồn chưa thống nhất về bản đồ (`unsure` trong `core/map.json`).
 
 **Lab** đã đưa vào app phần trang bị, ngọc, phép cho cả 144 tướng (`lab/gear.js`, `score.js`, `aid.js`); phần giao tranh của mọi tướng (`lab/clash.js`), riêng Yi dùng `lab/fight.js` và Yuumi dùng `lab/aid.js`; phần cấm và chọn (`lab/meet.js`, `role.js`, `team.js`, `pair.js`) dùng cho cả 144 tướng. Từ ngày 26/12/2026 có thêm `lab/clear.js`: tính vòng dọn rừng đầu để biết tướng nào phải lấy Bùa Xanh trước, nên kế hoạch đổi theo bên chọn. Bản thử trước chặng 2 cho thấy nên tính theo cách nào:
 
@@ -203,6 +203,39 @@ Khu "Tình huống trong trận" ở cuối bước Sẵn sàng thành một bư
 
 **Chỗ còn yếu:** ngoài Yi và Yuumi, câu cho lúc người chơi đang mạnh hoặc đang yếu và câu đối phó tướng địch đang mạnh vẫn là câu viết sẵn. Mức ảnh hưởng của một tướng "đang mạnh" (nặng gấp 1,6 lần) là con số ước lượng, chưa đo được từ trận thật.
 
+### Ngoài chặng: gom bản trước vào suite (xong ngày 27/12/2026)
+Chủ dự án yêu cầu đem mọi thứ của bản trước (nhánh `archive/before-strategist-only`: Core, Laboratory, Yi Lab, Strategist) gom vào suite đang có. Mọi dữ kiện và luật đã được đối chiếu từng mục; chỗ hai bên khác nhau thì thông báo mới nhất của Riot thắng, sau đó tới ảnh chụp trong game.
+
+**Đã đem lên**
+
+| Phần của bản trước | Về đâu | Lời khuyên nào đổi |
+|---|---|---|
+| 34 → 52 ngọc | `core/runes.json` | Lab chọn trong đủ 52 ngọc, ví dụ thêm ngọc phá trụ khi đối thủ khó cản đẩy đường |
+| 48 thành phần, 110 công thức, 11 bản nâng cấp và biến đổi, Sách Chiêu Hồn Mejai và Vòng Thì Thầm | `core/shop.json`, `core/items.json` | Nêu thành phần nên mua sớm vì đã có sẵn thứ cần (giảm hồi máu, ngưng đọng, giải khống chế, giáp); đủ sáu món thì nhắc nâng cấp giày |
+| Bản đồ: bãi quái, mục tiêu lớn, trụ, lính, địa hình, tiền thưởng, Trừng Phạt | `core/map.json`, `lab/epic.js` | Đội nào hạ Baron nhanh hơn, Rồng nào đáng tranh hơn và nhờ ai, địa hình mới giúp chiêu nào |
+| 727 ghi chép chiêu | `core/champions.json` | 80 chiêu của 65 tướng được sửa hoặc bổ sung: lao tới, chặn lướt, đứng vận, làm chậm đi kèm khống chế, miễn làm chậm, giảm kháng phép, sát thương chuyển thành chuẩn |
+| 550 chiều tương tác giữa hai tướng địch | `app/src/lab.js`, `lab/lane.js`, `lab/meet.js` | Bất tử gặp chiêu kết liễu, chặn sát thương từ ngoài vùng, khống chế nằm ở nội tại |
+| Tương tác giữa hai đồng đội | `lab/pair.js` | Làm chậm rồi trói, trói rồi choáng, khống chế có điều kiện rồi đặt bẫy, tăng sức mạnh đòn đánh, tăng sát thương phép |
+| 37 luật về trang bị, ngọc, phép và tướng đặc thù | `lab/gear.js`, `lab/score.js` | Đã có sẵn trong phép tính của Lab; kiểm lại trên 206 cặp tướng và đường trước tám đội hình |
+| 60 tình huống nghiên cứu của Yi Lab | `core/`, `yi-lab/` | Mọi cơ chế đã có trong Core; tình huống có đáp án rõ đã nằm trong bộ đề |
+
+Trên 550 chiều tương tác, số chiều app nêu đúng chiêu và đúng tướng tăng từ 436 lên 471. Phần còn lại Lab vẫn tính nhưng nhường chỗ cho câu quan trọng hơn, vì mỗi chiêu chỉ được giao một việc và mỗi thẻ tướng địch chỉ có một lời dặn. Kiểm tra chéo với bảng khắc chế tăng từ 0,714 lên 0,722 về xếp hạng, từ 0,755 lên 0,763 về chiều.
+
+**Không đem lên, và lý do**
+
+| Phần | Lý do |
+|---|---|
+| Biên bản bằng chứng, mã băm, cổng duyệt, vòng kiểm định, hồ sơ chuyển đổi, ảnh nghiệm thu, tệp nén chia phần | Giấy tờ về cách làm việc, không nói gì về game |
+| Danh sách câu hỏi còn mở, sổ nợ, sổ hiệu chỉnh, sổ nghiệm thu | Phần lớn trống; câu hỏi nào còn giá trị đã ghi vào `unsure` của `core/map.json` hoặc dấu `?` trong Core |
+| Bộ mô phỏng giao tranh của Yi Lab, bộ tính sát thương của Laboratory | Chạy bằng Python hoặc cần nhập tay từng tình huống; `lab/score.js` và `lab/gear.js` trả lời cùng câu hỏi ngay trong app |
+| 29 trận mẫu của Yi Lab | Dữ liệu dựng để thử mã, không phải trận thật |
+| Giả định thu nhập, thời gian vung chiêu, thứ tự áp hiệu ứng | Con số tự đặt, không có nguồn |
+| Chỉ số gốc và hồi chiêu khác với Core (7 trên 576 chỉ số, 31 hồi chiêu) | Core theo ảnh chụp trong game, mới hơn; phần lớn chênh lệch hồi chiêu là do cách ghi chiêu tích trữ |
+| Vài luật nhỏ: Kiệt Sức hay Lá Chắn không cứu chắc trước chiêu kết liễu, Tốc Biến qua tường chặn lướt, hồi máu khi đã có tướng bảo vệ | Không làm đổi việc người chơi cần làm |
+| Vài chi tiết nhỏ của chiêu: Amumu giảm sát thương cố định, Leona để đồng đội kích nổ ấn, Zilean cho kinh nghiệm, Garen tự hồi máu, làm chậm dưới 20% | Không làm đổi lời khuyên nào |
+
+**Có trong Core nhưng chưa bao giờ được khuyên dùng:** Sách Chiêu Hồn Mejai, vì giá trị phụ thuộc số lần hạ gục mà app không biết trước.
+
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.
 
@@ -249,7 +282,7 @@ Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Y
 ## Luật giữ hướng
 
 1. Chặng nào cũng phải tới được màn hình của Strat. Không làm Core hay Lab chỉ để cho đủ.
-2. Core chỉ thêm dữ kiện khi Lab cần để trả lời một câu hỏi cụ thể.
+2. Core giữ đủ dữ kiện về game của bản trước (chủ dự án quyết định ngày 27/12/2026). Dữ kiện mới thì chỉ thêm khi Lab cần để trả lời một câu hỏi cụ thể. Dữ kiện không làm đổi lời khuyên thì không hiện ra màn hình.
 3. Kỳ vọng viết trước, mã viết sau. Điểm Yi Lab chỉ được tăng; kiểm thử chặn việc tụt lại.
 4. Luật cũ chỉ bị thay khi Lab trả lời cùng bộ đề đó tốt ít nhất bằng.
 5. Lab không chắc thì nói ít đi, không đoán.
@@ -264,4 +297,4 @@ Mô phỏng từng mili giây, bảng sát thương cho người chơi xem, li�
 - **Kỳ vọng của Yi Lab do Claude viết** từ dữ kiện chiêu, chưa có người chơi Yi hay Yuumi xem lại. Đề sai thì suite sẽ học sai.
 - **Chưa kiểm chứng trong game.** Lab chỉ được tin ở mức so sánh, không phải con số tuyệt đối.
 - **Bộ trang bị gốc và danh sách mua thêm của Yi** dựa trên lối chơi phổ biến, chưa đối chiếu hết với tỉ lệ thắng thật.
-- **Core cũ đi theo từng bản patch** cho tới khi xong chặng 5.
+- **Core lỗi thời sau mỗi bản cập nhật của Riot** nếu chưa dán patch notes vào app.

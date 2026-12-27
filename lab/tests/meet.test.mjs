@@ -108,3 +108,10 @@ test('địch ít chiêu cần vận hay ít người áp sát không phải đi
   assert.ok(lacks('Ahri').length && lacks('Ahri').every(x => x.faint), JSON.stringify(lacks('Ahri')));
   assert.ok(lacks('Vayne').some(x => x.id === 'tank' && !x.faint), JSON.stringify(lacks('Vayne')));
 });
+
+test('chiêu lao ngắn hơn một đòn đánh rưỡi không phải là áp sát; giảm tốc đánh ngắn và khó trúng thì tính nhẹ', () => {
+  const push = who => { const x = meet(core, 'Janna', who).gain.find(g => g.id === 'repel'); return x?.w ?? 0; };
+  assert.ok(push('Olaf') < push('Camille') * 0.6, `${push('Olaf')} ${push('Camille')}`);
+  const deny = who => gain(who, 'Jinx', 'deny')?.w ?? 0;
+  assert.ok(deny('Malphite') > deny('Fiora') * 2 && deny('Nasus') > deny('Fiora'), `${deny('Malphite')} ${deny('Nasus')} ${deny('Fiora')}`);
+});

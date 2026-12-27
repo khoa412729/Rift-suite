@@ -3,8 +3,8 @@ import {LANES} from './base.js';
 
 export const VERSION = 4;
 export const STAGES = ['setup', 'ban', 'pick', 'ready', 'live'];
-/** Tình hình trong trận do người chơi ghi. `team`: thế trận của đội; `self`: bạn đang mạnh hay yếu; `foe`, `ally`: người đang mạnh nhất mỗi bên; `away`: ai đang vắng mặt; `bought`: món đã mua, theo thứ tự mua. */
-export const LIVE = {team: 'even', self: 'even', foe: null, ally: null, away: [], bought: []};
+/** Tình hình trong trận do người chơi ghi. `team`: thế trận của đội; `self`: bạn đang mạnh hay yếu; `foe`, `ally`: người đang mạnh nhất mỗi bên; `away`: ai đang vắng mặt; `bought`: món đã mua, theo thứ tự mua; `dragon`: loại Rồng kế tiếp. */
+export const LIVE = {team: 'even', self: 'even', foe: null, ally: null, away: [], bought: [], dragon: null};
 /** Lượt cấm có thật nhưng không ghi lại được. Khác với null là chưa ghi. */
 export const UNKNOWN = '?';
 /** Mười lượt chọn theo sáu vòng. B là đội chọn trước, R là đội chọn sau. */
@@ -68,7 +68,7 @@ export function canEnter(s, stage) {
 /** Tình hình trong trận chỉ được nhắc tới người đang có trong đội hình. */
 function present(s, live) {
   const of = side => ORDER.filter(id => id !== slotOf(s) && sideOf(s, id) === side).map(id => s.draft[id].champion).filter(Boolean), [allies, enemies] = [of('ally'), of('enemy')], step = x => ['ahead', 'behind'].includes(x) ? x : 'even', all = x => [...new Set(Array.isArray(x) ? x : [])];
-  return {team: step(live?.team), self: step(live?.self), foe: enemies.includes(live?.foe) ? live.foe : null, ally: allies.includes(live?.ally) ? live.ally : null, away: all(live?.away).filter(n => allies.includes(n) || enemies.includes(n)), bought: all(live?.bought).slice(0, 6)};
+  return {team: step(live?.team), self: step(live?.self), foe: enemies.includes(live?.foe) ? live.foe : null, ally: allies.includes(live?.ally) ? live.ally : null, away: all(live?.away).filter(n => allies.includes(n) || enemies.includes(n)), bought: all(live?.bought).slice(0, 6), dragon: ['Infernal', 'Mountain', 'Ocean'].includes(live?.dragon) ? live.dragon : null};
 }
 /** Giữ các phần liên quan khớp nhau sau mỗi thay đổi: ghế của người chơi, vị trí trùng trong đội, tướng bạn đã cấm. */
 function settle(s) {

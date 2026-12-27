@@ -150,7 +150,8 @@ test('tình hình trong trận: ghi được, hoàn tác được, lưu rồi m�
   const s = run(full(setup()), {type: 'CONFIRM', stage: 'pick'}, {type: 'GOTO', stage: 'live'}), foe = ORDER.find(id => sideOf(s, id) === 'enemy'), mate = ORDER.find(id => id !== slotOf(s) && sideOf(s, id) === 'ally'), [F, A] = [s.draft[foe].champion, s.draft[mate].champion];
   assert.deepEqual([s.stage, s.live], ['live', LIVE]);
   const x = run(s, live({team: 'behind', self: 'ahead'}), live({foe: F, ally: A}), live({away: [F, A], bought: ["Rylai's Crystal Scepter", 'Boots of Mana']}));
-  assert.deepEqual(x.live, {team: 'behind', self: 'ahead', foe: F, ally: A, away: [F, A], bought: ["Rylai's Crystal Scepter", 'Boots of Mana']});
+  assert.deepEqual(x.live, {team: 'behind', self: 'ahead', foe: F, ally: A, away: [F, A], bought: ["Rylai's Crystal Scepter", 'Boots of Mana'], dragon: null});
+  assert.equal(run(x, live({dragon: 'Ocean'})).live.dragon, 'Ocean'); assert.equal(run(x, live({dragon: 'Ocean'}), live({dragon: 'Chemtech'})).live.dragon, null, 'loại không có trong game thì bỏ');
   assert.deepEqual(x.draft, s.draft);
   assert.deepEqual(readState(JSON.parse(JSON.stringify(x)), data).state, x, 'tải lại trang giữa trận thì vẫn còn');
   assert.deepEqual(readState({...x, live: undefined}, data).state.live, LIVE, 'trận lưu từ trước khi có tab này');

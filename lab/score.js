@@ -5,16 +5,18 @@ import {trouble} from './fight.js';
 
 export const mean = l => l.reduce((a, b) => a + b, 0) / l.length;
 export const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
-const T = 8, FOCUS = 0.28, CUT = 0.45, BURN = 0.2, REFS = 15;
+const T = 8, FOCUS = 0.28, CUT = 0.45, BURN = 0.2, REFS = 15, SOULS = 5;
 // CUT là phần hồi máu bị trang bị cắt bớt. Thiêu Đốt chỉ cắt được của một người trong vài giây (BURN).
+// SOULS là số linh hồn của Thu Thập Hắc Ám ở giữa trận. Đây là số ước lượng, chưa có nguồn.
 /** Khống chế không rút ngắn hay giải được bằng kháng hiệu ứng. */
 const FIRM = ['knockup', 'suppress', 'push', 'pull'];
 
 const chance = f => f.has.has('aimed') || (f.range ?? 0) <= 300 ? 0.95 : f.has.has('shot') ? 0.6 : 0.75;
-/** Chiêu này được dùng mấy lần, và có tác dụng bao nhiêu phần thời gian trong một lượt giao tranh. */
-export function rhythm({key, f}, haste) {
+/** Chiêu này được dùng mấy lần, và có tác dụng bao nhiêu phần thời gian trong một lượt giao tranh. Đánh mục tiêu lớn (`time` dài hơn) thì chiêu nào hồi xong cũng dùng lại ngay. */
+export function rhythm({key, f}, haste, time = T) {
   if (key === 'P') return {casts: 1, share: 1};
   const cd = Math.max(1.5, (f.cd ? mid(f.cd) : T) / (1 + haste / 100)), last = most(f, 'for');
+  if (time > T) return {casts: 1 + time / cd * (key === 'R' ? 0.5 : 0.8) + (f.charges - 1) * 0.5, share: Math.min(1, (last || cd * (key === 'R' ? 0.2 : 0.6)) * Math.ceil(time / cd) / time)};
   return {casts: key === 'R' ? 1 : Math.min(4, 1 + T / cd * 0.7) + (f.charges - 1) * 0.5, share: key === 'R' ? 0.7 : last ? Math.min(1, last / cd) : 0.6};
 }
 
@@ -22,11 +24,14 @@ export function rhythm({key, f}, haste) {
 const HP = {max: 1, cur: 0.6, miss: 0.4};
 /** Mọi thứ `x` gây ra trong một lượt giao tranh, trước khi biết đánh vào ai. Mỗi dòng của `rows` gom các sát thương cùng loại:
  *  `flat` cộng `part` lần máu mục tiêu; `swing` là đòn đánh, chậm lại khi mục tiêu làm chậm tốc độ đánh; `basic` là phần giáp chống đòn đánh giảm được. */
-function force(core, x) {
-  const crit = Math.min(1, x.sum('crit') / 100), pct = w => x.sum(w) + x.sum(w, true), kit = kitOf(core, x.name).map(k => ({...k, ...rhythm(k, x.sum('haste')), vamp: most(k.f, 'vamp'), leech: most(k.f, 'leech') / 100, as: k.f.has.has('ally') ? 0 : most(k.f, 'as')}));
+function force(core, x, time = T) {
+  const still = time > T;
+  const crit = Math.min(1, x.sum('crit') / 100), pct = w => x.sum(w) + x.sum(w, true), kit = kitOf(core, x.name).map(k => ({...k, ...rhythm(k, x.sum('haste'), time), vamp: most(k.f, 'vamp'), leech: most(k.f, 'leech') / 100, as: k.f.has.has('ally') ? 0 : most(k.f, 'as')}));
   const big = x.fx.some((f, i) => (f.effects.crit ?? []).length > 1 && x.kept('crit', i)) ? 1.3 : 1, echo = 1 + pct('onhit') / 100, amp = 1 + pct('amp') / 100 * 0.8;
-  const swings = Math.min(3, x.as + x.ratio * kit.reduce((s, k) => s + k.as / 100 * k.share, 0)) * T * (x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0};
+  const swings = Math.min(3, x.as + x.ratio * kit.reduce((s, k) => s + k.as / 100 * k.share, 0)) * time * (still ? 0.9 : x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0, held: 0};
   // Tách một công thức thành phần cố định và phần theo máu mục tiêu.
+  const boost = {Q: 1 + pct('ampabil') / 100 * 0.8, R: 1 + pct('ampult') / 100};
+  boost.W = boost.E = boost.Q;
   const cut = terms => ({flat: worth(x, terms.filter(t => !HP[t.unit]), x), part: terms.reduce((s, t) => s + (HP[t.unit] ? x.num(t) / 100 * HP[t.unit] : 0), 0)});
   const hurt = ({flat, part}, n, type, {swing = false, basic = false, leech = 0} = {}) => {
     const k = type === 'a' ? x.phys ? 'p' : 'm' : type === 'x' ? 't' : type, id = `${k}${swing}${basic}`;
@@ -38,20 +43,20 @@ function force(core, x) {
   hurt({flat: x.ad * (1 + crit * big), part: 0}, swings, 'p', {swing: true, basic: true});
   for (const {key, f, casts: n, share, leech} of kit) {
     for (const d of f.damage) {
-      const [when] = d.when, v = cut(d.terms), every = Number(when);
+      const [when] = d.when, up = boost[key] ?? 1, {flat, part} = cut(d.terms), v = {flat: flat * up, part: part * up}, every = Number(when);
       if (when === 'a') hurt(v, d.times * swings * share, d.type, {swing: true, basic: true});
       else if (every) hurt(v, d.times * swings / every * share, d.type, {swing: true, basic: true});
-      else if (when === 's') hurt(v, d.times * T * share * 0.8, d.type, {leech});
+      else if (when === 's') hurt(v, d.times * time * share * 0.8, d.type, {leech});
       else if (when === 'n') hurt(v, d.times * n, d.type, {basic: true, leech});
-      else if (key !== 'P') hurt(v, d.times * n * chance(f), d.type, {leech});
+      else if (key !== 'P') hurt(v, d.times * n * (still ? 1 : chance(f)), d.type, {leech});
     }
-    for (const e of f.effects.heal ?? []) if (key !== 'P' || !e.when.length) heals.flat += worth(x, e.terms, x) * n * (key === 'P' ? 0.4 : 1);
+    for (const e of f.effects.heal ?? []) if (key !== 'P' || !e.when.length) { const v = worth(x, e.terms, x) * n * (key === 'P' ? 0.4 : key === 'R' ? boost.R : 1); heals.flat += v; if (f.has.has('channel')) heals.held += v; }
   }
   x.fx.forEach((f, i) => {
-    const last = f.has.has('finish') && f.damage.length ? 1.3 : 1, cd = f.cd ? mid(f.cd) : 60, times = {a: swings * echo, s: T * (x.near ? 0.7 : 0.3), o: 1 + Math.floor(T / cd), b: Math.min(casts, T / 1.5), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
+    const last = f.has.has('finish') && f.damage.length ? 1.3 : 1, cd = f.cd ? mid(f.cd) : 60, times = {a: swings * echo, s: time * (x.near ? 0.7 : 0.3), o: Math.min(1 + Math.floor(time / cd), f.has.has('threeatk') ? swings / 3 : Infinity), b: Math.min(casts, time / 1.5), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
     for (const d of f.damage) {
       const terms = d.terms.filter(t => x.kept(t.unit === 'max' || t.unit === 'cur' ? 'share' : 'plain', i)), [when] = d.when, n = when ? times[when] ?? (Number(when) ? swings / Number(when) : 0) : 1;
-      if (d.type !== 'x' && d.type !== 'g' && terms.length) hurt(cut(terms), d.times * n * last, d.type, {swing: swing(when), basic: swing(when)});
+      if (d.type !== 'x' && d.type !== 'g' && terms.length) hurt({...cut(terms), flat: cut(terms).flat + most(f, 'soul') * SOULS}, d.times * n * last, d.type, {swing: swing(when), basic: swing(when)});
     }
     if (x.kept('heal', i)) for (const e of f.effects.heal ?? []) if (e.when.length && e.when[0] !== 'low') mend(cut(e.terms), times[e.when[0]] ?? 0, e.when[0] === 'a');
   });
@@ -63,7 +68,7 @@ function force(core, x) {
 
 /** Sát thương `x` gây lên `y` trong một lượt giao tranh sau khi trừ giáp và kháng phép, và lượng máu `x` tự hồi được từ đó. */
 export function strike(core, x, y) {
-  const o = x.force ??= force(core, x), out = {p: 0, m: 0, t: 0, hits: 0, heal: 0}, less = y.sum('weaken') ? 0.82 : 1, amp = 1 + o.giant * Math.min(1, Math.max(0, y.hp - x.hp) / 1200);
+  const o = x.force ??= force(core, x), out = {p: 0, m: 0, t: 0, hits: 0, heal: 0, held: o.heals.held}, less = y.sum('weaken') ? 0.82 : 1, amp = 1 + o.giant * Math.min(1, Math.max(0, y.hp - x.hp) / 1200);
   const taken = {p: 100 / (100 + Math.max(0, y.armor * o.armor - o.flat)), m: 100 / (100 + Math.max(0, y.mr * o.mr - o.mflat)), t: 1}, block = (1 - y.sum('drattack') / 100) * (o.crit ? 1 - y.sum('drcrit') / 100 * o.crit * 0.7 : 1);
   for (const r of o.rows) {
     const by = taken[r.k] * amp * (r.basic ? block : 1) * (r.swing ? less : 1), v = (r.flat + r.part * y.hp) * by;
@@ -72,6 +77,13 @@ export function strike(core, x, y) {
   }
   out.heal += o.heals.flat + o.heals.part * y.hp + (o.heals.swingFlat + o.heals.swingPart * y.hp) * less + (out.p + out.m + out.t) * o.vamp + out.hits * o.steal;
   return out;
+}
+
+/** Sát thương mỗi giây `x` gây lên một mục tiêu lớn đứng yên (`armor`, `mr`) khi đánh liên tục. Sát thương theo máu bị game chặn trên quái, nên tính như trên một tướng. */
+const LONG = 30, BODY = 3000;
+export function grind(core, x, {armor, mr}) {
+  const o = x.long ??= force(core, x, LONG), taken = {p: 100 / (100 + Math.max(0, armor * o.armor - o.flat)), m: 100 / (100 + Math.max(0, mr * o.mr - o.mflat)), t: 1};
+  return o.rows.reduce((s, r) => s + (r.flat + r.part * BODY) * taken[r.k], 0) / LONG;
 }
 
 /** Có một trong những hiệu ứng này thì tướng đánh gần tới được tận nơi mục tiêu đang đứng. */
@@ -120,7 +132,9 @@ export function effort(core, u, {foes, healed, shielded, locks, length, rush}, f
   // Giải khống chế gỡ đúng chiêu nặng nhất đã trúng, nên không chia nhỏ theo phần đó.
   const heavy = locks.map(l => ({firm: FIRM.includes(l.kind), w: l.w * (FIRM.includes(l.kind) ? 1 : own.stay)})), all = heavy.reduce((s, l) => s + l.w, 0), chain = 1 - Math.min(0.6, all * (1 - focus) * 0.5 / length), worst = l => l.reduce((s, x, i) => s + x.w * focus * (1 - focus) ** i, 0);
   const stuck = Math.max(0, all * focus - (own.cleanse ? worst(heavy.filter(l => !l.firm)) * 0.8 : 0) - (own.guard ? worst(heavy) * 0.5 : 0)) / chain;
-  const aim = foes.map(f => f.bulk ** (u.near && !front ? -0.8 : -0.3)), sum = aim.reduce((a, b) => a + b, 0), heal = met.reduce((s, [, d], i) => s + d.heal * aim[i] / sum, 0);
+  // Máu hồi trong lúc đứng vận sẽ mất khi bị khống chế: càng nhiều tướng địch có khống chế thì càng khó vận trọn vẹn.
+  const cutters = new Set(locks.map(l => l.who)).size, held = 1 - (1 - focus) ** cutters;
+  const aim = foes.map(f => f.bulk ** (u.near && !front ? -0.8 : -0.3)), sum = aim.reduce((a, b) => a + b, 0), heal = met.reduce((s, [, d], i) => s + (d.heal - d.held * held) * aim[i] / sum, 0);
   // Kiệt Sức làm một tướng địch yếu đi trong vài giây: có ích khi người gây nhiều sát thương áp sát được, và địch càng nhiều người như thế thì càng dễ có lúc dùng.
   const tame = own.tame * Math.max(0, ...inc.map((v, i) => foes[i].dives ? v / total : 0)) * (0.5 + rush), rate = total * focus / T * own.spread * (1 - tame);
   const pool = own.solid + own.magic * Math.min(1, magic * 1.2) + own.aegis * (0.3 + 1.4 * rush) + Math.min(heal, u.hp * 0.8);

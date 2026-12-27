@@ -86,3 +86,6 @@ export const sides = (core, name, lane) => {
   const r = role(core, name, lane), m = r && measure(core, name, lane), part = m && m.deal.hits / m.deal.all;
   return Boolean(r?.near) && r.open < 0.7 && r.wide < 0.5 && (part >= 0.65 || part >= 0.55 && m.deal.hits >= 1400);
 };
+
+/** Đòn đánh của tướng này có đáng để địch dành chiêu ngăn không: hơn nửa sát thương đến từ đòn đánh, và phần đó đủ lớn trong cả trận. */
+export const swings = (core, name) => { const {hits, all} = measure(core, name).deal; return hits / all > 0.55 && hits / all * role(core, name).harm > 0.19; };

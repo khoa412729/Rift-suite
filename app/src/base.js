@@ -53,3 +53,5 @@ export const date = d => /^\d{4}-\d\d-\d\d/.test(d ?? '') ? d.slice(0, 10).split
 
 /** Lời dặn viết cho người đang chơi nên gọi là "bạn", không gọi tên tướng. */
 export const toYou = (me, s) => s.replace(new RegExp(`(^|[.] )?(?<![\\p{L}'])${me.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}'])`, 'gu'), (_, start) => start === undefined ? 'bạn' : `${start}Bạn`);
+/** Số vàng viết theo cách của tiếng Việt: 1.400. */
+export const golds = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');

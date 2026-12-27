@@ -2,7 +2,7 @@
 // Bộ lúc thắng thế, lúc thua thế và món đáp ứng một tướng vượt trội vẫn theo luật ở đây.
 import {damageOf, damageShare, lanesOf, facing, join, softTarget, carryOf, starOf} from './base.js';
 import {mainLocks} from './lab.js';
-import {gearLines, sturdyItems, rideLines} from './tell.js';
+import {gearLines, sturdyItems, rideLines, easyTower} from './tell.js';
 
 const MAX_CHANGES = 3, MAX_TANK = 5, FIRST = ['Hollow Radiance'];
 const LANE_VN = {baron: 'Baron', jungle: 'rừng', mid: 'giữa', dragon: 'Rồng', support: 'hỗ trợ'};
@@ -82,14 +82,14 @@ export const cureFor = (data, type, why) => { const n = cures(type)[why]; return
 function needs(data, type, enemies) {
   const by = (...tags) => enemies.filter(n => tags.some(t => data.champions[n].tags.includes(t))), dealers = dmg => enemies.filter(n => data.champions[n].dmg === dmg && damageShare(data, n) === 1), item = cures(type);
   const rules = [
-    [by('heal', 'bigHeal'), item.heal, l => `${l} hồi máu nhiều`],
-    [dealers('ap'), item.ap, l => `Chịu nhiều sát thương phép từ ${l}`],
-    [dealers('ad'), item.ad, l => `Chịu nhiều sát thương vật lý từ ${l}`],
-    [by('engage', 'pick').filter(n => data.champions[n].tags.includes('cc')), item.lock, l => `Thường xuyên bị ${l} khống chế`],
-    [by('shield'), item.shield, l => `Lá chắn của ${l} cản nhiều sát thương`],
-    [by('front'), item.front, l => `Không hạ được ${l}`],
+    ['heal', by('heal', 'bigHeal'), item.heal, l => `${l} hồi máu nhiều`],
+    ['magic', dealers('ap'), item.ap, l => `Chịu nhiều sát thương phép từ ${l}`],
+    ['physical', dealers('ad'), item.ad, l => `Chịu nhiều sát thương vật lý từ ${l}`],
+    ['lock', by('engage', 'pick').filter(n => data.champions[n].tags.includes('cc')), item.lock, l => `Thường xuyên bị ${l} khống chế`],
+    ['shield', by('shield'), item.shield, l => `Lá chắn của ${l} cản nhiều sát thương`],
+    ['tough', by('front'), item.front, l => `Không hạ được ${l}`],
   ];
-  return rules.map(([who, item, when]) => ({item, who, when: when(join(who.slice(0, 2)))})).filter(r => r.who.length && data.items[r.item]);
+  return rules.map(([kind, who, item, when]) => ({kind, item, who, when: when(join(who.slice(0, 2)))})).filter(r => r.who.length && data.items[r.item]);
 }
 /** Vị trí của món nên nhường chỗ cho `item`: món cùng nhóm, không có thì món cuối chưa gắn với lý do nào. Không có chỗ thì -1. */
 export function roomFor(data, items, item) {
@@ -193,6 +193,9 @@ function matched(data, draft) {
   // Sức mạnh của tướng đỡ đòn nằm ở chỗ chọn đúng loại giáp, nên đổi được nhiều món hơn, kể cả món đầu.
   const tank = b.type === 'tank', pool = real(b.pool ?? data.pools[b.type] ?? []);
   const plan = gearLines(data, draft, {...b, runes, pool, first: tank ? real(FIRST) : null}, {keep: tank ? 1 : 3, limit: tank ? MAX_TANK : MAX_CHANGES}) ?? {items: b.items.map(name => ({name, note: null})), boots: {name: b.boots, note: null}, runes, spells: [...b.spells], notes: {}, changes: 0};
+  // Ngọc phá trụ chỉ đổi cách dùng lợi thế ở đường, không đổi trang bị, nên thay sau khi đã chọn xong trang bị.
+  const tower = easyTower(data, draft), spare = tower && !plan.notes['Bone Plating'] ? plan.runes.indexOf('Bone Plating') : -1;
+  if (spare >= 0) { plan.runes = plan.runes.map((r, i) => i === spare ? 'Demolish' : r); notes.Demolish = `${tower} khó cản bạn đẩy trụ`; }
   return {type: b.type, ...plan, notes: {...notes, ...plan.notes}, base: {...base, skill: b.skill}, why: borrowed ?? (useAlt ? b.why : base.note ?? null), useAlt};
 }
 
@@ -210,5 +213,5 @@ export const nextBuys = (data, draft, side) => later(data, draft, side).rest.sli
 export function answerTo(data, draft, foe) {
   const {type} = makeBuild(data, draft), firsts = ['behind', 'ahead'].map(side => later(data, draft, side).first), clash = (a, b) => a === b || Boolean(data.items[a].group && data.items[a].group === data.items[b].group);
   const need = needs(data, type, [foe]).find(r => !firsts.some(n => clash(r.item, n))) ?? null;
-  return {item: need?.item ?? null, why: need ? `${need.when}.` : null};
+  return {item: need?.item ?? null, kind: need?.kind ?? null, why: need ? `${need.when}.` : null};
 }

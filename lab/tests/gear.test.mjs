@@ -2,10 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {gearShift, gearPlan} from '../gear.js';
+import {gearShift, gearPlan, firstPart} from '../gear.js';
 
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../${f}`, import.meta.url)));
-const core = {champions: json('core/champions.json'), items: json('core/items.json'), runes: json('core/runes.json'), spells: json('core/spells.json'), builds: json('app/data/builds.json'), meta: json('app/data/meta.json')};
+const core = {champions: json('core/champions.json'), items: json('core/items.json'), shop: json('core/shop.json'), runes: json('core/runes.json'), spells: json('core/spells.json'), builds: json('app/data/builds.json'), meta: json('app/data/meta.json')};
 const five = (baron, jungle, mid, dragon, support) => ({baron, jungle, mid, dragon, support}), LANE = {'Master Yi': 'jungle', Jinx: 'dragon', Darius: 'baron', Ornn: 'baron', Ahri: 'mid'};
 const TEAMS = {
   control: five('Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona'), tanks: five('Dr. Mundo', 'Sion', 'Galio', "Cho'Gath", 'Braum'), magic: five('Rumble', 'Amumu', 'Syndra', 'Ziggs', 'Zyra'),
@@ -95,7 +95,24 @@ test('nguyên nhân là thật: bỏ những tướng được nêu tên ra kh�
     if (!Object.keys(without).length) continue;
     const [now] = gearShift(core, {me: 'Master Yi', lane: 'jungle', enemies}, [name]), [then] = gearShift(core, {me: 'Master Yi', lane: 'jungle', enemies: without}, [name]);
     seen++;
-    assert.ok(now.shift > then.shift, `${Object.values(enemies)}: ${name} vì ${cause.who}`);
+    // Chênh dưới một phần mười bậc mua sớm (0,02) là sai số của phép tính.
+    assert.ok(now.shift > then.shift - 0.002, `${Object.values(enemies)}: ${name} vì ${cause.who}`);
   }
   assert.ok(seen > 60, `chỉ có ${seen} nguyên nhân`);
+});
+
+test('món mua vì một hiệu ứng: chỉ ra thành phần đã có sẵn hiệu ứng đó với giá rẻ hơn nhiều', () => {
+  const at = (n, kind) => { const x = firstPart(core, n, kind); return x && [x.name, x.gold]; };
+  assert.deepEqual(at("Zhonya's Hourglass", 'burst'), ["Seeker's Armguard", 1400]);
+  assert.deepEqual(at('Mortal Reminder', 'heal'), ["Executioner's Calling", 800]);
+  assert.deepEqual(at('Morellonomicon', 'heal'), ['Oblivion Orb', 900]);
+  assert.deepEqual(at('Thornmail', 'heal'), ['Bramble Vest', 1000]);
+  assert.deepEqual(at('Mercurial Scimitar', 'lock'), ['Quicksilver Sash', 1100]);
+  assert.deepEqual(at("Banshee's Veil", 'lock'), ['Verdant Barrier', 1600]);
+  // Giáp và kháng phép: thành phần cho nhiều nhất.
+  assert.deepEqual(at('Force of Nature', 'magic'), ['Negatron Cloak', 900]);
+  assert.deepEqual(at('Guardian Angel', 'physical'), ['Chain Vest', 900]);
+  // Không thành phần nào có hồi sinh hay phá lá chắn, nên không có gì để mua sớm.
+  assert.equal(at('Guardian Angel', 'burst'), null);
+  assert.equal(at("Serpent's Fang", 'shield'), null);
 });

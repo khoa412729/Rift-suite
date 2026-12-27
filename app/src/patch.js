@@ -61,7 +61,8 @@ export const older = (a, b) => age(a.v) === age(b.v) ? 0 : age(a.v) - age(b.v);
 /** Những bản đã dán mà Core của file này chưa có (`since`) và ra trước `before`, cũ trước mới sau. */
 const between = (list, since, before = null) => list.filter(p => age(p.v) > order(since) && (!before || age(p.v) < before)).sort(older);
 const coreWith = (core, list) => list.some(hasFacts) ? revised(core, Object.fromEntries(KINDS.map(k => [k, list.flatMap(p => p[k] ?? [])]))) : core;
-const KINDS = ['champions', 'items', 'runes'];
+/** `parts` là thành phần để ghép: patch notes ghi chúng chung mục với trang bị. */
+const KINDS = ['champions', 'items', 'runes', 'parts'];
 
 const titleOf = text => text.match(/(patch notes|cập nhật|patch)\s+(\d+\.\d+[a-z]?)\b/i);
 
@@ -71,14 +72,15 @@ export function readPatch(data, text) {
   const title = titleOf(text), v = title?.[2].toLowerCase() ?? null, date = dateIn(text, /cập nhật/i.test(title?.[1] ?? ''));
   const champ = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
   const item = new Map(Object.entries(data.items).filter(([, i]) => !i.start).flatMap(([n, i]) => [[plain(n), n], [plain(i.vn), n]]));
+  const piece = new Map(Object.entries(data.parts ?? {}).filter(([n]) => data.core?.shop.parts[n]).flatMap(([n, vn]) => [[plain(n), n], [plain(vn), n]]));
   const rune = new Map(Object.entries(data.runes).flatMap(([n, r]) => [[plain(n), n], [plain(r.vn), n]]));
-  const found = {champions: new Map(), items: new Map(), runes: new Map()}, unknown = [];
+  const found = {champions: new Map(), items: new Map(), runes: new Map(), parts: new Map()}, unknown = [];
   let part = null, now = null, waiting = null, lost = null, heading = '';
   const open = (kind, name) => { if (!found[kind].has(name)) found[kind].set(name, {name, worth: [], monsters: [], intro: '', blocks: []}); now = found[kind].get(name); heading = ''; };
   for (const [i, line] of lines.entries()) {
     const p = plain(line), arrow = line.includes('→'), next = lines[i + 1] ?? '';
     if (/^(aaa )?aram\b/.test(p) || HEAD.off.includes(p)) { part = now = waiting = lost = null; if (p === 'related articles' || p === 'bai viet lien quan') break; continue; }
-    const head = KINDS.find(k => HEAD[k].includes(p));
+    const head = KINDS.find(k => HEAD[k]?.includes(p));
     if (head) { part = head; now = waiting = lost = null; continue; }
     if (!part || /^\([a-z0-9]\)/i.test(line) && !arrow) continue;
     if (waiting && !arrow) {
@@ -99,6 +101,7 @@ export function readPatch(data, text) {
       }
     }
     if (!arrow && part === 'items' && item.has(p)) { open('items', item.get(p)); continue; }
+    if (!arrow && part === 'items' && piece.has(p)) { open('parts', piece.get(p)); continue; }
     if (!arrow && part === 'runes') { if (rune.has(p)) open('runes', rune.get(p)); else if (line.split(' ').length < 7) now = null; continue; }
     // Món app không dùng tới (đồ ghép, đồ của chế độ khác): đóng món trước lại để khỏi tính nhầm cho nó.
     if (!arrow && part === 'items' && line.split(' ').length < 7 && !/^(base stats|chi so co ban)/.test(p) && (/^(base stats|chi so co ban)/.test(plain(next)) || !next.includes('→') && next.split(' ').length > 8)) { now = null; continue; }
@@ -113,13 +116,13 @@ export function readPatch(data, text) {
   const since = data.since ?? data.patches?.[0]?.v ?? '', fresh = data.core && age(v) > order(since), core = fresh && coreWith(data.core.yard ?? data.core, between(data.mine ?? [], since, age(v))), count = fresh ? {all: 0, read: 0} : null;
   const facts = (kind, x) => {
     if (!fresh) return {};
-    const entry = core[kind][x.name], r = entry ? locate(entry, x.blocks) : {facts: []};
+    const entry = (kind === 'parts' ? core.shop.parts : core[kind])[x.name], r = entry ? locate(entry, x.blocks) : {facts: []};
     count.all += x.blocks.reduce((s, b) => s + b.lines.length, 0); count.read += r.facts.length;
     return r.facts.length ? {facts: r.facts} : {};
   };
   const list = kind => [...found[kind].values()].map(x => ({name: x.name, dir: verdict(x), ...x.monsters.length && x.monsters.every(Boolean) ? {lanes: ['jungle']} : {}, ...facts(kind, x)}));
-  const champions = list('champions'), items = list('items'), runes = [...found.runes.values()].map(x => ({name: x.name, ...facts('runes', x)})).filter(x => x.facts);
-  return champions.length || items.length || runes.length ? {v: v ?? 'không rõ', date, champions, items, ...runes.length ? {runes} : {}, unknown, count} : null;
+  const champions = list('champions'), items = list('items'), only = kind => [...found[kind].values()].map(x => ({name: x.name, ...facts(kind, x)})).filter(x => x.facts), runes = only('runes'), parts = only('parts');
+  return champions.length || items.length || runes.length || parts.length ? {v: v ?? 'không rõ', date, champions, items, ...runes.length ? {runes} : {}, ...parts.length ? {parts} : {}, unknown, count} : null;
 }
 
 const TIER = '2', LANE_ID = {1: 'mid', 2: 'baron', 3: 'dragon', 4: 'support', 5: 'jungle'};
@@ -256,8 +259,8 @@ export function restoreUpdates(data, text) {
   out.gone = [...new Set(list(raw.gone))].filter(n => own(data.items, n));
   const facts = (l, champion) => { const good = list(l).filter(f => sound(champion, f)).map(({key, was, now}) => ({key, was, now})); return good.length ? {facts: good} : {}; };
   const rows = (l, ok, champion) => list(l).filter(x => ok(x?.name) && Number.isInteger(x.dir) && Math.abs(x.dir) <= 2).map(({name: n, dir, lanes, facts: f}) => ({name: n, dir, ...Array.isArray(lanes) && lanes.every(k => LANES.includes(k)) ? {lanes} : {}, ...facts(f, champion)}));
-  const runes = l => { const good = list(l).filter(x => own(data.runes, x?.name)).map(x => ({name: x.name, ...facts(x.facts, false)})).filter(x => x.facts); return good.length ? {runes: good} : {}; };
-  for (const p of list(raw.patches)) if (typeof p?.v === 'string' && p.v.length < 20 && (p.date === null || /^\d{4}-\d\d-\d\d$/.test(p.date))) out.patches.push({v: p.v, date: p.date, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false), ...runes(p.runes)});
+  const only = (kind, l, from) => { const good = list(l).filter(x => own(from ?? {}, x?.name)).map(x => ({name: x.name, ...facts(x.facts, false)})).filter(x => x.facts); return good.length ? {[kind]: good} : {}; };
+  for (const p of list(raw.patches)) if (typeof p?.v === 'string' && p.v.length < 20 && (p.date === null || /^\d{4}-\d\d-\d\d$/.test(p.date))) out.patches.push({v: p.v, date: p.date, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false), ...only('runes', p.runes, data.runes), ...only('parts', p.parts, data.core?.shop.parts)});
   for (const [k, b] of dict(raw.builds)) {
     const [n, l] = k.split('|');
     if (champ(n) && LANES.includes(l) && list(b?.items).length === 5 && b.items.every(thing) && thing(b.boots)) out.builds[k] = {items: b.items, boots: b.boots};
