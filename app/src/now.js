@@ -66,5 +66,14 @@ export function selfLines(data, draft) {
   return [brief(`${draft.lane === 'jungle' ? 'Dọn rừng phía mình' : draft.lane === 'support' ? 'Đi cùng đội' : 'Ăn lính gần trụ'}, ${duel}, ${join2}.`), own(data, draft.me) ? pressLine(pressPlan(core, draft), draft.trail) : chains(core, draft.me) ? 'Dùng R ngay khi vào giao tranh: mỗi lần hạ gục kéo dài R, chuyển liền sang mục tiêu kế tiếp.' : null];
 }
 
+/** Quân số lúc này bảo rút, bảo lấy mục tiêu trước hay bảo chờ thì lời dặn lúc bạn đang mạnh hay đang yếu phải theo việc đó. Không có gì khác thường thì trả về null. */
+export function heldLine(data, draft, mode, prize, trail) {
+  if (draft.weak) return mode === 'take' && !rideLines(data, draft) ? `Đi cùng đội để lấy ${prize ?? 'mục tiêu'}, đứng sau đồng đội khi địch tới tranh.` : null;
+  if (mode === 'leave') return 'Không ở lại giao tranh dù đang mạnh: bị hạ gục lúc này là mất cả tiền thưởng lẫn mục tiêu.';
+  const p = own(data, draft.me) && mode === 'take' ? pressPlan(coreOf(data), draft) : null;
+  if (p) return `Đứng chắn giữa ${p.target} và đồng đội, dùng ${p.tool} cản ${p.target} trong lúc đội lấy ${prize ?? 'mục tiêu'}.`;
+  return trail || mode === 'wait' ? selfLines(data, {...draft, trail: true})[1] : null;
+}
+
 /** Lời dặn viết sẵn của một tướng, bỏ phần bảo mua trang bị vì khối "Mua tiếp" đã tính món cho đúng trận này. */
 export const unbuy = s => s?.replace(/, mua [^,.]*/gu, '').replace(/(^|\. )Mua [^,.]*(?:, |\.\s?)(\p{L})?/gu, (_, a, b) => a + (b ?? '').toUpperCase()).trim();

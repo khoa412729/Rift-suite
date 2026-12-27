@@ -5,7 +5,7 @@ import {makeBuild, roomFor} from './build.js';
 import {makePlan, whenFed} from './play.js';
 import {fightLines} from './fight.js';
 import {coreOf, rideLines, SAVES} from './tell.js';
-import {leaveLines, selfLines, takeLines} from './now.js';
+import {heldLine, leaveLines, takeLines} from './now.js';
 import {targets} from './field.js';
 import {baronNeed} from './map.js';
 import {peakOf} from './team.js';
@@ -62,7 +62,7 @@ function allyTalk(data, draft, ally, prey) {
 }
 
 /** Hơn hay kém người, và ai còn Trừng Phạt: lấy mục tiêu lớn, phá trụ hay lùi lại. Đủ mười người thì không nói gì.
- *  `mode`: leave là phải rút, take là lấy mục tiêu trước (`prize`), fight là nên chủ động giao tranh, không có thì vẫn giao tranh như thường. */
+ *  `mode`: leave là phải rút, take là lấy mục tiêu trước (`prize`), fight là nên chủ động giao tranh, wait là không nên chủ động, không có thì vẫn giao tranh như thường. */
 function chance(data, draft, away) {
   const gone = side => Object.values(draft[side]).filter(n => away.includes(n)), lost = gone('allies'), down = gone('enemies'), a = 5 - lost.length, b = 5 - down.length;
   if (a === 5 && b === 5) return {text: null};
@@ -71,7 +71,7 @@ function chance(data, draft, away) {
   const foe = draft.enemies.jungle, theirs = !down.includes(foe), mate = draft.allies.jungle, ours = !lost.includes(mate), need = baronNeed(data, [draft.me, ...Object.values(draft.allies).filter(n => !lost.includes(n))]);
   if (a === b) {
     const worth = l => l.reduce((s, {lane, n}) => { const r = role(coreOf(data), n, lane); return s + (r ? r.harm + (r.tough + r.open + r.guard) * 0.4 : 1) * (draft.strong.includes(n) ? 1.6 : 1); }, 0), rows = side => Object.entries(draft[side]).filter(([, n]) => away.includes(n)).map(([lane, n]) => ({lane, n})).sort((x, y) => worth([y]) - worth([x])), [mine, other] = [rows('allies'), rows('enemies')], gap = worth(other) - worth(mine);
-    return {mode: gap > 0.35 ? 'fight' : null, text: `Hai đội còn ${COUNT[a]} tướng${gap > 0.35 ? `, địch thiếu ${other[0].n}: có thể chủ động giao tranh.` : gap < -0.35 ? `, đội ta thiếu ${mine[0].n}: không chủ động giao tranh.` : ': chỉ giao tranh khi địch sai vị trí.'}`};
+    return {mode: gap > 0.35 ? 'fight' : gap < -0.35 ? 'wait' : null, text: `Hai đội còn ${COUNT[a]} tướng${gap > 0.35 ? `, địch thiếu ${other[0].n}: có thể chủ động giao tranh.` : gap < -0.35 ? `, đội ta thiếu ${mine[0].n}: không chủ động giao tranh.` : ': chỉ giao tranh khi địch sai vị trí.'}`};
   }
   // Địch còn nhiều nhất hai người và kém ít nhất hai người: giao tranh không còn là việc chính.
   const left = `Địch chỉ còn ${COUNT[b]} tướng`, no = theirs || !foe ? '' : ' và không có Trừng Phạt', mode = b < 3 && a - b > 1 ? 'take' : null;
@@ -111,7 +111,7 @@ export function runLive(data, m, live) {
   // Người vắng mặt không được giao việc gì ở bất cứ khối nào.
   const moment = live.away.length ? makePlan(data, now) : plan;
   if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), mode === 'leave' || mode === 'take').filter(Boolean).forEach(x => add(x.tag, null, [x.text]));
-  if (live.self !== 'even') add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [(live.self === 'ahead' && live.team === 'behind' ? selfLines(data, {...now, trail: true})[1] : null) ?? moment.states[live.self]]);
+  if (live.self !== 'even' && (foes || !m.them.length)) add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [heldLine(data, now, mode, prize, live.team === 'behind') ?? moment.states[live.self]]);
   if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines);
   if (live.ally) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
   const covered = fed ? fed.lines.join(' ') : '', leave = foes && mode === 'leave' ? spare(leaveLines(data, now), covered) : null, take = mode === 'take' ? takeLines(data, now, prize, smite) : null, sure = leave ?? take;

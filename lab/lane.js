@@ -46,7 +46,7 @@ export function lanePlan(core, me, foe, lane) {
   if (!known(core, me) || !known(core, foe)) return null;
   const main = mainOf(core, me, lane), theirs = kitOf(core, foe), slip = slipOf(core, foe), step = slipOf(core, me), [passive] = theirs, ranged = n => unit(core, n, []).range >= FAR, far = ranged(foe) && !ranged(me);
   // Chiêu chặn được đúng một chiêu hay một khống chế: phải đợi địch dùng rồi mới ra chiêu chính.
-  const block = main ? basic(theirs).find(({f}) => has(f, 'guard', 'immune') && !(has(f, 'ally') && !has(f, 'shield')) && most(f, 'dr') < 80 && (main.lock || most(f, 'guard') > 0))?.key ?? null : null;
+  const block = main ? basic(theirs).find(({f}) => has(f, 'guard', 'immune') && !(has(f, 'ally') && !has(f, 'shield', 'mshield')) && most(f, 'dr') < 80 && (main.lock || most(f, 'guard') > 0))?.key ?? null : null;
   // Lướt bằng cách chọn mục tiêu và hồi nhanh: còn lính đứng gần là còn chỗ để lướt đi.
   const hop = !slip && basic(theirs).find(({f}) => has(f, 'dash') && has(f, 'aimed') && (has(f, 'reset') || coolOf(f) <= 7))?.key || null;
   return {

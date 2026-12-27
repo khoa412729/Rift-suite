@@ -22,6 +22,7 @@ test('đối thủ làm chiêu chính trượt hay mất tác dụng bằng chi�
   assert.equal(vs('Aatrox', 'Malphite').plate, 'W');
   assert.equal(vs('Aatrox', 'Dr. Mundo').first, 'knockup');
   assert.ok(vs('Aatrox', 'Garen').still && !vs('Aatrox', 'Fiora').still);
+  assert.equal(vs('Aatrox', 'Morgana').block, 'E', 'lá chắn phép của Morgana chặn khống chế');
   assert.ok(!vs('Aatrox', "Kai'Sa").still, "Kai'Sa tàng hình được bằng E");
   assert.ok(vs('Aatrox', 'Teemo').far && !vs('Aatrox', 'Garen').far);
 });

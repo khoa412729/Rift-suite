@@ -246,6 +246,20 @@ test('một chiêu của Yuumi chỉ được giao cho một việc trước: c�
   assert.ok(seen > 40, `${seen}`);
 });
 
+test('lời dặn khi bạn đang mạnh không trái với việc phải rút, phải lấy mục tiêu hay phải chờ', () => {
+  const push = /[Cc]hủ động (?:bắt|giao tranh)|[ÉéEe]p (?:trụ|giao tranh)|[Đđ]ẩy liên tục|[Vv]ây trụ|[Xx]âm nhập|[Gg]ây áp lực|đi trước/u, mine = x => x.advice.find(l => l.tag === 'Bạn đang mạnh')?.text ?? '', foes = ['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami'];
+  for (const [lane, me, us] of [['baron', 'Aatrox', ['Vi', 'Orianna', 'Jinx', 'Lulu']], ['baron', 'Fiora', ['Vi', 'Orianna', 'Jinx', 'Lulu']], ['dragon', 'Jinx', ['Camille', 'Vi', 'Orianna', 'Lulu']], ['jungle', 'Vi', ['Camille', 'Orianna', 'Jinx', 'Lulu']], ['mid', 'Ziggs', ['Camille', 'Vi', 'Jinx', 'Lulu']], ['support', 'Leona', ['Camille', 'Vi', 'Orianna', 'Jinx']]]) {
+    const side = [...us]; side.splice(LANES.indexOf(lane), 0, null);
+    const m = play(lane, me, side, foes);
+    for (const away of [us, us.slice(0, 2), us.slice(0, 1)]) { const x = now(m, {self: 'ahead', away}); assert.match(x.clash.verdict, /lùi về trụ/); assert.ok(mine(x), me); assert.doesNotMatch(mine(x), push, `${me} thiếu ${away.length}`); }
+  }
+  const m = play('baron', 'Aatrox', [null, 'Vi', 'Orianna', 'Jinx', 'Lulu'], foes);
+  const take = now(m, {self: 'ahead', away: ['Garen', 'Lee Sin', 'Ahri']}); assert.match(take.clash.verdict, /lấy Baron/); assert.match(mine(take), /Baron/); assert.doesNotMatch(mine(take), push);
+  const wait = now(m, {self: 'ahead', away: ['Jinx', 'Nami']}); assert.match(wait.clash.verdict, /không chủ động giao tranh/); assert.ok(mine(wait)); assert.doesNotMatch(mine(wait), push);
+  assert.match(now(m, {self: 'behind', away: ['Garen', 'Lee Sin', 'Ahri']}).advice.find(l => l.tag === 'Bạn đang yếu').text, /cùng đội.*Baron/, 'đội lấy Baron thì không bảo ở lại ăn lính');
+  assert.equal(mine(now(m, {self: 'ahead', away: foes})), '', 'địch không còn ai thì không nói bắt ai');
+});
+
 test('đội hình chưa đủ vẫn dùng được, không có tên bịa', () => {
   for (let i = 0; i < 60; i++) {
     const s = randomMatch(i, {upTo: 1 + i % 9}), m = runMatch(data, s);
