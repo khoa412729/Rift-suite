@@ -51,7 +51,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 | Leona, hỗ trợ | 29% (47%) | 85% | 85% | 10% | 9% (76%) | 28% |
 | Yuumi, hỗ trợ | 56% | 100% | 100% | 25% | 39% (39%) | 43% |
 
-Câu giao tranh của cả 144 tướng nay do Lab tính. Phần đi đường và cách thắng của đội ở bước Sẵn sàng vẫn dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay; bước Cấm và Chọn thì không.
+Câu giao tranh của cả 144 tướng nay do Lab tính. Phần đi đường và cách thắng của đội ở bước Sẵn sàng vẫn dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay; bước Cấm và Chọn thì không. Chặng 8 bỏ dần chỗ này theo từng tướng.
 
 **Core** đã đủ 144 tướng, 116 trang bị, 34 ngọc, 9 phép, theo bản 7.3i. Còn thiếu: 188 chiêu mới có tầm ước lượng, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), mức tăng sức mạnh của từng loại Rồng.
 
@@ -203,9 +203,48 @@ Khu "Tình huống trong trận" ở cuối bước Sẵn sàng thành một bư
 
 **Chỗ còn yếu:** ngoài Yi và Yuumi, câu cho lúc người chơi đang mạnh hoặc đang yếu và câu đối phó tướng địch đang mạnh vẫn là câu viết sẵn. Mức ảnh hưởng của một tướng "đang mạnh" (nặng gấp 1,6 lần) là con số ước lượng, chưa đo được từ trận thật.
 
-### Đề xuất tiếp theo, chưa duyệt
-8. Lab tính nhịp đi đường, thay bảng chấm tay `rhythm.json`.
-9. Bỏ dần các nhãn gán tay còn lại ở bước Sẵn sàng.
+### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
+Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.
+
+Cách làm cho mỗi tướng:
+1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
+2. Đọc toàn bộ chữ app đưa ra cho mọi đường tướng đó đi, trước nhiều đội hình.
+3. Sửa Core và Lab theo nguyên tắc chung, không viết riêng cho một tướng; thêm tên tướng vào `DONE`.
+4. Qua bộ đề chung `yi-lab/common.mjs`: đi lệch vị trí ở mọi đường, và 18 tình huống giữa trận (mua tiếp món nào, ai vắng mặt, ai đang mạnh, bạn đang yếu). Tướng bám vào đồng đội như Yuumi có bộ đề riêng.
+5. Chạy lại mọi bộ đề cũ, `app/tests/own.test.mjs` và bộ kiểm tra màn hình.
+
+| Tướng | Trước trận | Trong trận | Ghi chú |
+|---|---|---|---|
+| Aatrox (Baron, rừng) | 39/39 | 25/25 | Đề riêng, lần chấm đầu: 6/23 và 4/7 |
+| Ahri (giữa) | 40/40 | 25/25 | Đề riêng, lần chấm đầu: 13/24 và 3/7 |
+| Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
+| Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
+
+Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Yi: 77/79 trước trận, 58/59 trong trận; thêm đề "bạn đang yếu" thì 65/68. Bộ luật chung trong `own.test.mjs` khi áp cho cả bốn tướng hỏng 14 luật ở lần đầu.
+
+**Aatrox đã làm đổi những gì cho cả suite:**
+- Đi đường: Lab chỉ ra chiêu nào của đối thủ chặn, né hay thoát khỏi chiêu chính của mình, chiêu nào phải né trước (`lab/lane.js`). Chiêu kéo được xếp trên chiêu làm chậm.
+- Lý do chọn: không còn vừa khen vừa chê sát thương lên cùng một địch; đấu sĩ đánh gần không còn được khen là bảo vệ đồng đội. Khi chưa biết đội hình nào, tướng đã làm xong nêu điểm mạnh Lab tính được thay cho tên loại tướng.
+- Trang bị: trong những người làm món xuyên giáp hay món hạ nhanh đáng giá, người dày giáp hay nhiều máu nhất được nêu tên trước.
+- Kế hoạch đội: đội mạnh sớm thì ghi rõ ai mạnh sớm, bỏ người đang yếu hơn ở đường của mình; hai đội không còn được mô tả bằng hai lối đánh trái nhau.
+- Giao tranh: tướng càng đánh lâu càng lợi được dặn đợi thêm khống chế nào của địch rồi mới ở lại tới cùng; trước đây câu này giống nhau ở mọi trận. Câu dạy dùng chiêu 1 cũng vậy: nay nêu tên những tướng địch không có chiêu thoát.
+- Mối đe dọa: chỉ bảo chờ chiêu cuối khi chiêu đó khống chế được mình; chiêu cuối kết liễu thì dặn rút khi máu xuống thấp. Chiêu đã được dặn ở phần diễn biến thì phần này và lời nhắc cuối nói điều khác.
+- Trong trận: lúc bạn đang mạnh, câu dặn theo bộ chiêu và theo thế của cả đội.
+
+**Ahri đã làm đổi những gì cho cả suite:**
+- Đi đường: Lab xác định chiêu mở đầu của mỗi tướng (`keyOf` trong `lab/lane.js`), rồi chỉ ra ai có tường chắn đạn, lá chắn khống chế, tàng hình hay chạy nhanh để tránh đúng chiêu đó. Đối thủ không có chiêu thoát thì được dặn thời điểm dùng.
+- Lý do chọn: chiêu khống chế mạnh không còn bị chê là kém giá trị chỉ vì địch ít chiêu để ngắt hay ít người áp sát; sát thương chuẩn không còn bị gọi là sát thương theo máu; "kém hiệu quả" chỉ nêu trước người có giáp hoặc kháng phép cao thật. Điểm xếp hạng giữ nguyên, chỉ đổi lý do được nêu.
+- Dồn chiêu từ xa: câu lúc đang mạnh nêu bắt ai, bằng chiêu nào, đợi địch dùng chiêu gì; câu cuối trận nêu ai dễ áp sát mình nhất, hoặc hạ xong người đầu thì chuyển sang ai.
+- Không trái nhau: khống chế đã dành cho mục tiêu của mình thì lời dặn chung không bảo dành cho kẻ áp sát; mục tiêu cũng đang mạnh thì dặn đi bắt cùng đồng đội.
+- Dung lượng: chủ dự án bỏ giới hạn dung lượng của file, vì file chạy offline và mỗi tướng sẽ thêm một phần riêng.
+
+**Yi và Yuumi được đưa lên cùng mức với Aatrox và Ahri** (chủ dự án hỏi hai tướng này đã dùng được thật chưa; câu trả lời lúc đó là chưa trọn):
+- Yuumi: bỏ mọi câu viết cho người tự đi bộ, tự dọn lính, tự đi hạ gục, cắm mắt một mình. Thẻ của từng tướng địch nói lá chắn dành cho ai trước và khi nào được rời ra; lúc yếu thế nêu đích danh ai hạ gục được Yuumi.
+- Yi: nhiệm vụ nêu hạ ai trước rồi chuyển sang ai; cuối trận nêu ai khống chế được từ xa; chiêu 1 chỉ được dặn giữ để né cho một tướng địch, các tướng khác thì chờ họ dùng chiêu trước.
+- Người đánh gần trong một đội đánh xa: câu về lối đánh nói rõ việc của mình, không bảo tự cấu rỉa hay thả diều. Tướng nào làm sau cũng dùng chung phần này.
+- Bạn đang yếu: phần giao tranh của mọi tướng lao vào, xạ thủ và pháp sư đổi thành đi sau đồng đội, chỉ kết liễu người đã thấp máu. Trước đây câu này y như lúc cân sức.
+- Mục "Dành chiêu cho ai" chỉ còn việc của đồng đội và chiêu ngắt của mình, vì cách dùng chiêu của mình đã có ở thẻ tướng địch và từng nói khác nhau.
+- Trang bị, mọi tướng: món thêm giáp chỉ nêu tên người gây sát thương vật lý (trước đây có lúc nêu Zyra); đã có món giảm hồi máu thì không khuyên món thứ hai.
 
 ## Luật giữ hướng
 

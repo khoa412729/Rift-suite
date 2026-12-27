@@ -1,8 +1,9 @@
 // Viết kết luận của lab/now.js thành câu cho tab "Trong trận": rút khi kém người, lấy mục tiêu khi hơn hẳn người, đối phó tướng địch đang mạnh.
 import {join} from './base.js';
-import {coreOf, rideLines, isReady, brief, LANE} from './tell.js';
-import {VERB} from './fight.js';
-import {leavePlan, facePlan, chains, helpOf} from '../../lab/now.js';
+import {coreOf, rideLines, isReady, own, brief, fightLines as chase, heardIn, LANE} from './tell.js';
+import {VERB, catches} from './fight.js';
+import {laneLines} from './lane.js';
+import {leavePlan, facePlan, chains, helpOf, pressPlan} from '../../lab/now.js';
 
 const inCore = (data, me) => Boolean(data.core?.champions[me]);
 const ANSWER = {gone: 'né', guard: 'chặn'};
@@ -14,7 +15,7 @@ export function leaveLines(data, draft) {
   if (p.host) return {title: `Giúp ${p.host} rút lui`, lines: [`Bám ${p.host}, dùng ${p.shield} để chặn sát thương trong lúc ${p.host} rút về trụ.`, p.slow && `Địch đuổi theo thì dùng ${p.slow} để làm chậm cả nhóm, không dùng để mở giao tranh.`].filter(Boolean)};
   const {grab: g, answer: a, run, stop, slow} = p;
   return {title: 'Rút về trụ', lines: [
-    g && (a ? a.kind === 'immune' ? `Giữ ${a.key} để không bị ${g.key} của ${g.who} khống chế trong lúc rút.` : `Giữ ${a.key} để ${ANSWER[a.kind]} ${g.key} của ${g.who} trong lúc rút.` : `Rút trước khi ${g.who} vào tầm: ${g.key} của ${g.who} ${VERB[g.kind]} được người đang rút.`),
+    g && (a ? a.kind === 'immune' ? `Giữ ${a.key} để không bị ${g.key} của ${g.who} khống chế trong lúc rút.` : `Giữ ${a.key} để ${ANSWER[a.kind]} ${g.key} của ${g.who} trong lúc rút.` : `Rút trước khi ${g.who} vào tầm: ${g.key} của ${g.who} ${catches(g.kind, 'người đang rút')}.`),
     run && (run.fast ? `Dùng ${run.key} để tăng tốc và rút về trụ.` : `Dành ${run.key} để thoát thân, không dùng để lao vào địch.`),
     stop ? `Dùng ${stop.key} ${VERB[stop.kind]} người đuổi theo gần nhất.` : slow && `Dùng ${slow} làm chậm người đuổi theo gần nhất.`,
   ].filter(Boolean).slice(0, 3)};
@@ -26,29 +27,79 @@ export function takeLines(data, draft, prize, smite) {
   return {title: boss ? 'Lấy Baron' : 'Phá trụ', lines: [
     ride && (ride.hits ? `Bám ${ride.host}, dùng ${ride.shield} để tăng tốc độ đánh lên ${boss ? 'Baron' : 'trụ'}.` : `Bám ${ride.host}, giữ ${ride.shield} cho lúc địch tới tranh.`),
     boss && draft.lane === 'jungle' && (smite ? 'Giữ Trừng Phạt cho lượt kết liễu, không dùng sớm.' : 'Dùng Trừng Phạt ngay khi vào hang để lấy Baron nhanh hơn.'),
-    left.length > 0 && `${join(left)} tới tranh thì hạ ngay, không đuổi theo ra xa.`,
+    left.length > 0 && `${join(left)} tới tranh thì ${ride ? 'cả đội ' : ''}hạ ngay, không đuổi theo ra xa.`,
   ].filter(Boolean)};
 }
 
-/** Đối phó một tướng địch đang mạnh, tính từ bộ chiêu. Tướng chưa dùng cách chơi do Lab tính thì trả về null. `spells`: hai phép đang mang. */
-export function faceLines(data, draft, foe, spells = []) {
+/** Rời người đang bám để đánh một đòn: tướng địch này cho phép lúc nào. */
+const outLine = (p, foe) => p.kills ? `Không rời ${p.host} khi ${foe} ở gần: ${foe} hạ gục bạn rất nhanh.` : p.leave ? `Chỉ rời ${p.host} khi ${foe} đã dùng ${p.leave.key}.` : `${foe} khó bắt được bạn: có thể rời ${p.host} đánh một đòn khi chỉ có ${foe} ở gần.`;
+/** Đối phó một tướng địch, tính từ bộ chiêu. Tướng chưa dùng cách chơi do Lab tính thì trả về null. `spells`: hai phép đang mang; `lead`: câu đầu của phần giao tranh, đã dặn chờ chiêu nào thì không dặn né chiêu đó; `busy`: chiêu né đã dành cho tướng khác. */
+export function faceLines(data, draft, foe, spells = [], lead = '', busy = false) {
   const core = data.core && coreOf(data), ready = isReady(data, draft.me), p = core ? facePlan(core, draft, foe) : null;
   if (!p || !p.host && !ready) return null;
   if (p.host) {
-    const near = p.near ? `áp sát ${p.host}` : 'bắt đầu gây sát thương';
-    if (p.calm) return [p.other ? `${foe} khó đe dọa ${p.host}: vẫn giữ ${p.shield} cho lúc ${p.other} tấn công.` : `${foe} khó đe dọa ${p.host}: dùng ${p.shield} như bình thường.`];
+    const near = p.near ? `áp sát ${p.host}` : 'bắt đầu gây sát thương', out = outLine(p, foe), {guard} = rideLines(data, draft), first = guard.who.includes(foe) ? [] : guard.who;
+    if (p.calm) return [p.other ? `${foe} khó đe dọa ${p.host}: vẫn giữ ${p.shield} cho lúc ${p.other} tấn công.` : `${foe} khó đe dọa ${p.host}: dùng ${p.shield} như bình thường.`, out];
+    // Lá chắn chỉ dành được cho một, hai người: gặp người khác thì nói rõ ai được ưu tiên.
+    if (first.length) return [out, `Giữ ${p.shield} để đối phó ${join(first)} trước, chỉ dùng trước ${foe} khi ${p.host} sắp bị hạ gục.`];
     return [p.key ? `Giữ ${p.shield} để tạo lá chắn cho ${p.host} khi ${foe} dùng ${p.key}.` : p.dives ? `Giữ ${p.shield} để tạo lá chắn cho ${p.host} khi ${foe} áp sát.` : `Giữ ${p.shield} để tạo lá chắn cho ${p.host} khi ${foe} tấn công.`,
-      spells.includes('Exhaust') && p.harm >= 0.5 && `Dùng Kiệt Sức lên ${foe} ngay khi ${foe} ${near}.`].filter(Boolean);
+      spells.includes('Exhaust') && p.harm >= 0.5 ? `Dùng Kiệt Sức lên ${foe} ngay khi ${foe} ${near}.` : out];
   }
-  const {deny, last, evade, lock} = p;
-  return [deny && LANE[deny.kind]?.(deny), last && LANE.undying(last), lock && (evade ? `Giữ ${evade} để né ${lock.key} của ${foe}${draft.leave ? ' trong lúc rút' : ', sau đó phản công'}.` : `Chỉ giao tranh khi ${foe} đã dùng ${lock.key}.`), p.rival && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 2);
+  const {deny, last, evade, faint, flee, lock, ends} = p;
+  // Chiêu cuối của người này đáng chờ nhất; sau đó là chiêu nào làm hỏng chiêu chính của mình, chiêu nào né được.
+  if (own(data, draft.me) && !draft.leave) {
+    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, met = laneLines(data, draft, foe, {live: true, heard: wait ?? ''}) ?? [];
+    return [last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, p.rival && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
+  }
+  // Phần giao tranh đã dặn chờ chiêu này thì chiêu né phải còn để vào ngay sau đó.
+  const waited = lock && !draft.leave && (busy || lock.kind && heardIn(lead)(lock));
+  if (!deny && !last && !lock && !draft.leave) return [faint && LANE[faint.kind] ? LANE[faint.kind](faint) : flee ? `${foe} khó giữ chân bạn nhưng còn ${flee} để thoát: chờ ${foe} dùng chiêu này rồi mới đuổi theo.` : `${foe} khó giữ chân bạn và không có chiêu thoát: ${evade ? `dùng ${evade} tới ${foe}` : `áp sát ${foe}`} ngay khi có cơ hội.`, p.rival && draft.live && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean);
+  return [deny && LANE[deny.kind]?.(deny), last && LANE.undying(last), waited ? lock.kind ? `Chỉ giao tranh khi ${foe} đã dùng ${lock.key}: chiêu này ${catches(lock.kind, 'bạn')}.` : `Lùi khỏi tầm của ${foe} khi máu xuống thấp: ${lock.key} của ${foe} gây rất nhiều sát thương.` : lock && busy ? `Tránh xa ${foe} trong lúc rút khi ${foe} còn ${lock.key}.` : lock && (evade ? `Giữ ${evade} để né ${lock.key} của ${foe}${draft.leave ? ' trong lúc rút' : ', sau đó phản công'}.` : `Chỉ giao tranh khi ${foe} đã dùng ${lock.key}.`), p.rival && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 2);
 }
 
+/** Mục tiêu cũng đang mạnh thì đi bắt cùng đồng đội. */
+const hunt = (t, fed) => `${fed ? 'Cùng đồng đội bắt' : 'Bắt'} ${t}`;
+/** Đang mạnh với bộ chiêu dồn sát thương từ xa. */
+function castLine({target: t, thin, tool, pin, flee, sturdy, fed}, trail) {
+  const how = pin ? `dùng ${pin.key} ${VERB[pin.kind]} rồi dồn chiêu` : 'dồn chiêu ngay khi vào tầm';
+  if (!thin) return trail ? `Dọn lính dưới trụ bằng ${tool}, dồn chiêu vào ${t} khi ${t} tiến quá sâu.` : `Vây trụ cùng đội, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính${sturdy ? `, không đứng trước ${sturdy}` : ''}.`;
+  return trail ? `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${how}, sau đó lấy trụ hoặc Rồng.` : `${fed ? hunt(t, fed) : `Chủ động bắt ${t}`}${flee ? ` khi ${t} đã dùng ${flee}` : ''}: ${how}, sau đó lấy trụ hoặc Rồng.`;
+}
+/** Đang mạnh: dồn vào ai, bằng chiêu nào, xong thì lấy gì. */
+function pressLine(p, trail) {
+  if (!p) return null;
+  if (p.cast) return castLine(p, trail);
+  const {target: t, wall, behind, tool, go, pin, flee, fed} = p, hold = pin ? ` rồi ${VERB[pin.kind]} bằng ${pin.key}` : '';
+  // Đội đang giữ trụ thì chờ địch tiến tới rồi phản công, không lao ra trước.
+  if (trail) return wall ? `Khi địch tiến tới trụ, dùng ${tool} hạ ${t} trước, sau đó phản công lấy trụ hoặc Rồng.` : brief(`${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}, sau đó lấy trụ hoặc Rồng.`, `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu${go ? `: dùng ${go} áp sát` : ''}.`);
+  if (wall) return brief(`Chủ động giao tranh cùng đội: dùng ${tool} hạ ${t}, buộc ${behind ?? 'tuyến sau'} lùi lại, sau đó lấy trụ hoặc Rồng.`, `Dùng ${tool} hạ ${t} trước, sau đó lấy trụ hoặc Rồng.`);
+  const lead = fed ? hunt(t, fed) : `Chủ động bắt ${t}`;
+  return brief(`${lead}${flee ? ` khi ${t} đã dùng ${flee}` : ''}: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}, sau đó lấy trụ hoặc Rồng.`, `${lead}: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}.`);
+}
+/** Đang mạnh với chiêu cuối được làm mới sau mỗi lần hạ gục: bắt ai trước, xong thì chuyển sang ai. */
+function chainLine(data, draft) {
+  const p = chase(data, draft);
+  if (!p) return 'Dùng R ngay khi vào giao tranh: mỗi lần hạ gục kéo dài R, chuyển liền sang mục tiêu kế tiếp.';
+  const {target: t, second, thin} = p, fed = draft.strong?.includes(t), then = second ? `hạ gục xong chuyển ngay sang ${second}` : 'hạ gục xong thì lấy trụ hoặc Rồng', go = thin ? `dùng R rồi Q tới ${t}` : 'dùng R khi địch đã vào tầm';
+  return draft.trail ? thin ? `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${go}, ${then}.` : `Khi địch tiến tới trụ, dùng R và hạ ${t} trước, ${then}.` : thin ? `${fed ? hunt(t, fed) : `Chủ động bắt ${t}`}: ${go}, ${then}.` : `Chủ động giao tranh cùng đội: dùng R, hạ ${t} trước, ${then}.`;
+}
 /** Bạn đang yếu và đang mạnh thì đổi cách chơi ra sao: [yếu, mạnh]. Vế nào Lab chưa có kết luận riêng thì là null. */
 export function selfLines(data, draft) {
   if (!isReady(data, draft.me)) return [null, null];
   const core = coreOf(data), rival = draft.enemies[draft.lane], help = helpOf(core, draft), duel = rival ? `tránh đấu tay đôi với ${rival}` : 'tránh đấu tay đôi', join2 = help ? `chỉ giao tranh khi ${help} khống chế được địch trước` : 'chỉ giao tranh cùng đội';
-  return [brief(`${draft.lane === 'jungle' ? 'Dọn rừng phía mình' : draft.lane === 'support' ? 'Đi cùng đội' : 'Ăn lính gần trụ'}, ${duel}, ${join2}.`), chains(core, draft.me) ? 'Dùng R ngay khi vào giao tranh: mỗi lần hạ gục kéo dài R, chuyển liền sang mục tiêu kế tiếp.' : null];
+  return [brief(`${draft.lane === 'jungle' ? 'Dọn rừng phía mình' : draft.lane === 'support' ? 'Đi cùng đội' : 'Ăn lính gần trụ'}, ${duel}, ${join2}.`), own(data, draft.me) ? pressLine(pressPlan(core, draft), draft.trail) : chains(core, draft.me) ? chainLine(data, draft) : null];
+}
+
+/** Quân số lúc này bảo rút, bảo lấy mục tiêu trước hay bảo chờ thì lời dặn lúc bạn đang mạnh hay đang yếu phải theo việc đó. Không có gì khác thường thì trả về null. */
+export function heldLine(data, draft, mode, prize, trail) {
+  if (draft.weak) return mode === 'take' && !rideLines(data, draft) ? `Đi cùng đội để lấy ${prize ?? 'mục tiêu'}, đứng sau đồng đội khi địch tới tranh.` : null;
+  if (mode === 'leave') return 'Không ở lại giao tranh dù đang mạnh: bị hạ gục lúc này là mất cả tiền thưởng lẫn mục tiêu.';
+  const p = own(data, draft.me) && mode === 'take' ? pressPlan(coreOf(data), draft) : null;
+  if (p?.cast) return `Đứng sau đồng đội, dùng ${p.pin?.key ?? p.tool} ${p.pin ? VERB[p.pin.kind] : 'lên'} ${p.target} khi ${p.target} tới tranh ${prize ?? 'mục tiêu'}.`;
+  if (p) return `Đứng chắn giữa ${p.target} và đồng đội, dùng ${p.tool} cản ${p.target} trong lúc đội lấy ${prize ?? 'mục tiêu'}.`;
+  const prey = mode === 'take' && isReady(data, draft.me) ? chase(data, draft)?.target : null;
+  if (prey) return `Cùng đội lấy ${prize ?? 'mục tiêu'}, chỉ rời ra hạ ${prey} khi ${prey} tới tranh.`;
+  return trail || mode === 'wait' ? selfLines(data, {...draft, trail: true})[1] : null;
 }
 
 /** Lời dặn viết sẵn của một tướng, bỏ phần bảo mua trang bị vì khối "Mua tiếp" đã tính món cho đúng trận này. */

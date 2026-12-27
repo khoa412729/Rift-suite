@@ -45,6 +45,8 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
   const lasting = one.filter(k => k.key !== 'R').reduce((s, k) => s + k.f.damage.filter(d => !['a', 'n'].includes(d.when[0]) && !Number(d.when[0])).reduce((x, d) => x + worth(u, d.terms, SOFT) * d.times * (d.when[0] === 's' ? Math.min(k.cool, 5) : 1), 0) / Math.max(1.5, k.cool / haste), 0);
   const jump = Math.max(own.some(({f}) => most(f, 'ms') >= 40) ? 550 : 0, ...kit.filter(({f}) => goes(f) && !some(f, 'ally') || some(f, 'unstoppable')).map(({f}) => Math.min(1100, f.range ?? 450)));
   const arrive = Math.max(0, ...own.filter(({key, f}) => (goes(f) || some(f, 'untouchable')) && !(key === 'R' && some(f, 'ally'))).map(({key, f}) => Math.min(1000, f.range ?? 450) * (key === 'R' ? 0.8 : 1) * (some(f, 'aimed', 'unstoppable', 'blink') ? 1.2 : 1)));
+  // Tướng đánh gần gây nhiều sát thương, không có chiêu nào cho đồng đội: khống chế dùng để hạ mục tiêu, ít khi giữ lại cho người khác.
+  const lone = m.near && harm > CARRY && !own.some(({f}) => some(f, 'ally', 'mend'));
   return {
     // Sát thương lên tướng đỡ đòn đã đủ giáp, và phần giữ được so với khi đánh mục tiêu mỏng: cao nhờ sát thương chuẩn, theo máu hoặc xuyên giáp.
     grind: (hard.p + hard.m + hard.t) * (m.near ? 0.85 : 1), pierce: (hard.p + hard.m + hard.t) / harm,
@@ -59,7 +61,7 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
     guard: own.reduce((s, {key, f}) => {
       const aid = some(f, 'ally') ? 0.1 + (some(f, 'save') ? 1.5 : 0) + (some(f, 'guard', 'cleanse', 'immune') ? 1 : 0) + (some(f, 'shield', 'mshield') ? 0.8 : 0) + (some(f, 'mend') ? 0.6 : 0) + (some(f, 'untouchable', 'stasis') ? 0.8 : 0) : some(f, 'mend') ? 0.6 : 0;
       const stop = some(f, ...HARD, 'push') ? (some(f, 'aimed', 'group') ? 0.5 : 0.35) * Math.min(1.3, 14 / coolOf(f, key)) : some(f, 'root', 'pull', 'ground') ? 0.3 : 0;
-      return s + aid * (key === 'R' ? 0.8 : 1) + (some(f, 'wall') ? 0.8 : 0) + stop * (some(f, 'cond') ? 0.4 : 1);
+      return s + aid * (key === 'R' ? 0.8 : 1) + (some(f, 'wall') ? 0.8 : 0) + stop * (some(f, 'cond') ? 0.4 : 1) * (lone ? 0.6 : 1);
     }, 0) - (rush > CARRY * 0.75 ? 0.6 : 0),
     grip: m.locks.reduce((s, l) => s + l.w, 0),
     // Sát thương của chiêu cuối diện rộng.
@@ -78,3 +80,9 @@ export const role = (core, name, lane) => !known(core, name) ? null : once(moved
   for (const p of PARTS) { const l = scale(core, p); let a = 0, b = l.length; while (a < b) { const c = a + b >> 1; if (l[c] < x[p]) a = c + 1; else b = c; } out[p] = a / l.length; }
   return out;
 });
+
+/** Đẩy lẻ được một mình: đánh gần, sát thương lên trụ tới từ đòn đánh, và khi vắng mặt thì đội không mất chiêu mở giao tranh hay chiêu cuối diện rộng. */
+export const sides = (core, name, lane) => {
+  const r = role(core, name, lane), m = r && measure(core, name, lane), part = m && m.deal.hits / m.deal.all;
+  return Boolean(r?.near) && r.open < 0.7 && r.wide < 0.5 && (part >= 0.65 || part >= 0.55 && m.deal.hits >= 1400);
+};

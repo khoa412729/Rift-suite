@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {role} from '../role.js';
+import {role, sides} from '../role.js';
 import {joins} from '../team.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, r = (n, l) => role(core, n, l);
@@ -74,4 +74,14 @@ test('đội ít sát thương là đội nhiều nhất một người gây sá
   const weak = l => 'weak' in ids('Alistar', 'support', ['Garen', 'Lee Sin', 'Ahri', 'Jinx'], l);
   for (const l of [['Malphite', 'Amumu', 'Galio', 'Ornn', 'Leona'], ['Lulu', 'Janna', 'Karma', 'Soraka', 'Nami']]) assert.ok(weak(l), l.join(', '));
   for (const l of [['Kayle', 'Fiddlesticks', "Vel'Koz", 'Zeri', 'Zyra'], ['Singed', 'Amumu', 'Lux', 'Vayne', 'Janna'], ['Kayle', 'Skarner', 'Mel', 'Jinx', 'Veigar']]) assert.ok(!weak(l), l.join(', '));
+});
+
+test('đẩy lẻ: phải đánh gần bằng đòn đánh và đội không mất chiêu mở giao tranh khi vắng mặt', () => {
+  for (const n of ['Fiora', 'Tryndamere', 'Jax', 'Camille']) assert.ok(sides(core, n, 'baron'), n);
+  for (const n of ['Aatrox', 'Malphite', 'Ornn', 'Teemo', 'Gwen']) assert.ok(!sides(core, n, 'baron'), n);
+});
+
+test('tướng đánh gần gây nhiều sát thương không được coi là người bảo vệ đồng đội', () => {
+  for (const n of ['Aatrox', 'Darius', 'Renekton']) assert.ok(r(n, 'baron').guard < 0.75, n);
+  assert.equal(ids('Aatrox', 'baron', [null, 'Vi', 'Orianna', 'Jinx', 'Lulu'], ['Garen', "Kha'Zix", 'Zed', "Kai'Sa", 'Nami']).guard, undefined);
 });

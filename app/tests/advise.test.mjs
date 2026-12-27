@@ -98,3 +98,10 @@ test('vị trí suy ra không trùng nhau và không chiếm vị trí của b�
     assert.ok(mineOf(s));
   }
 });
+
+test('mối lo còn lại sau các lượt cấm: nói rõ gây khó cho ai, không đếm ra số 0', () => {
+  for (const intendedPrimary of A.roster(data)) {
+    const primary = intendedPrimary, s = bare(...setup({intendedPrimary, playerRole: LANES.find(l => data.builds[primary][l])})), {remain} = A.banImpact(data, s);
+    for (const r of remain) assert.match(r.note, new RegExp(`^(khắc chế|gây khó cho) ${primary}$`), `${primary}: ${r.name} ${r.note}`);
+  }
+});

@@ -186,6 +186,13 @@ test('chọn: hợp vì loại sát thương và hợp vì tính theo máu trên
   const l = scorePick(data, draft({lane: 'support', enemies: {baron: 'Shen'}}), 'Galio').reasons.filter(r => /hiệu quả lên/.test(r.text));
   assert.deepEqual(l.map(r => r.text), ['Sát thương phép và theo máu hiệu quả lên Shen.']);
 });
+test('chọn: không chê một chiêu khống chế là kém giá trị chỉ vì địch ít chiêu để ngắt, không gọi sát thương chuẩn là sát thương theo máu', () => {
+  for (const enemies of [{baron: 'Tryndamere', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Draven', support: 'Pyke'}, {baron: 'Teemo', jungle: 'Nidalee', mid: 'Ziggs', dragon: 'Ashe', support: 'Janna'}, {baron: 'Malphite', jungle: 'Rammus', mid: 'Lissandra', dragon: 'Ashe', support: 'Leona'}]) {
+    const said = scorePick(data, draft({lane: 'mid', enemies}), 'Ahri').reasons.filter(r => !r.vague).map(r => r.text).join(' ');
+    assert.doesNotMatch(said, /E kém giá trị|theo máu/);
+    if (enemies.mid !== 'Lissandra') assert.doesNotMatch(said, /Sát thương phép kém hiệu quả/);
+  }
+});
 test('cấm: cặp chưa có trong bảng khắc chế thì Lab nói chiêu nào gây khó cho tướng dự định', () => {
   const known = new Set(data.counters.map(c => `${c.by}|${c.vs}`)), ban = plan => suggestBans(data, {...draft({lane: 'mid'}), plan}, 8);
   assert.ok(!known.has('Morgana|Ahri'));
@@ -226,7 +233,7 @@ test('lý do không nhắc lại con số thắng đã hiện sẵn, và không 
 });
 
 test('lý do nói địch không có hoặc có ít thứ gì thì đúng như vậy, kể cả thứ nằm ở tướng đã ghi trong bảng khắc chế', () => {
-  const core = coreOf(data), m = n => measure(core, n), can = (n, ...words) => m(n).kit.some(k => words.some(w => k.f.has.has(w))), said = new Set();
+  const core = coreOf(data), m = n => measure(core, n), can = (n, ...words) => m(n).kit.some(k => !k.f.has.has('self') && words.some(w => k.f.has.has(w))), said = new Set();
   const further = (a, b) => !m(a).near && !m(b).near && m(b).range > m(a).range, stuns = n => m(n).locks.filter(l => l.key !== 'P' && !l.cond && l.w >= 0.5).length > 0;
   const rules = me => [
     [/^Địch không có câm lặng/, f => can(f, 'silence'), 0], [/^Địch ít câm lặng/, f => can(f, 'silence'), 1],
@@ -241,4 +248,17 @@ test('lý do nói địch không có hoặc có ít thứ gì thì đúng như v
     }
   }
   assert.ok(said.size >= 6, [...said].join(' '));
+});
+
+test('không vừa khen vừa chê sát thương của một tướng lên cùng một địch', () => {
+  let both = 0;
+  for (let i = 0; i < 700; i++) {
+    const d = randomDraft(i, {full: true}), l = scorePick(data, d, d.me).reasons, good = l.find(r => r.id === 'tank' && r.mine && r.score > 0), bad = l.find(r => r.id === 'suits' && r.mine && r.score < 0);
+    if (good && bad) { both++; assert.ok(!good.names.some(n => bad.names.includes(n)), `${d.me}: ${good.text} ${bad.text}`); }
+  }
+});
+
+test('đấu sĩ đánh gần không được khen là ngăn địch áp sát hay bảo vệ đồng đội', () => {
+  const d = draft({lane: 'baron', allies: {jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Tryndamere', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Draven', support: 'Pyke'}}), shown = scorePick(data, d, 'Aatrox').reasons.filter(r => !r.vague).map(r => r.text).join(' ');
+  assert.doesNotMatch(shown, /ngăn được|Bảo vệ được/);
 });

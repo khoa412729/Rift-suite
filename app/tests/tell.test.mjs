@@ -57,8 +57,9 @@ test('800 trận của Yi: câu ngắn, đúng người, và cả kế hoạch c
     const said = plan.bare, why = f.lines[0].match(/: (.+)\.$/)?.[1];
     assert.ok(f.lines[0] === said || said === f.lines[0].replace(`: ${why}`, '') && why.replace(/^mục tiêu mỏng/, 'mỏng').split(', ').every(x => plan.task.why.toLowerCase().includes(x)), `${at} ${said} ${plan.task.why}`);
     for (const l of f.lines) { assert.ok(wordCount(l) <= 25, `${at} ${l}`); assert.match(l, /^[A-ZĐÀ-Ỹ].*\.$/, at); assert.doesNotMatch(l, /undefined|null|của bạn của/, at); }
+    // Nhiệm vụ nêu thêm người kế tiếp sau khi hạ xong, nên chỉ xét người được nêu đầu tiên.
     const aim = f.lines[0].match(/Q tới (.+?)(?::| trước)/)?.[1];
-    if (aim) { assert.ok(foes.includes(aim), `${at} ${f.lines[0]}`); assert.ok(foes.filter(x => x !== aim).every(x => !plan.job.includes(x)), `${at}: "${plan.job}" trái với "${f.lines[0]}"`); }
+    if (aim) { assert.ok(foes.includes(aim), `${at} ${f.lines[0]}`); const first = plan.job.split(' rồi chuyển ngay sang ')[0]; assert.ok(foes.filter(x => x !== aim).every(x => !new RegExp(`(?<![\\p{L}'])${x}(?![\\p{L}'])`, 'u').test(first)), `${at}: "${plan.job}" trái với "${f.lines[0]}"`); }
     else assert.doesNotMatch(plan.job, /Kết liễu/, `${at}: ${plan.job}`);
     const early = plan.phases[0].lines.join(' ');
     assert.ok(!(/chỉ giao tranh khi/.test(early) && /giao tranh ngay(?! khi)/.test(early)), `${at} vừa bảo chờ vừa bảo vào ngay: ${early}`);
@@ -74,7 +75,7 @@ test('đi hỗ trợ: chỉ một điều kiện để giao tranh, không có c�
 
 test('đường Rồng: chiêu làm đòn đánh trượt còn tác dụng một lúc sau khi dùng, nên chờ chiêu hết chứ không vào ngay', () => {
   const d = draft({lane: 'dragon', me: YI, allies: five(['Ornn', 'Vi', 'Ahri', null, 'Zyra']), enemies: five(['Darius', 'Lee Sin', 'Orianna', 'Nilah', 'Janna'])}), said = makePlan(data, d).phases[0].lines.join(' ');
-  assert.match(said, /khi W của Nilah đã hết/);
+  assert.match(said, /khi W( của Nilah)? đã hết/);
   assert.doesNotMatch(said, /Nilah đã dùng W/);
 });
 

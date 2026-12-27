@@ -4,6 +4,8 @@ export const BOT = ['dragon', 'support'];
 export const LANE_VN = {baron: 'đường Baron', jungle: 'rừng', mid: 'đường giữa', dragon: 'đường Rồng', support: 'hỗ trợ'};
 
 export const has = (data, name, tag) => Boolean(name) && data.champions[name].tags.includes(tag);
+/** Tên hai người đầu; người đang chơi là "bạn" và đứng trước. */
+export const namesFor = me => l => (s => s[0].toUpperCase() + s.slice(1))(join([...l.filter(n => n === me).map(() => 'bạn'), ...l.filter(n => n !== me)].slice(0, 2)));
 export const wordCount = s => s.trim().split(/\s+/).length;
 export const cap = (x, max) => Math.min(x, max);
 export const join = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} và ${l.at(-1)}`;
@@ -48,3 +50,6 @@ export const LANE_NAME = {baron: 'Baron', jungle: 'Rừng', mid: 'Giữa', drago
 export const num = n => String(Math.round(n * 10) / 10).replace('.', ',');
 export const pct = n => `${num(n)}%`;
 export const date = d => /^\d{4}-\d\d-\d\d/.test(d ?? '') ? d.slice(0, 10).split('-').reverse().join('/') : d ?? 'không rõ';
+
+/** Lời dặn viết cho người đang chơi nên gọi là "bạn", không gọi tên tướng. */
+export const toYou = (me, s) => s.replace(new RegExp(`(^|[.] )?(?<![\\p{L}'])${me.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}'])`, 'gu'), (_, start) => start === undefined ? 'bạn' : `${start}Bạn`);

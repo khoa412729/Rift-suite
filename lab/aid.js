@@ -70,7 +70,7 @@ const DIVE = 0.45, HEAVY = 1, STEP = 3;
 /** Rời khỏi người đang bám thì chiêu nào của đối thủ cùng đường bắt được mình: chiêu bắn xa, chiêu lướt tới, chiêu kéo.
  *  Chiêu phải áp sát mới trúng chỉ đáng ngại khi tướng đó có cách tới gần, nên tính vào chiêu dùng để tới gần. */
 const PULLED = 2.5, SHORT = 0.4, OUT = 0.3;
-function leaveOf(core, me, across) {
+export function leaveOf(core, me, across) {
   return across.flatMap(who => {
     const rows = trouble(core, me, who).filter(x => x.group === 'lock' && x.key !== 'R').map(x => ({...x, f: kitOf(core, who).find(k => k.key === x.key).f})), far = x => x.f.range >= 600 || ['dash', 'shot', 'pull'].some(w => x.f.has.has(w)), short = rows.filter(x => !far(x)).reduce((s, x) => s + x.w, 0);
     return rows.map(({f, ...x}) => ({...x, w: far({f}) ? x.w * (f.has.has('pull') ? PULLED : 1) + (f.has.has('dash') || f.has.has('pull') ? short : 0) : x.w * SHORT}));
@@ -96,5 +96,7 @@ export function ridePlan(core, {me, lane, allies, enemies, strong = [], live = f
     shield: kit.find(({f}) => f.has.has('ally') && f.effects.shield)?.key ?? null, ult: kit.at(-1).key,
     when: team && team.rush >= DIVE && rush.length > 1 ? 'dive' : danger?.w >= HEAVY ? 'lock' : 'calm', rush, danger: danger ?? null, follow: followOf(core, Object.values(mates)),
     leave: leaveOf(core, me, across),
+    // Chiêu thường gây sát thương từ chỗ đang bám: nhắm vào ai cũng được, không phải rời ra.
+    poke: kit.find(({key, f}) => key !== 'R' && f.damage.length && !f.has.has('ally'))?.key ?? null,
   };
 }

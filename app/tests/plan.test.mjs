@@ -26,7 +26,7 @@ test('kế hoạch đủ phần như app cũ: cách thắng, việc của mình,
 
 test('mẹo đánh đúng cặp cùng đường được đưa vào đầu trận', () => {
   const early = p => p.phases[0].lines.join(' ');
-  assert.match(early(plan('mid', 'Ahri', [], [null, null, 'Yasuo'])), /tường gió/);
+  assert.match(early(plan('mid', 'Ahri', [], [null, null, 'Yasuo'])), /từ ngoài đợt lính, chờ Yasuo dùng W/);
   assert.match(early(plan('support', 'Braum', [], [null, null, null, 'Miss Fortune'])), /khiên E/);
   for (const [me, vs, text] of data.duels) {
     const lane = LANES.find(l => data.builds[me][l]);
@@ -191,4 +191,15 @@ test('câu "địch không có mục tiêu mỏng" đúng với cả đội đ�
   assert.ok(yasuo('Malphite').includes('Dùng R ngay khi R của Malphite hất tung địch.'), yasuo('Malphite').join(' '));
   assert.doesNotMatch(yasuo('Garen').join(' '), /hất tung bằng R/);
   assert.equal(yasuo('Malphite').filter(t => /hất tung địch|tạo điều kiện/.test(t)).length, 1, 'không nói hai lần cùng một cách phối hợp');
+});
+
+test('không gọi ai là mạnh ở đầu trận khi người đó yếu hơn ở đường của mình', () => {
+  let seen = 0;
+  for (let i = 0; i < 500; i++) {
+    const d = randomDraft(i + 9000, {full: true}), plan = makePlan(data, d), said = plan.win.match(/^(.+) mạnh ở đầu trận:/)?.[1];
+    if (!said) continue;
+    seen++;
+    for (const e of plan.lanes) if (e.marks.slice(0, 3).filter(x => x < 0).length > 1) for (const n of e.us) assert.ok(!said.split(' và ').includes(n === d.me ? 'Bạn' : n), `#${i} ${d.me}: "${plan.win}" nhưng ${n} yếu hơn ${e.them}`);
+  }
+  assert.ok(seen > 20, `${seen}`);
 });

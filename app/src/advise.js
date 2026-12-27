@@ -1,7 +1,7 @@
 // Bước cấm và bước chọn: ai ngồi ghế nào, thông tin nào đã có ở lượt của người chơi, nên cấm ai, nên chọn ai.
 // Điểm và lý do lấy từ pick.js và Lab; file này chỉ ghép lại theo từng ô của màn hình.
 import {LANES, cap, join, damageOf, lanesOf} from './base.js';
-import {versus, scorePick, suggestBans, suggestPairs, suggestPicks, suggestTurn, assignLanes} from './pick.js';
+import {versus, scorePick, suggestBans, suggestPairs, suggestPicks, suggestTurn, assignLanes, strongAt} from './pick.js';
 import {combos} from './why.js';
 import {patchEffect} from './patch.js';
 import {ORDER, ROUNDS, UNKNOWN, slotOf, sideOf, mineOf, banNames, backupPool, nextSlot, slotHolding} from './state.js';
@@ -72,7 +72,7 @@ export function rankBans(data, s, limit = 3) {
     if (patch?.dir > 0) add(`Được tăng sức mạnh ở bản ${patch.v}.`, 'stat');
     if (flex > 1) add(`Đi được ${flex} vị trí, khó đoán trước.`, 'stat');
     if (after > 2 && (own?.value >= HURT || hurt.length > 1)) add(`Đội địch còn ${after} lượt chọn sau bạn, dễ nhắm vào lựa chọn của bạn.`, 'turn');
-    return speak({name: x.name, lane: x.lane, win: x.win, pick: x.pick, ban: x.ban, own, hurt, why, parts: {primary: level(own?.value ?? 0), pool: pool.length ? Math.ceil(hurt.length / pool.length * 3) : 0, meta: x.ban >= 40 ? 3 : x.ban >= 20 ? 2 : x.ban >= 8 ? 1 : 0}});
+    return speak({name: x.name, lane: x.lane, win: x.win, pick: x.pick, ban: x.ban, own, hurt, why, foils: Boolean(primary) && x.reasons[0].kind === 'countered', parts: {primary: level(own?.value ?? 0), pool: pool.length ? Math.ceil(hurt.length / pool.length * 3) : 0, meta: x.ban >= 40 ? 3 : x.ban >= 20 ? 2 : x.ban >= 8 ? 1 : 0}});
   });
 }
 /** Bảng khắc chế: hàng là tướng nên cấm, cột là tướng dự định và tướng thường dùng. */
@@ -84,10 +84,10 @@ export function counterMatrix(data, s, foes) {
 export function banImpact(data, s) {
   const lane = s.playerRole ?? 'support', bans = banNames(s), pool = s.championPool, left = pool.filter(n => !bans.includes(n)), lost = pool.filter(n => bans.includes(n)), primary = s.intendedPrimary, gone = Boolean(primary && bans.includes(primary));
   const targets = [...new Set([...(primary && !gone ? [primary] : []), ...left])], removed = bans.map(b => ({name: b, eases: targets.filter(t => severity(data, t, lane, b).value >= HURT)})).filter(x => x.eases.length).sort((a, b) => b.eases.length - a.eases.length);
-  const remain = rankBans(data, s, 6).filter(x => x.own?.value >= HURT || x.hurt.length).slice(0, 3), unknown = [...s.allyBans, ...s.enemyBans].filter(n => n === UNKNOWN).length, lines = [];
+  const remain = rankBans(data, s, 6).filter(x => x.foils || x.own?.value >= HURT || x.hurt.length).slice(0, 3).map(x => ({...x, note: x.own?.value >= 1.5 ? `khắc chế ${primary}` : x.foils || x.own?.value >= HURT ? `gây khó cho ${primary}` : `gây khó cho ${x.hurt.length} tướng thường dùng`})), unknown = [...s.allyBans, ...s.enemyBans].filter(n => n === UNKNOWN).length, lines = [];
   if (gone) lines.push(`${primary} đã bị cấm. ${left.length ? `Chuyển sang ${join(left.slice(0, 3))}.` : pool.length ? 'Không còn tướng thường dùng nào, cần chọn thêm.' : 'Cần chọn tướng dự định khác.'}`);
   else if (primary) {
-    const eased = removed.filter(x => x.eases.includes(primary)).map(x => x.name), worst = remain.find(x => x.own?.value >= HURT);
+    const eased = removed.filter(x => x.eases.includes(primary)).map(x => x.name), worst = remain.find(x => x.foils || x.own?.value >= HURT);
     if (eased.length) lines.push(`${primary} không còn phải lo ${join(eased.slice(0, 3))}, chọn sớm an toàn hơn.`); else if (bans.length) lines.push(`Các lượt cấm chưa loại tướng nào khắc chế ${primary}.`);
     if (worst) lines.push(`${worst.name} chưa bị cấm, là mối lo lớn nhất cho ${primary}.`);
   } else {
@@ -122,9 +122,9 @@ export function rankPicks(data, s, v) {
 }
 /** Lời giải thích cho một lựa chọn: các lý do mạnh nhất, rồi điều cần dè chừng. */
 export function explain(data, x) {
-  const good = x.reasons.filter(r => r.score >= 0.35 && !['main', 'meta'].includes(r.kind)).slice(0, 3), bad = x.reasons.filter(r => r.score <= -0.35 && r.kind !== 'meta').slice(0, 2), meta = x.reasons.find(r => r.kind === 'meta' && r.score > 0.3);
+  const clear = x.reasons.filter(r => !r.vague), good = clear.filter(r => r.score >= 0.35 && !['main', 'meta'].includes(r.kind)).slice(0, 3), bad = clear.filter(r => r.score <= -0.35 && r.kind !== 'meta').slice(0, 2), meta = x.reasons.find(r => r.kind === 'meta' && r.score > 0.3);
   if (good.length < 2 && meta) good.push(meta);
-  if (!good.length) good.push({text: `${data.champions[x.name].role}.`, src: 'kit', score: 0});
+  if (!good.length) good.push({text: strongAt(data, x.name, x.lane), src: 'kit', score: 0});
   return {good, bad};
 }
 /** Một lựa chọn khác, đặt cạnh tướng đứng đầu (`why` là lời giải thích của tướng đó): chỉ nêu điểm khác, vì điểm chung không giúp quyết định. */

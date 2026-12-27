@@ -25,7 +25,7 @@ function oneWay(core, a, b) {
   const chain = kb.find(({key, f}) => key !== 'P' && has(f, 'root') && has(f, 'trap', 'shot') && has(f, 'trap', 'cond')), first = locks.filter(l => l.kind !== 'push').sort((m, n) => n.w - m.w)[0];
   if (first && chain) add('chain', 2.5 * Math.min(1, 0.5 + first.w / 2), first.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root');
   // Đồng đội sống nhờ đòn đánh.
-  const hits = ramp(y.deal.hits / y.deal.all, 0.4, 0.65) * ramp(q.steady, 0.5, 0.8), frail = ramp(0.6 - q.tough, 0, 0.25), speed = ka.find(k => has(k.f, 'ally') && k.f.effects.as), reach = my('reach', 'ally') ?? ka.find(k => has(k.f, 'reach') && has(k.f, 'mend')), proc = my('proc', 'stun');
+  const hits = ramp(y.deal.hits / y.deal.all, 0.5, 0.65) * ramp(q.steady, 0.5, 0.8), frail = ramp(0.6 - q.tough, 0, 0.25), speed = ka.find(k => has(k.f, 'ally') && k.f.effects.as), reach = my('reach', 'ally') ?? ka.find(k => has(k.f, 'reach') && has(k.f, 'mend')), proc = my('proc', 'stun');
   if (speed) add('speed', 2.5 * hits, speed.key);
   if (reach && !y.near) add('reach', 2.5 * hits, reach.key);
   if (proc && !y.near) add('proc', 2 * hits, proc.key);

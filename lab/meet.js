@@ -4,7 +4,7 @@ import {once, known, most, moved, yard, from} from './unit.js';
 import {measure} from './measure.js';
 
 const has = (k, w) => k.f.has.has(w), of = (m, ...words) => m.kit.filter(k => words.some(w => has(k, w))), keys = l => l.map(k => k.key), sum = (l, f) => l.reduce((s, x) => s + f(x), 0), top = (l, f) => Math.max(0, ...l.map(f));
-const HARD = l => l.kind !== 'root', NOCLEAR = ['knockup', 'push', 'pull', 'suppress'], DENY = {dodge: 1.6, blind: 1.3, thorns: 1.8};
+const HARD = l => l.kind !== 'root', NOCLEAR = ['knockup', 'push', 'pull', 'suppress'], DENY = {dodge: 1.6, blind: 1.3, thorns: 1.8}, DEEP = 0.12;
 /** Tướng cận chiến có chiêu lao tới. */
 const comes = m => m.near ? Math.min(1, m.gap / 500) : 0;
 /** Khống chế dùng được ngay khi địch lao tới, không cần lao theo. */
@@ -36,10 +36,10 @@ const FACETS = {
   },
   // Lấy chiêu cuối của b: đáng giá khi chiêu đó trúng cả nhóm hoặc khống chế.
   steal(a, b) { const {f} = a.kit[4], r = b.kit[4]; return f.effects.steal?.some(e => !e.terms.length) ? [(has(r, 'group') ? 1 : 0.3) * (0.4 + (b.locks.find(l => l.key === 'R')?.w ?? 0)), ['R'], ['R']] : null; },
-  silence(a, b) { const k = of(a, 'silence'); return k.length ? [1 - b.deal.hits / b.deal.all, keys(k).slice(0, 1), []] : null; },
+  silence(a, b) { const k = of(a, 'silence').filter(k => !has(k, 'self')); return k.length ? [1 - b.deal.hits / b.deal.all, keys(k).slice(0, 1), []] : null; },
   outrange: (a, b) => !a.near && !b.near && a.range > b.range ? [(a.range - b.range) / 100, [], []] : null,
   // Sát thương theo máu và sát thương chuẩn trước mục tiêu bền.
-  tank: (a, b) => b.bulk > 5500 && (a.deal.share || a.deal.t / a.deal.all > 0.15) ? [(b.bulk - 5500) / 2000, [], []] : null,
+  tank(a, b) { const part = (a.deal.share + a.deal.t) / a.deal.all; return b.bulk > 5500 && part > DEEP / 2 ? [(b.bulk - 5500) / 2000 * Math.min(1, part / DEEP), [], [], a.deal.share >= a.deal.t ? 'share' : 'true'] : null; },
   mshield(a, b) { const k = of(a, 'mshield', 'mdr'); return k.length ? [b.deal.m / b.deal.all, keys(k).slice(0, 1), []] : null; },
   // Loại sát thương của a có hợp với giáp và kháng phép của b hơn mức thường không.
   suits(a, b, core) {
@@ -56,7 +56,7 @@ export const FACET_IDS = Object.keys(FACETS);
 export const facets = (core, a, b) => compare(core, measure(core, a), measure(core, b));
 const compare = (core, x, y) => FACET_IDS.map(id => FACETS[id](x, y, core));
 /** Đơn vị: logit. Chép từ kết quả của lab/fit.mjs; đổi cách tính một điều ở trên thì phải khớp lại. */
-const WEIGHTS = {shrug: 1.16, evade: 0.31, ground: 1.75, deny: 1.91, stop: 1.79, wall: 1.86, steal: 1.03, silence: 1.05, outrange: 0.39, tank: 1.16, mshield: 1.37, suits: 4.60, repel: 0.66, grab: 0.10, dive: 0.13};
+const WEIGHTS = {shrug: 1.07, evade: 0.31, ground: 1.72, deny: 1.91, stop: 1.87, wall: 1.83, steal: 1.04, silence: 1.12, outrange: 0.38, tank: 1.36, mshield: 1.41, suits: 4.90, repel: 0.65, grab: 0.13, dive: 0.13};
 const SCALES = FACET_IDS.map(id => WEIGHTS[id]);
 const weigh = rows => { const out = []; rows.forEach((x, i) => { const w = x ? x[0] * SCALES[i] : 0; if (w) out.push({id: FACET_IDS[i], w, by: x[1], vs: x[2], how: x[3] ?? null}); }); return out; };
 const gains = (now, a, b) => { const core = from(now, a, b); return once(core, `gains ${a} ${b}`, () => weigh(facets(core, a, b))); };
@@ -92,16 +92,23 @@ const TEAM = 3;
 const HALF = 0.5, holders = (core, a, foes, mine, id, {sum: s, use}) => foes.filter(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > (id === 'outrange' ? 0 : HALF * s / use))).length;
 /** Giáp (hoặc kháng phép) của `a` cao hơn hẳn mức thường của các tướng. */
 const plated = (core, a, type) => taken[type](measure(core, a)) < mix(core).taken[TYPES.indexOf(type)] * 0.95;
+/** Loại sát thương không hợp: chỉ nêu những địch có giáp hoặc kháng phép cao thật. Địch mỏng đều cả hai thì phần thua kém chỉ đáng tính điểm. */
+const hard = (core, side) => { const l = side.filter(f => plated(core, f.name, f.how)).reverse(); return l.length ? {foes: l} : {faint: true}; };
+/** Địch thiếu thứ `id` để mình trị, nhưng thứ dùng để trị vẫn có giá trị như thường: khống chế mạnh dùng được lên mọi người, sát thương chuẩn cũng đau với người mỏng. */
+const spare = (x, id, {by = [], how}) => how === 'true' || ['stop', 'repel'].includes(id) && by.length > 0 && by.every(k => x.locks.some(l => l.key === k && HARD(l)));
 /**
  * `a` gặp cả đội `foes` ([{name, near}], `near` là mức tiếp xúc: cùng đường thì lớn hơn). Mỗi kết quả là một điều `a` có trước địch (`mine`) hoặc địch có trước `a`,
  * `w` dương là có lợi cho `a`, tính phần hơn kém so với gặp một đội bình thường. `foes` là những địch gây ra; để trống nghĩa là địch thiếu thứ đó:
  * chỉ nói khi đã xét từ ba địch, khi nhiều nhất một địch thật sự có, và tính cả những cặp đã ghi tay. `none`: không địch nào có dù chỉ một chút.
+ * `faint`: chỉ đáng tính điểm, không đáng nêu thành lý do: chiêu cản đòn đánh khi `a` gây sát thương chủ yếu bằng chiêu, hoặc chiêu ngăn áp sát khi `a` cũng muốn đánh gần.
+ * Địch thiếu thứ để trị mà chiêu dùng để trị vẫn có việc khác thì cũng vậy (`spare`).
+ * Sát thương của `a` kém hợp mà không địch nào có giáp hay kháng phép cao thì cũng là `faint`.
  * `high`: giáp hoặc kháng phép của `a` cao thật, chỉ có ở điều về loại sát thương.
  * `skip`: các cặp "a|b" đã được ghi tay là a khắc b nên không tính lại.
  */
 export function against(core, a, foes, skip = new Set()) {
   if (!known(core, a)) return [];
-  const met = foes.filter(f => known(core, f.name) && f.name !== a), out = [];
+  const met = foes.filter(f => known(core, f.name) && f.name !== a), x = measure(core, a), out = [];
   for (const mine of [true, false]) {
     // Loại sát thương hợp hay không là một điều nhìn từ hai phía: cặp đã ghi tay ở phía nào thì cũng thôi nhắc ở phía kia.
     const told = (id, f) => id === 'suits' && skip.has(mine ? `${f.name}|${a}` : `${a}|${f.name}`);
@@ -111,8 +118,8 @@ export function against(core, a, foes, skip = new Set()) {
       const l = (rows[id] ?? []).sort((x, y) => y.w - x.w), w = sum(l, x => x.w) - (base[id]?.w ?? 0) * reach(list.filter(f => !told(id, f))), side = l.filter(x => x.w * w > 0 && Math.abs(x.w) > Math.abs(l[w > 0 ? 0 : l.length - 1].w) * 0.25);
       if (Math.abs(w) < 0.02 || !list.length) continue;
       // Loại sát thương hợp hay không hợp thì địch nào cũng có một mức; những điều khác chỉ có hoặc không.
-      if (w > 0 || id === 'suits') { if (side.length) out.push({id, mine, w: w * sign, foes: w > 0 ? side : side.reverse(), how: side[0].how, by: base[id]?.by ?? side[0].by, ...id === 'suits' && !mine ? {high: plated(core, a, side[0].how)} : {}}); }
-      else if (list.length >= TEAM && holders(core, a, met, mine, id, base[id]) < 2) out.push({id, mine, w: w * sign, foes: [], how: base[id].how, by: base[id].by ?? [], none: !met.some(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > 0))});
+      if (w > 0 || id === 'suits') { if (side.length) out.push({id, mine, w: w * sign, foes: w > 0 ? side : side.reverse(), how: side[0].how, by: base[id]?.by ?? side[0].by, ...id === 'suits' && !mine ? {high: plated(core, a, side[0].how)} : {}, ...id === 'suits' && mine && w < 0 ? hard(core, side) : {}, ...id === 'deny' && !mine && x.deal.hits < x.deal.all * 0.55 || id === 'repel' && mine && x.near ? {faint: true} : {}}); }
+      else if (list.length >= TEAM && holders(core, a, met, mine, id, base[id]) < 2) out.push({id, mine, w: w * sign, foes: [], how: base[id].how, by: base[id].by ?? [], ...mine && (id === 'repel' && x.near || spare(x, id, base[id])) ? {faint: true} : {}, none: !met.some(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > 0))});
     }
   }
   return out;

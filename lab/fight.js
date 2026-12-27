@@ -119,9 +119,11 @@ export function fightPlan(core, {me, allies, enemies, strong = []}) {
   const [foes, mates] = [enemies, allies].map(side => Object.entries(side).filter(([, n]) => known(core, n)));
   if (!known(core, me) || !foes.length) return null;
   const all = foes.flatMap(([, n]) => trouble(core, me, n)), first = g => all.filter(x => x.group === g).sort((a, b) => b.w - a.w);
-  const wait = first('lock').filter((x, i, l) => x.w >= 0.6 && l.findIndex(y => y.who === x.who) === i);
+  const target = targetOf(core, me, foes, swell(strong)), wait = first('lock').filter((x, i, l) => x.w >= 0.6 && l.findIndex(y => y.who === x.who) === i);
   return {
-    when: wait.length ? 'wait' : 'early', wait: wait.slice(0, 2), reach: reachOf(core, me), target: targetOf(core, me, foes, swell(strong)), front: mates.some(([lane, n]) => isFrontline(core, n, lane)), known: mates.length,
+    when: wait.length ? 'wait' : 'early', wait: wait.slice(0, 2), locks: wait, reach: reachOf(core, me), target,
+    // Hạ xong mục tiêu đầu thì chuyển sang ai.
+    second: foes.length > 1 ? targetOf(core, me, foes.filter(([, n]) => n !== target.who), swell(strong)).who : null, front: mates.some(([lane, n]) => isFrontline(core, n, lane)), known: mates.length,
     opener: openerOf(core, mates), saver: saverOf(core, mates), other: kitOf(core, me).filter(({key, f}) => key !== 'P' && !f.has.has('ally') && most(f, 'ms') >= 30)[0]?.key ?? null, deny: first('deny'), last: first('last').sort((a, b) => (b.kind === 'undying') - (a.kind === 'undying'))[0] ?? null,
   };
 }

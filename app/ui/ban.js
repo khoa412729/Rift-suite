@@ -59,7 +59,7 @@ function Impact() {
     <dl class="numbers"><div><dt>Tướng đã cấm</dt><dd id="unique-bans">${x.unique}</dd></div>${pool > 0 && html`<div><dt>Tướng thường dùng còn lại</dt><dd>${x.left.length}<small>/${pool}</small></dd></div>`}<div><dt>Khắc chế đã loại</dt><dd class=${x.removed.length ? 'ok' : ''}>${x.removed.length}</dd></div></dl>
     ${x.lines.length > 0 && html`<ul class="bullets">${x.lines.map((l, i) => html`<li key=${i}>${l}</li>`)}</ul>`}
     ${x.removed.length > 0 && html`<h3 class="label">Khắc chế đã bị loại</h3><ul class="mini">${x.removed.slice(0, 4).map(r => html`<li key=${r.name}><${Face} name=${r.name} size=${30} dead /><span><strong>${r.name}</strong> từng gây khó cho ${r.eases.slice(0, 3).join(', ')}${r.eases.length > 3 ? ` và ${r.eases.length - 3} tướng khác` : ''}</span></li>`)}</ul>`}
-    ${x.remain.length > 0 && html`<h3 class="label">Mối lo còn lại</h3><ul class="mini">${x.remain.map(r => html`<li key=${r.name}><${Face} name=${r.name} size=${30} tone="enemy" /><span><strong>${r.name}</strong> ${r.own?.value >= 1.5 ? `khắc chế ${s.intendedPrimary}` : `gây khó cho ${r.hurt.length} tướng thường dùng`}${mainLane(data, r.name) ? `, thường ở vị trí ${LANE_NAME[mainLane(data, r.name)]}` : ''}</span></li>`)}</ul>`}
+    ${x.remain.length > 0 && html`<h3 class="label">Mối lo còn lại</h3><ul class="mini">${x.remain.map(r => html`<li key=${r.name}><${Face} name=${r.name} size=${30} tone="enemy" /><span><strong>${r.name}</strong> ${r.note}${mainLane(data, r.name) ? `, thường ở vị trí ${LANE_NAME[mainLane(data, r.name)]}` : ''}</span></li>`)}</ul>`}
   <//>`;
 }
 export function Ban() {

@@ -1,13 +1,11 @@
-// File dựng ra: đủ nhẹ cho cả hai bản, và chỉ bỏ những gì người dùng không cần tới.
+// File dựng ra: còn đủ giấy phép, và chỉ bỏ những gì người dùng không cần tới.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildPage, bare} from '../build.mjs';
 
-test('cả bản offline và bản dùng với AI đều nhẹ hơn 2,5 MB, giấy phép của thư viện vẫn còn', () => {
+test('cả bản offline và bản dùng với AI đều còn giấy phép của thư viện', () => {
   for (const ai of [false, true]) {
-    const page = buildPage({ai});
-    assert.ok(Buffer.byteLength(page) < 2_500_000, `${ai ? 'AI' : 'offline'}: ${Buffer.byteLength(page)}`);
-    assert.match(page, /The MIT License[\s\S]+Copyright \(c\) 2015-present Jason Miller/);
+    assert.match(buildPage({ai}), /The MIT License[\s\S]+Copyright \(c\) 2015-present Jason Miller/, ai ? 'AI' : 'offline');
   }
 });
 

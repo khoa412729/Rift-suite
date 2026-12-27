@@ -9,6 +9,7 @@ import {CASES, ME} from './cases.mjs';
 import {YUUMI, YUUMI_CASES} from './yuumi.mjs';
 import {CLASH_CASES} from './clash.mjs';
 import {YI_LIVE, YUUMI_LIVE} from './live.mjs';
+import {ROSTER_CASES, ROSTER_LIVE} from './roster.mjs';
 import {runMatch} from '../app/src/match.js';
 import {runLive} from '../app/src/live.js';
 import {LIVE} from '../app/src/state.js';
@@ -31,7 +32,8 @@ const strip = (s, d) => [...Object.values(d.enemies), ...Object.values(d.allies)
 const clean = d => ({...d, allies: Object.fromEntries(Object.entries(d.allies).filter(([, n]) => n)), enemies: Object.fromEntries(Object.entries(d.enemies).filter(([, n]) => n))});
 /** Chấm bộ đề giữa trận. `each` là nhiều tình hình cùng phải đạt, `other` là đội hình thứ hai để so. */
 export const gradeLive = cases => cases.map(c => ({...c, ok: (c.each ?? [c.live]).every(live => Boolean(c.want(during(c.d, live), c.other && during(c.other, live))))}));
-export const grade = (cases = CASES) => cases.map(c => ({...c, ok: Boolean(c.pick ? c.want(suggestPicks(data, clean(c.pick))) : c.want(advice(clean(c.d), c.mode), c.other && advice(clean(c.other))))}));
+/** Chấm bộ đề trước trận. `each` là nhiều đội hình cùng phải đạt. */
+export const grade = (cases = CASES) => cases.map(c => ({...c, ok: Boolean(c.pick ? c.want(suggestPicks(data, clean(c.pick))) : (c.each ?? [c.d]).every(d => c.want(advice(clean(d), c.mode), c.other && advice(clean(c.other)))))}));
 
 /** Tỉ lệ trận dùng đúng phương án hay gặp nhất, theo từng phần. 100% là trận nào cũng như nhau. */
 export function spread(me, lane, count = 300) {
@@ -47,7 +49,7 @@ export function spread(me, lane, count = 300) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  for (const [me, cases, mark = grade] of [[ME, CASES], [YUUMI, YUUMI_CASES], ['giao tranh, mọi lối chơi', CLASH_CASES], ['giữa trận, Yi', YI_LIVE, gradeLive], ['giữa trận, Yuumi', YUUMI_LIVE, gradeLive]]) {
+  for (const [me, cases, mark = grade] of [[ME, CASES], [YUUMI, YUUMI_CASES], ['giao tranh, mọi lối chơi', CLASH_CASES], ['giữa trận, Yi', YI_LIVE, gradeLive], ['giữa trận, Yuumi', YUUMI_LIVE, gradeLive], ['từng tướng, trước trận', ROSTER_CASES], ['từng tướng, trong trận', ROSTER_LIVE, gradeLive]]) {
     const all = mark(cases), of = l => `${l.filter(c => c.ok).length}/${l.length}`;
     console.log(`\n${me.toUpperCase()}: ${of(all)}`);
     for (const g of new Set(all.map(c => c.group))) {
