@@ -282,3 +282,12 @@ test('đội hình chưa đủ vẫn dùng được, không có tên bịa', () 
     assert.doesNotMatch(texts(x).join(' '), /undefined|null/);
   }
 });
+
+test('mua tiếp: nói thành phần nào mua sớm đã đủ dùng; đủ sáu món thì nâng cấp giày trước rồi mới đổi món', () => {
+  const m = play('mid', 'Ahri', ['Garen', 'Vi', null, 'Jinx', 'Lulu'], ['Tryndamere', "Kha'Zix", 'Zed', 'Draven', 'Pyke']), plan = m.loadout.items.map(x => x.name), first = plan.find(n => !data.items[n].boots), boots = plan.find(n => data.items[n].boots);
+  const {kit} = now(m, {foe: 'Zed', bought: [first, boots]});
+  assert.equal(kit.next.name, "Zhonya's Hourglass");
+  assert.match(kit.next.early.text, /Giáp Tay Seeker: 1\.400 vàng/);
+  assert.equal(kit.upgrade, null, 'còn món phải mua thì chưa nâng cấp giày');
+  assert.deepEqual(now(m, {bought: plan}).kit.upgrade, {name: boots, gold: 1000});
+});

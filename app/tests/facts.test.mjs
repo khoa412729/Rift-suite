@@ -5,6 +5,7 @@ import {readPatch, readPaste, applyUpdates, restoreUpdates, noUpdates} from '../
 import {scorePick} from '../src/pick.js';
 import {severity, rankBans} from '../src/advise.js';
 import {newState} from '../src/state.js';
+import {makeBuild} from '../src/build.js';
 import fs from 'node:fs';
 import {fold, coreText} from '../tools/read-patch.mjs';
 
@@ -127,4 +128,15 @@ test('đưa bản mới vào dữ liệu gốc: Core và danh sách bản cập 
 
 test('ghi Core ra tệp: mỗi mục một dòng, không đổi gì thì tệp y nguyên', () => {
   for (const k of ['champions', 'items', 'runes']) assert.equal(coreText(data.core[k]), fs.readFileSync(new URL(`../../core/${k}.json`, import.meta.url), 'utf8'), k);
+});
+
+test('patch notes chỉnh một thành phần thì lời khuyên mua sớm theo giá mới', () => {
+  const p = stored(readPatch(data, `WILD RIFT PATCH NOTES 9.9A\n2027-02-03T10:00:00.000Z\nITEMS\nSEEKER'S ARMGUARD\nPrice: 1400 → 1500\nRELATED ARTICLES`));
+  assert.deepEqual(p.parts, [{name: "Seeker's Armguard", facts: [{key: '', was: 'gold1400', now: 'gold1500'}]}]);
+  const next = apply(data, p), mid = d => makeBuild(d, draft({lane: 'mid', me: 'Ahri', enemies: {baron: 'Tryndamere', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Draven', support: 'Pyke'}})).items.find(i => i.name === "Zhonya's Hourglass").early.text;
+  assert.match(next.core.shop.parts["Seeker's Armguard"], /^gold1500 /);
+  assert.deepEqual([mid(data), mid(next)].map(s => s.match(/[\d.]+ vàng/)[0]), ['1.400 vàng', '1.500 vàng']);
+  assert.equal(data.core.shop.parts["Seeker's Armguard"].split(' ')[0], 'gold1400');
+  // Lưu rồi mở lại vẫn còn.
+  assert.deepEqual(restoreUpdates(data, JSON.stringify({...noUpdates(), patches: [p]})).patches[0].parts, p.parts);
 });

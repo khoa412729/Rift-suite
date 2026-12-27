@@ -7,9 +7,9 @@ import {fileURLToPath} from 'node:url';
 const at = p => new URL(p, import.meta.url);
 const text = p => fs.readFileSync(at(p), 'utf8');
 const base64 = p => fs.readFileSync(at(p)).toString('base64');
-const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'pools', 'items', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'map', 'meta'];
+const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'pools', 'items', 'parts', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'map', 'meta'];
 /** Dữ kiện của Core và phần tính của Lab nằm ở thư mục riêng của chúng, dùng chung với Yi Lab. */
-const CORE = ['champions', 'items', 'runes', 'spells'], VENDOR = ['preact', 'preact-hooks', 'htm'];
+const CORE = ['champions', 'items', 'shop', 'runes', 'spells'], VENDOR = ['preact', 'preact-hooks', 'htm'];
 const AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html';
 
 const tables = (names, dir) => Object.fromEntries(names.map(t => [t, JSON.parse(text(`${dir}/${t}.json`))]));

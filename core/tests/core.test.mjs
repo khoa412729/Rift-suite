@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import {read, baseOf, manaOf} from '../../lab/read.js';
 
 const json = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
-const champions = json('../champions.json'), items = json('../items.json'), runes = json('../runes.json'), spells = json('../spells.json'), words = json('../words.json');
+const champions = json('../champions.json'), items = json('../items.json'), runes = json('../runes.json'), spells = json('../spells.json'), words = json('../words.json'), shop = json('../shop.json');
 const app = n => json(`../../app/data/${n}.json`);
-const facts = [...Object.entries(champions).flatMap(([n, r]) => 'PQWER'.split('').map(s => [`${n} ${s}`, r[s]])), ...[items, runes, spells].flatMap(t => Object.entries(t))];
+const facts = [...Object.entries(champions).flatMap(([n, r]) => 'PQWER'.split('').map(s => [`${n} ${s}`, r[s]])), ...[items, runes, spells, shop.parts, Object.fromEntries(Object.entries(shop.grown).map(([n, g]) => [g.to, g.facts]))].flatMap(t => Object.entries(t))];
 
 test('đủ tướng, trang bị, ngọc, phép mà Strat đang dùng', () => {
   assert.deepEqual(Object.keys(champions).sort(), Object.keys(app('champions')).sort());
@@ -80,4 +80,44 @@ test('năng lượng: tướng nào có chiêu tốn năng lượng thì có lư
   assert.match(champions.Diana.Q, /(^| )mp50~65( |$)/);
   assert.match(champions.Gwen.Q, /(^| )mp35( |$)/);
   assert.match(champions['Jarvan IV'].W, /(^| )mp30( |$)/);
+});
+
+test('ngọc: đủ 52 ngọc của game, mỗi ngọc nhỏ có nhánh và hàng, con số khớp với ảnh chụp trong game ngày 10/12/2026', () => {
+  const list = app('runes'), rows = {};
+  assert.equal(Object.keys(runes).length, 52);
+  for (const [n, r] of Object.entries(list)) if (r.tree === 'Keystone') (rows.Keystone ??= []).push(n); else { assert.ok([1, 2, 3].includes(r.row), n); (rows[`${r.tree} ${r.row}`] ??= []).push(n); }
+  assert.equal(rows.Keystone.length, 13);
+  assert.equal(Object.keys(rows).length, 13);
+  for (const l of Object.values(rows)) assert.ok(l.length >= 3);
+  // Mỗi dòng: ngọc, phần đọc được, trị số cấp 1 và cấp 15 hiện trong game.
+  const cd = n => read(runes[n]).cd, hit = n => read(runes[n]).damage[0].terms[0].v, fx = (n, w) => read(runes[n]).effects[w].map(e => e.terms[0].v);
+  assert.deepEqual([cd('Electrocute'), cd('Guardian'), cd('Arcane Comet'), cd('Phase Rush')], [[20, 13], [55, 25], [16, 8], [21, 7]]);
+  assert.deepEqual([hit('Empowerment'), hit('Arcane Comet'), hit('Dark Harvest'), hit('Tyrant'), hit('Empowered Attack')], [[40, 165], [15, 100], [35, 35], [20, 70], [20, 60]]);
+  assert.deepEqual([fx('Nullifying Orb', 'shield'), fx('Unshakeable', 'armor'), fx('Demolish', 'turret'), fx('Relentless Hunter', 'msout')], [[[60, 180]], [[3, 9]], [[85, 85]], [[10, 20]]]);
+});
+
+test('cửa hàng: công thức nào cũng ghép từ món có thật, tổng giá thành phần không vượt giá món', () => {
+  const price = n => +(items[n] ?? shop.parts[n] ?? '').match(/^gold(\d+)/)?.[1], done = Object.keys(items).filter(n => !app('items')[n].start);
+  assert.ok(Object.keys(shop.parts).length >= 48);
+  assert.deepEqual(Object.keys(shop.parts).filter(n => items[n]), [], 'một món không vừa là thành phần vừa là trang bị hoàn chỉnh');
+  // Hai món này do nhiệm vụ của đường hỗ trợ đổi thành, không mua ở cửa hàng.
+  const without = done.filter(n => !shop.paths[n]).sort();
+  assert.deepEqual(without, ['Black Mist Scythe', 'Bulwark of the Mountain']);
+  for (const [n, list] of Object.entries(shop.paths)) {
+    assert.ok(price(n), n);
+    for (const p of list) assert.ok(price(p), `${n}: không có món ${p}`);
+    const left = price(n) - list.reduce((s, p) => s + price(p), 0);
+    assert.ok(left >= 0 && left <= 1300, `${n}: còn ${left} vàng`);
+  }
+  // Riot công bố ở bản 7.2 và 7.3.
+  assert.deepEqual(shop.paths["Zhonya's Hourglass"], ["Seeker's Armguard", 'Needlessly Large Rod']);
+  assert.deepEqual(shop.paths['Mortal Reminder'], ['Last Whisper', "Executioner's Calling", "Brawler's Gloves"]);
+});
+
+test('cửa hàng: bảy đôi giày nâng được từ phút 10, bốn món tự biến đổi khi đủ năng lượng', () => {
+  const boots = Object.keys(items).filter(n => app('items')[n].boots), rows = Object.entries(shop.grown);
+  assert.deepEqual(rows.filter(([, g]) => g.from === 600).map(([n]) => n).sort(), boots.sort());
+  assert.deepEqual(rows.filter(([, g]) => !g.from).map(([n]) => n).sort(), ["Archangel's Staff", 'Manamune', 'Whispering Circlet', "Winter's Approach"]);
+  for (const [n, g] of rows) assert.ok(items[n] && g.to !== n && g.facts, n);
+  for (const n of boots) assert.equal(+shop.grown[n].facts.match(/^gold(\d+)/)[1] - items[n].match(/^gold(\d+)/)[1], 1000, n);
 });

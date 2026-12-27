@@ -21,6 +21,10 @@ ONLY_WILD_RIFT = {
     'Mantle of the Twelfth Hour': 'EquipIcons/lol_wsdp', "Oceanid's Trident": 'EquipIcons/lol_fspd', 'Yordle Trap': 'EquipIcons/lol_yordle_ybq',
     'Aery': 'RuneIcons/Keystone_Aery', 'Ice Overlord': 'RuneIcons/Keystone_FrostLord', 'Chain Assault': 'RuneIcons/Domination_lp', 'Eyeball Collector': 'RuneIcons/Domination_EyeballCollection',
     'Norra': 'H_S_10166',
+    'Empowerment': 'RuneIcons/Keystone_PresstheAttack', 'Empowered Attack': 'RuneIcons/Offense_EmpoweredAttack', 'Hubris': 'RuneIcons/Offense_Arrogant', 'Tyrant': 'RuneIcons/Domination_lr',
+    'Battle Zeal': 'RuneIcons/Precision_572225001', 'Unshakeable': 'RuneIcons/Defense_jjbl', 'Axiom Arcanist': 'RuneIcons/Utility_glms', 'Botanist': 'RuneIcons/Utility_572416001', 'Ixtali Seedjar': 'RuneIcons/lol_seedJar_rune',
+    'Ring of Revelation': 'EquipIcons/lol_fcj', 'Void Amethyst': 'EquipIcons/lol_xksj', 'Immortal Treads': 'EquipIcons/lol_bxzx', 'Armorcrusher Boots': 'EquipIcons/lol_pjzzx',
+    'Whispering Circlet': 'EquipIcons/lol_eyth', "Mejai's Soulstealer": 'EquipIcons/lol_mjdqhj',
     'Brutal': 'RuneIcons/Offense_Brutal', 'Courage of the Colossus': 'RuneIcons/Defence_CourageOfTheColossus', 'Perseverance': 'RuneIcons/Defense_tenacity'}
 
 app = pathlib.Path(__file__).resolve().parent.parent
@@ -88,11 +92,11 @@ def poster(name):
 
 key = lambda name: IDS.get(name) or re.sub(r'[^A-Za-z]', '', name)
 with ThreadPoolExecutor(8) as pool:
-    champions, items, runes, spells = map(data, ['champions', 'items', 'runes', 'spells'])
+    champions, items, parts, runes, spells = map(data, ['champions', 'items', 'parts', 'runes', 'spells'])
     where = catalogue()
     icon = lambda kind, n: picture(f'{TENCENT}/{ONLY_WILD_RIFT[n]}.png' if n in ONLY_WILD_RIFT else where.get((kind, plain(n))))
-    icons = list(pool.map(lambda a: icon(*a), [('item', n) for n in items] + [('rune', n) for n in runes] + [('spell', n) for n in spells]))
+    icons = list(pool.map(lambda a: icon(*a), [('item', n) for n in items + parts] + [('rune', n) for n in runes] + [('spell', n) for n in spells]))
     index = {'faces': sheet('faces', champions, list(pool.map(face, champions)), (80, 80), 12, 64),
              'posters': sheet('posters', champions, list(pool.map(poster, champions)), (200, 250), 12, 48),
-             'icons': sheet('icons', items + runes + spells, icons, (60, 60), 16, 66)}
+             'icons': sheet('icons', items + parts + runes + spells, icons, (60, 60), 16, 66)}
 (app / 'assets/pictures.json').write_text(json.dumps(index, ensure_ascii=False) + '\n')

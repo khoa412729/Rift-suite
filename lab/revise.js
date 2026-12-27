@@ -141,7 +141,7 @@ export function sound(champion, f) {
 }
 
 /**
- * Core mới sau khi đổi `list` = {champions, items, runes}, mỗi phần là [{name, facts}]. Chỗ nào không còn đúng số cũ thì giữ nguyên, nên áp dụng hai lần cũng như một.
+ * Core mới sau khi đổi `list` = {champions, items, runes, parts}, mỗi phần là [{name, facts}]. Chỗ nào không còn đúng số cũ thì giữ nguyên, nên áp dụng hai lần cũng như một.
  * `yard` là Core trước khi đổi: mức thường của Lab luôn tính từ đó, nên tướng không bị chỉnh thì kết luận giữ nguyên.
  */
 export function revised(core, list) {
@@ -150,6 +150,7 @@ export function revised(core, list) {
     const c = out.champions[name];
     if (c) out.champions[name] = facts.reduce((x, f) => f.key in x && f.key !== 'base' ? {...x, [f.key]: swap(x[f.key], f.was, f.now)} : BASE.includes(f.key) ? {...x, base: place(x.base, f)} : x, c);
   }
-  for (const kind of ['items', 'runes']) for (const {name, facts = []} of list[kind] ?? []) if (typeof out[kind][name] === 'string') out[kind][name] = facts.reduce((x, f) => swap(x, f.was, f.now), out[kind][name]);
+  if (core.shop) out.shop = {...core.shop, parts: {...core.shop.parts}};
+  for (const [kind, all] of [['items', out.items], ['runes', out.runes], ['parts', out.shop?.parts ?? {}]]) for (const {name, facts = []} of list[kind] ?? []) if (typeof all[name] === 'string') all[name] = facts.reduce((x, f) => swap(x, f.was, f.now), all[name]);
   return out;
 }

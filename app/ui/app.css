@@ -603,6 +603,8 @@ label.field input { width: 100%; min-height: 46px; padding: 0 12px; margin-top: 
 .next-buy { display: flex; align-items: center; gap: 12px; }
 .next-buy strong { font-size: 17px; }
 .next-buy p { margin-top: 2px; color: #c3ccd8; font-size: 14px; line-height: 1.45; }
+.buy-early { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: #c3ccd8; font-size: 14px; line-height: 1.45; }
+.buy-early .glyph { flex: none; }
 .item.owned { border-color: #56d6a0; }
 .item.owned .glyph { opacity: .55; }
 .item.owned .item-n { color: #56d6a0; }

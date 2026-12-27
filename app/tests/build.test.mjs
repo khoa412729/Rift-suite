@@ -194,3 +194,29 @@ test('phép bổ trợ theo trận có ghi lý do', () => {
   assert.match(peel.notes.Exhaust, /áp sát/);
   assert.deepEqual(build('dragon', 'Jinx', [], []).spells, ['Flash', 'Barrier']);
 });
+
+test('món mua vì một tướng địch: chỉ ra thành phần nên mua sớm, giá bao nhiêu, đã có gì', () => {
+  const early = (b, item) => b.items.find(i => i.name === item)?.early;
+  const zed = build('mid', 'Ahri', [], ['Tryndamere', "Kha'Zix", 'Zed', 'Draven', 'Pyke']);
+  assert.deepEqual(early(zed, "Zhonya's Hourglass"), {name: "Seeker's Armguard", gold: 1400, whole: true, text: 'Nên mua sớm Giáp Tay Seeker: 1.400 vàng đã có ngưng đọng.'});
+  const heal = build('mid', 'Lux', ['Garen', 'Vi', null, 'Ashe', 'Lulu'], ['Aatrox', 'Warwick', 'Veigar', 'Jinx', 'Soraka']);
+  assert.equal(early(heal, 'Morellonomicon').text, 'Nên mua sớm Ngọc Quên Lãng: 900 vàng đã có giảm hồi máu.');
+  assert.ok(build('mid', 'Ahri', [], []).items.every(i => !i.early), 'chưa biết địch thì không có gì phải mua sớm');
+  let whole = 0, some = 0;
+  for (let i = 0; i < 200; i++) for (const x of makeBuild(data, randomDraft(i + 40)).items) if (x.early) {
+    some++; whole += x.early.whole;
+    assert.ok(x.note, `#${i} ${x.name}: chỉ nói về món mua vì trận này`);
+    assert.ok(data.core.shop.paths[x.name].includes(x.early.name), `#${i} ${x.name} không ghép từ ${x.early.name}`);
+    assert.ok(wordCount(x.early.text) <= 16, x.early.text);
+  }
+  assert.ok(whole > 20 && some > whole, `${whole} ${some}`);
+});
+
+test('tướng đẩy lẻ gặp đối thủ khó cản: đổi ngọc phòng thủ sang ngọc phá trụ; gặp đối thủ khó hoặc không đẩy lẻ thì giữ', () => {
+  const at = (me, foe) => build('baron', me, [], [foe]), has = (b, r) => b.runes.includes(r);
+  const easy = at('Fiora', 'Volibear');
+  assert.ok(has(easy, 'Demolish') && !has(easy, 'Bone Plating'), easy.runes.join());
+  assert.match(easy.notes.Demolish, /Volibear/);
+  assert.ok(!has(at('Fiora', 'Jax'), 'Demolish') && !has(at('Malphite', 'Volibear'), 'Demolish') && !has(build('baron', 'Fiora', [], []), 'Demolish'));
+  for (const b of [easy]) assert.equal(new Set(b.runes).size, 5);
+});

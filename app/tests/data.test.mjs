@@ -146,10 +146,10 @@ test('các bản cập nhật kèm sẵn: tên đúng, bản mới nhất đứn
   assert.deepEqual(data.patches.map(p => p.date), data.patches.map(p => p.date).sort().reverse());
 });
 
-test('ảnh: tướng, đồ, ngọc, phép nào cũng có hình', () => {
+test('ảnh: tướng, trang bị, thành phần, ngọc, phép nào cũng có hình', () => {
   const pics = JSON.parse(fs.readFileSync(new URL('../assets/pictures.json', import.meta.url)));
   for (const s of ['faces', 'posters']) assert.deepEqual([...pics[s].order].sort(), Object.keys(champions).sort(), s);
-  assert.deepEqual([...pics.icons.order].sort(), [...Object.keys(items), ...Object.keys(runes), ...Object.keys(spells)].sort());
+  assert.deepEqual([...pics.icons.order].sort(), [...Object.keys(items), ...Object.keys(data.parts), ...Object.keys(runes), ...Object.keys(spells)].sort());
   for (const s of Object.values(pics)) assert.deepEqual(s.missing, []);
 });
 

@@ -1,7 +1,8 @@
 // Một tướng với một bộ trang bị và ngọc: chỉ số ở giữa trận. Mọi phần của Lab tính từ đây.
 import {read, baseOf} from './read.js';
 
-const KEYS = ['Q', 'W', 'E', 'R'], GROWN = 0.66;
+const KEYS = ['Q', 'W', 'E', 'R'], GROWN = 0.66, KILLED = 0.4;
+// KILLED: ngọc chỉ bật sau khi hạ gục thì có tác dụng khoảng bấy nhiêu phần thời gian giao tranh.
 export const mid = v => (v[0] + v[1]) / 2;
 
 const memo = new WeakMap();
@@ -18,8 +19,10 @@ export const known = (core, name) => Boolean(name && core.champions[name]);
 export const kitOf = (core, name) => once(core, `kit ${name}`, () => ['P', ...KEYS].map(key => ({key, f: read(core.champions[name][key])})));
 /** Con số lớn nhất của một hiệu ứng, bỏ qua phần tính theo chỉ số. */
 export const most = (f, word) => Math.max(0, ...(f.effects[word] ?? []).flatMap(e => e.terms.filter(t => !t.unit).map(t => mid(t.v))));
-/** Trang bị, ngọc, phép theo tên. Phần mở đầu bằng "=" là hiệu ứng viết thẳng bằng ký hiệu của Core, như những gì đồng đội trao cho. */
-const partOf = (core, name) => once(core, `part ${name}`, () => read(name[0] === '=' ? name.slice(1) : core.items[name] ?? core.runes?.[name] ?? core.spells?.[name] ?? ''));
+/** Dữ kiện của một trang bị, thành phần, bản nâng cấp, ngọc hoặc phép theo tên. */
+export const factsOf = (core, name) => core.items[name] ?? core.shop?.parts[name] ?? once(core, 'grown', () => Object.fromEntries(Object.values(core.shop?.grown ?? {}).map(g => [g.to, g.facts])))[name] ?? core.runes?.[name] ?? core.spells?.[name] ?? '';
+/** Phần mở đầu bằng "=" là hiệu ứng viết thẳng bằng ký hiệu của Core, như những gì đồng đội trao cho. */
+const partOf = (core, name) => once(core, `part ${name}`, () => read(name[0] === '=' ? name.slice(1) : factsOf(core, name)));
 /** Bộ trang bị thường dùng ở đường đó. */
 export const usualOf = (core, name, lane) => core.builds[name]?.[lane] ?? Object.values(core.builds[name] ?? {})[0] ?? null;
 
@@ -46,7 +49,7 @@ export function unit(core, name, parts, drop = null) {
   const from = {mana: u.mana, bhp: u.bhp, base};
   for (const f of fx) for (const k of ['ad', 'ap']) for (const t of (f.effects[k] ?? []).filter(e => !e.when.length).flatMap(e => e.terms)) if (from[t.unit]) u[k === 'ad' ? 'bad' : 'ap'] += mid(t.v) / 100 * from[t.unit];
   u.phys = u.bad >= u.ap * 0.6;
-  for (const f of fx) for (const d of f.damage) if (d.type === 'x') { const v = d.terms.reduce((s, t) => s + num(t), 0) * 0.8; if (u.phys) u.bad += v; else u.ap += v * 1.67; }
+  for (const f of fx) for (const d of f.damage) if (d.type === 'x') { const v = d.terms.reduce((s, t) => s + num(t), 0) * 0.8 * (d.when[0] === 'k' ? KILLED : 1); if (u.phys) u.bad += v; else u.ap += v * 1.67; }
   u.ad = base + u.bad;
   return u;
 }

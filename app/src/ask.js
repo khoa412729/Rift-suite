@@ -44,7 +44,7 @@ export function about(data, name) {
 
 const rate = (data, n, lane) => { const r = data.meta.lanes[lane]?.[n]; return r ? `thắng ${num(r[0])}%, chọn ${num(r[1])}%, cấm ${num(r[2])}%` : 'ít được chọn ở vị trí này nên chưa có số liệu'; };
 const patched = (data, n, lane) => { const p = patchEffect(data, n, lane); return p ? `, ${p.dir > 0 ? 'được tăng' : 'bị giảm'} sức mạnh ở bản ${p.v}` : ''; };
-const buy = (data, b) => b.items.map((i, k) => `${k + 1}. ${data.items[i.name].vn}${i.note ? ` (${i.note})` : ''}`).join('; ');
+const buy = (data, b) => b.items.map((i, k) => `${k + 1}. ${data.items[i.name].vn}${i.note ? ` (${i.note}${i.early ? `; mua ${data.parts[i.early.name]} trước` : ''})` : ''}`).join('; ');
 
 /** Mọi điều Core và Lab biết về trận đang có. */
 export function factsText(data, draft, {red = null} = {}) {
@@ -155,7 +155,7 @@ function situation(data, draft, live, red) {
     live.away.length && `- Vắng mặt: ${[of(true) && `${of(true)} của đội địch`, of(false) && `${of(false)} của đội ta`].filter(Boolean).join('; ')}.`,
     live.bought.length && `- Đã mua: ${live.bought.map(item).join(', ')}.`,
     `- Tính sẵn: ${[...advice.map(l => l.text), clash?.verdict, ...clash?.lines ?? []].filter(Boolean).join(' ')}`,
-    kit.next && `- Món mua tiếp tính sẵn: ${item(kit.next.name)}.${kit.next.why ? ` ${kit.next.why}` : ''}`,
+    kit.next && `- Món mua tiếp tính sẵn: ${item(kit.next.name)}.${[kit.next.why, kit.next.early?.text].filter(Boolean).map(s => ` ${s}`).join('')}`,
   ].filter(Boolean)));
 }
 

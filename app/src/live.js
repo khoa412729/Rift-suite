@@ -4,7 +4,8 @@ import {has, join, namesFor, toYou} from './base.js';
 import {makeBuild, roomFor} from './build.js';
 import {makePlan, whenFed} from './play.js';
 import {fightLines} from './fight.js';
-import {coreOf, rideLines, SAVES} from './tell.js';
+import {coreOf, earlyPart, rideLines, SAVES} from './tell.js';
+import {goldOf} from '../../lab/gear.js';
 import {heldLine, leaveLines, takeLines} from './now.js';
 import {targets} from './field.js';
 import {baronNeed} from './map.js';
@@ -96,7 +97,11 @@ function kitNow(data, draft, live, fed) {
   while (bought.length + rest.length > 6) rest.splice(Math.max(rest.findLastIndex(i => !i.note && !early(i) && i.name !== need), rest.length - 1 - (item(rest.at(-1).name).boots ? 1 : 0)) , 1);
   const mark = ({name}) => ({name, tag: item(name).boots ? 'Giày' : item(name).group === 'quest' ? 'Nhiệm vụ' : null}), items = [...bought.map(name => ({...mark({name}), owned: true})), ...rest.map(i => ({...mark(i), owned: false}))], next = rest.find(i => !quest(i)) ?? null, answer = need && rest.some(i => i.name === need) ? need : null, said = next && (next.name === answer ? fed.why : next.note ? `${next.note[0].toUpperCase()}${next.note.slice(1)}.` : null);
   const trades = next ? [] : [need && {item: need, when: fed.why}, ...b.swaps].filter((x, i, l) => x && !bought.includes(x.item) && l.findIndex(y => y && y.item === x.item) === i).map(x => ({item: x.item, out: bought[roomFor(data, bought.map(name => ({name, note: b.items.find(i => i.name === name)?.note ?? null})), x.item)], when: x.when})).filter(x => x.out).slice(0, 3);
-  return {items, answer, next: next && {name: next.name, why: said}, why: live.self === 'even' ? null : b.why, trades};
+  // Lý do mua là bảng số của tướng đang mạnh, nhưng thành phần có hiệu ứng dùng được ngay (ngưng đọng, giải khống chế) vẫn đáng mua sớm hơn thành phần chỉ thêm giáp.
+  const soon = !next ? null : next.early ?? (next.name === answer ? ['burst', 'lock', fed.kind].map(k => earlyPart(data, answer, k)).find(Boolean) : null);
+  // Đủ sáu món rồi thì vàng dư dành cho giày trước: rẻ hơn mọi lần đổi món.
+  const shoes = bought.find(n => item(n).boots), grown = !next && data.core?.shop.grown[shoes], upgrade = grown ? {name: shoes, gold: goldOf(coreOf(data), grown.to) - goldOf(coreOf(data), shoes)} : null;
+  return {items, answer, upgrade, next: next && {name: next.name, why: said, early: soon && {name: soon.name, text: soon.text}}, why: live.self === 'even' ? null : b.why, trades};
 }
 
 /** Bỏ câu bảo giữ một chiêu đã được dặn giữ cho việc khác. */

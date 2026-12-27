@@ -1,9 +1,11 @@
 // Viết kết luận của Lab thành câu cho người chơi. Không tự thêm lời khuyên: câu nào cũng ứng với một kết luận của Lab.
-import {join, wordCount} from './base.js';
+import {golds, join, wordCount} from './base.js';
 import {speak} from './speak.js';
 import {fightPlan, duelPlan, offers, trouble} from '../../lab/fight.js';
 import {attaches, ridePlan} from '../../lab/aid.js';
-import {gearPlan, gearShift} from '../../lab/gear.js';
+import {gearPlan, gearShift, firstPart, towerFoe} from '../../lab/gear.js';
+import {factsOf, most} from '../../lab/unit.js';
+import {read} from '../../lab/read.js';
 import {facePlan} from '../../lab/now.js';
 import {catchOf} from '../../lab/clash.js';
 import {sides} from '../../lab/role.js';
@@ -163,6 +165,15 @@ const GEAR = {
   hits: () => ['tăng tốc độ đánh cho', 'tăng tốc độ đánh cho đồng đội'], spells: () => ['tăng sức mạnh phép cho', 'tăng sức mạnh phép cho đồng đội'],
   tough: (name, data) => data.items[name].group === 'armorPen' ? ['xuyên giáp của', 'xuyên giáp'] : ['hạ nhanh', 'hạ nhanh tướng nhiều máu'],
 };
+/** Thành phần đó đã có gì. Hiệu ứng bật tắt thì gọi tên, còn lại thì ghi con số. */
+const HAVE = {heal: () => 'giảm hồi máu', burst: () => 'ngưng đọng', lock: f => f.has.has('cleanse') ? 'giải khống chế' : 'lá chắn chặn một chiêu', magic: f => `${most(f, 'mr')} kháng phép`, physical: f => `${most(f, 'armor')} giáp`, tough: f => f.effects.mpen ? `${most(f, 'mpen')}% xuyên kháng phép` : `${most(f, 'pen')}% xuyên giáp`};
+/** Món mua vì một điều của địch mà có thành phần rẻ đã làm được việc đó: nên mua thành phần nào trước. */
+export function earlyPart(data, item, kind) {
+  const p = data.core && HAVE[kind] ? firstPart(coreOf(data), item, kind) : null;
+  return p ? {name: p.name, gold: p.gold, whole: p.whole, text: `Nên mua sớm ${data.parts[p.name]}: ${golds(p.gold)} vàng đã có ${HAVE[kind](read(factsOf(coreOf(data), p.name)))}.`} : null;
+}
+/** Đẩy lẻ được mà đối thủ cùng đường khó cản: đối thủ đó là ai. */
+export const easyTower = (data, draft) => data.core ? towerFoe(coreOf(data), draft) : null;
 const KIT = {heal: 'hồi máu nhiều', burst: 'chuyên áp sát', lock: 'có khống chế mạnh', magic: 'gây nhiều sát thương phép', physical: 'gây nhiều sát thương vật lý'};
 /** Tướng mới thêm theo bản cập nhật chưa có trong Core thì tính như tướng mà nó được cho là giống. */
 const alike = (data, name) => data.core.champions[name] ? name : data.champions[name].like ?? name;
@@ -174,7 +185,8 @@ export function gearLines(data, draft, base, size) {
     if (!cause) return {name, note: null};
     const [full, short] = GEAR[cause.kind](name, data), text = [2, 1].map(k => `${full} ${cause.who.slice(0, k).join(', ')}`).find(s => wordCount(s) <= 6), first = !told.has(cause.kind) && text;
     told.add(cause.kind);
-    return {name, note: first || short};
+    const early = earlyPart(data, name, cause.kind);
+    return {name, note: first || short, ...early && {early}};
   };
   const [first, ...rest] = plan.items, items = [note(first)], boots = note(plan.boots);
   return {items: [...items, ...rest.map(note)], boots, runes: plan.runes, spells: plan.spells, notes: Object.fromEntries(Object.entries(plan.causes).map(([n, {kind, who}]) => [n, `${join(who.slice(0, 2))} ${KIT[kind]}`])), changes: plan.changes};
