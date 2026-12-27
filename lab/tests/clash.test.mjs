@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {canOpen, clashPlan, leadOf} from '../clash.js';
+import {answerOf, canOpen, catchOf, clashPlan, fleeOf, goOf, leadOf, spoilOf} from '../clash.js';
+import {trouble} from '../fight.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
 const side = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
@@ -71,4 +72,34 @@ test('chỉ nói địch không có mục tiêu mỏng khi cả đội địch k
   assert.equal(p.thin, true);
   assert.equal(p.target, 'Smolder');
   assert.equal(against('Kennen', ['Sion', 'Vi', 'Jinx', 'Senna'], ['Malphite', 'Amumu', 'Galio', 'Ornn', 'Braum']).thin, false);
+});
+
+test('phải bắn trúng mới lướt tới được thì vẫn là chiêu để vào, nhưng không phải chiêu để thoát', () => {
+  for (const [n, k] of [['Amumu', 'Q'], ['Leona', 'E'], ['Lee Sin', 'Q']]) { assert.equal(goOf(core, n).key, k, n); assert.notEqual(fleeOf(core, n), k, n); }
+  assert.equal(fleeOf(core, 'Nautilus'), null, 'mỏ neo phải trúng địch hoặc địa hình');
+  assert.equal(fleeOf(core, 'Akali'), 'E', 'lộn lùi ngay khi dùng, không cần trúng ai');
+});
+
+test('chạy nhanh gấp đôi thì cũng là cách tới mục tiêu: Rammus mở giao tranh bằng cú lăn', () => {
+  assert.equal(goOf(core, 'Rammus').key, 'Q');
+  assert.ok(canOpen(core, 'Rammus', 'jungle'));
+});
+
+test('dịch chuyển rồi tự về chỗ cũ thì không thoát được, cũng không phải chiêu để vào', () => {
+  assert.equal(fleeOf(core, 'Zoe'), null);
+  assert.equal(goOf(core, 'Zoe')?.key === 'R', false);
+});
+
+test('tường gió chỉ chặn đạn bay, không chặn cú lao bằng chính thân mình', () => {
+  const pin = key => ({key, kind: 'push', shot: true, bolt: key === 'đạn'}), wall = p => spoilOf(core, [['mid', 'Yasuo']], null, p, null).some(x => x.kind === 'wall');
+  assert.equal(wall(pin('đạn')), true); assert.equal(wall(pin('thân mình')), false);
+  const locks = who => trouble(core, 'Yasuo', who).filter(x => x.group === 'lock'), blocks = who => answerOf(core, 'Yasuo', [['mid', who]], locks(who)).filter(a => a.key === 'W').flatMap(a => a.to.map(t => t.key));
+  assert.deepEqual(blocks('Vi'), [], 'Vi lao tới bằng thân mình');
+  assert.deepEqual(blocks('Morgana'), ['Q']);
+});
+
+test('đứng sau đồng đội tránh được chiêu dừng ở mục tiêu đầu tiên, kể cả chiêu chỉ dừng ở tướng', () => {
+  const stops = (who, key) => catchOf(core, trouble(core, 'Jinx', who).filter(x => x.key === key))[0]?.stops;
+  assert.equal(stops('Ashe', 'R'), true); assert.equal(stops('Blitzcrank', 'Q'), true);
+  assert.equal(stops('Lux', 'Q'), false, 'Lux chiêu 1 xuyên qua mục tiêu đầu tiên'); assert.equal(stops('Sion', 'R'), false, 'cú lao trúng cả vùng');
 });

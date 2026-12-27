@@ -53,7 +53,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 Câu giao tranh của cả 144 tướng nay do Lab tính. Phần đi đường và cách thắng của đội ở bước Sẵn sàng vẫn dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay; bước Cấm và Chọn thì không. Chặng 8 bỏ dần chỗ này theo từng tướng.
 
-**Core** đã đủ 144 tướng, 118 trang bị, 48 thành phần, 52 ngọc, 9 phép và bản đồ, theo bản 7.3i. Còn thiếu: 188 chiêu mới có tầm ước lượng, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), và những chỗ các nguồn chưa thống nhất về bản đồ (`unsure` trong `core/map.json`).
+**Core** đã đủ 144 tướng, 118 trang bị, 48 thành phần, 52 ngọc, 9 phép và bản đồ, theo bản 7.3i. Còn thiếu: 187 chiêu mới có tầm ước lượng, 15 chiêu lướt hoặc tỏa quanh mình chưa có số tầm, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), và những chỗ các nguồn chưa thống nhất về bản đồ (`unsure` trong `core/map.json`).
 
 **Lab** đã đưa vào app phần trang bị, ngọc, phép cho cả 144 tướng (`lab/gear.js`, `score.js`, `aid.js`); phần giao tranh của mọi tướng (`lab/clash.js`), riêng Yi dùng `lab/fight.js` và Yuumi dùng `lab/aid.js`; phần cấm và chọn (`lab/meet.js`, `role.js`, `team.js`, `pair.js`) dùng cho cả 144 tướng. Từ ngày 26/12/2026 có thêm `lab/clear.js`: tính vòng dọn rừng đầu để biết tướng nào phải lấy Bùa Xanh trước, nên kế hoạch đổi theo bên chọn. Bản thử trước chặng 2 cho thấy nên tính theo cách nào:
 
@@ -235,6 +235,17 @@ Trên 550 chiều tương tác, số chiều app nêu đúng chiêu và đúng t
 | Vài chi tiết nhỏ của chiêu: Amumu giảm sát thương cố định, Leona để đồng đội kích nổ ấn, Zilean cho kinh nghiệm, Garen tự hồi máu, làm chậm dưới 20% | Không làm đổi lời khuyên nào |
 
 **Có trong Core nhưng chưa bao giờ được khuyên dùng:** Sách Chiêu Hồn Mejai, vì giá trị phụ thuộc số lần hạ gục mà app không biết trước.
+
+### Ngoài chặng: rà cách hoạt động của từng chiêu (xong ngày 27/12/2026)
+
+Trước khi làm tiếp từng tướng, 576 chiêu và 144 nội tại trong Core được đọc lại cùng phần mô tả trong ảnh. Chỗ thiếu nhiều nhất không phải con số mà là chiêu trúng bằng cách nào.
+
+- **Core** ghi thêm: chiêu phải nhắm hay chọn thẳng mục tiêu, dừng ở đơn vị đầu tiên hay ở tướng đầu tiên, có phải đạn bay không, có cần bắn trúng mới lướt tới không, chiêu nào kéo về chỗ cũ. Bốn nội tại từng để trống (Karma, Pantheon, Renekton, Vladimir) đã có dữ kiện. Bốn chiêu từng để hồi chiêu "chưa biết" thật ra không hồi theo thời gian.
+- **Lab** nhờ đó phân biệt ba việc từng tính chung là "chiêu phải nhắm": né được, đứng sau đồng đội để tránh được, và bị tường gió chặn được. Chiêu móc chỉ kéo tới khi trúng (Amumu, Lee Sin, Leona, Nautilus) vẫn mở được giao tranh nhưng không còn được khuyên dùng để thoát.
+- **Trang bị**: 23 lần trong bộ đề app đổi món mà không nêu được vì tướng nào, nay còn 8, đều là tướng đỡ đòn gặp cả đội gây sát thương phép. Hai món cùng trị một điều thì món vừa đổi vào phải hơn hẳn mới được mua trước món quen dùng. Bộ đề trang bị đúng 1.323/1.361 câu, trước đó 1.321.
+- **Màn hình**: gần 100 trong 250 trận thử có câu đổi. Có thêm lời dặn đứng sau tướng đỡ đòn để tránh chiêu móc; bớt lời dặn dùng tường gió với chiêu không phải đạn.
+- **Số có nguồn thay cho số đoán**: tầm chiêu của Kindred, Smolder, Samira (trước đây đọc nhầm "100% tầm đánh" thành 100), thời gian hất tung của Annie và Taliyah, mức làm chậm của Ashe, sát thương của Bùa Đỏ, linh hồn Rồng theo địa hình.
+- **Chưa có nguồn chắc**: tầm đánh hoặc hệ số tốc độ đánh của Cho'Gath, Rek'Sai, Skarner, Sylas, Vel'Koz, Yunara; bốn điểm bản đồ trong `unsure`.
 
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.

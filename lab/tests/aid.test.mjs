@@ -34,7 +34,7 @@ test('Yuumi bám ai: người dùng được nhiều nhất lượng máu và t�
 });
 
 test('trang bị của tướng tăng cường đi theo người được giúp, và chỉ nêu tên đồng đội có thật trong trận', () => {
-  const base = me => ({...usualOf(core, me, 'support'), pool: pools.ench}), plan = (me, allies, enemies = {}) => gearPlan(core, {me, lane: 'support', allies, enemies}, base(me)), at = (p, n) => p.items.findIndex(i => i.name === n);
+  const base = me => ({...usualOf(core, me, 'support'), pool: pools.ench}), plan = (me, allies, enemies = {}) => gearPlan(core, {me, lane: 'support', allies, enemies}, base(me)), at = (p, n) => (i => i < 0 ? p.items.length : i)(p.items.findIndex(i => i.name === n));
   for (const me of ['Lulu', 'Karma', 'Yuumi']) {
     const hits = plan(me, {dragon: "Kog'Maw"}), spells = plan(me, four('Malphite', 'Rammus', 'Syndra', 'Ziggs'));
     assert.ok(at(hits, 'Ardent Censer') < at(hits, 'Staff of Flowing Water'), `${me} giúp Kog'Maw`);

@@ -31,7 +31,8 @@ const cast = (u, cut, {f}) => f.damage.reduce((s, d) => {
   const [when] = d.when, every = Number(when), part = cut[d.type === 'a' ? u.phys ? 'p' : 'm' : d.type];
   return part ? s + worth(u, d.terms, SOFT) * d.times * part * (when === 'a' ? 2 : every ? 3 / every : when === 's' ? Math.min(3, most(f, 'for') || 2.5) : 1) : s;
 }, 0) * (f.over > 3 ? 3 / f.over : 1);
-const held = f => Math.max(some(f, 'trap', 'lock') && some(f, 'aimed') ? 1.1 : 0, ...Object.keys(LOCK).filter(w => some(f, w)).map(w => (HARD.includes(w) || w === 'pull' && some(f, 'group') ? 1 : w === 'root' ? 0.7 : 0.6) * Math.min(1.5, 0.5 + (most(f, w) || 0.8) / 2)));
+// Nhốt riêng một người thì giữ rất chắc, nhưng đồng đội khó nối theo nên không bằng khống chế cả nhóm.
+const held = f => Math.max(some(f, 'aimed') ? some(f, 'trap') ? 1.1 : some(f, 'lock') ? 0.7 : 0 : 0, ...Object.keys(LOCK).filter(w => some(f, w)).map(w => (HARD.includes(w) || w === 'pull' && some(f, 'group') ? 1 : w === 'root' ? 0.7 : 0.6) * Math.min(1.5, 0.5 + (most(f, w) || 0.8) / 2)));
 /** Khống chế mở giao tranh của một chiêu. Nội tại làm choáng nhờ chiêu gây sát thương thì đi theo chiêu cuối. */
 const opens = (kit, {key, f}) => { const own = held(f) * (some(f, 'cond') ? goes(f) ? 0.85 : 0.6 : 1), p = kit[0].f; return key === 'R' && f.damage.length && some(p, 'cond') && !p.range ? Math.max(own, held(p) * 0.85) : own; };
 

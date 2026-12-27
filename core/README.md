@@ -30,11 +30,16 @@ Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`m
 | `o:` `b:` `u:` `c:` `low:` | một lần mỗi lượt hồi, đòn đánh sau khi dùng chiêu, khi dùng chiêu cuối, mỗi lần dùng chiêu, khi còn ít máu |
 | `slow40x2` | hiệu ứng, trị số, số giây |
 | `over3` `for5` | sát thương trải trong 3 giây, tác dụng trong 5 giây |
-| `cd14~8` `ch2` | hồi chiêu; tích được 2 lần. `cd?` là chưa biết hoặc không tính theo thời gian |
+| `cd14~8` `ch2` | hồi chiêu; tích được 2 lần |
+| `nocd` | không hồi theo thời gian: phải đủ nộ, đủ cộng dồn hoặc nhặt được |
 | `mp55~70` `s:mp12` | năng lượng tiêu hao mỗi lần dùng, mỗi giây khi đang bật. Chiêu cuối không ghi vì Lab chưa cần |
 | `r450` | tầm có nguồn. `@1`–`@4` là tầm ước lượng: sát người, trung bình, xa, rất xa |
 | `slow40` cạnh `stun1` | một chiêu có nhiều tác dụng thì ghi đủ, kể cả làm chậm đi kèm khống chế |
 | `cond` | phải đủ điều kiện mới có |
+| `aimed` / `shot` | chọn thẳng mục tiêu / phải nhắm hướng nên né được. Chiêu tỏa quanh mình thì không ghi cả hai |
+| `first` / `firstc` | dừng ở đơn vị đầu tiên, lính chắn được / chỉ dừng ở tướng đầu tiên. Không ghi là xuyên qua |
+| `bolt` | đạn bay: tường gió của Yasuo, khiên của Braum, vòng kiếm của Samira chặn được. Tia sáng, sóng trên mặt đất và cú lao bằng thân mình thì không |
+| `needshit` / `terrain` | phải bắn trúng mới lướt tới / trúng địa hình cũng lướt tới được |
 | `truehalf` | một phần sát thương thành chuẩn; không nguồn nào ghi tỉ lệ nên Lab tính một nửa |
 | `?` ở cuối | phỏng đoán, chưa có nguồn |
 
@@ -50,4 +55,6 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 - Cách hoạt động của từng chiêu: ảnh chụp trong game do chủ dự án cung cấp ở bản 7.3h, cập nhật theo thông báo 7.3i của Riot.
 - Thành phần, công thức và 18 ngọc thêm sau: ảnh chụp trong game của chủ dự án, đối chiếu với dữ liệu nhà phát hành Tencent bản 7.3 (phần số của nguồn này đã cũ nên chỉ dùng phần mô tả). Tên tệp hình lấy theo Data Dragon của Riot.
 - Bản đồ: thông báo cập nhật 6.2, 7.2c, 7.3, 7.3a, 7.3b, 7.3d, 7.3f, 7.3h của Riot và ảnh chụp trong game của chủ dự án ngày 10/12/2026. Giờ xuất hiện và hồi lại của bùa lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Monster).
-- 188 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
+- Chiêu nào là đạn bay: phần mô tả trong ảnh, đối chiếu với trang [Projectile](https://wiki.leagueoflegends.com/en-us/Projectile) của League of Legends Wiki.
+- 187 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
+- 86 chiêu không ghi tầm. 71 chiêu chỉ tác động lên chính mình, đòn đánh của mình hoặc bản đồ nên không cần; 15 chiêu còn lại (lướt, dịch chuyển hoặc tỏa quanh mình) thì ảnh và Wiki đều không ghi số.

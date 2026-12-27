@@ -50,6 +50,9 @@ export function unit(core, name, parts, drop = null) {
   // Trang bị đổi chỉ số này thành chỉ số khác, và ngọc cộng chỉ số thích ứng.
   const from = {mana: u.mana, bhp: u.bhp, base};
   for (const f of fx) for (const k of ['ad', 'ap']) for (const t of (f.effects[k] ?? []).filter(e => !e.when.length).flatMap(e => e.terms)) if (from[t.unit]) u[k === 'ad' ? 'bad' : 'ap'] += mid(t.v) / 100 * from[t.unit];
+  // Nội tại đổi máu thành sức mạnh phép thuật và ngược lại: tính cùng lúc nên hai chiều không cộng dồn lẫn nhau.
+  const passive = kitOf(core, name)[0].f, share = w => (passive.effects[w] ?? []).reduce((s, e) => s + mid(e.terms[0].v) / 100, 0), more = share('hpfromap') * u.ap, power = share('apfromhp') * u.bhp;
+  u.hp += more; u.bhp += more; u.ap += power;
   u.phys = u.bad >= u.ap * 0.6;
   for (const f of fx) for (const d of f.damage) if (d.type === 'x') { const v = d.terms.reduce((s, t) => s + num(t), 0) * 0.8 * (d.when[0] === 'k' ? KILLED : 1); if (u.phys) u.bad += v; else u.ap += v * 1.67; }
   u.bad += (base + u.bad) * sum('adp') / 100;
