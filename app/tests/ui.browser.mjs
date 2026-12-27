@@ -7,7 +7,7 @@ import {launch, openPage, PHONES, SIDEWAYS} from './browser.mjs';
 import {ORDER, mineOf, reduce, slotOf} from '../src/state.js';
 import {rankPicks, view} from '../src/advise.js';
 
-const url = new URL('../dist/rift-suite.html', import.meta.url).href;
+const url = new URL('../dist/rift-strat-omega.html', import.meta.url).href;
 let browser;
 before(async () => { browser = await launch(); });
 after(() => browser.close());

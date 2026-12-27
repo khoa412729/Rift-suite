@@ -35,7 +35,7 @@ test('mọi tiêu đề, nhãn và nút trên giao diện là tiếng Việt', (
   let n = 0;
   for (const [f, text] of SOURCES.filter(([f]) => f.startsWith('ui/'))) for (const [, a, b, c] of text.matchAll(/(?:title|label|placeholder|aria-label)="([^"]+)"|(?:name|text|title): '([^']+)'|<h[2-4][^>]*>([^<$]+)/g)) {
     const shown = (a ?? b ?? c).trim();
-    if (!shown || shown === 'Rift Strat AI' || shown === 'Rift Suite') continue;
+    if (!shown || shown === 'Rift Strat Ω') continue;
     n++;
     assert.doesNotMatch(shown, ENGLISH, `${f}: ${shown}`);
   }

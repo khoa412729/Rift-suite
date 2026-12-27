@@ -8,7 +8,7 @@ class Guard extends Component {
   static getDerivedStateFromError() { return {bad: true}; }
   render({children}, {bad}) {
     if (!bad) return children;
-    return html`<div class="boot"><h1>Rift Suite</h1><p>Có lỗi khi hiển thị trận này. Dữ liệu đã nhập vẫn được lưu.</p><button type="button" class="btn gold" onClick=${() => this.setState({bad: false})}><span>Thử lại</span></button><button type="button" class="btn ghost" onClick=${() => { drop(KEY.match); this.setState({bad: false}); }}><span>Bắt đầu trận mới</span></button></div>`;
+    return html`<div class="boot"><h1>Rift Strat Ω</h1><p>Có lỗi khi hiển thị trận này. Dữ liệu đã nhập vẫn được lưu.</p><button type="button" class="btn gold" onClick=${() => this.setState({bad: false})}><span>Thử lại</span></button><button type="button" class="btn ghost" onClick=${() => { drop(KEY.match); this.setState({bad: false}); }}><span>Bắt đầu trận mới</span></button></div>`;
   }
 }
 /** `extra`: các phần của bản dùng với AI. Bản offline không có. */

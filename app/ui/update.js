@@ -78,5 +78,5 @@ export function UpdateBox() {
     <//>
     ${own.length > 0 && html`<h3 class="label">Thay đổi đã lưu</h3><ul class="changes" id="own-changes">${own.map(([k, text, next]) => html`<li key=${k + text}><span>${text}</span><${Btn} onClick=${() => setUpdates(next())} aria-label=${`Xóa ${text}`}>Xóa<//></li>`)}</ul>`}
     <h3 class="label">Mức ưu tiên tỉ lệ thắng trong gợi ý</h3><${Segmented} label="Mức ưu tiên tỉ lệ thắng" value=${s.overrides.meta} onChange=${meta => act({type: 'OVERRIDE', change: {meta}})} options=${[{id: 0.4, name: 'Thấp'}, {id: 1, name: 'Vừa'}, {id: 1.6, name: 'Cao'}]} />
-    <p class="note legal">Lời khuyên do Rift Suite tổng hợp, không phải của Riot. Ảnh tướng và trang bị thuộc Riot Games. Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ.</p></div>`;
+    <p class="note legal">Lời khuyên do Rift Strat Ω tổng hợp, không phải của Riot. Ảnh tướng và trang bị thuộc Riot Games. Rift Strat Ω là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ.</p></div>`;
 }

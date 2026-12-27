@@ -10,7 +10,9 @@ const base64 = p => fs.readFileSync(at(p)).toString('base64');
 const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'pools', 'items', 'parts', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'map', 'meta'];
 /** Dữ kiện của Core và phần tính của Lab nằm ở thư mục riêng của chúng, dùng chung với Yi Lab. */
 const CORE = ['champions', 'items', 'shop', 'runes', 'spells', 'map'], VENDOR = ['preact', 'preact-hooks', 'htm'];
-const AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html';
+const AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-strat-omega.html';
+/** Mã nguồn ghi tên bản offline; bản dùng với AI đổi sang tên của nó khi dựng. */
+const NAME = 'Rift Strat Ω', AI_NAME = 'Rift Strat AI';
 
 const tables = (names, dir) => Object.fromEntries(names.map(t => [t, JSON.parse(text(`${dir}/${t}.json`))]));
 export const loadData = () => ({...tables(TABLES, 'data'), core: tables(CORE, '../core')});
@@ -41,7 +43,7 @@ function bundle(entry, done = new Map(), open = new Set()) {
 
 /** Trang trên claude.ai có chính sách riêng về nội dung được tải nên bỏ thẻ của bản offline, và có dòng mô tả để tìm thấy trong thư viện. */
 const forClaude = html => html.replace('<html lang="vi">', '<html lang="vi" class="ai">').replace(', viewport-fit=cover', '').replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, '')
-  .replace('<title>Rift Suite</title>', '<title>Rift Strat AI</title>\n<meta name="claude:search" content="Trợ lý cấm chọn cho Liên Minh Huyền Thoại: Tốc Chiến (Wild Rift). Người chơi chạm vào lưới tướng hoặc gửi ảnh màn hình để nhập hai đội; Claude gợi ý chọn, cấm, trang bị và kế hoạch cho đúng trận đó, rồi trả lời câu hỏi thêm. Giao diện tối, có ảnh tướng và trang bị. Còn gọi là Strategist, draft helper, pre-match companion.">');
+  .replace(`<title>${NAME}</title>`, `<title>${NAME}</title>\n<meta name="claude:search" content="Trợ lý cấm chọn cho Liên Minh Huyền Thoại: Tốc Chiến (Wild Rift). Người chơi chạm vào lưới tướng hoặc gửi ảnh màn hình để nhập hai đội; Claude gợi ý chọn, cấm, trang bị và kế hoạch cho đúng trận đó, rồi trả lời câu hỏi thêm. Giao diện tối, có ảnh tướng và trang bị. Còn gọi là Strategist, draft helper, pre-match companion.">`);
 
 /** Hai thư viện giao diện được nhúng nguyên bản, kèm giấy phép ngay trong file. */
 function vendor() {
@@ -60,13 +62,14 @@ export function buildPage({ai = false} = {}) {
   const script = `${vendor()}\n(() => {\n'use strict';\n${code}\n${start}(${inline(loadData())}, ${inline(JSON.parse(text('assets/pictures.json')))});\n})();\n`;
   if (/<\/script/i.test(script)) throw new Error('Mã có thẻ đóng script, trang sẽ hỏng');
   const html = text('ui/index.html');
-  return (ai ? forClaude(html) : html).replace('/*STYLE*/', () => `${fonts}\n${css}`).replace('/*SCRIPT*/', () => script);
+  const page = (ai ? forClaude(html) : html).replace('/*STYLE*/', () => `${fonts}\n${css}`).replace('/*SCRIPT*/', () => script);
+  return ai ? page.replaceAll(NAME, AI_NAME) : page;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ai = process.argv.includes('--ai'), out = ai ? AI_OUT : OUT, page = buildPage({ai}), size = Buffer.byteLength(page);
   if (process.argv.includes('--check')) {
-    if (!fs.existsSync(at(OUT)) || text(OUT) !== page) throw new Error('dist/rift-suite.html chưa dựng lại. Chạy: node app/build.mjs');
+    if (!fs.existsSync(at(OUT)) || text(OUT) !== page) throw new Error('dist/rift-strat-omega.html chưa dựng lại. Chạy: node app/build.mjs');
   } else {
     fs.mkdirSync(at('dist'), {recursive: true});
     fs.writeFileSync(at(out), page);

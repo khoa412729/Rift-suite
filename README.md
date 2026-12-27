@@ -2,7 +2,7 @@
 
 Trợ lý lúc cấm chọn cho Tốc Chiến: nên cấm hay chọn ai ở từng lượt, lên đồ gì, vào trận chơi thế nào.
 
-**Dùng:** tải `app/dist/rift-suite.html` rồi mở bằng trình duyệt trên điện thoại hay máy tính. App chạy không cần mạng, không gửi gì ra ngoài.
+**Dùng:** app tên là **Rift Strat Ω**. Tải `app/dist/rift-strat-omega.html` rồi mở bằng trình duyệt trên điện thoại hay máy tính. App chạy không cần mạng, không gửi gì ra ngoài.
 
 | Bước | Có gì |
 |---|---|
@@ -25,7 +25,7 @@ Menu ở góc trên có phần cập nhật dữ liệu (dán patch notes của 
 
 Việc đang làm và thứ tự các chặng: [road map](docs/ROADMAP.md).
 
-## Bản dùng với AI
+## Bản dùng với AI: Rift Strat AI
 
 Cùng giao diện, mở trên claude.ai dưới dạng artifact riêng tư. Gõ tên, chọn trong lưới tất cả tướng hoặc gửi ảnh màn hình để nhập hai đội, Claude viết gợi ý chọn, cấm, trang bị và kế hoạch cho đúng trận đó, rồi trả lời câu hỏi thêm. Bản này cần mạng và dùng hạn mức Claude của người mở. Dựng bằng `node app/build.mjs --ai`. File offline ở trên không thay đổi.
 
