@@ -95,7 +95,50 @@ const AHRI_LIVE = [
   {id: 'Ahri 36', group: 'Ahri, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: fox(TEAMS.tanks), other: fox(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
 ];
 
+// Akali: không có khống chế nào. Q tầm ngắn rồi đánh thêm một đòn nhờ nội tại; E phóng phi tiêu, trúng ai thì lướt tới người đó; R lướt hai lượt, lượt sau mạnh hơn khi mục tiêu còn ít máu. R có từ cấp 5.
+// W tạo khói tàng hình: địch không chọn được Akali làm mục tiêu, nên né được chiêu phải chọn mục tiêu, không né được chiêu trúng cả vùng. Ai cấm lướt, giữ chân hay chặn đạn thì cản được cả bộ chiêu.
+const kali = (foe, mates) => clash('Akali', 'mid', {mid: foe}, mates), fist = (t, mates) => clash('Akali', 'mid', t, mates);
+const AKALI = [
+  {id: 'Akali 1', group: 'Akali, đi đường', say: 'Đối thủ không có chiêu lướt thì không dặn chờ chiêu lướt', each: MAGES.map(n => kali(n)), want: o => !DASH.test(o.early)},
+  {id: 'Akali 2', group: 'Akali, đi đường', say: 'Vex: lướt tới là bị nội tại làm hoảng sợ, phải nhắc nội tại của Vex', d: kali('Vex'), want: o => /[Nn]ội tại của Vex|Vex[^.]*nội tại/.test(o.early)},
+  {id: 'Akali 3', group: 'Akali, đi đường', say: 'Taliyah: E làm choáng người lướt qua', d: kali('Taliyah'), want: o => names(o.early, 'Taliyah', 'E')},
+  {id: 'Akali 4', group: 'Akali, đi đường', say: 'Yasuo: tường gió W chặn phi tiêu E', d: kali('Yasuo'), want: o => names(o.early, 'Yasuo', 'W')},
+  {id: 'Akali 5', group: 'Akali, đi đường', say: 'Fizz: chờ E của Fizz', d: kali('Fizz'), want: o => names(o.early, 'Fizz', 'E')},
+  {id: 'Akali 6', group: 'Akali, đi đường', say: 'Vladimir: chờ W, lúc này không trúng chiêu nào', d: kali('Vladimir'), want: o => names(o.early, 'Vladimir', 'W')},
+  {id: 'Akali 7', group: 'Akali, đi đường', say: 'Lissandra: W giữ chân và R làm choáng đều chặn được người áp sát', d: kali('Lissandra'), want: o => names(o.early, 'Lissandra', 'WR')},
+  {id: 'Akali 8', group: 'Akali, đi đường', say: 'Galio: khiêu khích W hoặc cú lao E', d: kali('Galio'), want: o => names(o.early, 'Galio', 'WE')},
+  {id: 'Akali 9', group: 'Akali, đi đường', say: 'Syndra: E đẩy ra và làm choáng', d: kali('Syndra'), want: o => names(o.early, 'Syndra', 'E')},
+  {id: 'Akali 10', group: 'Akali, đi đường', say: 'Twisted Fate: lá bài W phải chọn mục tiêu, dùng khói W của mình để né', d: kali('Twisted Fate'), want: o => names(o.early, 'Twisted Fate', 'W') && dodges(o.early, 'Twisted Fate', 'W')},
+  {id: 'Akali 11', group: 'Akali, đi đường', say: 'Lux và Orianna: nói rõ mạnh lên từ cấp 5 hoặc khi có R', each: ['Lux', 'Orianna'].map(n => kali(n)), want: o => /cấp 5/.test(o.early) || key('R').test(o.early)},
+  {id: 'Akali 12', group: 'Akali, đi đường', say: 'Câu nói về chiêu của mình không giống nhau ở mọi đối thủ', d: kali('Annie'), other: kali('Zed'), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+  {id: 'Akali 13', group: 'Akali, đường và rừng', say: 'Rừng nhà tới gank: Vi khống chế trước, không nói Akali có khống chế', d: kali('Annie'), want: o => /gank/.test(o.brief) && names(o.brief, 'Vi', 'QR') && !/khống chế của bạn|[Bb]ạn (?:có|còn|dùng|giữ) khống chế/.test(o.brief)},
+
+  {id: 'Akali 14', group: 'Akali, nhiệm vụ', say: 'Địch có người mỏng, không có chiêu thoát: giao việc hạ người đó, vào bằng E hoặc R', d: fist(STILL), want: o => /Annie|Ashe|Soraka/.test(o.title) && (key('E').test(o.fight) || key('R').test(o.fight))},
+  {id: 'Akali 15', group: 'Akali, nhiệm vụ', say: 'Năm tướng đỡ đòn: không giao việc hạ tuyến sau', d: fist(TEAMS.tanks), want: o => !/Kết liễu/.test(o.title)},
+
+  {id: 'Akali 16', group: 'Akali, trang bị', say: 'Năm tướng đỡ đòn: Trượng Hư Vô trong ba món đầu', d: fist(TEAMS.tanks), want: o => at(o, 'Void Staff') < 3},
+  {id: 'Akali 17', group: 'Akali, trang bị', say: 'Địch toàn vật lý: Đồng Hồ Cát Zhonya trong ba món đầu', d: fist(TEAMS.physical), want: o => at(o, "Zhonya's Hourglass") < 3},
+  {id: 'Akali 18', group: 'Akali, trang bị', say: 'Địch toàn phép: Dây Chuyền Chữ Thập trong bộ chính', d: fist(TEAMS.magic), want: o => at(o, "Banshee's Veil") < 9},
+  {id: 'Akali 19', group: 'Akali, trang bị', say: 'Địch hồi máu nhiều: Quỷ Thư Morello trong bộ chính', d: fist(TEAMS.healing), want: o => at(o, 'Morellonomicon') < 9},
+
+  {id: 'Akali 20', group: 'Akali, giao tranh', say: 'Poppy: W cấm lướt, phải được nhắc', d: fist({jungle: 'Poppy'}), want: o => names(o.fight, 'Poppy', 'W')},
+  {id: 'Akali 21', group: 'Akali, giao tranh', say: 'Samira hoặc Braum: chiêu chặn đạn làm mất phi tiêu E', d: fist(TEAMS.healing), other: fist(TEAMS.tanks), want: (o, p) => names(o.brief, 'Samira', 'W') && names(p.brief, 'Braum', 'E')},
+  {id: 'Akali 22', group: 'Akali, giao tranh', say: 'Địch nhiều khống chế: nêu một chiêu khống chế phải chờ', d: fist(TEAMS.control), want: o => [['Malphite', 'R'], ['Rammus', 'EQ'], ['Lissandra', 'WR'], ['Ashe', 'R'], ['Leona', 'EQR']].some(([who, k]) => names(o.fight, who, k))},
+  {id: 'Akali 23', group: 'Akali, giao tranh', say: 'Zilean: R cứu người sắp bị kết liễu, phải được nhắc', d: fist({support: 'Zilean'}), want: o => names(o.brief, 'Zilean', 'R')},
+  {id: 'Akali 24', group: 'Akali, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: fist(TEAMS.control), other: fist(STILL), want: (o, p) => o.frame !== p.frame},
+  {id: 'Akali 25', group: 'Akali, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [fist({mid: 'Annie'}), fist({...TEAMS.tanks}), kali('Zed')], want: o => !/Akali/.test(o.brief.replace(/Akali, đường /, ''))},
+];
+const AKALI_LIVE = [
+  {id: 'Akali 30', group: 'Akali, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: fist(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(o.now, 'Malphite', 'R')},
+  {id: 'Akali 31', group: 'Akali, trong trận', say: 'Lissandra mạnh: nhắc W hoặc R của Lissandra', d: kali('Lissandra'), live: {foe: 'Lissandra'}, want: o => names(o.now, 'Lissandra', 'WR')},
+  {id: 'Akali 32', group: 'Akali, trong trận', say: 'Vex mạnh: nhắc nội tại của Vex', d: kali('Vex'), live: {foe: 'Vex'}, want: o => /[Nn]ội tại của Vex|Vex[^.]*nội tại/.test(o.now)},
+  {id: 'Akali 33', group: 'Akali, trong trận', say: 'Zed mạnh: nhắc W hoặc chiêu cuối của Zed', d: kali('Zed'), live: {foe: 'Zed'}, want: o => names(o.now, 'Zed', 'WR')},
+  {id: 'Akali 34', group: 'Akali, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh', d: kali('Zed'), live: {self: 'behind'}, want: o => /Zed/.test(o.now)},
+  {id: 'Akali 35', group: 'Akali, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình', d: kali('Annie'), live: {self: 'ahead'}, want: o => key('E').test(o.now) || key('R').test(o.now)},
+  {id: 'Akali 36', group: 'Akali, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: fist(TEAMS.tanks), other: fist(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+];
+
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
