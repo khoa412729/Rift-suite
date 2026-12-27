@@ -5,7 +5,7 @@ import {brief, coreOf, fightLines as own, rideLines, because, uses, heardIn, HAL
 import {clashPlan} from '../../lab/clash.js';
 
 /** Khống chế làm gì với mục tiêu. */
-const VERB = {suppress: 'áp chế', stun: 'làm choáng', knockup: 'hất tung', charm: 'mê hoặc', fear: 'làm hoảng sợ', taunt: 'khiêu khích', sleep: 'ru ngủ', polymorph: 'biến hình', stasis: 'làm ngưng đọng', banish: 'tách khỏi giao tranh', push: 'đẩy lùi', pull: 'kéo', root: 'giữ chân'};
+export const VERB = {suppress: 'áp chế', stun: 'làm choáng', knockup: 'hất tung', charm: 'mê hoặc', fear: 'làm hoảng sợ', taunt: 'khiêu khích', sleep: 'ru ngủ', polymorph: 'biến hình', stasis: 'làm ngưng đọng', banish: 'tách khỏi giao tranh', push: 'đẩy lùi', pull: 'kéo', root: 'giữ chân'};
 /** Vì sao khống chế hay cú lướt của mình hỏng, và lúc nào dùng được. */
 const SPOIL = {
   shield: (x, k) => `Không dùng ${k} lên mục tiêu có lá chắn từ ${x.key} của ${x.who}: lá chắn này chặn khống chế.`, guard: (x, k) => `Chỉ dùng ${k} lên ${x.who} khi ${x.who} đã dùng ${x.key}: chiêu này chặn khống chế.`,

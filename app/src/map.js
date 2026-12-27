@@ -108,6 +108,8 @@ function crab(data, draft, path, edges) {
   return m > 0 ? `Vào sông khi ${allies.jungle} tranh Cua Kỳ Cục, ${allies.jungle} mạnh hơn ${foe} ở cấp 3–4.` : m < 0 ? `${foe} mạnh hơn ${allies.jungle} ở cấp 3–4: chỉ vào sông để giúp ${allies.jungle} rút lui.` : null;
 }
 
+/** Đội này cần địch mất mấy tướng mới lấy Baron an toàn. */
+export const baronNeed = (data, team) => team.some(n => has(data, n, 'dps')) ? 2 : 3;
 /** Baron: đội có hạ nhanh được không, và địch có chiêu nào trúng cả nhóm trong hang hẹp không. */
 function baronTalk(data, {me, allies, enemies}) {
   const team = [me, ...Object.values(allies)], foes = Object.values(enemies), name = n => n === me ? 'bạn' : n;

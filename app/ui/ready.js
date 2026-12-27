@@ -1,6 +1,6 @@
-// Bước sẵn sàng: nhiệm vụ, hai đội hình, trang bị, kế hoạch theo bốn thẻ, điều kiện thắng thua, lời nhắc cuối và các tình huống trong trận.
+// Bước sẵn sàng: nhiệm vụ, hai đội hình, trang bị, kế hoạch theo bốn thẻ, điều kiện thắng thua và lời nhắc cuối.
 import {html, Module, Icon, Face, Poster, Glyph, Btn, Tag, Src, Fold, Empty, Lane, Tabs, Segmented, useApp, useEffect, useMemo, useState, copy, cx, scrollBelowTop, pct, vnOf, LANE_NAME} from './kit.js';
-import {runMatch, enemyCard, lensChoices, sandbox, lookAt, field, LENS, lensOn, MARKS} from '../src/match.js';
+import {runMatch, enemyCard, lookAt, field, MARKS} from '../src/match.js';
 import {KEY} from '../src/speak.js';
 import {ORDER, redSide} from '../src/state.js';
 import {Formation} from './formation.js';
@@ -10,7 +10,7 @@ function Verdict({m}) {
     <div class="verdict-text"><p class="verdict-line">${m.verdict.fight}</p>${m.verdict.why && html`<p class="why-task">${m.verdict.why}</p>`}</div></section>`;
 }
 /** Những điều cần sửa trước khi tin vào kế hoạch: đội hình chưa đủ, hoặc quên đổi vị trí. */
-function Notices({m}) {
+export function Notices({m}) {
   const {s, act} = useApp(), n = ORDER.filter(id => s.draft[id].champion).length;
   return html`${m.wrong && html`<div class="notice"><p>${m.wrong.name} thường không đi ${LANE_NAME[m.draft.lane]}. Nếu bạn quên đổi vị trí, hãy đổi ở đây.</p><${Btn} onClick=${() => act({type: 'SETUP', change: {playerRole: m.wrong.to}})}>Đổi sang ${LANE_NAME[m.wrong.to]}<//></div>`}
     ${!m.full && html`<div class="notice" id="partial"><p>Mới ghi ${n}/10 tướng. Kế hoạch sẽ sát hơn khi đủ đội hình.</p><${Btn} onClick=${() => act({type: 'GOTO', stage: 'pick'})}>Ghi tiếp<//></div>`}`;
@@ -56,12 +56,13 @@ function Loadout({m}) {
     ${b.why && html`<p class="note">${b.why}</p>`}
     <${Kit} b=${b} />
     ${b.swaps.length > 0 && html`<${Fold} label="Thay đổi khi cần" count=${b.swaps.length}><ul class="swaps">${b.swaps.map(x => html`<li key=${x.item}><${Glyph} name=${x.out} size=${34} /><${Icon} name="arrow-right" size=${15} /><${Glyph} name=${x.item} size=${34} /><span>${x.when}<small>${vn(x.item)} thay ${vn(x.out)}</small></span></li>`)}</ul><//>`}
+    ${b.alt && html`<${Fold} label="Lối lên trang bị khác"><div id="other-build">${b.alt.why && html`<p>${b.alt.why}</p>`}<${Items} b=${{items: b.alt.items, swaps: []}} />${b.alt.rune !== b.runes[0] && html`<p class="note">Ngọc chính: ${vn(b.alt.rune)}.</p>`}</div><//>`}
     ${data.builds[m.me]?.[m.draft.lane] && html`<${OwnBuild} key=${`${m.me}${b.own}`} m=${m} b=${b} />`}
   <//>`;
 }
 
 const PHASE_ICON = {early: 'clock', mid: 'route', late: 'flag'};
-const Rows = ({list}) => html`<dl class="answers">${list.map((l, i) => html`<div key=${i} class=${l.tag ? undefined : 'more'}>${l.tag && html`<dt>${l.tag}</dt>`}<dd>${l.text}</dd></div>`)}</dl>`;
+export const Rows = ({list}) => html`<dl class="answers">${list.map((l, i) => html`<div key=${i} class=${l.tag ? undefined : 'more'}>${l.tag && html`<dt>${l.tag}</dt>`}<dd>${l.text}</dd></div>`)}</dl>`;
 /** Bốn mốc sức mạnh ở đường: mỗi mốc có màu, dấu và chữ, không chỉ dựa vào màu. */
 function Beat({marks, small}) {
   return html`<ol class=${cx('beat', small && 'small')}>${marks.map((x, i) => html`<li key=${i} class=${['down', 'even', 'up'][x + 1]}><i aria-hidden="true" />${small ? html`<span class="sr">${MARKS[i]}: ${['yếu hơn', 'cân sức', 'mạnh hơn'][x + 1]}</span>` : html`<span>${MARKS[i]}</span><b>${['Yếu hơn', 'Cân sức', 'Mạnh hơn'][x + 1]}</b>`}</li>`)}</ol>`;
@@ -127,19 +128,6 @@ function Reminder({m}) {
   useEffect(() => { if (!done) return; const t = setTimeout(() => setDone(null), 2600); return () => clearTimeout(t); }, [done]);
   return html`<${Module} title="Ghi nhớ trước trận" icon="flag" id="final-reminder"><p class="reminder" id="reminder-text">${m.reminder}</p><div class="row"><${Btn} kind="gold" icon=${done?.what === 'r' && done.ok ? 'check' : 'copy'} id="copy-reminder" onClick=${() => send('r', m.reminder)}>${say('r', 'Sao chép')}<//><${Btn} icon=${done?.what === 'b' && done.ok ? 'check' : 'clipboard-copy'} id="copy-plan" onClick=${() => send('b', m.text)}>${say('b', 'Cả kế hoạch')}<//></div>${done && !done.ok && html`<p class="note" role="status">Trình duyệt chặn sao chép. Hãy nhấn giữ đoạn chữ để chọn và sao chép.</p>`}<//>`;
 }
-function Sandbox({m}) {
-  const {data} = useApp(), [lens, setLens] = useState(LENS), set = c => setLens(l => ({...l, ...c})), x = useMemo(() => lensOn(lens) && sandbox(data, m, lens), [data, m, lens]), vn = vnOf(data);
-  const {more, damage} = useMemo(() => lensChoices(data, m), [data, m]);
-  return html`<${Module} title="Tình huống trong trận" icon="flask-conical" id="tactical-sandbox" class="sandbox">
-    <h3 class="label">Thế trận của đội ta</h3><${Segmented} label="Thế trận của đội ta" value=${lens.state} onChange=${state => set({state})} options=${[{id: 'ahead', name: 'Có lợi thế'}, {id: 'even', name: 'Cân bằng'}, {id: 'behind', name: 'Bất lợi'}]} />
-    ${m.them.length > 0 && html`<h3 class="label">Tướng địch đang vượt trội</h3><${EnemyPick} m=${m} value=${lens.fed} onChange=${n => set({fed: lens.fed === n ? null : n})} />`}
-    ${damage.length > 0 && html`<h3 class="label">Sát thương của địch</h3><${Segmented} label="Sát thương của địch" value=${lens.pressure} onChange=${pressure => set({pressure})} options=${damage} />`}
-    ${more.length > 0 && html`<h3 class="label">Thay đổi khác</h3><div class="toggles">${more.map(({id: k, name}) => html`<button key=${k} type="button" aria-pressed=${lens[k]} class=${cx(lens[k] && 'on')} data-lens=${k} onClick=${() => set({[k]: !lens[k]})}><span class=${cx('check', lens[k] && 'on')}>${lens[k] && html`<${Icon} name="check" size=${14} />`}</span>${name}</button>`)}</div>`}
-    ${x && html`<div class="hypo-out" id="sandbox-result"><div class="hypo-head"><${Tag} tone="hypo" icon="flask-conical">Nên làm<//><button type="button" class="linkish" onClick=${() => setLens(LENS)}>Bỏ chọn tất cả</button></div>
-      <${Rows} list=${x.lines} />${x.buys && html`<p class="note">Ưu tiên mua tiếp: ${x.buys.join(', ')}.</p>`}
-      <h3 class="label">Trang bị khi đó</h3><${Items} b=${x.loadout} marks=${x.diff.into} /><p class="note">${x.diff.into.length ? `Thêm ${x.diff.into.map(vn).join(', ')}. Bỏ ${x.diff.out.map(vn).join(', ')}.` : x.diff.sooner.length ? `Giữ nguyên sáu trang bị, mua ${vn(x.diff.sooner[0])} sớm hơn.` : 'Không cần đổi trang bị.'}</p></div>`}
-  <//>`;
-}
 /** Bảng xem nhanh một tướng trong trận: việc của tướng đó, trang bị, ngọc và bộ chiêu. */
 export function Look({name}) {
   const {data, s} = useApp(), x = useMemo(() => lookAt(data, s, name), [data, s, name]), foe = x.side === 'enemy';
@@ -147,23 +135,23 @@ export function Look({name}) {
     ${x.task && html`<p><strong>${x.task.title}.</strong> ${x.task.why ?? ''}</p>`}${foe ? html`<p>${x.threat}</p>` : html`<ul class="bullets">${x.how.map((l, i) => html`<li key=${i}>${l}</li>`)}</ul>`}<p class="note">${x.traits.join(' ')}</p>
     <h3 class="label">${foe ? 'Trang bị địch có thể mua' : 'Trang bị'}</h3><${Items} b=${x.loadout} /><${Kit} b=${x.loadout} /></div>`;
 }
-const JUMP = [['strategic-verdict', 'Nhiệm vụ'], ['adaptive-loadout', 'Trang bị'], ['tactical-command', 'Kế hoạch'], ['win-loss', 'Thắng thua'], ['tactical-sandbox', 'Tình huống']];
-/** Màn này dài hơn một trang điện thoại, nên thanh dưới đưa thẳng tới từng khối. */
-function Jump() {
-  const [at, setAt] = useState(JUMP[0][0]);
+const JUMP = [['strategic-verdict', 'Nhiệm vụ'], ['adaptive-loadout', 'Trang bị'], ['tactical-command', 'Kế hoạch'], ['win-loss', 'Thắng thua'], ['final-reminder', 'Ghi nhớ']];
+/** Hai bước cuối dài hơn một trang điện thoại, nên thanh dưới đưa thẳng tới từng khối. */
+export function Jump({parts}) {
+  const [at, setAt] = useState(parts[0][0]);
   useEffect(() => {
     let wait = 0;
-    const look = () => { wait = 0; const line = innerHeight * 0.4, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4, seen = JUMP.filter(([id]) => document.getElementById(id)?.getBoundingClientRect().top <= line); setAt((end ? JUMP : seen).at(-1)?.[0] ?? JUMP[0][0]); }, move = () => { wait ||= requestAnimationFrame(look); };
+    const look = () => { wait = 0; const line = innerHeight * 0.4, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4, seen = parts.filter(([id]) => document.getElementById(id)?.getBoundingClientRect().top <= line); setAt((end ? parts : seen).at(-1)?.[0] ?? parts[0][0]); }, move = () => { wait ||= requestAnimationFrame(look); };
     addEventListener('scroll', move, {passive: true});
     return () => { removeEventListener('scroll', move); cancelAnimationFrame(wait); };
   }, []);
   const go = id => scrollBelowTop(document.getElementById(id));
-  return html`<nav class="jump" aria-label="Các phần của kế hoạch">${JUMP.map(([id, name]) => html`<button key=${id} type="button" class=${cx(at === id && 'on')} aria-current=${at === id ? 'true' : undefined} data-jump=${id} onClick=${() => go(id)}>${name}</button>`)}</nav>`;
+  return html`<nav class="jump" aria-label="Các phần của kế hoạch">${parts.map(([id, name]) => html`<button key=${id} type="button" class=${cx(at === id && 'on')} aria-current=${at === id ? 'true' : undefined} data-jump=${id} onClick=${() => go(id)}>${name}</button>`)}</nav>`;
 }
 export function Ready() {
-  const {data, s, restart, extra} = useApp(), m = useMemo(() => runMatch(data, s), [data, s]), Extra = extra?.Ready;
+  const {data, s, act, restart, extra} = useApp(), m = useMemo(() => runMatch(data, s), [data, s]), Extra = extra?.Ready;
   if (!m) return null;
-  return html`<div class="stage ready"><${Notices} m=${m} /><${Verdict} m=${m} />${Extra && html`<${Extra} m=${m} />`}<div class="ready-grid"><div class="col main-col"><${Loadout} m=${m} /><${Command} m=${m} /><${Sandbox} m=${m} /></div><div class="col side-col"><${Overview} m=${m} /><${Endings} m=${m} /><${Reminder} m=${m} />
-    <${Module} title="Sẵn sàng vào trận" icon="circle-dot" id="match-status"><${Btn} kind="gold" icon="rotate-ccw" id="new-match" onClick=${() => restart('new')}>Trận mới<//><//>
-  </div></div><${Jump} /></div>`;
+  return html`<div class="stage ready"><${Notices} m=${m} /><${Verdict} m=${m} />${Extra && html`<${Extra} m=${m} />`}<div class="ready-grid"><div class="col main-col"><${Loadout} m=${m} /><${Command} m=${m} /></div><div class="col side-col"><${Overview} m=${m} /><${Endings} m=${m} /><${Reminder} m=${m} />
+    <${Module} title="Sẵn sàng vào trận" icon="circle-dot" id="match-status"><p>Khi trận đã bắt đầu, ghi ai đang mạnh, ai vắng mặt và món đã mua để nhận lời khuyên cho đúng lúc đó.</p><div class="row"><${Btn} kind="gold" icon="swords" id="enter-match" onClick=${() => act({type: 'GOTO', stage: 'live'})}>Vào trận<//><${Btn} icon="rotate-ccw" id="new-match" onClick=${() => restart('new')}>Trận mới<//></div><//>
+  </div></div><${Jump} parts=${JUMP} /></div>`;
 }

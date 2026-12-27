@@ -150,12 +150,12 @@ test('món khởi đầu, nâng chiêu từng cấp, món nên đổi: đủ và
       assert.deepEqual([...b.levels.slice(0, 3)].sort(), ['E', 'Q', 'W'], at);
       assert.equal(b.levels[4], 'R', at);
       assert.equal(new Set(l).size, 6, at);
-      assert.ok(b.swaps.length <= 4, at);
+      assert.ok(b.swaps.length <= 5, at);
       for (const s of b.swaps) {
         assert.ok(!l.includes(s.item) && l.includes(s.out), `${at} ${s.item}`);
         const g = l.filter(n => n !== s.out).map(n => data.items[n].group);
         assert.ok(!data.items[s.item].group || !g.includes(data.items[s.item].group), `${at} ${s.item} trùng nhóm`);
-        assert.ok(Object.values(d.enemies).some(n => s.when.includes(n)) && wordCount(s.when) <= 14, `${at} ${s.when}`);
+        assert.ok((Object.values(d.enemies).some(n => s.when.includes(n)) || /^Địch mua thêm (giáp|kháng phép)\.$/.test(s.when)) && wordCount(s.when) <= 14, `${at} ${s.when}`);
       }
       if (mode !== 'match') assert.equal(noted(b).length, 0, at);
     }

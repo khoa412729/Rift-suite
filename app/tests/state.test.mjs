@@ -1,22 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES} from './load.mjs';
-import {ORDER, UNKNOWN, VERSION, newState, reduce, history, readState, slotOf, sideOf, mineOf, nextSlot, banNames, canEnter, draftDone, isEmpty, isStale, backupPool, following, outlook, redSide} from '../src/state.js';
+import {LIVE, ORDER, UNKNOWN, VERSION, newState, reduce, history, readState, slotOf, sideOf, mineOf, nextSlot, banNames, canEnter, draftDone, isEmpty, isStale, backupPool, following, outlook, redSide} from '../src/state.js';
 
 const run = (s, ...l) => l.reduce(reduce, s);
 const setup = (change = {}) => run(newState(), {type: 'SETUP', change: {draftSide: 'first', pickOrder: 3, playerRole: 'support', ...change}}, {type: 'CONFIRM', stage: 'setup'}, {type: 'CONFIRM', stage: 'ban'});
 const TEN = ['Garen', 'Malphite', 'Zed', 'Vi', 'Brand', 'Yasuo', 'Lucian', 'Ahri', 'Jinx', 'Leona'];
 const full = s => TEN.reduce((x, name, i) => reduce(x, {type: 'PICK', id: ORDER[i], name}), s);
 
-test('bốn bước mở dần: thiết lập xong mới cấm, cấm xong mới chọn, có tướng của bạn mới xem được kế hoạch', () => {
+test('năm bước mở dần: thiết lập xong mới cấm, cấm xong mới chọn, có tướng của bạn mới xem được kế hoạch', () => {
   const s = newState();
-  assert.deepEqual(['setup', 'ban', 'pick', 'ready'].map(x => canEnter(s, x)), [true, false, false, false]);
+  assert.deepEqual(['setup', 'ban', 'pick', 'ready', 'live'].map(x => canEnter(s, x)), [true, false, false, false, false]);
   assert.equal(reduce(s, {type: 'CONFIRM', stage: 'setup'}), s, 'thiếu thiết lập thì không sang bước sau');
   const at = setup();
   assert.equal(at.stage, 'pick');
-  assert.ok(!canEnter(at, 'ready'));
+  assert.ok(!canEnter(at, 'ready') && !canEnter(at, 'live'));
   const mine = reduce(at, {type: 'PICK', id: 'B3', name: 'Brand'});
-  assert.ok(canEnter(mine, 'ready'), 'có tướng của bạn là xem trước được');
+  assert.ok(canEnter(mine, 'ready') && canEnter(mine, 'live'), 'có tướng của bạn là xem trước được');
   assert.equal(reduce(mine, {type: 'CONFIRM', stage: 'pick'}), mine, 'chưa đủ mười tướng thì chưa chốt được');
   const done = reduce(full(setup()), {type: 'CONFIRM', stage: 'pick'});
   assert.equal(done.stage, 'ready');
@@ -143,6 +143,34 @@ test('trận để quá ba tiếng thì coi là trận cũ', () => {
   assert.ok(isStale({at: now - 4 * 36e5}, now));
   assert.ok(!isStale({at: now - 36e5}, now));
   assert.ok(!isStale(null, now) && !isStale({}, now));
+});
+
+const live = change => ({type: 'LIVE', change});
+test('tình hình trong trận: ghi được, hoàn tác được, lưu rồi mở lại vẫn còn, trận mới thì xóa', () => {
+  const s = run(full(setup()), {type: 'CONFIRM', stage: 'pick'}, {type: 'GOTO', stage: 'live'}), foe = ORDER.find(id => sideOf(s, id) === 'enemy'), mate = ORDER.find(id => id !== slotOf(s) && sideOf(s, id) === 'ally'), [F, A] = [s.draft[foe].champion, s.draft[mate].champion];
+  assert.deepEqual([s.stage, s.live], ['live', LIVE]);
+  const x = run(s, live({team: 'behind', self: 'ahead'}), live({foe: F, ally: A}), live({away: [F, A], bought: ["Rylai's Crystal Scepter", 'Boots of Mana']}));
+  assert.deepEqual(x.live, {team: 'behind', self: 'ahead', foe: F, ally: A, away: [F, A], bought: ["Rylai's Crystal Scepter", 'Boots of Mana']});
+  assert.deepEqual(x.draft, s.draft);
+  assert.deepEqual(readState(JSON.parse(JSON.stringify(x)), data).state, x, 'tải lại trang giữa trận thì vẫn còn');
+  assert.deepEqual(readState({...x, live: undefined}, data).state.live, LIVE, 'trận lưu từ trước khi có tab này');
+  const h = [live({foe: F}), live({away: [F]})].reduce(history, {now: s, past: []});
+  assert.deepEqual(history(h, {type: 'UNDO'}).now.live, {...LIVE, foe: F});
+  assert.deepEqual(reduce(x, {type: 'NEW_MATCH'}).live, LIVE);
+});
+
+test('tình hình trong trận không bao giờ nhắc tới người hay món không có', () => {
+  const s = full(setup()), me = mineOf(s), foe = ORDER.find(id => sideOf(s, id) === 'enemy'), mate = ORDER.find(id => id !== slotOf(s) && sideOf(s, id) === 'ally'), [F, A] = [s.draft[foe].champion, s.draft[mate].champion];
+  for (const change of [{foe: A}, {foe: me}, {foe: 'Teemo'}, {ally: F}, {ally: me}, {away: [me, 'Teemo']}, {team: 'x'}, {self: 3}]) assert.deepEqual(reduce(s, live(change)).live, LIVE, JSON.stringify(change));
+  const x = run(s, live({foe: F, ally: A, away: [F, A], bought: ['Boots of Mana']}));
+  assert.deepEqual(reduce(x, {type: 'PICK', id: foe, name: 'Teemo'}).live, {...LIVE, ally: A, away: [A], bought: ['Boots of Mana']}, 'sửa tướng địch thì bỏ đúng phần của người đó');
+  assert.deepEqual(reduce(x, {type: 'PICK', id: slotOf(s), name: 'Teemo'}).live.bought, [], 'đổi tướng của bạn thì đồ đã mua không còn đúng');
+  const bad = readState({...x, live: {team: 'nhanh', self: null, foe: 'Không Ai', ally: 5, away: 'x', bought: ['Kiếm Giả', 'Boots of Mana', 'Boots of Mana', 7]}}, data).state;
+  assert.deepEqual(bad.live, {...LIVE, bought: ['Boots of Mana']});
+  const seven = Object.keys(data.items).filter(n => !data.items[n].start && !data.items[n].boots).slice(0, 7);
+  assert.equal(reduce(s, live({bought: seven})).live.bought.length, 6);
+  const now = {...data, items: Object.fromEntries(Object.entries(data.items).filter(([n]) => n !== 'Boots of Mana'))};
+  assert.deepEqual(history({now: x, past: []}, {type: 'DATA', data: now}).now.live.bought, [], 'dữ liệu bỏ món đó thì món đó biến mất');
 });
 
 test('mọi thao tác đều trả trận mới, không sửa trận cũ', () => {

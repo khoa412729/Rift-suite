@@ -4,7 +4,7 @@ Lập ngày 25/12/2026, sau khi mở lại đủ bốn phần. Đây là bản k
 
 ## Đích
 
-Một file HTML chạy offline. Trong 30–60 giây trước trận, người chơi nhận được lời khuyên đúng cho trận đó: đội hình, cấm chọn, đối thủ, kế hoạch. Giao diện đi theo bốn bước của Rift Strat Ω: Thiết lập, Cấm, Chọn, Sẵn sàng. Kết luận do Lab tính ra, không dựa vào nhãn gán tay.
+Một file HTML chạy offline. Trong 30–60 giây trước trận, người chơi nhận được lời khuyên đúng cho trận đó: đội hình, cấm chọn, đối thủ, kế hoạch. Giao diện đi theo bốn bước của Rift Strat Ω: Thiết lập, Cấm, Chọn, Sẵn sàng; sau đó là bước Trong trận. Kết luận do Lab tính ra, không dựa vào nhãn gán tay.
 
 ## Bốn phần
 
@@ -26,7 +26,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 ## Đang ở đâu
 
-**Yi Lab: Yi đạt 42/42 câu từ chặng 4 tới nay; Yuumi đạt 28/28 câu từ chặng 6; bộ đề giao tranh cho mọi lối chơi đạt 79/79 ở chặng 7.** Lúc đầu là 22/41, sau chặng 1 là 37/41, sau chặng 2 là 41/42. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
+**Yi Lab: Yi đạt 42/42 câu từ chặng 4 tới nay; Yuumi đạt 28/28 câu từ chặng 6; bộ đề giao tranh cho mọi lối chơi đạt 79/79 ở chặng 7; bộ đề giữa trận: Yi 33/33, Yuumi 29/29.** Lúc đầu là 22/41, sau chặng 1 là 37/41, sau chặng 2 là 41/42. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
 
 | Phần | Lúc đầu | Sau chặng 1 | Sau chặng 2 | Sau chặng 4 | Nhận xét |
 |---|---|---|---|---|---|
@@ -182,6 +182,26 @@ Lab trả lời cho từng trận: việc của mình là gì, đánh ai và vì
 - Nhãn gán tay sót vài tướng mở giao tranh được: Braum, Poppy, Volibear, Shen.
 
 **Chỗ còn yếu:** 79 câu do Claude viết từ dữ kiện chiêu trước khi viết mã, nhưng mã được chỉnh trong lúc xem điểm, và ba câu được sửa hoặc bỏ vì chính câu đó viết sai. Điểm vì thế cho thấy Lab trả lời theo trận, chưa cho thấy Lab đúng tới đâu trong trận thật. Hỗ trợ bảo vệ vẫn là nhóm lặp nhiều nhất vì ít chiêu để chọn. Tầm của 188 chiêu là ước lượng, nên câu "đứng ngoài tầm" có thể lệch.
+
+### Ngoài chặng: bước Trong trận (xong ngày 26/12/2026)
+Khu "Tình huống trong trận" ở cuối bước Sẵn sàng thành một bước riêng (chủ dự án yêu cầu). Người chơi ghi điều đội hình không cho biết: thế trận, tướng mạnh nhất mỗi bên, ai vắng mặt, đã mua gì. Lab tính lại việc nên làm, món mua tiếp và cách giao tranh từ những điều đó.
+
+- Tướng địch đang mạnh thành mục tiêu và mối đe dọa được xét trước. Đồng đội đang mạnh thành người được bảo vệ nếu gây đủ sát thương; tướng đỡ đòn và hỗ trợ thì chỉ có lời khuyên phối hợp.
+- Tướng vắng mặt biến mất khỏi mọi câu: không chờ chiêu, không nhắm tới, không nhờ bảo vệ.
+- Hơn hay kém người, và ai còn Trừng Phạt, quyết định lấy Baron, lấy Rồng, phá trụ hay lùi.
+- Món đã mua giữ nguyên, phần còn lại tính lại; đủ sáu món thì chỉ nói đổi món nào.
+
+**Phát triển theo Master Yi và Yuumi (chủ dự án yêu cầu, 26/12/2026).** Bộ đề `yi-lab/live.mjs` giữ nguyên đội hình, chỉ đổi tình hình, viết trước khi sửa. Lần chấm đầu: Yi 12/26, Yuumi 6/26. Đọc lại kết quả và ảnh chụp màn hình thì thêm mười câu mà bản sửa đầu vẫn sai. Nay Yi 33/33, Yuumi 29/29. Những gì đổi:
+
+- Kém người: chỉ nói cách rút (giữ chiêu nào để né, chạy bằng gì), không còn mục tiêu để hạ. Trước đó tab vừa bảo lùi vừa bảo lao vào kết liễu. Áp dụng cho mọi tướng.
+- Địch còn nhiều nhất hai người: lấy mục tiêu trước, người đi rừng được dặn cách dùng Trừng Phạt. Áp dụng cho mọi tướng.
+- Tướng địch đang mạnh: Yi biết giữ chiêu 1 cho chiêu nào của người đó; Yuumi biết giữ lá chắn cho lúc nào và dùng Kiệt Sức lên ai. Một chiêu chỉ được giao cho một việc trước.
+- Yuumi: đồng đội mạnh thì chuyển sang bám người đó và đổi thứ tự trang bị theo người đó; người đó vắng mặt thì bám tạm người khác; không còn ai thì ở lại căn cứ.
+- Người vắng mặt không được giao việc ở bất cứ khối nào; lúc phải rút thì không còn câu nào bảo vào giao tranh, phản công hay tranh mục tiêu. Áp dụng cho mọi tướng.
+- Tải lại trang không còn làm mất trận: trình duyệt đôi khi đưa bộ nhớ trống cho tệp HTML vừa tải lại, nay app giữ thêm một bản sao trong thẻ đang mở. Lỗi này có từ trước và được tìm ra khi chạy bộ kiểm tra màn hình.
+- Món nhiệm vụ của hỗ trợ tự nâng cấp nên không còn là món mua tiếp. Lời dặn không bảo mua món nằm ngoài khối trang bị.
+
+**Chỗ còn yếu:** ngoài Yi và Yuumi, câu cho lúc người chơi đang mạnh hoặc đang yếu và câu đối phó tướng địch đang mạnh vẫn là câu viết sẵn. Mức ảnh hưởng của một tướng "đang mạnh" (nặng gấp 1,6 lần) là con số ước lượng, chưa đo được từ trận thật.
 
 ### Đề xuất tiếp theo, chưa duyệt
 8. Lab tính nhịp đi đường, thay bảng chấm tay `rhythm.json`.

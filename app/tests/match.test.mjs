@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, draft, randomMatch, stateOf, wordCount} from './load.mjs';
 import {newState, reduce, ORDER} from '../src/state.js';
+import {cureFor} from '../src/build.js';
 import * as M from '../src/match.js';
 import {speak} from '../src/speak.js';
 
@@ -63,49 +64,6 @@ test('đội hình chưa đủ vẫn xem trước được, chưa chọn tướn
   assert.equal(M.runMatch(data, newState()), null);
 });
 
-test('thử tình huống không đổi trận thật, và nói rõ món nào vào, món nào ra', () => {
-  for (let i = 0; i < 200; i++) {
-    const m = M.runMatch(data, randomMatch(i + 300)), before = JSON.stringify(m.loadout);
-    for (const lens of [{state: 'behind'}, {state: 'ahead'}, {heal: true}, {armor: true}, {pressure: 'ap'}, {pressure: 'ad'}, {alt: true}, {fed: m.them[i % 5].name}, {state: 'behind', fed: m.them[0].name, armor: true, heal: true}]) {
-      const x = M.sandbox(data, m, {...M.LENS, ...lens});
-      assert.ok(x.lines.length, `#${i} ${JSON.stringify(lens)}`);
-      assert.equal(new Set(x.loadout.items.map(y => y.name)).size, 6, `#${i} ${JSON.stringify(lens)}`);
-      assert.equal(x.diff.into.length, x.diff.out.length);
-      for (const l of x.lines) assert.doesNotMatch(l.text, LETTER, l.text);
-    }
-    assert.equal(JSON.stringify(m.loadout), before);
-  }
-});
-
-test('thử nhiều tình huống cùng lúc: bộ trang bị đang hiện luôn đúng với lời khuyên bên trên', () => {
-  const VN = Object.fromEntries(Object.entries(data.items).map(([n, x]) => [x.vn, n])), combos = [];
-  for (const state of ['even', 'ahead', 'behind']) for (const alt of [false, true]) for (const armor of [false, true]) for (const heal of [false, true]) for (const pressure of [null, 'ad', 'ap']) combos.push({state, alt, armor, heal, pressure});
-  for (let i = 0; i < 90; i++) {
-    const m = M.runMatch(data, randomMatch(i + 900));
-    combos.forEach((c, k) => {
-      const lens = {...M.LENS, ...c, fed: (i + k) % 3 ? m.them[(i + k) % 5].name : null}, x = M.sandbox(data, m, lens), have = x.loadout.items.map(y => y.name), tag = `#${i} ${m.me} ${JSON.stringify(lens)} ${have.join(', ')}`;
-      const real = (vn, said) => { assert.ok(VN[vn], `${tag}: không rõ món "${vn}" trong "${said}"`); return VN[vn]; };
-      assert.equal(new Set(have).size, 6, tag);
-      const groups = have.map(n => data.items[n].group).filter(Boolean);
-      assert.equal(new Set(groups).size, groups.length, `${tag}: hai món cùng nhóm`);
-      // Câu về tướng địch là lời dặn chung, chỉ câu trả lời của khu thử mới gắn với bộ đang hiện.
-      for (const {text} of x.lines.filter(l => /^(Địch |Trang bị$)/.test(l.tag))) {
-        for (const [, buy, , out] of text.matchAll(/Mua (.+?)( thay (.+?))?\.(?= |$)/g)) {
-          assert.ok(have.includes(real(buy, text)), `${tag}: khuyên mua mà bộ không có: ${text}`);
-          if (out) assert.ok(!have.includes(real(out, text)), `${tag}: khuyên bỏ mà bộ vẫn còn: ${text}`);
-        }
-        for (const [, kept] of text.matchAll(/(?:^|\. )([^.]+?) (?:đã có trong bộ|cũng đáp ứng)/g)) assert.ok(have.includes(real(kept, text)), `${tag}: khuyên giữ mà bộ không có: ${text}`);
-      }
-      assert.equal(Boolean(x.buys), Boolean(lens.fed) && lens.state !== 'even', tag);
-      if (!x.buys) return;
-      assert.equal(new Set(x.buys).size, 2, `${tag}: ${x.buys}`);
-      for (const vn of x.buys) assert.ok(have.includes(real(vn, 'mua tiếp')), `${tag}: mua tiếp ${vn}`);
-      const answer = x.lines.find(l => l.tag === 'Trang bị')?.text;
-      if (answer) assert.ok(answer.includes(x.buys[0]), `${tag}: món đối phó tướng vượt trội phải đứng đầu, ${x.buys}`);
-    });
-  }
-});
-
 test('Master Yi dùng kết luận của Lab: mục tiêu trên sơ đồ, trong bảng thứ tự và trong nhiệm vụ là một', () => {
   const s = build('jungle', 3, [['Garen', 'baron'], ['Malphite', 'baron'], ['Zed', 'jungle'], ['Vayne', 'dragon'], ['Master Yi', 'jungle'], ['Orianna', 'mid'], ['Jinx', 'dragon'], ['Lulu', 'support'], ['Ahri', 'mid'], ['Leona', 'support']]), m = M.runMatch(data, s), aim = m.targets[0].name;
   assert.match(m.verdict.title, new RegExp(aim));
@@ -141,20 +99,29 @@ test('người đi rừng thấy ngay nên bắt đầu từ bùa nào: chọn t
   for (const p of [first, second]) { assert.equal(p.start, color(p)); assert.match(p.text, new RegExp(`Bắt đầu từ Bùa ${p.start} phía (Rồng|Baron)`)); }
 });
 
-test('khu tình huống: điều đội hình địch đã có sẵn, hoặc không làm đổi trang bị, thì không đem ra hỏi', () => {
-  const m = M.runMatch(data, stateOf(YUUMI)), ask = M.lensChoices(data, m), all = m => { const {more, damage} = M.lensChoices(data, m); return [...more.map(x => x.id), ...damage.map(x => x.id)]; };
-  assert.ok(!ask.more.some(x => x.id === 'armor'), 'địch đã có Nautilus, Jarvan IV, Galio và Braum');
-  const seen = {armor: 0, heal: 0, ad: 0, ap: 0};
+test('điều nhìn đội hình là biết thì nằm sẵn ở khu trang bị: món giảm hồi máu và món xuyên giáp', () => {
+  let healing = 0, late = 0;
   for (let i = 0; i < 150; i++) {
-    const m = M.runMatch(data, randomMatch(i + 60)), dmg = m.comps.them.damage;
-    for (const id of all(m).filter(k => k && k !== 'alt')) {
-      seen[id]++;
-      const x = M.sandbox(data, m, {...M.LENS, ...id === 'ad' || id === 'ap' ? {pressure: id} : {[id]: true}});
-      assert.ok(x.diff.into.length, `#${i} ${m.me}: bật "${id}" mà không đổi trang bị`);
-      if (id === 'ad' || id === 'ap') assert.ok(dmg[id] < 70, `#${i} ${m.me}: địch vốn đã dồn ${id} ${dmg[id]}%`);
-    }
+    const m = M.runMatch(data, randomMatch(i + 60)), {items, swaps, spells, type} = m.loadout, shown = [...items.map(x => x.name), ...swaps.map(x => x.item)], has = (...g) => shown.some(n => g.some(x => data.items[n].gives?.includes(x))), foes = Object.values(m.draft.enemies), tag = `#${i} ${m.me} gặp ${foes.join(', ')}`;
+    if (foes.some(n => ['heal', 'bigHeal'].some(t => data.champions[n].tags.includes(t)))) { healing++; assert.ok(has('antiheal') || spells.includes('Ignite'), `${tag}: thiếu món giảm hồi máu`); }
+    if (cureFor(data, type, 'front')) assert.ok(has('armorPen', 'magicPen'), `${tag}: thiếu món xuyên giáp hoặc xuyên kháng phép`);
+    const row = swaps.find(x => /^Địch mua thêm/.test(x.when));
+    if (!row) continue;
+    late++;
+    assert.equal(row.when, data.items[row.item].gives.includes('magicPen') ? 'Địch mua thêm kháng phép.' : 'Địch mua thêm giáp.', tag);
+    assert.ok(!items.some(x => ['armorPen', 'magicPen'].includes(data.items[x.name].group)), `${tag}: bộ đã có món xuyên thì không nhắc`);
   }
-  for (const [k, n] of Object.entries(seen)) assert.ok(n > 5, `${k} chỉ hiện ${n} lần`);
+  assert.ok(healing > 40 && late > 2, `${healing} trận có tướng hồi máu, ${late} trận nhắc món xuyên`);
+});
+
+test('đủ bốn lý do đổi trang bị khác thì món xuyên giáp vẫn có mặt; tướng có hai lối lên trang bị thì khu trang bị có sẵn lối kia', () => {
+  const at = (me, allies) => M.runMatch(data, stateOf({lane: 'baron', me, allies: {jungle: 'Vi', mid: 'Ahri', dragon: 'Lucian', support: 'Thresh', ...allies}, enemies: {baron: 'Darius', jungle: 'Maokai', mid: 'Yasuo', dragon: 'Jinx', support: 'Seraphine'}})).loadout, sett = at('Sett'), jarvan = at('Jarvan IV');
+  assert.equal(sett.swaps.length, 5);
+  assert.deepEqual([sett.swaps[4].item, sett.swaps[4].when], ['Black Cleaver', 'Không hạ được Darius và Maokai.']);
+  assert.equal(sett.alt, null);
+  assert.equal(new Set(jarvan.alt.items.map(x => x.name)).size, 6);
+  assert.notDeepEqual(jarvan.alt.items.map(x => x.name), jarvan.items.map(x => x.name));
+  assert.notEqual(jarvan.alt.rune, jarvan.runes[0], 'lối kia dùng ngọc chính khác thì phải nói');
 });
 
 test('người không tự tiếp cận được thì không bị bảo tiếp cận từ cánh: việc đó giao cho đồng đội làm được', () => {

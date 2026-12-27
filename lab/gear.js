@@ -23,13 +23,14 @@ const SELF = 0.35, FRONT = 0.7, MATES = [0.6, 0.3];
 /** Có chiêu giúp đồng đội và thường mua trang bị cho đồng đội thì mới tính giá trị qua đồng đội. */
 const helper = (core, me, base) => gives(core, me) && (attaches(core, me) || base.items.filter(n => shared(core, n)).length > 1);
 /** Phép tính cho một người chơi trong một trận. Đường nào chưa biết là ai thì coi như gặp tướng hay gặp ở đường đó. */
-export function scale(core, {me, lane, enemies, allies = {}}, base) {
+export function scale(core, {me, lane, enemies, allies = {}, strong = []}, base) {
   const front = isFrontline(core, me, lane), usual = usualTeams(core, me), only = m => Object.fromEntries(Object.entries(m).filter(([, n]) => known(core, n))), seen = only(enemies), near = only(allies), aids = helper(core, me, base), rides = aids && attaches(core, me), memo = new Map();
   // Một trận: đội địch, và hai đồng đội được giúp nhiều nhất nếu tướng này giúp được đồng đội.
   const plain = aids ? unit(core, me, [...base.runes, base.boots, ...base.items.slice(0, 3)]) : null;
   const matesOf = (i, foes, have) => { const out = {}, used = new Set([me, ...Object.values(foes), ...Object.values(have)]); for (const l of LANES) if (l !== lane) { out[l] = have[l] ?? Array.from({length: usual.length}, (_, k) => usual[(i * 4 + 7 + k) % usual.length][l]).find(n => !used.has(n)); used.add(out[l]); } return out; };
   // Người đi cùng đường luôn được tính: cả giai đoạn đi đường chỉ giúp được người đó.
-  const helped = list => rides ? list.slice(0, 1) : lane !== 'support' || list.findIndex(h => h.lane === 'dragon') < 2 ? list.slice(0, 2) : [list.find(h => h.lane === 'dragon'), list[0]];
+  // Đồng đội đang mạnh hơn hẳn là người được bám, dù bình thường người khác hợp hơn.
+  const helped = list => rides ? [list.find(h => h.present && strong.includes(h.who)) ?? list[0]].filter(Boolean) : lane !== 'support' || list.findIndex(h => h.lane === 'dragon') < 2 ? list.slice(0, 2) : [list.find(h => h.lane === 'dragon'), list[0]];
   const match = (i, foes, have, real) => ({team: teamOf(core, me, foes, real), mates: aids ? helped(hosts(core, plain, matesOf(i, foes, have), foes, real, have)).map((h, k) => ({...h, part: rides ? 1 : MATES[k], team: teamOf(core, h.who, foes, real)})) : []});
   const teams = (left, step = 1) => LANES.every(l => left[l]) ? [match(0, left, near, left)] : usual.map((t, i) => [t, i]).filter(([, i]) => i % step === 0).map(([t, i]) => match(i, Object.fromEntries(LANES.map(l => [l, left[l] ?? t[l]])), near, left)), now = teams(seen), refs = once(core, `refs ${me} ${lane} ${aids}`, () => usual.map((t, i) => match(i, t, {}, {})));
   const units = new Map(), id = (parts, drop) => `${parts.join()}|${drop ?? ''}`;
@@ -101,7 +102,7 @@ const guarded = (core, {me, lane, allies}, base) => lane === 'support' && !helpe
 export function gearPlan(core, draft, base, {clash = () => false, keep = 3, limit = 3, sure = SURE} = {}) {
   const aids = known(core, draft.me) && helper(core, draft.me, base);
   if (!known(core, draft.me) || !Object.values({...draft.enemies, ...aids ? draft.allies : {}}).some(n => known(core, n))) return null;
-  return once(core, `plan ${draft.me} ${draft.lane} ${sure} ${LANES.map(l => draft.enemies[l]).join()} ${aids ? LANES.map(l => draft.allies?.[l]).join() : guarded(core, draft, base)} ${[base.items, base.boots, base.runes, base.spells].join()}`, () => choose(core, draft, base, clash, keep, limit, sure));
+  return once(core, `plan ${draft.me} ${draft.lane} ${sure} ${LANES.map(l => draft.enemies[l]).join()} ${aids ? `${LANES.map(l => draft.allies?.[l]).join()} ${attaches(core, draft.me) ? Object.values(draft.allies ?? {}).filter(n => draft.strong?.includes(n)).join() : ''}` : guarded(core, draft, base)} ${[base.items, base.boots, base.runes, base.spells].join()}`, () => choose(core, draft, base, clash, keep, limit, sure));
 }
 function choose(core, draft, base, clash, keep, limit, sure) {
   const wall = keep < 2, {weigh, worth, why, cause, front} = scale(core, draft, base), [opener] = base.items, out = {items: base.items.map((name, at) => ({name, at, cause: null})), boots: {name: base.boots, cause: null}, runes: [...base.runes], spells: [...base.spells], causes: {}, changes: 0};

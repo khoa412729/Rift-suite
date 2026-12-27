@@ -104,12 +104,14 @@ async function readShot(shot) {
   act({type: 'LOAD', state: x.state});
   tell();
 }
+/** Chỉ hỏi từ bước trong trận thì mới gửi kèm tình hình đang ghi ở đó. */
+const nowOf = s => s.stage === 'live' ? s.live : null;
 async function ask(q) {
   q = q.trim();
   if (!q || ai.off) return;
   const {data, s} = ai.app, d = matchOf(data, s), key = matchKey(d, redSide(s)), images = ai.file ? [ai.file] : undefined, past = ai.mem.asked.filter(x => x.key === key), analysis = ai.mem.analysis?.key === key ? ai.mem.analysis.text : '';
   ai.typed = ''; ai.file = null;
-  const r = await run('ask', key, askTurns(data, d, {analysis, past, question: q, image: Boolean(images), red: redSide(s)}), {images, q});
+  const r = await run('ask', key, askTurns(data, d, {analysis, past, question: q, image: Boolean(images), red: redSide(s), live: nowOf(s)}), {images, q});
   if (!r) return;
   ai.mem.asked = [...ai.mem.asked, {key, q, a: r.got.text}].slice(-20); save(); tell();
 }
@@ -215,6 +217,11 @@ function Analysis({m}) {
 }
 const Rows = ({rows = []}) => html`<dl class="answers">${rows.map(([t, ...x], i) => html`<div key=${i} class=${x.length ? undefined : 'more'}>${x.length > 0 && html`<dt>${tidy(t)}</dt>`}<dd><${Rich} text=${x.length ? x.join(' ') : t} /></dd></div>`)}</dl>`;
 
+/** Hỏi AI giữa trận: chỉ là một nút, câu hỏi nằm trong bảng hỏi thêm. */
+function AskLive() {
+  const {show} = useApp(), {off} = useAi();
+  return html`<${Module} title="Hỏi AI về tình hình này" icon="sparkles" id="ai-live">${off ? html`<p class="note ai-off">${off}</p>` : html`<p class="note">AI trả lời theo mười tướng, thế trận, người vắng mặt và trang bị đang ghi ở đây.</p><${Btn} kind="gold" icon="sparkles" id="ask-live" onClick=${() => show({kind: 'extra'})}>Đặt câu hỏi<//>`}<//>`;
+}
 /** Bảng hỏi thêm: câu có sẵn đúng với người đang có trong trận, hoặc tự gõ. Câu vừa hỏi luôn đứng đầu. */
 function AskBox({onClose}) {
   const {data, s} = useApp(), {jobs, mem, off, file} = useAi(), d = useMemo(() => matchOf(data, s), [data, s]), key = matchKey(d, redSide(s)), job = jobs.ask, mine = mem.asked.filter(x => x.key === key), old = mem.asked.filter(x => x.key !== key), [q, setQ] = useState(ai.typed);
@@ -223,7 +230,7 @@ function AskBox({onClose}) {
     ${off ? html`<p class="note ai-off">${off}</p>` : html`
     ${job && html`<article class="qa" id="ask-now" aria-live="polite"><h3>${job.q}</h3>${job.text && html`<${Answer} text=${fix(job.text.replace(/\[\[[^\]]*$/, ''))} />`}<${Status} what="ask" again=${() => send(job.q)} /></article>`}
     ${!job && mine.length > 0 && html`<div id="ask-last">${qa(mine.at(-1), 'last')}</div>`}
-    <div class="asks" id="ask-chips" role="group" aria-label="Câu hỏi có sẵn">${questions(data, d, mine.map(x => x.q)).map(x => html`<button key=${x} type="button" onClick=${() => send(x)}>${x}</button>`)}</div>
+    <div class="asks" id="ask-chips" role="group" aria-label="Câu hỏi có sẵn">${questions(data, d, mine.map(x => x.q), nowOf(s)).map(x => html`<button key=${x} type="button" onClick=${() => send(x)}>${x}</button>`)}</div>
     <form id="ask-form" onSubmit=${e => { e.preventDefault(); send(q); }}>${ai.canShow && html`<${Shot} id="ask-shot" label="Kèm ảnh" />`}<input id="ask-q" type="text" value=${q} onInput=${e => { ai.typed = e.target.value; setQ(e.target.value); }} placeholder="Câu hỏi khác" aria-label="Câu hỏi khác" autocomplete="off" enterkeyhint="send" maxlength="500" /><button type="submit" class="btn gold"><span>Hỏi</span></button></form>
     ${file && html`<p class="ask-file"><span>Kèm ảnh: ${file.name || 'ảnh đã dán'}</span><${Btn} onClick=${() => { ai.file = null; tell(); }}>Bỏ ảnh<//></p>`}`}
     ${[...mine].reverse().slice(job ? 0 : 1).map(qa)}${old.length > 0 && html`<h3 class="label">Câu hỏi với đội hình trước đó</h3>${[...old].reverse().map(qa)}`}</div><//>`;
@@ -238,7 +245,7 @@ function keepTyping() {
 export function start(base, pictures) {
   /** Đủ mười tướng mà chưa có phân tích cho đúng đội hình này thì nút sang bước sau gọi AI luôn. */
   const next = s => !ai.off && ai.app && matchKey(matchOf(ai.app.data, s), redSide(s)) !== ai.mem.analysis?.key;
-  const parts = () => ({name: 'Rift Strat AI', Top, Ban: BanAdvice, Pick: PickAdvice, Ready: Analysis, Layer: AskBox, next, analyse, unsure: ai.unsure});
+  const parts = () => ({name: 'Rift Strat AI', Top, Ban: BanAdvice, Pick: PickAdvice, Ready: Analysis, Live: AskLive, Layer: AskBox, next, analyse, unsure: ai.unsure});
   keepTyping();
   const draw = open(base, pictures, parts());
   ai.redraw = () => draw(parts());

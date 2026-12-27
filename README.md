@@ -9,7 +9,8 @@ Trợ lý lúc cấm chọn cho Tốc Chiến: nên cấm hay chọn ai ở từ
 | Thiết lập | Đội chọn trước hay sau, lượt của bạn, vị trí, tướng dự định và các tướng thường dùng. Cho biết tới lượt mình thì đã thấy những ai |
 | Cấm | Một tướng bạn nên cấm kèm lý do và hai tướng dự phòng, mức gây khó của từng tướng với tướng dự định, ghi lại lượt cấm của hai đội và ảnh hưởng của chúng |
 | Chọn | Mười lượt chọn theo sáu vòng. Gợi ý tính lại sau mỗi lượt, theo lượt của bạn hoặc cả đội hình, kèm lý do. Đổi tướng, đổi vị trí và nhập trước lượt nào cũng được |
-| Sẵn sàng | Nhiệm vụ của bạn trong trận và lý do; hai đội hình; trang bị, ngọc, phép và thứ tự nâng chiêu; kế hoạch gồm diễn biến, đối đầu, giao tranh có sơ đồ và so sánh; điều kiện thắng và thua; lời nhắc cuối để sao chép; khu thử tình huống như một tướng địch vượt trội hay đội ta bất lợi |
+| Sẵn sàng | Nhiệm vụ của bạn trong trận và lý do; hai đội hình; trang bị, ngọc, phép và thứ tự nâng chiêu; kế hoạch gồm diễn biến, đối đầu, giao tranh có sơ đồ và so sánh; điều kiện thắng và thua; lời nhắc cuối để sao chép |
+| Trong trận | Ghi thế trận, tướng mạnh nhất mỗi bên, ai đã bị hạ gục hoặc đang ở xa và món đã mua; app tính lại việc nên làm, món mua tiếp, có nên giao tranh hay lấy mục tiêu, và đánh ai trước |
 
 Menu ở góc trên có phần cập nhật dữ liệu (dán patch notes của Riot hoặc bảng tỉ lệ thắng, thêm tướng và trang bị mới), sao lưu ra tệp, mở lại tệp và trận mới.
 
@@ -20,7 +21,7 @@ Menu ở góc trên có phần cập nhật dữ liệu (dán patch notes của 
 | [Core](core/README.md) | Đầu vào: dữ kiện của tướng, chiêu, trang bị, ngọc, phép |
 | Lab (`lab/`, `app/src/lab.js`) | Tương tác: cho các dữ kiện tác động lên nhau để rút ra kết luận |
 | Strat (`app/`) | Đầu ra: file HTML người chơi mở trước trận |
-| Yi Lab (`yi-lab/`) | Đặt Master Yi, Yuumi và 22 cặp tướng mẫu của mọi lối chơi vào nhiều trận khác nhau để đo xem cả suite có thích ứng không: `node yi-lab/run.mjs` |
+| Yi Lab (`yi-lab/`) | Đặt Master Yi, Yuumi và 22 cặp tướng mẫu của mọi lối chơi vào nhiều trận, nhiều tình hình giữa trận khác nhau để đo xem cả suite có thích ứng không: `node yi-lab/run.mjs` |
 
 Việc đang làm và thứ tự các chặng: [road map](docs/ROADMAP.md).
 

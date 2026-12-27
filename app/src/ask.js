@@ -12,6 +12,7 @@ import {speak} from './speak.js';
 import {makeBuild} from './build.js';
 import {makePlan, planText} from './play.js';
 import {rideLines} from './tell.js';
+import {runLive} from './live.js';
 
 const DMG = {ad: 'vật lý', ap: 'phép', mix: 'hỗn hợp'};
 /** Nghĩa của từng từ trong abilities.json. */
@@ -144,12 +145,26 @@ export function picksPrompt(data, draft, kind) {
     '## nen-chon\nTên tướng | lý do chính gắn với đội hình hai bên, tối đa 18 từ | điều cần lưu ý khi chọn, tối đa 14 từ\n## nen-tranh\nMột dòng: Tên tướng phổ biến ở vị trí này nhưng không hợp trận | lý do']);
 }
 
-/** Hỏi thêm: giữ bản phân tích và những câu đã hỏi để câu trả lời sau không ngược với câu trước. */
-export function askTurns(data, draft, {analysis = '', past = [], question, image = false, red = null}) {
+/** Trận đang diễn ra: những gì người chơi vừa ghi ở bước trong trận, kèm phần Lab tính từ đó. */
+function situation(data, draft, live, red) {
+  const {advice, clash, kit} = runLive(data, {draft, plan: makePlan(data, draft, {red}), them: names(draft.enemies)}, live), item = n => data.items[n].vn, foes = names(draft.enemies), of = l => live.away.filter(n => foes.includes(n) === l).join(', ');
+  return speak(box('TÌNH HÌNH LÚC NÀY', [
+    '- Trận đấu đang diễn ra: chỉ trả lời việc cần làm từ lúc này.',
+    `- Đội ta ${{ahead: 'có lợi thế', even: 'cân bằng với địch', behind: 'bất lợi'}[live.team]}. Người chơi ${{ahead: 'đang mạnh', even: 'có sức mạnh bình thường', behind: 'đang yếu'}[live.self]}.`,
+    live.foe && `- Đang mạnh nhất đội địch: ${live.foe}.`, live.ally && `- Đang mạnh nhất đội ta: ${live.ally}.`,
+    live.away.length && `- Vắng mặt: ${[of(true) && `${of(true)} của đội địch`, of(false) && `${of(false)} của đội ta`].filter(Boolean).join('; ')}.`,
+    live.bought.length && `- Đã mua: ${live.bought.map(item).join(', ')}.`,
+    `- Tính sẵn: ${[...advice.map(l => l.text), clash?.verdict, ...clash?.lines ?? []].filter(Boolean).join(' ')}`,
+    kit.next && `- Món mua tiếp tính sẵn: ${item(kit.next.name)}.${kit.next.why ? ` ${kit.next.why}` : ''}`,
+  ].filter(Boolean)));
+}
+
+/** Hỏi thêm: giữ bản phân tích và những câu đã hỏi để câu trả lời sau không ngược với câu trước. `live`: đang hỏi giữa trận. */
+export function askTurns(data, draft, {analysis = '', past = [], question, image = false, red = null, live = null}) {
   const clip = s => s.length > 6000 ? s.slice(0, 6000) : s, turns = [{role: 'user', content: blocks([brief(data, draft, {red}), analysis ? 'Viết kế hoạch cho trận này.' : 'Trả lời các câu hỏi sau về trận này.'])}];
   if (analysis) turns.push({role: 'assistant', content: clip(analysis)});
   for (const {q, a} of past.slice(-6)) turns.push({role: 'user', content: q}, {role: 'assistant', content: clip(a)});
-  turns.push({role: 'user', content: `${question}${image ? '\nẢnh đính kèm là màn hình trò chơi của người hỏi.' : ''}\n\nCách trả lời: dòng đầu trả lời thẳng câu hỏi, sau đó tối đa bốn dòng mở bằng "- ", tổng cộng không quá 90 từ. Không dùng "##".`});
+  turns.push({role: 'user', content: `${question}${image ? '\nẢnh đính kèm là màn hình trò chơi của người hỏi.' : ''}${live ? `\n\n${situation(data, draft, live, red)}` : ''}\n\nCách trả lời: dòng đầu trả lời thẳng câu hỏi, sau đó tối đa bốn dòng mở bằng "- ", tổng cộng không quá 90 từ. Không dùng "##".`});
   return turns;
 }
 
@@ -273,8 +288,9 @@ export function applyReading(data, s, raw) {
 /** Dấu của một trận: đội hình hoặc bên chọn đổi thì nội dung AI đã viết không còn dùng được, vì bùa của hai đội đổi phía. */
 export const matchKey = (d, red = null) => JSON.stringify([d.lane, d.me ?? null, red, ...['allies', 'enemies'].map(k => LANES.map(l => d[k][l] ?? null))]);
 
-/** Câu hỏi thường gặp trước trận, hỏi đúng người đang có trong trận. */
-export function questions(data, draft, asked = []) {
+/** Câu hỏi thường gặp, hỏi đúng người đang có trong trận. Giữa trận thì tình hình đổi liên tục, nên câu đã hỏi vẫn hỏi lại được. */
+export function questions(data, draft, asked = [], live = null) {
+  if (live && draft.me) return ['Lúc này nên làm gì?', 'Nên mua gì tiếp?', live.away.length ? 'Nên giao tranh, lấy mục tiêu hay lùi?' : 'Có nên giao tranh lúc này không?', ...live.foe ? [`Đối phó ${live.foe} đang mạnh thế nào?`] : [], ...live.ally ? [`Phối hợp với ${live.ally} thế nào?`] : [], live.team === 'behind' ? 'Lật ngược thế trận bằng cách nào?' : live.team === 'ahead' ? 'Kết thúc trận sớm bằng cách nào?' : 'Mục tiêu nào nên lấy trước?'];
   const {me, lane, allies, enemies} = draft, foes = names(enemies), across = LANES.filter(l => facing(l, lane) && enemies[l]).map(l => enemies[l]), out = [];
   if (!me) out.push('Đội ta còn thiếu gì?', ...foes.length ? ['Đội địch định chơi theo lối nào?', 'Vị trí của tôi nên tránh chọn kiểu tướng nào?'] : [`Vị trí ${LANE[lane]} nên ưu tiên kiểu tướng nào lúc này?`]);
   else {

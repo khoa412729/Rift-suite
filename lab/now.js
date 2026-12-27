@@ -1,0 +1,50 @@
+// Lúc trận đang diễn ra: kém người thì rút bằng gì, tướng địch đang mạnh thì giữ chiêu nào cho người đó. Trả về kết luận kèm nguyên nhân, không viết câu.
+import {known, kitOf, most} from './unit.js';
+import {HARD, offers, strikeOf, trouble} from './fight.js';
+import {answerOf, catchOf, diversOf, fleeOf, leadOf, pinOf} from './clash.js';
+import {attaches, ridePlan} from './aid.js';
+import {role} from './role.js';
+
+const own = kit => kit.filter(k => k.key !== 'P'), here = (core, side) => Object.entries(side).filter(([, n]) => known(core, n));
+/** Chiêu tăng tốc cho chính mình, nhanh nhất đứng trước. */
+const FAST = 20;
+export const rushOf = (core, me, but = []) => own(kitOf(core, me)).filter(({key, f}) => !but.includes(key) && !f.has.has('ally') && most(f, 'ms') >= FAST).sort((a, b) => most(b.f, 'ms') - most(a.f, 'ms'))[0]?.key ?? null;
+
+/** Rút khi kém người: chiêu nào của địch dễ bắt được mình nhất (`grab`), mình hóa giải bằng gì (`answer`), chạy bằng gì (`run`), giữ chân kẻ đuổi theo bằng gì (`stop`).
+ *  Tướng bám vào đồng đội thì giúp người được bám rút (`host`), còn lại một mình thì `alone`. */
+export function leavePlan(core, draft) {
+  const {me, allies, enemies} = draft, foes = here(core, enemies), mates = here(core, allies);
+  if (!known(core, me) || !foes.length) return null;
+  if (attaches(core, me)) {
+    const p = ridePlan(core, draft), slow = own(kitOf(core, me)).find(({f}) => f.has.has('slow') && f.has.has('group'))?.key ?? null;
+    return p?.host ? {host: p.host, shield: p.shield, slow} : {alone: true};
+  }
+  // Tướng địch đang mạnh đuổi theo là nguy hiểm nhất nên chiêu giữ lại dành cho người đó trước.
+  const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, draft, star) : null, [usual = null] = catchOf(core, foes.flatMap(([, n]) => trouble(core, me, n)).filter(x => x.group === 'lock')), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab]).find(a => a.kind !== 'dodge') ?? null : null;
+  // Chiêu cuối và chiêu lướt phải trúng địch là để lao vào, không phải để chạy.
+  const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), run = away && flee !== answer?.key ? {key: flee, fast: false} : (key => key && {key, fast: true})(rushOf(core, me, [answer?.key])), pin = pinOf(core, me);
+  const stop = pin && !pin.dash && !pin.ally && (HARD.includes(pin.kind) || ['root', 'push'].includes(pin.kind)) && ![answer?.key, run?.key].includes(pin.key) ? pin : null, {slow} = offers(core, me);
+  return {grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
+}
+
+/** Giữ chiêu nào cho một tướng địch đang mạnh. Không có gì riêng để nói thì danh sách rỗng. */
+const FELT = 0.6, HARMLESS = 0.35;
+export function facePlan(core, draft, foe) {
+  const {me, enemies} = draft, [lane] = here(core, enemies).find(([, n]) => n === foe) ?? [];
+  if (!known(core, me) || !lane) return null;
+  const threat = role(core, foe, lane), dives = diversOf(core, [[lane, foe]]).length > 0;
+  if (attaches(core, me)) {
+    const p = ridePlan(core, draft);
+    if (!p?.host) return null;
+    const locks = trouble(core, p.host, foe).filter(x => x.group === 'lock' && x.w >= FELT), key = strikeOf(core, foe) ?? locks[0]?.key ?? null, near = dives || threat.near;
+    return {host: p.host, shield: p.shield, key, dives, near, harm: threat.harm, calm: !key && !dives && threat.harm < HARMLESS, other: [...p.rush, p.danger?.who].find(n => n && n !== foe) ?? null};
+  }
+  const all = trouble(core, me, foe), deny = all.find(x => x.group === 'deny' && x.w > 1) ?? null, last = all.find(x => x.kind === 'undying') ?? null, evade = own(kitOf(core, me)).find(({key, f}) => key !== 'R' && f.has.has('untouchable') && !f.has.has('ally'))?.key ?? null;
+  const lock = all.find(x => x.group === 'lock' && x.w >= 0.35 && x.key !== deny?.key) ?? null, hit = strikeOf(core, foe);
+  return {deny, last, evade, lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm};
+}
+
+/** Chiêu cuối còn tác dụng một lúc và được làm mới khi hạ gục: hạ được người đầu tiên thì đánh tiếp. */
+export const chains = (core, me) => known(core, me) && own(kitOf(core, me)).some(({key, f}) => key === 'R' && f.has.has('reset') && f.has.has('for'));
+/** Đang yếu thì chờ ai khống chế địch trước. */
+export const helpOf = (core, draft) => leadOf(core, here(core, draft.allies))?.who ?? null;
