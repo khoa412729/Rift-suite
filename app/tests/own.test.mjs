@@ -55,7 +55,7 @@ for (const me of DONE) {
   test(`${me}: đã chọn xong thì mọi câu gọi người chơi là "bạn", không gọi bằng tên tướng`, () => {
     const name = new RegExp(`(?<!\\p{L})${me}(?!\\p{L})`, 'u');
     // Câu đầu của lời nhắc cuối là dòng tiêu đề: tên tướng, vị trí, việc cần làm.
-    for (const m of all) for (const l of shown(m).filter(l => !l.startsWith(`${me}, `))) assert.doesNotMatch(l, name, l);
+    for (const m of all) for (const l of shown(m).filter(l => !l.startsWith(`${me}, `))) { assert.doesNotMatch(l, name, l); assert.doesNotMatch(l, /(^|[.!?] )bạn(?!\p{L})/u, `đầu câu phải viết hoa: ${l}`); }
   });
 
   test(`${me}: không câu nào lặp "để … để"; trang bị thêm giáp chỉ nêu tướng gây sát thương vật lý, thêm kháng phép chỉ nêu tướng gây sát thương phép`, () => {
