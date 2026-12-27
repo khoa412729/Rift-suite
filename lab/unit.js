@@ -19,6 +19,8 @@ export const known = (core, name) => Boolean(name && core.champions[name]);
 export const kitOf = (core, name) => once(core, `kit ${name}`, () => ['P', ...KEYS].map(key => ({key, f: read(core.champions[name][key])})));
 /** Con số lớn nhất của một hiệu ứng, bỏ qua phần tính theo chỉ số. */
 export const most = (f, word) => Math.max(0, ...(f.effects[word] ?? []).flatMap(e => e.terms.filter(t => !t.unit).map(t => mid(t.v))));
+/** Mức giảm tốc đánh của một chiêu, tính theo ba giây: hết trước đó thì chỉ được một phần. */
+export const slowed = f => Math.max(0, ...(f.effects.weaken ?? []).map(e => mid(e.terms[0]?.v ?? [0, 0]) * (e.for ? Math.min(1, mid(e.for) / 3) : 1)));
 /** Dữ kiện của một trang bị, thành phần, bản nâng cấp, ngọc, phép hoặc bùa lợi theo tên. */
 export const factsOf = (core, name) => core.items[name] ?? core.shop?.parts[name] ?? once(core, 'grown', () => Object.fromEntries(Object.values(core.shop?.grown ?? {}).map(g => [g.to, g.facts])))[name] ?? core.runes?.[name] ?? core.spells?.[name] ?? core.map?.gains[name]?.facts ?? '';
 /** Phần mở đầu bằng "=" là hiệu ứng viết thẳng bằng ký hiệu của Core, như những gì đồng đội trao cho. */

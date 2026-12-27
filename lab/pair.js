@@ -1,5 +1,5 @@
 // Hai tướng cùng đội phối hợp nhờ chiêu nào. Mỗi luật là một chỗ hai bộ chiêu ăn khớp, đọc từ dữ kiện trong Core và mức trong lab/role.js; không viết câu nào ở đây.
-import {once, known, kitOf} from './unit.js';
+import {once, known, kitOf, most} from './unit.js';
 import {LOCK, measure} from './measure.js';
 import {role} from './role.js';
 
@@ -22,13 +22,27 @@ function oneWay(core, a, b) {
   const escort = its('escort', 'ally') ?? (has(ult, 'ally') && has(ult, 'knockup') && !has(ult, 'save') ? kb[4] : null);
   if (escort && comes) add('escort', 2 * comes, dash.key, escort.key, has(escort.f, 'save') ? 'save' : 'join');
   // Giữ chân trước để chiêu giữ chân khó trúng của đồng đội chắc chắn trúng.
-  const chain = kb.find(({key, f}) => key !== 'P' && has(f, 'root') && has(f, 'trap', 'shot') && has(f, 'trap', 'cond')), first = locks.filter(l => l.kind !== 'push').sort((m, n) => n.w - m.w)[0];
-  if (first && chain) add('chain', 2.5 * Math.min(1, 0.5 + first.w / 2), first.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root');
+  // Không có chiêu chắc tay thì khống chế phải đủ điều kiện mới có vẫn tính khi đủ dài, nhưng kém hơn.
+  const chain = kb.find(({key, f}) => key !== 'P' && has(f, 'root') && has(f, 'trap', 'shot') && has(f, 'trap', 'cond')), first = locks.filter(l => l.kind !== 'push').sort((m, n) => n.w - m.w)[0], maybe = first ?? x.locks.filter(l => l.kind !== 'push' && l.w >= 0.35).sort((m, n) => n.w - m.w)[0];
+  if (maybe && chain) add('chain', 2.5 * Math.min(1, 0.5 + maybe.w / 2) * (first ? 1 : 0.6), maybe.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root');
+  // Chiêu mạnh lên khi mục tiêu đang bị làm chậm hoặc đang bị trói: chậm thành trói, trói thành choáng.
+  const rise = kb.find(({f}) => has(f, 'root') && has(f, 'stun') && has(f, 'cond')), bind = x.locks.find(l => l.kind === 'root' && !l.cond);
+  // Làm chậm thì gần như tướng nào cũng có: chỉ tính chiêu chắc chắn trúng hoặc làm chậm thật nặng.
+  const drag = ka.filter(k => most(k.f, 'slow') >= (k.key === 'P' || has(k.f, 'aimed') ? 20 : 45)).sort((m, n) => (m.key === 'R') - (n.key === 'R') || most(n.f, 'slow') - most(m.f, 'slow'))[0];
+  if (rise && bind) add('deepen', 2, bind.key, rise.key, 'stun');
+  else if (rise && drag) add('deepen', drag.key === 'R' ? 0.8 : 1.3, drag.key, rise.key, 'root');
   // Đồng đội sống nhờ đòn đánh.
-  const hits = ramp(y.deal.hits / y.deal.all, 0.5, 0.65) * ramp(q.steady, 0.5, 0.8), frail = ramp(0.6 - q.tough, 0, 0.25), speed = ka.find(k => has(k.f, 'ally') && k.f.effects.as), reach = my('reach', 'ally') ?? ka.find(k => has(k.f, 'reach') && has(k.f, 'mend')), proc = my('proc', 'stun');
+  const hits = ramp(y.deal.hits / y.deal.all, 0.5, 0.65) * ramp(q.steady, 0.5, 0.8), frail = ramp(0.6 - q.tough, 0, 0.25), shares = ka.find(k => has(k.f, 'share') && k.f.effects.as), speed = ka.find(k => has(k.f, 'ally') && k.f.effects.as), reach = my('reach', 'ally') ?? ka.find(k => has(k.f, 'reach') && has(k.f, 'mend')), proc = my('proc', 'stun');
+  // Cộng thêm sát thương vào đòn đánh của đồng đội.
+  const edge = ka.find(k => !['P', 'R'].includes(k.key) && has(k.f, 'ally') && k.f.damage.length && !has(k.f, 'shield', 'mend', 'aimed', 'dash', 'save'));
+  if (edge) add('empower', 2.2 * hits * Math.min(1, edge.f.damage[0].times / 3), edge.key);
   if (speed) add('speed', 2.5 * hits, speed.key);
+  else if (shares) add('speed', 1.2 * hits, shares.key);
   if (reach && !y.near) add('reach', 2.5 * hits, reach.key);
   if (proc && !y.near) add('proc', 2 * hits, proc.key);
+  // Hiệu ứng nằm trên mục tiêu làm sát thương phép của cả đội mạnh hơn.
+  const open = my('amp', 'exposed');
+  if (open) add('expose', 1.6 * ramp(y.deal.m / y.deal.all, 0.5, 0.8) * ramp(q.harm, 0.2, 0.6), open.key);
   const cover = ka.find(k => k.key !== 'P' && has(k.f, 'ally') && has(k.f, 'guard', 'cleanse', 'immune')), own = kb.some(k => has(k.f, 'guard', 'immune', 'cleanse')), save = my('save', 'ally'), ferry = my('ferry', 'ally');
   if (cover && y.near && !own) add('cover', 2.5 * ramp(q.reach, 0.5, 0.8), cover.key, null, has(cover.f, 'guard', 'immune') ? 'guard' : 'cleanse');
   if (save && !ferry) add('save', 2 * Math.max(hits, ramp(q.harm, 0.6, 0.9)) * ramp(0.8 - q.tough, 0, 0.25), save.key);

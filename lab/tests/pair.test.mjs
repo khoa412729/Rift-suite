@@ -59,3 +59,24 @@ test('nối chiêu cuối chỉ khi cả nhóm địch bị giữ lại: đẩy 
   assert.equal(pair(core, 'Maokai', 'Ziggs').find(x => x.id === 'follow').by, 'R');
   for (const a of ['Amumu', 'Leona', 'Malphite']) assert.ok(follow(a, 'Ziggs'), a);
 });
+
+test('phối hợp nhờ chiêu của người này làm chiêu của người kia mạnh hơn', () => {
+  has('Nami', "Kog'Maw", 'empower', 'E'); has('Nami', 'Vayne', 'empower', 'E'); has('Nami', 'Twitch', 'empower', 'E');
+  // Cặp Nami và Lucian đã có trong bảng phối hợp viết tay; Lab thấy phần lớn sát thương của Lucian đến từ chiêu nên không tính thêm.
+  has('Ryze', 'Seraphine', 'deepen', 'W', 'E'); has('Morgana', 'Seraphine', 'deepen', 'Q', 'E'); has('Ashe', 'Seraphine', 'deepen', null, 'E');
+  has('Amumu', 'Brand', 'expose', 'P'); has('Amumu', 'Lillia', 'expose', 'P'); has('Amumu', 'Syndra', 'expose', 'P');
+  assert.ok(!pair(core, 'Lux', 'Seraphine').some(x => x.id === 'deepen' && x.how === 'root'), 'đã trói được thì không nhắc tới làm chậm');
+  // Khống chế phải đủ điều kiện mới có vẫn tạo được cơ hội đặt bẫy, chỉ là kém chắc hơn. Soraka chỉ trói khi địch đứng yên trong vùng đủ lâu nên không tính.
+  has('Kennen', 'Caitlyn', 'chain', 'P', 'W'); has('Ryze', 'Caitlyn', 'chain', 'W', 'W'); assert.ok(!pair(core, 'Soraka', 'Caitlyn').some(x => x.id === 'chain' && x.who[0] === 'Soraka'));
+  const w = (a, b, id) => pair(core, a, b).find(x => x.id === id && x.who[0] === a)?.w ?? 0;
+  assert.ok(w('Kennen', 'Caitlyn', 'chain') < w('Morgana', 'Caitlyn', 'chain'));
+  assert.equal(w('Nami', 'Syndra', 'empower'), 0, 'pháp sư không sống nhờ đòn đánh');
+  assert.equal(w('Amumu', 'Vayne', 'expose'), 0, 'không gây sát thương phép');
+  assert.equal(w('Miss Fortune', 'Brand', 'expose'), 0, 'chỉ tăng sát thương của chính mình');
+});
+
+test('nội tại chia tốc đánh cho đồng đội ở gần cũng là một chỗ phối hợp, nhưng kém chiêu tăng tốc đánh chủ động', () => {
+  has('Nunu & Willump', "Kog'Maw", 'speed', 'P');
+  const w = a => pair(core, a, "Kog'Maw").find(x => x.id === 'speed' && x.who[0] === a).w;
+  assert.ok(w('Nunu & Willump') < w('Lulu'));
+});

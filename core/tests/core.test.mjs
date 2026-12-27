@@ -134,3 +134,38 @@ test('bản đồ: quái, mục tiêu lớn, bùa lợi, trụ, lính và cây c
   assert.equal(epics['Elemental Dragon'].most, Object.keys(terrain).length);
   assert.ok(rules.smite.damage.length === rules.smite.stacks.length && rules.plates.at.length === 5 && map.unsure.length > 0);
 });
+
+test('chiêu lao tới, chặn lướt và phải đứng vận: ghi đủ theo ảnh trong game', () => {
+  const has = (n, k, ...w) => { const f = read(champions[n][k]); for (const x of w) assert.ok(f.has.has(x), `${n} ${k} thiếu ${x}: ${champions[n][k]}`); };
+  for (const [n, k] of [['Olaf', 'E'], ['Hecarim', 'E'], ["K'Santé", 'R'], ['Camille', 'R'], ['Aurora', 'E'], ['Thresh', 'Q']]) has(n, k, 'dash');
+  has('Thresh', 'Q', 'needshit');
+  has('Taliyah', 'E', 'ground'); has('Lissandra', 'R', 'untouchable');
+  for (const [n, k] of [['Samira', 'R'], ['Aurelion Sol', 'Q'], ['Janna', 'R']]) has(n, k, 'channel');
+  has('Amumu', 'P', 'amp', 'exposed');
+});
+
+// Bảng đặc điểm chiêu của app (abilities.json) kể những gì đáng nói thành lời; Core kể đủ sự thật. Hai bên không được nói ngược nhau.
+// Chỗ nào cố ý khác thì ghi ở đây kèm lý do; thêm một tướng mà quên một bên thì bài này báo.
+const APART = {
+  'cùng một việc, hai cách gọi': {trap: 'Caitlyn W, Jhin E, Jinx E, Nidalee W, Teemo R, Thresh R, Veigar E, Camille R, Mordekaiser R', guard: 'Dr. Mundo P', immune: 'Dr. Mundo P', wall: 'Mel W', weaken: 'Tryndamere W', knockup: 'Lee Sin R, Yasuo R', push: "Karma R, Poppy E, Taliyah W, Vel'Koz E", pull: 'Swain E', root: 'Singed E', invis: "Pyke W, Vayne Q, Vayne R, Kai'Sa E", dash: 'Yunara E, Yunara R, Zed W, Kalista R', blink: 'Yasuo R', cleanse: 'Yone E, Garen Q', steal: 'Mordekaiser R, Viego P', undying: 'Kayle R, Kindred R, Zilean R'},
+  'có thật nhưng không phải điều cần dặn đối thủ': {stun: 'Fiora W', weaken: 'Fiora W', fear: 'Fiddlesticks P, Urgot R', silence: 'Rumble P', guard: 'Pantheon E', push: 'Taliyah R', knockup: "Rek'Sai W", ground: 'Jinx E', untouchable: 'Camille R, Yuumi W', save: 'Kalista R', dash: 'Kayn R, Pantheon R'},
+  'vận chiêu từ ngoài tầm hoặc không chắc bị ngắt, nên không khuyên giữ chiêu để ngắt': {channel: 'Akshan R, Caitlyn R, Fiddlesticks R, Jhin R, Master Yi W, Twisted Fate R, Wukong R, Yuumi R'},
+};
+test('làm chậm kèm theo chiêu khống chế cũng được ghi, không chỉ phần khống chế', () => {
+  for (const [n, k] of [['Braum', 'R'], ['Ekko', 'W'], ['Gnar', 'R'], ['Hwei', 'E'], ['Lissandra', 'R'], ['Lulu', 'R'], ['Brand', 'R'], ['Mel', 'E'], ['Nocturne', 'W'], ['Aurelion Sol', 'R']]) assert.ok(read(champions[n][k]).has.has('slow'), `${n} ${k}`);
+  assert.ok(read(champions.Fiora.W).has.has('weaken')); for (const [n, k] of [['Master Yi', 'R'], ['Garen', 'Q'], ['Nunu & Willump', 'W']]) assert.ok(read(champions[n][k]).has.has('noslow'), `${n} ${k}`);
+});
+test('chiêu giảm cả giáp lẫn kháng phép ghi đủ hai phần; một phần sát thương thành chuẩn thì đọc ra được phần chuẩn đó', () => {
+  for (const [n, k] of [['Kayle', 'Q'], ["Kog'Maw", 'Q'], ['Corki', 'E']]) for (const w of ['shred', 'mshred']) assert.ok(read(champions[n][k]).has.has(w), `${n} ${k} ${w}`);
+  for (const [n, k] of [["Vel'Koz", 'R'], ["Rek'Sai", 'E'], ['Gwen', 'Q']]) { const l = read(champions[n][k]).damage, all = t => l.filter(d => d.type === t).reduce((s, d) => s + d.times, 0); assert.equal(all('t'), all('m') + all('p'), `${n} ${k}`); }
+});
+test('Core và bảng đặc điểm chiêu của app không nói ngược nhau', () => {
+  const tags = app('abilities'), odd = new Set(Object.values(APART).flatMap(g => Object.entries(g).flatMap(([w, l]) => l.split(', ').map(x => `${x} ${w}`)))), met = new Set(), out = [];
+  const watch = ['suppress', 'stasis', 'banish', 'knockup', 'stun', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'pull', 'push', 'root', 'trap', 'ground', 'dodge', 'blind', 'thorns', 'weaken', 'guard', 'wall', 'immune', 'cleanse', 'untouchable', 'silence', 'channel', 'save', 'undying', 'dash', 'blink', 'invis', 'steal', 'unstoppable'];
+  for (const [n, r] of Object.entries(champions)) for (const k of 'PQWER') {
+    const facts = read(r[k]).has, say = new Set((tags[n]?.[k] ?? '').split(' '));
+    for (const w of watch) if (facts.has(w) !== say.has(w)) { const at = `${n} ${k} ${w}`; if (odd.has(at)) met.add(at); else out.push(`${at}: ${facts.has(w) ? 'chỉ Core có' : 'chỉ bảng của app có'}`); }
+  }
+  assert.deepEqual(out, []);
+  assert.deepEqual([...odd].filter(x => !met.has(x)), [], 'ngoại lệ không còn dùng tới thì xóa');
+});

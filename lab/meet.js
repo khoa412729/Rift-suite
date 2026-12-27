@@ -1,12 +1,13 @@
 // Hai tướng ở hai đội gặp nhau: ai có lợi, nhờ chiêu nào. Mỗi điều dưới đây là một câu hỏi về dữ kiện chiêu của cả hai bên,
 // trả lời bằng một con số kèm tên chiêu gây ra. Trọng số của từng điều được khớp với các cặp khắc chế đã đối chiếu (lab/fit.mjs).
-import {once, known, most, moved, yard, from} from './unit.js';
+import {once, known, most, slowed, moved, yard, from} from './unit.js';
+import {lands} from './fight.js';
 import {measure} from './measure.js';
 
 const has = (k, w) => k.f.has.has(w), of = (m, ...words) => m.kit.filter(k => words.some(w => has(k, w))), keys = l => l.map(k => k.key), sum = (l, f) => l.reduce((s, x) => s + f(x), 0), top = (l, f) => Math.max(0, ...l.map(f));
 const HARD = l => l.kind !== 'root', NOCLEAR = ['knockup', 'push', 'pull', 'suppress'], DENY = {dodge: 1.6, blind: 1.3, thorns: 1.8}, DEEP = 0.12;
-/** Tướng cận chiến có chiêu lao tới. */
-const comes = m => m.near ? Math.min(1, m.gap / 500) : 0;
+/** Tướng cận chiến có chiêu lao tới. Chỉ tính quãng vượt quá tầm đánh: lao ngắn hơn thế thì vẫn phải đi bộ tới. */
+const comes = m => m.near ? Math.min(1, Math.max(0, m.gap - m.range) / 325) : 0;
 /** Khống chế dùng được ngay khi địch lao tới, không cần lao theo. */
 const stopping = m => m.locks.filter(l => HARD(l) && l.key !== 'P' && !l.dash);
 const taken = {p: m => 100 / (100 + m.armor), m: m => 100 / (100 + m.mr), t: () => 1}, TYPES = Object.keys(taken);
@@ -25,7 +26,7 @@ const FACETS = {
   evade(a, b) { const [k] = a.kit.filter(k => k.key !== 'P' && has(k, 'untouchable') && !has(k, 'ally')), l = b.locks.find(l => l.key !== 'P'); return k && l ? [l.w, [k.key], [l.key]] : null; },
   ground(a, b) { const k = of(a, 'ground'), m = b.moves.filter(m => !m.firm); return k.length && m.length ? [Math.min(1, m.length / 2) * (1 + b.deal.move / b.deal.all), keys(k), m.map(x => x.key)] : null; },
   deny(a, b) {
-    const rows = a.kit.map(k => { const how = Object.keys(DENY).find(w => has(k, w)) ?? (has(k, 'guard') && most(k.f, 'dr') >= 80 ? 'guard' : has(k, 'weaken') ? 'weaken' : has(k, 'drattack') ? 'drattack' : null); return how && {key: k.key, how, w: DENY[how] ?? (how === 'weaken' ? most(k.f, how) / 35 : how === 'guard' ? 1 : 0.5)}; }).filter(Boolean).sort((x, y) => y.w - x.w), part = b.deal.hits / b.deal.all;
+    const rows = a.kit.map(k => { const how = Object.keys(DENY).find(w => has(k, w)) ?? (has(k, 'guard') && most(k.f, 'dr') >= 80 ? 'guard' : has(k, 'weaken') ? 'weaken' : has(k, 'drattack') ? 'drattack' : null); return how && {key: k.key, how, w: DENY[how] ?? (how === 'weaken' ? slowed(k.f) * lands(k.f) / 30 : how === 'guard' ? 1 : 0.5)}; }).filter(Boolean).sort((x, y) => y.w - x.w), part = b.deal.hits / b.deal.all;
     return rows.length && part > 0.45 ? [sum(rows, r => r.w) * (part - 0.45) * 2, [rows[0].key], [], rows[0].how] : null;
   },
   stop(a, b) { const k = of(b, 'channel').filter(k => k.key !== 'P'), l = a.locks.filter(l => HARD(l) && !l.cond); return k.length && l.length ? [Math.min(1, sum(l, x => x.w)) * Math.min(1, 0.25 + b.deal.channel / b.deal.all), [l[0].key], keys(k)] : null; },
@@ -56,7 +57,7 @@ export const FACET_IDS = Object.keys(FACETS);
 export const facets = (core, a, b) => compare(core, measure(core, a), measure(core, b));
 const compare = (core, x, y) => FACET_IDS.map(id => FACETS[id](x, y, core));
 /** Đơn vị: logit. Chép từ kết quả của lab/fit.mjs; đổi cách tính một điều ở trên thì phải khớp lại. */
-const WEIGHTS = {shrug: 1.07, evade: 0.31, ground: 1.72, deny: 1.91, stop: 1.87, wall: 1.83, steal: 1.04, silence: 1.12, outrange: 0.38, tank: 1.36, mshield: 1.41, suits: 4.90, repel: 0.65, grab: 0.13, dive: 0.13};
+const WEIGHTS = {shrug: 1.09, evade: 0.31, ground: 1.85, deny: 1.99, stop: 1.34, wall: 1.91, steal: 1.06, silence: 1.18, outrange: 0.38, tank: 1.35, mshield: 1.46, suits: 4.72, repel: 0.63, grab: 0.12, dive: 0.16};
 const SCALES = FACET_IDS.map(id => WEIGHTS[id]);
 const weigh = rows => { const out = []; rows.forEach((x, i) => { const w = x ? x[0] * SCALES[i] : 0; if (w) out.push({id: FACET_IDS[i], w, by: x[1], vs: x[2], how: x[3] ?? null}); }); return out; };
 const gains = (now, a, b) => { const core = from(now, a, b); return once(core, `gains ${a} ${b}`, () => weigh(facets(core, a, b))); };

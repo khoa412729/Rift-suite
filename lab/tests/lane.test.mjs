@@ -58,3 +58,9 @@ test('chiêu mở đầu: chiêu chính không kèm khống chế thì chiêu kh
   for (const [foe, key] of [['Fizz', 'E'], ['Zed', 'W'], ['Vladimir', 'W']]) assert.equal(fox(foe).slip, key, foe);
   assert.ok(fox('Annie').still && fox('Annie').main.stops, 'E của Ahri dừng ở người hay lính trúng đầu tiên');
 });
+
+test('chiêu làm chậm bớt đáng ngại với người gỡ được làm chậm bằng chiêu thường', () => {
+  const slow = (me, foe) => vs(me, foe).sharp.find(x => x.kind === 'slow')?.w ?? 0;
+  assert.ok(slow('Garen', 'Nasus') < slow('Darius', 'Nasus') * 0.6);
+  assert.equal(slow('Master Yi', 'Nasus'), slow('Jax', 'Nasus'), 'chỉ có khi bật chiêu cuối thì đi đường vẫn phải tránh');
+});

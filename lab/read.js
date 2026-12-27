@@ -29,6 +29,8 @@ export function read(text) {
       (f.effects[m[1]] ??= []).push({when, terms: m[2] ? termsOf(m[2]) : [], percent: m[3] === '%', for: m[4] ? span(m[4]) : null, guess: Boolean(m[5])});
     } else f.unknown.push(token);
   }
+  // Ảnh trong game không nói phần chuẩn là bao nhiêu, nên tính một nửa.
+  if (f.has.has('truehalf')) f.damage = f.damage.flatMap(d => d.type === 't' ? [d] : [{...d, times: d.times / 2}, {...d, type: 't', times: d.times / 2}]);
   return f;
 }
 
