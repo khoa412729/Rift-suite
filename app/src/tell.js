@@ -153,7 +153,7 @@ export function untilOver(data, me, foes, line) {
 export function supportLine(data, me, mate, across) {
   const o = done(data, me) ? offers(coreOf(data), me) : null;
   if (!o?.known || o.lock || o.guard) return null;
-  const [lock] = across.flatMap(n => trouble(coreOf(data), me, n)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), lack = `Bạn không có khống chế và chiêu bảo vệ ${mate ?? 'xạ thủ'}`;
+  const [lock] = across.flatMap(n => trouble(coreOf(data), me, n)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), lack = `Bạn không có khống chế hay chiêu bảo vệ ${mate ?? 'xạ thủ'}`;
   return lock ? `${lack}: chỉ giao tranh khi ${lock.who} đã dùng ${lock.key}.` : brief(`${lack}: chỉ giao tranh với ${join(across)} khi lính của đội đông hơn.`, `${lack}: chỉ giao tranh với ${across[0]} khi lính đông hơn.`);
 }
 

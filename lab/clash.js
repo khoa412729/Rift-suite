@@ -26,7 +26,7 @@ export function airOf(core, me, mates) {
 const RUSH = 100;
 /** Chiêu đưa mình tới mục tiêu, kể cả chiêu phải bắn trúng mới lướt tới. Chiêu cuối dùng để kết liễu thì không phải chiêu để vào. */
 export function goOf(core, me) {
-  const rows = own(kitOf(core, me)).filter(({key, f}) => !has(f, 'ally', 'needsAir', 'back') && !(has(f, 'needshit') && !has(f, 'dash')) && !(key === 'R' && has(f, 'reset', 'finish')) && (has(f, 'dash', 'blink') && (f.range ?? 450) >= 300 || most(f, 'ms') >= 30)).map(({key, f}) => ({key, dash: has(f, 'dash', 'blink'), leap: has(f, 'dash'), ms: most(f, 'ms'), aimed: has(f, 'aimed'), firm: has(f, 'unstoppable'), w: (has(f, 'dash', 'blink') ? 2 + Math.min(1, (f.range ?? 450) / 1000) : most(f, 'ms') >= RUSH ? 2.5 : 0.5) * (key === 'R' ? 0.7 : 1) * (has(f, 'aimed') ? 1.2 : 1)}));
+  const rows = own(kitOf(core, me)).filter(({key, f}) => !has(f, 'ally', 'needsAir', 'back') && !(has(f, 'needshit') && !has(f, 'dash')) && !(key === 'R' && has(f, 'reset', 'finish')) && (has(f, 'dash', 'blink') && (f.range ?? 450) >= 300 || most(f, 'ms') >= 30)).map(({key, f}) => ({key, dash: has(f, 'dash', 'blink'), leap: has(f, 'dash'), ms: most(f, 'ms'), aimed: has(f, 'aimed'), bolt: has(f, 'bolt'), firm: has(f, 'unstoppable'), w: (has(f, 'dash', 'blink') ? 2 + Math.min(1, (f.range ?? 450) / 1000) : most(f, 'ms') >= RUSH ? 2.5 : 0.5) * (key === 'R' ? 0.7 : 1) * (has(f, 'aimed') ? 1.2 : 1)}));
   return rows.sort((a, b) => b.w - a.w)[0] ?? null;
 }
 /** Chiêu giúp một tướng thoát khỏi người đang áp sát: chiêu thường dùng được trước, chiêu cuối xét sau. */
@@ -40,14 +40,14 @@ export function spoilOf(core, foes, target, pin, go, shoots = false) {
   const out = [];
   for (const [, who] of foes) for (const {key, f} of kitOf(core, who)) {
     const mine = who === target ? 0.8 : 0, add = (kind, w) => out.push({who, key, kind, w: w + mine});
+    // Dịch chuyển tức thời không phải cú lướt nên không bị chặn. Nội tại thì chỉ tính loại chặn được cú lướt: những loại khác đã tính vào chiêu kích hoạt nó.
+    if (go?.leap && go.key !== 'R' && has(f, 'ground')) add('ground', 1.3);
     if (key === 'P') continue;
     if (pin && has(f, 'guard') && most(f, 'dr') < 80) add(has(f, 'ally') ? 'shield' : 'guard', has(f, 'ally') ? 1.7 : 1.1);
     if (pin && has(f, 'immune')) add('immune', 1.2);
     if (pin?.hit && has(f, 'dodge')) add('dodge', 1.2);
     if (pin?.hit && has(f, 'blind')) add('blind', 1);
-    // Dịch chuyển tức thời không phải cú lướt nên không bị chặn.
-    if (go?.leap && go.key !== 'R' && has(f, 'ground')) add('ground', 1.3);
-    if ((shoots || pin?.bolt) && has(f, 'wall')) add('wall', most(f, 'wall') >= 3 || most(f, 'for') >= 3 ? 1.3 : 0.9);
+    if ((shoots || pin?.bolt || go?.bolt) && has(f, 'wall')) add('wall', most(f, 'wall') >= 3 || most(f, 'for') >= 3 ? 1.3 : 0.9);
   }
   return out.sort((a, b) => b.w - a.w);
 }

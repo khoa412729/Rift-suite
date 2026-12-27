@@ -1,5 +1,5 @@
 // Cách chơi trận này: bốn dòng chính (makePlay), rồi cả kế hoạch theo từng giai đoạn (makePlan). Chưa đủ thông tin thì không phán.
-import {LANES, BOT, LANE_VN, damageOf, isSquishyCarry, join, facing, softTarget, carryOf, starOf} from './base.js';
+import {LANES, BOT, LANE_VN, damageOf, isSquishyCarry, join, facing, softTarget, carryOf, starOf, toYou} from './base.js';
 import {versus} from './pick.js';
 import {nextBuys, answerTo} from './build.js';
 import {handle, how, wave, stages, stageText, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} from './lab.js';
@@ -177,7 +177,7 @@ function laneEdges(data, draft) {
     const marks = stages(data, a, b, lane), edge = edgeOf(marks, direct.some(x => Math.abs(x.score) > 1)), top = direct.filter(x => Math.sign(x.score) === edge).sort((x, y) => Math.abs(y.score) - Math.abs(x.score))[0];
     const [win, lose] = edge > 0 ? [a, b] : [b, a], reach = lane === 'baron' && outranged(data, lose[0], win[0]), at = marks.indexOf(edge), strong = [...win].sort((x, y) => rhythm(data, y).pace[at] - rhythm(data, x).pace[at])[0];
     const when = at ? ['', 'từ cấp 3', 'từ cấp 5', 'khi có trang bị đầu'][at] : marks[3] === edge ? 'ngay từ đầu trận' : 'ở đầu trận';
-    out.push({lane, us: a, them: b, marks, edge, why: !edge ? null : top?.text ?? (reach ? `${win[0]} đánh xa, ${lose[0]} khó tiếp cận.` : `${strong} mạnh hơn ${when}.`)});
+    out.push({lane, us: a, them: b, marks, edge, why: !edge ? null : toYou(draft.me, top?.text ?? (reach ? `${win[0]} đánh xa, ${lose[0]} khó tiếp cận.` : `${strong} mạnh hơn ${when}.`))});
   }
   return out;
 }

@@ -61,7 +61,7 @@ const keysIn = (lines, foe) => ['P', 'Q', 'W', 'E', 'R'].filter(k => lines.some(
 const freshOf = (t, lines) => { if (!t.met) return t.text; const old = keysIn(lines, t.name); return t.met.find(l => !lines.includes(l) && !/ khó (đe dọa|giữ chân|bắt)/.test(l) && !keysIn([l], t.name).some(k => old.includes(k))) ?? null; };
 /** Điều kiện thắng và thua của trận này, mỗi dòng một nguyên nhân khác nhau. */
 function endings(plan, team, me) {
-  const win = [], lose = [], add = (l, title, text) => { if (text && ![...win, ...lose].some(x => x.text === text)) l.push({title, text}); }, [pair] = team.pairs, first = plan.map.times.find(t => t.id === 'first')?.lines[0];
+  const win = [], lose = [], add = (l, title, raw) => { const text = raw && toYou(me, raw); if (text && ![...win, ...lose].some(x => x.text === text)) l.push({title: toYou(me, title), text}); }, [pair] = team.pairs, first = plan.map.times.find(t => t.id === 'first')?.lines[0];
   add(win, 'Việc của bạn', plan.job); add(win, 'Cách thắng của đội', plan.win);
   if (pair) add(win, `${pair.who.join(' và ')}`, pair.text);
   add(win, 'Mục tiêu đầu tiên', first ?? plan.power?.text);
@@ -81,7 +81,7 @@ function endings(plan, team, me) {
 /** Lời nhắc cuối, 100 tới 140 chữ khi đã đủ hai đội: câu cần nhất đứng trước, còn chỗ mới lấy thêm câu phụ. */
 function reminder(m) {
   const {plan, draft, team} = m, [worst] = plan.threats, of = id => plan.phases.find(p => p.id === id).lines, first = plan.map.times.find(t => t.id === 'first')?.lines ?? [], [pair] = team.pairs, head = [opener(plan, draft.lane)[0], draft.lane === 'jungle' && plan.path ? specific(plan)[0] : null].filter(Boolean), next = worst && freshOf(worst, [...head, plan.bare].filter(Boolean)), out = [], tail = s => /[.!?]$/.test(s) ? s : `${s}.`;
-  const add = s => { const x = s && speak(tail(s)); if (x && !out.some(o => o.includes(x) || x.includes(o)) && wordCount([...out, x].join(' ')) <= 138) out.push(x); };
+  const add = s => { const x = s && speak(tail(out.length ? toYou(draft.me, s) : s)); if (x && !out.some(o => o.includes(x) || x.includes(o)) && wordCount([...out, x].join(' ')) <= 138) out.push(x); };
   const at = (when, text) => text && `${when}: ${text}`;
   [`${draft.me}, ${draft.lane === 'jungle' ? 'đi rừng' : LANE_VN[draft.lane]}: ${plan.task.title[0].toLowerCase()}${plan.task.title.slice(1)}. ${plan.task.why ?? ''}`.trim(), at('Đầu trận', head.join(' ')), plan.worry && `${plan.worry.problem} ${plan.worry.fix}`, worst && (worst.met ? next : worst.tip ?? worst.text), at('Giao tranh', plan.bare), at('Phút 6', first[0]), at('Hướng thắng', plan.win), at('Cuối trận', of('late')[0])].forEach(add);
   for (const s of [plan.theirs?.beat, plan.dont, pair?.text, plan.also, first[1], ...worst?.met ? [] : [worst?.text, worst?.warn], of('gank').at(draft.lane === 'jungle' ? -1 : 0), plan.map.target, plan.map.wards[0], plan.map.steal]) if (wordCount(out.join(' ')) < 104) add(s);

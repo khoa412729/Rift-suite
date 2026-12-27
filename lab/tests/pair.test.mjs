@@ -65,6 +65,7 @@ test('phối hợp nhờ chiêu của người này làm chiêu của người k
   // Cặp Nami và Lucian đã có trong bảng phối hợp viết tay; Lab thấy phần lớn sát thương của Lucian đến từ chiêu nên không tính thêm.
   has('Ryze', 'Seraphine', 'deepen', 'W', 'E'); has('Morgana', 'Seraphine', 'deepen', 'Q', 'E'); has('Ashe', 'Seraphine', 'deepen', null, 'E');
   has('Amumu', 'Brand', 'expose', 'P'); has('Amumu', 'Lillia', 'expose', 'P'); has('Amumu', 'Syndra', 'expose', 'P');
+  assert.ok(!pair(core, 'Akali', 'Seraphine').some(x => x.id === 'deepen'), 'chậm nửa giây thì chiêu nối tiếp chưa tới nơi');
   assert.ok(!pair(core, 'Lux', 'Seraphine').some(x => x.id === 'deepen' && x.how === 'root'), 'đã trói được thì không nhắc tới làm chậm');
   // Khống chế phải đủ điều kiện mới có vẫn tạo được cơ hội đặt bẫy, chỉ là kém chắc hơn. Soraka chỉ trói khi địch đứng yên trong vùng đủ lâu nên không tính.
   has('Kennen', 'Caitlyn', 'chain', 'P', 'W'); has('Ryze', 'Caitlyn', 'chain', 'W', 'W'); assert.ok(!pair(core, 'Soraka', 'Caitlyn').some(x => x.id === 'chain' && x.who[0] === 'Soraka'));

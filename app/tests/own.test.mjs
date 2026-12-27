@@ -52,6 +52,12 @@ for (const me of DONE) {
       for (const l of shown(m)) if (/[Cc]ắm mắt/.test(l)) assert.ok(Object.values(m.draft.allies).some(n => l.includes(n)), l);
     }
   });
+  test(`${me}: đã chọn xong thì mọi câu gọi người chơi là "bạn", không gọi bằng tên tướng`, () => {
+    const name = new RegExp(`(?<!\\p{L})${me}(?!\\p{L})`, 'u');
+    // Câu đầu của lời nhắc cuối là dòng tiêu đề: tên tướng, vị trí, việc cần làm.
+    for (const m of all) for (const l of shown(m).filter(l => !l.startsWith(`${me}, `))) assert.doesNotMatch(l, name, l);
+  });
+
   test(`${me}: không câu nào lặp "để … để"; trang bị thêm giáp chỉ nêu tướng gây sát thương vật lý, thêm kháng phép chỉ nêu tướng gây sát thương phép`, () => {
     for (const m of all) {
       for (const l of shown(m)) assert.doesNotMatch(l, /(?<!\p{L})để (\S+ ){1,3}để /u, l);

@@ -1,7 +1,7 @@
 // Hai tướng ở hai đội gặp nhau: ai có lợi, nhờ chiêu nào. Mỗi điều dưới đây là một câu hỏi về dữ kiện chiêu của cả hai bên,
 // trả lời bằng một con số kèm tên chiêu gây ra. Trọng số của từng điều được khớp với các cặp khắc chế đã đối chiếu (lab/fit.mjs).
 import {once, known, most, slowed, moved, yard, from} from './unit.js';
-import {lands} from './fight.js';
+import {isFrontline, lands} from './fight.js';
 import {measure} from './measure.js';
 
 const has = (k, w) => k.f.has.has(w), of = (m, ...words) => m.kit.filter(k => words.some(w => has(k, w))), keys = l => l.map(k => k.key), sum = (l, f) => l.reduce((s, x) => s + f(x), 0), top = (l, f) => Math.max(0, ...l.map(f));
@@ -119,7 +119,7 @@ export function against(core, a, foes, skip = new Set()) {
       const l = (rows[id] ?? []).sort((x, y) => y.w - x.w), w = sum(l, x => x.w) - (base[id]?.w ?? 0) * reach(list.filter(f => !told(id, f))), side = l.filter(x => x.w * w > 0 && Math.abs(x.w) > Math.abs(l[w > 0 ? 0 : l.length - 1].w) * 0.25);
       if (Math.abs(w) < 0.02 || !list.length) continue;
       // Loại sát thương hợp hay không hợp thì địch nào cũng có một mức; những điều khác chỉ có hoặc không.
-      if (w > 0 || id === 'suits') { if (side.length) out.push({id, mine, w: w * sign, foes: w > 0 ? side : side.reverse(), how: side[0].how, by: base[id]?.by ?? side[0].by, ...id === 'suits' && !mine ? {high: plated(core, a, side[0].how)} : {}, ...id === 'suits' && mine && w < 0 ? hard(core, side) : {}, ...id === 'deny' && !mine && x.deal.hits < x.deal.all * 0.55 || id === 'repel' && mine && x.near ? {faint: true} : {}}); }
+      if (w > 0 || id === 'suits') { if (side.length) out.push({id, mine, w: w * sign, foes: w > 0 ? side : side.reverse(), how: side[0].how, by: base[id]?.by ?? side[0].by, ...id === 'suits' && !mine ? {high: !plated(core, a, side[0].how) ? null : isFrontline(core, a) ? 'firm' : 'some'} : {}, ...id === 'suits' && mine && w < 0 ? hard(core, side) : {}, ...id === 'deny' && !mine && x.deal.hits < x.deal.all * 0.55 || id === 'repel' && mine && x.near ? {faint: true} : {}}); }
       else if (list.length >= TEAM && holders(core, a, met, mine, id, base[id]) < 2) out.push({id, mine, w: w * sign, foes: [], how: base[id].how, by: base[id].by ?? [], ...mine && (id === 'repel' && x.near || spare(x, id, base[id])) ? {faint: true} : {}, none: !met.some(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > 0))});
     }
   }

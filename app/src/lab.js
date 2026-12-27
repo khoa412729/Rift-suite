@@ -303,7 +303,7 @@ export function adapt(data, draft) {
   const ground = by(n => is(n, 'stopsDashes'));
   if (ground.length && (is(me, 'dashes') || is(me, 'leap'))) {
     const x = answers(data, ground[0], me).find(y => y.id === 'ground');
-    if (x) add(ground.length + (lane && facing(Object.keys(draft.enemies).find(l => draft.enemies[l] === ground[0]), lane) ? 1 : 0.4), `${upper(list(x.vs))} của bạn bị ${list(x.by)} của ${ground[0]} chặn.`, x.by[0] === 'P' ? `Chờ ${ground[0]} mất nội tại rồi mới lướt vào.` : `Buộc ${ground[0]} dùng ${list(x.by)} trước rồi mới lướt vào.`);
+    if (x) add(ground.length + (lane && facing(Object.keys(draft.enemies).find(l => draft.enemies[l] === ground[0]), lane) ? 1 : 0.4), `${upper(list(x.vs))} của bạn bị ${list(x.by)} của ${ground[0]} chặn.`, x.by[0] === 'P' ? `Chờ ${ground[0]} dùng nội tại rồi mới lướt vào.` : `Buộc ${ground[0]} dùng ${list(x.by)} trước rồi mới lướt vào.`);
   }
   const [worst] = out.sort((a, b) => b.w - a.w);
   return worst && worst.w >= 1.8 ? {problem: worst.problem, fix: worst.fix, w: cap(worst.w, 5)} : null;

@@ -73,3 +73,37 @@ test('chiêu làm chậm bớt đáng ngại với người gỡ được làm c
   assert.ok(slow('Garen', 'Nasus') < slow('Darius', 'Nasus') * 0.6);
   assert.equal(slow('Master Yi', 'Nasus'), slow('Jax', 'Nasus'), 'chỉ có khi bật chiêu cuối thì đi đường vẫn phải tránh');
 });
+
+test('chiêu chính hồi liên tục thì chiêu phải trúng để tới nơi mới là chiêu mở đầu', () => {
+  const kali = foe => vs('Akali', foe, 'mid');
+  assert.deepEqual(kali('Annie').main, {key: 'E', loose: true, lock: null, then: 'Q', stops: true});
+  assert.equal(vs('Caitlyn', 'Annie', 'dragon').main.then, undefined, 'lưới của Caitlyn đưa Caitlyn lùi ra xa');
+  for (const [foe, key] of [['Yasuo', 'W'], ['Samira', 'W'], ['Braum', 'E']]) assert.deepEqual([kali(foe).block, kali(foe).wall], [key, true], foe);
+  assert.equal(kali('Fizz').slip, 'E');
+});
+
+test('nội tại chặn lướt cũng phải được tính như chiêu chặn lướt', () => {
+  assert.equal(vs('Akali', 'Vex', 'mid').net, 'P');
+  assert.equal(vs('Akali', 'Poppy', 'mid').net, 'W');
+  assert.equal(vs('Garen', 'Vex').net, null, 'không có chiêu lướt thì không có gì bị chặn');
+});
+
+test('chiêu phải chọn mục tiêu: tàng hình hoặc không thể bị chọn làm mục tiêu thì né được', () => {
+  const card = me => vs(me, 'Twisted Fate', 'mid').sharp.find(x => x.key === 'W').veil;
+  assert.deepEqual([card('Akali'), card('Fizz'), card('Ahri')], ['W', 'E', null]);
+  assert.equal(card('Teemo'), null, 'phải đứng yên một lúc mới tàng hình');
+  assert.equal(vs('Akali', 'Lux', 'mid').sharp.find(x => x.key === 'Q').veil, null, 'chiêu bay theo đường thẳng vẫn trúng người đang tàng hình');
+});
+
+test('chiêu cuối vừa lướt vừa kết liễu: từ cấp 5 là lúc hạ được đối thủ không có chiêu thoát', () => {
+  assert.equal(vs('Akali', 'Lux', 'mid').kill, 'R');
+  assert.equal(vs('Akali', 'Zed', 'mid').kill, null, 'Zed còn chiêu để thoát');
+  assert.equal(vs('Akali', 'Malphite', 'mid').kill, null, 'tướng đỡ đòn không chết trong một lượt dồn chiêu');
+  assert.equal(vs('Ahri', 'Lux', 'mid').kill, null, 'chiêu cuối của Ahri lướt được nhưng không phải chiêu kết liễu');
+});
+
+test('làm chậm chưa tới một giây không giữ được ai để đồng đội đi rừng nối tiếp', () => {
+  assert.equal(gankPlan(core, 'Akali', 'Vi', 'Annie').mine.key, 'E');
+  assert.equal(gankPlan(core, 'Akali', 'Vi', 'Annie').lead, 'mate');
+  assert.equal(gankPlan(core, 'Akali', 'Master Yi', 'Annie').lead, null, 'không ai trong hai người giữ được đối thủ');
+});

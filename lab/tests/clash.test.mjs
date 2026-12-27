@@ -103,3 +103,11 @@ test('đứng sau đồng đội tránh được chiêu dừng ở mục tiêu �
   assert.equal(stops('Ashe', 'R'), true); assert.equal(stops('Blitzcrank', 'Q'), true);
   assert.equal(stops('Lux', 'Q'), false, 'Lux chiêu 1 xuyên qua mục tiêu đầu tiên'); assert.equal(stops('Sion', 'R'), false, 'cú lao trúng cả vùng');
 });
+
+test('chiêu phải bắn trúng mới lướt tới: tường chắn đạn và nội tại chặn lướt đều cản được', () => {
+  const go = goOf(core, 'Akali'), by = foe => spoilOf(core, [['mid', foe]], null, null, go)[0];
+  assert.equal(go.key, 'E');
+  assert.deepEqual([by('Samira')?.kind, by('Samira')?.key], ['wall', 'W']);
+  assert.deepEqual([by('Vex')?.kind, by('Vex')?.key], ['ground', 'P']);
+  assert.equal(spoilOf(core, [['mid', 'Samira']], null, null, goOf(core, 'Vi'))[0], undefined, 'cú lao của Vi không phải đạn');
+});
