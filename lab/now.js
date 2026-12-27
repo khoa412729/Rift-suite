@@ -1,7 +1,8 @@
 // Lúc trận đang diễn ra: kém người thì rút bằng gì, tướng địch đang mạnh thì giữ chiêu nào cho người đó. Trả về kết luận kèm nguyên nhân, không viết câu.
 import {known, kitOf, most} from './unit.js';
 import {HARD, offers, strikeOf, trouble} from './fight.js';
-import {answerOf, catchOf, diversOf, fleeOf, leadOf, pinOf} from './clash.js';
+import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, pinOf} from './clash.js';
+import {mainOf} from './lane.js';
 import {attaches, ridePlan} from './aid.js';
 import {role} from './role.js';
 
@@ -27,6 +28,8 @@ export function leavePlan(core, draft) {
   return {grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
 }
 
+/** Chiêu cuối kết liễu người còn ít máu và nhắm thẳng nên không né được. */
+const endsOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return key === 'R' && f.has.has('aimed') && !f.has.has('channel') && !f.has.has('untouchable') && (f.has.has('finish') || f.has.has('reset') || f.damage.some(d => d.terms.some(t => t.unit === 'miss'))) ? key : null; };
 /** Giữ chiêu nào cho một tướng địch đang mạnh. Không có gì riêng để nói thì danh sách rỗng. */
 const FELT = 0.6, HARMLESS = 0.35;
 export function facePlan(core, draft, foe) {
@@ -41,10 +44,18 @@ export function facePlan(core, draft, foe) {
   }
   const all = trouble(core, me, foe), deny = all.find(x => x.group === 'deny' && x.w > 1) ?? null, last = all.find(x => x.kind === 'undying') ?? null, evade = own(kitOf(core, me)).find(({key, f}) => key !== 'R' && f.has.has('untouchable') && !f.has.has('ally'))?.key ?? null;
   const lock = all.find(x => x.group === 'lock' && x.w >= 0.35 && x.key !== deny?.key) ?? null, hit = strikeOf(core, foe);
-  return {deny, last, evade, lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm};
+  return {deny, last, evade, lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe)};
 }
 
 /** Chiêu cuối còn tác dụng một lúc và được làm mới khi hạ gục: hạ được người đầu tiên thì đánh tiếp. */
 export const chains = (core, me) => known(core, me) && own(kitOf(core, me)).some(({key, f}) => key === 'R' && f.has.has('reset') && f.has.has('for'));
 /** Đang yếu thì chờ ai khống chế địch trước. */
 export const helpOf = (core, draft) => leadOf(core, here(core, draft.allies))?.who ?? null;
+
+/** Đang mạnh thì dồn vào ai: mục tiêu mỏng tới được, hoặc người đứng gần nhất khi không vòng qua được tuyến trước. */
+export function pressPlan(core, draft) {
+  const p = clashPlan(core, draft), main = p && mainOf(core, draft.me, draft.lane);
+  if (!main || !p.melee) return null;
+  const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin = p.pin && p.pin.key !== go?.key ? p.pin : null;
+  return {target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts};
+}

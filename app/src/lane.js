@@ -1,0 +1,39 @@
+// Viết kết luận của lab/lane.js thành câu đi đường: lúc nào dùng chiêu chính, chiêu nào của đối thủ phải né hoặc phải chờ.
+import {brief, coreOf, own} from './tell.js';
+import {VERB} from './fight.js';
+import {lanePlan} from '../../lab/lane.js';
+
+const upper = s => s[0].toUpperCase() + s.slice(1);
+const HURT = {silence: 'câm lặng', slow: 'làm chậm mạnh'}, WORTH = 0.3;
+/** Hai chiêu cùng ô thì phải nói rõ chiêu nào của mình. */
+const mine = (key, theirs) => key === theirs ? `${key} của bạn` : key;
+
+/** Vì sao kèo này dễ hay khó, tính từ chiêu chính của mình: một câu ngắn cho lưới kèo đường. `you`: cách gọi chủ của chiêu đó. */
+export function laneReason(data, me, lane, foe, you = me) {
+  const p = own(data, me) ? lanePlan(coreOf(data), me, foe, lane) : null;
+  if (!p?.main) return null;
+  const {main: {key: tool}, block, slip, hop, gone, run, still, far, first} = p, mark = `${tool} của ${you}`;
+  return block ? `${upper(mark)} bị ${block} của ${foe} chặn.` : first ? `Nội tại của ${foe} chặn khống chế đầu tiên.` : slip ? `${foe} dùng ${slip} ${run ? 'chạy' : 'lướt'} ra khỏi ${mark}.` : hop ? `${foe} dùng ${hop} lướt qua lính để né ${mark}.` : gone ? `${foe} dùng ${gone} để né ${mark}.` : still ? `${foe} không có chiêu thoát khỏi ${mark}.` : far ? `${foe} đánh xa, khó áp sát.` : null;
+}
+
+/** Tối đa hai câu về đối thủ này. `losing`: đối thủ mạnh hơn ở đầu trận; `heard`: câu đã có, chiêu nhắc trong đó không nói lại; `live`: nói về giao tranh giữa trận, không nhắc chuyện ăn lính. Tướng chưa làm tới, hoặc không có trong Core, thì trả về null. */
+export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', live = false} = {}) {
+  const p = own(data, me) ? lanePlan(coreOf(data), me, foe, lane) : null;
+  if (!p?.main) return null;
+  const {main: {key: tool, lock}, step, block, slip, hop, gone, net, run, still, far, first, plate, sharp} = p, wild = live || lane === 'jungle', told = k => new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(heard), out = [];
+  // Chiêu lướt của mình đã có việc trong câu trước, hoặc bị địch chặn, thì không dặn dùng nó để né.
+  const [top] = sharp.filter(x => x.w >= WORTH && !(heard.includes(HURT[x.kind] ?? VERB[x.kind]))), free = step && !net && !new RegExp(`(?<!\\p{L})${step}(?!\\p{L})`, 'u').test(heard), dodge = top?.dodge && free, after = still ? `, sau đó dùng ${mine(tool, top?.key)}: ${foe} không có chiêu thoát` : slip === top?.key ? `, sau đó dùng ${mine(tool, top?.key)}: ${foe} không còn chiêu lướt` : ', sau đó phản công';
+  const safe = top && !told(top.key) && (dodge ? top.swing ? brief(`Dùng ${step} để lùi khi ${foe} dùng ${top.key}${after}.`, `Dùng ${step} để lùi khi ${foe} dùng ${top.key}.`) : brief(`Dùng ${mine(step, top.key === step ? null : top.key)} để né ${top.key} của ${foe}${after}.`, `Dùng ${step} để né ${top.key} của ${foe}, sau đó phản công.`)
+    : top.dodge ? heard ? null : `Giữ khoảng cách tới khi ${foe} đã dùng ${top.key}, sau đó dùng ${mine(tool, top.key)}.` : `Chỉ giao tranh khi ${foe} đã dùng ${top.key}: chiêu này ${HURT[top.kind] ?? VERB[top.kind]}, không né được.`);
+  // `leap`: chiêu lướt của mình dùng để áp sát người đánh xa thì không còn để né.
+  const leap = Boolean(slip && slip !== top?.key && far && step), escape = slip && slip !== top?.key && !told(slip) ? leap ? `Chờ ${foe} dùng ${slip}, sau đó dùng ${mine(step, slip)} áp sát rồi dùng ${mine(tool, slip)}.` : `Chờ ${foe} dùng ${slip} rồi mới dùng ${mine(tool, slip)}: ${foe} ${run ? 'chạy' : 'lướt'} được ra khỏi chiêu này.`
+    : hop && !wild && !told(hop) && !heard.includes('lính') ? `Dùng ${tool} khi quanh ${foe} còn ít lính: ${foe} dùng ${hop} lướt qua lính để né.` : gone && !told(gone) ? `Chờ ${foe} dùng ${gone} rồi mới dùng ${mine(tool, gone)}: chiêu này giúp ${foe} né mọi chiêu.` : null;
+  if (block && !told(block)) out.push(`Chờ ${foe} dùng ${block} rồi mới dùng ${mine(tool, block)}: chiêu này chặn được ${VERB[lock]}.`);
+  else if (first) out.push(`Nội tại của ${foe} chặn khống chế đầu tiên: ${tool} trúng lần đầu chỉ phá nội tại, chưa ${VERB[lock]} được.`);
+  if (net) out.push(`Không dùng ${step} khi ${foe} còn ${net}: chiêu này chặn mọi chiêu lướt ở gần.`);
+  if (plate && !told(plate)) out.push(`Lùi lại khi ${foe} dùng ${plate}: chiêu này tăng nhiều giáp trong vài giây.`);
+  const guard = safe && !(leap && dodge) ? safe : null;
+  out.push(...(top?.w > 1 ? [guard, escape] : [escape, guard]).filter(Boolean));
+  if (!wild && (!out.length || out.length < 2 && plate) && !heard) out.unshift(far && step ? `${foe} đánh xa: dùng ${step} áp sát khi ${foe} tiến lên ăn lính, sau đó dùng ${tool}.` : still ? `${foe} không có chiêu thoát: dùng ${tool} mỗi khi ${foe} tiến lên ăn lính${losing ? ' rồi lùi lại' : ''}.` : `Dùng ${tool} khi ${foe} đứng lại kết liễu lính.`);
+  return out.slice(0, 2);
+}

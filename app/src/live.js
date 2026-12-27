@@ -1,11 +1,11 @@
 // Tab "Trong trận": người chơi ghi những điều đội hình không cho biết (thế trận, ai đang mạnh, ai vắng mặt, đã mua gì), Lab tính lại từ đó.
 // Không ghi gì thì mọi câu giống lúc hai đội cân sức và đủ mười người.
-import {has, join} from './base.js';
+import {has, join, namesFor} from './base.js';
 import {makeBuild, roomFor} from './build.js';
 import {makePlan, whenFed} from './play.js';
 import {fightLines} from './fight.js';
 import {coreOf, rideLines, SAVES} from './tell.js';
-import {leaveLines, takeLines} from './now.js';
+import {leaveLines, selfLines, takeLines} from './now.js';
 import {targets} from './field.js';
 import {baronNeed} from './map.js';
 import {peakOf} from './team.js';
@@ -17,24 +17,23 @@ import {role} from '../../lab/role.js';
 /** Đồng đội đang mạnh mà gây sát thương từ mức này trở lên thì cả đội chuyển sang bảo vệ người đó; tướng đỡ đòn và hỗ trợ thì không. */
 const CARRIES = 0.35;
 const COUNT = ['không', 'một', 'hai', 'ba', 'bốn', 'năm'];
-/** Tên hai người đầu; người đang chơi là "bạn" và đứng trước. */
-const namesFor = me => l => (s => s[0].toUpperCase() + s.slice(1))(join([...l.filter(n => n === me).map(() => 'bạn'), ...l.filter(n => n !== me)].slice(0, 2)));
 
 /** Thế trận của đội: nên kết thúc sớm hay kéo dài tùy đội nào mạnh hơn về cuối trận.
  *  `moment` là kế hoạch với những người đang có mặt; phần quân số đã nói về Baron (`counted`) hoặc đã bảo rút, bảo lấy mục tiêu (`settled`) thì không nói lại. */
-function teamTalk(data, draft, plan, {team: state, foe}, moment, counted, settled) {
+function teamTalk(data, draft, plan, {team: state, self, foe}, moment, counted, settled) {
   const names = namesFor(draft.me), us = [draft.me, ...Object.values(draft.allies)], them = Object.values(draft.enemies), late = l => l.filter(n => has(data, n, 'late')), [ours, theirs] = [late(us), late(them)];
-  const peak = peakOf(data, us, them) ?? (ours.length && !theirs.length ? 'late' : theirs.length && !ours.length ? 'early' : null);
+  // Kế hoạch đã là kết thúc sớm thì một đồng đội mạnh về cuối trận chưa đủ để đổi thành chờ đợi.
+  const peak = peakOf(data, us, them) ?? (/kết thúc sớm/.test(plan.win) ? null : ours.length && !theirs.length ? 'late' : theirs.length && !ours.length ? 'early' : null);
   // Tướng địch mạnh về cuối trận mà đã mạnh ngay lúc này thì chờ thêm không còn có lợi cho đội ta.
   const lean = peak === 'late' && theirs.includes(foe) ? null : peak, who = theirs.length ? names(theirs) : 'đội địch';
   const baron = counted ? null : moment.map.times.find(t => t.id === 'baron')?.lines[0];
-  if (state === 'even') return [{tag: 'Nhịp trận', text: lean === 'early' ? `${theirs.length ? names(theirs) : 'Đội địch'} mạnh dần về cuối trận: chủ động giao tranh quanh Rồng và Sứ Giả, không kéo dài trận đấu.` : lean === 'late' ? `${ours.length ? names(ours) : 'Đội ta'} mạnh dần về cuối trận: đổi mục tiêu thay vì giao tranh cân sức, chờ đủ trang bị.` : plan.win}];
+  if (state === 'even') return [{tag: 'Nhịp trận', text: lean === 'early' ? `${theirs.length ? names(theirs) : 'Đội địch'} mạnh dần về cuối trận: chủ động giao tranh quanh Rồng và Sứ Giả, không kéo dài trận đấu.` : lean === 'late' ? `${ours.length ? names(ours) : 'Đội ta'} mạnh dần về cuối trận: ${self === 'ahead' ? 'tận dụng lúc bạn đang mạnh để lấy mục tiêu, không giao tranh khi thiếu người' : 'đổi mục tiêu thay vì giao tranh cân sức, chờ đủ trang bị'}.` : plan.win}];
   if (state === 'ahead') return [
     {tag: 'Đội có lợi thế', text: lean === 'early' ? `Càng kéo dài ${who} càng mạnh: ép trụ và mục tiêu lớn để kết thúc sớm.` : lean === 'late' ? 'Kéo dài vẫn có lợi cho đội ta: giành chắc từng mục tiêu, không giao tranh khi thiếu người.' : 'Hai đội ngang sức khi trận đấu kéo dài: dùng lợi thế hiện tại để ép trụ và mục tiêu lớn.'},
     baron && {tag: 'Baron Nashor', text: baron},
   ];
   return [
-    {tag: 'Đội bất lợi', text: lean === 'late' ? `${ours.length ? names(ours) : 'Đội ta'} mạnh về cuối trận: giữ trụ, trao đổi mục tiêu, chờ đủ trang bị mới giao tranh.` : lean === 'early' ? `Càng kéo dài ${who} càng mạnh: giao tranh quanh mục tiêu kế tiếp, khi địch tách người.` : 'Giữ trụ và dọn lính, chỉ giao tranh khi địch thiếu người hoặc tiến quá sâu.'},
+    {tag: 'Đội bất lợi', text: lean === 'late' ? `${ours.length ? names(ours) : 'Đội ta'} mạnh về cuối trận: giữ trụ, trao đổi mục tiêu, ${self === 'ahead' ? 'chỉ giao tranh khi có bạn' : 'chờ đủ trang bị mới giao tranh'}.` : lean === 'early' ? `Càng kéo dài ${who} càng mạnh: giao tranh quanh mục tiêu kế tiếp, khi địch tách người.` : 'Giữ trụ và dọn lính, chỉ giao tranh khi địch thiếu người hoặc tiến quá sâu.'},
     !settled && {tag: 'Địch lấy Rồng hoặc Baron', text: moment.map.steal},
   ];
 }
@@ -112,7 +111,7 @@ export function runLive(data, m, live) {
   // Người vắng mặt không được giao việc gì ở bất cứ khối nào.
   const moment = live.away.length ? makePlan(data, now) : plan;
   if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), mode === 'leave' || mode === 'take').filter(Boolean).forEach(x => add(x.tag, null, [x.text]));
-  if (live.self !== 'even') add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [moment.states[live.self]]);
+  if (live.self !== 'even') add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [(live.self === 'ahead' && live.team === 'behind' ? selfLines(data, {...now, trail: true})[1] : null) ?? moment.states[live.self]]);
   if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines);
   if (live.ally) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
   const covered = fed ? fed.lines.join(' ') : '', leave = foes && mode === 'leave' ? spare(leaveLines(data, now), covered) : null, take = mode === 'take' ? takeLines(data, now, prize, smite) : null, sure = leave ?? take;

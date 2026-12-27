@@ -152,7 +152,7 @@ function dodge(data, me, allies, foe, {soft, alone, spent}) {
   if (!f) {
     const [link, how] = kit(data, foe).find(([, x]) => x.has('link')) ?? [];
     if (link) return say(how.has('cond') ? `Lùi lại ngay sau khi trúng đòn để tránh ${link} của ${foe}.` : `Tránh bước vào ${link} của ${foe}.`);
-    const [hush] = slots(data, foe, ['silence']);
+    const [hush] = slots(data, foe, ['silence'], ['self']);
     if (hush) return say(`${hush} của ${foe} gây câm lặng: dùng chiêu trước khi ${foe} áp sát.`);
     if (all.some(([x]) => x === 'P')) return say(`Nội tại của ${foe} gây khống chế: không trao đổi kéo dài.`);
     if (move) return say(`${foe} đã dùng ${move} thì khó rút lui: tấn công ngay lúc đó.`);
@@ -266,7 +266,7 @@ export function botLane(data, me, lane, mate, foes, marks) {
 }
 /** Hai người cùng đường nối chiêu ra sao: cặp chiêu đặc biệt trước, sau đó là khống chế rồi dồn sát thương. */
 export function laneCombo(data, me, mate) {
-  const [best] = combos(data, me, mate), lock = n => top(locksOf(data, n, {not: ['cond', 'push']}).filter(([s]) => s !== 'R'), 1)[0], mine = lock(me), theirs = lock(mate);
+  const [best] = combos(data, me, mate, me), lock = n => top(locksOf(data, n, {not: ['cond', 'push']}).filter(([s]) => s !== 'R'), 1)[0], mine = lock(me), theirs = lock(mate);
   if (best) return best.text;
   if (mine && isSquishyCarry(data, mate)) return `Bạn khống chế bằng ${mine}, ${mate} dồn sát thương ngay sau đó.`;
   return theirs && isSquishyCarry(data, me) ? `${mate} khống chế bằng ${theirs}, bạn dồn sát thương ngay sau đó.` : null;

@@ -5,9 +5,12 @@ import {fightPlan, duelPlan, offers, trouble} from '../../lab/fight.js';
 import {ridePlan} from '../../lab/aid.js';
 import {gearPlan, gearShift} from '../../lab/gear.js';
 import {facePlan} from '../../lab/now.js';
+import {sides} from '../../lab/role.js';
 
-/** Những tướng đã dùng cách chơi do Lab tính. Tướng khác giữ câu viết sẵn. */
-const READY = ['Master Yi'];
+/** Master Yi sống nhờ đòn đánh và lao vào bằng một chiêu không thể bị chọn làm mục tiêu nên có cách giao tranh riêng. */
+const CHASER = 'Master Yi';
+/** Những tướng đã đọc và sửa từng câu ở mọi bước, lần lượt theo thứ tự chữ cái. Tướng khác giữ câu viết sẵn ở phần đi đường và phần tự đánh giá. */
+export const DONE = ['Aatrox'];
 const cores = new WeakMap(), plain = new WeakMap();
 const full = (core, {builds, meta}) => {
   const seen = plain.get(core) ?? [], old = seen.find(x => x.builds === builds && x.meta === meta), x = old ?? {...core, builds, meta};
@@ -19,8 +22,12 @@ export function coreOf(data) {
   if (!cores.has(data)) cores.set(data, data.core.yard ? {...data.core, builds: data.builds, meta: data.meta, yard: full(data.core.yard, data)} : full(data.core, data));
   return cores.get(data);
 }
-const ready = (data, me) => Boolean(data.core) && READY.includes(me);
-export const isReady = ready;
+const ready = (data, me) => Boolean(data.core) && me === CHASER;
+/** Tướng dùng phần đi đường tính từ bộ chiêu hai bên. */
+export const own = (data, me) => Boolean(data.core) && DONE.includes(me);
+/** Người đẩy lẻ được ở đường Baron, tính từ bộ chiêu; tướng không có trong Core thì theo nhãn. */
+export const splits = (data, name, lane) => lane === 'baron' && (data.core?.champions[name] ? sides(coreOf(data), name, lane) : data.champions[name].tags.includes('split'));
+export const isReady = (data, me) => ready(data, me) || own(data, me);
 
 const MAX = 25, WHY = {thin: 'mỏng', still: 'không có chiêu cơ động', damage: 'gây nhiều sát thương nhất'};
 export const because = why => why.length < 2 && why[0] === 'thin' ? 'mục tiêu mỏng' : Object.keys(WHY).filter(k => why.includes(k)).map(k => WHY[k]).join(', ');

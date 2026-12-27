@@ -51,7 +51,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 | Leona, hỗ trợ | 29% (47%) | 85% | 85% | 10% | 9% (76%) | 28% |
 | Yuumi, hỗ trợ | 56% | 100% | 100% | 25% | 39% (39%) | 43% |
 
-Câu giao tranh của cả 144 tướng nay do Lab tính. Phần đi đường và cách thắng của đội ở bước Sẵn sàng vẫn dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay; bước Cấm và Chọn thì không.
+Câu giao tranh của cả 144 tướng nay do Lab tính. Phần đi đường và cách thắng của đội ở bước Sẵn sàng vẫn dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay; bước Cấm và Chọn thì không. Chặng 8 bỏ dần chỗ này theo từng tướng.
 
 **Core** đã đủ 144 tướng, 116 trang bị, 34 ngọc, 9 phép, theo bản 7.3i. Còn thiếu: 188 chiêu mới có tầm ước lượng, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), mức tăng sức mạnh của từng loại Rồng.
 
@@ -203,9 +203,27 @@ Khu "Tình huống trong trận" ở cuối bước Sẵn sàng thành một bư
 
 **Chỗ còn yếu:** ngoài Yi và Yuumi, câu cho lúc người chơi đang mạnh hoặc đang yếu và câu đối phó tướng địch đang mạnh vẫn là câu viết sẵn. Mức ảnh hưởng của một tướng "đang mạnh" (nặng gấp 1,6 lần) là con số ước lượng, chưa đo được từ trận thật.
 
-### Đề xuất tiếp theo, chưa duyệt
-8. Lab tính nhịp đi đường, thay bảng chấm tay `rhythm.json`.
-9. Bỏ dần các nhãn gán tay còn lại ở bước Sẵn sàng.
+### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
+Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.
+
+Cách làm cho mỗi tướng:
+1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
+2. Đọc toàn bộ chữ app đưa ra cho mọi đường tướng đó đi, trước nhiều đội hình.
+3. Sửa Core và Lab theo nguyên tắc chung, không viết riêng cho một tướng; thêm tên tướng vào `DONE`.
+4. Chạy lại mọi bộ đề cũ, `app/tests/own.test.mjs` và bộ kiểm tra màn hình.
+
+| Tướng | Trước trận | Trong trận | Ghi chú |
+|---|---|---|---|
+| Aatrox (Baron, rừng) | 23/23 | 7/7 | Lần chấm đầu: 6/23 và 4/7 |
+
+**Aatrox đã làm đổi những gì cho cả suite:**
+- Đi đường: Lab chỉ ra chiêu nào của đối thủ chặn, né hay thoát khỏi chiêu chính của mình, chiêu nào phải né trước (`lab/lane.js`). Chiêu kéo được xếp trên chiêu làm chậm.
+- Lý do chọn: không còn vừa khen vừa chê sát thương lên cùng một địch; đấu sĩ đánh gần không còn được khen là bảo vệ đồng đội. Khi chưa biết đội hình nào, tướng đã làm xong nêu điểm mạnh Lab tính được thay cho tên loại tướng.
+- Trang bị: trong những người làm món xuyên giáp hay món hạ nhanh đáng giá, người dày giáp hay nhiều máu nhất được nêu tên trước.
+- Kế hoạch đội: đội mạnh sớm thì ghi rõ ai mạnh sớm, bỏ người đang yếu hơn ở đường của mình; hai đội không còn được mô tả bằng hai lối đánh trái nhau.
+- Giao tranh: tướng càng đánh lâu càng lợi được dặn đợi thêm khống chế nào của địch rồi mới ở lại tới cùng; trước đây câu này giống nhau ở mọi trận. Câu dạy dùng chiêu 1 cũng vậy: nay nêu tên những tướng địch không có chiêu thoát.
+- Mối đe dọa: chỉ bảo chờ chiêu cuối khi chiêu đó khống chế được mình; chiêu cuối kết liễu thì dặn rút khi máu xuống thấp. Chiêu đã được dặn ở phần diễn biến thì phần này và lời nhắc cuối nói điều khác.
+- Trong trận: lúc bạn đang mạnh, câu dặn theo bộ chiêu và theo thế của cả đội.
 
 ## Luật giữ hướng
 

@@ -8,6 +8,7 @@ import {STAGES as MARKS, laneCombo, traits} from './lab.js';
 import {rates, seats, resolveRoles, view, evaluate, pairs, clashes, damageProfile, wrongLane} from './advise.js';
 import {formation, rushers, targets} from './field.js';
 import {banNames, mineOf, redSide, slotOf} from './state.js';
+import {laneReason} from './lane.js';
 import {speak} from './speak.js';
 
 const vnOf = data => n => data.items[n]?.vn ?? data.runes[n]?.vn ?? data.spells[n] ?? n;
@@ -38,21 +39,24 @@ const EDGE = x => x >= 1.2 ? 1 : x <= -1.2 ? -1 : 0;
 /** Từng cặp ở đường của bạn: ai có lợi, vì sao. */
 function rivals(data, draft, plan) {
   const {me, lane} = draft, bot = ['dragon', 'support'].includes(lane), at = LANES.filter(l => facing(l, lane) && draft.enemies[l]), mates = bot ? [lane === 'dragon' ? 'support' : 'dragon'].filter(l => draft.allies[l]) : [];
-  const cells = (name, l) => at.map(k => { const why = versus(data, name, l, {[k]: draft.enemies[k]}).sort((a, b) => Math.abs(b.score) - Math.abs(a.score)); return {name, foe: draft.enemies[k], edge: EDGE(why.reduce((s, x) => s + x.score, 0)), why: why[0]?.text ?? null}; });
+  const cells = (name, l) => at.map(k => { const why = versus(data, name, l, {[k]: draft.enemies[k]}).sort((a, b) => Math.abs(b.score) - Math.abs(a.score)); return {name, foe: draft.enemies[k], edge: EDGE(why.reduce((s, x) => s + x.score, 0)), why: (['suits', 'deny', 'repel', undefined].includes(why[0]?.id) && !/khắc chế/.test(why[0]?.text ?? '') ? laneReason(data, name, l, draft.enemies[k], name === me ? 'bạn' : name) : null) ?? why[0]?.text ?? null}; });
   return {lane, us: [me, ...mates.map(l => draft.allies[l])], them: at.map(l => draft.enemies[l]), grid: [[me, lane], ...mates.map(l => [draft.allies[l], l])].flatMap(([n, l]) => cells(n, l)), why: plan.lanes.find(e => facing(e.lane, lane))?.why ?? null, beat: plan.beat, lines: opener(plan, lane).slice(lane === 'jungle' && plan.path ? 1 : 0)};
 }
 /** Thẻ của một tướng địch: phải làm gì trước người này, dành chiêu nào, tránh gì, mua gì. */
 export function enemyCard(data, m, name) {
   const {draft, plan, loadout: b} = m, vn = vnOf(data), t = plan.threats.find(x => x.name === name), taught = data.duels.find(d => d[0] === draft.me && d[1] === name)?.[2], out = [], add = (tag, text) => { if (text && !out.some(x => x.text === text)) out.push({tag, text}); };
-  add('Cách đối phó', t.tip ?? taught ?? t.plain);
-  if (t.tip) add('Đấu tay đôi', taught);
-  add('Lưu ý', t.warn);
+  if (t.met?.length) { const duel = t.met.find(x => /đấu tay đôi/.test(x)), [first, second] = t.met.filter(x => x !== duel); add('Cách đối phó', first ?? taught ?? duel); add('Lưu ý', second); add('Đấu tay đôi', taught ?? duel); }
+  else { add('Cách đối phó', t.tip ?? taught ?? t.plain); if (t.tip) add('Đấu tay đôi', taught); add('Lưu ý', t.warn); }
   const own = b.items.find(i => i.note?.includes(name)), swap = b.swaps.find(x => x.when.includes(name)), aim = m.targets.find(x => x.name === name);
   if (own) add('Trang bị', `${vn(own.name)} đã có trong bộ: ${own.note}.`); else if (swap) add('Trang bị', `${swap.when} Mua ${vn(swap.item)} thay ${vn(swap.out)}.`);
   if (aim) add('Giao tranh', `${aim.act}. ${aim.why}`);
   return speak({name, lane: t.lane, role: data.champions[name].role, dmg: PHYSIC[data.champions[name].dmg], rush: rushers(data, plan).includes(name), threat: t.text, lines: out, traits: traits(data, name)});
 }
 
+/** Chiêu nào của `foe` được nhắc trong các câu này. */
+const keysIn = (lines, foe) => ['P', 'Q', 'W', 'E', 'R'].filter(k => lines.some(l => l.includes(`${k} của ${foe}`) || l.includes(`${foe} dùng ${k}`) || l.includes(`${foe} đã dùng ${k}`)));
+/** Câu đầu tiên về người này nói được điều mới: chưa có nguyên văn, cũng chưa có câu nào dặn về đúng chiêu đó. Tướng chưa làm tới thì dùng câu viết sẵn. */
+const freshOf = (t, lines) => { if (!t.met) return t.text; const old = keysIn(lines, t.name); return t.met.find(l => !lines.includes(l) && !keysIn([l], t.name).some(k => old.includes(k))) ?? null; };
 /** Điều kiện thắng và thua của trận này, mỗi dòng một nguyên nhân khác nhau. */
 function endings(plan, team) {
   const win = [], lose = [], add = (l, title, text) => { if (text && ![...win, ...lose].some(x => x.text === text)) l.push({title, text}); }, [pair] = team.pairs, first = plan.map.times.find(t => t.id === 'first')?.lines[0];
@@ -60,22 +64,25 @@ function endings(plan, team) {
   if (pair) add(win, `${pair.who.join(' và ')}`, pair.text);
   add(win, 'Mục tiêu đầu tiên', first ?? plan.power?.text);
   if (plan.worry) add(lose, 'Rủi ro lớn nhất', `${plan.worry.problem} ${plan.worry.fix}`);
-  if (plan.theirs) add(lose, 'Cách thắng của địch', plan.theirs.win.replace(/^Cả đội(?! địch)/, 'Cả đội địch'));
+  // Hai đội cùng một cách thắng thì không ghi lại lần nữa.
+  if (plan.theirs && plan.theirs.win.split(': ').at(-1) !== plan.win.split(': ').at(-1)) add(lose, 'Cách thắng của địch', plan.theirs.win.replace(/^Cả đội(?! địch)/, 'Cả đội địch'));
   add(lose, plan.gaps.some(g => g.text === plan.dont) ? 'Điểm yếu đội hình' : 'Lưu ý', plan.dont);
   for (const g of plan.gaps) if (lose.length < 3) add(lose, lose.at(-1)?.title === 'Điểm yếu đội hình' ? 'Điểm yếu khác' : 'Điểm yếu đội hình', g.text);
   const bad = plan.lanes.find(l => l.edge < 0);
   if (bad) add(lose, `Bất lợi ở ${LANE_VN[bad.lane]}`, bad.why);
-  if (lose.length < 3 && plan.threats[0]) add(lose, `Mối đe dọa lớn nhất: ${plan.threats[0].name}`, plan.threats[0].text);
+  // Câu về đối thủ này đã nằm ở phần đi đường thì nói tới người nguy hiểm kế tiếp.
+  const said = plan.phases.flatMap(p => p.lines), worst = plan.threats.find(t => freshOf(t, said));
+  if (lose.length < 3 && worst) add(lose, `Mối đe dọa lớn nhất: ${worst.name}`, freshOf(worst, said));
   return {win: win.slice(0, 4), lose: lose.slice(0, 4)};
 }
 
 /** Lời nhắc cuối, 100 tới 140 chữ khi đã đủ hai đội: câu cần nhất đứng trước, còn chỗ mới lấy thêm câu phụ. */
 function reminder(m) {
-  const {plan, draft, team} = m, [worst] = plan.threats, of = id => plan.phases.find(p => p.id === id).lines, first = plan.map.times.find(t => t.id === 'first')?.lines ?? [], [pair] = team.pairs, out = [], tail = s => /[.!?]$/.test(s) ? s : `${s}.`;
+  const {plan, draft, team} = m, [worst] = plan.threats, of = id => plan.phases.find(p => p.id === id).lines, first = plan.map.times.find(t => t.id === 'first')?.lines ?? [], [pair] = team.pairs, head = [opener(plan, draft.lane)[0], draft.lane === 'jungle' && plan.path ? specific(plan)[0] : null].filter(Boolean), next = worst && freshOf(worst, [...head, plan.bare].filter(Boolean)), out = [], tail = s => /[.!?]$/.test(s) ? s : `${s}.`;
   const add = s => { const x = s && speak(tail(s)); if (x && !out.some(o => o.includes(x) || x.includes(o)) && wordCount([...out, x].join(' ')) <= 138) out.push(x); };
   const at = (when, text) => text && `${when}: ${text}`;
-  [`${draft.me}, ${LANE_VN[draft.lane]}: ${plan.task.title[0].toLowerCase()}${plan.task.title.slice(1)}. ${plan.task.why ?? ''}`.trim(), at('Đầu trận', [opener(plan, draft.lane)[0], draft.lane === 'jungle' && plan.path ? specific(plan)[0] : null].filter(Boolean).join(' ')), plan.worry && `${plan.worry.problem} ${plan.worry.fix}`, worst && (worst.tip ?? worst.text), at('Giao tranh', plan.bare), at('Phút 6', first[0]), at('Hướng thắng', plan.win), at('Cuối trận', of('late')[0])].forEach(add);
-  for (const s of [plan.theirs?.beat, plan.dont, pair?.text, plan.also, first[1], worst?.text, worst?.warn, of('gank').at(draft.lane === 'jungle' ? -1 : 0), plan.map.target, plan.map.wards[0], plan.map.steal]) if (wordCount(out.join(' ')) < 104) add(s);
+  [`${draft.me}, ${draft.lane === 'jungle' ? 'đi rừng' : LANE_VN[draft.lane]}: ${plan.task.title[0].toLowerCase()}${plan.task.title.slice(1)}. ${plan.task.why ?? ''}`.trim(), at('Đầu trận', head.join(' ')), plan.worry && `${plan.worry.problem} ${plan.worry.fix}`, worst && (worst.met ? next : worst.tip ?? worst.text), at('Giao tranh', plan.bare), at('Phút 6', first[0]), at('Hướng thắng', plan.win), at('Cuối trận', of('late')[0])].forEach(add);
+  for (const s of [plan.theirs?.beat, plan.dont, pair?.text, plan.also, first[1], ...worst?.met ? [] : [worst?.text, worst?.warn], of('gank').at(draft.lane === 'jungle' ? -1 : 0), plan.map.target, plan.map.wards[0], plan.map.steal]) if (wordCount(out.join(' ')) < 104) add(s);
   return out.join(' ');
 }
 

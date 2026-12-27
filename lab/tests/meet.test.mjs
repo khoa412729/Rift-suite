@@ -83,3 +83,9 @@ test('nói địch thiếu gì thì phải thiếu thật: tính cả cặp đã
   assert.equal(lack('Alistar', ['Poppy', 'Maokai', 'Brand', 'Nilah', 'Morgana'], 'repel', ['Poppy|Alistar', 'Morgana|Alistar']), undefined, 'ba tướng khống chế thì không phải là ít');
   assert.equal(lack('Viktor', ['Sett', 'Kayn', 'Tristana', 'Vayne', 'Karma'], 'outrange'), undefined);
 });
+
+test('sát thương theo máu chỉ là lợi thế khi chiếm phần đáng kể, và tự câm lặng mình thì không phải câm lặng địch', () => {
+  const has = (a, b, id) => meet(core, a, b).gain.some(x => x.id === id);
+  assert.ok(has('Fiora', 'Dr. Mundo', 'tank') && !has('Aatrox', 'Dr. Mundo', 'tank'));
+  assert.ok(has('Garen', 'Ahri', 'silence') && !has('Rumble', 'Ahri', 'silence'));
+});

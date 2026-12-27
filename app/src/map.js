@@ -3,8 +3,9 @@
 import {BOT, LANE_VN, has, join, wordCount, isSquishyCarry} from './base.js';
 import {makeBuild} from './build.js';
 import {rhythm} from './lab.js';
-import {coreOf} from './tell.js';
+import {coreOf, splits} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
+import {gankPlan} from '../../lab/lane.js';
 import {kitOffers} from './tell.js';
 
 export const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
@@ -56,6 +57,14 @@ function invade(data, draft, path, edges, red) {
   return short(pushed.map(x => `Từ phút ${refill(data)}, ${go} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: ${thirsty && side === red ? `${foe} cần bùa này` : `bạn mạnh hơn ${foe}`}.`));
 }
 
+/** Rừng nhà tới gank: gọi lúc nào, ai khống chế trước. Không ai trong hai người có khống chế hay làm chậm thì trả về null. */
+function gankCall(data, {me, lane, enemies}, mate) {
+  const foe = at(lane).map(l => enemies[l]).find(Boolean) ?? null, p = data.core ? gankPlan(coreOf(data), me, mate, foe) : null;
+  if (!p?.lead) return null;
+  const {mine, theirs, lead, slip, still} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : still ? `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
+  return `${when}: ${lead === 'mate' ? `${mate} dùng ${theirs.key} trước, bạn ${mine ? `dùng ${mine.key} nối tiếp` : 'dồn sát thương ngay sau đó'}` : `bạn dùng ${mine.key} trước, ${mate} ${theirs ? `dùng ${theirs.key} nối tiếp` : 'dồn sát thương ngay sau đó'}`}.`;
+}
+
 /** Hai câu về rừng ở đầu trận. Người đi rừng: đi đâu, đối đầu hay tránh rừng địch. Người đi đường: rừng địch gank lúc nào. */
 export function jungleTalk(data, draft, path, edges, red) {
   const {me, allies, enemies} = draft, foe = enemies.jungle, mate = allies.jungle;
@@ -64,7 +73,7 @@ export function jungleTalk(data, draft, path, edges, red) {
     return [path.text, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? invade(data, draft, path, edges, red) : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
   }
   const able = kitOffers(data, me), wait = foe && {gank: `${foe} thường gank từ cấp 3: cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`}[rhythm(data, foe).clear];
-  const call = mate && (has(data, me, 'cc') ? `Bạn có khống chế: gọi ${mate} hỗ trợ khi lính ở giữa đường.` : !able || able.move ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : able.slow ? `Khi ${mate} tới gank, dùng ${able.slow} làm chậm địch trước.` : `Phối hợp ngay khi ${mate} tới gank.`);
+  const call = mate && (gankCall(data, draft, mate) ?? (!able || able.move ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : `Phối hợp ngay khi ${mate} tới gank.`));
   return [wait, call].some(Boolean) ? [wait, call].filter(Boolean) : ['Cắm mắt bụi sông trước khi đẩy lính, lùi lại khi chưa rõ vị trí rừng địch.'];
 }
 
@@ -77,7 +86,7 @@ function firstPick(data, draft, edges, peak) {
   if (bot > top) return {side: 'dragon', text: bot > 0 ? `Tranh Rồng: đường Rồng mạnh hơn ở cấp 5, ${name(us.baron)} chỉ cần giữ trụ.` : 'Tranh Rồng: đường Rồng cân sức, đường Baron yếu hơn nên khó giành Sứ Giả.'};
   if (top > bot) return {side: 'baron', text: bot < 0 ? top > 0 ? 'Đổi Rồng lấy Sứ Giả: đường Baron mạnh hơn, đường Rồng yếu hơn ở cấp 5.' : 'Ưu tiên Sứ Giả: đường Rồng yếu hơn ở cấp 5, tránh giao tranh ở hang Rồng.' : `Tranh Sứ Giả: đường Baron mạnh hơn ở cấp 5, ${join(on(us, 'dragon').map(name))} giữ trụ phía Rồng.`};
   if (bot > 0) return {side: 'dragon', text: 'Đường Baron và đường Rồng đều mạnh hơn ở cấp 5: lấy Rồng trước rồi chuyển sang Sứ Giả.'};
-  if (has(data, us.baron, 'split')) return {side: 'baron', text: `Hai phía cân sức: ưu tiên Sứ Giả để phá trụ sớm, mở đường cho ${name(us.baron)} đẩy lẻ.`};
+  if (splits(data, us.baron, 'baron')) return {side: 'baron', text: `Hai phía cân sức: ưu tiên Sứ Giả để phá trụ sớm, mở đường cho ${name(us.baron)} đẩy lẻ.`};
   if (peak === 'early') return {side: 'baron', text: 'Hai phía cân sức, đội ta mạnh ở đầu trận: ưu tiên Sứ Giả để phá trụ sớm.'};
   return {side: 'dragon', text: `Hai phía cân sức: ưu tiên Rồng${jungle && us.jungle && foe ? jungle > 0 ? `, ${name(us.jungle)} mạnh hơn ${foe} ở cấp 5` : `, chỉ vào hang khi ${foe} lộ diện ở xa` : ', lợi ích kéo dài tới cuối trận'}.`};
 }

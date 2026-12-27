@@ -6,7 +6,7 @@ import {against} from '../../lab/meet.js';
 import {joins} from '../../lab/team.js';
 import {amounts, role} from '../../lab/role.js';
 import {patchEffect} from './patch.js';
-import {coreOf} from './tell.js';
+import {coreOf, own} from './tell.js';
 import {combos, faceText, joinText} from './why.js';
 
 const TEXT_WORDS = 13;
@@ -43,7 +43,7 @@ export function versus(data, name, lane, enemies) {
   }
   for (const x of against(coreOf(data), name, foes.map(([l, n]) => ({name: n, near: facing(l, lane) ? 1.5 : 1})), direct)) {
     const score = SCALE * Math.max(-MOST, cap(x.w, MOST));
-    if (Math.abs(score) >= SMALL) out.push({id: x.id, mine: x.mine, score, text: faceText(x), kind: score > 0 ? 'plus' : 'minus', ...x.id === 'outrange' && !x.foes.length || x.id === 'suits' && !x.mine && !x.high ? {vague: true} : {}, ...x.foes.length ? {names: x.foes.map(f => f.name)} : {}});
+    if (Math.abs(score) >= SMALL) out.push({id: x.id, mine: x.mine, score, text: faceText(x), kind: score > 0 ? 'plus' : 'minus', ...x.id === 'outrange' && !x.foes.length || x.id === 'suits' && !x.mine && !x.high || x.faint ? {vague: true} : {}, ...x.foes.length ? {names: x.foes.map(f => f.name)} : {}});
   }
   return out;
 }
@@ -92,6 +92,13 @@ export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1
     kept.score = cap(sum, MOST);
     reasons = reasons.filter(r => r === kept || r !== melt && !same.includes(r));
   }
+  // Một địch không thể vừa dễ hạ vừa khó hạ: hợp vì tính theo máu mà không hợp vì giáp thì chỉ nói bên nặng hơn.
+  const [poor, rich] = [reasons.find(r => r.id === 'suits' && r.mine && r.score < 0), reasons.find(r => r.id === 'tank' && r.mine && r.score > 0)];
+  if (poor && rich && rich.names?.some(n => poor.names.includes(n))) {
+    const sum = poor.score + rich.score, kept = sum > 0 ? rich : poor;
+    kept.score = sum;
+    reasons = reasons.filter(r => r === kept || r !== poor && r !== rich);
+  }
   // Sát thương vừa hợp vì loại vừa hợp vì tính theo máu, trên cùng một nhóm địch, thì nói trong một câu.
   const [fits, deep] = ['suits', 'tank'].map(id => reasons.find(r => r.id === id && r.mine && r.score > 0));
   if (fits && deep && deep.names.every(n => fits.names.includes(n))) {
@@ -108,11 +115,17 @@ export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1
   return {name, lane, main, win: row?.[0] ?? null, row, score: reasons.reduce((s, r) => s + r.score, 0), reasons: reasons.sort((a, b) => Math.abs(b.score) - Math.abs(a.score))};
 }
 
+/** Điểm mạnh nhất của một tướng khi chưa biết hai đội hình, đọc từ vai trò Lab tính. */
+export function strongAt(data, name, lane) {
+  const r = own(data, name) ? role(coreOf(data), name, lane) : null, said = !r ? null : r.guard >= 0.85 ? 'Bảo vệ đồng đội rất tốt.' : r.open >= 0.7 ? 'Mở giao tranh tốt cho đội.' : r.burst >= 0.8 ? 'Hạ nhanh mục tiêu mỏng.' : r.near && r.steady >= 0.5 ? 'Giao tranh càng lâu càng lợi.' : !r.near && r.steady >= 0.8 ? 'Gây sát thương liên tục từ xa.' : null;
+  return said ?? `${data.champions[name].role}.`;
+}
+
 /** Lý do để hiện: tỉ lệ thắng đã có con số riêng nên không nhắc lại; khoản nặng nhất trước, thêm điều đáng ngại nếu có, không vượt quá số chữ cho phép.
  *  `seen`: lý do đầu của các gợi ý đứng trên, đã nói rồi thì đưa lý do khác lên trước. */
 function shown(data, s, seen = new Set()) {
   const good = s.reasons.filter(r => r.score >= 0.4 && r.kind !== 'meta' && r.kind !== 'main').sort((a, b) => Boolean(a.vague) - Boolean(b.vague)), bad = s.reasons.filter(r => r.score <= (r.kind === 'open' ? -0.4 : -1.5));
-  if (!good.length) good.push({score: 0, text: `${data.champions[s.name].role}.`, kind: 'role'});
+  if (!good.length) good.push({score: 0, text: strongAt(data, s.name, s.lane), kind: 'role'});
   const fresh = good.findIndex(r => !seen.has(r.text));
   if (fresh > 0) good.unshift(...good.splice(fresh, 1));
   seen.add(good[0].text);

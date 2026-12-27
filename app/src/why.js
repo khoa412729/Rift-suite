@@ -72,5 +72,5 @@ const WITH = {
   ferry: ({by}, a, b) => `${a} dùng ${by} đưa ${b} vào giữa đội hình địch.`, fetch: ({by}, a, b) => `${a} dùng ${by} đưa ${b} về vị trí an toàn.`,
   peel: ({by, how}, a, b) => how === 'wall' ? `${a} dùng ${by} chắn đạn cho ${b}.` : how ? `${a} bảo vệ ${b} bằng ${by}.` : `${a} ngăn địch áp sát ${b}.`, hold: ({by, how}, a, b) => `${a} giữ chân địch bằng ${by} để ${b} ${how === 'reach' ? 'áp sát' : 'dồn sát thương'}.`,
 };
-/** Những cách phối hợp của hai tướng, tốt nhất đứng trước. */
-export const combos = (data, a, b) => data.core ? pair(coreOf(data), a, b).map(x => ({id: x.id, w: x.w, who: x.who, text: WITH[x.id](x, ...x.who)})) : [];
+/** Những cách phối hợp của hai tướng, tốt nhất đứng trước. `you`: tướng của người chơi, được gọi là "bạn". */
+export const combos = (data, a, b, you = null) => data.core ? pair(coreOf(data), a, b).map(x => ({id: x.id, w: x.w, who: x.who, text: upper(WITH[x.id](x, ...x.who.map(n => n === you ? 'bạn' : n)))})) : [];

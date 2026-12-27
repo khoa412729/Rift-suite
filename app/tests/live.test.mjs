@@ -119,6 +119,16 @@ test('không có hai dòng trái nhau về việc nên kéo dài hay kết thúc
   assert.ok(seen > 200, `${seen}`);
 });
 
+test('nhịp trận ở tab "Trong trận" không trái với kế hoạch của đội ở bước sẵn sàng', () => {
+  const quick = /kết thúc sớm|Tránh kéo dài trận đấu/, slow = /^Đội ta mạnh hơn khi trận đấu kéo dài|cuối trận: đổi mục tiêu|^Giữ trụ, trao đổi mục tiêu/;
+  let seen = 0;
+  for (let i = 0; i < 400; i++) {
+    const m = runMatch(data, randomMatch(i + 5000)), t = [m.plan.win, m.plan.dont, ...m.phases.flatMap(p => p.lines.map(l => l.text)).filter(x => slow.test(x)), now(m, {}).advice[0]?.text ?? ''], a = t.find(x => quick.test(x)), b = t.find(x => slow.test(x));
+    if (a || b) seen++; assert.ok(!(a && b), `#${i} ${m.me}: "${a}" và "${b}"`);
+  }
+  assert.ok(seen > 60, `${seen}`);
+});
+
 test('mua tiếp: giữ mọi món đã mua, còn lại theo tình hình, luôn là một bộ hợp lệ', () => {
   const g = n => data.items[n].group, all = Object.keys(data.items).filter(n => !data.items[n].start && !data.items[n].boots && !g(n));
   for (let i = 0; i < 150; i++) {

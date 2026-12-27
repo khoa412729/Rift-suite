@@ -1,5 +1,5 @@
 // Đọc cả một đội: lối đánh, chỗ thiếu, ai làm việc gì, mạnh lúc nào.
-import {has, damageOf, isSquishyCarry, join} from './base.js';
+import {has, damageOf, isSquishyCarry, join, namesFor} from './base.js';
 import {coreOf} from './tell.js';
 import {leadOf} from '../../lab/clash.js';
 
@@ -107,6 +107,11 @@ const TRUE = {
   poke: t => t.ranged.length > 1 ? {} : null,
   protect: t => t.carry.length && t.peel.length ? {win: `Cả đội bảo vệ ${t.carry[0]} để gây sát thương liên tục.`, avoid: `Tránh truy đuổi và để ${t.carry[0]} lại một mình.`} : null,
   front: t => t.front.length && t.deals.some(n => !t.front.includes(n)) ? {} : null,
+  // Nói rõ ai mạnh sớm và phải kết thúc trước ai. Người đang thua ở đường của mình thì không tính là mạnh sớm trong trận này.
+  tempo: (t, u, {me, losing}) => {
+    const able = t.early.filter(n => !losing.includes(n)), early = [...able.filter(n => n === me), ...able.filter(n => n !== me)], who = early.length ? namesFor(me)(early) : null;
+    return !who ? null : {win: `${who} mạnh ở đầu trận: giành mục tiêu đầu tiên, ép trụ rồi kết thúc sớm.`, goal: `Tận dụng lúc ${early[0] === me ? who[0].toLowerCase() + who.slice(1) : who} đang mạnh để ép trụ từ sớm, không chờ giao tranh tổng.`, avoid: `Tránh kéo dài trận đấu: ${u.late.length ? `${join(u.late.slice(0, 2))} mạnh dần về cuối trận` : `lợi thế đầu trận của ${early[0] === me ? who[0].toLowerCase() + who.slice(1) : who} giảm dần`}.`};
+  },
 };
 /** Lối đánh thông thường thì đối phó thế nào khi câu chung không hợp với trận này: thứ nó nhắc tới không có, hoặc đội mình cũng đánh lối đó. */
 const FACE = {
@@ -130,18 +135,18 @@ export function peakOf(data, us, them) {
 }
 
 /** Lối đánh đội này dùng được trong trận: thứ câu đó nhắc tới phải có thật và không bị đội kia hóa giải sẵn. */
-function wayOf(data, names, others, lead = null) {
+function wayOf(data, names, others, lead = null, {me = null, losing = []} = {}) {
   const t = tally(data, names); if (t.deals.includes(lead)) t.carry = [lead, ...t.carry.filter(n => n !== lead)];
   const u = tally(data, others), shape = SHAPES.find(s => s.is(t)), foe = others.length > 2 ? SHAPES.find(s => s.is(u)) : null, order = lean(data, names);
-  const fits = order.map(({id}) => ({id, more: TRUE[id] ? TRUE[id](t, u) : {}})).filter(x => x.more), found = fits.find(x => !UNFIT[foe?.id]?.includes(x.id)) ?? fits[0];
+  const fits = order.map(({id}) => ({id, more: TRUE[id] ? TRUE[id](t, u, {me, losing}) : {}})).filter(x => x.more), slow = peakOf(data, names, others) === 'late', found = fits.find(x => !UNFIT[foe?.id]?.includes(x.id) && !(slow && x.id === 'tempo')) ?? fits[0];
   return {t, shape, top: order[0], style: {...STYLES[found.id], ...found.more}, plan: shape?.name ?? STYLES[found.id].name, way: shape?.like ?? found.id};
 }
 
-/** Đọc đội `names` khi gặp đội `others`: nghiêng về đâu (`name`), nên đánh lối nào trong trận này (`plan`), thắng bằng cách nào, đội kia nên đối phó ra sao và cần lưu ý gì. `lead`: người cả đội dồn sự bảo vệ vào, khi đã biết. */
-export function readTeam(data, names, others = [], lead = null) {
+/** Đọc đội `names` khi gặp đội `others`: nghiêng về đâu (`name`), nên đánh lối nào trong trận này (`plan`), thắng bằng cách nào, đội kia nên đối phó ra sao và cần lưu ý gì. `lead`: người cả đội dồn sự bảo vệ vào, khi đã biết; `seat.me`: người đang chơi, được gọi là "bạn"; `seat.losing`: những người yếu hơn ở đường của mình; `seat.facing`: lối đánh đội kia đã chọn, để hai phía không nói trái nhau. */
+export function readTeam(data, names, others = [], lead = null, seat = {}) {
   if (names.length < 3) return null;
-  const {t, shape, top, style, plan} = wayOf(data, names, others, lead), u = tally(data, others), peak = peakOf(data, others, names);
-  const we = {way: others.length > 2 ? wayOf(data, others, names).way : null, early: peak === 'early', late: peak === 'late'};
+  const {t, shape, top, style, plan, way} = wayOf(data, names, others, lead, seat), u = tally(data, others), peak = peakOf(data, others, names);
+  const we = {way: seat.facing ?? (others.length > 2 ? wayOf(data, others, names).way : null), early: peak === 'early', late: peak === 'late'};
   if (we.way === 'late') we.late = true;
   const type = oneType(t), hidden = t.stealth;
   const note = hidden.length > 2 ? `Địch có ${join(hidden.slice(0, 3))} tàng hình: giữ chiêu diện rộng cho lúc địch lộ diện.`
@@ -149,7 +154,7 @@ export function readTeam(data, names, others = [], lead = null) {
     : type ? `Địch gần như chỉ có sát thương ${type === 'ad' ? 'vật lý: cả đội ưu tiên giáp' : 'phép: cả đội ưu tiên kháng phép'}.`
     : t.n > 4 && t.cc.length < 2 && u.reach.length ? `Địch gần như không có khống chế: ${u.reach[0]} có thể áp sát trước.` : null;
   return {
-    shape: shape?.id ?? null, id: top.id, by: top.by, name: shape?.name ?? STYLES[top.id].name, plan, goal: shape ? STYLES[shape.like]?.goal ?? shape.goal : style.goal, note,
+    way, shape: shape?.id ?? null, id: top.id, by: top.by, name: shape?.name ?? STYLES[top.id].name, plan, goal: shape ? STYLES[shape.like]?.goal ?? shape.goal : style.goal, note,
     win: shape?.win ?? style.win, avoid: shape?.avoid ?? style.avoid, beat: shape?.beat(u, t, we) ?? FACE[top.id]?.(t, u, we) ?? STYLES[top.id].beat,
   };
 }

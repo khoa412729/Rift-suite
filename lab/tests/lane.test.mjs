@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadData} from '../../app/build.mjs';
+import {gankPlan, lanePlan, mainOf, slipOf} from '../lane.js';
+
+const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
+
+test('chiêu chính là chiêu thường gây nhiều sát thương nhất, kèm khống chế của nó', () => {
+  assert.deepEqual(mainOf(core, 'Aatrox', 'baron'), {key: 'Q', loose: true, lock: 'knockup'});
+  assert.equal(mainOf(core, 'Garen', 'baron').key, 'E');
+});
+
+test('chiêu thoát thân: phải trúng ai mới lướt được thì không tính', () => {
+  assert.equal(slipOf(core, 'Fiora').key, 'Q');
+  for (const n of ['Garen', 'Malphite', 'Jayce']) assert.equal(slipOf(core, n), null, n);
+});
+
+test('đối thủ làm chiêu chính trượt hay mất tác dụng bằng chiêu nào', () => {
+  assert.equal(vs('Aatrox', 'Fiora').block, 'W');
+  assert.equal(vs('Aatrox', 'Jax').hop, 'Q');
+  assert.equal(vs('Aatrox', 'Poppy').net, 'W');
+  assert.equal(vs('Aatrox', 'Malphite').plate, 'W');
+  assert.equal(vs('Aatrox', 'Dr. Mundo').first, 'knockup');
+  assert.ok(vs('Aatrox', 'Garen').still && !vs('Aatrox', 'Fiora').still);
+  assert.ok(!vs('Aatrox', "Kai'Sa").still, "Kai'Sa tàng hình được bằng E");
+  assert.ok(vs('Aatrox', 'Teemo').far && !vs('Aatrox', 'Garen').far);
+});
+
+test('chiêu kéo đáng né hơn chiêu làm chậm hay đòn đánh nối tiếp sau khi kéo', () => {
+  for (const [foe, key] of [['Darius', 'E'], ['Blitzcrank', 'Q'], ['Thresh', 'Q'], ['Garen', 'Q'], ["Cho'Gath", 'W']]) assert.equal(vs('Aatrox', foe).sharp[0].key, key, foe);
+});
+
+test('làm chậm không né được nhưng chỉ trong một giây thì không đáng phải chờ', () => {
+  assert.ok(!vs('Aatrox', 'Kindred').sharp.some(x => x.key === 'E'));
+  assert.ok(vs('Aatrox', 'Nasus').sharp.some(x => x.key === 'W'));
+});
+
+test('tự câm lặng mình thì không phải điều đối thủ cần né', () => {
+  assert.ok(vs('Aatrox', 'Garen').sharp.some(x => x.kind === 'silence'));
+  assert.ok(!vs('Aatrox', 'Rumble').sharp.some(x => x.kind === 'silence'));
+});
+
+test('gank: người có khống chế chắc hơn vào trước, và biết đối thủ còn chiêu thoát nào', () => {
+  const p = gankPlan(core, 'Aatrox', 'Vi', 'Fiora');
+  assert.equal(p.lead, 'mate'); assert.equal(p.slip, 'Q'); assert.equal(p.mine.key, 'W');
+  assert.ok(gankPlan(core, 'Aatrox', 'Vi', 'Garen').still);
+});
+
+test('tướng không có trong Core thì không kết luận gì', () => { assert.equal(vs('Aatrox', 'Không có'), null); assert.equal(gankPlan(core, 'Aatrox', 'Không có', 'Garen'), null); });
