@@ -32,7 +32,7 @@ test('hiệu ứng: trị số, phần trăm, thời gian kéo dài, phỏng đo
 test('hồi chiêu, số lần tích, tầm, thời gian gây sát thương', () => {
   const f = read('m24~36+25bad*18 over4.5 noaa r325 ch2 cd14~8');
   assert.deepEqual([f.cd, f.charges, f.range, f.over], [[14, 8], 2, 325, 4.5]);
-  assert.deepEqual([read('m1 @3 cd?').range, read('m1 @3 cd?').guessRange, read('m1 @3 cd?').cd], [900, true, null]);
+  assert.deepEqual([read('m1 @3 nocd').range, read('m1 @3 nocd').guessRange, read('m1 @3 nocd').cd], [900, true, null]);
 });
 
 test('từ sai chính tả bị báo ra, không lặng lẽ bỏ qua', () => {

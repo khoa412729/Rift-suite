@@ -80,7 +80,10 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = []}, base)
     const whole = part(now), rows = Object.entries(seen).filter(deals).map(([lane, who]) => ({who, lost: whole - part(teams({...seen, [lane]: null}, 3))})).sort((a, b) => b.lost - a.lost);
     // Vắng người đó mà cả món lại đáng giá hơn thì nhóm hiệu ứng này không phải lý do mua.
     const bare = beside(have, name), sum = list => mean(over(list, parts, null)) - mean(over(list, bare, null)), full = sum(now), blamed = rows.filter((x, i) => !i || x.lost > rows[0].lost * 0.4).slice(0, 3).map(x => x.who);
-    const who = blamed.filter(n => { const [lane] = Object.entries(seen).find(([, x]) => x === n); return sum(teams({...seen, [lane]: null}, 3)) < full + NOISE; });
+    const real = n => { const [lane] = Object.entries(seen).find(([, x]) => x === n); return sum(teams({...seen, [lane]: null}, 3)) < full + NOISE; };
+    let who = blamed.filter(real);
+    // Người góp nhiều nhất bị loại vì lẽ đó thì nêu những người còn lại cũng góp vào.
+    if (!who.length) who = rows.filter(x => x.lost > 0 && !blamed.includes(x.who)).map(x => x.who).filter(real).slice(0, 2);
     // Xuyên giáp hay sát thương theo máu: trong những người làm món này đáng giá, nêu người dày nhất trước.
     if (found.kind === 'tough') {
       const f = read(core.items[name] ?? ''), foes = now[0].team.foes, thick = n => { const u = foes.find(x => x.name === n)?.u; return !u ? 0 : ['pen', 'shred'].some(w => f.effects[w]) ? u.armor : ['mpen', 'mshred'].some(w => f.effects[w]) ? u.mr : u.hp; };
@@ -165,10 +168,16 @@ function choose(core, draft, base, clash, keep, limit, sure) {
   // Chênh nhau dưới nửa bậc là sai số của phép tính: coi như ngang nhau, món trị đúng điều địch có được mua trước.
   const place = i => {
     const at = slot.get(i.name), part = why(have, i.name, 0.007, twin(i.name)), x = weigh(have, i.name), up = part ? Math.max(part.by / SLOT, x.shift > 0 ? Math.min(MOVE, x.shift / spreadOf(x.runs)) : 0) : 0, late = hits && ['magic', 'physical', 'lock', 'burst'].includes(part?.kind);
-    return {...i, key: Math.round(Math.max(Math.min(at, late ? 2 : 1), at - up) * 2) / 2, rank: up ? late ? 1 : 0 : 2, late: late && up ? part.kind : null, got: x.got};
+    return {...i, key: Math.round(Math.max(Math.min(at, late ? 2 : 1), at - up) * 2) / 2, rank: up ? late ? 1 : 0 : 2, late: late && up ? part.kind : null, kind: up ? part.kind : null, got: x.got, shift: x.shift};
   };
-  // Hai món cùng trị một điều: món vẫn có trong bộ thường dùng mà lợi hơn trong trận này thì mua trước món vừa đổi vào.
-  const first = (a, b) => a.late && a.late === b.late && !a.cause !== !b.cause ? b.got - a.got : 0;
+  // Hai món cùng trị một điều, một món quen dùng và một món vừa đổi vào. Món phòng thủ: món nào lợi hơn trong trận này thì mua trước. Món tấn công: món quen dùng mua trước, trừ khi món mới hơn hẳn.
+  const first = (a, b) => {
+    if (!a.kind || a.kind !== b.kind || a.late !== b.late || !a.cause === !b.cause) return 0;
+    if (a.late) return b.got - a.got;
+    if (!hits) return 0;
+    const [old, fresh] = a.cause ? [b, a] : [a, b];
+    return fresh.shift > old.shift * sure ? 0 : old === a ? -1 : 1;
+  };
   // Món tăng giá trị thì mua sớm hơn, nhưng không dồn hai món tình huống lên trước món lõi thứ hai.
   const placed = out.items.slice(1).map(place), left = placed.map(i => ({...i, key: Math.min(i.key, ...placed.filter(x => first(i, x) < 0 && !i.cause).map(x => x.key))})).sort((a, b) => a.key - b.key || a.rank - b.rank || first(a, b) || a.at - b.at), order = [out.items[0]];
   while (left.length) { const k = order.length === 2 && order[1].at >= keep ? left.findIndex(i => i.at < keep) : 0; order.push(...left.splice(k, 1)); }

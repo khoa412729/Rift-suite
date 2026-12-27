@@ -43,7 +43,7 @@ export const isThin = (core, name, lane) => rankOf(core, name, lane) < 0.55;
 export const isFrontline = (core, name, lane) => known(core, name) && rankOf(core, name, lane) > 0.65;
 
 /** Khả năng trúng mình khi mình lao vào: nhắm thẳng thì chắc, phải bắn trúng hay đủ điều kiện thì bớt đi. */
-export const lands = f => (f.has.has('aimed') ? 1 : f.has.has('shot') ? 0.7 : f.has.has('trap') ? 0.6 : 0.85) * (f.has.has('cond') || f.has.has('proc') || f.has.has('needsAir') ? 0.4 : 1);
+export const lands = f => (f.has.has('aimed') ? 1 : f.has.has('shot') ? f.has.has('first') ? 0.7 : 0.8 : f.has.has('trap') ? 0.6 : 0.85) * (f.has.has('cond') || f.has.has('proc') || f.has.has('needsAir') ? 0.4 : 1);
 export const lasts = (f, kind) => Math.max(0, ...(f.effects[kind] ?? []).map(e => e.terms.length ? mid(e.terms[0].v) : 0)) || (kind === 'push' || kind === 'pull' ? 0.8 : 1);
 
 /** Chiêu của `foe` cản trở `me`, nặng nhất đứng trước. `group`: lock là khống chế, deny là làm đòn đánh mất tác dụng, last là không thể hạ gục. */
@@ -87,7 +87,7 @@ export function offers(core, me) {
 const reachOf = (core, me) => kitOf(core, me).find(({key, f}) => key !== 'P' && key !== 'R' && f.has.has('aimed') && ['dash', 'blink', 'untouchable'].some(w => f.has.has(w)))?.key ?? null;
 
 const mobile = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)));
-const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)) && !f.has.has('aimed') && !f.has.has('needshit'));
+const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)) && !f.has.has('aimed') && !f.has.has('needshit') && !f.has.has('back'));
 /** Đáng đánh trước hay không: gây nhiều sát thương, nhanh hạ, khó thoát, và không có chiêu làm mình phí sát thương. `skew` là phần cân thêm của từng lối đánh, như tường chặn đạn với người bắn từ xa. Kèm những lý do nổi bật so với cả đội địch; `thin` cho biết đội địch có ai mỏng không. */
 /** Tướng đang mạnh hơn hẳn phần còn lại, tức hơn khoảng hai món trang bị: đáng hạ hơn, đáng đề phòng hơn và đáng bảo vệ hơn chừng này. */
 export const swell = strong => n => strong.includes(n) ? 1.6 : 1;

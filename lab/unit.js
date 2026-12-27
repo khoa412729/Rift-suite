@@ -46,12 +46,18 @@ export function unit(core, name, parts, drop = null) {
   // Jhin: tốc độ đánh không làm đòn đánh nhanh hơn.
   const slow = kitOf(core, name)[0].f.has.has('slowatk'), u = {name, parts, fx, drop, near, range: b.range[1], ratio: slow ? 0 : b.ratio, base, mana: 900 + sum('mana'), sum, kept, num};
   for (const k of ['hp', 'armor', 'mr']) u[k] = (own[k] + sum(k)) * up(k);
-  Object.assign(u, {bhp: u.hp - own.hp, bar: u.armor - own.armor, bmr: u.mr - own.mr, bad: sum('ad'), ap: sum('ap') * up('ap'), as: grown(b.as) + (slow ? 0 : b.ratio * sum('as') / 100)});
+  Object.assign(u, {bhp: u.hp - own.hp, bar: u.armor - own.armor, bmr: u.mr - own.mr, bad: sum('ad'), ap: sum('ap'), as: grown(b.as) + (slow ? 0 : b.ratio * sum('as') / 100)});
   // Trang bị đổi chỉ số này thành chỉ số khác, và ngọc cộng chỉ số thích ứng.
   const from = {mana: u.mana, bhp: u.bhp, base};
   for (const f of fx) for (const k of ['ad', 'ap']) for (const t of (f.effects[k] ?? []).filter(e => !e.when.length).flatMap(e => e.terms)) if (from[t.unit]) u[k === 'ad' ? 'bad' : 'ap'] += mid(t.v) / 100 * from[t.unit];
+  // Phần cộng theo phần trăm nhân mọi nguồn sức mạnh phép thuật, kể cả phần đổi từ chỉ số khác và chỉ số thích ứng.
+  const rich = up('ap');
+  u.ap *= rich;
+  // Nội tại đổi máu thành sức mạnh phép thuật và ngược lại: tính cùng lúc nên hai chiều không cộng dồn lẫn nhau.
+  const passive = kitOf(core, name)[0].f, share = w => (passive.effects[w] ?? []).reduce((s, e) => s + mid(e.terms[0].v) / 100, 0), more = share('hpfromap') * u.ap, power = share('apfromhp') * u.bhp * rich;
+  u.hp += more; u.bhp += more; u.ap += power;
   u.phys = u.bad >= u.ap * 0.6;
-  for (const f of fx) for (const d of f.damage) if (d.type === 'x') { const v = d.terms.reduce((s, t) => s + num(t), 0) * 0.8 * (d.when[0] === 'k' ? KILLED : 1); if (u.phys) u.bad += v; else u.ap += v * 1.67; }
+  for (const f of fx) for (const d of f.damage) if (d.type === 'x') { const v = d.terms.reduce((s, t) => s + num(t), 0) * 0.8 * (d.when[0] === 'k' ? KILLED : 1); if (u.phys) u.bad += v; else u.ap += v * 1.67 * rich; }
   u.bad += (base + u.bad) * sum('adp') / 100;
   u.ad = base + u.bad;
   return u;

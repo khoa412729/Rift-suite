@@ -42,8 +42,8 @@ test('nâng bậc chiêu thì sát thương, lá chắn và hồi máu không gi
   }
 });
 
-test('mọi chiêu Q, W, E, R đều có hồi chiêu hoặc ghi rõ là chưa biết', () => {
-  for (const [n, r] of Object.entries(champions)) for (const s of 'QWER') assert.match(r[s], /(^| )cd[\d?]/, `${n} ${s}`);
+test('mọi chiêu Q, W, E, R đều có hồi chiêu, trừ chiêu ghi rõ là không hồi theo thời gian', () => {
+  for (const [n, r] of Object.entries(champions)) for (const s of 'QWER') assert.match(r[s], /(^| )(cd\d|nocd( |$))/, `${n} ${s}`);
 });
 
 test('khống chế ghi trong bảng chiêu của Strat đều có trong Core', () => {
@@ -147,9 +147,9 @@ test('chiêu lao tới, chặn lướt và phải đứng vận: ghi đủ theo 
 // Bảng đặc điểm chiêu của app (abilities.json) kể những gì đáng nói thành lời; Core kể đủ sự thật. Hai bên không được nói ngược nhau.
 // Chỗ nào cố ý khác thì ghi ở đây kèm lý do; thêm một tướng mà quên một bên thì bài này báo.
 const APART = {
-  'cùng một việc, hai cách gọi': {trap: 'Caitlyn W, Jhin E, Jinx E, Nidalee W, Teemo R, Thresh R, Veigar E, Camille R, Mordekaiser R', guard: 'Dr. Mundo P', immune: 'Dr. Mundo P', wall: 'Mel W', weaken: 'Tryndamere W', knockup: 'Lee Sin R, Yasuo R', push: "Karma R, Poppy E, Taliyah W, Vel'Koz E", pull: 'Swain E', root: 'Singed E', invis: "Pyke W, Vayne Q, Vayne R, Kai'Sa E", dash: 'Yunara E, Yunara R, Zed W, Kalista R', blink: 'Yasuo R', cleanse: 'Yone E, Garen Q', steal: 'Mordekaiser R, Viego P', undying: 'Kayle R, Kindred R, Zilean R'},
+  'cùng một việc, hai cách gọi': {trap: 'Caitlyn W, Jhin E, Jinx E, Nidalee W, Teemo R, Thresh R, Veigar E, Camille R, Mordekaiser R', guard: 'Dr. Mundo P', immune: 'Dr. Mundo P', wall: 'Mel W', weaken: 'Tryndamere W', knockup: 'Lee Sin R, Yasuo R', push: "Karma R, Poppy E, Taliyah W, Vel'Koz E", pull: 'Swain E', root: 'Singed E', invis: "Pyke W, Vayne Q, Vayne R, Kai'Sa E", dash: 'Yunara E, Yunara R, Kalista R', blink: 'Yasuo R', cleanse: 'Yone E, Garen Q', steal: 'Mordekaiser R, Viego P', undying: 'Kayle R, Kindred R, Zilean R'},
   'có thật nhưng không phải điều cần dặn đối thủ': {stun: 'Fiora W', weaken: 'Fiora W', fear: 'Fiddlesticks P, Urgot R', silence: 'Rumble P', guard: 'Pantheon E', push: 'Taliyah R', knockup: "Rek'Sai W", ground: 'Jinx E', untouchable: 'Camille R, Yuumi W', save: 'Kalista R', dash: 'Kayn R, Pantheon R'},
-  'vận chiêu từ ngoài tầm hoặc không chắc bị ngắt, nên không khuyên giữ chiêu để ngắt': {channel: 'Akshan R, Caitlyn R, Fiddlesticks R, Jhin R, Master Yi W, Twisted Fate R, Wukong R, Yuumi R'},
+  'vận chiêu từ ngoài tầm hoặc không chắc bị ngắt, nên không khuyên giữ chiêu để ngắt': {channel: 'Akshan R, Caitlyn R, Fiddlesticks R, Jhin R, Master Yi W, Ryze R, Twisted Fate R, Wukong R, Yuumi R'},
 };
 test('làm chậm kèm theo chiêu khống chế cũng được ghi, không chỉ phần khống chế', () => {
   for (const [n, k] of [['Braum', 'R'], ['Ekko', 'W'], ['Gnar', 'R'], ['Hwei', 'E'], ['Lissandra', 'R'], ['Lulu', 'R'], ['Brand', 'R'], ['Mel', 'E'], ['Nocturne', 'W'], ['Aurelion Sol', 'R']]) assert.ok(read(champions[n][k]).has.has('slow'), `${n} ${k}`);

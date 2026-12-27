@@ -20,7 +20,7 @@
  },
  "gains": {
   "Blue Buff": {"for": 90, "shared": [360, 660], "facts": "haste15"},
-  "Red Buff": {"for": 90, "shared": [360, 660], "facts": "a:slow20/6x3"},
+  "Red Buff": {"for": 90, "shared": [360, 660], "facts": "a:slow20/6x3 a:t11~25"},
   "Speed Shrine": {"facts": "ms40x2 sight"},
   "Hand of Baron": {"for": 120, "recall": 3, "minions": {"from": 660, "until": 1500, "less": [55, 75], "siege": 35}, "facts": "ad ap armor mr"},
   "Aspect of the Dragon": {"for": 120, "facts": "o:t450 over3 finish15 cd3"},
@@ -68,14 +68,12 @@
   "bounty": {"farm": 30, "takedown": 4},
   "recall": {"ms": [40, 80]},
   "fight": {"as": 3, "crit": 2},
-  "soul": {"dragons": 3}
+  "soul": {"dragons": 3, "of": "terrain"}
  },
  "unsure": [
-  "Linh hồn cùng nguyên tố với con Rồng nào: bản 4.4 ghi theo địa hình, từ đó chưa có nguồn nào nhắc lại",
-  "Bùa Đỏ: lượng sát thương chuẩn mỗi giây",
   "Giáp của lớp giáp trụ: bản 7.3a ghi 20 trong 10 giây, ảnh chụp ghi 30 trong 20 giây ở trụ ngoài và 20 trong 30 giây ở trụ trong",
-  "Rồng Đại Dương: phần giới thiệu trong game ghi hồi 2,8%, phần chi tiết ghi 2%; bản 7.2c ghi 2,8%",
-  "Baron Nashor: thời gian hồi lại",
-  "Thời gian đếm khi biến về"
+  "Rồng Đại Dương: phần giới thiệu trong game ghi hồi 2,8%, phần chi tiết và wiki ghi 2%; bản 7.2c ghi 2,8%",
+  "Baron Nashor: thời gian hồi lại. Wiki ghi 3 phút 30 giây, nhưng trang đó ghi xuất hiện lần đầu lúc 13:00, khác mốc 11:00 Riot công bố",
+  "Thời gian đếm khi biến về: wiki có trang ghi 6 giây, có trang ghi 5 giây"
  ]
 }

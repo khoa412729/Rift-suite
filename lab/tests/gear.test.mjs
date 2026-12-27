@@ -55,7 +55,9 @@ test('năm đội khác nhau ra năm bộ khác nhau, mỗi thay đổi đúng l
   const kinds = {control: 'lock', tanks: 'tough', magic: 'magic', physical: 'physical', healing: 'heal'};
   for (const [team, kind] of Object.entries(kinds)) {
     const p = plan(TEAMS[team]);
-    assert.ok(parts(p).length > 0 && parts(p).every(x => x.cause.kind === kind), `${team}: ${JSON.stringify(parts(p))}`);
+    // Đội hồi máu có Aatrox và Warwick nhiều máu, nên món đánh theo máu cũng được đưa lên sớm; nguyên nhân lớn nhất vẫn phải là hồi máu.
+    const [top] = parts(p).map(x => x.cause).sort((a, b) => b.by - a.by), kinds = [kind, ...team === 'healing' ? ['tough'] : []];
+    assert.ok(top?.kind === kind && parts(p).every(x => kinds.includes(x.cause.kind)), `${team}: ${JSON.stringify(parts(p))}`);
   }
   assert.equal(new Set(Object.keys(kinds).map(t => plan(TEAMS[t]).items.map(i => i.name).join())).size, 5);
 });
@@ -64,6 +66,20 @@ test('Thiêu Đốt chỉ giảm hồi máu của một người trong vài giâ
   const healers = five('Dr. Mundo', 'Warwick', 'Swain', 'Xayah', 'Soraka'), p = plan(healers, 'baron', ['Flash', 'Ignite']);
   assert.ok(p.items.some(i => i.name === 'Mortal Reminder' && i.cause.kind === 'heal'), p.items.map(i => i.name).join());
   assert.equal(p.spells[1], 'Ignite');
+});
+
+test('món đổi vào luôn nêu được vì tướng địch nào', () => {
+  const pools = json('app/data/pools.json'), tanks = five('Ornn', 'Sion', 'Galio', "Cho'Gath", 'Braum'), healers = five('Aatrox', 'Warwick', 'Vladimir', 'Samira', 'Soraka');
+  for (const [me, lane, enemies] of [['Nidalee', 'jungle', tanks], ['Vex', 'mid', tanks], ['Zed', 'mid', healers], ['Irelia', 'baron', healers]]) {
+    const base = {...core.builds[me][lane], pool: pools[core.builds[me][lane].type]}, swapped = gearPlan(core, {me, lane, enemies}, base, {clash}).items.filter(i => !base.items.includes(i.name));
+    assert.ok(swapped.length, me);
+    for (const i of swapped) assert.ok(i.cause?.who.length && i.cause.who.every(n => Object.values(enemies).includes(n)), `${me}: ${i.name} không có lý do`);
+  }
+});
+
+test('hai món cùng trị một điều: món vừa đổi vào phải hơn hẳn mới được mua trước món quen dùng', () => {
+  const base = {...core.builds.Nidalee.jungle, pool: json('app/data/pools.json').apa}, names = gearPlan(core, {me: 'Nidalee', lane: 'jungle', enemies: five('Ornn', 'Sion', 'Galio', "Cho'Gath", 'Braum')}, base, {clash}).items.map(i => i.name);
+  assert.ok(names.includes("Liandry's Torment") && names.indexOf('Void Staff') < names.indexOf("Liandry's Torment"), names.join());
 });
 
 test('không có tên trong Core, chưa biết địch: không kết luận', () => {
