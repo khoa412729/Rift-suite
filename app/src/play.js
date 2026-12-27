@@ -265,14 +265,15 @@ export function makePlan(data, draft, {red = null} = {}) {
   const power = powerOf(data, team), foe = powerOf(data, enemies);
 
   const mid = [style ? flank(style.goal) : 'Có mặt trước khi Rồng xuất hiện, không tới sau địch.'];
-  // Mình không có khống chế thì việc đó là của đồng đội.
-  if (theirs) mid.push(locks ? theirs.beat : theirs.beat.replace(/(giữ|dành) khống chế cho kẻ/, 'để đồng đội khống chế kẻ'));
+  // Mình không có khống chế, hoặc khống chế đã dành cho mục tiêu của mình, thì việc đó là của đồng đội.
+  const busy = /(?<!\p{L})giữ [QWER] tới khi/iu.test(`${base.fight} ${lab?.lines[0] ?? ''}`);
+  if (theirs) mid.push(locks && !busy ? theirs.beat : theirs.beat.replace(/(giữ|dành) khống chế cho kẻ/, 'để đồng đội khống chế kẻ'));
   const late = [ride ? RIDE.late(ride.host, draft.allies.dragon) : lab?.lasts ? lab.lasts : kind === 'burst' && !thin ? `${lab?.soft ? '' : 'Địch không có mục tiêu mỏng: '}${lab?.soft ? 'Đi' : 'đi'} cùng đội, dồn sát thương vào tướng gần nhất, giữ một chiêu để tự vệ.` : kind === 'carry' && !team.some(n => has(n, 'front')) ? LATE.carry.replace('đi sau tướng đỡ đòn', 'giữ khoảng cách xa hơn') : LATE[kind]];
   // Cách đối phó đội dị đã nói rõ nên đánh sớm hay muộn thì không thêm một câu khác về cùng việc đó.
   const peak = theirs?.shape === 'late' || theirs?.shape === 'guard' ? null : peakOf(data, team, enemies);
   const word = {early: 'Đội ta mạnh hơn ở đầu trận: chủ động giao tranh, tránh kéo dài trận đấu.', late: 'Đội ta mạnh về cuối trận: giữ trụ, trao đổi mục tiêu, chờ đủ trang bị.'}[peak] ?? null;
   const phases = [
-    {id: 'early', title: 'Đầu trận', lines: path && start[0].startsWith('Ưu tiên gank') ? [ownLine(data, draft, r.self), ...start.slice(1)] : start}, {id: 'gank', title: path ? 'Đi rừng' : 'Phối hợp với rừng', lines: jungleTalk(data, draft, path, edges, red)},
+    {id: 'early', title: 'Đầu trận', lines: path && start[0].startsWith('Ưu tiên gank') ? [ownLine(data, draft, r.self), ...start.slice(1)] : start}, {id: 'gank', title: path ? 'Đi rừng' : 'Phối hợp với rừng', lines: jungleTalk(data, draft, path, edges, red, start.join(' '))},
     {id: 'mid', title: 'Giữa trận', lines: mid}, {id: 'fight', title: 'Giao tranh', lines: [base.fight, ...(lab ?? ride)?.lines.slice(1) ?? [], ride ? null : pair].filter(Boolean)}, {id: 'late', title: 'Cuối trận', lines: late},
   ];
   const map = mapPlan(data, draft, {red, edges, path, roles, peak: peakOf(data, team, enemies), poking: has(me, 'poke') || theirs?.id === 'dive'});

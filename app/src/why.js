@@ -12,6 +12,8 @@ function exact(foes, general) {
   return s && s.split(' ').length < 9 ? s : `${general} của ${named(foes)}`;
 }
 
+/** Loại sát thương hạ được tướng bền. */
+export const DEEP = {share: 'sát thương theo máu', true: 'sát thương chuẩn'};
 /** Điều tướng này làm được trước địch. */
 const CAN = {
   shrug: (by, l, how) => how === 'guard' ? `${by} chặn được ${exact(l, 'khống chế')}.` : how === 'immune' ? `${by} miễn khống chế của ${named(l)}.` : `${by} giải được khống chế của ${named(l)}.`,
@@ -22,15 +24,15 @@ const CAN = {
 };
 /** Địch thiếu thứ mà tướng này trị được nên chiêu đó kém giá trị. */
 const WASTED = {
-  shrug: by => `Địch ít khống chế, ${by} kém giá trị.`, evade: by => `Địch ít khống chế, ${by} kém giá trị.`, ground: by => `Địch ít chiêu lướt, ${by} kém giá trị.`, deny: by => `Địch ít tướng đánh thường, ${by} kém giá trị.`, stop: by => `Địch ít chiêu cần vận, ${by} kém giá trị.`,
-  wall: by => `Địch ít chiêu tầm xa, ${by} kém giá trị.`, steal: () => 'Địch ít R đáng đánh cắp.', silence: by => `Địch ít dựa vào chiêu, ${by} kém giá trị.`, outrange: (by, none) => `${none ? 'Không' : 'Ít'} có lợi thế về tầm đánh.`, tank: () => 'Địch ít tướng bền, sát thương theo máu kém giá trị.',
+  shrug: by => `Địch ít khống chế, ${by} kém giá trị.`, evade: by => `Địch ít khống chế, ${by} kém giá trị.`, ground: by => `Địch ít chiêu lướt, ${by} kém giá trị.`, deny: by => `Địch ít tướng đánh thường, ${by} kém giá trị.`, stop: by => `Địch ít chiêu cần vận để ${by} ngắt.`,
+  wall: by => `Địch ít chiêu tầm xa, ${by} kém giá trị.`, steal: () => 'Địch ít R đáng đánh cắp.', silence: by => `Địch ít dựa vào chiêu, ${by} kém giá trị.`, outrange: (by, none) => `${none ? 'Không' : 'Ít'} có lợi thế về tầm đánh.`, tank: (by, none, how) => `Địch ít tướng bền, ${DEEP[how]} kém giá trị.`,
   mshield: by => `Địch ít sát thương phép, ${by} kém giá trị.`, repel: by => `Địch ít tướng áp sát, ${by} kém giá trị.`, grab: by => `Khó giữ chân địch bằng ${by}.`, dive: () => 'Khó áp sát tuyến sau của địch.',
 };
 /** Điều địch làm được trước tướng này. `vs` là chiêu của tướng này bị khắc. */
 const SUFFERS = {
   shrug: (mine, who, l, how) => how === 'guard' ? `${mine} bị ${who} chặn.` : how === 'immune' ? `Khống chế kém hiệu quả trước ${named(l)}.` : `Khống chế bị ${who} giải.`, evade: (mine, who) => `${mine} dễ bị ${who} né.`, ground: (mine, who) => `${mine} bị ${who} chặn.`,
   deny: (mine, who, l, how) => `Đòn đánh bị ${who} ${l.length === 1 ? DENIED[how] : 'hạn chế'}.`, stop: (mine, who, l) => `${mine} dễ bị ${named(l)} ngắt.`, wall: (mine, who, l, how) => how === 'far' || !mine ? `Sát thương tầm xa bị ${who} chặn.` : `${mine} bị ${who} chặn.`, steal: (mine, who, l) => `R dễ bị ${named(l)} đánh cắp.`,
-  silence: (mine, who) => `Dễ bị ${who} câm lặng.`, outrange: (mine, who, l) => `Tầm đánh ngắn hơn ${named(l)}.`, tank: (mine, who, l) => `Độ bền kém tác dụng trước sát thương theo máu của ${named(l)}.`, mshield: (mine, who) => `Sát thương phép bị ${who} giảm.`,
+  silence: (mine, who) => `Dễ bị ${who} câm lặng.`, outrange: (mine, who, l) => `Tầm đánh ngắn hơn ${named(l)}.`, tank: (mine, who, l, how) => `Độ bền kém tác dụng trước ${DEEP[how]} của ${named(l)}.`, mshield: (mine, who) => `Sát thương phép bị ${who} giảm.`,
   suits: (mine, who, l, how) => `${how === 'p' ? 'Giáp' : 'Kháng phép'} thấp trước ${named(l)}.`, repel: (mine, who) => `Khó áp sát do ${who}.`, grab: (mine, who) => `Dễ bị ${who} giữ chân.`, dive: (mine, who, l) => `Dễ bị ${named(l)} áp sát.`,
 };
 /** Địch thiếu thứ thường gây khó cho tướng này. */
@@ -43,7 +45,7 @@ export function faceText({id, mine, w, foes, how, by, high, none}) {
   const me = upper(slots(mine && foes[0]?.by.length ? foes[0].by : by));
   // Loại sát thương: bên nào cũng có thể hợp hoặc không hợp.
   if (id === 'suits') return mine ? w > 0 ? CAN.suits(me, foes, how) : `Sát thương ${KIND[how]} kém hiệu quả lên ${named(foes)}.` : w < 0 ? SUFFERS.suits(null, null, foes, how) : high ? `${how === 'p' ? 'Giáp' : 'Kháng phép'} cao, chịu được ${named(foes)}.` : `Ít sợ sát thương ${KIND[how]} của ${named(foes)}.`;
-  if (!foes.length) return (mine ? WASTED : SPARED)[id](slots(by), none);
+  if (!foes.length) return (mine ? WASTED : SPARED)[id](slots(by), none, how);
   if (mine) return CAN[id](me, foes, how);
   const who = foes.length === 1 && foes[0].by.length ? `${slots(foes[0].by)} của ${foes[0].name}` : named(foes);
   return SUFFERS[id](upper(slots([...new Set(foes.flatMap(f => f.vs))].slice(0, 2))), who, foes, how);
@@ -66,7 +68,7 @@ export const joinText = {
 const WITH = {
   air: ({by, how}, a, b) => `${a} ${how === 'knockup' ? 'hất tung' : 'đẩy văng địch'} bằng ${by}, ${b} nối R.`, ball: (x, a, b) => `${b} đặt quả cầu lên ${a}, dùng R khi ${a} áp sát.`,
   follow: ({by, how}, a, b) => how === 'cage' ? `${a} giam địch bằng R, ${b} nối R.` : `${a} khống chế cả nhóm bằng ${by}, ${b} nối R.`, escort: ({how}, a, b) => how === 'save' ? `${b} dùng R bảo vệ ${a} khi áp sát.` : `${a} áp sát trước, ${b} dùng R bay theo.`,
-  chain: ({by, to, how}, a, b) => how === 'trap' ? `${a} giữ chân bằng ${by}, ${b} đặt bẫy ${to} nối tiếp.` : `${a} khống chế bằng ${by}, ${b} dùng ${to} trói nối tiếp.`,
+  chain: ({by, to, how}, a, b) => how === 'trap' ? `${a} khống chế bằng ${by}, ${b} đặt bẫy ${to} nối tiếp.` : `${a} khống chế bằng ${by}, ${b} dùng ${to} trói nối tiếp.`,
   speed: ({by}, a, b) => `${a} dùng ${by} tăng tốc độ đánh cho ${b}.`, reach: ({by}, a, b) => `${a} dùng ${by} tăng tầm bắn cho ${b}.`, proc: (x, a, b) => `${b} đánh nhanh, kích hoạt choáng từ nội tại của ${a}.`,
   cover: ({by, how}, a, b) => how === 'guard' ? `${a} dùng ${by} để ${b} áp sát mà không bị khống chế.` : `${a} dùng ${by} giải khống chế để ${b} áp sát.`, save: ({by}, a, b) => `${a} giữ ${by} để cứu ${b} giữa giao tranh.`,
   ferry: ({by}, a, b) => `${a} dùng ${by} đưa ${b} vào giữa đội hình địch.`, fetch: ({by}, a, b) => `${a} dùng ${by} đưa ${b} về vị trí an toàn.`,

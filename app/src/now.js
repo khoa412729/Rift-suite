@@ -50,14 +50,24 @@ export function faceLines(data, draft, foe, spells = []) {
   return [deny && LANE[deny.kind]?.(deny), last && LANE.undying(last), lock && (evade ? `Giữ ${evade} để né ${lock.key} của ${foe}${draft.leave ? ' trong lúc rút' : ', sau đó phản công'}.` : `Chỉ giao tranh khi ${foe} đã dùng ${lock.key}.`), p.rival && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 2);
 }
 
+/** Mục tiêu cũng đang mạnh thì đi bắt cùng đồng đội. */
+const hunt = (t, fed) => `${fed ? 'Cùng đồng đội bắt' : 'Bắt'} ${t}`;
+/** Đang mạnh với bộ chiêu dồn sát thương từ xa. */
+function castLine({target: t, thin, tool, pin, flee, sturdy, fed}, trail) {
+  const how = pin ? `dùng ${pin.key} ${VERB[pin.kind]} rồi dồn chiêu` : 'dồn chiêu ngay khi vào tầm';
+  if (!thin) return trail ? `Dọn lính dưới trụ bằng ${tool}, dồn chiêu vào ${t} khi ${t} tiến quá sâu.` : `Vây trụ cùng đội, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính${sturdy ? `, không đứng trước ${sturdy}` : ''}.`;
+  return trail ? `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${how}, sau đó lấy trụ hoặc Rồng.` : `${fed ? hunt(t, fed) : `Chủ động bắt ${t}`}${flee ? ` khi ${t} đã dùng ${flee}` : ''}: ${how}, sau đó lấy trụ hoặc Rồng.`;
+}
 /** Đang mạnh: dồn vào ai, bằng chiêu nào, xong thì lấy gì. */
 function pressLine(p, trail) {
   if (!p) return null;
-  const {target: t, wall, behind, tool, go, pin, flee} = p, hold = pin ? ` rồi ${VERB[pin.kind]} bằng ${pin.key}` : '';
+  if (p.cast) return castLine(p, trail);
+  const {target: t, wall, behind, tool, go, pin, flee, fed} = p, hold = pin ? ` rồi ${VERB[pin.kind]} bằng ${pin.key}` : '';
   // Đội đang giữ trụ thì chờ địch tiến tới rồi phản công, không lao ra trước.
-  if (trail) return wall ? `Khi địch tiến tới trụ, dùng ${tool} hạ ${t} trước, sau đó phản công lấy trụ hoặc Rồng.` : brief(`Bắt ${t} khi ${t} đi lẻ hoặc tiến quá sâu: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}, sau đó lấy trụ hoặc Rồng.`, `Bắt ${t} khi ${t} đi lẻ hoặc tiến quá sâu${go ? `: dùng ${go} áp sát` : ''}.`);
+  if (trail) return wall ? `Khi địch tiến tới trụ, dùng ${tool} hạ ${t} trước, sau đó phản công lấy trụ hoặc Rồng.` : brief(`${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}, sau đó lấy trụ hoặc Rồng.`, `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu${go ? `: dùng ${go} áp sát` : ''}.`);
   if (wall) return brief(`Chủ động giao tranh cùng đội: dùng ${tool} hạ ${t}, buộc ${behind ?? 'tuyến sau'} lùi lại, sau đó lấy trụ hoặc Rồng.`, `Dùng ${tool} hạ ${t} trước, sau đó lấy trụ hoặc Rồng.`);
-  return brief(`Chủ động bắt ${t}${flee ? ` khi ${t} đã dùng ${flee}` : ''}: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}, sau đó lấy trụ hoặc Rồng.`, `Chủ động bắt ${t}: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}.`);
+  const lead = fed ? hunt(t, fed) : `Chủ động bắt ${t}`;
+  return brief(`${lead}${flee ? ` khi ${t} đã dùng ${flee}` : ''}: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}, sau đó lấy trụ hoặc Rồng.`, `${lead}: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}.`);
 }
 /** Bạn đang yếu và đang mạnh thì đổi cách chơi ra sao: [yếu, mạnh]. Vế nào Lab chưa có kết luận riêng thì là null. */
 export function selfLines(data, draft) {
@@ -71,6 +81,7 @@ export function heldLine(data, draft, mode, prize, trail) {
   if (draft.weak) return mode === 'take' && !rideLines(data, draft) ? `Đi cùng đội để lấy ${prize ?? 'mục tiêu'}, đứng sau đồng đội khi địch tới tranh.` : null;
   if (mode === 'leave') return 'Không ở lại giao tranh dù đang mạnh: bị hạ gục lúc này là mất cả tiền thưởng lẫn mục tiêu.';
   const p = own(data, draft.me) && mode === 'take' ? pressPlan(coreOf(data), draft) : null;
+  if (p?.cast) return `Đứng sau đồng đội, dùng ${p.pin?.key ?? p.tool} ${p.pin ? VERB[p.pin.kind] : 'lên'} ${p.target} khi ${p.target} tới tranh ${prize ?? 'mục tiêu'}.`;
   if (p) return `Đứng chắn giữa ${p.target} và đồng đội, dùng ${p.tool} cản ${p.target} trong lúc đội lấy ${prize ?? 'mục tiêu'}.`;
   return trail || mode === 'wait' ? selfLines(data, {...draft, trail: true})[1] : null;
 }

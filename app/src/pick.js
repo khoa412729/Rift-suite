@@ -7,7 +7,7 @@ import {joins} from '../../lab/team.js';
 import {amounts, role} from '../../lab/role.js';
 import {patchEffect} from './patch.js';
 import {coreOf, own} from './tell.js';
-import {combos, faceText, joinText} from './why.js';
+import {DEEP, combos, faceText, joinText} from './why.js';
 
 const TEXT_WORDS = 13;
 const MAIN = 0.8;
@@ -43,7 +43,7 @@ export function versus(data, name, lane, enemies) {
   }
   for (const x of against(coreOf(data), name, foes.map(([l, n]) => ({name: n, near: facing(l, lane) ? 1.5 : 1})), direct)) {
     const score = SCALE * Math.max(-MOST, cap(x.w, MOST));
-    if (Math.abs(score) >= SMALL) out.push({id: x.id, mine: x.mine, score, text: faceText(x), kind: score > 0 ? 'plus' : 'minus', ...x.id === 'outrange' && !x.foes.length || x.id === 'suits' && !x.mine && !x.high || x.faint ? {vague: true} : {}, ...x.foes.length ? {names: x.foes.map(f => f.name)} : {}});
+    if (Math.abs(score) >= SMALL) out.push({id: x.id, mine: x.mine, score, text: faceText(x), ...x.how ? {how: x.how} : {}, kind: score > 0 ? 'plus' : 'minus', ...x.id === 'outrange' && !x.foes.length || x.id === 'suits' && !x.mine && !x.high || x.faint ? {vague: true} : {}, ...x.foes.length ? {names: x.foes.map(f => f.name)} : {}});
   }
   return out;
 }
@@ -102,7 +102,7 @@ export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1
   // Sát thương vừa hợp vì loại vừa hợp vì tính theo máu, trên cùng một nhóm địch, thì nói trong một câu.
   const [fits, deep] = ['suits', 'tank'].map(id => reasons.find(r => r.id === id && r.mine && r.score > 0));
   if (fits && deep && deep.names.every(n => fits.names.includes(n))) {
-    Object.assign(fits, {score: cap(fits.score + deep.score, MOST), text: fits.text.replace(' hiệu quả', ' và theo máu hiệu quả')});
+    Object.assign(fits, {score: cap(fits.score + deep.score, MOST), text: fits.text.replace(' hiệu quả', ` và ${deep.how === 'true' ? DEEP.true : 'theo máu'} hiệu quả`)});
     reasons = reasons.filter(r => r !== deep);
   }
   if (row) reasons.push({score: metaWeight * Math.max(-2, cap(0.6 * shrunk(row), 2)), text: `Tỉ lệ thắng ${shrunk(row) > 0 ? 'cao' : 'thấp'} ở vị trí này.`, kind: 'meta'});

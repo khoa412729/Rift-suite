@@ -50,6 +50,50 @@ const AATROX_LIVE = [
   {id: 'Aatrox 36', group: 'Aatrox, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: team(TEAMS.tanks), other: team(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
 ];
 
+// Ahri: E mê hoặc là chiêu mở đầu, bay thẳng và dừng ở người hay lính trúng đầu tiên. Trúng E rồi mới dồn đủ Q, W. Đối thủ còn chiêu né, chiêu chặn đạn hay lá chắn chống khống chế thì E mất giá trị.
+// R lướt ba lượt, vừa để áp sát vừa để thoát. Mọi sát thương đều đi qua chiêu, không chiêu nào tính theo máu của địch.
+const mid = (foe, mates) => clash('Ahri', 'mid', {mid: foe}, mates), fox = (t, mates) => clash('Ahri', 'mid', t, mates), DASH = /chiêu lướt/, MAGES = ['Veigar', 'Annie', 'Lux', 'Orianna'];
+/** Những câu nói về chiêu của mình mà không nêu tên ai: câu như vậy không được giống nhau ở mọi đối thủ. */
+const plain = o => o.early.split(/(?<=\.) /).filter(l => /(?<![\p{L}'])[QWER](?![\p{L}'])/u.test(l) && !/\p{Lu}[\p{Ll}']+/u.test(l.replace(/^\p{L}+/u, '')));
+const AHRI = [
+  {id: 'Ahri 1', group: 'Ahri, đi đường', say: 'Đối thủ không có chiêu lướt thì không dặn chờ chiêu lướt', each: MAGES.map(n => mid(n)), want: o => !DASH.test(o.early)},
+  {id: 'Ahri 2', group: 'Ahri, đi đường', say: 'Veigar: nhắc lồng E và cách dùng E của mình', d: mid('Veigar'), want: o => names(o.early, 'Veigar', 'E')},
+  {id: 'Ahri 3', group: 'Ahri, đi đường', say: 'Yasuo: chờ tường gió W', d: mid('Yasuo'), want: o => names(o.early, 'Yasuo', 'W')},
+  {id: 'Ahri 4', group: 'Ahri, đi đường', say: 'Mel: W phản lại chiêu bay tới, phải chờ W', d: mid('Mel'), want: o => names(o.early, 'Mel', 'W')},
+  {id: 'Ahri 5', group: 'Ahri, đi đường', say: 'Fizz: chờ E của Fizz', d: mid('Fizz'), want: o => names(o.early, 'Fizz', 'E')},
+  {id: 'Ahri 6', group: 'Ahri, đi đường', say: 'Morgana: lá chắn E chặn mê hoặc', d: mid('Morgana'), want: o => names(o.early, 'Morgana', 'E')},
+  {id: 'Ahri 7', group: 'Ahri, đi đường', say: 'Zed: chờ W, chiêu đổi chỗ với bóng', d: mid('Zed'), want: o => names(o.early, 'Zed', 'W')},
+  {id: 'Ahri 8', group: 'Ahri, đi đường', say: 'Vladimir: chờ W, lúc này không trúng chiêu nào', d: mid('Vladimir'), want: o => names(o.early, 'Vladimir', 'W')},
+  {id: 'Ahri 9', group: 'Ahri, đi đường', say: 'Annie và Orianna không có chiêu thoát: dùng E trước rồi mới dồn chiêu', each: ['Annie', 'Orianna'].map(n => mid(n)), want: o => key('E').test(o.early) && /không có chiêu/.test(o.early)},
+  {id: 'Ahri 10', group: 'Ahri, đi đường', say: 'Câu nói về chiêu của mình không giống nhau ở mọi đối thủ', d: mid('Annie'), other: mid('Zed'), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+  {id: 'Ahri 11', group: 'Ahri, đường và rừng', say: 'Rừng nhà tới gank: nói ai dùng khống chế trước', d: mid('Annie'), want: o => /gank/.test(o.brief) && names(o.brief, 'Vi', 'QR')},
+
+  {id: 'Ahri 12', group: 'Ahri, nhiệm vụ', say: 'Địch có người mỏng, không có chiêu thoát: giao việc hạ người đó, mở đầu bằng E', d: fox(STILL), want: o => /Annie|Ashe|Soraka/.test(o.title) && key('E').test(o.fight)},
+  {id: 'Ahri 13', group: 'Ahri, nhiệm vụ', say: 'Năm tướng đỡ đòn: không giao việc hạ tuyến sau', d: fox(TEAMS.tanks), want: o => !/Kết liễu/.test(o.title)},
+
+  {id: 'Ahri 14', group: 'Ahri, trang bị', say: 'Năm tướng đỡ đòn: Trượng Hư Vô trong ba món đầu', d: fox(TEAMS.tanks), want: o => at(o, 'Void Staff') < 3},
+  {id: 'Ahri 15', group: 'Ahri, trang bị', say: 'Địch toàn vật lý, nhiều người áp sát: Đồng Hồ Cát Zhonya trong bốn món đầu', d: fox(TEAMS.physical), want: o => at(o, "Zhonya's Hourglass") < 4},
+  {id: 'Ahri 16', group: 'Ahri, trang bị', say: 'Địch toàn phép: Dây Chuyền Chữ Thập trong bộ chính, không có Đồng Hồ Cát Zhonya', d: fox(TEAMS.magic), want: o => at(o, "Banshee's Veil") < 9 && at(o, "Zhonya's Hourglass") > 8},
+  {id: 'Ahri 17', group: 'Ahri, trang bị', say: 'Địch hồi máu nhiều: Quỷ Thư Morello trong bộ chính', d: fox(TEAMS.healing), want: o => at(o, 'Morellonomicon') < 9},
+  {id: 'Ahri 18', group: 'Ahri, trang bị', say: 'Đội hình dễ bắt, không ai áp sát: ba món đầu chỉ tăng sát thương', d: fox(STILL), want: o => ["Zhonya's Hourglass", "Banshee's Veil"].every(n => at(o, n) > 2)},
+
+  {id: 'Ahri 19', group: 'Ahri, giao tranh', say: 'Samira hoặc Braum: giữ E khi chiêu chặn đạn đang bật', d: fox(TEAMS.healing), other: fox(TEAMS.tanks), want: (o, p) => names(o.fight, 'Samira', 'W') && names(p.fight, 'Braum', 'E')},
+  {id: 'Ahri 20', group: 'Ahri, giao tranh', say: 'Địch nhiều khống chế: nêu một chiêu khống chế phải tránh, không bảo dùng R áp sát', d: fox(TEAMS.control), want: o => [['Malphite', 'R'], ['Rammus', 'EQ'], ['Lissandra', 'WR'], ['Ashe', 'R'], ['Leona', 'EQR']].some(([who, k]) => names(o.fight, who, k)) && !/R (?:để )?áp sát/.test(o.fight)},
+  {id: 'Ahri 21', group: 'Ahri, giao tranh', say: 'Địch nhiều người lao vào: giữ R để thoát', d: fox(five('Camille', "Kha'Zix", 'Zed', 'Samira', 'Pyke')), want: o => /R[^.]*(?:thoát|né)/.test(o.fight)},
+  {id: 'Ahri 22', group: 'Ahri, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: fox(TEAMS.control), other: fox(STILL), want: (o, p) => o.frame !== p.frame},
+  {id: 'Ahri 23', group: 'Ahri, giao tranh', say: 'Việc cuối trận không phải một câu dùng cho mọi đội hình', d: fox(TEAMS.control), other: fox(TEAMS.open), want: (o, p) => !(/Hạ gục một chủ lực địch rồi rút lui/.test(o.brief) && /Hạ gục một chủ lực địch rồi rút lui/.test(p.brief))},
+  {id: 'Ahri 24', group: 'Ahri, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [fox({mid: 'Annie'}), fox({...TEAMS.tanks}), mid('Zed')], want: o => !/Ahri/.test(o.brief.replace(/Ahri, đường /, ''))},
+];
+const AHRI_LIVE = [
+  {id: 'Ahri 30', group: 'Ahri, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: fox(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(o.now, 'Malphite', 'R')},
+  {id: 'Ahri 31', group: 'Ahri, trong trận', say: 'Zed mạnh: nhắc W hoặc chiêu cuối của Zed', d: mid('Zed'), live: {foe: 'Zed'}, want: o => names(o.now, 'Zed', 'WR')},
+  {id: 'Ahri 32', group: 'Ahri, trong trận', say: 'Yasuo mạnh: nhắc tường gió W', d: mid('Yasuo'), live: {foe: 'Yasuo'}, want: o => names(o.now, 'Yasuo', 'W')},
+  {id: 'Ahri 33', group: 'Ahri, trong trận', say: "Kai'Sa mạnh: chờ E của Kai'Sa rồi mới dùng E", d: mid('Annie'), live: {foe: "Kai'Sa"}, want: o => names(o.now, "Kai'Sa", 'E')},
+  {id: 'Ahri 34', group: 'Ahri, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh', d: mid('Zed'), live: {self: 'behind'}, want: o => /Zed/.test(o.now)},
+  {id: 'Ahri 35', group: 'Ahri, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình', d: mid('Annie'), live: {self: 'ahead'}, want: o => key('E').test(o.now) || key('R').test(o.now)},
+  {id: 'Ahri 36', group: 'Ahri, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: fox(TEAMS.tanks), other: fox(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+];
+
 /** Những tướng đã làm xong, theo thứ tự chữ cái. */
-export const ROSTER = {Aatrox: ['baron', 'jungle']};
-export const ROSTER_CASES = [...AATROX], ROSTER_LIVE = [...AATROX_LIVE];
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid']};
+export const ROSTER_CASES = [...AATROX, ...AHRI], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE];

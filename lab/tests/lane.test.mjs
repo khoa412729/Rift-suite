@@ -48,3 +48,13 @@ test('gank: người có khống chế chắc hơn vào trước, và biết đ�
 });
 
 test('tướng không có trong Core thì không kết luận gì', () => { assert.equal(vs('Aatrox', 'Không có'), null); assert.equal(gankPlan(core, 'Aatrox', 'Không có', 'Garen'), null); });
+
+test('chiêu mở đầu: chiêu chính không kèm khống chế thì chiêu khống chế phải bắn trúng quyết định cả lượt dồn chiêu', () => {
+  const fox = foe => vs('Ahri', foe, 'mid');
+  assert.deepEqual([fox('Annie').main.key, fox('Annie').main.lock, fox('Annie').main.then], ['E', 'charm', 'Q']);
+  assert.equal(vs('Aatrox', 'Garen').main.then, undefined, 'Q của Aatrox vừa là sát thương chính vừa hất tung');
+  for (const [foe, key] of [['Yasuo', 'W'], ['Mel', 'W'], ['Morgana', 'E']]) assert.equal(fox(foe).block, key, foe);
+  assert.deepEqual([fox('Yasuo').wall, fox('Morgana').wall, vs('Aatrox', 'Yasuo', 'mid').block], [true, false, null], 'tường gió chỉ chặn chiêu bay tới');
+  for (const [foe, key] of [['Fizz', 'E'], ['Zed', 'W'], ['Vladimir', 'W']]) assert.equal(fox(foe).slip, key, foe);
+  assert.ok(fox('Annie').still && fox('Annie').main.stops, 'E của Ahri dừng ở người hay lính trúng đầu tiên');
+});

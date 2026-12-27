@@ -57,23 +57,23 @@ function invade(data, draft, path, edges, red) {
   return short(pushed.map(x => `Từ phút ${refill(data)}, ${go} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: ${thirsty && side === red ? `${foe} cần bùa này` : `bạn mạnh hơn ${foe}`}.`));
 }
 
-/** Rừng nhà tới gank: gọi lúc nào, ai khống chế trước. Không ai trong hai người có khống chế hay làm chậm thì trả về null. */
-function gankCall(data, {me, lane, enemies}, mate) {
+/** Rừng nhà tới gank: gọi lúc nào, ai khống chế trước. Không ai trong hai người có khống chế hay làm chậm thì trả về null. `said`: phần đi đường đã nói gì. */
+function gankCall(data, {me, lane, enemies}, mate, said) {
   const foe = at(lane).map(l => enemies[l]).find(Boolean) ?? null, p = data.core ? gankPlan(coreOf(data), me, mate, foe) : null;
   if (!p?.lead) return null;
-  const {mine, theirs, lead, slip, still} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : still ? `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
+  const {mine, theirs, lead, slip, still} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
   return `${when}: ${lead === 'mate' ? `${mate} dùng ${theirs.key} trước, bạn ${mine ? `dùng ${mine.key} nối tiếp` : 'dồn sát thương ngay sau đó'}` : `bạn dùng ${mine.key} trước, ${mate} ${theirs ? `dùng ${theirs.key} nối tiếp` : 'dồn sát thương ngay sau đó'}`}.`;
 }
 
 /** Hai câu về rừng ở đầu trận. Người đi rừng: đi đâu, đối đầu hay tránh rừng địch. Người đi đường: rừng địch gank lúc nào. */
-export function jungleTalk(data, draft, path, edges, red) {
+export function jungleTalk(data, draft, path, edges, red, said = '') {
   const {me, allies, enemies} = draft, foe = enemies.jungle, mate = allies.jungle;
   if (path) {
     const m = duelOf(data, draft, edges);
     return [path.text, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? invade(data, draft, path, edges, red) : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
   }
   const able = kitOffers(data, me), wait = foe && {gank: `${foe} thường gank từ cấp 3: cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`}[rhythm(data, foe).clear];
-  const call = mate && (gankCall(data, draft, mate) ?? (!able || able.move ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : `Phối hợp ngay khi ${mate} tới gank.`));
+  const call = mate && (gankCall(data, draft, mate, said) ?? (!able || able.move ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : `Phối hợp ngay khi ${mate} tới gank.`));
   return [wait, call].some(Boolean) ? [wait, call].filter(Boolean) : ['Cắm mắt bụi sông trước khi đẩy lính, lùi lại khi chưa rõ vị trí rừng địch.'];
 }
 

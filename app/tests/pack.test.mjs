@@ -3,10 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildPage, bare} from '../build.mjs';
 
-test('cả bản offline và bản dùng với AI đều nhẹ hơn 2,5 MB, giấy phép của thư viện vẫn còn', () => {
+test('cả bản offline và bản dùng với AI đều nhẹ hơn 3 MB, giấy phép của thư viện vẫn còn', () => {
   for (const ai of [false, true]) {
     const page = buildPage({ai});
-    assert.ok(Buffer.byteLength(page) < 2_500_000, `${ai ? 'AI' : 'offline'}: ${Buffer.byteLength(page)}`);
+    assert.ok(Buffer.byteLength(page) < 3_000_000, `${ai ? 'AI' : 'offline'}: ${Buffer.byteLength(page)}`);
     assert.match(page, /The MIT License[\s\S]+Copyright \(c\) 2015-present Jason Miller/);
   }
 });

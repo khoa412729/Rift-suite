@@ -89,3 +89,22 @@ test('sát thương theo máu chỉ là lợi thế khi chiếm phần đáng k�
   assert.ok(has('Fiora', 'Dr. Mundo', 'tank') && !has('Aatrox', 'Dr. Mundo', 'tank'));
   assert.ok(has('Garen', 'Ahri', 'silence') && !has('Rumble', 'Ahri', 'silence'));
 });
+
+const facing = l => l.map(name => ({name, near: 1}));
+test('loại sát thương: chỉ nêu là kém hiệu quả trước người có giáp hoặc kháng phép cao thật', () => {
+  const soft = against(core, 'Ahri', facing(['Teemo', 'Nidalee', 'Ziggs', 'Ashe', 'Janna'])).filter(x => x.id === 'suits' && x.mine && x.w < 0);
+  assert.ok(soft.every(x => x.faint), JSON.stringify(soft));
+  const hard = against(core, 'Zed', facing(['Rammus'])).find(x => x.id === 'suits' && x.mine);
+  assert.ok(hard.w < 0 && !hard.faint && hard.foes[0].name === 'Rammus');
+});
+
+test('hạ tướng bền: nói rõ là nhờ sát thương chuẩn hay sát thương theo máu', () => {
+  const how = me => against(core, me, facing(['Dr. Mundo'])).find(x => x.id === 'tank' && x.mine)?.how;
+  assert.deepEqual([how('Ahri'), how('Vayne'), how('Brand')], ['true', 'share', 'share']);
+});
+
+test('địch ít chiêu cần vận hay ít người áp sát không phải điểm trừ của một chiêu khống chế mạnh', () => {
+  const lacks = me => against(core, me, facing(['Teemo', 'Ziggs', 'Ashe', 'Janna'])).filter(x => x.mine && !x.foes.length && ['stop', 'repel', 'tank'].includes(x.id));
+  assert.ok(lacks('Ahri').length && lacks('Ahri').every(x => x.faint), JSON.stringify(lacks('Ahri')));
+  assert.ok(lacks('Vayne').some(x => x.id === 'tank' && !x.faint), JSON.stringify(lacks('Vayne')));
+});

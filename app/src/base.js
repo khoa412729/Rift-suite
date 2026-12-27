@@ -50,3 +50,6 @@ export const LANE_NAME = {baron: 'Baron', jungle: 'Rừng', mid: 'Giữa', drago
 export const num = n => String(Math.round(n * 10) / 10).replace('.', ',');
 export const pct = n => `${num(n)}%`;
 export const date = d => /^\d{4}-\d\d-\d\d/.test(d ?? '') ? d.slice(0, 10).split('-').reverse().join('/') : d ?? 'không rõ';
+
+/** Lời dặn viết cho người đang chơi nên gọi là "bạn", không gọi tên tướng. */
+export const toYou = (me, s) => s.replace(new RegExp(`(^|[.] )?(?<![\\p{L}'])${me.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}'])`, 'gu'), (_, start) => start === undefined ? 'bạn' : `${start}Bạn`);

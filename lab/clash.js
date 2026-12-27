@@ -144,7 +144,8 @@ export function clashPlan(core, {me, lane, allies, enemies, strong = []}) {
     job, style, pin, go, target, thin: aim.thin, why: aim.why, near: !aim.thin || stuck, walls: stuck ? walls : [], flee: pin?.sure ? null : fleeOf(core, target), wait, divers, ward, helper, sturdy, answers, burst: mine.burst >= 0.6, lasts: melee && mine.burst < 0.6 && mine.steady >= 0.5, melee, locks: byFoe(locks.filter(x => x.w >= 0.6)),
     spoil: spoilOf(core, foes, target, pin, melee ? go : null, style === 'shoot'), deny: of('deny'), last: stuns.find(x => x.kind === 'undying') ?? null, rescue: stuns.find(x => x.kind === 'save' && x.who !== target && !['guard', 'shield'].includes(style)) ?? null,
     opener: job === 'open' ? null : leadOf(core, mates), saver: saverOf(core, mates), front: Boolean(sturdy), tough, known: mates.length, follow: job === 'open' ? chase[0]?.who ?? null : null, cut, grabs: catchOf(core, locks), curb: curbOf(core, me, foes), crowd: divers.length > 2 || divers.length > 1 && !helper,
-    air: airOf(core, me, mates), shot: aimOf(core, me, lane, foes),
+    // Hạ gục mục tiêu đầu xong thì còn ai mỏng để chuyển sang.
+    second: style === 'cast' && aim.thin && foes.length > 1 ? (x => x.thin ? x.who : null)(targetOf(core, me, foes.filter(([, n]) => n !== target), up)) : null, air: airOf(core, me, mates), shot: aimOf(core, me, lane, foes),
     // Chiêu tự thoát thân của người đứng xa.
     away: melee ? null : fleeOf(core, me), tools: helps ? toolsOf(core, me) : null, hits: ward ? leansOnAttacks(core, ward) : false, heavy: locks.find(x => x.w >= HEAVY) ?? null,
   };

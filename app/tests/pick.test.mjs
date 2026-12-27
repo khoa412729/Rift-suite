@@ -186,6 +186,13 @@ test('chọn: hợp vì loại sát thương và hợp vì tính theo máu trên
   const l = scorePick(data, draft({lane: 'support', enemies: {baron: 'Shen'}}), 'Galio').reasons.filter(r => /hiệu quả lên/.test(r.text));
   assert.deepEqual(l.map(r => r.text), ['Sát thương phép và theo máu hiệu quả lên Shen.']);
 });
+test('chọn: không chê một chiêu khống chế là kém giá trị chỉ vì địch ít chiêu để ngắt, không gọi sát thương chuẩn là sát thương theo máu', () => {
+  for (const enemies of [{baron: 'Tryndamere', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Draven', support: 'Pyke'}, {baron: 'Teemo', jungle: 'Nidalee', mid: 'Ziggs', dragon: 'Ashe', support: 'Janna'}, {baron: 'Malphite', jungle: 'Rammus', mid: 'Lissandra', dragon: 'Ashe', support: 'Leona'}]) {
+    const said = scorePick(data, draft({lane: 'mid', enemies}), 'Ahri').reasons.filter(r => !r.vague).map(r => r.text).join(' ');
+    assert.doesNotMatch(said, /E kém giá trị|theo máu/);
+    if (enemies.mid !== 'Lissandra') assert.doesNotMatch(said, /Sát thương phép kém hiệu quả/);
+  }
+});
 test('cấm: cặp chưa có trong bảng khắc chế thì Lab nói chiêu nào gây khó cho tướng dự định', () => {
   const known = new Set(data.counters.map(c => `${c.by}|${c.vs}`)), ban = plan => suggestBans(data, {...draft({lane: 'mid'}), plan}, 8);
   assert.ok(!known.has('Morgana|Ahri'));

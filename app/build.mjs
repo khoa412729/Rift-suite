@@ -10,7 +10,9 @@ const base64 = p => fs.readFileSync(at(p)).toString('base64');
 const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'pools', 'items', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'map', 'meta'];
 /** Dữ kiện của Core và phần tính của Lab nằm ở thư mục riêng của chúng, dùng chung với Yi Lab. */
 const CORE = ['champions', 'items', 'runes', 'spells'], VENDOR = ['preact', 'preact-hooks', 'htm'];
-const AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html', LIMIT = 2_500_000;
+const AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-suite.html';
+/** Để file mở nhanh trên điện thoại. Từ chặng 8 mỗi tướng thêm một phần riêng nên nới từ 2,5 lên 3 MB. */
+const LIMIT = 3_000_000;
 
 const tables = (names, dir) => Object.fromEntries(names.map(t => [t, JSON.parse(text(`${dir}/${t}.json`))]));
 export const loadData = () => ({...tables(TABLES, 'data'), core: tables(CORE, '../core')});
@@ -65,7 +67,7 @@ export function buildPage({ai = false} = {}) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ai = process.argv.includes('--ai'), out = ai ? AI_OUT : OUT, page = buildPage({ai}), size = Buffer.byteLength(page);
-  if (size >= LIMIT) throw new Error(`File nặng ${size} byte, quá 2,5 MB`);
+  if (size >= LIMIT) throw new Error(`File nặng ${size} byte, quá 3 MB`);
   if (process.argv.includes('--check')) {
     if (!fs.existsSync(at(OUT)) || text(OUT) !== page) throw new Error('dist/rift-suite.html chưa dựng lại. Chạy: node app/build.mjs');
   } else {

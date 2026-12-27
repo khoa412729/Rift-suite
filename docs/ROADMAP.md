@@ -215,6 +215,7 @@ Cách làm cho mỗi tướng:
 | Tướng | Trước trận | Trong trận | Ghi chú |
 |---|---|---|---|
 | Aatrox (Baron, rừng) | 23/23 | 7/7 | Lần chấm đầu: 6/23 và 4/7 |
+| Ahri (giữa) | 24/24 | 7/7 | Lần chấm đầu: 13/24 và 3/7 |
 
 **Aatrox đã làm đổi những gì cho cả suite:**
 - Đi đường: Lab chỉ ra chiêu nào của đối thủ chặn, né hay thoát khỏi chiêu chính của mình, chiêu nào phải né trước (`lab/lane.js`). Chiêu kéo được xếp trên chiêu làm chậm.
@@ -224,6 +225,13 @@ Cách làm cho mỗi tướng:
 - Giao tranh: tướng càng đánh lâu càng lợi được dặn đợi thêm khống chế nào của địch rồi mới ở lại tới cùng; trước đây câu này giống nhau ở mọi trận. Câu dạy dùng chiêu 1 cũng vậy: nay nêu tên những tướng địch không có chiêu thoát.
 - Mối đe dọa: chỉ bảo chờ chiêu cuối khi chiêu đó khống chế được mình; chiêu cuối kết liễu thì dặn rút khi máu xuống thấp. Chiêu đã được dặn ở phần diễn biến thì phần này và lời nhắc cuối nói điều khác.
 - Trong trận: lúc bạn đang mạnh, câu dặn theo bộ chiêu và theo thế của cả đội.
+
+**Ahri đã làm đổi những gì cho cả suite:**
+- Đi đường: Lab xác định chiêu mở đầu của mỗi tướng (`keyOf` trong `lab/lane.js`), rồi chỉ ra ai có tường chắn đạn, lá chắn khống chế, tàng hình hay chạy nhanh để tránh đúng chiêu đó. Đối thủ không có chiêu thoát thì được dặn thời điểm dùng.
+- Lý do chọn: chiêu khống chế mạnh không còn bị chê là kém giá trị chỉ vì địch ít chiêu để ngắt hay ít người áp sát; sát thương chuẩn không còn bị gọi là sát thương theo máu; "kém hiệu quả" chỉ nêu trước người có giáp hoặc kháng phép cao thật. Điểm xếp hạng giữ nguyên, chỉ đổi lý do được nêu.
+- Dồn chiêu từ xa: câu lúc đang mạnh nêu bắt ai, bằng chiêu nào, đợi địch dùng chiêu gì; câu cuối trận nêu ai dễ áp sát mình nhất, hoặc hạ xong người đầu thì chuyển sang ai.
+- Không trái nhau: khống chế đã dành cho mục tiêu của mình thì lời dặn chung không bảo dành cho kẻ áp sát; mục tiêu cũng đang mạnh thì dặn đi bắt cùng đồng đội.
+- Dung lượng: giới hạn mỗi file nới từ 2,5 lên 3 MB vì mỗi tướng thêm một phần riêng.
 
 ## Luật giữ hướng
 

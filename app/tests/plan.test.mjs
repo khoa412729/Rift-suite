@@ -26,7 +26,7 @@ test('kế hoạch đủ phần như app cũ: cách thắng, việc của mình,
 
 test('mẹo đánh đúng cặp cùng đường được đưa vào đầu trận', () => {
   const early = p => p.phases[0].lines.join(' ');
-  assert.match(early(plan('mid', 'Ahri', [], [null, null, 'Yasuo'])), /tường gió/);
+  assert.match(early(plan('mid', 'Ahri', [], [null, null, 'Yasuo'])), /từ ngoài đợt lính, chờ Yasuo dùng W/);
   assert.match(early(plan('support', 'Braum', [], [null, null, null, 'Miss Fortune'])), /khiên E/);
   for (const [me, vs, text] of data.duels) {
     const lane = LANES.find(l => data.builds[me][l]);

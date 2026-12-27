@@ -1,5 +1,5 @@
 // Bước sẵn sàng: ghép kết luận của Lab, kế hoạch và trang bị thành từng khối của màn hình. Không tự nghĩ thêm lời khuyên.
-import {LANES, LANE_VN, facing, join, lanesOf, wordCount} from './base.js';
+import {LANES, LANE_VN, facing, join, lanesOf, toYou, wordCount} from './base.js';
 import {versus} from './pick.js';
 import {makeBuild} from './build.js';
 import {makePlan, howTo, planText, specific} from './play.js';
@@ -58,20 +58,20 @@ const keysIn = (lines, foe) => ['P', 'Q', 'W', 'E', 'R'].filter(k => lines.some(
 /** Câu đầu tiên về người này nói được điều mới: chưa có nguyên văn, cũng chưa có câu nào dặn về đúng chiêu đó. Tướng chưa làm tới thì dùng câu viết sẵn. */
 const freshOf = (t, lines) => { if (!t.met) return t.text; const old = keysIn(lines, t.name); return t.met.find(l => !lines.includes(l) && !keysIn([l], t.name).some(k => old.includes(k))) ?? null; };
 /** Điều kiện thắng và thua của trận này, mỗi dòng một nguyên nhân khác nhau. */
-function endings(plan, team) {
+function endings(plan, team, me) {
   const win = [], lose = [], add = (l, title, text) => { if (text && ![...win, ...lose].some(x => x.text === text)) l.push({title, text}); }, [pair] = team.pairs, first = plan.map.times.find(t => t.id === 'first')?.lines[0];
   add(win, 'Việc của bạn', plan.job); add(win, 'Cách thắng của đội', plan.win);
   if (pair) add(win, `${pair.who.join(' và ')}`, pair.text);
   add(win, 'Mục tiêu đầu tiên', first ?? plan.power?.text);
   if (plan.worry) add(lose, 'Rủi ro lớn nhất', `${plan.worry.problem} ${plan.worry.fix}`);
   // Hai đội cùng một cách thắng thì không ghi lại lần nữa.
-  if (plan.theirs && plan.theirs.win.split(': ').at(-1) !== plan.win.split(': ').at(-1)) add(lose, 'Cách thắng của địch', plan.theirs.win.replace(/^Cả đội(?! địch)/, 'Cả đội địch'));
+  if (plan.theirs && plan.theirs.win.split(': ').at(-1) !== plan.win.split(': ').at(-1)) add(lose, 'Cách thắng của địch', toYou(me, plan.theirs.win.replace(/^Cả đội(?! địch)/, 'Cả đội địch')));
   add(lose, plan.gaps.some(g => g.text === plan.dont) ? 'Điểm yếu đội hình' : 'Lưu ý', plan.dont);
   for (const g of plan.gaps) if (lose.length < 3) add(lose, lose.at(-1)?.title === 'Điểm yếu đội hình' ? 'Điểm yếu khác' : 'Điểm yếu đội hình', g.text);
   const bad = plan.lanes.find(l => l.edge < 0);
   if (bad) add(lose, `Bất lợi ở ${LANE_VN[bad.lane]}`, bad.why);
   // Câu về đối thủ này đã nằm ở phần đi đường thì nói tới người nguy hiểm kế tiếp.
-  const said = plan.phases.flatMap(p => p.lines), worst = plan.threats.find(t => freshOf(t, said));
+  const said = [...plan.phases.flatMap(p => p.lines), ...plan.map.times.flatMap(t => t.lines)], worst = plan.threats.find(t => freshOf(t, said));
   if (lose.length < 3 && worst) add(lose, `Mối đe dọa lớn nhất: ${worst.name}`, freshOf(worst, said));
   return {win: win.slice(0, 4), lose: lose.slice(0, 4)};
 }
@@ -102,7 +102,7 @@ export function runMatch(data, s) {
   const fight = {roles: [['Mở giao tranh', plan.roles.engage], ['Sát thương chính', plan.roles.carry], ['Bảo vệ', plan.roles.peel]].filter(r => r[1]).map(([title, name]) => ({title, name})), saves: plan.threats.filter(t => t.tip).map(t => ({name: t.name, text: t.tip}))};
   const mine = evaluate(data, view(data, s, 'full'), me);
   Object.assign(m, {
-    verdict: {title: plan.task.title, why: plan.task.why, fight: plan.bare}, phases: timeline(plan, draft.lane), rivals: rivals(data, draft, plan), endings: endings(plan, team), fight, power: plan.power,
+    verdict: {title: plan.task.title, why: plan.task.why, fight: plan.bare}, phases: timeline(plan, draft.lane), rivals: rivals(data, draft, plan), endings: endings(plan, team, draft.me), fight, power: plan.power,
     comps: {us: comp(names, {...draft.allies, [draft.lane]: me}, foes), them: comp(foes, draft.enemies, names)}, fit: {tier: mine.tier, reasons: mine.reasons.filter(r => !['main', 'open'].includes(r.kind) && Math.abs(r.score) >= 0.3).slice(0, 5)}, lanes: plan.lanes,
   });
   m.reminder = reminder(m);

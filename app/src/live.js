@@ -1,6 +1,6 @@
 // Tab "Trong trận": người chơi ghi những điều đội hình không cho biết (thế trận, ai đang mạnh, ai vắng mặt, đã mua gì), Lab tính lại từ đó.
 // Không ghi gì thì mọi câu giống lúc hai đội cân sức và đủ mười người.
-import {has, join, namesFor} from './base.js';
+import {has, join, namesFor, toYou} from './base.js';
 import {makeBuild, roomFor} from './build.js';
 import {makePlan, whenFed} from './play.js';
 import {fightLines} from './fight.js';
@@ -99,8 +99,6 @@ function kitNow(data, draft, live, fed) {
 
 /** Bỏ câu bảo giữ một chiêu đã được dặn giữ cho việc khác. */
 const spare = (scene, covered) => scene && {...scene, lines: scene.lines.filter(t => { const [held] = t.match(/^Giữ \S+ để/) ?? []; return !held || covered.includes(t) || !covered.includes(held); })};
-/** Lời dặn viết cho người đang chơi nên gọi là "bạn", không gọi tên tướng. */
-const toYou = (me, s) => s.replace(new RegExp(`(^|[.] )?(?<![\\p{L}'])${me.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}'])`, 'gu'), (_, start) => start === undefined ? 'bạn' : `${start}Bạn`);
 
 /** Mọi thứ của tab "Trong trận". `m` là kết quả của `runMatch`. */
 export function runLive(data, m, live) {
@@ -112,7 +110,9 @@ export function runLive(data, m, live) {
   const moment = live.away.length ? makePlan(data, now) : plan;
   if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), mode === 'leave' || mode === 'take').filter(Boolean).forEach(x => add(x.tag, null, [x.text]));
   if (live.self !== 'even' && (foes || !m.them.length)) add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [heldLine(data, now, mode, prize, live.team === 'behind') ?? moment.states[live.self]]);
-  if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines);
+  // Đã bảo cùng đội đi bắt người này thì không dặn thêm là đừng đấu tay đôi.
+  const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
+  if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !l.startsWith('Không đấu tay đôi')));
   if (live.ally) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
   const covered = fed ? fed.lines.join(' ') : '', leave = foes && mode === 'leave' ? spare(leaveLines(data, now), covered) : null, take = mode === 'take' ? takeLines(data, now, prize, smite) : null, sure = leave ?? take;
   const scene = foes && !leave ? moment : null, lab = foes && !sure ? fightLines(data, now, covered) ?? rideLines(data, now) : null;

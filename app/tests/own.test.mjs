@@ -58,6 +58,14 @@ for (const me of DONE) {
       for (const [t, n] of seen) assert.ok(n <= mine.length * 0.6 || mine.length < 20, `${lane}, ${n}/${mine.length} trận: ${t}`);
     }
   });
+  test(`${me}: mỗi trận chỉ nói một lần rằng đối thủ không có chiêu thoát, và chỉ nói một lần trong diễn biến trận rằng địch không có mục tiêu mỏng`, () => {
+    for (const m of all) {
+      const said = m.phases.flatMap(p => p.lines.map(l => l.text)), stuck = said.map(l => l.match(/(?:^|[:.] )([^:.]+?) không có chiêu thoát/)?.[1]).filter(Boolean);
+      assert.equal(new Set(stuck).size, stuck.length, said.filter(l => /không có chiêu thoát/.test(l)).join(' ‖ '));
+      const thick = said.filter(l => /không có mục tiêu mỏng/.test(l));
+      assert.ok(thick.length < 2, thick.join(' ‖ '));
+    }
+  });
   test(`${me}: đã nói một tướng địch không có chiêu thoát thì không câu nào khác nói tướng đó còn chiêu để thoát`, () => {
     for (const m of all) {
       const said = [...m.phases.flatMap(p => p.lines.map(l => l.text)), m.plan.task.why ?? '', ...[...m.endings.win, ...m.endings.lose].map(l => l.text)];
@@ -73,6 +81,22 @@ for (const me of DONE) {
       const base = stateOf({me: null, lane, allies: {}, enemies: {}, bans: []}), shown = explain(data, evaluate(data, view(data, base, 'full'), me));
       assert.ok(shown.good.every(r => r.text !== `${data.champions[me].role}.`), JSON.stringify(shown.good));
       assert.equal(s.name, me); assert.ok(s.reasons.every(r => r.text !== `${data.champions[me].role}.`), JSON.stringify(s.reasons.map(r => r.text)));
+    }
+  });
+  test(`${me} đang mạnh mà đối thủ cũng mạnh: không vừa bị bảo tự đi bắt vừa bị bảo tránh đấu tay đôi với cùng một tướng`, () => {
+    let seen = 0;
+    for (const m of all) for (const team of ['even', 'behind']) {
+      const foe = m.them.find(x => x.role === m.draft.lane)?.name, said = now(m, {self: 'ahead', team, foe}), hunt = said.find(l => new RegExp(`[Bb]ắt ${foe}|dùng .+ hạ ${foe}`).test(l));
+      if (!hunt) continue;
+      seen++; assert.match(hunt, /cùng (đồng )?đội|địch tiến tới trụ/i, hunt);
+      assert.ok(!said.some(l => /Không đấu tay đôi/.test(l)), said.join(' ‖ '));
+    }
+    assert.ok(seen > 5, `${seen}`);
+  });
+  test(`${me}: khống chế đã dành cho mục tiêu của mình thì không bị bảo dành cho kẻ áp sát`, () => {
+    for (const m of all) {
+      const said = m.phases.flatMap(p => p.lines.map(l => l.text)), kept = said.find(l => /[Gg]iữ (chiêu \d|chiêu cuối) tới khi/.test(l));
+      if (kept) for (const l of said) assert.doesNotMatch(l, /(?<!đồng đội )(giữ|dành) khống chế cho/, `${kept} ‖ ${l}`);
     }
   });
   test(`${me} đang mạnh: không bị bảo chờ đủ trang bị; đội bất lợi thì không bị bảo chủ động lao ra`, () => {
