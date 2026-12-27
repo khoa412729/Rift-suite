@@ -84,5 +84,5 @@ Codex and Claude Code are equal technical peers within the owner's task. The own
 - No scheduled or bulk collection from third-party sites unless their terms allow it.
 - Mark what is unknown. Never invent win rates, test results or in-game checks.
 - Before editing, inspect HEAD, upstream, `git status -sb -uall`, open PRs and active jobs. Preserve existing changes.
-- Work on `dev/prematch-decision-intelligence` and open a pull request to `main`. No force-push. Merging to `main` needs the owner's approval.
+- Work on a short branch of your own (`dev/…`) cut from `main` and open a pull request to `main`. No force-push. Merge it yourself once the checks pass and report it afterwards; the owner need not be asked (owner decision, 2026-12-27). Start the next piece on a new branch: GitHub may delete a merged one.
 - Report to the owner in natural Vietnamese: what changed, what remains, what needs a decision.
