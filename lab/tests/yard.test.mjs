@@ -6,7 +6,8 @@ import {meet, edge, against} from '../meet.js';
 import {role} from '../role.js';
 import {lean} from '../team.js';
 import {fightPlan, isThin} from '../fight.js';
-import {gearPlan, gearShift} from '../gear.js';
+import {gearPlan, gearShift, towerFoe} from '../gear.js';
+import {baronOf, dragonOf, groundOf} from '../epic.js';
 import {hosts, ridePlan} from '../aid.js';
 import {revised} from '../revise.js';
 
@@ -40,6 +41,20 @@ test('tướng không bị chỉnh thì mọi kết luận giữ nguyên', () =>
     const l = foes.map((f, k) => role(old, f.name, LANES[k]));
     assert.deepEqual(lean(next, l), lean(old, l));
   }
+});
+
+test('Baron, Rồng và đẩy trụ: đội hình không có tướng bị chỉnh thì kết luận giữ nguyên, có thì đổi theo', () => {
+  const crew = ["Cho'Gath", 'Twitch', 'Viktor', 'Miss Fortune', 'Swain'], five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]));
+  assert.deepEqual(baronOf(next, five(crew)), baronOf(old, five(crew)), 'mức thường phải lấy từ Core lúc chưa chỉnh');
+  for (let i = 0; i < 40; i++) {
+    const used = new Set(), ours = team(used, same), theirs = team(used, same);
+    assert.deepEqual(baronOf(next, ours), baronOf(old, ours));
+    for (const kind of ['Infernal', 'Mountain', 'Ocean']) { assert.deepEqual(dragonOf(next, ours, theirs, kind), dragonOf(old, ours, theirs, kind)); assert.deepEqual(groundOf(next, ours, theirs, kind), groundOf(old, ours, theirs, kind)); }
+    const lane = LANES[i % 5], draft = {me: ours[lane], lane, allies: {...ours, [lane]: null}, enemies: theirs};
+    assert.deepEqual(towerFoe(next, draft), towerFoe(old, draft));
+  }
+  const carry = five([...crew.slice(0, 3), 'Caitlyn', crew[4]]);
+  assert.ok(baronOf(next, carry).rate > baronOf(old, carry).rate * 1.05);
 });
 
 test('Yi: đội hình không có tướng bị chỉnh thì cách đánh và trang bị giữ nguyên', () => {

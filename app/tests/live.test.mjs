@@ -301,6 +301,9 @@ test('Rồng kế tiếp: nói Rồng đó có lợi cho đội nào hơn và đ
   // Đang bất lợi hoặc thiếu người thì không bảo tranh.
   assert.doesNotMatch(of(strong, {dragon: 'Infernal', team: 'behind'}).join(' '), /[Ưư]u tiên tranh/);
   assert.doesNotMatch(of(strong, {dragon: 'Infernal', away: ['Zed', 'Pyke']}).join(' '), /[Ưư]u tiên tranh/);
+  // Thiếu người thì phải rút: địa hình có lợi cho đội ta cũng không được rủ vào giao tranh.
+  assert.match(of(strong, {dragon: 'Infernal'}).join(' '), /rồi mới (giao tranh|lao vào)/);
+  assert.doesNotMatch(of(strong, {dragon: 'Infernal', away: ['Zed', 'Pyke']}).join(' '), /giao tranh|lao vào/);
   // Rồng Đất làm hang hẹp lại: khống chế cả nhóm mạnh lên.
   const pit = play('dragon', 'Jinx', ['Garen', 'Lee Sin', 'Ahri', null, 'Karma'], ['Malphite', 'Amumu', 'Orianna', 'Caitlyn', 'Lulu']);
   assert.match(of(pit, {dragon: 'Mountain'}).join(' '), /hẹp.*(Malphite|Amumu|Orianna)/);
@@ -314,5 +317,7 @@ test('Rồng kế tiếp: trận nào chọn loại nào cũng có câu trả l�
     assert.ok(x.dragon.length >= 1 && x.dragon.length <= 2, `#${i} ${x.dragon}`);
     for (const t of x.dragon) assert.ok(wordCount(t) <= 25 && !/undefined|null/.test(t), `#${i} ${t}`);
     assert.ok(!x.dragon.some(t => x.advice.some(l => l.text === t)), `#${i}`);
+    const gone = LANES.filter(l => m.draft.allies[l]).slice(0, 2).map(l => m.draft.allies[l]), few = now(m, {dragon, team, away: gone});
+    assert.ok(few.dragon.length && !few.dragon.some(t => /rồi mới|bắt lẻ|phục kích|[Ưư]u tiên tranh/.test(t) && !/đề phòng/.test(t)), `#${i} thiếu ${gone}: ${few.dragon}`);
   }
 });

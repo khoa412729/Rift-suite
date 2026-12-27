@@ -4183,7 +4183,7 @@ return red >= DRY && dry(core, name, CAMP) < red / 2;
 return {needsBlue};
 })();
 const $lab_epic = (() => {
-const {once, known, kitOf, mid, most, unit, usualOf} = $lab_unit;
+const {once, known, kitOf, mid, most, unit, usualOf, yard} = $lab_unit;
 const {HARD, LOCK, isFrontline, lands, lasts} = $lab_fight;
 const {read} = $lab_read;
 const {role} = $lab_role;
@@ -4196,7 +4196,7 @@ const rowsOf = (core, team) => LANES.filter(l => known(core, team[l])).map(l => 
 const hideOf = (core, name) => once(core, `hide ${name}`, () => { const {armor, mr} = read(core.map.epics[name].facts).effects; return {armor: mid(armor[0].terms[0].v), mr: mid(mr[0].terms[0].v)}; });
 const rend = (core, name, lane) => once(core, `rend ${name} ${lane}`, () => { const u = kitted(core, name, lane), of = w => 1 - Math.min(0.5, Math.max(u.sum(w), ...kitOf(core, name).map(({f}) => most(f, w))) / 100 * 0.8); return {armor: of('shred'), mr: of('mshred')}; });
 const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {armor: armor * worn.armor, mr: mr * worn.mr}); });
-const usual = (core, lane) => once(core, `grind usual ${lane}`, () => { const l = Object.entries(core.meta.lanes[lane]).filter(([n]) => known(core, n) && core.builds[n]?.[lane]); return l.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / l.reduce((s, [, r]) => s + r[1], 0); });
+const usual = (now, lane) => once(yard(now), `grind usual ${lane}`, () => { const core = yard(now), l = Object.entries(core.meta.lanes[lane]).filter(([n]) => known(core, n) && core.builds[n]?.[lane]); return l.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / l.reduce((s, [, r]) => s + r[1], 0); });
 
 function baronOf(core, team) {
 const rows = rowsOf(core, team), sum = lanes => lanes.reduce((s, l) => s + usual(core, l), 0), worn = me => rows.filter(([, n]) => n !== me).map(([l, n]) => rend(core, n, l)).reduce((a, b) => ({armor: Math.max(0.5, a.armor * b.armor), mr: Math.max(0.5, a.mr * b.mr)}), {armor: 1, mr: 1});
@@ -4354,11 +4354,11 @@ Mountain: {what: 'hang hẹp lại', us: ({who, me, key}) => `chờ địch vào
 Ocean: {what: 'có thêm bụi cỏ', us: ({who, me, key}) => key ? `dùng ${me ? key : `${key} của ${who}`} từ trong bụi để bắt lẻ` : me ? 'phục kích trong bụi trước khi tranh Rồng' : `để ${who} phục kích trước khi tranh Rồng`, them: ({who, key}) => `cắm mắt trước khi đi qua, đề phòng ${key ? `${key} của ` : ''}${who}`},
 Infernal: {what: 'có thêm lối vào hang', us: ({who, me}) => me ? 'vòng sang cánh rồi mới lao vào' : `chờ ${who} vòng sang cánh rồi mới giao tranh`, them: ({who}) => `đề phòng ${who} áp sát từ bên cánh`},
 };
-function dragonTalk(data, draft, here, kind, press) {
+function dragonTalk(data, draft, here, kind, {press, short}) {
 const core = coreOf(data), {vn} = data.map.dragons.find(d => d.id === kind), full = d => [{...d.allies, [d.lane]: d.me}, d.enemies], name = n => n === draft.me ? 'bạn' : n, x = dragonOf(core, ...full(draft), kind), g = groundOf(core, ...full(here), kind);
 if (!x) return [];
 const gain = x.side === 'us' ? `${vn} có lợi cho đội ta hơn, nhất là ${name(x.star)}: ${press ? 'ưu tiên tranh' : 'chỉ tranh khi địch thiếu người'}.` : x.side === 'them' ? `${vn} có lợi cho địch hơn, nhất là ${x.foe}: ${press ? 'không để địch lấy dễ dàng' : 'lấy trụ ở phía đối diện khi địch tới hang'}.` : null;
-const {what, us, them} = LAND[kind], land = g && `Bản đồ đổi theo ${vn} thì ${what}: ${(g.side === 'us' ? us : them)({...g, me: g.who === draft.me})}.`;
+const {what, us, them} = LAND[kind], land = g && !(short && g.side === 'us') && `Bản đồ đổi theo ${vn} thì ${what}: ${(g.side === 'us' ? us : them)({...g, me: g.who === draft.me})}.`;
 return [gain, land].some(Boolean) ? [gain, land].filter(Boolean) : [`${vn} giúp hai đội gần như nhau, nhiều nhất là ${name(x.star)} và ${x.foe}.`];
 }
 
@@ -5643,7 +5643,7 @@ const covered = fed ? fed.lines.join(' ') : '', leave = foes && mode === 'leave'
 const scene = foes && !leave ? moment : null, lab = foes && !sure ? fightLines(data, now, covered) ?? rideLines(data, now) : null;
 const open = lab && draft.lane === 'jungle' && live.away.includes(draft.enemies.jungle) ? 'Rừng địch bỏ trống: lấy quái ở đó khi chưa có mục tiêu lớn.' : null;
 const clash = !m.them.length ? null : {verdict, title: sure ? sure.title : scene && scene.kind !== 'split' ? scene.task.title : null, lines: (sure?.lines ?? (open ? [...lab.lines.slice(0, 2), open] : foes ? lab?.lines ?? [scene.bare] : [])).map(s => toYou(draft.me, s)).filter(t => !advice.some(x => x.text === t)), targets: scene ? targets(data, now, scene).slice(0, 3).map(t => take ? {...t, act: scene.ward && scene.poke ? `Nhắm ${scene.poke} khi tới tranh` : 'Hạ khi tới tranh'} : t) : []};
-const dragon = live.dragon && core ? dragonTalk(data, draft, now, live.dragon, live.team !== 'behind' && !['leave', 'wait'].includes(mode)).map(s => toYou(draft.me, s)) : [];
+const short = ['leave', 'wait'].includes(mode), dragon = live.dragon && core ? dragonTalk(data, draft, now, live.dragon, {short, press: live.team !== 'behind' && !short}).map(s => toYou(draft.me, s)) : [];
 return speak({advice, clash, dragon, kit: kitNow(data, at, live, fed)});
 }
 

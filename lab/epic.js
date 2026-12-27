@@ -1,5 +1,5 @@
 // Mục tiêu lớn: đội này hạ Baron nhanh hay chậm, mỗi loại Rồng có lợi cho đội nào hơn, và địa hình mới giúp chiêu nào.
-import {once, known, kitOf, mid, most, unit, usualOf} from './unit.js';
+import {once, known, kitOf, mid, most, unit, usualOf, yard} from './unit.js';
 import {HARD, LOCK, isFrontline, lands, lasts} from './fight.js';
 import {read} from './read.js';
 import {role} from './role.js';
@@ -13,8 +13,8 @@ const hideOf = (core, name) => once(core, `hide ${name}`, () => { const {armor, 
 /** Phần giáp và kháng phép tướng này làm mục tiêu mất đi. Cả đội cùng hưởng. */
 const rend = (core, name, lane) => once(core, `rend ${name} ${lane}`, () => { const u = kitted(core, name, lane), of = w => 1 - Math.min(0.5, Math.max(u.sum(w), ...kitOf(core, name).map(({f}) => most(f, w))) / 100 * 0.8); return {armor: of('shred'), mr: of('mshred')}; });
 const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {armor: armor * worn.armor, mr: mr * worn.mr}); });
-/** Sát thương thường gặp của một đường lên Baron, tính theo tỉ lệ được chọn. */
-const usual = (core, lane) => once(core, `grind usual ${lane}`, () => { const l = Object.entries(core.meta.lanes[lane]).filter(([n]) => known(core, n) && core.builds[n]?.[lane]); return l.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / l.reduce((s, [, r]) => s + r[1], 0); });
+/** Sát thương thường gặp của một đường lên Baron, tính theo tỉ lệ được chọn. Luôn lấy từ Core lúc chưa chỉnh, để bản vá của tướng không có mặt không làm đổi lời khuyên. */
+const usual = (now, lane) => once(yard(now), `grind usual ${lane}`, () => { const core = yard(now), l = Object.entries(core.meta.lanes[lane]).filter(([n]) => known(core, n) && core.builds[n]?.[lane]); return l.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / l.reduce((s, [, r]) => s + r[1], 0); });
 
 /** Tốc độ hạ Baron so với một đội năm người thường gặp (`rate`), so với chính những vị trí đang có mặt (`par`), và ai góp nhiều nhất. */
 export function baronOf(core, team) {

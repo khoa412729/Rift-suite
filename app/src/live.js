@@ -127,6 +127,6 @@ export function runLive(data, m, live) {
   // Người đi rừng: tướng đi rừng của địch vắng mặt thì rừng địch bỏ trống.
   const open = lab && draft.lane === 'jungle' && live.away.includes(draft.enemies.jungle) ? 'Rừng địch bỏ trống: lấy quái ở đó khi chưa có mục tiêu lớn.' : null;
   const clash = !m.them.length ? null : {verdict, title: sure ? sure.title : scene && scene.kind !== 'split' ? scene.task.title : null, lines: (sure?.lines ?? (open ? [...lab.lines.slice(0, 2), open] : foes ? lab?.lines ?? [scene.bare] : [])).map(s => toYou(draft.me, s)).filter(t => !advice.some(x => x.text === t)), targets: scene ? targets(data, now, scene).slice(0, 3).map(t => take ? {...t, act: scene.ward && scene.poke ? `Nhắm ${scene.poke} khi tới tranh` : 'Hạ khi tới tranh'} : t) : []};
-  const dragon = live.dragon && core ? dragonTalk(data, draft, now, live.dragon, live.team !== 'behind' && !['leave', 'wait'].includes(mode)).map(s => toYou(draft.me, s)) : [];
+  const short = ['leave', 'wait'].includes(mode), dragon = live.dragon && core ? dragonTalk(data, draft, now, live.dragon, {short, press: live.team !== 'behind' && !short}).map(s => toYou(draft.me, s)) : [];
   return speak({advice, clash, dragon, kit: kitNow(data, at, live, fed)});
 }

@@ -140,12 +140,12 @@ const LAND = {
   Ocean: {what: 'có thêm bụi cỏ', us: ({who, me, key}) => key ? `dùng ${me ? key : `${key} của ${who}`} từ trong bụi để bắt lẻ` : me ? 'phục kích trong bụi trước khi tranh Rồng' : `để ${who} phục kích trước khi tranh Rồng`, them: ({who, key}) => `cắm mắt trước khi đi qua, đề phòng ${key ? `${key} của ` : ''}${who}`},
   Infernal: {what: 'có thêm lối vào hang', us: ({who, me}) => me ? 'vòng sang cánh rồi mới lao vào' : `chờ ${who} vòng sang cánh rồi mới giao tranh`, them: ({who}) => `đề phòng ${who} áp sát từ bên cánh`},
 };
-/** Loại Rồng kế tiếp chỉ biết khi đã vào trận: có lợi cho đội nào hơn, địa hình mới giúp chiêu nào. `here`: đội hình chỉ gồm người đang có mặt. `press`: lúc này có nên chủ động tranh không. */
-export function dragonTalk(data, draft, here, kind, press) {
+/** Loại Rồng kế tiếp chỉ biết khi đã vào trận: có lợi cho đội nào hơn, địa hình mới giúp chiêu nào. `here`: đội hình chỉ gồm người đang có mặt. `press`: lúc này có nên chủ động tranh không. `short`: đang phải rút hoặc chờ đủ người, nên không nói cách mở giao tranh. */
+export function dragonTalk(data, draft, here, kind, {press, short}) {
   const core = coreOf(data), {vn} = data.map.dragons.find(d => d.id === kind), full = d => [{...d.allies, [d.lane]: d.me}, d.enemies], name = n => n === draft.me ? 'bạn' : n, x = dragonOf(core, ...full(draft), kind), g = groundOf(core, ...full(here), kind);
   if (!x) return [];
   const gain = x.side === 'us' ? `${vn} có lợi cho đội ta hơn, nhất là ${name(x.star)}: ${press ? 'ưu tiên tranh' : 'chỉ tranh khi địch thiếu người'}.` : x.side === 'them' ? `${vn} có lợi cho địch hơn, nhất là ${x.foe}: ${press ? 'không để địch lấy dễ dàng' : 'lấy trụ ở phía đối diện khi địch tới hang'}.` : null;
-  const {what, us, them} = LAND[kind], land = g && `Bản đồ đổi theo ${vn} thì ${what}: ${(g.side === 'us' ? us : them)({...g, me: g.who === draft.me})}.`;
+  const {what, us, them} = LAND[kind], land = g && !(short && g.side === 'us') && `Bản đồ đổi theo ${vn} thì ${what}: ${(g.side === 'us' ? us : them)({...g, me: g.who === draft.me})}.`;
   return [gain, land].some(Boolean) ? [gain, land].filter(Boolean) : [`${vn} giúp hai đội gần như nhau, nhiều nhất là ${name(x.star)} và ${x.foe}.`];
 }
 
