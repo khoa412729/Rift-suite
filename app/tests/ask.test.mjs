@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, draft, randomDraft, LANES} from './load.mjs';
-import {ORDER, mineOf, newState, reduce, slotOf} from '../src/state.js';
+import {ORDER, mineOf, newState, readState, redSide, reduce, slotOf} from '../src/state.js';
+import {runMatch} from '../src/match.js';
 import {about, factsText, analysisPrompt, picksPrompt, askTurns, readPrompt, parse, goodOf, nameOf, itemsOf, readBuild, readPicks, applyReading, matchKey, questions, failure, tidy, proof} from '../src/ask.js';
 import {LIVE} from '../src/state.js';
 
@@ -139,8 +140,46 @@ test('đọc ảnh: không rõ ai là người chơi thì đoán theo vị trí 
 test('đọc ảnh khi chưa thiết lập: vẫn ghi đủ mười tướng, thiếu gì thì quay về bước thiết lập', () => {
   const raw = {allies: ['Garen', 'Vi', 'Ahri', 'Jinx', 'Lulu'], enemies: ['Darius', 'Lee Sin', 'Zed', 'Caitlyn', 'Thresh'], bans: {}}, r = applyReading(data, newState(), raw);
   assert.deepEqual([r.state.stage, r.side, side(r.state, 'B').length, side(r.state, 'R').length], ['setup', true, 5, 5]);
-  assert.equal(applyReading(data, newState(), {...raw, me: 'Vi', lane: 'jungle'}).state.stage, 'pick', 'ảnh cho biết đủ thì vào thẳng bước chọn');
+  assert.equal(applyReading(data, newState(), {...raw, me: 'Vi', lane: 'jungle'}).state.stage, 'ready', 'ảnh cho biết đủ mười tướng và ai là bạn thì mở thẳng kế hoạch');
   assert.doesNotMatch(readPrompt(data, newState()), /undefined/);
+});
+
+// Màn hình tải trận: đủ mười tướng nhưng không ghi vị trí của ai, cũng không cho biết đội nào chọn trước.
+const LOADING = {me: 'Jarvan IV', allies: ['Sion', 'Jarvan IV', 'Twisted Fate', "Kai'Sa", 'Swain'].map(name => ({name, lane: null})), enemies: ['Dr. Mundo', 'Viego', 'Yasuo', 'Jinx', 'Morgana'].map(name => ({name, lane: null}))};
+test('ảnh màn hình tải trận gửi ngay ở trang đầu: tự tính vị trí của bạn và mở thẳng kế hoạch', () => {
+  const r = applyReading(data, newState(), LOADING), m = runMatch(data, r.state);
+  assert.deepEqual([r.state.stage, r.state.playerRole, mineOf(r.state), r.lane], ['ready', 'jungle', 'Jarvan IV', true]);
+  assert.deepEqual([m.draft.allies, m.draft.enemies], [{baron: 'Sion', mid: 'Twisted Fate', dragon: "Kai'Sa", support: 'Swain'}, {baron: 'Dr. Mundo', jungle: 'Viego', mid: 'Yasuo', dragon: 'Jinx', support: 'Morgana'}]);
+  assert.equal(applyReading(data, newState(), {...LOADING, unsure: ['Viego']}).state.stage, 'pick', 'còn tướng chưa chắc thì dừng ở bước chọn để xem lại');
+  assert.equal(applyReading(data, setUp({playerRole: 'mid'}), LOADING).lane, false, 'đã chọn vị trí thì không phải đoán');
+});
+
+test('ảnh không cho biết đội nào chọn trước: không khẳng định Bùa Đỏ ở phía nào cho tới khi người chơi chọn bên', () => {
+  const {state} = applyReading(data, newState(), LOADING);
+  assert.equal(redSide(state), null);
+  assert.equal(runMatch(data, state).slot, null, 'cũng không ghi lượt chọn mà ảnh không cho biết');
+  assert.equal(redSide(readState(JSON.parse(JSON.stringify(state)), data).state), null, 'mở lại trận đã lưu vẫn nhớ là chưa biết');
+  assert.deepEqual([redSide(setUp({draftSide: 'first'}, state)), redSide(setUp({draftSide: 'second'}, state))], ['dragon', 'baron']);
+  assert.equal(mineOf(setUp({draftSide: 'second'}, state)), 'Jarvan IV');
+  assert.equal(redSide(applyReading(data, setUp({draftSide: 'second'}), LOADING).state), 'baron', 'đã chọn bên từ trước thì dùng bên đó');
+});
+
+test('ảnh đọc được tới đâu thì app hiện được tới đó: thiếu vị trí, thiếu người, không rõ ai là bạn', () => {
+  const five = LOADING.allies, foes = LOADING.enemies;
+  for (const set of [{}, {pickOrder: 5}, {draftSide: 'second'}, {playerRole: 'mid'}, {draftSide: 'first', pickOrder: 2}]) for (const allies of [[], five.slice(0, 1), five.slice(0, 3), five]) for (const enemies of [[], foes]) for (const me of [null, 'Jarvan IV', 'Swain', 'Viego']) {
+    if (!allies.length && !enemies.length) continue;
+    const {state: s} = applyReading(data, setUp(set), {me, allies, enemies}), said = JSON.stringify([set, allies.length, enemies.length, me]), m = runMatch(data, s);
+    assert.equal(Boolean(mineOf(s)) && !s.playerRole, false, `biết tướng của bạn mà không biết vị trí: ${said}`);
+    if (m) assert.ok(m.phases.length && m.loadout.items.length, said);
+  }
+  const broken = {...newState(), draftSide: 'first', pickOrder: 2, draft: {...newState().draft, B2: {champion: 'Jarvan IV', role: null}}};
+  assert.equal(runMatch(data, broken), null, 'trận lỗi đã lưu trên máy vẫn mở lại được');
+});
+
+test('đọc ảnh: lời dặn cho Claude nói cách đọc màn hình tải trận', () => {
+  const said = readPrompt(data, newState());
+  assert.match(said, /màn hình tải trận, hai đội là hai hàng/);
+  assert.match(said, /Trừng Phạt/);
 });
 
 test('tên tướng: nhận tên gọi tắt, bỏ dấu, tên kèm chú thích; không đoán bừa', () => {

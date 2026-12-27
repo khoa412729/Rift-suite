@@ -10,7 +10,9 @@
 .ai-top .ai-bar, .mod-body > .ai-bar:first-child { margin-top: 0; }
 .ai-bar p { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .ai-bar .btn { flex: none; margin: 0; min-height: 44px; }
-.ai-bar.done { border-color: #303b49; background-color: #1c2632; }
+.ai-bar.done { flex-wrap: wrap; border-color: #303b49; background-color: #1c2632; }
+.ai-who { flex: 1 0 100%; }
+.ai-who .foe-btn { min-height: 74px; border-color: #3a4757; }
 .ai-bar.bad { border-color: #f87171; background-color: #302029; }
 .acts .btn { flex: 1 1 auto; padding: 8px 12px; }
 .spin { display: inline-block; width: 14px; height: 14px; margin-right: 9px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; vertical-align: -2px; animation: turn .9s linear infinite; }

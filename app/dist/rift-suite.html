@@ -3117,7 +3117,7 @@ const emptyDraft = () => Object.fromEntries(ORDER.map(id => [id, {champion: null
 
 const newState = ({matchId = 1, championPool = [], playerRole = null, meta = 1} = {}) => ({
 v: VERSION, matchId, stage: 'setup',
-draftSide: null, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
+draftSide: null, sideGuessed: false, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
 allyBans: five(), enemyBans: five(), myBan: null, draft: emptyDraft(),
 confirmed: {setup: false, ban: false, pick: false}, live: LIVE,
 overrides: {scope: 'turn', poolAllRoles: false, meta},
@@ -3126,7 +3126,7 @@ overrides: {scope: 'turn', poolAllRoles: false, meta},
 const slotOf = s => s.draftSide && s.pickOrder ? `${s.draftSide === 'first' ? 'B' : 'R'}${s.pickOrder}` : null;
 const sideOf = (s, id) => !s.draftSide ? null : (id[0] === 'B') === (s.draftSide === 'first') ? 'ally' : 'enemy';
 const mineOf = s => s.draft[slotOf(s)]?.champion ?? null;
-const redSide = s => ({first: 'dragon', second: 'baron'})[s.draftSide] ?? null;
+const redSide = s => s.sideGuessed ? null : ({first: 'dragon', second: 'baron'})[s.draftSide] ?? null;
 const setupReady = s => Boolean(s.draftSide && s.pickOrder && s.playerRole);
 const draftDone = s => ORDER.every(id => s.draft[id].champion);
 const backupPool = s => s.championPool.filter(n => n !== s.intendedPrimary);
@@ -3179,7 +3179,7 @@ return a.type !== 'LOAD' && next.live.bought.length && mineOf(next) !== mineOf(s
 function change(s, a) {
 switch (a.type) {
 case 'SETUP': {
-const next = {...s, ...a.change}, flip = s.draftSide && next.draftSide && s.draftSide !== next.draftSide, across = id => id && flip ? (id[0] === 'B' ? 'R' : 'B') + id[1] : id, before = across(slotOf(s));
+const next = {...s, ...a.change, sideGuessed: s.sideGuessed && !a.change.draftSide}, flip = s.draftSide && next.draftSide && s.draftSide !== next.draftSide, across = id => id && flip ? (id[0] === 'B' ? 'R' : 'B') + id[1] : id, before = across(slotOf(s));
 if (flip) next.draft = Object.fromEntries(ORDER.map(id => [id, s.draft[across(id)]]));
 if (before && before !== slotOf(next)) next.draft = {...next.draft, [before]: {...next.draft[before], role: null}};
 return settle(next);
@@ -3247,6 +3247,7 @@ if (!raw.draft && !raw.championPool && !raw.allyBans) return {state: null, issue
 const issues = [], known = n => typeof n === 'string' && Object.hasOwn(data.champions, n), o = raw.overrides ?? {}, short = n => String(n).slice(0, 24);
 const s = newState({matchId: Number.isInteger(raw.matchId) && raw.matchId > 0 ? raw.matchId : 1});
 s.draftSide = ['first', 'second'].includes(raw.draftSide) ? raw.draftSide : null;
+s.sideGuessed = raw.sideGuessed === true && s.draftSide !== null;
 s.pickOrder = [1, 2, 3, 4, 5].includes(raw.pickOrder) ? raw.pickOrder : null;
 s.playerRole = LANES.includes(raw.playerRole) ? raw.playerRole : null;
 s.intendedPrimary = known(raw.intendedPrimary) ? raw.intendedPrimary : null;
@@ -3521,7 +3522,7 @@ function Setup() {
 const {data, s, act, pick} = useApp(), set = change => act({type: 'SETUP', change}), mine = slotOf(s), prefix = s.draftSide === 'second' ? 'R' : 'B', pool = backupPool(s), lack = missingSetup(s);
 return html`<div class="stage setup">
 <${Module} title="Lượt chọn" icon="git-branch" id="draft-position">
-<div class="sides">${SIDES.map(x => html`<button key=${x.id} type="button" class=${cx('side-card', s.draftSide === x.id && 'on')} aria-pressed=${s.draftSide === x.id} data-side=${x.id} onClick=${() => set({draftSide: x.id})}><strong>${x.name}</strong><span class="side-ids">${x.ids}</span><small>${x.text}</small></button>`)}</div>
+<div class="sides">${SIDES.map(x => html`<button key=${x.id} type="button" class=${cx('side-card', !s.sideGuessed && s.draftSide === x.id && 'on')} aria-pressed=${!s.sideGuessed && s.draftSide === x.id} data-side=${x.id} onClick=${() => set({draftSide: x.id})}><strong>${x.name}</strong><span class="side-ids">${x.ids}</span><small>${x.text}</small></button>`)}</div>
 <h3 class="label">Bạn chọn thứ mấy trong đội</h3>
 <div class="orders" role="group" aria-label="Bạn chọn thứ mấy trong đội">${[1, 2, 3, 4, 5].map(n => html`<button key=${n} type="button" class=${cx('order', s.pickOrder === n && 'on')} aria-pressed=${s.pickOrder === n} data-order=${n} aria-label=${`Lượt ${n}${s.draftSide ? `, ${prefix}${n}` : ''}`} onClick=${() => set({pickOrder: n})}><small>Lượt</small><b>${n}</b></button>`)}</div>
 <${Rail} rounds=${ROUNDS} side=${id => sideOf(s, id)} mine=${mine} />
@@ -3540,7 +3541,7 @@ ${!pool.length && html`<${Empty}>Không bắt buộc. Khi có danh sách này, g
 <//>
 <${Module} title="Tóm tắt thiết lập" icon="list-checks" id="match-configuration" class="config">
 <dl class="config-grid">
-<div><dt>Bên chọn</dt><dd class=${s.draftSide ? '' : 'void'}>${s.draftSide ? s.draftSide === 'first' ? 'Chọn trước' : 'Chọn sau' : 'Chưa chọn'}</dd></div>
+<div><dt>Bên chọn</dt><dd class=${s.draftSide && !s.sideGuessed ? '' : 'void'}>${s.sideGuessed ? 'Chưa rõ' : s.draftSide ? s.draftSide === 'first' ? 'Chọn trước' : 'Chọn sau' : 'Chưa chọn'}</dd></div>
 <div><dt>Lượt của bạn</dt><dd class=${mine ? 'gold' : 'void'}>${mine ?? (s.pickOrder ? `Lượt ${s.pickOrder}` : 'Chưa chọn')}</dd></div>
 <div><dt>Vị trí</dt><dd class=${s.playerRole ? '' : 'void'}>${s.playerRole ? LANE_NAME[s.playerRole] : 'Chưa chọn'}</dd></div>
 <div><dt>Tướng dự định</dt><dd class=${s.intendedPrimary ? '' : 'void'}>${s.intendedPrimary ?? 'Chưa chọn'}</dd></div>
@@ -5344,7 +5345,7 @@ return out.join(' ');
 
 function runMatch(data, s) {
 const me = mineOf(s);
-if (!me) return null;
+if (!me || !s.playerRole) return null;
 const all = seats(s), at = resolveRoles(data, s, all), of = side => all.filter(x => x.side === side && x.champion).map(x => ({name: x.champion, id: x.id, mine: x.mine, ...at[x.id]})).sort((a, b) => LANES.indexOf(a.role) - LANES.indexOf(b.role)), us = of('ally'), them = of('enemy');
 const map = l => Object.fromEntries(l.filter(x => !x.mine && x.role).map(x => [x.role, x.name])), draft = {lane: s.playerRole, me, allies: map(us), enemies: map(them), bans: banNames(s), pool: {}, plan: null, metaWeight: s.overrides.meta};
 const plan = makePlan(data, draft, {red: redSide(s)}), names = us.map(x => x.name), foes = them.map(x => x.name), vn = vnOf(data);
@@ -5352,7 +5353,7 @@ const mate = draft.allies[{dragon: 'support', support: 'dragon'}[draft.lane]], t
 const lane = mate && !team.pairs.some(p => p.who.includes(me) && p.who.includes(mate)) ? laneCombo(data, me, mate) : null;
 if (lane) team.pairs.splice(team.pairs[0]?.w > 2.5 ? 1 : 0, 0, {who: [me, mate], w: 2, text: lane});
 const comp = (l, lanes, others) => { const c = readComp(data, l, lanes, others); return {names: l, style: c.style?.name ?? null, plan: c.style?.plan ?? null, note: c.style?.note ?? null, gap: c.gaps[0]?.text ?? null, damage: damageProfile(data, l)}; };
-const m = {me, draft, slot: slotOf(s), full: us.length + them.length === 10, us, them, plan, team, wrong: wrongLane(data, me, draft.lane), loadout: loadout(data, draft), targets: targets(data, draft, plan)};
+const m = {me, draft, slot: s.sideGuessed ? null : slotOf(s), full: us.length + them.length === 10, us, them, plan, team, wrong: wrongLane(data, me, draft.lane), loadout: loadout(data, draft), targets: targets(data, draft, plan)};
 const fight = {roles: [['Mở giao tranh', plan.roles.engage], ['Sát thương chính', plan.roles.carry], ['Bảo vệ', plan.roles.peel]].filter(r => r[1]).map(([title, name]) => ({title, name})), saves: plan.threats.filter(t => t.tip).map(t => ({name: t.name, text: t.tip}))};
 const mine = evaluate(data, view(data, s, 'full'), me);
 Object.assign(m, {
@@ -5476,7 +5477,7 @@ return html`<ol class=${cx('beat', small && 'small')}>${marks.map((x, i) => html
 function Course({m, phase, setPhase}) {
 const {beat, lane} = m.rivals, {path} = m.plan, red = redSide(useApp().s);
 return html`${beat && html`<div class="beat-box"><h3 class="label">${lane === 'jungle' ? 'Sức mạnh so với tướng đi rừng địch' : 'Sức mạnh ở đường của bạn'}</h3><${Beat} marks=${beat.marks} /></div>`}
-${path && html`<div id="map-side"><h3 class="label">Bản đồ ${red === 'dragon' ? 'xuôi' : 'ngược'}</h3><p>Bùa Đỏ của đội ta ở phía ${red === 'dragon' ? 'Rồng, Bùa Xanh ở phía Baron' : 'Baron, Bùa Xanh ở phía Rồng'}.</p></div>`}
+${path && html`<div id="map-side"><h3 class="label">Bản đồ${red ? red === 'dragon' ? ' xuôi' : ' ngược' : ''}</h3><p>${red ? `Bùa Đỏ của đội ta ở phía ${red === 'dragon' ? 'Rồng, Bùa Xanh ở phía Baron' : 'Baron, Bùa Xanh ở phía Rồng'}.` : 'Chưa rõ đội nào chọn trước nên chưa biết Bùa Đỏ ở phía nào. Chọn bên ở bước Thiết lập.'}</p></div>`}
 <div class="phase-pick"><${Segmented} label="Giai đoạn của trận" value=${phase} onChange=${setPhase} options=${m.phases.map(p => ({id: p.id, name: p.title}))} /></div>
 <div class="phases">${m.phases.map(p => html`<section key=${p.id} data-phase=${p.id} class=${cx('phase', phase === p.id && 'on')}><h3><${Icon} name=${PHASE_ICON[p.id]} size=${17} />${p.title}</h3><${Rows} list=${p.lines} /></section>`)}</div>`;
 }

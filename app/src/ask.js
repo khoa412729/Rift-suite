@@ -6,7 +6,7 @@ import {readTeam, gapsOf, powerOf} from './team.js';
 import {duel} from './lab.js';
 import {combos} from './why.js';
 import {scorePick, suggestPicks, suggestBans, assignLanes} from './pick.js';
-import {ORDER, mineOf, banNames, readState} from './state.js';
+import {ORDER, mineOf, banNames, draftDone, readState} from './state.js';
 import {search} from './search.js';
 import {speak} from './speak.js';
 import {makeBuild} from './build.js';
@@ -176,6 +176,7 @@ export function readPrompt(data, s) {
   return `Ảnh đính kèm là màn hình Liên Minh Huyền Thoại: Tốc Chiến (Wild Rift), thường là màn hình cấm chọn hoặc màn hình tải trận. Nhận ra các tướng trong ảnh và ghi lại đội hình.
 
 - Ở màn hình cấm chọn, đội của người chơi thường nằm bên trái, đội địch bên phải, tướng bị cấm là các ảnh nhỏ phía trên. Đọc theo thứ tự từ trên xuống.
+- Ở màn hình tải trận, hai đội là hai hàng năm ô, đọc từ trái sang phải. Trong mỗi ô, dòng trên là tên tướng hoặc tên trang phục, dòng dưới là tên người chơi. Ô có tên người chơi khác màu với chín ô còn lại là của người chơi: ghi tướng đó vào "me", hàng đó là "allies". Ô mang phép Trừng Phạt là người đi rừng, ghi "lane" là jungle.
 - Chỉ ghi tướng đã được chọn hoặc bị cấm. Bỏ qua ô trống và lưới tướng dùng để chọn.
 - Nhận tướng theo ảnh, theo tên hiện trên màn hình, kể cả khi đang mặc trang phục. Tên người chơi không phải tên tướng.
 - Chưa chắc chắn về tướng nào thì vẫn ghi khả năng cao nhất và thêm tên đó vào "unsure". Hoàn toàn không nhận ra thì bỏ qua.
@@ -267,10 +268,13 @@ export function applyReading(data, s, raw) {
   const side = l => list(l).map(read).filter(Boolean).slice(0, 5), us = side(raw?.allies), them = side(raw?.enemies), said = nameOf(data, raw?.me);
   if (said && us.length && us.length < 5 && !seen.has(said)) { seen.add(said); us.push({name: said, lane: null}); }
   const ours = side(raw?.bans?.allies), theirs = side(raw?.bans?.enemies), count = us.length + them.length + ours.length + theirs.length;
-  if (!count) return {state: s, unknown, unsure: [], guessed: false, side: false, count};
+  if (!count) return {state: s, unknown, unsure: [], guessed: false, lane: false, side: false, who: [], count};
 
-  const has = n => n && us.some(x => x.name === n), old = mineOf(s), lane = has(said) ? us.find(x => x.name === said).lane ?? (LANES.includes(raw?.lane) ? raw.lane : s.playerRole) : s.playerRole;
-  const sure = [said, old].find(has) ?? us.find(x => x.lane && x.lane === lane)?.name ?? null, guess = !sure && lane && us.length === 5 ? assignLanes(data, us.map(x => x.name), {}, LANES)[lane] ?? null : null, me = sure ?? guess;
+  const has = n => n && us.some(x => x.name === n), old = mineOf(s), told = has(said) ? us.find(x => x.name === said).lane ?? (LANES.includes(raw?.lane) ? raw.lane : s.playerRole) : s.playerRole;
+  const sure = [said, old].find(has) ?? us.find(x => x.lane && x.lane === told)?.name ?? null;
+  // Màn hình tải trận không ghi vị trí của ai: tính từ cả đội, giữ những vị trí ảnh có ghi.
+  const spots = assignLanes(data, us.map(x => x.name), Object.fromEntries(us.filter(x => x.lane).map(x => [x.lane, x.name])), LANES);
+  const guess = !sure && told && us.length === 5 ? spots[told] ?? null : null, me = sure ?? guess, lane = told ?? (me ? LANES.find(l => spots[l] === me) ?? null : null);
   const draftSide = s.draftSide ?? 'first', pickOrder = me ? us.findIndex(x => x.name === me) + 1 : s.pickOrder, [a, b] = draftSide === 'first' ? ['B', 'R'] : ['R', 'B'], draft = {...s.draft}, none = {champion: null, role: null};
   // Chưa biết đâu là tướng của người chơi thì chừa đúng lượt của người chơi.
   const put = (team, key, skip) => { const rest = [...team]; for (const i of [1, 2, 3, 4, 5]) { const x = i === skip ? null : rest.shift(); draft[key + i] = x ? {champion: x.name, role: x.lane} : none; } };
@@ -282,9 +286,11 @@ export function applyReading(data, s, raw) {
   // Ảnh không cho biết tướng nào do chính người chơi cấm, nên giữ tướng đã ghi từ trước.
   const five = l => [0, 1, 2, 3, 4].map(i => l[i] ?? null), keep = l => l.map(n => fresh.has(n) ? null : n), foes = theirs.map(x => x.name), mine = s.myBan && !seen.has(s.myBan) ? s.myBan : ours.some(x => x.name === s.myBan) ? s.myBan : null;
   const allyBans = ours.length ? five([...new Set([...mine ? [mine] : [], ...ours.map(x => x.name)])]) : keep(s.allyBans).map(n => foes.includes(n) ? null : n), enemyBans = foes.length ? five(foes) : keep(s.enemyBans).map(n => ours.some(x => x.name === n) ? null : n);
-  const {state} = readState({...s, draftSide, pickOrder, playerRole: lane, draft, allyBans, enemyBans, myBan: mine, confirmed: {setup: true, ban: true, pick: false}, stage: 'pick'}, data);
-  const here = new Set([...ORDER.map(id => state.draft[id].champion), ...banNames(state)]);
-  return {state, unknown, unsure: [...new Set(list(raw?.unsure).map(n => nameOf(data, n?.name ?? n)))].filter(n => here.has(n)), guessed: Boolean(guess), side: !s.draftSide, count};
+  const {state: filled} = readState({...s, draftSide, sideGuessed: s.sideGuessed || !s.draftSide, pickOrder, playerRole: lane, draft, allyBans, enemyBans, myBan: mine, confirmed: {setup: true, ban: true, pick: false}, stage: 'pick'}, data);
+  const here = new Set([...ORDER.map(id => filled.draft[id].champion), ...banNames(filled)]), unsure = [...new Set(list(raw?.unsure).map(n => nameOf(data, n?.name ?? n)))].filter(n => here.has(n));
+  // Đủ mười tướng, biết ai là bạn và không còn tướng nào phải xem lại thì mở thẳng kế hoạch: ở màn hình tải trận không còn thời gian đi qua từng bước.
+  const state = me && filled.stage === 'pick' && draftDone(filled) && !unsure.length ? {...filled, confirmed: {...filled.confirmed, pick: true}, stage: 'ready'} : filled;
+  return {state, unknown, unsure, guessed: Boolean(guess), lane: Boolean(me && !told), side: state.sideGuessed, who: me || us.length < 5 ? [] : us.map(x => x.name), count};
 }
 
 /** Dấu của một trận: đội hình hoặc bên chọn đổi thì nội dung AI đã viết không còn dùng được, vì bùa của hai đội đổi phía. */

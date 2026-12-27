@@ -19,7 +19,7 @@ const emptyDraft = () => Object.fromEntries(ORDER.map(id => [id, {champion: null
 
 export const newState = ({matchId = 1, championPool = [], playerRole = null, meta = 1} = {}) => ({
   v: VERSION, matchId, stage: 'setup',
-  draftSide: null, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
+  draftSide: null, sideGuessed: false, pickOrder: null, playerRole, intendedPrimary: null, championPool: [...championPool],
   allyBans: five(), enemyBans: five(), myBan: null, draft: emptyDraft(),
   confirmed: {setup: false, ban: false, pick: false}, live: LIVE,
   overrides: {scope: 'turn', poolAllRoles: false, meta},
@@ -29,8 +29,9 @@ export const slotOf = s => s.draftSide && s.pickOrder ? `${s.draftSide === 'firs
 /** Lượt này thuộc đội ta, đội địch, hay chưa biết vì chưa chọn bên. */
 export const sideOf = (s, id) => !s.draftSide ? null : (id[0] === 'B') === (s.draftSide === 'first') ? 'ally' : 'enemy';
 export const mineOf = s => s.draft[slotOf(s)]?.champion ?? null;
-/** Bùa Đỏ của đội ta nằm phía nào. Đội chọn trước là đội xanh, đội chọn sau là đội đỏ và thấy bản đồ xoay 180 độ. */
-export const redSide = s => ({first: 'dragon', second: 'baron'})[s.draftSide] ?? null;
+/** Bùa Đỏ của đội ta nằm phía nào. Đội chọn trước là đội xanh, đội chọn sau là đội đỏ và thấy bản đồ xoay 180 độ.
+ *  Bên chọn chỉ mới tạm ghi (`sideGuessed`: đọc từ ảnh không cho biết ai chọn trước) thì xem như chưa biết. */
+export const redSide = s => s.sideGuessed ? null : ({first: 'dragon', second: 'baron'})[s.draftSide] ?? null;
 export const setupReady = s => Boolean(s.draftSide && s.pickOrder && s.playerRole);
 export const draftDone = s => ORDER.every(id => s.draft[id].champion);
 /** Tướng thường dùng, không lặp lại tướng dự định. */
@@ -90,7 +91,7 @@ export function reduce(s, a) {
 function change(s, a) {
   switch (a.type) {
     case 'SETUP': {
-      const next = {...s, ...a.change}, flip = s.draftSide && next.draftSide && s.draftSide !== next.draftSide, across = id => id && flip ? (id[0] === 'B' ? 'R' : 'B') + id[1] : id, before = across(slotOf(s));
+      const next = {...s, ...a.change, sideGuessed: s.sideGuessed && !a.change.draftSide}, flip = s.draftSide && next.draftSide && s.draftSide !== next.draftSide, across = id => id && flip ? (id[0] === 'B' ? 'R' : 'B') + id[1] : id, before = across(slotOf(s));
       // Sửa bên chọn thì tướng đã ghi cho đội ta vẫn là của đội ta.
       if (flip) next.draft = Object.fromEntries(ORDER.map(id => [id, s.draft[across(id)]]));
       // Đổi ghế thì ghế cũ không còn mang vị trí của người chơi.
@@ -166,6 +167,7 @@ export function readState(given, data, {pool = null} = {}) {
   const issues = [], known = n => typeof n === 'string' && Object.hasOwn(data.champions, n), o = raw.overrides ?? {}, short = n => String(n).slice(0, 24);
   const s = newState({matchId: Number.isInteger(raw.matchId) && raw.matchId > 0 ? raw.matchId : 1});
   s.draftSide = ['first', 'second'].includes(raw.draftSide) ? raw.draftSide : null;
+  s.sideGuessed = raw.sideGuessed === true && s.draftSide !== null;
   s.pickOrder = [1, 2, 3, 4, 5].includes(raw.pickOrder) ? raw.pickOrder : null;
   s.playerRole = LANES.includes(raw.playerRole) ? raw.playerRole : null;
   s.intendedPrimary = known(raw.intendedPrimary) ? raw.intendedPrimary : null;
