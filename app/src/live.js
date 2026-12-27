@@ -108,7 +108,8 @@ export function runLive(data, m, live) {
   const fed = live.foe ? whenFed(data, {...now, enemies: draft.enemies}, plan, live.foe, m.loadout?.spells) : null, gone = live.ally && live.away.includes(live.ally), rides = Boolean(rideLines(data, at));
   // Người vắng mặt không được giao việc gì ở bất cứ khối nào.
   const moment = live.away.length ? makePlan(data, now) : plan;
-  if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), mode === 'leave' || mode === 'take').filter(Boolean).forEach(x => add(x.tag, null, [x.text]));
+  // Lúc này phải rút hoặc phải chờ thì thế trận chung là việc của lúc đủ người trở lại.
+  if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), mode === 'leave' || mode === 'take').filter(Boolean).forEach((x, i) => add(!i && ['leave', 'wait'].includes(mode) ? 'Khi đủ người trở lại' : x.tag, null, [x.text]));
   if (live.self !== 'even' && (foes || !m.them.length)) add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [heldLine(data, now, mode, prize, live.team === 'behind') ?? moment.states[live.self]]);
   // Đã bảo cùng đội đi bắt người này thì không dặn thêm là đừng đấu tay đôi.
   const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));

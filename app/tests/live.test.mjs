@@ -182,7 +182,7 @@ test('khối "Nên làm" cũng không giao việc cho người vắng mặt, kh�
   let left = 0;
   for (let i = 0; i < 90; i++) {
     const m = runMatch(data, randomMatch(i + 8100)), foes = m.them.map(x => x.name), mates = m.us.filter(x => !x.mine).map(x => x.name), ally = mates[(i + 1) % 4], away = [mates[i % 4], ...i % 3 ? [foes[i % 5]] : [mates[(i + 2) % 4]], ...i % 3 === 2 ? [foes[(i + 2) % 5]] : []];
-    const x = now(m, {team: 'behind', self: 'behind', ally, away}), said = x.advice.filter(l => !/^Đội /.test(l.tag ?? '')).map(l => l.text).join(' | '), leave = away.filter(n => mates.includes(n)).length > away.filter(n => foes.includes(n)).length;
+    const x = now(m, {team: 'behind', self: 'behind', ally, away}), said = x.advice.filter(l => !/^(Đội |Khi đủ người trở lại$)/.test(l.tag ?? '')).map(l => l.text).join(' | '), leave = away.filter(n => mates.includes(n)).length > away.filter(n => foes.includes(n)).length;
     for (const n of away) assert.ok(!mentions(said, n), `#${i} ${m.me}: ${n} vắng mặt mà vẫn có "${said}"`);
     if (leave) { left++; assert.ok(!x.advice.some(l => l.tag === 'Địch lấy Rồng hoặc Baron'), `#${i}: ${said}`); for (const l of x.advice.filter(l => l.about === ally)) assert.doesNotMatch(l.text, /[Vv]ào giao tranh|phản công|[Dd]ồn sát thương|ép trụ|[Hh]ạ /, `#${i} ${m.me}`); }
   }
@@ -258,6 +258,18 @@ test('lời dặn khi bạn đang mạnh không trái với việc phải rút, 
   const wait = now(m, {self: 'ahead', away: ['Jinx', 'Nami']}); assert.match(wait.clash.verdict, /không chủ động giao tranh/); assert.ok(mine(wait)); assert.doesNotMatch(mine(wait), push);
   assert.match(now(m, {self: 'behind', away: ['Garen', 'Lee Sin', 'Ahri']}).advice.find(l => l.tag === 'Bạn đang yếu').text, /cùng đội.*Baron/, 'đội lấy Baron thì không bảo ở lại ăn lính');
   assert.equal(mine(now(m, {self: 'ahead', away: foes})), '', 'địch không còn ai thì không nói bắt ai');
+});
+
+test('đang phải rút hay phải chờ người thì lời dặn về thế trận của cả đội ghi rõ là cho lúc đủ người trở lại', () => {
+  let held = 0;
+  for (let i = 0; i < 40; i++) for (const team of ['ahead', 'even', 'behind']) {
+    const m = runMatch(data, randomMatch(i + 8300)), mates = m.us.filter(x => !x.mine).map(x => x.name), away = i % 2 ? mates.slice(0, 2) : [mates[0], m.them[0].name], x = now(m, {team, away}), stop = /lùi về trụ|không chủ động giao tranh/.test(x.clash.verdict ?? ''), pace = x.advice.find(l => /^(Nhịp trận|Đội có lợi thế|Đội bất lợi)$/.test(l.tag ?? '')), later = x.advice.find(l => l.tag === 'Khi đủ người trở lại');
+    if (stop) held++;
+    assert.equal(Boolean(pace), !stop, `#${i} ${team}: ${x.clash.verdict} ‖ ${pace?.text}`); assert.equal(Boolean(later), stop, `#${i} ${team}`);
+  }
+  assert.ok(held > 40, `${held}`);
+  const m = play('baron', 'Aatrox', [null, 'Vi', 'Orianna', 'Jinx', 'Lulu'], ['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami']);
+  assert.ok(now(m, {}).advice.some(l => l.tag === 'Nhịp trận'), 'đủ người thì vẫn là nhịp trận lúc này');
 });
 
 test('đội hình chưa đủ vẫn dùng được, không có tên bịa', () => {

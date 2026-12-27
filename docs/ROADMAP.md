@@ -231,7 +231,7 @@ Cách làm cho mỗi tướng:
 - Lý do chọn: chiêu khống chế mạnh không còn bị chê là kém giá trị chỉ vì địch ít chiêu để ngắt hay ít người áp sát; sát thương chuẩn không còn bị gọi là sát thương theo máu; "kém hiệu quả" chỉ nêu trước người có giáp hoặc kháng phép cao thật. Điểm xếp hạng giữ nguyên, chỉ đổi lý do được nêu.
 - Dồn chiêu từ xa: câu lúc đang mạnh nêu bắt ai, bằng chiêu nào, đợi địch dùng chiêu gì; câu cuối trận nêu ai dễ áp sát mình nhất, hoặc hạ xong người đầu thì chuyển sang ai.
 - Không trái nhau: khống chế đã dành cho mục tiêu của mình thì lời dặn chung không bảo dành cho kẻ áp sát; mục tiêu cũng đang mạnh thì dặn đi bắt cùng đồng đội.
-- Dung lượng: giới hạn mỗi file nới từ 2,5 lên 3 MB vì mỗi tướng thêm một phần riêng.
+- Dung lượng: chủ dự án bỏ giới hạn dung lượng của file, vì file chạy offline và mỗi tướng sẽ thêm một phần riêng.
 
 ## Luật giữ hướng
 

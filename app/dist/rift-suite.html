@@ -5450,7 +5450,7 @@ const {draft} = m, core = data.core && coreOf(data), power = live.ally && core ?
 const {text: verdict, mode, prize, smite} = m.them.length ? chance(data, at, live.away) : {text: null}, here = side => Object.fromEntries(Object.entries(draft[side]).filter(([, n]) => !live.away.includes(n))), now = {...at, allies: here('allies'), enemies: here('enemies'), live: true, leave: mode === 'leave', weak: live.self === 'behind'}, foes = Object.keys(now.enemies).length;
 const fed = live.foe ? whenFed(data, {...now, enemies: draft.enemies}, plan, live.foe, m.loadout?.spells) : null, gone = live.ally && live.away.includes(live.ally), rides = Boolean(rideLines(data, at));
 const moment = live.away.length ? makePlan(data, now) : plan;
-if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), mode === 'leave' || mode === 'take').filter(Boolean).forEach(x => add(x.tag, null, [x.text]));
+if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), mode === 'leave' || mode === 'take').filter(Boolean).forEach((x, i) => add(!i && ['leave', 'wait'].includes(mode) ? 'Khi đủ người trở lại' : x.tag, null, [x.text]));
 if (live.self !== 'even' && (foes || !m.them.length)) add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [heldLine(data, now, mode, prize, live.team === 'behind') ?? moment.states[live.self]]);
 const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
 if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !l.startsWith('Không đấu tay đôi')));
