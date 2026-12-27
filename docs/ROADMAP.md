@@ -210,12 +210,17 @@ Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
 2. Đọc toàn bộ chữ app đưa ra cho mọi đường tướng đó đi, trước nhiều đội hình.
 3. Sửa Core và Lab theo nguyên tắc chung, không viết riêng cho một tướng; thêm tên tướng vào `DONE`.
-4. Chạy lại mọi bộ đề cũ, `app/tests/own.test.mjs` và bộ kiểm tra màn hình.
+4. Qua bộ đề chung `yi-lab/common.mjs`: đi lệch vị trí ở mọi đường, và 18 tình huống giữa trận (mua tiếp món nào, ai vắng mặt, ai đang mạnh, bạn đang yếu). Tướng bám vào đồng đội như Yuumi có bộ đề riêng.
+5. Chạy lại mọi bộ đề cũ, `app/tests/own.test.mjs` và bộ kiểm tra màn hình.
 
 | Tướng | Trước trận | Trong trận | Ghi chú |
 |---|---|---|---|
-| Aatrox (Baron, rừng) | 23/23 | 7/7 | Lần chấm đầu: 6/23 và 4/7 |
-| Ahri (giữa) | 24/24 | 7/7 | Lần chấm đầu: 13/24 và 3/7 |
+| Aatrox (Baron, rừng) | 39/39 | 25/25 | Đề riêng, lần chấm đầu: 6/23 và 4/7 |
+| Ahri (giữa) | 40/40 | 25/25 | Đề riêng, lần chấm đầu: 13/24 và 3/7 |
+| Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
+| Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
+
+Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Yi: 77/79 trước trận, 58/59 trong trận; thêm đề "bạn đang yếu" thì 65/68. Bộ luật chung trong `own.test.mjs` khi áp cho cả bốn tướng hỏng 14 luật ở lần đầu.
 
 **Aatrox đã làm đổi những gì cho cả suite:**
 - Đi đường: Lab chỉ ra chiêu nào của đối thủ chặn, né hay thoát khỏi chiêu chính của mình, chiêu nào phải né trước (`lab/lane.js`). Chiêu kéo được xếp trên chiêu làm chậm.
@@ -232,6 +237,14 @@ Cách làm cho mỗi tướng:
 - Dồn chiêu từ xa: câu lúc đang mạnh nêu bắt ai, bằng chiêu nào, đợi địch dùng chiêu gì; câu cuối trận nêu ai dễ áp sát mình nhất, hoặc hạ xong người đầu thì chuyển sang ai.
 - Không trái nhau: khống chế đã dành cho mục tiêu của mình thì lời dặn chung không bảo dành cho kẻ áp sát; mục tiêu cũng đang mạnh thì dặn đi bắt cùng đồng đội.
 - Dung lượng: chủ dự án bỏ giới hạn dung lượng của file, vì file chạy offline và mỗi tướng sẽ thêm một phần riêng.
+
+**Yi và Yuumi được đưa lên cùng mức với Aatrox và Ahri** (chủ dự án hỏi hai tướng này đã dùng được thật chưa; câu trả lời lúc đó là chưa trọn):
+- Yuumi: bỏ mọi câu viết cho người tự đi bộ, tự dọn lính, tự đi hạ gục, cắm mắt một mình. Thẻ của từng tướng địch nói lá chắn dành cho ai trước và khi nào được rời ra; lúc yếu thế nêu đích danh ai hạ gục được Yuumi.
+- Yi: nhiệm vụ nêu hạ ai trước rồi chuyển sang ai; cuối trận nêu ai khống chế được từ xa; chiêu 1 chỉ được dặn giữ để né cho một tướng địch, các tướng khác thì chờ họ dùng chiêu trước.
+- Người đánh gần trong một đội đánh xa: câu về lối đánh nói rõ việc của mình, không bảo tự cấu rỉa hay thả diều. Tướng nào làm sau cũng dùng chung phần này.
+- Bạn đang yếu: phần giao tranh của mọi tướng lao vào, xạ thủ và pháp sư đổi thành đi sau đồng đội, chỉ kết liễu người đã thấp máu. Trước đây câu này y như lúc cân sức.
+- Mục "Dành chiêu cho ai" chỉ còn việc của đồng đội và chiêu ngắt của mình, vì cách dùng chiêu của mình đã có ở thẻ tướng địch và từng nói khác nhau.
+- Trang bị, mọi tướng: món thêm giáp chỉ nêu tên người gây sát thương vật lý (trước đây có lúc nêu Zyra); đã có món giảm hồi máu thì không khuyên món thứ hai.
 
 ## Luật giữ hướng
 

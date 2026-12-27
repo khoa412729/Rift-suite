@@ -72,14 +72,16 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = []}, base)
       return top ? {...found, who: [top.who]} : null;
     }
     const part = list => mean(over(list, parts, null)) - mean(over(list, parts, words));
-    const whole = part(now), rows = Object.entries(seen).map(([lane, who]) => ({who, lost: whole - part(teams({...seen, [lane]: null}, 3))})).sort((a, b) => b.lost - a.lost);
+    // Món thêm giáp chỉ do người gây sát thương vật lý, thêm kháng phép chỉ do người gây sát thương phép.
+    const deals = ([lane, who]) => { const {magic} = TWIN[found.kind] ? role(core, who, lane) : {magic: 0.5}; return found.kind === 'magic' ? magic > 0.4 : found.kind !== 'physical' || magic < 0.6; };
+    const whole = part(now), rows = Object.entries(seen).filter(deals).map(([lane, who]) => ({who, lost: whole - part(teams({...seen, [lane]: null}, 3))})).sort((a, b) => b.lost - a.lost);
     const who = rows.filter((x, i) => !i || x.lost > rows[0].lost * 0.4).slice(0, 3).map(x => x.who);
     // Xuyên giáp hay sát thương theo máu: trong những người làm món này đáng giá, nêu người dày nhất trước.
     if (found.kind === 'tough') {
       const f = read(core.items[name] ?? ''), foes = now[0].team.foes, thick = n => { const u = foes.find(x => x.name === n)?.u; return !u ? 0 : ['pen', 'shred'].some(w => f.effects[w]) ? u.armor : ['mpen', 'mshred'].some(w => f.effects[w]) ? u.mr : u.hp; };
       who.sort((a, b) => thick(b) - thick(a));
     }
-    return {...found, who};
+    return who.length ? {...found, who} : null;
   };
   return {weigh, worth, why, cause, front};
 }

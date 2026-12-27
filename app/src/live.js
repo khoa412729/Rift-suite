@@ -84,7 +84,9 @@ function chance(data, draft, away) {
 /** Sáu trang bị lúc này: món đã mua giữ nguyên, phần còn lại theo việc bạn đang mạnh hay yếu và tướng địch đang mạnh. `answer`: món đáp ứng tướng đó. */
 function kitNow(data, draft, live, fed) {
   const b = makeBuild(data, draft, live.self === 'even' ? 'match' : live.self), item = n => data.items[n], bought = [...new Set(live.bought)].filter(n => item(n) && !item(n).start).slice(0, 6), clash = (n, l) => l.some(x => x !== n && (item(x).boots && item(n).boots || item(x).group && item(x).group === item(n).group));
-  const quest = i => item(i.name).group === 'quest', first = b.items.find(i => !quest(i)), rest = b.items.filter(i => !bought.includes(i.name) && !clash(i.name, bought)), need = fed?.item && !bought.includes(fed.item) && !clash(fed.item, bought) ? fed.item : null;
+  const quest = i => item(i.name).group === 'quest', first = b.items.find(i => !quest(i)), cures = n => item(n).gives.includes('antiheal'), cured = bought.some(cures);
+  // Hai món giảm hồi máu không cộng dồn: đã mua một món thì món thứ hai không còn tác dụng đó.
+  const useless = n => bought.includes(n) || clash(n, bought) || cured && cures(n), rest = b.items.filter(i => !useless(i.name)), need = fed?.item && !useless(fed.item) ? fed.item : null;
   // Món đáp ứng tướng địch đứng ngay sau một món chính và giày. Món nhiệm vụ của hỗ trợ tự nâng cấp, không phải mua.
   const begun = bought.some(n => !item(n).boots && !quest({name: n})), early = i => quest(i) || i.name === first.name && !begun || item(i.name).boots;
   if (need && bought.length < 6) {
@@ -119,6 +121,6 @@ export function runLive(data, m, live) {
   const scene = foes && !leave ? moment : null, lab = foes && !sure ? fightLines(data, now, covered) ?? rideLines(data, now) : null;
   // Người đi rừng: tướng đi rừng của địch vắng mặt thì rừng địch bỏ trống.
   const open = lab && draft.lane === 'jungle' && live.away.includes(draft.enemies.jungle) ? 'Rừng địch bỏ trống: lấy quái ở đó khi chưa có mục tiêu lớn.' : null;
-  const clash = !m.them.length ? null : {verdict, title: sure ? sure.title : scene && scene.kind !== 'split' ? scene.task.title : null, lines: (sure?.lines ?? (open ? [...lab.lines.slice(0, 2), open] : foes ? lab?.lines ?? [scene.bare] : [])).map(s => toYou(draft.me, s)).filter(t => !advice.some(x => x.text === t)), targets: scene ? targets(data, now, scene).slice(0, 3).map(t => take ? {...t, act: 'Hạ khi tới tranh'} : t) : []};
+  const clash = !m.them.length ? null : {verdict, title: sure ? sure.title : scene && scene.kind !== 'split' ? scene.task.title : null, lines: (sure?.lines ?? (open ? [...lab.lines.slice(0, 2), open] : foes ? lab?.lines ?? [scene.bare] : [])).map(s => toYou(draft.me, s)).filter(t => !advice.some(x => x.text === t)), targets: scene ? targets(data, now, scene).slice(0, 3).map(t => take ? {...t, act: scene.ward && scene.poke ? `Nhắm ${scene.poke} khi tới tranh` : 'Hạ khi tới tranh'} : t) : []};
   return speak({advice, clash, kit: kitNow(data, at, live, fed)});
 }

@@ -2,15 +2,16 @@
 import {join, wordCount} from './base.js';
 import {speak} from './speak.js';
 import {fightPlan, duelPlan, offers, trouble} from '../../lab/fight.js';
-import {ridePlan} from '../../lab/aid.js';
+import {attaches, ridePlan} from '../../lab/aid.js';
 import {gearPlan, gearShift} from '../../lab/gear.js';
 import {facePlan} from '../../lab/now.js';
+import {catchOf} from '../../lab/clash.js';
 import {sides} from '../../lab/role.js';
 
 /** Master Yi sống nhờ đòn đánh và lao vào bằng một chiêu không thể bị chọn làm mục tiêu nên có cách giao tranh riêng. */
 const CHASER = 'Master Yi';
 /** Những tướng đã đọc và sửa từng câu ở mọi bước, lần lượt theo thứ tự chữ cái. Tướng khác giữ câu viết sẵn ở phần đi đường và phần tự đánh giá. */
-export const DONE = ['Aatrox', 'Ahri'];
+export const DONE = ['Aatrox', 'Ahri', 'Master Yi', 'Yuumi'];
 const cores = new WeakMap(), plain = new WeakMap();
 const full = (core, {builds, meta}) => {
   const seen = plain.get(core) ?? [], old = seen.find(x => x.builds === builds && x.meta === meta), x = old ?? {...core, builds, meta};
@@ -23,8 +24,11 @@ export function coreOf(data) {
   return cores.get(data);
 }
 const ready = (data, me) => Boolean(data.core) && me === CHASER;
+export const done = (data, me) => Boolean(data.core) && DONE.includes(me);
+/** Tướng bám được vào đồng đội: không tự đi bộ, không tự né, không tự đi hạ gục ai. */
+export const rides = (data, me) => Boolean(data.core?.champions[me]) && attaches(coreOf(data), me);
 /** Tướng dùng phần đi đường tính từ bộ chiêu hai bên. */
-export const own = (data, me) => Boolean(data.core) && DONE.includes(me);
+export const own = (data, me) => done(data, me) && me !== CHASER && !rides(data, me);
 /** Người đẩy lẻ được ở đường Baron, tính từ bộ chiêu; tướng không có trong Core thì theo nhãn. */
 export const splits = (data, name, lane) => lane === 'baron' && (data.core?.champions[name] ? sides(coreOf(data), name, lane) : data.champions[name].tags.includes('split'));
 export const isReady = (data, me) => ready(data, me) || own(data, me);
@@ -70,8 +74,13 @@ export function fightLines(data, draft, covered = '') {
     deny && HALT[deny.kind](deny), saver && SAVES[saver.kind](saver), !draft.weak && opener && `Để ${opener.who} mở giao tranh bằng ${opener.key}, sau đó bạn mới vào.`,
   ].filter(Boolean);
   // `bare`: câu đầu bỏ phần lý do, dùng ở nơi lý do đã đứng ngay phía trên.
-  return {lines: [first, ...more].slice(0, 3), bare: waits.length && !draft.weak ? wait(many, 0) : first, target: who, thin, why: thin ? because(why) : null};
+  return {lines: [first, ...more].slice(0, 3), bare: waits.length && !draft.weak ? wait(many, 0) : first, target: who, thin, why: thin ? because(why) : null, opener: opener?.who ?? null, second: p.second, deed: deedLine(p), lasts: aloneLine(catchOf(coreOf(data), p.locks))};
 }
+
+/** Việc của người sống nhờ chiêu cuối được làm mới sau mỗi lần hạ gục: hạ ai trước, xong thì tới ai. */
+const deedLine = ({target: {who, thin}, second}) => !second ? `Hạ ${who}, sau đó lấy ngay mục tiêu gần nhất.` : thin ? `Hạ ${who} trước rồi chuyển ngay sang ${second}: mỗi lần hạ gục kéo dài R.` : `Cùng đội hạ ${who} trước rồi chuyển ngay sang ${second}: mỗi lần hạ gục kéo dài R.`;
+/** Cuối trận: ai bắt được mình từ xa thì phải biết họ ở đâu trước khi rời đội. */
+const aloneLine = grabs => grabs.length ? `Không đi một mình khi chưa rõ vị trí ${join(grabs.slice(0, 2).map(x => x.who))}: ${grabs.length > 1 ? 'hai tướng này' : 'tướng này'} khống chế được bạn từ xa.` : 'Địch khó bắt được bạn từ xa: đẩy đường xa trước khi Baron xuất hiện, quay về ngay khi đội giao tranh.';
 
 /** Mình góp được gì cho đồng đội, theo bộ chiêu. Chưa có trong Core thì trả về null. */
 export function kitOffers(data, me) { const o = data.core ? offers(coreOf(data), me) : null; return o?.known ? o : null; }
@@ -81,6 +90,7 @@ const RIDE = {
   strong: p => `${p.host} đang mạnh nhất đội.`, attacks: p => `${p.host} tận dụng tốc độ đánh và lượng máu hồi tốt nhất đội.`, damage: p => `${p.host} tận dụng lá chắn và lượng máu hồi tốt nhất đội.`,
   safe: p => `${p.host} đứng xa, khó bị khống chế hơn ${p.than}.`, lasts: p => `${p.host} trụ lâu hơn ${p.than} trong giao tranh nên nhận được nhiều máu hồi hơn.`,
 };
+const hostLine = (host, grabs) => grabs.length ? `Bám ${host} ngay khi cả đội tập hợp, không cùng ${host} tách khỏi đội: ${join(grabs.slice(0, 2).map(x => x.who))} bắt được ${host} từ xa.` : `Địch khó bắt được ${host} từ xa: cùng ${host} đẩy đường trước khi Baron xuất hiện, quay về khi đội tập hợp.`;
 /** Tướng bám vào đồng đội: bám ai, để dành chiêu cho lúc nào, người đó gục thì chuyển sang ai. Tướng khác, hoặc chưa có đồng đội nào, thì trả về null. */
 export function rideLines(data, draft) {
   const p = data.core ? ridePlan(coreOf(data), draft) : null;
@@ -91,8 +101,10 @@ export function rideLines(data, draft) {
   const first = star && !(p.when === 'dive' && two.includes(star)) ? p.when === 'dive' ? `Bám ${host}, dành ${shield} để đối phó ${star}, giữ ${ult} tới khi ${rush} áp sát.` : p.when === 'lock' && danger.who !== star ? `Bám ${host}, dành ${shield} cho ${star} trước, sau đó tới ${danger.key} của ${danger.who}.` : `Bám ${host}, dành ${shield} để đối phó ${star}.` : p.when === 'dive' ? `Bám ${host}, giữ ${shield} và ${ult} tới khi ${rush} áp sát.` : p.when === 'lock' ? `Bám ${host}, giữ ${shield} để tạo lá chắn khi ${danger.who} dùng ${danger.key}.`
     : p.why === 'attacks' ? `Bám ${host}, dùng ${shield} ngay khi ${host} bắt đầu đánh để tăng tốc độ đánh.` : `Bám ${host}, dùng ${shield} ngay khi ${host} bị tấn công để tạo lá chắn.`;
   return {
-    host, next, hits: p.hits, shield, ult, why: next ? RIDE[p.why](p) : null, // Lá chắn chỉ dành được cho một, hai người: danh sách mục tiêu phải nêu đúng những người mà câu giao tranh nhắc tới.
+    host, next, hits: p.hits, shield, ult, poke: p.poke, why: next ? RIDE[p.why](p) : null, // Lá chắn chỉ dành được cho một, hai người: danh sách mục tiêu phải nêu đúng những người mà câu giao tranh nhắc tới.
     guard: {act: `Giữ ${shield} chờ sẵn`, who: [...new Set([star, ...p.when === 'dive' ? two : p.when === 'lock' ? [danger.who] : []])].filter(Boolean).slice(0, 2), rush: p.when === 'dive' ? p.rush : [], why: p.when === 'lock' ? `Có khống chế nguy hiểm nhất với ${host}: ${danger.key}.` : null},
+    // Người được bám bị bắt từ xa thì cả hai cùng gục, nên cuối trận phải biết những người đó ở đâu.
+    lasts: hostLine(host, catchOf(coreOf(data), Object.values(draft.enemies).flatMap(n => trouble(coreOf(data), host, n)).filter(x => x.group === 'lock'))),
     lines: [first, p.when !== 'dive' && follow && `Dùng ${ult} ngay sau ${follow.key} của ${follow.who}, khi địch còn bị khống chế.`, next && `Khi ${host} bị hạ gục, chuyển sang ${next} ngay.`].filter(Boolean),
   };
 }
@@ -101,7 +113,7 @@ export function rideLane(data, draft, mate, foes, marks) {
   const p = data.core && draft.lane === 'support' && foes.length ? ridePlan(coreOf(data), draft) : null;
   if (!p) return null;
   const them = join(foes), edge = marks[0] + marks[1], who = mate ?? 'đồng đội', lead = edge > 0 ? `${mate ? `Bạn và ${mate}` : 'Bạn'} mạnh hơn ${them} ở đầu trận` : edge < 0 ? `${them} mạnh hơn ở đầu trận` : `Cân sức với ${them}`;
-  return p.leave ? {text: `${lead}: chỉ rời ${who} khi ${p.leave.who} đã dùng ${p.leave.key}.`, free: false} : {text: `${lead}: rời ${who} đánh một đòn mỗi khi nội tại hồi xong, sau đó bám lại ngay.`, free: true};
+  return p.leave ? {text: `${lead}: chỉ rời ${who} đánh một đòn khi ${p.leave.who} đã dùng ${p.leave.key}.`, free: false} : {text: `${lead}: rời ${who} đánh một đòn mỗi khi nội tại hồi xong, sau đó bám lại ngay.`, free: true};
 }
 
 export const LANE = {
@@ -109,6 +121,12 @@ export const LANE = {
   thorns: x => `${x.key} của ${x.who} phản sát thương đòn đánh: ngừng đánh tới khi ${x.key} kết thúc.`, weaken: x => `${x.key} của ${x.who} làm chậm tốc độ đánh: chỉ giao tranh khi ${x.who} đã dùng ${x.key}.`,
   guard: x => `${x.key} của ${x.who} chặn gần hết sát thương: ngừng đánh tới khi ${x.key} kết thúc.`, undying: x => `${x.who} không thể bị hạ gục trong lúc dùng ${x.key}: lùi lại, quay lại khi chiêu kết thúc.`,
 };
+/** Đường hai người: chiêu nào của hai đối thủ cản mình nhiều nhất thì dặn trước. Chiêu né chỉ giữ được cho một việc nên người thứ hai chỉ được nhắc khi cần cách khác. Tướng khác thì trả về null. */
+export function pairLines(data, me, across) {
+  const all = ready(data, me) ? across.map(n => duelPlan(coreOf(data), me, n)).filter(Boolean).sort((a, b) => b.w - a.w) : [], out = [];
+  for (const x of all) { const l = laneLine(data, me, x.who); if (l && !(x.evade && out.some(s => s.startsWith(`Giữ ${x.evade} `)))) out.push(l); }
+  return out.length ? out : null;
+}
 /** Điều cản trở lớn nhất khi đấu với một người. Không có gì đáng nói, hoặc `usual` đã nhắc chờ đúng khống chế đó, thì trả về null. */
 export function laneLine(data, me, foe, usual = '') {
   const x = ready(data, me) ? duelPlan(coreOf(data), me, foe) : null;
@@ -131,7 +149,7 @@ export function untilOver(data, me, foes, line) {
 }
 /** Đi hỗ trợ mà không có khống chế và chiêu bảo vệ thì phải nói rõ, vì đồng đội sẽ trông chờ hai thứ đó. */
 export function supportLine(data, me, mate, across) {
-  const o = ready(data, me) ? offers(coreOf(data), me) : null;
+  const o = done(data, me) ? offers(coreOf(data), me) : null;
   if (!o?.known || o.lock || o.guard) return null;
   const [lock] = across.flatMap(n => trouble(coreOf(data), me, n)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), lack = `Bạn không có khống chế và chiêu bảo vệ ${mate ?? 'xạ thủ'}`;
   return lock ? `${lack}: chỉ giao tranh khi ${lock.who} đã dùng ${lock.key}.` : brief(`${lack}: chỉ giao tranh với ${join(across)} khi lính của đội đông hơn.`, `${lack}: chỉ giao tranh với ${across[0]} khi lính đông hơn.`);

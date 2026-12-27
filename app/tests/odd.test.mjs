@@ -24,7 +24,8 @@ const against = (them, lane = 'dragon', us = US) => {
 const how = x => [...x.of('Đối phó'), x.m.comps.them.note].filter(Boolean).join(' ');
 
 const ODD = [
-  ['heavy', ['Darius', 'Volibear', 'Mordekaiser', 'Garen', 'Sett'], /chỉ đánh gần[\s\S]*giữ khoảng cách/],
+  // Người chơi đánh gần trong một đội đánh xa thì việc thả diều là của đồng đội.
+  ['heavy', ['Darius', 'Volibear', 'Mordekaiser', 'Garen', 'Sett'], /chỉ đánh gần[\s\S]*(giữ khoảng cách|để đồng đội đánh xa thả diều)/],
   ['wall', ['Malphite', 'Amumu', 'Galio', 'Ornn', 'Leona'], /ít sát thương[\s\S]*kéo dài giao tranh/],
   ['bulky', ['Darius', 'Amumu', 'Swain', 'Garen', 'Leona'], /toàn tướng đỡ đòn[\s\S]*xuyên giáp/],
   ['guard', ['Lulu', 'Janna', 'Karma', 'Soraka', 'Nami'], /ít sát thương[\s\S]*từ sớm/],

@@ -42,21 +42,23 @@ function rivals(data, draft, plan) {
   const cells = (name, l) => at.map(k => { const why = versus(data, name, l, {[k]: draft.enemies[k]}).sort((a, b) => Math.abs(b.score) - Math.abs(a.score)); return {name, foe: draft.enemies[k], edge: EDGE(why.reduce((s, x) => s + x.score, 0)), why: (['suits', 'deny', 'repel', undefined].includes(why[0]?.id) && !/khắc chế/.test(why[0]?.text ?? '') ? laneReason(data, name, l, draft.enemies[k], name === me ? 'bạn' : name) : null) ?? why[0]?.text ?? null}; });
   return {lane, us: [me, ...mates.map(l => draft.allies[l])], them: at.map(l => draft.enemies[l]), grid: [[me, lane], ...mates.map(l => [draft.allies[l], l])].flatMap(([n, l]) => cells(n, l)), why: plan.lanes.find(e => facing(e.lane, lane))?.why ?? null, beat: plan.beat, lines: opener(plan, lane).slice(lane === 'jungle' && plan.path ? 1 : 0)};
 }
+/** Chữ viết sẵn về một tướng gồm một câu mô tả rồi một lời khuyên chung. Lab đã có lời khuyên riêng thì chỉ giữ câu mô tả. */
+const about = text => text.replace(/(?<!\bDr)\. .*$/u, '.');
 /** Thẻ của một tướng địch: phải làm gì trước người này, dành chiêu nào, tránh gì, mua gì. */
 export function enemyCard(data, m, name) {
-  const {draft, plan, loadout: b} = m, vn = vnOf(data), t = plan.threats.find(x => x.name === name), taught = data.duels.find(d => d[0] === draft.me && d[1] === name)?.[2], out = [], add = (tag, text) => { if (text && !out.some(x => x.text === text)) out.push({tag, text}); };
+  const {draft, plan, loadout: b} = m, vn = vnOf(data), t = plan.threats.find(x => x.name === name), taught = plan.ward ? null : data.duels.find(d => d[0] === draft.me && d[1] === name)?.[2], out = [], add = (tag, text) => { if (text && !out.some(x => x.text === text)) out.push({tag, text}); };
   if (t.met?.length) { const duel = t.met.find(x => /đấu tay đôi/.test(x)), [first, second] = t.met.filter(x => x !== duel); add('Cách đối phó', first ?? taught ?? duel); add('Lưu ý', second); add('Đấu tay đôi', taught ?? duel); }
   else { add('Cách đối phó', t.tip ?? taught ?? t.plain); if (t.tip) add('Đấu tay đôi', taught); add('Lưu ý', t.warn); }
   const own = b.items.find(i => i.note?.includes(name)), swap = b.swaps.find(x => x.when.includes(name)), aim = m.targets.find(x => x.name === name);
   if (own) add('Trang bị', `${vn(own.name)} đã có trong bộ: ${own.note}.`); else if (swap) add('Trang bị', `${swap.when} Mua ${vn(swap.item)} thay ${vn(swap.out)}.`);
   if (aim) add('Giao tranh', `${aim.act}. ${aim.why}`);
-  return speak({name, lane: t.lane, role: data.champions[name].role, dmg: PHYSIC[data.champions[name].dmg], rush: rushers(data, plan).includes(name), threat: t.text, lines: out, traits: traits(data, name)});
+  return speak({name, lane: t.lane, role: data.champions[name].role, dmg: PHYSIC[data.champions[name].dmg], rush: rushers(data, plan).includes(name), threat: t.met?.length ? about(t.text) : t.text, lines: out, traits: traits(data, name)});
 }
 
 /** Chiêu nào của `foe` được nhắc trong các câu này. */
 const keysIn = (lines, foe) => ['P', 'Q', 'W', 'E', 'R'].filter(k => lines.some(l => l.includes(`${k} của ${foe}`) || l.includes(`${foe} dùng ${k}`) || l.includes(`${foe} đã dùng ${k}`)));
 /** Câu đầu tiên về người này nói được điều mới: chưa có nguyên văn, cũng chưa có câu nào dặn về đúng chiêu đó. Tướng chưa làm tới thì dùng câu viết sẵn. */
-const freshOf = (t, lines) => { if (!t.met) return t.text; const old = keysIn(lines, t.name); return t.met.find(l => !lines.includes(l) && !keysIn([l], t.name).some(k => old.includes(k))) ?? null; };
+const freshOf = (t, lines) => { if (!t.met) return t.text; const old = keysIn(lines, t.name); return t.met.find(l => !lines.includes(l) && !/ khó (đe dọa|giữ chân|bắt)/.test(l) && !keysIn([l], t.name).some(k => old.includes(k))) ?? null; };
 /** Điều kiện thắng và thua của trận này, mỗi dòng một nguyên nhân khác nhau. */
 function endings(plan, team, me) {
   const win = [], lose = [], add = (l, title, text) => { if (text && ![...win, ...lose].some(x => x.text === text)) l.push({title, text}); }, [pair] = team.pairs, first = plan.map.times.find(t => t.id === 'first')?.lines[0];

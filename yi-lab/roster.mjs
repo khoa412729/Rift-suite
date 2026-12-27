@@ -2,6 +2,7 @@
 // Kỳ vọng viết theo dữ kiện chiêu trong Core, trước khi sửa Lab. Sai đề thì sửa đề và ghi lý do, không sửa cho khớp kết quả.
 import {TEAMS, names} from './cases.mjs';
 import {clash} from './clash.mjs';
+import {awayCases, liveCases} from './common.mjs';
 
 const five = (baron, jungle, mid, dragon, support) => ({baron, jungle, mid, dragon, support}), slots = o => o.items.filter(i => !/Greaves|Treads|Steelcaps|Boots/.test(i)), at = (o, n) => { const k = slots(o).indexOf(n); return k < 0 ? 9 : k; };
 const key = k => new RegExp(`(?<![\\p{L}'])${k}(?![\\p{L}'])`, 'u'), LONG = /đánh dài|trao đổi dài|bám sát mục tiêu/, AWAY = /rồi lùi|[Tt]rao đổi ngắn|lùi lại ngay/;
@@ -94,6 +95,7 @@ const AHRI_LIVE = [
   {id: 'Ahri 36', group: 'Ahri, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: fox(TEAMS.tanks), other: fox(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
 ];
 
-/** Những tướng đã làm xong, theo thứ tự chữ cái. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid']};
-export const ROSTER_CASES = [...AATROX, ...AHRI], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE];
+/** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], 'Master Yi': ['jungle']};
+/** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

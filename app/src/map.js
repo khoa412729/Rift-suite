@@ -3,7 +3,7 @@
 import {BOT, LANE_VN, has, join, wordCount, isSquishyCarry} from './base.js';
 import {makeBuild} from './build.js';
 import {rhythm} from './lab.js';
-import {coreOf, splits} from './tell.js';
+import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
 import {gankPlan} from '../../lab/lane.js';
 import {kitOffers} from './tell.js';
@@ -72,7 +72,7 @@ export function jungleTalk(data, draft, path, edges, red, said = '') {
     const m = duelOf(data, draft, edges);
     return [path.text, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? invade(data, draft, path, edges, red) : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
   }
-  const able = kitOffers(data, me), wait = foe && {gank: `${foe} thường gank từ cấp 3: cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`}[rhythm(data, foe).clear];
+  const able = kitOffers(data, me), wait = foe && {gank: `${foe} thường gank từ cấp 3: ${rides(data, me) ? `cùng ${draft.allies.dragon ?? 'đồng đội'} ` : ''}cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`}[rhythm(data, foe).clear];
   const call = mate && (gankCall(data, draft, mate, said) ?? (!able || able.move ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : `Phối hợp ngay khi ${mate} tới gank.`));
   return [wait, call].some(Boolean) ? [wait, call].filter(Boolean) : ['Cắm mắt bụi sông trước khi đẩy lính, lùi lại khi chưa rõ vị trí rừng địch.'];
 }
@@ -151,7 +151,7 @@ function targetTalk(data, draft, target, path) {
   return draft.lane === 'jungle' ? `${foe} dễ nhắm ${LANE_VN[lane]} trước, vì ${why[0]}: ${meet ? 'chờ gần đó để phản gank' : 'nhắc đường đó giữ lính gần trụ'}.` : `${foe} dễ nhắm ${LANE_VN[lane]} trước, vì ${why[0]}: đẩy lính khi địch lộ diện ở đó.`;
 }
 
-function wards(data, draft, {side, target, path}) {
+function wards(data, draft, {side, target, path, ride}) {
   const {lane, enemies} = draft, foe = enemies.jungle, sneak = Object.values(enemies).filter(n => Object.values(data.abilities[n] ?? {}).some(x => /sneak/.test(x)));
   const river = ['baron', 'dragon'].includes(target) ? target : side, rover = has(data, enemies.mid, 'roam') ? enemies.mid : null;
   const first = {
@@ -159,18 +159,19 @@ function wards(data, draft, {side, target, path}) {
     baron: () => side === 'baron' ? 'Trước phút 6, cắm mắt lối từ rừng địch tới hang Baron.' : side ? 'Cắm mắt bụi sông phía Baron, vì bạn ở một mình khi đội tranh Rồng.' : 'Cắm mắt bụi sông phía Baron trước mỗi lần đẩy lính.',
     mid: () => rover ? `${rover} hay rời đường: cắm mắt hai bên sông, báo hiệu ngay khi ${rover} mất dấu.` : river ? `Cắm mắt bụi sông phía ${WHERE[river]}, hướng ${foe ?? 'rừng địch'} dễ đi qua nhất.` : 'Cắm mắt bụi sông ở phía chưa rõ vị trí rừng địch.',
     dragon: () => side === 'dragon' ? 'Cắm mắt bụi sông từ cấp 2, giữ một mắt cho cửa hang Rồng trước phút 6.' : 'Cắm mắt bụi sông từ cấp 2, lùi về trụ khi mắt hết hạn.',
-    support: () => side === 'dragon' ? 'Trước phút 6, cắm mắt hai lối từ rừng địch tới hang Rồng.' : side ? 'Trước phút 6, cắm mắt trong hang Rồng để biết địch lấy lúc nào.' : 'Cắm mắt bụi sông và lối vào hang Rồng, đi cùng đồng đội khi cắm sâu.',
+    // Người bám vào đồng đội cắm mắt ngay trong lúc đang bám nên việc này là của cả hai.
+    support: () => ride ? side === 'dragon' ? `Cùng ${ride} cắm mắt hai lối từ rừng địch tới hang Rồng trước phút 6.` : side ? `Cùng ${ride} cắm mắt trong hang Rồng trước phút 6 để biết địch lấy lúc nào.` : `Cắm mắt bụi sông và lối vào hang Rồng trong lúc bám ${ride}.` : side === 'dragon' ? 'Trước phút 6, cắm mắt hai lối từ rừng địch tới hang Rồng.' : side ? 'Trước phút 6, cắm mắt trong hang Rồng để biết địch lấy lúc nào.' : 'Cắm mắt bụi sông và lối vào hang Rồng, đi cùng đồng đội khi cắm sâu.',
   }[lane]();
   return [first, sneak.length ? `Mắt thường không phát hiện ${join(sneak.slice(0, 2))} khi tàng hình: chuẩn bị mắt phát hiện tàng hình.` : null].filter(Boolean);
 }
 
 /** Toàn bộ phần bản đồ của một trận. */
-export function mapPlan(data, draft, {edges, path, roles, peak, poking, red}) {
+export function mapPlan(data, draft, {edges, path, roles, peak, poking, red, near = false, ride = null}) {
   const pick = firstPick(data, draft, edges, peak), side = pick?.side ?? null, target = targetOf(data, draft, red), {lane, me} = draft;
   const elder = {early: 'Đội địch mạnh hơn khi trận đấu kéo dài: tận dụng Baron để kết thúc trước mốc này.', late: 'Đội ta mạnh hơn khi trận đấu kéo dài: giữ trụ tới mốc này, tránh giao tranh khi thiếu người.'}[peak];
-  const said = {crab: [crab(data, draft, path, edges)], first: pick ? [pick.text, firstJob(data, draft, side, edges)] : [], baron: baronTalk(data, draft), elder: [elder]};
+  const said = {crab: [crab(data, draft, path, edges)], first: pick ? [pick.text, ride && side === 'dragon' ? `Đẩy lính cùng ${draft.allies.dragon ?? ride} ở phút 5 rồi tới hang trước địch.` : firstJob(data, draft, side, edges)] : [], baron: baronTalk(data, draft), elder: [elder]};
   return {
-    side, times: data.map.times.map(t => ({...t, lines: said[t.id].filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target, path), wards: wards(data, draft, {side, target: target?.lane ?? null, path}),
-    steal: roles.engage ? `Chờ quái còn khoảng nửa máu rồi ${roles.engage === me ? '' : `để ${roles.engage} `}mở giao tranh.` : poking ? 'Cấu rỉa từ bên ngoài, không vào hang.' : `${lane === 'jungle' ? 'Tranh cướp bằng Trừng Phạt' : 'Bảo vệ tướng đi rừng để tranh cướp'}, rút lui nếu kém quân số.`,
+    side, times: data.map.times.map(t => ({...t, lines: said[t.id].filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target, path), wards: wards(data, draft, {side, target: target?.lane ?? null, path, ride: ride && (draft.allies.dragon ?? ride)}),
+    steal: roles.engage ? `Chờ quái còn khoảng nửa máu rồi ${roles.engage === me ? '' : `để ${roles.engage} `}mở giao tranh.` : poking ? near ? 'Chờ ngoài hang, chỉ vào khi địch đã mất nhiều máu.' : 'Cấu rỉa từ bên ngoài, không vào hang.' : `${lane === 'jungle' ? 'Tranh cướp bằng Trừng Phạt' : 'Bảo vệ tướng đi rừng để tranh cướp'}, rút lui nếu kém quân số.`,
   };
 }

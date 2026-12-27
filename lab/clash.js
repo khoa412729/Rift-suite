@@ -4,7 +4,7 @@ import {known, kitOf, most, mid, unit, usualOf} from './unit.js';
 import {HARD, LOCK, isFrontline, isThin, lands, lasts, leansOnAttacks, openerOf, saverOf, swell, targetOf, trouble} from './fight.js';
 import {role} from './role.js';
 import {gives, hosts} from './aid.js';
-import {mainOf, slipOf} from './lane.js';
+import {mainOf, stillOf} from './lane.js';
 
 const has = (f, ...words) => words.some(w => f.has.has(w)), own = kit => kit.filter(k => k.key !== 'P'), coolOf = f => f.cd ? mid(f.cd) : 10;
 /** Đòn đánh kế tiếp mang theo hiệu ứng: né được, và trượt khi bị mù. */
@@ -118,7 +118,7 @@ function aimOf(core, me, lane, foes) {
   const main = mainOf(core, me, lane);
   if (!main?.loose) return null;
   const near = ([l, n]) => { const r = role(core, n, l); return (r.near ? 1 : 0) + r.harm; };
-  return {key: main.key, stuck: foes.filter(([, n]) => !slipOf(core, n) && !fleeOf(core, n)).sort((a, b) => near(b) - near(a)).map(([, n]) => n)};
+  return {key: main.key, stuck: foes.filter(([, n]) => stillOf(core, n) && !fleeOf(core, n)).sort((a, b) => near(b) - near(a)).map(([, n]) => n)};
 }
 
 /** Việc của `me` trong giao tranh này. `strong`: những người đang mạnh hơn hẳn phần còn lại, chỉ biết khi trận đã bắt đầu. Chưa biết địch, hoặc tướng không có trong Core, thì trả về null. */

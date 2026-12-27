@@ -3,7 +3,7 @@ import {known, kitOf, most} from './unit.js';
 import {HARD, offers, strikeOf, trouble} from './fight.js';
 import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, pinOf} from './clash.js';
 import {mainOf} from './lane.js';
-import {attaches, ridePlan} from './aid.js';
+import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
 
 const own = kit => kit.filter(k => k.key !== 'P'), here = (core, side) => Object.entries(side).filter(([, n]) => known(core, n));
@@ -31,7 +31,7 @@ export function leavePlan(core, draft) {
 /** Chiêu cuối kết liễu người còn ít máu và nhắm thẳng nên không né được. */
 const endsOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return key === 'R' && f.has.has('aimed') && !f.has.has('channel') && !f.has.has('untouchable') && (f.has.has('finish') || f.has.has('reset') || f.damage.some(d => d.terms.some(t => t.unit === 'miss'))) ? key : null; };
 /** Giữ chiêu nào cho một tướng địch đang mạnh. Không có gì riêng để nói thì danh sách rỗng. */
-const FELT = 0.6, HARMLESS = 0.35;
+const FELT = 0.6, HARMLESS = 0.35, DEADLY = 0.7, BLAST = 0.8;
 export function facePlan(core, draft, foe) {
   const {me, enemies} = draft, [lane] = here(core, enemies).find(([, n]) => n === foe) ?? [];
   if (!known(core, me) || !lane) return null;
@@ -40,11 +40,12 @@ export function facePlan(core, draft, foe) {
     const p = ridePlan(core, draft);
     if (!p?.host) return null;
     const locks = trouble(core, p.host, foe).filter(x => x.group === 'lock' && x.w >= FELT), key = strikeOf(core, foe) ?? locks[0]?.key ?? null, near = dives || threat.near;
-    return {host: p.host, shield: p.shield, key, dives, near, harm: threat.harm, calm: !key && !dives && threat.harm < HARMLESS, other: [...p.rush, p.danger?.who].find(n => n && n !== foe) ?? null};
+    // Rời ra thì người này làm gì được mình: hạ gục ngay (`kills`), hay bắt được bằng một chiêu (`leave`).
+    return {host: p.host, shield: p.shield, key, dives, near, harm: threat.harm, kills: dives || threat.burst >= (threat.near ? DEADLY : BLAST) || threat.near && threat.harm >= DEADLY && threat.reach >= 0.5, leave: leaveOf(core, me, [foe]), calm: !key && !dives && threat.harm < HARMLESS, other: [...p.rush, p.danger?.who].find(n => n && n !== foe) ?? null};
   }
   const all = trouble(core, me, foe), deny = all.find(x => x.group === 'deny' && x.w > 1) ?? null, last = all.find(x => x.kind === 'undying') ?? null, evade = own(kitOf(core, me)).find(({key, f}) => key !== 'R' && f.has.has('untouchable') && !f.has.has('ally'))?.key ?? null;
   const lock = all.find(x => x.group === 'lock' && x.w >= 0.35 && x.key !== deny?.key) ?? null, hit = strikeOf(core, foe);
-  return {deny, last, evade, lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe)};
+  return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe)};
 }
 
 /** Chiêu cuối còn tác dụng một lúc và được làm mới khi hạ gục: hạ được người đầu tiên thì đánh tiếp. */

@@ -41,3 +41,11 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
   if (then && still && !block && out.length === 1 && !/không có chiêu thoát|bước ra/.test(out[0]) && !told(tool)) out.push(`${foe} không có chiêu thoát: dùng ${tool} khi ${stops ? 'không có lính chắn giữa' : `${foe} đứng yên`}, trúng thì dồn mọi chiêu còn lại.`);
   return out.slice(0, 2);
 }
+
+/** Đường hai người: người có chiêu nguy hiểm nhất được nói trước, sau đó tới người còn lại nếu có điều khác đáng nói. */
+export function duoLines(data, {me, lane}, across, {losing = false, heard = ''} = {}) {
+  if (!own(data, me)) return null;
+  const heat = n => { const p = lanePlan(coreOf(data), me, n, lane); return (p?.sharp[0]?.w ?? 0) + (p?.still ? 0.2 : 0); }, out = [];
+  for (const n of [...across].sort((a, b) => heat(b) - heat(a))) { const l = laneLines(data, {me, lane}, n, {losing, heard: [heard, ...out].join(' ').trim()}); if (l?.length) out.push(l[0]); }
+  return out.length ? out : null;
+}

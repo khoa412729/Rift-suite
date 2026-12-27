@@ -126,16 +126,16 @@ export function tipFor(x, a, b, who) {
 
 const ORDER = ['stop', 'guard', 'evade', 'wall', 'ground', 'cleanse', 'deny', 'immune', 'hold', 'save', 'steal', 'see'];
 const rank = x => ORDER.indexOf(x.id);
-/** Một địch, gọn trong hai câu: đội ta xử lý chiêu nào của họ, và chiêu nào của mình bị họ khắc. `alone`: đang đấu đường một mình; `spent`: các chiêu của mình đã dành cho địch khác. Trả về thêm `own`: các chiêu của mình được nhắc tới; `plain`: câu né tránh chung, chỉ dùng khi không có lời khuyên viết riêng. */
-export function handle(data, me, allies, foe, {soft = isSquishyCarry(data, me), alone = false, spent = []} = {}) {
-  const best = l => l.sort((x, y) => rank(x) - rank(y))[0], mine = best(answers(data, me, foe).filter(x => !x.by.some(s => spent.includes(s)))), known = kit(data, foe).length > 0;
+/** Một địch, gọn trong hai câu: đội ta xử lý chiêu nào của họ, và chiêu nào của mình bị họ khắc. `alone`: đang đấu đường một mình; `spent`: các chiêu của mình đã dành cho địch khác. Trả về thêm `own`: các chiêu của mình được nhắc tới; `plain`: câu né tránh chung, chỉ dùng khi không có lời khuyên viết riêng. `team`: việc của mình đã nói ở chỗ khác, chỉ nêu việc của đồng đội và chiêu nào của mình ngắt được chiêu của họ. */
+export function handle(data, me, allies, foe, {soft = isSquishyCarry(data, me), alone = false, spent = [], team = false} = {}) {
+  const best = l => l.sort((x, y) => rank(x) - rank(y))[0], mine = best(answers(data, me, foe).filter(x => (!team || x.id === 'stop') && !x.by.some(s => spent.includes(s)))), known = kit(data, foe).length > 0;
   let tip = mine ? tipFor(mine, me, foe, 'me') : null, own = mine?.by ?? null;
   if (!tip && !alone) {
     const mates = allies.map(a => ({a, x: best(answers(data, a, foe).filter(x => x.helps && tipFor(x, a, foe, 'ally') && !x.by.some(s => spent.includes(`${a} ${s}`))))})).filter(m => m.x).sort((p, q) => rank(p.x) - rank(q.x));
     if (mates[0]) { const [{a, x}] = mates; tip = tipFor(x, a, foe, 'ally'); own = x.by.map(s => `${a} ${s}`); }
   }
   let plain = false;
-  if (!tip && known) { ({tip, own} = dodge(data, me, allies, foe, {soft, alone, spent})); plain = !own; }
+  if (!tip && known) { ({tip, own} = dodge(data, me, allies, foe, {soft, alone, spent})); plain = !own; if (team && own) { tip = null; own = null; } }
   const back = best(answers(data, foe, me).filter(x => (x.id !== 'hold' || soft) && (x.id !== 'steal' || has(data, me, 'bigUlt')) && x.id !== 'see'));
   return {tip, warn: back ? tipFor(back, foe, me, 'foe') : null, own, plain};
 }
@@ -239,11 +239,12 @@ export function how(data, me, foe, marks) {
 export const duel = (data, me, foe, lane) => how(data, me, foe, stages(data, [me], [foe], lane));
 
 /** Xử lý đợt lính theo bốn mốc và ai dọn lính nhanh hơn. Không có gì riêng để nói thì trả về null. */
-export function wave(data, us, foes, marks, lane) {
+/** `hands`: người dọn lính khi bạn bám vào đồng đội; `calm`: phần đi đường đã dặn chờ một chiêu của địch nên không giục giao tranh ngay. */
+export function wave(data, us, foes, marks, lane, {hands = null, calm = false} = {}) {
   const push = l => l.reduce((s, n) => s + rhythm(data, n).push, 0) / l.length, p = push(us) - push(foes), first = marks[0] + marks[1], later = marks[2] + marks[3], foe = join(foes);
   if (lane === 'dragon' || lane === 'support') {
-    if (first < 0) return p > 0 ? 'Dọn lính sớm bằng chiêu rồi lùi, tránh đứng lại giao tranh.' : `Để lính dồn về gần trụ, lùi lại khi ${foe} sắp lên cấp 2.`;
-    return p > 0 ? 'Đội dọn lính nhanh hơn: lên cấp 2 trước rồi giao tranh ngay.' : first > 0 ? 'Đẩy lính cùng nhau từ đợt đầu để lên cấp 2 trước.' : p < 0 ? `${foe} dọn lính nhanh hơn: lùi lại khi địch sắp lên cấp 2.` : null;
+    if (first < 0) return p > 0 ? hands ? `Để ${hands} dọn lính sớm rồi cùng lùi, tránh ở lại giao tranh.` : 'Dọn lính sớm bằng chiêu rồi lùi, tránh đứng lại giao tranh.' : `Để lính dồn về gần trụ, lùi lại khi ${foe} sắp lên cấp 2.`;
+    return p > 0 ? calm ? 'Đội dọn lính nhanh hơn: lên cấp 2 trước để buộc địch lùi lại.' : 'Đội dọn lính nhanh hơn: lên cấp 2 trước rồi giao tranh ngay.' : first > 0 ? 'Đẩy lính cùng nhau từ đợt đầu để lên cấp 2 trước.' : p < 0 ? `${foe} dọn lính nhanh hơn: lùi lại khi địch sắp lên cấp 2.` : null;
   }
   if (lane === 'baron') {
     if (first > 0) return `Giữ đợt lính ở phía bạn, buộc ${foe} đi xa trụ để ăn lính.`;
