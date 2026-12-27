@@ -291,3 +291,28 @@ test('mua tiếp: nói thành phần nào mua sớm đã đủ dùng; đủ sáu
   assert.equal(kit.upgrade, null, 'còn món phải mua thì chưa nâng cấp giày');
   assert.deepEqual(now(m, {bought: plan}).kit.upgrade, {name: boots, gold: 1000});
 });
+
+test('Rồng kế tiếp: nói Rồng đó có lợi cho đội nào hơn và địa hình mới giúp chiêu nào', () => {
+  const harm = ['Tryndamere', "Kha'Zix", 'Zed', 'Draven', 'Pyke'], wall = ['Ornn', 'Sion', 'Galio', "Cho'Gath", 'Braum'], of = (m, live) => now(m, live).dragon;
+  const strong = play('dragon', 'Draven', harm.filter(n => n !== 'Draven').toSpliced(3, 0, null), wall), weak = play('support', 'Braum', wall.slice(0, 4), harm);
+  assert.deepEqual(now(strong).dragon, [], 'chưa chọn thì không nói gì');
+  assert.match(of(strong, {dragon: 'Infernal'})[0], /^Rồng Lửa có lợi cho đội ta hơn, nhất là bạn/);
+  assert.match(of(weak, {dragon: 'Infernal'})[0], /^Rồng Lửa có lợi cho địch hơn, nhất là Draven/);
+  // Đang bất lợi hoặc thiếu người thì không bảo tranh.
+  assert.doesNotMatch(of(strong, {dragon: 'Infernal', team: 'behind'}).join(' '), /[Ưư]u tiên tranh/);
+  assert.doesNotMatch(of(strong, {dragon: 'Infernal', away: ['Zed', 'Pyke']}).join(' '), /[Ưư]u tiên tranh/);
+  // Rồng Đất làm hang hẹp lại: khống chế cả nhóm mạnh lên.
+  const pit = play('dragon', 'Jinx', ['Garen', 'Lee Sin', 'Ahri', null, 'Karma'], ['Malphite', 'Amumu', 'Orianna', 'Caitlyn', 'Lulu']);
+  assert.match(of(pit, {dragon: 'Mountain'}).join(' '), /hẹp.*(Malphite|Amumu|Orianna)/);
+  // Người có chiêu nguy hiểm đã bị hạ gục thì không dặn đề phòng nữa. Bùa lợi thì vẫn tính cho cả đội vì họ sẽ hồi sinh.
+  assert.doesNotMatch(of(pit, {dragon: 'Mountain', away: ['Malphite', 'Amumu', 'Orianna']}).join(' '), /hang hẹp/);
+});
+
+test('Rồng kế tiếp: trận nào chọn loại nào cũng có câu trả lời, ngắn gọn và không mâu thuẫn với lời khuyên chung', () => {
+  for (let i = 0; i < 160; i++) {
+    const m = runMatch(data, randomMatch(i + 4100)), dragon = ['Infernal', 'Mountain', 'Ocean'][i % 3], team = ['ahead', 'even', 'behind'][i % 7 % 3], x = now(m, {dragon, team});
+    assert.ok(x.dragon.length >= 1 && x.dragon.length <= 2, `#${i} ${x.dragon}`);
+    for (const t of x.dragon) assert.ok(wordCount(t) <= 25 && !/undefined|null/.test(t), `#${i} ${t}`);
+    assert.ok(!x.dragon.some(t => x.advice.some(l => l.text === t)), `#${i}`);
+  }
+});

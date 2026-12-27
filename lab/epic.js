@@ -1,0 +1,60 @@
+// Mục tiêu lớn: đội này hạ Baron nhanh hay chậm, mỗi loại Rồng có lợi cho đội nào hơn, và địa hình mới giúp chiêu nào.
+import {once, known, kitOf, mid, most, unit, usualOf} from './unit.js';
+import {HARD, LOCK, isFrontline, lands, lasts} from './fight.js';
+import {read} from './read.js';
+import {role} from './role.js';
+import {LANES, effort, grind, mean, score, teamOf} from './score.js';
+import {diversOf} from './clash.js';
+import {attaches, gift, gives, hosted} from './aid.js';
+
+const kitted = (core, name, lane, extra = []) => { const b = usualOf(core, name, lane); return unit(core, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...extra]); };
+const rowsOf = (core, team) => LANES.filter(l => known(core, team[l])).map(l => [l, team[l]]);
+const hideOf = (core, name) => once(core, `hide ${name}`, () => { const {armor, mr} = read(core.map.epics[name].facts).effects; return {armor: mid(armor[0].terms[0].v), mr: mid(mr[0].terms[0].v)}; });
+/** Phần giáp và kháng phép tướng này làm mục tiêu mất đi. Cả đội cùng hưởng. */
+const rend = (core, name, lane) => once(core, `rend ${name} ${lane}`, () => { const u = kitted(core, name, lane), of = w => 1 - Math.min(0.5, Math.max(u.sum(w), ...kitOf(core, name).map(({f}) => most(f, w))) / 100 * 0.8); return {armor: of('shred'), mr: of('mshred')}; });
+const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {armor: armor * worn.armor, mr: mr * worn.mr}); });
+/** Sát thương thường gặp của một đường lên Baron, tính theo tỉ lệ được chọn. */
+const usual = (core, lane) => once(core, `grind usual ${lane}`, () => { const l = Object.entries(core.meta.lanes[lane]).filter(([n]) => known(core, n) && core.builds[n]?.[lane]); return l.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / l.reduce((s, [, r]) => s + r[1], 0); });
+
+/** Tốc độ hạ Baron so với một đội năm người thường gặp (`rate`), so với chính những vị trí đang có mặt (`par`), và ai góp nhiều nhất. */
+export function baronOf(core, team) {
+  const rows = rowsOf(core, team), sum = lanes => lanes.reduce((s, l) => s + usual(core, l), 0), worn = me => rows.filter(([, n]) => n !== me).map(([l, n]) => rend(core, n, l)).reduce((a, b) => ({armor: Math.max(0.5, a.armor * b.armor), mr: Math.max(0.5, a.mr * b.mr)}), {armor: 1, mr: 1});
+  const top = rows.map(([lane, who]) => ({who, lane, by: harm(core, who, lane, '', worn(who))})).sort((a, b) => b.by - a.by);
+  // Tốc độ đánh và sát thương mà hỗ trợ trao cho đồng đội dồn vào người đánh nhanh nhất.
+  const [first] = top, given = first ? top.slice(1).filter(x => gives(core, x.who)).map(x => gift(core, kitted(core, x.who, x.lane), first.lane === 'dragon')).filter(Boolean).join(' ') : '';
+  if (given) first.by = Math.max(first.by, harm(core, first.who, first.lane, given, worn(first.who)));
+  const by = top.reduce((s, x) => s + x.by, 0);
+  return {rate: by / sum(LANES), par: rows.length ? by / sum(rows.map(([l]) => l)) : 0, top: top.map(x => ({who: x.who, part: x.by / by}))};
+}
+
+/** SIDE: phần lợi ích một đội phải chiếm để nói Rồng này có lợi cho đội đó hơn, và GAP là mức chênh ít nhất mỗi người: dưới mức đó thì hai đội được lợi như nhau.
+ *  OPEN: từ mức nào thì địa hình đáng được nhắc tới. */
+const SIDE = 0.59, GAP = 0.006, OPEN = 0.9, LEAST = 3;
+/** Địa hình của từng loại Rồng giúp loại chiêu nào: hang hẹp giúp khống chế cả nhóm, bụi cỏ giúp phục kích, hang rộng thêm lối cho người áp sát. */
+const GROUND = {
+  Mountain: (core, team) => team.flatMap(([, who]) => kitOf(core, who).filter(({key, f}) => key !== 'P' && f.has.has('group')).flatMap(({key, f}) => HARD.filter(k => f.has.has(k)).map(k => ({who, key, w: LOCK[k] * lasts(f, k) * lands(f)})))),
+  Ocean: (core, team) => team.flatMap(([, who]) => kitOf(core, who).filter(({f}) => f.has.has('sneak') || f.has.has('pull') && f.has.has('shot')).map(({key, f}) => ({who, key: f.has.has('pull') ? key : null, w: f.has.has('pull') ? 2 * lands(f) : 1}))),
+  Infernal: (core, team) => diversOf(core, team).map(({who, w}) => ({who, key: null, w: w * 1.5})),
+};
+const best = l => l.filter(x => x.w >= OPEN).sort((a, b) => b.w - a.w)[0] ?? null;
+
+/** Địa hình của loại Rồng này có lợi cho ai nhất: {side, who, key}, `key` là chiêu được lợi. Không ai được lợi rõ thì trả về null. */
+export function groundOf(core, ours, theirs, kind) {
+  const [m, t] = [ours, theirs].map(x => best(GROUND[kind](core, rowsOf(core, x))));
+  return !m && !t ? null : m && (!t || m.w >= t.w) ? {side: 'us', ...m} : {side: 'them', ...t};
+}
+
+/** Bùa lợi của một loại Rồng giúp mỗi đội thêm bao nhiêu sức đánh. `side`: đội được lợi hơn, null là như nhau. `star`, `foe`: người được lợi nhất mỗi bên. */
+export function dragonOf(core, ours, theirs, kind) {
+  const [us, them] = [ours, theirs].map(t => rowsOf(core, t));
+  if (us.length < LEAST || them.length < LEAST) return null;
+  const gains = (team, foes) => team.map(([lane, who]) => {
+    const front = isFrontline(core, who, lane), t = teamOf(core, who, foes, foes), of = extra => { const u = kitted(core, who, lane, extra); u.met = new Map(); return score(effort(core, u, t, front), front); };
+    // Người gây sát thương, đỡ đòn hay mở giao tranh nhiều hơn thì phần tăng thêm đáng giá hơn với cả đội.
+    const r = role(core, who, lane), part = r ? r.harm + (r.tough + r.open + r.guard) * 0.4 : 0.6;
+    return {who, by: (of([`${kind} Dragon`]) - of([])) * part};
+  }).sort((a, b) => b.by - a.by);
+  // Hai đội chưa chắc đủ người như nhau nên so mức trung bình mỗi người.
+  const mine = gains(us, theirs), others = gains(them, ours), chief = l => (l.find(x => !attaches(core, x.who)) ?? l[0]).who, [a, b] = [mine, others].map(l => mean(l.map(x => x.by))), part = a / (a + b);
+  return {side: Math.abs(a - b) < GAP ? null : part >= SIDE ? 'us' : part <= 1 - SIDE ? 'them' : null, star: chief(mine), foe: chief(others)};
+}

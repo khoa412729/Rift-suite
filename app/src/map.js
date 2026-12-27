@@ -1,11 +1,12 @@
 // Bản đồ theo thời gian: đi rừng từ đâu, phút nào làm gì, chọn phía nào khi hai mục tiêu cùng xuất hiện, rừng địch dễ tới đâu, cắm mắt chỗ nào.
-// Mốc thời gian lấy từ data/map.json. Chưa biết đủ tướng để kết luận thì bỏ mốc đó, không nói câu chung chung.
+// Mốc thời gian lấy từ core/map.json. Chưa biết đủ tướng để kết luận thì bỏ mốc đó, không nói câu chung chung.
 import {BOT, LANE_VN, has, join, wordCount, isSquishyCarry} from './base.js';
 import {makeBuild} from './build.js';
 import {rhythm} from './lab.js';
 import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
 import {gankPlan} from '../../lab/lane.js';
+import {baronOf, dragonOf, groundOf} from '../../lab/epic.js';
 import {kitOffers} from './tell.js';
 
 export const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
@@ -43,8 +44,11 @@ function duelOf(data, draft, edges) {
   return data.counters.some(c => c.power > 1 && c.by === foe && c.vs === us.jungle) ? Math.min(m, 0) : m;
 }
 
+const stamp = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+/** Các mốc trên đường thời gian: tên trong ứng dụng, phút lấy từ Core. */
+export const timesOf = data => data.map.times.map(({id, of, what}) => ({id, at: stamp((data.core.map.epics[of] ?? data.core.map.camps[of]).first), what}));
 /** Phút mà bùa của địch bắt đầu hồi lại sau lần bị lấy đầu tiên. */
-const refill = data => { const [a, b] = [data.map.buff.first, data.map.buff.again].map(t => { const [m, s] = t.split(':').map(Number); return m * 60 + s; }); return Math.round((a + b) / 60); };
+const refill = data => { const {first, again} = data.core.map.camps['Blue Sentinel']; return Math.round((first + again) / 60); };
 /**
  * Vào rừng địch phía nào và lấy bùa gì. Bản đồ đối xứng qua tâm nên Bùa Xanh của địch nằm cùng phía với Bùa Đỏ của đội ta.
  * Địch cần Bùa Xanh thì lấy đúng bùa đó, trừ khi đường ở phía ấy đang yếu hơn.
@@ -117,15 +121,32 @@ function crab(data, draft, path, edges) {
   return m > 0 ? `Vào sông khi ${allies.jungle} tranh Cua Kỳ Cục, ${allies.jungle} mạnh hơn ${foe} ở cấp 3–4.` : m < 0 ? `${foe} mạnh hơn ${allies.jungle} ở cấp 3–4: chỉ vào sông để giúp ${allies.jungle} rút lui.` : null;
 }
 
-/** Đội này cần địch mất mấy tướng mới lấy Baron an toàn. */
-export const baronNeed = (data, team) => team.some(n => has(data, n, 'dps')) ? 2 : 3;
+/** Tốc độ hạ Baron so với đội thường gặp: từ FAST trở lên là nhanh, dưới SLOW là chậm. */
+const FAST = 1.1, SLOW = 0.8;
+/** Những người này (theo vị trí) cần địch mất mấy tướng mới lấy Baron an toàn. */
+export const baronNeed = (data, team) => baronOf(coreOf(data), team).rate >= SLOW ? 2 : 3;
 /** Baron: đội có hạ nhanh được không, và địch có chiêu nào trúng cả nhóm trong hang hẹp không. */
-function baronTalk(data, {me, allies, enemies}) {
-  const team = [me, ...Object.values(allies)], foes = Object.values(enemies), name = n => n === me ? 'bạn' : n;
-  if (team.length < 4 || foes.length < 3) return [];
-  const dps = team.filter(n => has(data, n, 'dps')), caught = foes.filter(n => HARD.test(data.abilities[n]?.R ?? '') && /group/.test(data.abilities[n].R));
-  return [dps.length > 1 ? `Đội ta hạ Baron nhanh nhờ ${join(dps.slice(0, 2).map(name))}: lấy ngay khi hạ được hai tướng địch.` : dps.length ? `Chỉ lấy Baron khi ${name(dps[0])} còn đủ máu và địch đã mất hai người.` : 'Đội ta hạ Baron chậm: dùng Baron để buộc địch tới giao tranh, chỉ lấy khi địch mất ba người.',
+function baronTalk(data, {me, lane, allies, enemies}) {
+  const team = {...allies, [lane]: me}, foes = Object.values(enemies), name = n => n === me ? 'bạn' : n;
+  if (Object.keys(team).length < 4 || foes.length < 3) return [];
+  const {par, top} = baronOf(coreOf(data), team), caught = foes.filter(n => HARD.test(data.abilities[n]?.R ?? '') && /group/.test(data.abilities[n].R));
+  return [par >= FAST ? `Đội ta hạ Baron nhanh nhờ ${join(top.slice(0, 2).map(x => name(x.who)))}: lấy ngay khi hạ được hai tướng địch.` : par >= SLOW ? `Chỉ lấy Baron khi ${name(top[0].who)} còn đủ máu và địch đã mất hai người.` : 'Đội ta hạ Baron chậm: dùng Baron để buộc địch tới giao tranh, chỉ lấy khi địch mất ba người.',
     caught.length ? `Không tụ trong hang: R của ${join(caught.slice(0, 2))} khống chế được cả nhóm.` : null].filter(Boolean);
+}
+
+/** Địa hình mới: `us` là lời khuyên khi đội ta được lợi, `them` là khi địch được lợi. `who`: tướng được lợi, `me`: người đó là người chơi, `key`: chiêu được lợi, không có thì cả bộ chiêu được lợi. */
+const LAND = {
+  Mountain: {what: 'hang hẹp lại', us: ({who, me, key}) => `chờ địch vào hang rồi mới dùng ${me ? key : `${key} của ${who}`}`, them: ({who, key}) => `không đứng gần nhau trước ${key} của ${who}`},
+  Ocean: {what: 'có thêm bụi cỏ', us: ({who, me, key}) => key ? `dùng ${me ? key : `${key} của ${who}`} từ trong bụi để bắt lẻ` : me ? 'phục kích trong bụi trước khi tranh Rồng' : `để ${who} phục kích trước khi tranh Rồng`, them: ({who, key}) => `cắm mắt trước khi đi qua, đề phòng ${key ? `${key} của ` : ''}${who}`},
+  Infernal: {what: 'có thêm lối vào hang', us: ({who, me}) => me ? 'vòng sang cánh rồi mới lao vào' : `chờ ${who} vòng sang cánh rồi mới giao tranh`, them: ({who}) => `đề phòng ${who} áp sát từ bên cánh`},
+};
+/** Loại Rồng kế tiếp chỉ biết khi đã vào trận: có lợi cho đội nào hơn, địa hình mới giúp chiêu nào. `here`: đội hình chỉ gồm người đang có mặt. `press`: lúc này có nên chủ động tranh không. */
+export function dragonTalk(data, draft, here, kind, press) {
+  const core = coreOf(data), {vn} = data.map.dragons.find(d => d.id === kind), full = d => [{...d.allies, [d.lane]: d.me}, d.enemies], name = n => n === draft.me ? 'bạn' : n, x = dragonOf(core, ...full(draft), kind), g = groundOf(core, ...full(here), kind);
+  if (!x) return [];
+  const gain = x.side === 'us' ? `${vn} có lợi cho đội ta hơn, nhất là ${name(x.star)}: ${press ? 'ưu tiên tranh' : 'chỉ tranh khi địch thiếu người'}.` : x.side === 'them' ? `${vn} có lợi cho địch hơn, nhất là ${x.foe}: ${press ? 'không để địch lấy dễ dàng' : 'lấy trụ ở phía đối diện khi địch tới hang'}.` : null;
+  const {what, us, them} = LAND[kind], land = g && `Bản đồ đổi theo ${vn} thì ${what}: ${(g.side === 'us' ? us : them)({...g, me: g.who === draft.me})}.`;
+  return [gain, land].some(Boolean) ? [gain, land].filter(Boolean) : [`${vn} giúp hai đội gần như nhau, nhiều nhất là ${name(x.star)} và ${x.foe}.`];
 }
 
 /**
@@ -171,7 +192,7 @@ export function mapPlan(data, draft, {edges, path, roles, peak, poking, red, nea
   const elder = {early: 'Đội địch mạnh hơn khi trận đấu kéo dài: tận dụng Baron để kết thúc trước mốc này.', late: 'Đội ta mạnh hơn khi trận đấu kéo dài: giữ trụ tới mốc này, tránh giao tranh khi thiếu người.'}[peak];
   const said = {crab: [crab(data, draft, path, edges)], first: pick ? [pick.text, ride && side === 'dragon' ? `Đẩy lính cùng ${draft.allies.dragon ?? ride} ở phút 5 rồi tới hang trước địch.` : firstJob(data, draft, side, edges)] : [], baron: baronTalk(data, draft), elder: [elder]};
   return {
-    side, times: data.map.times.map(t => ({...t, lines: said[t.id].filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target, path), wards: wards(data, draft, {side, target: target?.lane ?? null, path, ride: ride && (draft.allies.dragon ?? ride)}),
+    side, times: timesOf(data).map(t => ({...t, lines: said[t.id].filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target, path), wards: wards(data, draft, {side, target: target?.lane ?? null, path, ride: ride && (draft.allies.dragon ?? ride)}),
     steal: roles.engage ? `Chờ quái còn khoảng nửa máu rồi ${roles.engage === me ? '' : `để ${roles.engage} `}mở giao tranh.` : poking ? near ? 'Chờ ngoài hang, chỉ vào khi địch đã mất nhiều máu.' : 'Cấu rỉa từ bên ngoài, không vào hang.' : `${lane === 'jungle' ? 'Tranh cướp bằng Trừng Phạt' : 'Bảo vệ tướng đi rừng để tranh cướp'}, rút lui nếu kém quân số.`,
   };
 }

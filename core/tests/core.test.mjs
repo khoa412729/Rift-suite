@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import {read, baseOf, manaOf} from '../../lab/read.js';
 
 const json = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
-const champions = json('../champions.json'), items = json('../items.json'), runes = json('../runes.json'), spells = json('../spells.json'), words = json('../words.json'), shop = json('../shop.json');
+const champions = json('../champions.json'), items = json('../items.json'), runes = json('../runes.json'), spells = json('../spells.json'), words = json('../words.json'), shop = json('../shop.json'), map = json('../map.json');
 const app = n => json(`../../app/data/${n}.json`);
-const facts = [...Object.entries(champions).flatMap(([n, r]) => 'PQWER'.split('').map(s => [`${n} ${s}`, r[s]])), ...[items, runes, spells, shop.parts, Object.fromEntries(Object.entries(shop.grown).map(([n, g]) => [g.to, g.facts]))].flatMap(t => Object.entries(t))];
+const facts = [...Object.entries(champions).flatMap(([n, r]) => 'PQWER'.split('').map(s => [`${n} ${s}`, r[s]])), ...[items, runes, spells, shop.parts, Object.fromEntries(Object.entries(shop.grown).map(([n, g]) => [g.to, g.facts])), ...['camps', 'epics', 'gains', 'towers', 'minions', 'places'].map(k => Object.fromEntries(Object.entries(map[k]).filter(([, x]) => x.facts).map(([n, x]) => [n, x.facts])))].flatMap(t => Object.entries(t))];
 
 test('đủ tướng, trang bị, ngọc, phép mà Strat đang dùng', () => {
   assert.deepEqual(Object.keys(champions).sort(), Object.keys(app('champions')).sort());
@@ -120,4 +120,17 @@ test('cửa hàng: bảy đôi giày nâng được từ phút 10, bốn món t�
   assert.deepEqual(rows.filter(([, g]) => !g.from).map(([n]) => n).sort(), ["Archangel's Staff", 'Manamune', 'Whispering Circlet', "Winter's Approach"]);
   for (const [n, g] of rows) assert.ok(items[n] && g.to !== n && g.facts, n);
   for (const n of boots) assert.equal(+shop.grown[n].facts.match(/^gold(\d+)/)[1] - items[n].match(/^gold(\d+)/)[1], 1000, n);
+});
+
+test('bản đồ: quái, mục tiêu lớn, bùa lợi, trụ, lính và cây cối, kèm giờ xuất hiện và hồi lại', () => {
+  const {camps, epics, gains, terrain, towers, minions, places, rules} = map, hp = x => read(x.facts).effects.hp[0].terms[0].v;
+  assert.deepEqual([camps, epics, gains, towers, minions, places].map(t => Object.keys(t).length), [10, 5, 11, 4, 5, 6]);
+  // Giờ Riot công bố ở bản 6.2 và 7.3, tính bằng giây.
+  assert.deepEqual([camps['Rift Scuttler'], epics['Elemental Dragon'], epics['Rift Herald'], epics['Baron Nashor'], epics['Elder Dragon']].map(x => x.first), [90, 360, 360, 660, 1140]);
+  assert.deepEqual([hp(epics['Baron Nashor']), hp(epics['Elemental Dragon']), hp(camps['Crimson Raptor'])], [[14000, 18500], [4900, 10900], [1100, 2850]]);
+  for (const t of [camps, epics]) for (const [n, x] of Object.entries(t)) { const {armor, mr} = read(x.facts).effects; assert.ok(armor && mr, n); if (x.small) assert.ok(camps[x.small], n); if (x.gain) assert.ok(gains[x.gain] ?? epics[x.gain], n); }
+  // Mỗi nguyên tố có bùa lợi, linh hồn và địa hình riêng.
+  for (const k of Object.keys(terrain)) assert.ok(gains[`${k} Dragon`] && gains[`${k} Soul`], k);
+  assert.equal(epics['Elemental Dragon'].most, Object.keys(terrain).length);
+  assert.ok(rules.smite.damage.length === rules.smite.stacks.length && rules.plates.at.length === 5 && map.unsure.length > 0);
 });

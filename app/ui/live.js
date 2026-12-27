@@ -16,12 +16,14 @@ function Crew({m, label, marked, away, onTap}) {
 const Clear = ({children, onClick}) => html`<button type="button" class="linkish" onClick=${onClick}>${children}</button>`;
 
 function NowDo({m, x, live, set}) {
-  const any = live.team !== 'even' || live.self !== 'even' || live.foe || live.ally, mine = x.advice.filter(l => !l.about), theirs = x.advice.filter(l => l.about);
+  const {data} = useApp(), any = live.team !== 'even' || live.self !== 'even' || live.foe || live.ally, mine = x.advice.filter(l => !l.about), theirs = x.advice.filter(l => l.about);
   return html`<${Module} title="Nên làm" icon="crosshair" id="now-do">
     <div class="ask"><span>Đội ta</span><${Segmented} label="Thế trận của đội ta" value=${live.team} onChange=${team => set({team})} options=${TEAM} /><span>Bạn đang</span><${Segmented} label="Sức mạnh của bạn" value=${live.self} onChange=${self => set({self})} options=${SELF} /></div>
     <div class="now-out" id="now-pace" aria-live="polite"><${Rows} list=${mine} /></div>
     ${m.us.length + m.them.length > 1 && html`<h3 class="label">Ai đang mạnh nhất mỗi bên</h3><${Crew} m=${m} label="Đang mạnh nhất" marked=${[live.ally, live.foe]} onTap=${(name, side) => { const k = side === 'ally' ? 'ally' : 'foe'; set({[k]: live[k] === name ? null : name}); }} />`}
     <div class="now-out" id="now-star" aria-live="polite">${theirs.length > 0 && html`<${Rows} list=${theirs} />`}${any && html`<${Clear} onClick=${() => set({team: 'even', self: 'even', foe: null, ally: null})}>Bỏ chọn tất cả<//>`}</div>
+    ${m.us.length > 2 && m.them.length > 2 && html`<div class="ask" id="next-dragon"><span>Rồng kế tiếp</span><${Segmented} label="Loại Rồng kế tiếp" value=${live.dragon ?? 'none'} onChange=${id => set({dragon: id === 'none' ? null : id})} options=${[{id: 'none', name: 'Chưa rõ'}, ...data.map.dragons.map(d => ({id: d.id, name: d.short}))]} /></div>
+    <div class="now-out" id="now-dragon" aria-live="polite">${x.dragon.length > 0 && html`<ul class="bullets">${x.dragon.map(l => html`<li key=${l}>${l}</li>`)}</ul>`}</div>`}
   <//>`;
 }
 function NowBuy({x, live, set}) {

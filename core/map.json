@@ -1,0 +1,81 @@
+{
+ "camps": {
+  "Blue Sentinel": {"first": 20, "again": 150, "facts": "hp2200~4650 ad70~210 armor40 mr35 a:p5cur"},
+  "Red Brambleback": {"first": 20, "again": 150, "facts": "hp2200~4650 ad70~210 armor40 mr35 a:p5cur"},
+  "Gromp": {"first": 20, "again": 110, "facts": "hp1800~4390 ad55~160 armor40 mr35 a:p5cur"},
+  "Krug": {"first": 20, "again": 110, "small": "Mini Krug", "facts": "hp1300~3050 ad60~172 armor40 mr35 a:p3cur"},
+  "Mini Krug": {"facts": "hp550~1560 ad20~62 armor20 mr20"},
+  "Greater Murk Wolf": {"first": 20, "again": 110, "small": "Murk Wolf", "facts": "hp1200~3230 ad30~93 armor40 mr35 a:p3cur"},
+  "Murk Wolf": {"facts": "hp600~1510 ad10~31 armor20 mr20"},
+  "Crimson Raptor": {"first": 20, "again": 110, "small": "Raptor", "facts": "hp1100~2850 ad20~55 armor40 mr35 a:p3cur"},
+  "Raptor": {"facts": "hp550~1460 ad10~24 armor20 mr20"},
+  "Rift Scuttler": {"first": 90, "again": 120, "gain": "Speed Shrine", "facts": "hp1500~3600 armor40 mr40"}
+ },
+ "epics": {
+  "Elemental Dragon": {"first": 360, "again": 255, "until": 1110, "most": 3, "levels": [5, 15], "facts": "hp4900~10900 ad70 armor59~119 mr41~81"},
+  "Rift Herald": {"first": 360, "until": 690, "most": 1, "levels": [5, 15], "eye": 5, "gain": "Summoned Rift Herald", "facts": "hp7100~11100 ad100~200 armor79~139 mr52~82"},
+  "Summoned Rift Herald": {"levels": [5, 15], "facts": "hp5300~7300 ad80~130 armor54~114 mr32~62"},
+  "Baron Nashor": {"first": 660, "levels": [9, 15], "gain": "Hand of Baron", "shred": {"each": 0.5, "most": 100, "for": 8}, "facts": "hp14000~18500 ad280~490 armor96~168 mr56~98"},
+  "Elder Dragon": {"first": 1140, "again": 270, "levels": [11, 15], "gain": "Aspect of the Dragon", "facts": "hp19000~20200 ad105 armor150~170 mr95~107"}
+ },
+ "gains": {
+  "Blue Buff": {"for": 90, "shared": [360, 660], "facts": "haste15"},
+  "Red Buff": {"for": 90, "shared": [360, 660], "facts": "a:slow20/6x3"},
+  "Speed Shrine": {"facts": "ms40x2 sight"},
+  "Hand of Baron": {"for": 120, "recall": 3, "minions": {"from": 660, "until": 1500, "less": [55, 75], "siege": 35}, "facts": "ad ap armor mr"},
+  "Aspect of the Dragon": {"for": 120, "facts": "o:t450 over3 finish15 cd3"},
+  "Infernal Dragon": {"facts": "adp4 ap4%"},
+  "Mountain Dragon": {"facts": "armor4 armor3% mr4 mr3%"},
+  "Ocean Dragon": {"every": 5, "facts": "s:heal0.56miss"},
+  "Infernal Soul": {"facts": "o:a180+35bad+15ap group cd5"},
+  "Mountain Soul": {"facts": "o:shield350 cd5"},
+  "Ocean Soul": {"facts": "o:heal250+48bad+25ap+10bhp over4 cd6"}
+ },
+ "terrain": {
+  "Infernal": {"opens": ["Red Brambleback", "Blue Sentinel", "Elemental Dragon"], "adds": ["Blast Cone"]},
+  "Mountain": {"walls": ["Elemental Dragon", "Baron Nashor", "jungle"]},
+  "Ocean": {"adds": ["Brush", "Honeyfruit"]}
+ },
+ "towers": {
+  "Outer Turret": {"gold": {"plate": 140, "last": 50, "first": 150}, "weakens": {"from": 300, "every": 30, "times": 4, "resist": 15, "gold": 10}, "facts": "hp7000 armor60 mr60"},
+  "Inner Turret": {"gold": {"plate": 120, "last": 25}, "facts": "hp4500 armor60 mr60"},
+  "Inhibitor Turret": {"gold": {"plate": 120, "last": 25}, "back": [[780, 240], [1080, 300], [1140, 360]], "facts": "hp4250 armor60 mr60"},
+  "Nexus": {"regen": 25, "capped": [0.4, 0.7], "shield": {"own": 1, "from": 660, "until": 900}, "facts": "hp4000"}
+ },
+ "minions": {
+  "Melee Minion": {"first": 0, "again": 25},
+  "Caster Minion": {"first": 0, "again": 25},
+  "Cannon Minion": {"first": 50, "again": 25, "tower": 0.84},
+  "Siege Minion": {"first": 675, "again": 25},
+  "Super Minion": {"after": "Inhibitor Turret", "again": 25, "aura": {"resist": 35, "ad": [0, 15, 40]}, "facts": "hp1100"}
+ },
+ "places": {
+  "Blast Cone": {"again": 240, "ripe": 20, "facts": "push"},
+  "Honeyfruit": {"again": 45, "ripe": 75, "fruits": 3, "facts": "heal slow"},
+  "Scryer's Bloom": {"again": 100, "ripe": 20, "facts": "sight3"},
+  "Hexgate": {"first": 450, "facts": "map ch2 cd10"},
+  "Wind Zone": {"first": 120, "until": 360, "facts": "ms"},
+  "Brush": {"facts": "sightless"}
+ },
+ "rules": {
+  "plates": {"at": [0.9, 0.75, 0.55, 0.3, 0], "guard": 20, "for": 10, "near": 5},
+  "backdoor": {"turret": 0.75, "nexus": 0.8},
+  "turret": {"melee": 0.2, "ramp": [1, 1.5, 2.1, 2.7], "pen": 0.5, "burns": 1500},
+  "crystal": {"first": 50, "slow": 30, "grows": 160, "least": [0.02, 0.087], "most": [0.033, 0.189], "within": 850},
+  "waves": {"from": 480, "until": 1080, "every": 150, "ms": 25, "xp": 10, "champions": 0.6},
+  "smite": {"damage": [600, 1000, 1400], "stacks": [0, 8, 20], "every": 20, "keeps": 3, "gold": 30, "behind": 55, "monsters": 0.5, "heal": [100, 260]},
+  "share": {"jungler": {"from": 0.3, "until": 900}, "laner": {"from": 0.5, "to": 0.8, "until": 720}},
+  "bounty": {"farm": 30, "takedown": 4},
+  "recall": {"ms": [40, 80]},
+  "fight": {"as": 3, "crit": 2},
+  "soul": {"dragons": 3}
+ },
+ "unsure": [
+  "Linh hồn cùng nguyên tố với con Rồng nào: bản 4.4 ghi theo địa hình, từ đó chưa có nguồn nào nhắc lại",
+  "Bùa Đỏ: lượng sát thương chuẩn mỗi giây",
+  "Giáp của lớp giáp trụ: bản 7.3a ghi 20 trong 10 giây, ảnh chụp ghi 30 trong 20 giây ở trụ ngoài và 20 trong 30 giây ở trụ trong",
+  "Rồng Đại Dương: phần giới thiệu trong game ghi hồi 2,8%, phần chi tiết ghi 2%; bản 7.2c ghi 2,8%",
+  "Baron Nashor: thời gian hồi lại",
+  "Thời gian đếm khi biến về"
+ ]
+}

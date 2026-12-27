@@ -3,15 +3,31 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
 import {makePlan, planText} from '../src/play.js';
+import {baronNeed, timesOf} from '../src/map.js';
 
 const five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
 const plan = (lane, us, them, opt) => { const allies = five(us), me = allies[lane]; delete allies[lane]; return makePlan(data, draft({lane, me, allies, enemies: five(them)}), opt); };
 const at = (p, id) => p.map.times.find(t => t.id === id);
 const said = p => [...p.map.times.flatMap(t => t.lines), p.map.target, ...p.map.wards, p.map.steal].filter(Boolean);
 
-test('mốc thời gian nằm trong dữ liệu, có nguồn, theo đúng thứ tự', () => {
-  assert.deepEqual(data.map.times.map(t => [t.id, t.at]), [['crab', '1:30'], ['first', '6:00'], ['baron', '11:00'], ['elder', '19:00']]);
-  assert.match(data.map.source, /^https:\/\/wildrift\.leagueoflegends\.com\//);
+test('mốc thời gian đọc từ Core, theo đúng thứ tự', () => {
+  assert.deepEqual(timesOf(data).map(t => [t.id, t.at]), [['crab', '1:30'], ['first', '6:00'], ['baron', '11:00'], ['elder', '19:00']]);
+  const later = structuredClone(data); later.core.map.epics['Baron Nashor'].first = 750;
+  assert.equal(timesOf(later).find(t => t.id === 'baron').at, '12:30', 'Core đổi thì mốc trên màn hình đổi theo');
+});
+
+test('Baron: tốc độ hạ tính từ sát thương thật của năm người, không theo nhãn', () => {
+  const them = ['Garen', 'Lee Sin', 'Ahri', 'Ezreal', 'Karma'], line = us => at(plan('mid', us, them), 'baron').lines.join(' ');
+  // Đội có xạ thủ nhưng bốn người còn lại đỡ đòn và khống chế: có Jhin cũng không nhanh.
+  assert.match(line(['Ornn', 'Rammus', 'Lissandra', 'Jhin', 'Braum']), /chậm/);
+  // Baron ít kháng phép hơn giáp nên đội phép đánh liên tục vẫn hạ nhanh.
+  assert.match(line(['Gwen', 'Kindred', 'Ryze', 'Vayne', 'Nami']), /nhanh/);
+  // Người được nhắc là người góp sát thương nhiều nhất.
+  assert.match(line(['Ornn', 'Master Yi', 'Orianna', "Kog'Maw", 'Lulu']), /Kog'Maw/);
+  const need = l => baronNeed(data, Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n)));
+  assert.equal(need(['Ornn', 'Vi', 'Orianna', 'Jinx', 'Lulu']), 2);
+  assert.equal(need(['Ornn', 'Vi', 'Orianna', null, 'Lulu']), 3, 'thiếu xạ thủ thì phải chờ địch mất thêm người');
+  assert.equal(need(['Malphite', 'Rammus', 'Lux', 'Ziggs', 'Leona']), 3);
 });
 
 test('phút 6: đường nào chủ động thì lấy mục tiêu phía đó, vì Rồng và Sứ Giả xuất hiện cùng lúc', () => {
@@ -164,11 +180,6 @@ test('rừng địch cần Bùa Xanh mà yếu hơn: xâm nhập đúng phía c�
   assert.ok(at('dragon').beat.marks[1] > 0);
   assert.match(forest(at('dragon')), /xâm nhập rừng địch phía Rồng lấy Bùa Xanh khi .* đã đẩy lính: Lillia cần bùa này/);
   assert.match(forest(at('baron')), /xâm nhập rừng địch phía Baron lấy Bùa Xanh khi .* đã đẩy lính: Lillia cần bùa này/);
-});
-
-test('bùa của địch xuất hiện và hồi lại lúc nào: có trong dữ liệu, có nguồn', () => {
-  assert.deepEqual([data.map.buff.first, data.map.buff.again], ['0:20', '2:30']);
-  assert.match(data.map.buff.source, /^https:\/\//);
 });
 
 test('xâm nhập rừng địch: tên dài tới đâu cũng còn điều kiện đường bên đó đã đẩy lính', () => {

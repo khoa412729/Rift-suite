@@ -12,10 +12,11 @@ const T = 8, FOCUS = 0.28, CUT = 0.45, BURN = 0.2, REFS = 15, SOULS = 5;
 const FIRM = ['knockup', 'suppress', 'push', 'pull'];
 
 const chance = f => f.has.has('aimed') || (f.range ?? 0) <= 300 ? 0.95 : f.has.has('shot') ? 0.6 : 0.75;
-/** Chiêu này được dùng mấy lần, và có tác dụng bao nhiêu phần thời gian trong một lượt giao tranh. */
-export function rhythm({key, f}, haste) {
+/** Chiêu này được dùng mấy lần, và có tác dụng bao nhiêu phần thời gian trong một lượt giao tranh. Đánh mục tiêu lớn (`time` dài hơn) thì chiêu nào hồi xong cũng dùng lại ngay. */
+export function rhythm({key, f}, haste, time = T) {
   if (key === 'P') return {casts: 1, share: 1};
   const cd = Math.max(1.5, (f.cd ? mid(f.cd) : T) / (1 + haste / 100)), last = most(f, 'for');
+  if (time > T) return {casts: 1 + time / cd * (key === 'R' ? 0.5 : 0.8) + (f.charges - 1) * 0.5, share: Math.min(1, (last || cd * (key === 'R' ? 0.2 : 0.6)) * Math.ceil(time / cd) / time)};
   return {casts: key === 'R' ? 1 : Math.min(4, 1 + T / cd * 0.7) + (f.charges - 1) * 0.5, share: key === 'R' ? 0.7 : last ? Math.min(1, last / cd) : 0.6};
 }
 
@@ -23,10 +24,11 @@ export function rhythm({key, f}, haste) {
 const HP = {max: 1, cur: 0.6, miss: 0.4};
 /** Mọi thứ `x` gây ra trong một lượt giao tranh, trước khi biết đánh vào ai. Mỗi dòng của `rows` gom các sát thương cùng loại:
  *  `flat` cộng `part` lần máu mục tiêu; `swing` là đòn đánh, chậm lại khi mục tiêu làm chậm tốc độ đánh; `basic` là phần giáp chống đòn đánh giảm được. */
-function force(core, x) {
-  const crit = Math.min(1, x.sum('crit') / 100), pct = w => x.sum(w) + x.sum(w, true), kit = kitOf(core, x.name).map(k => ({...k, ...rhythm(k, x.sum('haste')), vamp: most(k.f, 'vamp'), leech: most(k.f, 'leech') / 100, as: k.f.has.has('ally') ? 0 : most(k.f, 'as')}));
+function force(core, x, time = T) {
+  const still = time > T;
+  const crit = Math.min(1, x.sum('crit') / 100), pct = w => x.sum(w) + x.sum(w, true), kit = kitOf(core, x.name).map(k => ({...k, ...rhythm(k, x.sum('haste'), time), vamp: most(k.f, 'vamp'), leech: most(k.f, 'leech') / 100, as: k.f.has.has('ally') ? 0 : most(k.f, 'as')}));
   const big = x.fx.some((f, i) => (f.effects.crit ?? []).length > 1 && x.kept('crit', i)) ? 1.3 : 1, echo = 1 + pct('onhit') / 100, amp = 1 + pct('amp') / 100 * 0.8;
-  const swings = Math.min(3, x.as + x.ratio * kit.reduce((s, k) => s + k.as / 100 * k.share, 0)) * T * (x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0, held: 0};
+  const swings = Math.min(3, x.as + x.ratio * kit.reduce((s, k) => s + k.as / 100 * k.share, 0)) * time * (still ? 0.9 : x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0, held: 0};
   // Tách một công thức thành phần cố định và phần theo máu mục tiêu.
   const boost = {Q: 1 + pct('ampabil') / 100 * 0.8, R: 1 + pct('ampult') / 100};
   boost.W = boost.E = boost.Q;
@@ -44,14 +46,14 @@ function force(core, x) {
       const [when] = d.when, up = boost[key] ?? 1, {flat, part} = cut(d.terms), v = {flat: flat * up, part: part * up}, every = Number(when);
       if (when === 'a') hurt(v, d.times * swings * share, d.type, {swing: true, basic: true});
       else if (every) hurt(v, d.times * swings / every * share, d.type, {swing: true, basic: true});
-      else if (when === 's') hurt(v, d.times * T * share * 0.8, d.type, {leech});
+      else if (when === 's') hurt(v, d.times * time * share * 0.8, d.type, {leech});
       else if (when === 'n') hurt(v, d.times * n, d.type, {basic: true, leech});
-      else if (key !== 'P') hurt(v, d.times * n * chance(f), d.type, {leech});
+      else if (key !== 'P') hurt(v, d.times * n * (still ? 1 : chance(f)), d.type, {leech});
     }
     for (const e of f.effects.heal ?? []) if (key !== 'P' || !e.when.length) { const v = worth(x, e.terms, x) * n * (key === 'P' ? 0.4 : key === 'R' ? boost.R : 1); heals.flat += v; if (f.has.has('channel')) heals.held += v; }
   }
   x.fx.forEach((f, i) => {
-    const last = f.has.has('finish') && f.damage.length ? 1.3 : 1, cd = f.cd ? mid(f.cd) : 60, times = {a: swings * echo, s: T * (x.near ? 0.7 : 0.3), o: Math.min(1 + Math.floor(T / cd), f.has.has('threeatk') ? swings / 3 : Infinity), b: Math.min(casts, T / 1.5), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
+    const last = f.has.has('finish') && f.damage.length ? 1.3 : 1, cd = f.cd ? mid(f.cd) : 60, times = {a: swings * echo, s: time * (x.near ? 0.7 : 0.3), o: Math.min(1 + Math.floor(time / cd), f.has.has('threeatk') ? swings / 3 : Infinity), b: Math.min(casts, time / 1.5), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
     for (const d of f.damage) {
       const terms = d.terms.filter(t => x.kept(t.unit === 'max' || t.unit === 'cur' ? 'share' : 'plain', i)), [when] = d.when, n = when ? times[when] ?? (Number(when) ? swings / Number(when) : 0) : 1;
       if (d.type !== 'x' && d.type !== 'g' && terms.length) hurt({...cut(terms), flat: cut(terms).flat + most(f, 'soul') * SOULS}, d.times * n * last, d.type, {swing: swing(when), basic: swing(when)});
@@ -75,6 +77,13 @@ export function strike(core, x, y) {
   }
   out.heal += o.heals.flat + o.heals.part * y.hp + (o.heals.swingFlat + o.heals.swingPart * y.hp) * less + (out.p + out.m + out.t) * o.vamp + out.hits * o.steal;
   return out;
+}
+
+/** Sát thương mỗi giây `x` gây lên một mục tiêu lớn đứng yên (`armor`, `mr`) khi đánh liên tục. Sát thương theo máu bị game chặn trên quái, nên tính như trên một tướng. */
+const LONG = 30, BODY = 3000;
+export function grind(core, x, {armor, mr}) {
+  const o = x.long ??= force(core, x, LONG), taken = {p: 100 / (100 + Math.max(0, armor * o.armor - o.flat)), m: 100 / (100 + Math.max(0, mr * o.mr - o.mflat)), t: 1};
+  return o.rows.reduce((s, r) => s + (r.flat + r.part * BODY) * taken[r.k], 0) / LONG;
 }
 
 /** Có một trong những hiệu ứng này thì tướng đánh gần tới được tận nơi mục tiêu đang đứng. */
