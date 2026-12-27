@@ -33,6 +33,9 @@ export const slipOf = (core, who) => {
 /** Có chiêu thường nào giúp rời chỗ hay biến mất không, kể cả chiêu phải trúng địch hoặc cần điều kiện. */
 const leaves = kit => kit.some(({key, f}) => key !== 'R' && (has(f, 'dash', 'blink', 'untouchable') || has(f, 'invis') && !has(f, 'sneak')));
 
+/** Chiêu này tự đưa mình ra khỏi chỗ nguy hiểm được ngay: không cần trúng ai, không phải đứng vận. */
+export const exits = f => has(f, 'dash', 'blink', 'untouchable') && !has(f, 'aimed', 'needshit', 'needsAir', 'ally', 'back', 'channel') || has(f, 'invis') && !has(f, 'sneak');
+
 /** Chiêu thường làm địch không chọn được mình làm mục tiêu: tàng hình ngay, hoặc biến mất trong chốc lát. */
 const veilOf = (core, who) => basic(kitOf(core, who)).filter(({f}) => !has(f, 'ally', 'cond') && (has(f, 'untouchable') || has(f, 'invis') && !has(f, 'sneak'))).sort((a, b) => coolOf(a.f) - coolOf(b.f))[0]?.key ?? null;
 /** Chiêu cuối vừa lướt tới vừa mạnh hơn khi mục tiêu còn ít máu: có nó thì hạ được người không có chiêu thoát. */
@@ -68,8 +71,8 @@ export function lanePlan(core, me, foe, lane) {
   // Lướt bằng cách chọn mục tiêu và hồi nhanh: còn lính đứng gần là còn chỗ để lướt đi.
   const hop = !slip && basic(theirs).find(({f}) => has(f, 'dash') && has(f, 'aimed') && (has(f, 'reset') || coolOf(f) <= 7))?.key || null;
   return {
-    main, hop: main?.loose ? hop : null, gone: main?.loose && !slip ? basic(theirs).find(({f}) => has(f, 'untouchable') && has(f, 'aimed'))?.key ?? null : null, step: step && !step.fast ? step.key : null, block, wall: Boolean(wall), slip: main?.loose && slip ? slip.key : null, run: Boolean(slip?.fast), hide: Boolean(slip?.hide), still: stillOf(core, foe), far,
-    net: step && !step.fast && has(kitOf(core, me).find(k => k.key === step.key).f, 'dash') ? [...basic(theirs), passive].find(({f}) => has(f, 'ground'))?.key ?? null : null, kill: stillOf(core, foe) && isThin(core, foe, lane) ? killOf(core, me) : null,
+    main, hop: main?.loose ? hop : null, gone: main?.loose && !slip ? basic(theirs).find(({f}) => has(f, 'untouchable') && has(f, 'aimed'))?.key ?? null : null, step: step && !step.fast ? step.key : null, block, wall: Boolean(wall), slip: main?.loose && slip ? slip.key : null, run: Boolean(slip?.fast), hide: Boolean(slip?.hide), still: stillOf(core, foe), later: stillOf(core, foe) && exits(theirs.at(-1).f), far,
+    net: step && !step.fast && has(kitOf(core, me).find(k => k.key === step.key).f, 'dash') ? [...basic(theirs), passive].find(({f}) => has(f, 'ground'))?.key ?? null : null, kill: stillOf(core, foe) && !exits(theirs.at(-1).f) && isThin(core, foe, lane) ? killOf(core, me) : null,
     plate: role(core, me, lane).magic < 0.3 ? plateOf(core, foe) : null,
     first: main?.lock && has(passive.f, 'guard', 'immune') ? HARD.includes(main.lock) || main.lock === 'push' ? main.lock : null : null, sharp: sharpOf(core, me, foe),
   };
@@ -86,5 +89,5 @@ export function gankPlan(core, me, mate, foe) {
   if (!known(core, me) || !known(core, mate)) return null;
   // Không giữ được ai thì nối tiếp bằng chiêu mở đầu của mình.
   const [hold, theirs] = [me, mate].map(n => holdOf(core, n)), open = keyOf(core, me), mine = hold ?? (theirs && open?.then ? {key: open.key, kind: null, w: 0} : null), slip = known(core, foe) ? slipOf(core, foe) : null;
-  return {mine, theirs, lead: !mine && !theirs ? null : (theirs?.w ?? 0) >= (mine?.w ?? 0) ? 'mate' : 'me', slip: slip?.key ?? null, still: known(core, foe) && stillOf(core, foe)};
+  return {mine, theirs, lead: !mine && !theirs ? null : (theirs?.w ?? 0) >= (mine?.w ?? 0) ? 'mate' : 'me', slip: slip?.key ?? null, still: known(core, foe) && stillOf(core, foe), later: known(core, foe) && stillOf(core, foe) && exits(kitOf(core, foe).at(-1).f)};
 }

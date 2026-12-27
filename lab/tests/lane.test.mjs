@@ -98,6 +98,8 @@ test('chiêu phải chọn mục tiêu: tàng hình hoặc không thể bị ch�
 test('chiêu cuối vừa lướt vừa kết liễu: từ cấp 5 là lúc hạ được đối thủ không có chiêu thoát', () => {
   assert.equal(vs('Akali', 'Lux', 'mid').kill, 'R');
   assert.equal(vs('Akali', 'Zed', 'mid').kill, null, 'Zed còn chiêu để thoát');
+  assert.deepEqual(['Ahri', 'Lux', 'Twisted Fate'].map(n => [vs('Akali', n, 'mid').still, vs('Akali', n, 'mid').later]), [[true, true], [true, false], [true, false]], 'chiêu cuối của Ahri lướt được, của Twisted Fate phải đứng vận');
+  assert.equal(vs('Akali', 'Ahri', 'mid').kill, null, 'từ cấp 5 Ahri lướt ra được');
   assert.equal(vs('Akali', 'Malphite', 'mid').kill, null, 'tướng đỡ đòn không chết trong một lượt dồn chiêu');
   assert.equal(vs('Ahri', 'Lux', 'mid').kill, null, 'chiêu cuối của Ahri lướt được nhưng không phải chiêu kết liễu');
 });

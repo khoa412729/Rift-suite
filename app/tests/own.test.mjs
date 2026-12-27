@@ -138,7 +138,8 @@ for (const me of DONE) {
   test(`${me}: đã nói một tướng địch không có chiêu thoát thì không câu nào khác nói tướng đó còn chiêu để thoát`, () => {
     for (const m of all) {
       const said = [...m.phases.flatMap(p => p.lines.map(l => l.text)), m.plan.task.why ?? '', ...[...m.endings.win, ...m.endings.lose].map(l => l.text)];
-      for (const {name} of m.them) if (said.some(l => l.includes(`${name} không có chiêu`) || l.includes('tướng này không có chiêu') && l.includes(name))) {
+      // Câu "Trước cấp 5" chỉ nói về lúc địch chưa có chiêu cuối, nên không trái với câu dặn chờ chiêu cuối.
+      for (const {name} of m.them) if (said.some(l => !/[Tt]rước cấp 5, /.test(l) && l.includes(`${name} không có chiêu`) || l.includes('tướng này không có chiêu') && l.includes(name))) {
         const other = said.find(l => new RegExp(`${name} dùng chiêu \\S+ lướt qua lính`).test(l) || new RegExp(`${name} còn chiêu \\S+ để thoát`).test(l) || new RegExp(`${name} khi ${name} đã dùng chiêu \\S+\\.$|: ${name} (?:lướt|chạy) được ra khỏi`).test(l));
         assert.ok(!other, `${name}: ${other}`);
       }

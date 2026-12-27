@@ -262,6 +262,7 @@ Cách làm cho mỗi tướng:
 |---|---|---|---|
 | Aatrox (Baron, rừng) | 39/39 | 25/25 | Đề riêng, lần chấm đầu: 6/23 và 4/7 |
 | Ahri (giữa) | 40/40 | 25/25 | Đề riêng, lần chấm đầu: 13/24 và 3/7 |
+| Akali (giữa) | 41/41 | 25/25 | Đề riêng, lần chấm đầu: 16/25 và 4/7 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -290,6 +291,18 @@ Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Y
 - Bạn đang yếu: phần giao tranh của mọi tướng lao vào, xạ thủ và pháp sư đổi thành đi sau đồng đội, chỉ kết liễu người đã thấp máu. Trước đây câu này y như lúc cân sức.
 - Mục "Dành chiêu cho ai" chỉ còn việc của đồng đội và chiêu ngắt của mình, vì cách dùng chiêu của mình đã có ở thẻ tướng địch và từng nói khác nhau.
 - Trang bị, mọi tướng: món thêm giáp chỉ nêu tên người gây sát thương vật lý (trước đây có lúc nêu Zyra); đã có món giảm hồi máu thì không khuyên món thứ hai.
+
+**Akali đã làm đổi những gì cho cả suite:**
+- Đi đường: người đánh gần có chiêu chính hồi rất nhanh thì chiêu mở đầu là chiêu phải trúng mới tới nơi được. Lab nhận ra thêm bốn điều: nội tại chặn chiêu lướt (Vex), tường chắn đạn làm mất chiêu mở đầu, chiêu tàng hình của mình né được chiêu phải chọn mục tiêu, và mốc cấp 5 khi chiêu cuối kết liễu được người mỏng không có chiêu thoát.
+- Khống chế ngắn: chiêu làm chậm dưới một giây không còn được tính là giữ chân cho người đi rừng hay cho chiêu nối tiếp của đồng đội.
+- Giao tranh: chiêu áp sát bay thẳng được dặn chờ chiêu chắn đạn của Samira, Braum hay Yasuo.
+- Cuối trận: tướng dồn sát thương nhanh được dặn hạ xong ai thì rút, vì chiêu của ai, và quay lại đánh ai. Trước đây câu này giống hệt nhau ở mọi trận.
+- Chiêu cuối cũng là chiêu thoát: với Ahri, Kassadin hay Xayah, app chỉ nói "không có chiêu thoát" cho lúc trước cấp 5 và dặn gank trước khi họ có chiêu cuối. Chiêu dịch chuyển phải đứng vận (Twisted Fate) không được tính là chiêu thoát.
+- Trong trận: lý do của món mua tiếp nêu đúng người mà phần giao tranh đang nhắm; trước đây có lúc mỗi phần nêu một tên.
+- Trang bị: món thủ trong bộ lõi đổi theo loại sát thương của địch; món giảm hồi máu không còn bị đòi chắc chắn quá mức.
+- Lý do chọn: chỉ tướng đỡ đòn mới được khen "giáp cao, chịu được"; tướng khác có giáp gốc cao thì ghi "khá cao trước".
+- Xưng hô: đã chọn xong thì mọi câu, kể cả phần điều kiện thắng và lời nhắc cuối, gọi người chơi là "bạn" và viết hoa ở đầu câu.
+- Lối chơi: tướng đánh gần có sức đánh lâu trội hơn hẳn loạt chiêu đầu (Sylas) thì được dặn ở lại giao tranh; tướng có chiêu mở giao tranh thuộc hàng mạnh nhất (Lillia) vẫn nhận việc mở dù gây nhiều sát thương.
 
 ## Luật giữ hướng
 

@@ -4,7 +4,7 @@ import {gradeGear, KINDS} from '../gear.mjs';
 
 /** Số câu đúng thấp nhất của mỗi kiểu lên đồ. Làm tốt hơn thì nâng số này lên; không được hạ xuống. Luật cũ, trước khi Lab tính, đúng 1.088 câu. */
 const FLOOR = {
-  fig: 174, mburst: 124, apa: 90, crit: 113, tsup: 75, tank: 122, mdps: 133, ench: 44, msup: 64, tpeel: 10, sad: 30,
+  fig: 174, mburst: 124, apa: 93, crit: 113, tsup: 75, tank: 122, mdps: 133, ench: 44, msup: 64, tpeel: 10, sad: 30,
   apf: 80, due: 48, ada: 55, onh: 48, jug: 27, adsup: 14, senna: 7, critm: 45, critaa: 12, mvlad: 8,
 };
 

@@ -46,6 +46,13 @@ test('đánh gần mà sức đánh lâu trội hơn hẳn loạt chiêu đầu 
   assert.deepEqual([of('jungle', 'Sylas'), of('mid', 'Akali'), of('mid', 'Zed'), of('jungle', "Kha'Zix")], ['lasts', 'burst', 'burst', 'burst']);
 });
 
+test('hạ xong một người rồi rút: biết còn ai mỏng để quay lại, và chiêu phải đứng vận không phải chiêu thoát', () => {
+  const of = foes => plan('mid', put('mid', 'Akali'), foes);
+  assert.equal(of(['Malphite', 'Sejuani', 'Lux', 'Jinx', 'Leona']).second !== null, true);
+  assert.equal(of(['Malphite', 'Sejuani', 'Ornn', 'Jinx', 'Leona']).second, null);
+  assert.equal(of(['Malphite', 'Sejuani', 'Twisted Fate', 'Ornn', 'Leona']).flee, null);
+});
+
 test('người bắn từ xa không nhắm trước vào người có tường chặn đạn', () => {
   assert.notEqual(plan('mid', put('mid', 'Ahri'), ['Darius', 'Vi', 'Yasuo', 'Vayne', 'Braum']).target, 'Yasuo');
 });

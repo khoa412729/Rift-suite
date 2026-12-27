@@ -65,7 +65,7 @@ function invade(data, draft, path, edges, red) {
 function gankCall(data, {me, lane, enemies}, mate, said) {
   const foe = at(lane).map(l => enemies[l]).find(Boolean) ?? null, p = data.core ? gankPlan(coreOf(data), me, mate, foe) : null;
   if (!p?.lead) return null;
-  const {mine, theirs, lead, slip, still} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
+  const {mine, theirs, lead, slip, still, later} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : later ? `Gọi ${mate} gank trước khi ${foe} có R` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
   return `${when}: ${lead === 'mate' ? `${mate} dùng ${theirs.key} trước, bạn ${mine ? `dùng ${mine.key} nối tiếp` : 'dồn sát thương ngay sau đó'}` : `bạn dùng ${mine.key} trước, ${mate} ${theirs ? `dùng ${theirs.key} nối tiếp` : 'dồn sát thương ngay sau đó'}`}.`;
 }
 

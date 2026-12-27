@@ -42,6 +42,19 @@ test('trang bị khi bất lợi nêu đúng người đang cần bảo vệ', (
   assert.match(now(m, {self: 'behind'}).kit.why, /Corki/); assert.match(now(m, {self: 'behind', ally: 'Vladimir'}).kit.why, /Vladimir/);
 });
 
+test('bạn đang mạnh: món mua tiếp và phần giao tranh nhắm cùng một người', () => {
+  const m = play('mid', 'Akali', ['Ornn', 'Vi', null, 'Jinx', 'Lulu'], ['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami']);
+  for (const foe of [null, 'Ahri', "Kai'Sa"]) {
+    const x = now(m, {self: 'ahead', foe}), aim = x.clash.title.match(/^Kết liễu (.+)$/)?.[1];
+    assert.ok(aim && x.kit.why.includes(`hạ gục ${aim} trước khi`), `${x.clash.title} ‖ ${x.kit.why}`);
+  }
+});
+
+test('trong trận, tướng có chiêu cuối để thoát không bị gọi là không có chiêu thoát', () => {
+  const m = play('mid', 'Akali', ['Ornn', 'Vi', null, 'Jinx', 'Lulu'], ['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami']);
+  for (const l of texts(now(m, {foe: 'Ahri'}))) assert.doesNotMatch(l, /Ahri không có chiêu thoát|[Tt]rước cấp 5/, l);
+});
+
 test('tướng địch đang mạnh: khống chế dành cho người đó trước, và có cách đối phó riêng', () => {
   const m = play('mid', 'Orianna', ['Malphite', 'Vi', null, 'Jinx', 'Lulu'], ['Darius', 'Master Yi', 'Zed', 'Kai\'Sa', 'Thresh']);
   for (const foe of ['Master Yi', 'Zed']) assert.match(fight(now(m, {foe})), new RegExp(foe), foe);

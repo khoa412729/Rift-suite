@@ -128,6 +128,8 @@ function guardLines(p, heard, me) {
 /** Giao tranh kéo dài thì có lợi: còn phải đợi chiêu nào nữa rồi mới ở lại tới cùng. */
 const LASTS = (next, held) => { const say = s => `Giao tranh càng lâu bạn càng lợi: ${s}.`; return next ? brief(say(`đợi thêm ${next.key} của ${next.who}, sau đó ở lại tới cùng nếu còn đủ máu`), say(`đợi thêm ${next.key} của ${next.who} rồi mới vào`))
   : held.length ? brief(say(`${join(held.map(x => x.who))} dùng hết khống chế thì ở lại tới cùng nếu còn đủ máu`), say('địch dùng hết khống chế thì ở lại tới cùng nếu còn đủ máu')) : say('địch gần như không có khống chế mạnh, không rút giữa chừng khi còn đủ máu'); };
+/** Loạt chiêu đầu là phần mạnh nhất: hạ xong một người thì rút vì ai, và quay lại đánh ai. */
+const LEAVES = (t, next, second) => { const back = second ? `, hồi chiêu rồi mới vào ${second}` : ', chờ hồi chiêu'; return next ? brief(`Hạ gục ${t} xong thì rút lui ngay${back}: ở lại dễ bị ${next.who} khống chế bằng ${next.key}.`, `Hạ gục ${t} xong thì rút lui ngay: ở lại dễ bị ${next.who} khống chế bằng ${next.key}.`) : `Hạ gục ${t} xong thì rút lui${back}${second ? '' : ': địch không còn mục tiêu mỏng nào khác'}.`; };
 /** Lao vào, mở giao tranh hoặc ở lại giữ đồng đội: việc của tướng đánh gần. */
 function closeLines(p, heard, front, me, weak) {
   const {target: t, why, near, walls, go, ward, opener, saver, last} = p, dodge = p.answers.find(a => a.kind === 'dodge' && a.to.length > 1), kept = [dodge, ...p.answers.filter(a => a.kind !== 'dodge')].filter(Boolean).filter(a => a.key !== go?.key);
@@ -161,7 +163,7 @@ function closeLines(p, heard, front, me, weak) {
   // Còn khống chế nào phải đợi thêm sau chiêu đã nêu, để câu ở phần cuối trận nói đúng đội địch này.
   const bare = brief(say(n, act), say(one, act), say(one, plain)), head = bare.split(', sau đó')[0], held = wait.filter(x => head.includes(x.who)), open = p.locks.filter(x => !held.some(h => h.who === x.who)), next = open.find(x => x.who !== t) ?? open[0];
   return {
-    lines: [late || brief(say(n, act, reason), say(n, act), say(one, act, reason), say(one, act), say(n, plain), say(one, plain)), ...more], bare, kind: p.tough || p.lasts ? 'brawl' : 'burst', lasts: p.lasts && !p.tough && LASTS(next, held),
+    lines: [late || brief(say(n, act, reason), say(n, act), say(one, act, reason), say(one, act), say(n, plain), say(one, plain)), ...more], bare, kind: p.tough || p.lasts ? 'brawl' : 'burst', lasts: !p.tough && (p.lasts ? LASTS(next, held) : p.burst && !near && LEAVES(t, open.find(x => x.who !== t), p.second)),
     task: near ? {title: 'Hạ tướng địch đứng gần nhất', why: `${upper(reason)}.`} : {title: `Kết liễu ${t}`, why: why.length ? `${upper(because(why))}.` : null},
   };
 }
