@@ -18,7 +18,7 @@ export function Setup() {
   const {data, s, act, pick} = useApp(), set = change => act({type: 'SETUP', change}), mine = slotOf(s), prefix = s.draftSide === 'second' ? 'R' : 'B', pool = backupPool(s), lack = missingSetup(s);
   return html`<div class="stage setup">
     <${Module} title="Lượt chọn" icon="git-branch" id="draft-position">
-      <div class="sides">${SIDES.map(x => html`<button key=${x.id} type="button" class=${cx('side-card', s.draftSide === x.id && 'on')} aria-pressed=${s.draftSide === x.id} data-side=${x.id} onClick=${() => set({draftSide: x.id})}><strong>${x.name}</strong><span class="side-ids">${x.ids}</span><small>${x.text}</small></button>`)}</div>
+      <div class="sides">${SIDES.map(x => html`<button key=${x.id} type="button" class=${cx('side-card', !s.sideGuessed && s.draftSide === x.id && 'on')} aria-pressed=${!s.sideGuessed && s.draftSide === x.id} data-side=${x.id} onClick=${() => set({draftSide: x.id})}><strong>${x.name}</strong><span class="side-ids">${x.ids}</span><small>${x.text}</small></button>`)}</div>
       <h3 class="label">Bạn chọn thứ mấy trong đội</h3>
       <div class="orders" role="group" aria-label="Bạn chọn thứ mấy trong đội">${[1, 2, 3, 4, 5].map(n => html`<button key=${n} type="button" class=${cx('order', s.pickOrder === n && 'on')} aria-pressed=${s.pickOrder === n} data-order=${n} aria-label=${`Lượt ${n}${s.draftSide ? `, ${prefix}${n}` : ''}`} onClick=${() => set({pickOrder: n})}><small>Lượt</small><b>${n}</b></button>`)}</div>
       <${Rail} rounds=${ROUNDS} side=${id => sideOf(s, id)} mine=${mine} />
@@ -37,7 +37,7 @@ export function Setup() {
     <//>
     <${Module} title="Tóm tắt thiết lập" icon="list-checks" id="match-configuration" class="config">
       <dl class="config-grid">
-        <div><dt>Bên chọn</dt><dd class=${s.draftSide ? '' : 'void'}>${s.draftSide ? s.draftSide === 'first' ? 'Chọn trước' : 'Chọn sau' : 'Chưa chọn'}</dd></div>
+        <div><dt>Bên chọn</dt><dd class=${s.draftSide && !s.sideGuessed ? '' : 'void'}>${s.sideGuessed ? 'Chưa rõ' : s.draftSide ? s.draftSide === 'first' ? 'Chọn trước' : 'Chọn sau' : 'Chưa chọn'}</dd></div>
         <div><dt>Lượt của bạn</dt><dd class=${mine ? 'gold' : 'void'}>${mine ?? (s.pickOrder ? `Lượt ${s.pickOrder}` : 'Chưa chọn')}</dd></div>
         <div><dt>Vị trí</dt><dd class=${s.playerRole ? '' : 'void'}>${s.playerRole ? LANE_NAME[s.playerRole] : 'Chưa chọn'}</dd></div>
         <div><dt>Tướng dự định</dt><dd class=${s.intendedPrimary ? '' : 'void'}>${s.intendedPrimary ?? 'Chưa chọn'}</dd></div>

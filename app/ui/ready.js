@@ -70,7 +70,7 @@ function Beat({marks, small}) {
 function Course({m, phase, setPhase}) {
   const {beat, lane} = m.rivals, {path} = m.plan, red = redSide(useApp().s);
   return html`${beat && html`<div class="beat-box"><h3 class="label">${lane === 'jungle' ? 'Sức mạnh so với tướng đi rừng địch' : 'Sức mạnh ở đường của bạn'}</h3><${Beat} marks=${beat.marks} /></div>`}
-    ${path && html`<div id="map-side"><h3 class="label">Bản đồ ${red === 'dragon' ? 'xuôi' : 'ngược'}</h3><p>Bùa Đỏ của đội ta ở phía ${red === 'dragon' ? 'Rồng, Bùa Xanh ở phía Baron' : 'Baron, Bùa Xanh ở phía Rồng'}.</p></div>`}
+    ${path && html`<div id="map-side"><h3 class="label">Bản đồ${red ? red === 'dragon' ? ' xuôi' : ' ngược' : ''}</h3><p>${red ? `Bùa Đỏ của đội ta ở phía ${red === 'dragon' ? 'Rồng, Bùa Xanh ở phía Baron' : 'Baron, Bùa Xanh ở phía Rồng'}.` : 'Chưa rõ đội nào chọn trước nên chưa biết Bùa Đỏ ở phía nào. Chọn bên ở bước Thiết lập.'}</p></div>`}
     <div class="phase-pick"><${Segmented} label="Giai đoạn của trận" value=${phase} onChange=${setPhase} options=${m.phases.map(p => ({id: p.id, name: p.title}))} /></div>
     <div class="phases">${m.phases.map(p => html`<section key=${p.id} data-phase=${p.id} class=${cx('phase', phase === p.id && 'on')}><h3><${Icon} name=${PHASE_ICON[p.id]} size=${17} />${p.title}</h3><${Rows} list=${p.lines} /></section>`)}</div>`;
 }

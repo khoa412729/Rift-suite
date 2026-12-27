@@ -5,7 +5,7 @@ import {start as open} from './main.js';
 import {Dialog} from './shell.js';
 import {KEY, readJson, write} from './store.js';
 import {LANES} from '../src/base.js';
-import {isEmpty, nextSlot, redSide} from '../src/state.js';
+import {isEmpty, mineOf, nextSlot, redSide} from '../src/state.js';
 import {view} from '../src/advise.js';
 import {runMatch} from '../src/match.js';
 import {speak} from '../src/speak.js';
@@ -92,14 +92,20 @@ async function readShot(shot) {
   ai.note = null;
   const r = await run('read', 'read', readPrompt(ai.app.data, ai.app.s), {json: true, images: [shot]});
   if (!r) return;
-  const {data, s, act} = ai.app, x = applyReading(data, s, r.got), more = [];
+  fill(r.got);
+}
+/** Ghi đội hình đọc được vào trận. Ảnh không cho biết ai là bạn thì hỏi một chạm, không gọi AI lần nữa. */
+function fill(got) {
+  const {data, s, act} = ai.app, x = applyReading(data, s, got), more = [], ready = x.state.stage === 'ready';
   if (!x.count) { ai.note = {bad: true, text: failure({code: 'invalid_json'}).text}; return tell(); }
   if (x.unsure.length) more.push(`Chưa chắc chắn: ${x.unsure.join(', ')}.`);
   if (x.unknown.length) more.push(`Không có trong dữ liệu: ${x.unknown.join(', ')}.`);
   if (x.guessed) more.push(`Tạm xem ${runMatch(data, x.state)?.me} là tướng của bạn theo vị trí ${LANE_NAME[x.state.playerRole]}.`);
-  if (x.side) more.push('Chưa rõ bên nào chọn trước, tạm ghi đội ta chọn trước; nếu sai, sửa ở bước Thiết lập.');
-  if (x.state.stage === 'setup') more.push('Chọn vị trí và lượt của bạn để tiếp tục.');
-  ai.note = {text: `Đã ghi ${x.count} tướng từ ảnh. ${more.join(' ')}`.trim()};
+  if (x.lane) more.push(`Tạm tính ${mineOf(x.state)} của bạn đi ${LANE_NAME[x.state.playerRole]}; nếu sai, đổi vị trí ở bước Thiết lập.`);
+  if (x.who.length) more.push('Tướng nào là của bạn?');
+  else if (x.side && !ready) more.push('Chưa rõ bên nào chọn trước, tạm ghi đội ta chọn trước; nếu sai, sửa ở bước Thiết lập.');
+  if (x.state.stage === 'setup' && !x.who.length) more.push('Chọn vị trí và lượt của bạn để tiếp tục.');
+  ai.note = {who: x.who, got, text: `Đã ghi ${x.count} tướng từ ảnh. ${more.join(' ')}`.trim()};
   doubt(x.unsure);
   act({type: 'LOAD', state: x.state});
   tell();
@@ -173,7 +179,7 @@ function Top() {
   // Ba cách ghi đội hình đứng cạnh nhau: gõ tên, xem lưới tướng (cùng một bảng), đọc ảnh.
   const target = s.stage === 'ban' ? {kind: 'ban', side: 'ally', i: s.allyBans.indexOf(null), mine: !s.myBan} : s.stage === 'pick' && nextSlot(s) ? {kind: 'slot', id: nextSlot(s)} : null;
   return html`<div class="ai-top">${!ready && html`<div class="ai-ways">${target && target.i !== -1 && html`<${Btn} icon="search" id="find" onClick=${() => pick(target)}>Tìm tướng<//>`}${ai.canShow && html`<${Shot} id="shot">Đọc ảnh<//>`}${s.playerRole && html`<${Btn} icon="sparkles" id="ask-open" onClick=${() => show({kind: 'extra'})}>Hỏi AI<//>`}</div>`}
-    <${Status} what="read" wait="AI đang đọc ảnh…" />${ai.note && html`<div class=${cx('ai-bar', ai.note.bad ? 'bad' : 'done')} id="ai-note" role="status"><p>${ai.note.text}</p><${Btn} onClick=${() => { ai.note = null; doubt([]); tell(); }}>Đóng<//></div>`}</div>`;
+    <${Status} what="read" wait="AI đang đọc ảnh…" />${ai.note && html`<div class=${cx('ai-bar', ai.note.bad ? 'bad' : 'done')} id="ai-note" role="status"><p>${ai.note.text}</p><${Btn} onClick=${() => { ai.note = null; doubt([]); tell(); }}>Đóng<//>${ai.note.who?.length > 0 && html`<div class="foes ai-who" role="group" aria-label="Tướng của bạn">${ai.note.who.map(n => html`<button key=${n} type="button" class="foe-btn ally" data-me=${n} onClick=${() => fill({...ai.note.got, me: n})}><${Face} name=${n} size=${44} tone="ally" /><small>${n}</small></button>`)}</div>`}</div>`}</div>`;
 }
 
 /** Gợi ý của AI đặt dưới gợi ý tính từ dữ liệu. AI chưa viết xong dòng nào thì chỉ có thanh trạng thái. */

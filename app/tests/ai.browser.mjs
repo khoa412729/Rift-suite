@@ -64,6 +64,40 @@ test('gửi ảnh: ghi đủ hai đội, đánh dấu tướng chưa chắc ch�
   await a.done();
 });
 
+// Màn hình tải trận: đủ mười tướng, không ghi vị trí của ai.
+const LOADING = {me: 'Jarvan IV', allies: ['Sion', 'Jarvan IV', 'Twisted Fate', "Kai'Sa", 'Swain'].map(name => ({name, lane: null})), enemies: ['Dr. Mundo', 'Viego', 'Yasuo', 'Jinx', 'Morgana'].map(name => ({name, lane: null}))};
+test('gửi ảnh màn hình tải trận ngay ở trang đầu, chưa chọn gì: ra thẳng kế hoạch; tải lại trang vẫn còn', async () => {
+  const a = await open({reading: LOADING}, 393, 727);
+  await a.page.setInputFiles('#shot', shot);
+  await a.page.waitForSelector('#ai-note');
+  assert.equal(await a.page.getAttribute('.stages .on', 'data-stage'), 'ready');
+  assert.match(await a.text('#ai-note'), /Đã ghi 10 tướng từ ảnh\. Tạm tính Jarvan IV của bạn đi Rừng; nếu sai, đổi vị trí ở bước Thiết lập\./);
+  assert.match(await a.text('#map-side'), /Chưa rõ đội nào chọn trước/);
+  await a.fits('mở thẳng kế hoạch');
+  await a.stage('setup');
+  assert.equal(await a.page.locator('.side-card.on').count(), 0, 'chưa biết bên thì không tô bên nào');
+  await a.page.click('[data-side=second]');
+  await a.stage('ready');
+  assert.match(await a.text('#map-side'), /Bùa Đỏ của đội ta ở phía Baron/);
+  await a.done();
+});
+
+test('ảnh không cho biết ai là bạn: hỏi một chạm rồi ra kế hoạch, không gọi AI lần nữa', async () => {
+  for (const [w, h] of [[360, 616], [802, 293]]) {
+    const a = await open({reading: {...LOADING, me: null}}, w, h);
+    await a.page.setInputFiles('#shot', shot);
+    await a.page.waitForSelector('.ai-who');
+    assert.match(await a.text('#ai-note'), /Tướng nào là của bạn\?/);
+    assert.deepEqual(await a.page.$$eval('.ai-who button', l => l.map(x => x.dataset.me)), LOADING.allies.map(x => x.name));
+    await a.fits('hỏi tướng của bạn');
+    await a.page.click('[data-me="Twisted Fate"]');
+    await a.page.waitForSelector('.stages .on[data-stage=ready]');
+    assert.match(await a.text('#ai-note'), /Twisted Fate của bạn đi Giữa/);
+    assert.equal((await a.calls('read')).length, 1);
+    await a.done();
+  }
+});
+
 test('ảnh không có tướng nào: giữ nguyên trận và báo lại', async () => {
   const a = await open({reading: {allies: [], enemies: []}});
   await a.setup();
