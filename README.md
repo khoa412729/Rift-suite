@@ -48,6 +48,6 @@ Tỉ lệ thắng lấy từ bảng công khai của Tencent, máy chủ Trung Q
 
 Bảng khắc chế viết tay dựa trên cách hoạt động của từng chiêu; một phần được đối chiếu với tỉ lệ thắng đối đầu do [SeeMeta](https://seemeta.com/en/wild-rift/counters) công bố (máy chủ Trung Quốc, từ Kim Cương trở lên, tháng 12/2026).
 
-[Bản thiết kế](docs/superpowers/specs/2026-12-25-four-page-design.md). Bản cũ của Core, Laboratory, Yi Lab và Strategist nằm ở nhánh `archive/before-strategist-only`.
+[Bản thiết kế](docs/superpowers/specs/2026-12-25-four-page-design.md). Kiến thức của bản trước đã nằm trong `core/`, `lab/` và `yi-lab/`; [bảng đối chiếu](docs/ROADMAP.md#ngoài-chặng-gom-bản-trước-vào-suite-xong-ngày-27122026) ghi rõ phần nào về đâu và phần nào bỏ. File gốc nằm ở nhánh `archive/before-strategist-only`.
 
 Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ. Tên và hình ảnh trong game thuộc Riot Games.

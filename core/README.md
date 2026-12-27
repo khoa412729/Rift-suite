@@ -1,14 +1,16 @@
 # Core
 
-Đầu vào của suite: dữ kiện của 144 tướng, 116 trang bị, 34 ngọc và 9 phép bổ trợ, theo bản 7.3i. Core không kết luận, không chấm điểm, không gán nhãn vai trò; đó là việc của Lab. Chỉ thêm một dữ kiện khi Lab cần nó để trả lời một câu hỏi.
+Đầu vào của suite: dữ kiện của 144 tướng, 118 trang bị, 48 thành phần, 52 ngọc, 9 phép bổ trợ và bản đồ, theo bản 7.3i. Core không kết luận, không chấm điểm, không gán nhãn vai trò; đó là việc của Lab. Core giữ đủ dữ kiện về game mà dự án đã có; dữ kiện nào chưa làm thay đổi lời khuyên thì không hiện ra màn hình.
 
 | File | Nội dung |
 |---|---|
 | `champions.json` | Chỉ số gốc và năm chiêu `P Q W E R`, mỗi tướng một dòng |
 | `items.json`, `runes.json`, `spells.json` | Chỉ số và hiệu ứng |
+| `shop.json` | `parts` là thành phần, `paths` là công thức ghép, `grown` là bản nâng cấp hoặc biến đổi của trang bị và giày |
+| `map.json` | Bãi quái, mục tiêu lớn, lợi ích từng loại Rồng, trụ, lính, địa hình, luật Trừng Phạt và tiền thưởng. `unsure` ghi những chỗ các nguồn chưa thống nhất |
 | `words.json` | Nghĩa của mọi từ dùng trong các file trên |
 
-Lịch bản đồ, tỉ lệ thắng và khắc chế đã đối chiếu vẫn nằm ở `app/data/` (`map.json`, `meta.json`, `counters.json`).
+Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`meta.json`, `counters.json`), vì đó là số liệu trận đấu chứ không phải dữ kiện của game.
 
 ## Cách ghi
 
@@ -31,6 +33,9 @@ Lịch bản đồ, tỉ lệ thắng và khắc chế đã đối chiếu vẫn
 | `cd14~8` `ch2` | hồi chiêu; tích được 2 lần. `cd?` là chưa biết hoặc không tính theo thời gian |
 | `mp55~70` `s:mp12` | năng lượng tiêu hao mỗi lần dùng, mỗi giây khi đang bật. Chiêu cuối không ghi vì Lab chưa cần |
 | `r450` | tầm có nguồn. `@1`–`@4` là tầm ước lượng: sát người, trung bình, xa, rất xa |
+| `slow40` cạnh `stun1` | một chiêu có nhiều tác dụng thì ghi đủ, kể cả làm chậm đi kèm khống chế |
+| `cond` | phải đủ điều kiện mới có |
+| `truehalf` | một phần sát thương thành chuẩn; không nguồn nào ghi tỉ lệ nên Lab tính một nửa |
 | `?` ở cuối | phỏng đoán, chưa có nguồn |
 
 `lab/read.js` là chỗ duy nhất đọc ký hiệu này.
@@ -43,4 +48,6 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 - Năng lượng tiêu hao của từng chiêu: wrpocket.app. Năng lượng tối đa, lượng hồi, giờ xuất hiện và hồi lại của bùa: League of Legends Wiki. Mức cấp 1 của Cho'Gath, K'Santé, Skarner, Sylas, Taliyah, Yunara là ước lượng.
 - Tầm đánh và tầm chiêu: [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Wild_Rift), giấy phép CC BY-SA 3.0.
 - Cách hoạt động của từng chiêu: ảnh chụp trong game do chủ dự án cung cấp ở bản 7.3h, cập nhật theo thông báo 7.3i của Riot.
+- Thành phần, công thức và 18 ngọc thêm sau: ảnh chụp trong game của chủ dự án, đối chiếu với dữ liệu nhà phát hành Tencent bản 7.3 (phần số của nguồn này đã cũ nên chỉ dùng phần mô tả). Tên tệp hình lấy theo Data Dragon của Riot.
+- Bản đồ: thông báo cập nhật 6.2, 7.2c, 7.3, 7.3a, 7.3b, 7.3d, 7.3f, 7.3h của Riot và ảnh chụp trong game của chủ dự án ngày 10/12/2026. Giờ xuất hiện và hồi lại của bùa lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Monster).
 - 188 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
