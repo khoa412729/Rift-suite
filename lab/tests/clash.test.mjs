@@ -35,10 +35,15 @@ test('đổi đội địch thì đổi việc: nhiều tướng áp sát thì �
 });
 
 test('mở giao tranh được là phải tự tới nơi hoặc khống chế từ rất xa, và không phải nguồn sát thương chính', () => {
-  for (const [n, l] of [['Leona', 'support'], ['Malphite', 'baron'], ['Amumu', 'jungle'], ['Jarvan IV', 'jungle'], ['Volibear', 'jungle'], ['Poppy', 'baron']]) assert.ok(canOpen(core, n, l), n);
+  for (const [n, l] of [['Leona', 'support'], ['Malphite', 'baron'], ['Amumu', 'jungle'], ['Jarvan IV', 'jungle'], ['Volibear', 'jungle'], ['Poppy', 'baron'], ['Lillia', 'jungle']]) assert.ok(canOpen(core, n, l), n);
   for (const [n, l] of [['Darius', 'baron'], ['Garen', 'baron'], ['Jinx', 'dragon'], ['Lulu', 'support'], ['Sylas', 'mid'], ['Urgot', 'baron']]) assert.ok(!canOpen(core, n, l), n);
   assert.equal(leadOf(core, [['mid', 'Sylas'], ['dragon', 'Jinx']]), null);
   assert.deepEqual([leadOf(core, [['mid', 'Ahri'], ['support', 'Leona']])].map(x => x.who), ['Leona']);
+});
+
+test('đánh gần mà sức đánh lâu trội hơn hẳn loạt chiêu đầu thì ở lại giao tranh, không phải hạ một người rồi rút', () => {
+  const foes = ['Kennen', 'Kayn', 'Annie', 'Lucian', 'Swain'], of = (lane, me) => { const p = plan(lane, put(lane, me), foes); return p.burst ? 'burst' : p.lasts ? 'lasts' : null; };
+  assert.deepEqual([of('jungle', 'Sylas'), of('mid', 'Akali'), of('mid', 'Zed'), of('jungle', "Kha'Zix")], ['lasts', 'burst', 'burst', 'burst']);
 });
 
 test('người bắn từ xa không nhắm trước vào người có tường chặn đạn', () => {
