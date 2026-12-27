@@ -218,7 +218,7 @@ function Analysis({m}) {
       : tab === 'ai-foes' ? html`<ul class="pairs">${foes.map(f => html`<li key=${f.name}><${Face} name=${f.name} size=${40} tone="enemy" /><span><strong>${f.name}.</strong> <${Rich} text=${upper(f.why)} /></span></li>`)}</ul>`
       : tab === 'ai-buy' ? html`<${Shopping} p=${p} live=${live} />` : html`<${Rows} rows=${p['muc-tieu']} />`}</div>`}
     <div class="row acts">${!job && m.them.length > 0 && html`<${Btn} kind=${p.thang ? 'ghost' : 'gold'} icon=${p.thang ? null : 'sparkles'} id="analyse" onClick=${analyse}>${p.thang || mem.analysis ? 'Phân tích lại' : 'Phân tích bằng AI'}<//>`}<${Btn} id="ask-open" onClick=${() => show({kind: 'extra'})}>Hỏi thêm<//>${p.thang && !live && html`<${Btn} onClick=${async () => say(await copy(out()) ? 'Đã sao chép phân tích.' : 'Trình duyệt chặn sao chép.')}>Sao chép<//>`}</div>
-    ${!m.them.length && html`<p class="note">Thêm ít nhất một tướng địch để AI phân tích trận này.</p>`}${p.thang && !live && html`<p class="note">Nội dung do AI viết dựa trên dữ liệu của Rift Suite, có thể chưa chính xác.</p>`}
+    ${!m.them.length && html`<p class="note">Thêm ít nhất một tướng địch để AI phân tích trận này.</p>`}${p.thang && !live && html`<p class="note">Nội dung do AI viết dựa trên dữ liệu của app, có thể chưa chính xác.</p>`}
   <//>`;
 }
 const Rows = ({rows = []}) => html`<dl class="answers">${rows.map(([t, ...x], i) => html`<div key=${i} class=${x.length ? undefined : 'more'}>${x.length > 0 && html`<dt>${tidy(t)}</dt>`}<dd><${Rich} text=${x.length ? x.join(' ') : t} /></dd></div>`)}</dl>`;
@@ -251,7 +251,7 @@ function keepTyping() {
 export function start(base, pictures) {
   /** Đủ mười tướng mà chưa có phân tích cho đúng đội hình này thì nút sang bước sau gọi AI luôn. */
   const next = s => !ai.off && ai.app && matchKey(matchOf(ai.app.data, s), redSide(s)) !== ai.mem.analysis?.key;
-  const parts = () => ({name: 'Rift Strat AI', Top, Ban: BanAdvice, Pick: PickAdvice, Ready: Analysis, Live: AskLive, Layer: AskBox, next, analyse, unsure: ai.unsure});
+  const parts = () => ({Top, Ban: BanAdvice, Pick: PickAdvice, Ready: Analysis, Live: AskLive, Layer: AskBox, next, analyse, unsure: ai.unsure});
   keepTyping();
   const draw = open(base, pictures, parts());
   ai.redraw = () => draw(parts());

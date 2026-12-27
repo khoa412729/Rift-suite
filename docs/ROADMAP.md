@@ -55,6 +55,10 @@ Câu giao tranh của cả 144 tướng nay do Lab tính. Phần đi đường v
 
 **Core** đã đủ 144 tướng, 118 trang bị, 48 thành phần, 52 ngọc, 9 phép và bản đồ, theo bản 7.3i. Còn thiếu: 187 chiêu mới có tầm ước lượng, 15 chiêu lướt hoặc tỏa quanh mình chưa có số tầm, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), và những chỗ các nguồn chưa thống nhất về bản đồ (`unsure` trong `core/map.json`).
 
+Đo ngày 27/12/2026, tăng hoặc giảm từng tầm ước lượng một mức: 146 chiêu không làm đổi gì, 74 trong 1.780 lượt thử đổi chữ, 5 lượt đổi trang bị. Có số thật thì nên sửa trước những chiêu làm đổi từ 20% số lượt thử trở lên: chiêu 1 của Aatrox và Gwen; chiêu 2 của Lillia, Nunu & Willump, Sylas và Urgot; chiêu 3 của Katarina, Kha'Zix, Lissandra, Renekton, Veigar và Xin Zhao; chiêu cuối của Amumu, Fizz và Volibear.
+
+Bản 8.0 dự kiến ra đầu tháng 1/2027 và đổi nhiều tướng, trang bị, ngọc, bản đồ (theo trang của người hâm mộ, có thể thay đổi). Đề xuất của Claude, chủ dự án chưa trả lời: chờ patch notes chính thức của Riot rồi mới sửa tiếp Core.
+
 **Lab** đã đưa vào app phần trang bị, ngọc, phép cho cả 144 tướng (`lab/gear.js`, `score.js`, `aid.js`); phần giao tranh của mọi tướng (`lab/clash.js`), riêng Yi dùng `lab/fight.js` và Yuumi dùng `lab/aid.js`; phần cấm và chọn (`lab/meet.js`, `role.js`, `team.js`, `pair.js`) dùng cho cả 144 tướng. Từ ngày 26/12/2026 có thêm `lab/clear.js`: tính vòng dọn rừng đầu để biết tướng nào phải lấy Bùa Xanh trước, nên kế hoạch đổi theo bên chọn. Bản thử trước chặng 2 cho thấy nên tính theo cách nào:
 
 - Hỏi "ai thắng khi đấu tay đôi" thì chỉ đúng khoảng 54–58% trên 500 cặp khắc chế đã biết. Chưa đủ tin.
@@ -250,6 +254,8 @@ Trước khi làm tiếp từng tướng, 576 chiêu và 144 nội tại trong C
 
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.
+
+**Tạm dừng sau Akali** theo lời chủ dự án (27/12/2026). Tướng kế tiếp là Akshan, chỉ bắt đầu khi chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
