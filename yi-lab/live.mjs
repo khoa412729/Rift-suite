@@ -10,7 +10,7 @@ const yi = (foes, mates) => match('jungle', foes, mates), duo = ride({jungle: 'M
 const RESIST = ["Wit's End", 'Maw of Malmortius', 'Mercurial Scimitar'], PLATE = ["Death's Dance", 'Guardian Angel', "Randuin's Omen", 'Frozen Heart'], ANTIHEAL = ['Mortal Reminder', 'Chempunk Chainsword'];
 const TWO = ['Kraken Slayer', "Berserker's Greaves"], MERCS = ['Kraken Slayer', "Mercury's Treads"], KIT = ['Black Mist Scythe', 'Ionian Boots of Lucidity', 'Harmonic Echo'];
 /** Số dòng nhắc tới đúng chiêu này của đúng tướng này. */
-const told = (o, who, keys) => o.lines.filter(t => t.includes(who) && new RegExp(`\\b[${keys}]\\b`).test(t)).length;
+const told = (o, who, keys) => o.lines.filter(t => t.split(/[,:;.]/).some(part => part.includes(who) && new RegExp(`\\b[${keys}]\\b`).test(part))).length;
 /** Dùng chiêu `mine` của mình để né chiêu của `who`. */
 const dodges = (o, who, mine = 'Q') => o.lines.some(t => new RegExp(`\\b${mine}\\b[^.]*né[^.]*của ${who}`).test(t));
 /** Lời dặn chỉ hợp với người có thể bị đánh trúng, hoặc bảo mua món ngoài phần trang bị. */

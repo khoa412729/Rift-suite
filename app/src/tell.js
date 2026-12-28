@@ -160,7 +160,7 @@ export function supportLine(data, me, mate, across) {
 /** Món này làm gì trước nguyên nhân đó. Có tên tướng thì viết đủ, món sau cùng nguyên nhân chỉ ghi phần nó thêm vào. */
 const GEAR = {
   magic: () => ['chống phép của', 'thêm kháng phép'], physical: () => ['thêm giáp chống', 'thêm giáp'], heal: () => ['giảm hồi máu của', 'giảm hồi máu'],
-  lock: name => name === 'Mercurial Scimitar' ? ['giải khống chế của', 'giải khống chế'] : ['giảm khống chế của', 'giảm thời gian bị khống chế'],
+  lock: name => name === 'Mercurial Scimitar' ? ['giải khống chế của', 'giải khống chế'] : ['giảm khống chế của', 'giảm khống chế'],
   shield: () => ['phá lá chắn của', 'phá lá chắn'], burst: name => name === 'Guardian Angel' ? ['hồi sinh khi bị', 'hồi sinh một lần'] : ['sống sót trước', 'sống sót khi bị dồn sát thương'],
   hits: () => ['tăng tốc độ đánh cho', 'tăng tốc độ đánh cho đồng đội'], spells: () => ['tăng sức mạnh phép cho', 'tăng sức mạnh phép cho đồng đội'],
   tough: (name, data) => data.items[name].group === 'armorPen' ? ['xuyên giáp của', 'xuyên giáp'] : ['hạ nhanh', 'hạ nhanh tướng nhiều máu'],
