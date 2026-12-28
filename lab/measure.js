@@ -17,12 +17,12 @@ const coolOf = (f, key) => f.cd ? mid(f.cd) : key === 'P' ? 6 : 10;
 function dealt(u, kit) {
   const out = {p: 0, m: 0, t: 0, hits: 0, bolt: 0, channel: 0, far: 0, move: 0, share: 0};
   let hit = u.ad, speed = u.as;
-  const rows = kit.map(({key, f}) => { const cool = coolOf(f, key); return {key, f, casts: key === 'R' ? 0.8 : key === 'P' ? 1 : Math.min(4, 1 + Math.floor(T / Math.max(cool, 1)) * 0.7) + (f.charges - 1) * 0.5, up: key === 'P' ? 1 : key === 'R' ? 0.7 : Math.min(1, (most(f, 'for') || cool * 0.6) / cool)}; });
+  const rows = kit.map(({key, f}) => { const cool = coolOf(f, key); return {key, f, casts: key === 'R' ? 0.8 : key === 'P' ? Math.min(1, T / (f.cd ? mid(f.cd) : T)) : Math.min(4, 1 + Math.floor(T / Math.max(cool, 1)) * 0.7) + (f.charges - 1) * 0.5, up: key === 'P' ? 1 : key === 'R' ? 0.7 : Math.min(1, (most(f, 'for') || cool * 0.6) / cool)}; });
   for (const {f, up} of rows) if (!f.has.has('ally')) speed += u.ratio * most(f, 'as') / 100 * up;
   for (const {key, f, casts, up} of rows) for (const d of f.damage) {
     const type = d.type === 'a' ? u.phys ? 'p' : 'm' : d.type, [when] = d.when, every = Number(when), onHit = when === 'a' || every > 0;
     if (!'pmt'.includes(type)) continue;
-    const v = worth(u, d.terms, DUMMY) * d.times * (when === 'a' ? up * T * 0.6 : every ? up / every * T * 0.6 : when === 's' ? up * T * 0.5 : key === 'P' ? 1 : casts);
+    const v = worth(u, d.terms, DUMMY) * d.times * (when === 'a' ? up * T * 0.6 : every ? up / every * T * 0.6 : when === 's' ? up * T * 0.5 : casts);
     out[type] += v;
     if (d.terms.some(t => t.unit === 'max' || t.unit === 'cur')) out.share += v;
     if (onHit || when === 'n') { out.hits += v; continue; }

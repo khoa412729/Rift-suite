@@ -23,7 +23,9 @@ test('B01 Master Yi gặp nhiều khống chế: thêm đồ sống sót, vẫn 
   assert.equal(boots(b), "Mercury's Treads");
   assert.ok(names(b).includes('Kraken Slayer') && names(b).includes("Guinsoo's Rageblade"));
   assert.ok(names(b).some(n => ['Mercurial Scimitar', 'Guardian Angel'].includes(n)), names(b).join());
-  assert.ok(b.changes <= 2);
+  // Giày, Đao Thủy Ngân và Vũ Điệu Tử Thần, vì Jax và Jinx đều gây nhiều sát thương vật lý: vẫn trong mức tối đa ba món.
+  assert.ok(b.changes <= 3);
+  assert.equal(names(b).slice(0, 4).join(), "Kraken Slayer,Mercury's Treads,Blade of the Ruined King,Guinsoo's Rageblade");
 });
 
 test('B02 Varus gặp ba tướng trâu: có Gươm Suy Vong', () => {

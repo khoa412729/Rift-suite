@@ -21,7 +21,7 @@ Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`m
 | Ký hiệu | Nghĩa |
 |---|---|
 | `20~140` | từ bậc đầu tới bậc cuối của chiêu |
-| `L55~130` | theo cấp tướng, từ cấp 1 tới 15; chỉ có một số là chưa biết mức cuối |
+| `L55~130` | theo cấp tướng, từ cấp 1 tới 15 |
 | `p` `m` `t` | sát thương vật lý, phép, chuẩn. `a` là theo loại thích ứng, `x` là chỉ số thích ứng |
 | `+60ad` | cộng 60% của chỉ số: `ad ap mana`, `bad bar bmr bhp` là phần cộng thêm, `ar mr` là tổng, `own` là máu mình, `base` là sát thương gốc, `max cur miss` là máu tối đa, hiện tại, đã mất của mục tiêu |
 | `9/6` | tướng đánh gần / tướng đánh xa |
@@ -61,5 +61,10 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
   - Baron Nashor: hồi lại sau 3 phút 30 giây, theo thông báo 6.0. Các thông báo lớn sau đó và mọi bản 7.3 không đổi số này; chưa đọc hết các bản nhỏ từ 6.0a tới 7.2e.
   - Biến về: đứng yên 6 giây, có bùa của Baron thì 3 giây. Mức 3 giây có trong ảnh; mức 6 giây lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Recall), trang duy nhất ghi mức có bùa khớp với ảnh. Chưa thấy Riot công bố số này.
 - Chiêu nào là đạn bay: phần mô tả trong ảnh, đối chiếu với trang [Projectile](https://wiki.leagueoflegends.com/en-us/Projectile) của League of Legends Wiki.
+- Nội tại tăng theo cấp tướng, bổ sung ngày 28/12/2026 cho 62 tướng: mức cấp 1 lấy từ ảnh chụp trong game, mức cấp 15 lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Wild_Rift), wrpocket.app và thông báo của Riot từ 5.0c tới 7.3i. Chỉ nhận mức cấp 15 khi mức cấp 1 của cùng nguồn khớp với ảnh, hoặc khi thông báo sau đó ghi rõ số mới.
+  - Cộng dồn thì ghi ở mức đủ cộng dồn (Irelia, Jax, Vi, Wukong). Kai'Sa ghi mức trung bình của năm đòn, khi mục tiêu đang có từ 0 tới 4 dấu. Teemo và Twitch tính một giây độc cho mỗi đòn đánh. Kayn lấy một nửa mức hồi máu của dạng Darkin.
+  - Kog'Maw: 105, thêm 35 mỗi cấp, theo ảnh. Wiki ghi mức cuối là 650 thay vì 630.
+  - Wukong: ảnh không ghi giáp tăng theo cấp; mức 18 mỗi cộng dồn ở cấp 15 lấy từ Wiki.
+  - Bard mạnh theo số chuông chứ không theo cấp: thêm 12 mỗi 3 chuông. Lá chắn của Blitzcrank bằng 30% năng lượng tối đa.
 - 187 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
 - 86 chiêu không ghi tầm. 71 chiêu chỉ tác động lên chính mình, đòn đánh của mình hoặc bản đồ nên không cần; 15 chiêu còn lại (lướt, dịch chuyển hoặc tỏa quanh mình) thì ảnh và Wiki đều không ghi số.

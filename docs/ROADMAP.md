@@ -251,6 +251,7 @@ Trước khi làm tiếp từng tướng, 576 chiêu và 144 nội tại trong C
 - **Màn hình**: gần 100 trong 250 trận thử có câu đổi. Có thêm lời dặn đứng sau tướng đỡ đòn để tránh chiêu móc; bớt lời dặn dùng tường gió với chiêu không phải đạn.
 - **Số có nguồn thay cho số đoán**: tầm chiêu của Kindred, Smolder, Samira (trước đây đọc nhầm "100% tầm đánh" thành 100), thời gian hất tung của Annie và Taliyah, mức làm chậm của Ashe, sát thương của Bùa Đỏ, linh hồn Rồng theo địa hình.
 - **Chưa có nguồn chắc**: tầm đánh hoặc hệ số tốc độ đánh của Cho'Gath, Rek'Sai, Skarner, Sylas, Vel'Koz, Yunara; thời gian bùa của Baron đầu tiên. Bốn điểm bản đồ từng để ngỏ đã chốt ngày 28/12/2026, căn cứ ghi trong `core/README.md`.
+- **Nội tại theo cấp** (28/12/2026): 62 nội tại trước đây chỉ ghi số ở cấp 1 nay có cả mức cấp 15, nên Lab không còn tính thiếu sát thương giữa trận của Jax, Warwick, Sett, Graves. Chiêu 1 của Tryndamere bỏ phần sát thương cố định mà bản 7.3 đã xóa. Lab chỉnh theo bốn chỗ: nội tại có hồi chiêu thì tính theo hồi chiêu, ngưỡng nhận ra tướng sống nhờ đòn đánh, mức chênh tối thiểu để đổi món, và khi hai đồng đội được lợi ngang nhau thì tính cho người đánh xa. Bộ đề trang bị tăng từ 1.326 lên 1.330 câu đúng.
 
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.

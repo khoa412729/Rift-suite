@@ -139,6 +139,15 @@ test('bản đồ: quái, mục tiêu lớn, bùa lợi, trụ, lính và cây c
   for (const [n, x] of Object.entries(epics)) assert.ok(!x.first || x.again || x.most === 1, n);
 });
 
+test('phần tăng theo cấp tướng thì ghi đủ mức cấp 1 và cấp 15, không giảm khi lên cấp', () => {
+  for (const [at, text] of facts) for (const [, v] of text.matchAll(/(?<![A-Za-z])[a-z:0-9+]*?L([\d.]+(?:~[\d.]+)?)/g)) {
+    const [lo, hi] = v.split('~').map(Number);
+    assert.ok(hi >= lo, `${at}: ${text}`);
+  }
+  // Mỗi số dưới đây có nguồn ghi trong README: thông báo 7.3b, 7.3, 6.0e, 7.1b, 7.3f.
+  for (const [n, want] of Object.entries({Yasuo: 'shieldL77~630', Volibear: 'a:mL12~68+40ap', Lux: 'mL25.5~130.5+25ap', Jax: 'asL30~100', Irelia: 'a:mL10~80+20bad'})) assert.ok(champions[n].P.split(' ').includes(want), n);
+});
+
 test('chiêu lao tới, chặn lướt và phải đứng vận: ghi đủ theo ảnh trong game', () => {
   const has = (n, k, ...w) => { const f = read(champions[n][k]); for (const x of w) assert.ok(f.has.has(x), `${n} ${k} thiếu ${x}: ${champions[n][k]}`); };
   for (const [n, k] of [['Olaf', 'E'], ['Hecarim', 'E'], ["K'Santé", 'R'], ['Camille', 'R'], ['Aurora', 'E'], ['Thresh', 'Q']]) has(n, k, 'dash');

@@ -25,7 +25,7 @@ const isBoots = (core, n) => core.items[n]?.includes('ms45') ?? false;
 /** Món mua vì hiệu ứng nhắm vào địch, như giảm hồi máu hay xuyên giáp, không phải để chịu đòn. */
 const special = (core, n) => { const {has} = read(core.items[n] ?? ''); return [...AGAINST.heal, ...AGAINST.tough, ...AGAINST.shield].some(w => has.has(w)); };
 /** Giá trị của tướng hỗ trợ nằm ở mình bao nhiêu phần, và ở hai đồng đội được giúp nhiều nhất bao nhiêu phần. Bám được vào đồng đội thì chỉ tính người được bám. */
-const SELF = 0.35, FRONT = 0.7, MATES = [0.6, 0.3];
+const SELF = 0.35, FRONT = 0.7, MATES = [0.6, 0.3], EVEN = 0.95;
 /** Có chiêu giúp đồng đội và thường mua trang bị cho đồng đội thì mới tính giá trị qua đồng đội. */
 const helper = (core, me, base) => gives(core, me) && (attaches(core, me) || base.items.filter(n => shared(core, n)).length > 1);
 /** Phép tính cho một người chơi trong một trận. Đường nào chưa biết là ai thì coi như gặp tướng hay gặp ở đường đó. */
@@ -36,7 +36,9 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = []}, base)
   const matesOf = (i, foes, have) => { const out = {}, used = new Set([me, ...Object.values(foes), ...Object.values(have)]); for (const l of LANES) if (l !== lane) { out[l] = have[l] ?? Array.from({length: usual.length}, (_, k) => usual[(i * 4 + 7 + k) % usual.length][l]).find(n => !used.has(n)); used.add(out[l]); } return out; };
   // Người đi cùng đường luôn được tính: cả giai đoạn đi đường chỉ giúp được người đó.
   // Đồng đội đang mạnh hơn hẳn là người được bám, dù bình thường người khác hợp hơn.
-  const helped = list => rides ? [list.find(h => h.present && strong.includes(h.who)) ?? list[0]].filter(Boolean) : lane !== 'support' || list.findIndex(h => h.lane === 'dragon') < 2 ? list.slice(0, 2) : [list.find(h => h.lane === 'dragon'), list[0]];
+  // Hai người được lợi ngang nhau thì tính cho người đánh xa: người đánh gần còn tự trụ được.
+  const even = ([a, b, c, ...rest]) => b?.near && c && !c.near && c.gain > b.gain * EVEN ? [a, c, b, ...rest] : [a, b, c, ...rest].filter(Boolean);
+  const helped = list => rides ? [list.find(h => h.present && strong.includes(h.who)) ?? list[0]].filter(Boolean) : lane !== 'support' || list.findIndex(h => h.lane === 'dragon') < 2 ? even(list).slice(0, 2) : [list.find(h => h.lane === 'dragon'), list[0]];
   const match = (i, foes, have, real) => ({team: teamOf(core, me, foes, real), mates: aids ? helped(hosts(core, plain, matesOf(i, foes, have), foes, real, have)).map((h, k) => ({...h, part: rides ? 1 : MATES[k], team: teamOf(core, h.who, foes, real)})) : []});
   const teams = (left, step = 1) => LANES.every(l => left[l]) ? [match(0, left, near, left)] : usual.map((t, i) => [t, i]).filter(([, i]) => i % step === 0).map(([t, i]) => match(i, Object.fromEntries(LANES.map(l => [l, left[l] ?? t[l]])), near, left)), now = teams(seen), refs = once(core, `refs ${me} ${lane} ${aids}`, () => usual.map((t, i) => match(i, t, {}, {})));
   const units = new Map(), id = (parts, drop) => `${parts.join()}|${drop ?? ''}`;
@@ -102,6 +104,8 @@ export function gearShift(core, draft, names) {
   return names.map(n => weigh(have, n));
 }
 
+/** Hơn nhau dưới chừng này thì không đáng đổi món, dù trận nào cũng cho kết quả như nhau. */
+const LEAST = 0.025;
 const spreadOf = l => { const m = mean(l); return Math.sqrt(mean(l.map(v => (v - m) ** 2))); };
 /** Đổi món phải có lý do rõ: `x` hơn `o` nhiều hơn mức bình thường vẫn dao động giữa trận này với trận khác. Trả về phần hơn, 0 là không đáng đổi.
  *  Món bị thay có dao động mạnh cũng không cản được một món mà riêng nó đã tăng giá trị khác thường. */
@@ -110,7 +114,7 @@ function edge(x, o, sure, wall) {
   if (wall && o.plates && !x.special && x.got < o.got - 0.01) return 0;
   const more = x.shift - o.shift, spread = Math.min(spreadOf(x.runs.map((v, i) => v - o.runs[i])), Math.max(x.shift > 0 ? spreadOf(x.runs) : Infinity, 0.01));
   // Món mới còn có ích hơn món cũ trong chính trận này thì đổi nhầm cũng không thiệt, nên không cần chắc chắn bằng.
-  return more > Math.max(0.03, spread * ((wall || x.special) && x.got > o.got ? SAFE : sure)) ? more : 0;
+  return more > Math.max(LEAST, spread * ((wall || x.special) && x.got > o.got ? SAFE : sure)) ? more : 0;
 }
 // Phép và ngọc còn có ích lúc đấu đường mà phép tính này chỉ xét giao tranh, nên đổi khó hơn (KEEP). Riêng hỗ trợ chọn giữa Thiêu Đốt và Kiệt Sức, hai phép đều dành cho giao tranh.
 const PART = 0.6, TOWER = 0.6, SLOT = 0.02, MOVE = 2, AGAIN = 0.3, PAIR = 0.01, SURE = 1.3, SAFE = 1.15, KEEP = 2.5, HARM = 0.5, ARMED = 1.5, RUNES = ['Bone Plating', 'Second Wind', 'Perseverance'], SPELLS = lane => lane === 'support' ? ['Ignite', 'Exhaust'] : ['Ignite', 'Barrier', 'Cleanse'], BOOTS = ["Mercury's Treads", 'Plated Steelcaps'];
