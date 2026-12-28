@@ -30,6 +30,8 @@ test('chỉ số gốc hợp lý ở cả 144 tướng', () => {
   for (const [n, r] of Object.entries(champions)) {
     const b = baseOf(r.base);
     for (const [k, lo, hi] of [['hp', 400, 3200], ['ad', 40, 190], ['armor', 15, 160], ['mr', 25, 120], ['as', 0.5, 1.4], ['range', 100, 700]]) assert.ok(b[k][0] >= lo && b[k][1] <= hi && b[k][0] <= b[k][1], `${n} ${k} ${b[k]}`);
+    // Hệ số phải thấp hơn tốc độ đánh cấp 1: tướng nào cũng có sẵn một phần tốc độ đánh cộng thêm.
+    assert.ok(b.as[0] > b.ratio * 1.03, `${n} ${b.as[0]} ${b.ratio}`);
     assert.ok(b.ms >= 300 && b.ms <= 380 && b.ratio >= 0.3 && b.ratio <= 1, `${n} ${b.ms} ${b.ratio}`);
   }
 });

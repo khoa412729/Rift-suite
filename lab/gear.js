@@ -54,7 +54,7 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = []}, base)
   /** Thêm `name` vào những món đã có thì trong trận này được lợi hơn bình thường bao nhiêu (`shift`). `runs` là phần lợi trong từng trận bình thường. */
   const weigh = (have, name) => {
     const from = beside(have, name), gain = (a, b) => a.map((v, i) => v - b[i]), runs = gain(normal([...from, name], null), normal(from, null)), got = mean(gain(here([...from, name], null), here(from, null)));
-    return {name, got, plates: plates(core, name), special: special(core, name), shift: got - mean(runs), runs};
+    return {name, aids, got, plates: plates(core, name), special: special(core, name), shift: got - mean(runs), runs};
   };
   /** Một nhóm hiệu ứng của món đáng giá hơn trận bình thường bao nhiêu. */
   const worth = (have, n, kind) => { const parts = [...beside(have, n), n], words = {...AGAINST, ...TOWARD}[kind]; return mean(here(parts, null)) - mean(here(parts, words)) - mean(normal(parts, null)) + mean(normal(parts, words)); };
@@ -113,11 +113,12 @@ function edge(x, o, sure, wall) {
   // Tướng đỡ đòn chọn giữa giáp và kháng phép: đã nhiều kháng phép thì phần còn lại phải chịu là sát thương vật lý, nên món mới không được kém món cũ trong chính trận này.
   if (wall && o.plates && !x.special && x.got < o.got - 0.01) return 0;
   const more = x.shift - o.shift, spread = Math.min(spreadOf(x.runs.map((v, i) => v - o.runs[i])), Math.max(x.shift > 0 ? spreadOf(x.runs) : Infinity, 0.01));
-  // Món mới còn có ích hơn món cũ trong chính trận này thì đổi nhầm cũng không thiệt, nên không cần chắc chắn bằng.
-  return more > Math.max(LEAST, spread * ((wall || x.special) && x.got > o.got ? SAFE : sure)) ? more : 0;
+  // Tướng đỡ đòn và tướng giúp đồng đội: món mới còn có ích hơn món cũ trong chính trận này thì đổi nhầm cũng không thiệt, nên không cần chắc chắn bằng.
+  // Món nhắm vào một điều của địch, như hồi máu hay giáp dày, còn phải qua mức riêng ở `why` nên cũng vậy.
+  return more > Math.max(LEAST, spread * (x.special || (wall || x.aids) && x.got > o.got ? SAFE : sure)) ? more : 0;
 }
 // Phép và ngọc còn có ích lúc đấu đường mà phép tính này chỉ xét giao tranh, nên đổi khó hơn (KEEP). Riêng hỗ trợ chọn giữa Thiêu Đốt và Kiệt Sức, hai phép đều dành cho giao tranh.
-const PART = 0.6, TOWER = 0.6, SLOT = 0.02, MOVE = 2, AGAIN = 0.3, PAIR = 0.01, SURE = 1.3, SAFE = 1.15, KEEP = 2.5, HARM = 0.5, ARMED = 1.5, RUNES = ['Bone Plating', 'Second Wind', 'Perseverance'], SPELLS = lane => lane === 'support' ? ['Ignite', 'Exhaust'] : ['Ignite', 'Barrier', 'Cleanse'], BOOTS = ["Mercury's Treads", 'Plated Steelcaps'];
+const PART = 0.6, TOWER = 0.6, SLOT = 0.02, MOVE = 2, AGAIN = 0.3, PAIR = 0.01, SURE = 1.33, SAFE = 1.15, KEEP = 2.5, HARM = 0.5, ARMED = 1.5, RUNES = ['Bone Plating', 'Second Wind', 'Perseverance'], SPELLS = lane => lane === 'support' ? ['Ignite', 'Exhaust'] : ['Ignite', 'Barrier', 'Cleanse'], BOOTS = ["Mercury's Treads", 'Plated Steelcaps'];
 
 /** Xạ thủ mà tướng hỗ trợ này phải giữ mạng, khi chiêu của mình không giúp đồng đội trực tiếp. */
 const guarded = (core, {me, lane, allies}, base) => lane === 'support' && !helper(core, me, base) && known(core, allies?.dragon) ? allies.dragon : null;
