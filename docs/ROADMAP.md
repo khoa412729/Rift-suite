@@ -53,7 +53,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 Câu giao tranh của cả 144 tướng nay do Lab tính. Phần đi đường và cách thắng của đội ở bước Sẵn sàng vẫn dựa vào 859 nhãn gán tay và 144 dòng chấm nhịp độ bằng tay; bước Cấm và Chọn thì không. Chặng 8 bỏ dần chỗ này theo từng tướng.
 
-**Core** đã đủ 144 tướng, 118 trang bị, 48 thành phần, 52 ngọc, 9 phép và bản đồ, theo bản 7.3i. Còn thiếu: 187 chiêu mới có tầm ước lượng, 15 chiêu lướt hoặc tỏa quanh mình chưa có số tầm, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), và những chỗ các nguồn chưa thống nhất về bản đồ (`unsure` trong `core/map.json`).
+**Core** đã đủ 144 tướng, 118 trang bị, 48 thành phần, 52 ngọc, 9 phép và bản đồ, theo bản 7.3i. Còn thiếu: 187 chiêu mới có tầm ước lượng, 15 chiêu lướt hoặc tỏa quanh mình chưa có số tầm, tỉ lệ thắng của sáu tướng (Bard, Diana, Gragas, Nilah, Singed, Zoe), và thời gian bùa của Baron đầu tiên (`unsure` trong `core/map.json`).
 
 Đo ngày 27/12/2026, tăng hoặc giảm từng tầm ước lượng một mức: 146 chiêu không làm đổi gì, 74 trong 1.780 lượt thử đổi chữ, 5 lượt đổi trang bị. Có số thật thì nên sửa trước những chiêu làm đổi từ 20% số lượt thử trở lên: chiêu 1 của Aatrox và Gwen; chiêu 2 của Lillia, Nunu & Willump, Sylas và Urgot; chiêu 3 của Katarina, Kha'Zix, Lissandra, Renekton, Veigar và Xin Zhao; chiêu cuối của Amumu, Fizz và Volibear.
 
@@ -250,7 +250,7 @@ Trước khi làm tiếp từng tướng, 576 chiêu và 144 nội tại trong C
 - **Sức mạnh phép thuật**: phần cộng theo phần trăm (Mũ Phù Thủy Rabadon) nay nhân mọi nguồn, kể cả phần Vladimir đổi từ máu, phần đổi từ năng lượng và chỉ số thích ứng của ngọc.
 - **Màn hình**: gần 100 trong 250 trận thử có câu đổi. Có thêm lời dặn đứng sau tướng đỡ đòn để tránh chiêu móc; bớt lời dặn dùng tường gió với chiêu không phải đạn.
 - **Số có nguồn thay cho số đoán**: tầm chiêu của Kindred, Smolder, Samira (trước đây đọc nhầm "100% tầm đánh" thành 100), thời gian hất tung của Annie và Taliyah, mức làm chậm của Ashe, sát thương của Bùa Đỏ, linh hồn Rồng theo địa hình.
-- **Chưa có nguồn chắc**: tầm đánh hoặc hệ số tốc độ đánh của Cho'Gath, Rek'Sai, Skarner, Sylas, Vel'Koz, Yunara; bốn điểm bản đồ trong `unsure`.
+- **Chưa có nguồn chắc**: tầm đánh hoặc hệ số tốc độ đánh của Cho'Gath, Rek'Sai, Skarner, Sylas, Vel'Koz, Yunara; thời gian bùa của Baron đầu tiên. Bốn điểm bản đồ từng để ngỏ đã chốt ngày 28/12/2026, căn cứ ghi trong `core/README.md`.
 
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.

@@ -54,7 +54,12 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 - Tầm đánh và tầm chiêu: [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Wild_Rift), giấy phép CC BY-SA 3.0.
 - Cách hoạt động của từng chiêu: ảnh chụp trong game do chủ dự án cung cấp ở bản 7.3h, cập nhật theo thông báo 7.3i của Riot.
 - Thành phần, công thức và 18 ngọc thêm sau: ảnh chụp trong game của chủ dự án, đối chiếu với dữ liệu nhà phát hành Tencent bản 7.3 (phần số của nguồn này đã cũ nên chỉ dùng phần mô tả). Tên tệp hình lấy theo Data Dragon của Riot.
-- Bản đồ: thông báo cập nhật 6.2, 7.2c, 7.3, 7.3a, 7.3b, 7.3d, 7.3f, 7.3h của Riot và ảnh chụp trong game của chủ dự án ngày 10/12/2026. Giờ xuất hiện và hồi lại của bùa lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Monster).
+- Bản đồ: thông báo cập nhật 6.0, 6.2, 7.2c, 7.3, 7.3a, 7.3b, 7.3d, 7.3f, 7.3h của Riot và ảnh chụp trong game của chủ dự án ngày 10/12/2026. Giờ xuất hiện và hồi lại của bùa lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Monster).
+- Bốn chỗ trên bản đồ từng có nguồn ghi khác nhau, chốt ngày 28/12/2026 sau khi đọc thông báo từ 7.3 tới 7.3i:
+  - Giáp sau khi vỡ một lớp giáp trụ: 20 trong 10 giây. Bản 7.3 đặt 30 trong 20 giây, bản 7.3a giảm xuống. Ảnh trụ ngoài còn ghi đúng số của bản 7.3, tức phần hướng dẫn trong game chưa cập nhật.
+  - Rồng Nước: hồi 2,8% máu đã mất mỗi 5 giây. Mức 2% là số trước bản 7.2c.
+  - Baron Nashor: hồi lại sau 3 phút 30 giây, theo thông báo 6.0. Các thông báo lớn sau đó và mọi bản 7.3 không đổi số này; chưa đọc hết các bản nhỏ từ 6.0a tới 7.2e.
+  - Biến về: đứng yên 6 giây, có bùa của Baron thì 3 giây. Mức 3 giây có trong ảnh; mức 6 giây lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Recall), trang duy nhất ghi mức có bùa khớp với ảnh. Chưa thấy Riot công bố số này.
 - Chiêu nào là đạn bay: phần mô tả trong ảnh, đối chiếu với trang [Projectile](https://wiki.leagueoflegends.com/en-us/Projectile) của League of Legends Wiki.
 - 187 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
 - 86 chiêu không ghi tầm. 71 chiêu chỉ tác động lên chính mình, đòn đánh của mình hoặc bản đồ nên không cần; 15 chiêu còn lại (lướt, dịch chuyển hoặc tỏa quanh mình) thì ảnh và Wiki đều không ghi số.

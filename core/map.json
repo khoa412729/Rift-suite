@@ -15,7 +15,7 @@
   "Elemental Dragon": {"first": 360, "again": 255, "until": 1110, "most": 3, "levels": [5, 15], "facts": "hp4900~10900 ad70 armor59~119 mr41~81"},
   "Rift Herald": {"first": 360, "until": 690, "most": 1, "levels": [5, 15], "eye": 5, "gain": "Summoned Rift Herald", "facts": "hp7100~11100 ad100~200 armor79~139 mr52~82"},
   "Summoned Rift Herald": {"levels": [5, 15], "facts": "hp5300~7300 ad80~130 armor54~114 mr32~62"},
-  "Baron Nashor": {"first": 660, "levels": [9, 15], "gain": "Hand of Baron", "shred": {"each": 0.5, "most": 100, "for": 8}, "facts": "hp14000~18500 ad280~490 armor96~168 mr56~98"},
+  "Baron Nashor": {"first": 660, "again": 210, "levels": [9, 15], "gain": "Hand of Baron", "shred": {"each": 0.5, "most": 100, "for": 8}, "facts": "hp14000~18500 ad280~490 armor96~168 mr56~98"},
   "Elder Dragon": {"first": 1140, "again": 270, "levels": [11, 15], "gain": "Aspect of the Dragon", "facts": "hp19000~20200 ad105 armor150~170 mr95~107"}
  },
  "gains": {
@@ -66,14 +66,11 @@
   "smite": {"damage": [600, 1000, 1400], "stacks": [0, 8, 20], "every": 20, "keeps": 3, "gold": 30, "behind": 55, "monsters": 0.5, "heal": [100, 260]},
   "share": {"jungler": {"from": 0.3, "until": 900}, "laner": {"from": 0.5, "to": 0.8, "until": 720}},
   "bounty": {"farm": 30, "takedown": 4},
-  "recall": {"ms": [40, 80]},
+  "recall": {"channel": 6, "ms": [40, 80]},
   "fight": {"as": 3, "crit": 2},
   "soul": {"dragons": 3, "of": "terrain"}
  },
  "unsure": [
-  "Giáp của lớp giáp trụ: bản 7.3a ghi 20 trong 10 giây, ảnh chụp ghi 30 trong 20 giây ở trụ ngoài và 20 trong 30 giây ở trụ trong",
-  "Rồng Đại Dương: phần giới thiệu trong game ghi hồi 2,8%, phần chi tiết và wiki ghi 2%; bản 7.2c ghi 2,8%",
-  "Baron Nashor: thời gian hồi lại. Wiki ghi 3 phút 30 giây, nhưng trang đó ghi xuất hiện lần đầu lúc 13:00, khác mốc 11:00 Riot công bố",
-  "Thời gian đếm khi biến về: wiki có trang ghi 6 giây, có trang ghi 5 giây"
+  "Thời gian bùa của Baron đầu tiên: bản 6.2 ghi lần đầu chỉ 90 giây, các lần sau 120 giây; bản 7.0 làm lại bùa này mà không ghi số giây, ảnh chụp chỉ ghi 120 giây"
  ]
 }
