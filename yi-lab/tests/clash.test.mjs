@@ -21,8 +21,8 @@ test('mọi lối chơi: vào lúc nào, đánh ai, giữ chiêu nào đều the
   assert.deepEqual(grade(CLASH_CASES).filter(c => !c.ok).map(c => c.id), OPEN);
 });
 
-// Đo trên 40 trận mỗi tướng cho nhanh nên chừa thêm chút sai số; đo kỹ 120 trận thì không tướng nào quá 35%.
+// Đo nhanh trên 40 trận. Vượt mức thì đo kỹ lại trên 120 trận, vì 40 trận có thể lệch gần 10% do may rủi.
 for (const [me, lane] of CLASH_SAMPLES) test(`${me}, ${lane}: câu giao tranh không lặp lại ở quá nhiều trận`, () => {
-  const {top, kinds} = spread(me, lane, 40)['giao tranh'];
-  assert.ok(top <= 42 && kinds > 6, `${me}: ${top}% số trận dùng cùng một câu, ${kinds} cách nói`);
+  const quick = spread(me, lane, 40)['giao tranh'], {top, kinds} = quick.top <= 42 ? quick : spread(me, lane, 120)['giao tranh'];
+  assert.ok(top <= (quick.top <= 42 ? 42 : 35) && kinds > 6, `${me}: ${top}% số trận dùng cùng một câu, ${kinds} cách nói`);
 });

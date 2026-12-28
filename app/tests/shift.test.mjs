@@ -16,7 +16,7 @@ test('không có gì đổi thì không báo gì', () => {
 });
 
 test('tướng của bạn lên hay xuống hạng, chỉ nêu tướng thật sự bị chỉnh', () => {
-  const s = me('mid', ['Fizz', 'Hwei', 'Syndra']), before = names(data, s, 'pool'), last = before.at(-1), l = adviceShift(data, patched([{name: last, dir: 2}]), s);
+  const s = me('mid', names(data, me('mid'), 'all').slice(0, 3)), before = names(data, s, 'pool'), last = before.at(-1), l = adviceShift(data, patched([{name: last, dir: 2}]), s);
   const now = names(patched([{name: last, dir: 2}]), s, 'pool').indexOf(last) + 1;
   assert.ok(now < 3);
   assert.deepEqual(l.filter(x => x.id === 'pool'), [{id: 'pool', text: `${last} lên thứ ${now}, trước đó thứ 3.`}]);

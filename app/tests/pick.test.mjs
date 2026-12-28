@@ -73,7 +73,7 @@ test('tướng đi đường lạ: không có số liệu thì trả null, khôn
   const s = scorePick(data, draft({lane: 'mid', enemies: {mid: 'Ahri'}}), 'Garen');
   assert.equal(s.win, null);
   assert.ok(Number.isFinite(s.score));
-  assert.equal(scorePick(data, draft({lane: 'baron'}), 'Garen').win, 51.25);
+  assert.equal(scorePick(data, draft({lane: 'baron'}), 'Garen').win, data.meta.lanes.baron.Garen[0]);
 });
 
 test('cấm: 3 tướng có lý do; đã báo tướng thì ưu tiên kẻ khắc chế tướng đó', () => {
@@ -176,9 +176,10 @@ test('cấm: chỉ có một lượt cấm nên tướng đứng đầu phải l
     assert.ok(pick >= 3 || top.ban >= 15, `${lane} ${plan}: ${top.name} được chọn ${pick}%, bị cấm ${top.ban}%`);
   }
   for (const [lane, plan, by] of [['mid', 'Yasuo', 'Malphite'], ['baron', 'Garen', 'Teemo'], ['jungle', 'Master Yi', 'Rammus']]) {
-    const [top] = suggestBans(data, {...draft({lane}), plan});
-    assert.equal(top.name, by);
-    assert.match(top.reasons[0].text, new RegExp(`^Khắc chế ${plan}: `));
+    // Ai đứng đầu còn tùy bảng tỉ lệ thắng, nhưng tướng khắc chế quen thuộc phải có mặt và lý do của tướng đứng đầu phải nói tới tướng đã dự định.
+    const bans = suggestBans(data, {...draft({lane}), plan});
+    assert.match(bans.find(b => b.name === by)?.reasons[0].text ?? '', new RegExp(`^Khắc chế ${plan}: `), `${plan}: ${bans.map(b => b.name)}`);
+    assert.match(bans[0].reasons[0].text, new RegExp(`^(Khắc chế|Gây khó cho) ${plan}: `));
   }
 });
 

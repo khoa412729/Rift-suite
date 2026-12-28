@@ -85,7 +85,8 @@ test('thẻ từng tướng địch: một chiêu không dành cho hai người'
   for (let seed = 1; seed <= 150; seed++) {
     const m = M.runMatch(data, randomMatch(seed)), kept = {};
     for (const {name} of m.them) for (const l of M.enemyCard(data, m, name).lines) {
-      const held = l.tag === 'Cách đối phó' && /^Giữ (chiêu \w+) /.exec(l.text)?.[1];
+      // Lá chắn cho người đang bám dùng lại được nhiều lần trong một giao tranh.
+      const held = l.tag === 'Cách đối phó' && /^Giữ (chiêu \w+) (?!để tạo lá chắn cho )/.exec(l.text)?.[1];
       if (held) (kept[held] ??= []).push(name);
     }
     for (const [k, l] of Object.entries(kept)) assert.equal(l.length, 1, `${m.me}: ${k} dành cho ${l.join(', ')} (trận ${seed})`);
