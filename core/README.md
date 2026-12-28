@@ -50,8 +50,9 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 ## Nguồn
 
 - Số liệu theo bậc chiêu, trang bị và ngọc: [wrpocket.app](https://wrpocket.app/), giấy phép CC BY-NC 4.0. Dữ kiện được ghi lại bằng ký hiệu riêng, không chép câu chữ.
-- Năng lượng tiêu hao của từng chiêu: wrpocket.app. Năng lượng tối đa, lượng hồi, giờ xuất hiện và hồi lại của bùa: League of Legends Wiki. Mức cấp 1 của Cho'Gath, K'Santé, Skarner, Sylas, Taliyah, Yunara là ước lượng.
-- Tầm đánh và tầm chiêu: [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Wild_Rift), giấy phép CC BY-SA 3.0.
+- Năng lượng tiêu hao của từng chiêu: wrpocket.app. Năng lượng tối đa, lượng hồi, giờ xuất hiện và hồi lại của bùa: League of Legends Wiki. Mức cấp 1 của Cho'Gath, K'Santé, Skarner, Sylas, Taliyah, Yunara từng là ước lượng, nay khớp với [WildRiftFire](https://www.wildriftfire.com/).
+- Tầm đánh và tầm chiêu: [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Wild_Rift), giấy phép CC BY-SA 3.0. Tầm đánh của Cho'Gath, Rek'Sai, Sylas: [Wild Rift Core](https://wildriftcore.com/en/champions/), đọc ngày 28/12/2026. Skarner, Vel'Koz, Yunara chưa có nguồn nên còn dấu `?`: hai trang trên bỏ trống hoặc chép nhầm số của Ahri.
+- Hệ số tốc độ đánh của Rek'Sai và Sylas chưa có trang nào ghi thẳng, nên tính ngược từ tốc độ đánh cấp 1, cấp 15 và mức tăng 2% mỗi cấp: 0,625 và 0,645. Mức tăng của Rek'Sai lấy từ thông báo 7.3h của Riot, của Sylas từ Wild Rift Core.
 - Cách hoạt động của từng chiêu: ảnh chụp trong game do chủ dự án cung cấp ở bản 7.3h, cập nhật theo thông báo 7.3i của Riot.
 - Thành phần, công thức và 18 ngọc thêm sau: ảnh chụp trong game của chủ dự án, đối chiếu với dữ liệu nhà phát hành Tencent bản 7.3 (phần số của nguồn này đã cũ nên chỉ dùng phần mô tả). Tên tệp hình lấy theo Data Dragon của Riot.
 - Bản đồ: thông báo cập nhật 6.0, 6.2, 7.2c, 7.3, 7.3a, 7.3b, 7.3d, 7.3f, 7.3h của Riot và ảnh chụp trong game của chủ dự án ngày 10/12/2026. Giờ xuất hiện và hồi lại của bùa lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Monster).
