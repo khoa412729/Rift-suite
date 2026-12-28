@@ -5,8 +5,9 @@ import {trouble} from './fight.js';
 
 export const mean = l => l.reduce((a, b) => a + b, 0) / l.length;
 export const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
-const T = 8, FOCUS = 0.28, CUT = 0.45, BURN = 0.2, REFS = 15, SOULS = 5;
+const T = 8, FOCUS = 0.28, CUT = 0.45, BURN = 0.2, REFS = 61, SOULS = 5;
 // CUT là phần hồi máu bị trang bị cắt bớt. Thiêu Đốt chỉ cắt được của một người trong vài giây (BURN).
+// REFS là số đội trong một trận bình thường. Ít hơn thì kết luận lệch theo bảng tỉ lệ thắng: với 15 hay 31 đội, đổi bảng làm khoảng 240 trên 1.361 bộ trang bị đổi theo; với 61 đội thì khoảng 110.
 // SOULS là số linh hồn của Thu Thập Hắc Ám ở giữa trận. Đây là số ước lượng, chưa có nguồn.
 /** Khống chế không rút ngắn hay giải được bằng kháng hiệu ứng. */
 const FIRM = ['knockup', 'suppress', 'push', 'pull'];
@@ -125,22 +126,41 @@ function safety(u) {
 }
 
 /** Mình làm được bao nhiêu việc trước khi gục: `pace` là phần máu địch hạ được mỗi giây, `real` là số giây còn đánh được. */
-export function effort(core, u, {foes, healed, shielded, locks, length, rush}, front, focus = FOCUS) {
-  const own = u.safety ??= safety(u), met = foes.map(f => { let m = u.met.get(f.id); if (!m) u.met.set(f.id, m = [strike(f.core, f.u, u), strike(core, u, f.u)]); return m; });
-  const inc = met.map(([o]) => o.p + o.m + o.t), total = inc.reduce((a, b) => a + b, 0) || 1, magic = met.reduce((s, [o]) => s + o.m, 0) / total;
+export function effort(core, u, team, front, focus = FOCUS) {
+  // Hàm này chạy hàng chục nghìn lần mỗi trận nên cộng bằng vòng lặp, và phần chỉ phụ thuộc vào đội địch thì tính một lần (`frame`).
+  const {foes, healed, shielded, locks, length, rush} = team, own = u.safety ??= safety(u), {aim, sum, held, firm} = frame(team, u.near && !front, focus), count = foes.length, met = new Array(count);
+  let total = 0, magic = 0, heal = 0;
+  for (let i = 0; i < count; i++) {
+    const f = foes[i], m = u.met.get(f.id) ?? u.met.set(f.id, [strike(f.core, f.u, u), strike(core, u, f.u)]).get(f.id), [o, d] = met[i] = m;
+    total += o.p + o.m + o.t; magic += o.m; heal += (d.heal - d.held * held) * aim[i] / sum;
+  }
+  total ||= 1; magic /= total;
   // Địch chỉ dồn vào mình một phần chiêu, nhưng đã trúng một khống chế thì các chiêu sau dễ trúng hơn (`chain`).
   // Giải khống chế gỡ đúng chiêu nặng nhất đã trúng, nên không chia nhỏ theo phần đó.
-  const heavy = locks.map(l => ({firm: FIRM.includes(l.kind), w: l.w * (FIRM.includes(l.kind) ? 1 : own.stay)})), all = heavy.reduce((s, l) => s + l.w, 0), chain = 1 - Math.min(0.6, all * (1 - focus) * 0.5 / length), worst = l => l.reduce((s, x, i) => s + x.w * focus * (1 - focus) ** i, 0);
-  const stuck = Math.max(0, all * focus - (own.cleanse ? worst(heavy.filter(l => !l.firm)) * 0.8 : 0) - (own.guard ? worst(heavy) * 0.5 : 0)) / chain;
-  // Máu hồi trong lúc đứng vận sẽ mất khi bị khống chế: càng nhiều tướng địch có khống chế thì càng khó vận trọn vẹn.
-  const cutters = new Set(locks.map(l => l.who)).size, held = 1 - (1 - focus) ** cutters;
-  const aim = foes.map(f => f.bulk ** (u.near && !front ? -0.8 : -0.3)), sum = aim.reduce((a, b) => a + b, 0), heal = met.reduce((s, [, d], i) => s + (d.heal - d.held * held) * aim[i] / sum, 0);
+  let all = 0, loose = 0, worst = 0, k = 0;
+  for (let i = 0; i < locks.length; i++) {
+    const w = locks[i].w * (firm[i] ? 1 : own.stay);
+    all += w; worst += w * focus * (1 - focus) ** i;
+    if (!firm[i]) loose += w * focus * (1 - focus) ** k++;
+  }
+  const chain = 1 - Math.min(0.6, all * (1 - focus) * 0.5 / length), stuck = Math.max(0, all * focus - (own.cleanse ? loose * 0.8 : 0) - (own.guard ? worst * 0.5 : 0)) / chain;
   // Kiệt Sức làm một tướng địch yếu đi trong vài giây: có ích khi người gây nhiều sát thương áp sát được, và địch càng nhiều người như thế thì càng dễ có lúc dùng.
-  const tame = own.tame * Math.max(0, ...inc.map((v, i) => foes[i].dives ? v / total : 0)) * (0.5 + rush), rate = total * focus / T * own.spread * (1 - tame);
+  let top = 0;
+  if (own.tame) for (let i = 0; i < count; i++) if (foes[i].dives) { const [o] = met[i]; top = Math.max(top, (o.p + o.m + o.t) / total); }
+  const tame = own.tame * top * (0.5 + rush), rate = total * focus / T * own.spread * (1 - tame);
   const pool = own.solid + own.magic * Math.min(1, magic * 1.2) + own.aegis * (0.3 + 1.4 * rush) + Math.min(heal, u.hp * 0.8);
   const live = pool / rate, up = length * (1 - Math.exp(-live / (length * 0.65))) + (own.stasis ? u.near ? 1 : 0.4 + 2.4 * rush : 0) + (own.revive ? 1.2 : 0), act = up - stuck - (u.near ? 1 : 0.3), real = act > 1 ? act : Math.exp(act - 1);
-  const pace = foes.reduce((s, f, i) => s + aim[i] / sum * (met[i][1].p + met[i][1].m + met[i][1].t) / T / (f.u.hp + healed[i] * (1 - own.cut) + shielded[i] * (1 - own.leak)), 0);
+  let pace = 0;
+  for (let i = 0; i < count; i++) { const d = met[i][1]; pace += aim[i] / sum * (d.p + d.m + d.t) / T / (foes[i].u.hp + healed[i] * (1 - own.cut) + shielded[i] * (1 - own.leak)); }
   return {pace, real};
+}
+/** Phần chỉ phụ thuộc vào đội địch: ai dễ bị nhắm tới (`aim`), chiêu nào không giải được, và khả năng một lần hồi máu phải đứng yên bị cắt ngang. */
+function frame(team, close, focus) {
+  const key = `${close}${focus}`, seen = team.frames ??= {};
+  if (seen[key]) return seen[key];
+  const aim = team.foes.map(f => f.bulk ** (close ? -0.8 : -0.3));
+  // Máu hồi trong lúc đứng vận sẽ mất khi bị khống chế: càng nhiều tướng địch có khống chế thì càng khó vận trọn vẹn.
+  return seen[key] = {aim, sum: aim.reduce((a, b) => a + b, 0), held: 1 - (1 - focus) ** new Set(team.locks.map(l => l.who)).size, firm: team.locks.map(l => FIRM.includes(l.kind))};
 }
 /** Hai phần trên gộp theo thang log, để phần chênh của các món cộng được với nhau. Tướng đỡ đòn sống lâu quan trọng hơn gây sát thương. */
 export const score = ({pace, real}, front) => Math.log(pace) * (front ? 0.35 : 0.8) + Math.log(real);

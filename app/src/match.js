@@ -46,9 +46,13 @@ function rivals(data, draft, plan) {
 const about = text => text.replace(/(?<!\bDr)\. .*$/u, '.');
 /** Thẻ của một tướng địch: phải làm gì trước người này, dành chiêu nào, tránh gì, mua gì. */
 export function enemyCard(data, m, name) {
-  const {draft, plan, loadout: b} = m, vn = vnOf(data), t = plan.threats.find(x => x.name === name), taught = plan.ward ? null : data.duels.find(d => d[0] === draft.me && d[1] === name)?.[2], out = [], add = (tag, text) => { if (text && !out.some(x => x.text === text)) out.push({tag, text}); };
+  const {draft, plan, loadout: b} = m, vn = vnOf(data), t = plan.threats.find(x => x.name === name), written = n => plan.ward ? null : data.duels.find(d => d[0] === draft.me && d[1] === n)?.[2] ?? null, taught = written(name), out = [], add = (tag, text) => { if (text && !out.some(x => x.text === text)) out.push({tag, text}); };
   if (t.met?.length) { const duel = t.met.find(x => /đấu tay đôi/.test(x)), [first, second] = t.met.filter(x => x !== duel); add('Cách đối phó', first ?? taught ?? duel); add('Lưu ý', second); add('Đấu tay đôi', taught ?? duel); }
-  else { add('Cách đối phó', t.tip ?? taught ?? t.plain); if (t.tip) add('Đấu tay đôi', taught); add('Lưu ý', t.warn); }
+  else {
+    // Chiêu mà lời khuyên viết sẵn bảo giữ đã dành cho một địch nguy hiểm hơn thì lời đó chỉ dùng khi đấu tay đôi.
+    const held = l => /^Giữ ([QWER]) /.exec(l ?? '')?.[1], at = plan.threats.indexOf(t), busy = held(taught) && plan.threats.some((x, i) => x !== t && held(x.tip ?? (i < at ? written(x.name) : null)) === held(taught)), first = t.tip ?? (busy ? t.plain : null) ?? taught ?? t.plain;
+    add('Cách đối phó', first); if (first !== taught) add('Đấu tay đôi', taught); add('Lưu ý', t.warn);
+  }
   const own = b.items.find(i => i.note?.includes(name)), swap = b.swaps.find(x => x.when.includes(name)), aim = m.targets.find(x => x.name === name);
   if (own) add('Trang bị', `${vn(own.name)} đã có trong bộ: ${own.note}.`); else if (swap) add('Trang bị', `${swap.when} Mua ${vn(swap.item)} thay ${vn(swap.out)}.`);
   if (aim) add('Giao tranh', `${aim.act}. ${aim.why}`);
