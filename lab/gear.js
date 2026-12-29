@@ -137,8 +137,8 @@ function choose(core, draft, base, clash, keep, limit, sure) {
   const wall = keep < 2, {weigh, worth, why, cause, front} = scale(core, draft, base), [opener] = base.items, out = {items: base.items.map((name, at) => ({name, at, cause: null})), boots: {name: base.boots, cause: null}, runes: [...base.runes], spells: [...base.spells], causes: {}, changes: 0};
   // Đấu sĩ đủ bền để tính là tuyến trước vẫn sống bằng sát thương của mình, nên theo thứ tự của tướng gây sát thương. Món phòng thủ chỉ thay được món kém hơn nó trong chính trận này và chưa trị điều đó; món có kèm sát thương được ưu tiên.
   const hits = !front || role(core, draft.me, draft.lane).harm >= HARM, around = but => [...out.runes, out.boots.name, out.spells[1], out.items[0].name, ...out.items.filter(i => i.at && i.cause).map(i => i.name)].filter(n => n !== but);
-  // Món thủ nằm trong bộ lõi của tướng gây sát thương chỉ giữ chỗ cho việc sống sót: loại sát thương của địch đổi thì món đổi theo.
-  const shelter = (a, b) => hits && [a, b].every(n => plates(core, n) >= 25 && armed(core, n)) && covers(core, a, 'magic') !== covers(core, b, 'magic');
+  // Món thủ nằm trong bộ lõi của tướng gây sát thương chỉ giữ chỗ cho việc sống sót: loại sát thương của địch đổi thì món đổi theo. Món thủ có kèm sát thương thì món thay cũng phải kèm sát thương.
+  const shelter = (a, b) => hits && [a, b].every(n => plates(core, n) >= 25) && (armed(core, b) || !armed(core, a)) && covers(core, a, 'magic') !== covers(core, b, 'magic');
   /** Trong những lựa chọn thay cho `old`, cái nào tăng giá trị hơn hẳn. */
   const pick = (by, have, old, options, least) => {
     const was = by.weigh(have, old), [top] = options.filter(n => n !== old).map(n => by.weigh(have, n)).map(x => ({x, more: edge(x, was, least, by.wall)})).sort((a, b) => b.more - a.more), found = top?.more && by.cause(have, top.x.name, by.wall ? old : null);

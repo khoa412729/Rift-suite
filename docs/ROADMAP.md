@@ -57,7 +57,7 @@ Câu giao tranh của cả 144 tướng nay do Lab tính. Phần đi đường v
 
 Đo ngày 27/12/2026, tăng hoặc giảm từng tầm ước lượng một mức: 146 chiêu không làm đổi gì, 74 trong 1.780 lượt thử đổi chữ, 5 lượt đổi trang bị. Trong 15 chiêu làm đổi từ 20% số lượt thử trở lên, 14 chiêu đã có số thật: bốn chiêu từ nguồn công khai ngày 28/12/2026, mười chiêu đo từ ảnh phòng tập của chủ dự án ngày 29/12/2026 (danh sách và cách đo ở `core/README.md`). Chiêu còn lại là chiêu 2 của Nunu & Willump, không có tầm cố định.
 
-Số thật làm lộ hai chỗ Lab tính lệch, đã sửa cùng ngày. Volibear từng được tính là mở giao tranh được nhờ tầm chiêu cuối đoán quá xa (900); nay Lab tính thêm việc cú nhảy không cản được. Aatrox nằm sát mức chia giữa lối mua món sát thương và lối mua món phòng thủ (`HARM` trong `lab/gear.js`), nên mức này hạ từ 0,5 xuống 0,47.
+Số thật làm lộ hai chỗ Lab tính lệch, đã sửa cùng ngày. Volibear từng được tính là mở giao tranh được nhờ tầm chiêu cuối đoán quá xa (900); nay Lab tính thêm việc cú nhảy không cản được. Aatrox nằm sát mức chia giữa lối mua món sát thương và lối mua món phòng thủ (`HARM` trong `lab/gear.js`), nên mức này hạ từ 0,5 xuống 0,47. Mức mới cũng đưa Darius sang lối mua món sát thương: Sterak's Gage luôn giữ được chỗ, đúng với các bộ đồ công khai của Darius đọc ngày 29/12/2026, nhưng số trận gặp ba tướng phép mà thiếu kháng phép tăng từ 5 lên 14 trong 40. Vì vậy món phòng thủ thuần trong bộ lõi, như Dead Man's Plate, nay nhường chỗ khi loại sát thương của địch đổi, và số đó về 6.
 
 Bản 8.0 dự kiến ra đầu tháng 1/2027 và đổi nhiều tướng, trang bị, ngọc, bản đồ (theo trang của người hâm mộ, có thể thay đổi). Đề xuất của Claude, chủ dự án chưa trả lời: chờ patch notes chính thức của Riot rồi mới sửa tiếp Core.
 
