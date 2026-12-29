@@ -198,5 +198,12 @@
       "Hwei": [54.16,1.28,14.82],
       "Zilean": [51.74,1.03,0.85]
     }
+  },
+  "few": {
+    "Bard": {"support":[51.65,1.08,0.22,"Thách Đấu trở lên, máy chủ Trung Quốc, ngày 28/12/2026"]},
+    "Gragas": {"baron":[52.36,1.06,0.06,"Thách Đấu trở lên, máy chủ Trung Quốc, ngày 28/12/2026"]},
+    "Nilah": {"dragon":[49.9,null,null,"WRstats, toàn cầu, Kim Cương trở lên, ngày 29/12/2026"]},
+    "Norra": {"mid":[50.31,1.01,4.19,"mọi bậc, máy chủ Trung Quốc, ngày 28/12/2026"]},
+    "Singed": {"baron":[52.28,1.45,0.53,"hàng chờ Huyền Thoại, máy chủ Trung Quốc, ngày 28/12/2026"]}
   }
 }

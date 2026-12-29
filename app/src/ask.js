@@ -43,7 +43,11 @@ export function about(data, name) {
   return speak(`- ${name}: ${c.role}. Sát thương ${DMG[c.dmg]}. Đặc điểm: ${say(c.tags, TRAIT)}.${kit.length ? ` Chiêu cần nhớ: ${kit.join('; ')}.` : ''}`);
 }
 
-const rate = (data, n, lane) => { const r = data.meta.lanes[lane]?.[n]; return r ? `thắng ${num(r[0])}%, chọn ${num(r[1])}%, cấm ${num(r[2])}%` : 'ít được chọn ở vị trí này nên chưa có số liệu'; };
+/** Tướng hiếm lấy số ở nhóm khác (`few`), nên nói rõ nhóm nào; số nào nguồn không ghi (null) thì bỏ. */
+const rate = (data, n, lane) => {
+  const r = data.meta.lanes[lane]?.[n], f = data.meta.few?.[n]?.[lane], say = ([win, pick, ban]) => [['thắng', win], ['chọn', pick], ['cấm', ban]].filter(x => x[1] != null).map(([w, x]) => `${w} ${num(x)}%`).join(', ');
+  return r ? say(r) : f ? `ít được chọn; số ở nhóm khác (${f[3]}): ${say(f)}` : 'ít được chọn ở vị trí này nên chưa có số liệu';
+};
 const patched = (data, n, lane) => { const p = patchEffect(data, n, lane); return p ? `, ${p.dir > 0 ? 'được tăng' : 'bị giảm'} sức mạnh ở bản ${p.v}` : ''; };
 const buy = (data, b) => b.items.map((i, k) => `${k + 1}. ${data.items[i.name].vn}${i.note ? ` (${i.note}${i.early ? `; mua ${data.parts[i.early.name]} trước` : ''})` : ''}`).join('; ');
 

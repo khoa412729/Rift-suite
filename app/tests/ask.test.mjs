@@ -25,6 +25,12 @@ test('dữ kiện một trận có đủ mười tướng, kết luận của La
   assert.ok(t.includes(data.meta.date.split('-').reverse()[0]), 'có ngày của số liệu');
 });
 
+test('tướng hiếm: nói tỉ lệ thắng kèm nhóm đã lấy số, không trộn với số của nhóm chính', () => {
+  const t = factsText(data, draft({lane: 'jungle', me: 'Rammus', allies: {support: 'Bard', dragon: 'Nilah'}}));
+  assert.match(t, /Bard.*ít được chọn; số ở nhóm khác \(Thách Đấu trở lên[^)]*\): thắng 51,7%, chọn 1,1%, cấm 0,2%/);
+  assert.match(t, /Nilah.*ít được chọn; số ở nhóm khác \(WRstats[^)]*\): thắng 49,9%(?!,)/);
+});
+
 test('dữ kiện dựng được cho mọi trận dở dang, không lòi chữ của máy, không quá dài', () => {
   for (let i = 0; i < 400; i++) {
     const full = randomDraft(i, {full: i % 2 === 0}), d = i % 3 ? full : {...full, me: null};
