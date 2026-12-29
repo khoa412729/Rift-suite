@@ -184,3 +184,12 @@ test('Core và bảng đặc điểm chiêu của app không nói ngược nhau'
   assert.deepEqual(out, []);
   assert.deepEqual([...odd].filter(x => !met.has(x)), [], 'ngoại lệ không còn dùng tới thì xóa');
 });
+
+test('chiêu cho cả giáp lẫn kháng phép thì ghi đủ hai loại; chỉ Graves, Malphite và Wukong có chiêu chỉ cho giáp', () => {
+  for (const [n, k] of [['Jax', 'R'], ['Leona', 'W'], ['Nasus', 'R'], ['Kennen', 'R'], ['Olaf', 'R'], ['Gwen', 'W'], ['Jayce', 'R'], ['Rammus', 'W'], ['Singed', 'R'], ['Poppy', 'W'], ['Braum', 'W'], ['Garen', 'W']]) {
+    const f = read(champions[n][k]);
+    assert.ok(f.effects.resist || f.effects.armor && f.effects.mr, `${n} ${k}`);
+  }
+  const armor = Object.entries(champions).filter(([, c]) => ['P', 'Q', 'W', 'E', 'R'].some(k => { const f = read(c[k] ?? ''); return f.effects.armor && !f.effects.mr; })).map(([n]) => n);
+  assert.deepEqual(armor.sort(), ['Graves', 'Malphite', 'Wukong']);
+});
