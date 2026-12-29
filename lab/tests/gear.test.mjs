@@ -132,3 +132,8 @@ test('món mua vì một hiệu ứng: chỉ ra thành phần đã có sẵn hi�
   assert.equal(at('Guardian Angel', 'burst'), null);
   assert.equal(at("Serpent's Fang", 'shield'), null);
 });
+test('Món phòng thủ thuần trong bộ lõi của đấu sĩ gây sát thương nhường chỗ khi loại sát thương của địch đổi; món có kèm sát thương thì giữ', () => {
+  const base = {...core.builds.Darius.baron, pool: json('app/data/pools.json').fig}, items = enemies => gearPlan(core, {me: 'Darius', lane: 'baron', enemies}, base, {clash}).items.map(i => i.name), dark = items(five("Cho'Gath", 'Diana', 'Hwei', 'Jinx', 'Galio')), steel = items(TEAMS.physical);
+  assert.ok(dark.includes('Force of Nature') && !dark.includes("Dead Man's Plate") && dark.includes("Sterak's Gage"), dark.join());
+  assert.ok(steel.includes("Dead Man's Plate") && !steel.includes('Force of Nature'), steel.join());
+});
