@@ -119,8 +119,9 @@ function edge(x, o, sure, wall) {
   return more > Math.max(wall ? WALL : LEAST, spread * (x.special ? Math.min(sure, SAFE) : sure)) ? more : 0;
 }
 // SAFE: đổi giày thì rẻ, còn món nhắm vào một điều của địch, như hồi máu hay giáp dày, phải qua mức riêng ở `why`. Hai việc này không cần chắc bằng đổi món khác.
+// HARM: tướng tuyến trước gây sát thương từ mức này trở lên thì lên đồ như tướng gây sát thương. Mức cũ 0,5 nằm sát Aatrox, nên khi có tầm thật của chiêu 1 thì Aatrox (0,48) bị xếp nhầm sang lối mua món phòng thủ trước.
 // Phép và ngọc còn có ích lúc đấu đường mà phép tính này chỉ xét giao tranh, nên đổi khó hơn (KEEP). Riêng hỗ trợ chọn giữa Thiêu Đốt và Kiệt Sức, hai phép đều dành cho giao tranh.
-const PART = 0.6, TOWER = 0.6, SLOT = 0.02, MOVE = 2, AGAIN = 0.3, PAIR = 0.01, SURE = 1, CLEAR = 1.3, SAFE = 0.85, KEEP = 2.5, HARM = 0.5, ARMED = 1.5, RUNES = ['Bone Plating', 'Second Wind', 'Perseverance'], SPELLS = lane => lane === 'support' ? ['Ignite', 'Exhaust'] : ['Ignite', 'Barrier', 'Cleanse'], BOOTS = ["Mercury's Treads", 'Plated Steelcaps'];
+const PART = 0.6, TOWER = 0.6, SLOT = 0.02, MOVE = 2, AGAIN = 0.3, PAIR = 0.01, SURE = 1, CLEAR = 1.3, SAFE = 0.85, KEEP = 2.5, HARM = 0.47, ARMED = 1.5, RUNES = ['Bone Plating', 'Second Wind', 'Perseverance'], SPELLS = lane => lane === 'support' ? ['Ignite', 'Exhaust'] : ['Ignite', 'Barrier', 'Cleanse'], BOOTS = ["Mercury's Treads", 'Plated Steelcaps'];
 
 /** Xạ thủ mà tướng hỗ trợ này phải giữ mạng, khi chiêu của mình không giúp đồng đội trực tiếp. */
 const guarded = (core, {me, lane, allies}, base) => lane === 'support' && !helper(core, me, base) && known(core, allies?.dragon) ? allies.dragon : null;

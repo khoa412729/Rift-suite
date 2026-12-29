@@ -53,6 +53,11 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 - Năng lượng tiêu hao của từng chiêu: wrpocket.app. Năng lượng tối đa, lượng hồi, giờ xuất hiện và hồi lại của bùa: League of Legends Wiki. Mức cấp 1 của Cho'Gath, K'Santé, Skarner, Sylas, Taliyah, Yunara từng là ước lượng, nay khớp với [WildRiftFire](https://www.wildriftfire.com/).
 - Tầm đánh và tầm chiêu: [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Wild_Rift), giấy phép CC BY-SA 3.0. Tầm đánh của Cho'Gath, Rek'Sai, Sylas: [Wild Rift Core](https://wildriftcore.com/en/champions/), đọc ngày 28/12/2026. Skarner, Vel'Koz, Yunara chưa có nguồn nên còn dấu `?`: hai trang trên bỏ trống hoặc chép nhầm số của Ahri.
 - Bảy tầm chiêu bổ sung ngày 28/12/2026. Theo thông báo của Riot: chiêu 3 của Katarina 600 (2.2b); chiêu 3 của Xin Zhao 550 (1.0a), riêng mục tiêu đang bị thách đấu là 850 (2.3); chiêu 2 của Xin Zhao 800 (2.3); chiêu cuối của Amumu 475 (2.6); chiêu 1 của Veigar 900 (7.2d). Theo League of Legends Wiki: chiêu 2 của Urgot 400, chiêu cuối của Urgot 2500. Lịch sử cập nhật từng tướng trên [Rift Patch Notes](https://www.riftpatchnotes.com/) không ghi lần đổi nào sau đó.
+- Mười hai tầm chiêu đo từ ảnh phòng tập của chủ dự án ngày 29/12/2026: chiêu 1 của Aatrox 550 và Gwen 400; chiêu 2 của Lillia 500, Sylas 400 và Veigar 750; chiêu 3 của Kha'Zix 625 (chưa tiến hóa), Lissandra 1025, Renekton 450 và Veigar 600; chiêu cuối của Fizz 1150, Veigar 650 và Volibear 700.
+  - Cách đo: dựng góc máy từ bảy vòng tầm của Veigar, lấy chiêu 1 bằng 900 làm thước, rồi khớp vòng tầm trong từng ảnh. Số đo lệch dưới 3 đơn vị so với bội số của 25 gần nhất; chiêu nào có hai ảnh thì hai ảnh ra cùng một số.
+  - Tầm tính tới tâm chiêu, không cộng bán kính vùng ảnh hưởng. Chiêu 1 của Aatrox ghi tầm của lần bấm đầu; lần hai là 525, lần ba đặt vùng đánh cách mình 200.
+  - Chiêu 2 của Nunu & Willump không có tầm cố định: vòng trên màn hình chỉ để chọn hướng, cầu tuyết lăn khoảng 12 giây. Core giữ mức `@4`.
+  - Chiêu cuối của Volibear không cản được trong lúc nhảy (`unstoppable`), theo ảnh cùng ngày.
 - Hệ số tốc độ đánh của Rek'Sai và Sylas chưa có trang nào ghi thẳng, nên tính ngược từ tốc độ đánh cấp 1, cấp 15 và mức tăng 2% mỗi cấp: 0,625 và 0,645. Mức tăng của Rek'Sai lấy từ thông báo 7.3h của Riot, của Sylas từ Wild Rift Core.
 - Cách hoạt động của từng chiêu: ảnh chụp trong game do chủ dự án cung cấp ở bản 7.3h, cập nhật theo thông báo 7.3i của Riot.
 - Thành phần, công thức và 18 ngọc thêm sau: ảnh chụp trong game của chủ dự án, đối chiếu với dữ liệu nhà phát hành Tencent bản 7.3 (phần số của nguồn này đã cũ nên chỉ dùng phần mô tả). Tên tệp hình lấy theo Data Dragon của Riot.
@@ -68,5 +73,5 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
   - Kog'Maw: 105, thêm 35 mỗi cấp, theo ảnh. Wiki ghi mức cuối là 650 thay vì 630.
   - Wukong: ảnh không ghi giáp tăng theo cấp; mức 18 mỗi cộng dồn ở cấp 15 lấy từ Wiki.
   - Bard mạnh theo số chuông chứ không theo cấp: thêm 12 mỗi 3 chuông. Lá chắn của Blitzcrank bằng 30% năng lượng tối đa.
-- 180 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
+- 168 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
 - 86 chiêu không ghi tầm. 71 chiêu chỉ tác động lên chính mình, đòn đánh của mình hoặc bản đồ nên không cần; 15 chiêu còn lại (lướt, dịch chuyển hoặc tỏa quanh mình) thì ảnh và Wiki đều không ghi số.
