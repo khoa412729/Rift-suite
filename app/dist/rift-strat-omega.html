@@ -2077,7 +2077,7 @@ if (champ(n) && LANES.includes(l) && list(b?.items).length === 5 && b.items.ever
 const m = raw.meta;
 if (m && /^\d{4}-\d\d-\d\d$/.test(m.date) && typeof m.source === 'string' && typeof m.tier === 'string') {
 const lanes = Object.fromEntries(LANES.map(l => [l, Object.fromEntries(dict(m.lanes?.[l]).filter(([n, r]) => champ(n) && Array.isArray(r) && r.length === 3 && r.every(x => Number.isFinite(x) && x >= 0 && x <= 100)))]));
-if (LANES.every(l => Object.keys(lanes[l]).length)) out.meta = {date: m.date, source: m.source.slice(0, 80), tier: m.tier.slice(0, 40), lanes};
+if (LANES.every(l => Object.keys(lanes[l]).length)) out.meta = {date: m.date, source: m.source.slice(0, 80), tier: m.tier.slice(0, 40), lanes, few: data.meta.few};
 }
 return out;
 }

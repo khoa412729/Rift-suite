@@ -166,6 +166,12 @@ test('mở lại phần cập nhật đã lưu: hỏng chỗ nào bỏ chỗ đ�
   assert.deepEqual(u.builds, {});
 });
 
+test('bảng tỉ lệ thắng tự dán: tải lại app vẫn còn số của tướng hiếm, kể cả bảng lưu từ bản cũ chưa có phần này', () => {
+  const {meta} = readRates(data, 'đường,tướng,thắng,chọn,cấm\nBaron,garen,52.5,10,3', '2027-02-04'), {few, ...before} = meta;
+  for (const saved of [meta, before]) assert.deepEqual(applyUpdates(data, restoreUpdates(data, JSON.stringify({...noUpdates(), meta: saved}))).meta, meta);
+  assert.deepEqual(few, data.meta.few);
+});
+
 test('ngày trên trang chép tay: tiếng Anh là tháng trước, tiếng Việt là ngày trước', () => {
   const swap = (text, day) => text.replace(/20\d\d-\d\d-\d\dT[\d:.]+Z/, day);
   assert.equal(readPatch(data, swap(EN, '2/3/2027')).date, '2027-02-03');
