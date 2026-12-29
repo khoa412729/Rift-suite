@@ -108,6 +108,17 @@ test('tỉ lệ thắng: có ngày, có nguồn, số hợp lý', () => {
   }
 });
 
+test('mọi tướng đều có tỉ lệ thắng ở ít nhất một đường; tướng hiếm ghi rõ lấy ở nhóm nào', () => {
+  for (const n of Object.keys(champions)) assert.ok(LANES.some(l => meta.lanes[l][n]) || meta.few[n], n);
+  for (const [n, rows] of Object.entries(meta.few)) {
+    assert.ok(champions[n] && LANES.every(l => !meta.lanes[l][n]), n);
+    for (const [l, [win, pick, ban, from]] of Object.entries(rows)) {
+      assert.ok(LANES.includes(l) && win > 35 && win < 65 && from.length > 10, `${n} ${l}`);
+      for (const x of [pick, ban]) assert.ok(x === null || (x >= 0 && x <= 100), `${n} ${l}`);
+    }
+  }
+});
+
 test('đọc bảng gốc: đúng đường, đổi tên tướng, báo lỗi khi gặp tướng lạ', () => {
   const list = {heroList: {1: {poster: 'x/MonkeyKing_0.jpg'}, 2: {poster: 'x/Leona_0.jpg'}, 3: {poster: 'x/Naafiri_0.jpg'}}};
   const row = (hero_id, w, dtstatdate = '20261223') => ({hero_id, win_rate: w, appear_rate: '0.05', forbid_rate: '0.1', dtstatdate});
@@ -117,6 +128,10 @@ test('đọc bảng gốc: đúng đường, đổi tên tướng, báo lỗi kh
   assert.equal(m.date, '2026-12-23');
   assert.deepEqual(m.lanes.baron, {Wukong: [51.2, 5, 10]});
   assert.deepEqual(m.lanes.support, {Leona: [49, 5, 10]});
+  const rare = {1: [], 2: [row('1', '0.7')], 3: [], 4: [], 5: []}, only = {...full, 4: []}, few = (data, old) => readMeta({data}, list, known, old).few;
+  assert.deepEqual(few({2: only, 3: {...rare, 4: [row('2', '0.53')]}, 0: full}), {Leona: {support: [53, 5, 10, 'Thách Đấu trở lên, máy chủ Trung Quốc, ngày 23/12/2026']}}, 'chỉ tướng thiếu, lấy ở nhóm gần nhất');
+  assert.deepEqual(few({2: only}, {Leona: {support: [50, null, null, 'nơi khác']}}), {Leona: {support: [50, null, null, 'nơi khác']}}, 'giữ số cũ khi bảng vẫn thiếu');
+  assert.deepEqual(few({2: full}, {Leona: {support: [50, null, null, 'nơi khác']}}), {}, 'bỏ số cũ khi bảng đã có');
   assert.throws(() => readMeta({data: {2: {...full, 1: [row('3', '0.5')]}}}, list, known), /Naafiri/);
   assert.throws(() => readMeta({data: {}}, list, known), /không có số liệu/);
 });

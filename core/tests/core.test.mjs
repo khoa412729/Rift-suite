@@ -134,7 +134,7 @@ test('bản đồ: quái, mục tiêu lớn, bùa lợi, trụ, lính và cây c
   // Mỗi nguyên tố có bùa lợi, linh hồn và địa hình riêng.
   for (const k of Object.keys(terrain)) assert.ok(gains[`${k} Dragon`] && gains[`${k} Soul`], k);
   assert.equal(epics['Elemental Dragon'].most, Object.keys(terrain).length);
-  assert.ok(rules.smite.damage.length === rules.smite.stacks.length && rules.plates.at.length === 5 && map.unsure.length > 0);
+  assert.ok(rules.smite.damage.length === rules.smite.stacks.length && rules.plates.at.length === 5 && Array.isArray(map.unsure));
   // Bốn chỗ từng để ngỏ: Baron hồi lại (bản 6.0), giáp sau khi vỡ một lớp (7.3a), Rồng Nước (7.2c), thời gian biến về.
   assert.deepEqual([epics['Baron Nashor'].again, rules.plates.guard, rules.plates.for, gains['Ocean Dragon'].facts, rules.recall.channel, gains['Hand of Baron'].recall], [210, 20, 10, 's:heal0.56miss', 6, 3]);
   // Mục tiêu lớn nào hồi lại thì phải ghi giờ hồi; Sứ Giả chỉ xuất hiện một lần.

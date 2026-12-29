@@ -149,7 +149,7 @@ export function readRates(data, text, today = null) {
       if (String(r.dtstatdate) > date) date = String(r.dtstatdate);
     }
     if (!LANES.some(l => Object.keys(lanes[l]).length)) return null;
-    return {meta: {date: date.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3'), source: 'máy chủ Trung Quốc, số liệu của Tencent', tier: 'Cao Thủ trở lên', lanes}, unknown: [...unknown]};
+    return {meta: {date: date.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3'), source: 'máy chủ Trung Quốc, số liệu của Tencent', tier: 'Cao Thủ trở lên', lanes, few: data.meta.few}, unknown: [...unknown]};
   }
   const names = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
   let good = 0;
@@ -162,7 +162,7 @@ export function readRates(data, text, today = null) {
   }
   if (!good) return null;
   const merged = Object.fromEntries(LANES.map(l => [l, {...data.meta.lanes[l], ...lanes[l]}]));
-  return {meta: {date: today ?? data.meta.date, source: 'bảng số liệu tự nhập', tier: data.meta.tier, lanes: merged}, unknown: [...unknown]};
+  return {meta: {date: today ?? data.meta.date, source: 'bảng số liệu tự nhập', tier: data.meta.tier, lanes: merged, few: data.meta.few}, unknown: [...unknown]};
 }
 
 /** Người dùng chỉ có một ô để dán; app tự nhận ra đó là patch notes hay bảng tỉ lệ thắng. */
@@ -268,7 +268,7 @@ export function restoreUpdates(data, text) {
   const m = raw.meta;
   if (m && /^\d{4}-\d\d-\d\d$/.test(m.date) && typeof m.source === 'string' && typeof m.tier === 'string') {
     const lanes = Object.fromEntries(LANES.map(l => [l, Object.fromEntries(dict(m.lanes?.[l]).filter(([n, r]) => champ(n) && Array.isArray(r) && r.length === 3 && r.every(x => Number.isFinite(x) && x >= 0 && x <= 100)))]));
-    if (LANES.every(l => Object.keys(lanes[l]).length)) out.meta = {date: m.date, source: m.source.slice(0, 80), tier: m.tier.slice(0, 40), lanes};
+    if (LANES.every(l => Object.keys(lanes[l]).length)) out.meta = {date: m.date, source: m.source.slice(0, 80), tier: m.tier.slice(0, 40), lanes, few: data.meta.few};
   }
   return out;
 }

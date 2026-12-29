@@ -70,7 +70,5 @@
   "fight": {"as": 3, "crit": 2},
   "soul": {"dragons": 3, "of": "terrain"}
  },
- "unsure": [
-  "Thời gian bùa của Baron đầu tiên: bản 6.2 ghi lần đầu chỉ 90 giây, các lần sau 120 giây; bản 7.0 làm lại bùa này mà không ghi số giây, ảnh chụp chỉ ghi 120 giây"
- ]
+ "unsure": []
 }

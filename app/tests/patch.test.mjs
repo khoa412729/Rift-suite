@@ -145,6 +145,7 @@ test('dán số liệu của Tencent hoặc bảng CSV để thay tỉ lệ th�
   assert.deepEqual(r.meta.lanes.baron, {Wukong: [51.2, 5, 10]});
   assert.deepEqual(r.meta.lanes.support, {Leona: [49, 5, 10]});
   assert.deepEqual(r.unknown, ['mã 99999']);
+  assert.deepEqual(r.meta.few, data.meta.few, 'giữ số của tướng hiếm');
   const csv = readRates(data, 'đường,tướng,thắng,chọn,cấm\nBaron,garen,52.5,10,3\nhỗ trợ;leona;49,5;8;1\nmid,Ai Đó,50,1,1', '2027-02-04');
   assert.deepEqual(csv.meta.lanes.baron.Garen, [52.5, 10, 3]);
   assert.deepEqual(csv.meta.lanes.support.Leona, [49.5, 8, 1]);
@@ -163,6 +164,12 @@ test('mở lại phần cập nhật đã lưu: hỏng chỗ nào bỏ chỗ đ�
   assert.deepEqual(u.gone, ['Eclipse']);
   assert.deepEqual(u.champions, {Zaahen: {like: 'Aatrox', lanes: ['baron']}});
   assert.deepEqual(u.builds, {});
+});
+
+test('bảng tỉ lệ thắng tự dán: tải lại app vẫn còn số của tướng hiếm, kể cả bảng lưu từ bản cũ chưa có phần này', () => {
+  const {meta} = readRates(data, 'đường,tướng,thắng,chọn,cấm\nBaron,garen,52.5,10,3', '2027-02-04'), {few, ...before} = meta;
+  for (const saved of [meta, before]) assert.deepEqual(applyUpdates(data, restoreUpdates(data, JSON.stringify({...noUpdates(), meta: saved}))).meta, meta);
+  assert.deepEqual(few, data.meta.few);
 });
 
 test('ngày trên trang chép tay: tiếng Anh là tháng trước, tiếng Việt là ngày trước', () => {

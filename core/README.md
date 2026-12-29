@@ -7,10 +7,10 @@
 | `champions.json` | Chỉ số gốc và năm chiêu `P Q W E R`, mỗi tướng một dòng |
 | `items.json`, `runes.json`, `spells.json` | Chỉ số và hiệu ứng |
 | `shop.json` | `parts` là thành phần, `paths` là công thức ghép, `grown` là bản nâng cấp hoặc biến đổi của trang bị và giày |
-| `map.json` | Bãi quái, mục tiêu lớn, lợi ích từng loại Rồng, trụ, lính, địa hình, luật Trừng Phạt và tiền thưởng. `unsure` ghi những chỗ các nguồn chưa thống nhất |
+| `map.json` | Bãi quái, mục tiêu lớn, lợi ích từng loại Rồng, trụ, lính, địa hình, luật Trừng Phạt và tiền thưởng. `unsure` ghi những chỗ các nguồn chưa thống nhất; từ ngày 29/12/2026 không còn chỗ nào |
 | `words.json` | Nghĩa của mọi từ dùng trong các file trên |
 
-Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`meta.json`, `counters.json`), vì đó là số liệu trận đấu chứ không phải dữ kiện của game.
+Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`meta.json`, `counters.json`), vì đó là số liệu trận đấu chứ không phải dữ kiện của game. Bảng chính là nhóm Cao Thủ trở lên của Tencent, chỉ ghi tướng được chọn từ 1%; phần `few` ghi tướng không có trong bảng chính, lấy ở nhóm khác của Tencent hoặc ở [WRstats](https://wrstats.app/en/champions/nilah/dragon), mỗi dòng nói rõ lấy ở đâu.
 
 ## Cách ghi
 
@@ -51,7 +51,7 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 
 - Số liệu theo bậc chiêu, trang bị và ngọc: [wrpocket.app](https://wrpocket.app/), giấy phép CC BY-NC 4.0. Dữ kiện được ghi lại bằng ký hiệu riêng, không chép câu chữ.
 - Năng lượng tiêu hao của từng chiêu: wrpocket.app. Năng lượng tối đa, lượng hồi, giờ xuất hiện và hồi lại của bùa: League of Legends Wiki. Mức cấp 1 của Cho'Gath, K'Santé, Skarner, Sylas, Taliyah, Yunara từng là ước lượng, nay khớp với [WildRiftFire](https://www.wildriftfire.com/).
-- Tầm đánh và tầm chiêu: [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Wild_Rift), giấy phép CC BY-SA 3.0. Tầm đánh của Cho'Gath, Rek'Sai, Sylas: [Wild Rift Core](https://wildriftcore.com/en/champions/), đọc ngày 28/12/2026. Skarner, Vel'Koz, Yunara chưa có nguồn nên còn dấu `?`: hai trang trên bỏ trống hoặc chép nhầm số của Ahri.
+- Tầm đánh và tầm chiêu: [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Wild_Rift), giấy phép CC BY-SA 3.0. Tầm đánh của Cho'Gath, Rek'Sai, Sylas: [Wild Rift Core](https://wildriftcore.com/en/champions/), đọc ngày 28/12/2026. Tầm đánh của Skarner 175, Vel'Koz 550, Yunara 600: đo từ ảnh phòng tập của chủ dự án ngày 29/12/2026, cùng cách đo với tầm chiêu ở dưới (kết quả đo là 172, 549, 599); hai trang trên bỏ trống hoặc chép nhầm số của Ahri.
 - Bảy tầm chiêu bổ sung ngày 28/12/2026. Theo thông báo của Riot: chiêu 3 của Katarina 600 (2.2b); chiêu 3 của Xin Zhao 550 (1.0a), riêng mục tiêu đang bị thách đấu là 850 (2.3); chiêu 2 của Xin Zhao 800 (2.3); chiêu cuối của Amumu 475 (2.6); chiêu 1 của Veigar 900 (7.2d). Theo League of Legends Wiki: chiêu 2 của Urgot 400, chiêu cuối của Urgot 2500. Lịch sử cập nhật từng tướng trên [Rift Patch Notes](https://www.riftpatchnotes.com/) không ghi lần đổi nào sau đó.
 - Mười hai tầm chiêu đo từ ảnh phòng tập của chủ dự án ngày 29/12/2026: chiêu 1 của Aatrox 550 và Gwen 400; chiêu 2 của Lillia 500, Sylas 400 và Veigar 750; chiêu 3 của Kha'Zix 625 (chưa tiến hóa), Lissandra 1025, Renekton 450 và Veigar 600; chiêu cuối của Fizz 1150, Veigar 650 và Volibear 700.
   - Cách đo: dựng góc máy từ bảy vòng tầm của Veigar, lấy chiêu 1 bằng 900 làm thước, rồi khớp vòng tầm trong từng ảnh. Số đo lệch dưới 3 đơn vị so với bội số của 25 gần nhất; chiêu nào có hai ảnh thì hai ảnh ra cùng một số.
@@ -62,11 +62,12 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 - Cách hoạt động của từng chiêu: ảnh chụp trong game do chủ dự án cung cấp ở bản 7.3h, cập nhật theo thông báo 7.3i của Riot.
 - Thành phần, công thức và 18 ngọc thêm sau: ảnh chụp trong game của chủ dự án, đối chiếu với dữ liệu nhà phát hành Tencent bản 7.3 (phần số của nguồn này đã cũ nên chỉ dùng phần mô tả). Tên tệp hình lấy theo Data Dragon của Riot.
 - Bản đồ: thông báo cập nhật 6.0, 6.2, 7.2c, 7.3, 7.3a, 7.3b, 7.3d, 7.3f, 7.3h của Riot và ảnh chụp trong game của chủ dự án ngày 10/12/2026. Giờ xuất hiện và hồi lại của bùa lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Monster).
-- Bốn chỗ trên bản đồ từng có nguồn ghi khác nhau, chốt ngày 28/12/2026 sau khi đọc thông báo từ 7.3 tới 7.3i:
+- Năm chỗ trên bản đồ từng có nguồn ghi khác nhau, bốn chỗ đầu chốt ngày 28/12/2026 sau khi đọc thông báo từ 7.3 tới 7.3i:
   - Giáp sau khi vỡ một lớp giáp trụ: 20 trong 10 giây. Bản 7.3 đặt 30 trong 20 giây, bản 7.3a giảm xuống. Ảnh trụ ngoài còn ghi đúng số của bản 7.3, tức phần hướng dẫn trong game chưa cập nhật.
   - Rồng Nước: hồi 2,8% máu đã mất mỗi 5 giây. Mức 2% là số trước bản 7.2c.
   - Baron Nashor: hồi lại sau 3 phút 30 giây, theo thông báo 6.0. Các thông báo lớn sau đó và mọi bản 7.3 không đổi số này; chưa đọc hết các bản nhỏ từ 6.0a tới 7.2e.
   - Biến về: đứng yên 6 giây, có bùa của Baron thì 3 giây. Mức 3 giây có trong ảnh; mức 6 giây lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Recall), trang duy nhất ghi mức có bùa khớp với ảnh. Chưa thấy Riot công bố số này.
+  - Bùa của Baron đầu tiên: 120 giây như các lần sau. Bản 6.2 từng giảm lần đầu xuống 90 giây; bản 7.0 làm lại bùa mà không ghi số giây. Ảnh phòng tập của chủ dự án ngày 29/12/2026, ngay sau khi hạ Baron, cho thấy đồng hồ của bùa còn 1:53 và phần mô tả ghi 120 giây.
 - Chiêu nào là đạn bay: phần mô tả trong ảnh, đối chiếu với trang [Projectile](https://wiki.leagueoflegends.com/en-us/Projectile) của League of Legends Wiki.
 - Nội tại tăng theo cấp tướng, bổ sung ngày 28/12/2026 cho 62 tướng: mức cấp 1 lấy từ ảnh chụp trong game, mức cấp 15 lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Wild_Rift), wrpocket.app và thông báo của Riot từ 5.0c tới 7.3i. Chỉ nhận mức cấp 15 khi mức cấp 1 của cùng nguồn khớp với ảnh, hoặc khi thông báo sau đó ghi rõ số mới.
   - Cộng dồn thì ghi ở mức đủ cộng dồn (Irelia, Jax, Vi, Wukong). Kai'Sa ghi mức trung bình của năm đòn, khi mục tiêu đang có từ 0 tới 4 dấu. Teemo và Twitch tính một giây độc cho mỗi đòn đánh. Kayn lấy một nửa mức hồi máu của dạng Darkin.
