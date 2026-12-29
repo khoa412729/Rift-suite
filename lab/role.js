@@ -44,7 +44,8 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
   // Loạt chiêu đầu: mỗi chiêu một lần, chiêu hồi nhanh được dùng lại.
   const rush = one.reduce((s, k) => s + k.v * (k.key !== 'R' && k.cool <= 4 ? 1.5 : 1) * (some(k.f, 'finish') ? 1.25 : 1) * (some(k.f, 'reset') && k.key !== 'R' ? 1.3 : 1), 0);
   const lasting = one.filter(k => k.key !== 'R').reduce((s, k) => s + k.f.damage.filter(d => !['a', 'n'].includes(d.when[0]) && !Number(d.when[0])).reduce((x, d) => x + worth(u, d.terms, SOFT) * d.times * (d.when[0] === 's' ? Math.min(k.cool, 5) : 1), 0) / Math.max(1.5, k.cool / haste), 0);
-  const jump = Math.max(own.some(({f}) => most(f, 'ms') >= 40) ? 550 : 0, ...kit.filter(({f}) => goes(f) && !some(f, 'ally') || some(f, 'unstoppable')).map(({f}) => Math.min(1100, f.range ?? 450)));
+  // Chiêu đưa mình tới nơi mà không ai cản được thì chắc hơn chiêu lướt thường, kể cả khi khống chế nằm ở chiêu khác, như Volibear nhảy tới rồi mới làm choáng.
+  const sure = f => some(f, 'unstoppable') ? 1.15 : 1, leaps = [{far: own.some(({f}) => most(f, 'ms') >= 40) ? 550 : 0, safe: 1}, ...kit.filter(({f}) => goes(f) && !some(f, 'ally') || some(f, 'unstoppable')).map(({f}) => ({far: Math.min(1100, f.range ?? 450), safe: sure(f)}))];
   const arrive = Math.max(0, ...own.filter(({key, f}) => (goes(f) || some(f, 'untouchable')) && !(key === 'R' && some(f, 'ally'))).map(({key, f}) => Math.min(1000, f.range ?? 450) * (key === 'R' ? 0.8 : 1) * (some(f, 'aimed', 'unstoppable', 'blink') ? 1.2 : 1)));
   // Tướng đánh gần gây nhiều sát thương, không có chiêu nào cho đồng đội: khống chế dùng để hạ mục tiêu, ít khi giữ lại cho người khác.
   const lone = m.near && harm > CARRY && !own.some(({f}) => some(f, 'ally', 'mend'));
@@ -57,7 +58,7 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
     reach: arrive * (m.near ? 1 : 0.55) * Math.sqrt(Math.min(1.6, harm / 3000)),
     open: Math.max(0, ...own.filter(({f}) => !some(f, 'needsAir', 'proc')).map(k => {
       const {key, f} = k, self = Math.min(1300, f.range ?? 300);
-      return opens(kit, k) * (some(f, 'group') ? 1.4 : 1) * (key === 'R' ? 1.25 : 1) * Math.max(self, Math.min(1200, jump + self * 0.4)) * (some(f, 'unstoppable') ? 1.15 : 1);
+      return opens(kit, k) * (some(f, 'group') ? 1.4 : 1) * (key === 'R' ? 1.25 : 1) * Math.max(self * sure(f), ...leaps.map(l => Math.min(1200, l.far + self * 0.4) * Math.max(l.safe, sure(f))));
     })) * clamp(tough / STURDY, 0.55, 1.4),
     guard: own.reduce((s, {key, f}) => {
       const aid = some(f, 'ally') ? 0.1 + (some(f, 'save') ? 1.5 : 0) + (some(f, 'guard', 'cleanse', 'immune') ? 1 : 0) + (some(f, 'shield', 'mshield') ? 0.8 : 0) + (some(f, 'mend') ? 0.6 : 0) + (some(f, 'untouchable', 'stasis') ? 0.8 : 0) : some(f, 'mend') ? 0.6 : 0;

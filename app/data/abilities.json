@@ -128,7 +128,7 @@
   "Viego": {"W": "stun dash", "E": "invis", "R": "push group blink"},
   "Viktor": {"Q": "shot", "W": "stun group cond long"},
   "Vladimir": {"W": "untouchable"},
-  "Volibear": {"Q": "stun hit", "R": "dash"},
+  "Volibear": {"Q": "stun hit", "R": "dash unstoppable"},
   "Warwick": {"Q": "dash", "E": "fear group", "R": "suppress dash"},
   "Wukong": {"W": "invis dash", "E": "dash", "R": "knockup group long"},
   "Xayah": {"Q": "shot", "E": "root cond", "R": "untouchable shot"},
