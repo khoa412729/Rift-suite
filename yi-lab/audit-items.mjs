@@ -111,6 +111,7 @@ export function auditItems(core, details = false) {
       if (change.field.startsWith('effect.')) {
         const check = checkEffect(shop, name, f, change);
         effects.push(check);
+        if (equipmentSource(core, name, change.field).status !== "official") errors.push(name + " thiếu nguồn " + change.field);
         if (!check.match) errors.push('Hiệu ứng ' + id);
         continue;
       }

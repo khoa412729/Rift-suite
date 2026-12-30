@@ -22,7 +22,7 @@
  "Relentless Hunter": "msout10~20 grow",
  "Zombie Ward": "x0~15 adaptap0~30 grow ward120",
  "Battle Zeal": "ampabil4.2 ramp3",
- "Brutal": "a:a5+6bad+3ap",
+ "Brutal": "a:a5+6bad+3ap championsonly",
  "Triumph": "takedown heal10miss k:ms35x2",
  "Coup de Grace": "finish1.08",
  "Cut Down": "amp6.5 high",

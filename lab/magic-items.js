@@ -83,8 +83,13 @@ export function magicEvent(core, u, name, e) {
       seconds: move.for[0], area, gold: area ? val('stormgold') : 0};
   }
   if (!rule.on?.includes(e.source)) return null;
-  if (f.effects.blackfire || f.effects.torment || f.effects.echo || f.effects.orb) {
+  if (f.effects.blackfire || f.effects.torment || f.effects.echo || f.effects.orb || f.effects.slow) {
     if (!['champion', 'monster', 'largeMonster', 'epic', 'minion'].includes(e.target)) return null;
+  }
+  if (f.effects.slow) {
+    // currentHp là máu quan sát tại lúc kiểm tra, chưa rõ game lấy trước hay sau sát thương.
+    if (!u.kept('slow', i) || f.effects.under && !(alive(e) && within(e.currentHp, e.hp * val('under') / 100))) return null;
+    return {slow: val('slow'), seconds: span('slow')};
   }
   if (f.effects.blackfire) {
     const monster = ['monster', 'largeMonster', 'epic'].includes(e.target);

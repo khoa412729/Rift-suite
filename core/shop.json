@@ -267,9 +267,11 @@
   "Malignance": {"on": ["ability"], "target": "champion", "ultimate": true, "radius": null, "tickSeconds": null},
   "Mejai's Soulstealer": {"on": ["kill","assist","death"]},
   "Muramana": {"trigger": ["attack","abilityDamage"], "target": "champion", "perTargetPerUse": 1},
+  "Oceanid's Trident": {"on": ["ability"], "target": "champion", "cutsExisting": true, "refreshOrder": null},
   "Phage": {"stacks": false},
   "Riftmaker": {"inCombatWith": "champion"},
   "Rod of Ages": {"championDamageToMana": 0.2, "spentManaToHealth": 0.2, "healthCap": 25, "growth": {"interval":35,"cap":10,"hp":20,"mana":40,"ap":4}},
+  "Rylai's Crystal Scepter": {"on": ["ability","empowered"]},
   "Seeker's Armguard": {"whileActive": ["untargetable","invulnerable","noMovement","noAttacks","noCasts","noItems"]},
   "Seraph's Embrace": {"trigger": "damageLowersHealthBelow", "threshold": 0.35, "shieldSeconds": 2},
   "Sheen": {"structureRatio": 0.5},
@@ -279,6 +281,8 @@
   "Divine Sunderer": {"structureRatio": 0.5, "damageFloorBaseAD": 1.25, "monsterCapBaseAD": 2.25, "healFloorBaseAD": [0.9, 0.5], "healTarget": "champion"},
   "Essence Reaver": {"structureRatio": null, "critFlatCap": 80, "manaRestore": 0.5, "manaBasis": null},
   "Dusk and Dawn": {"structureRatio": 0.5, "onHitRepeat": 1, "delay": 0.2},
+  "Serpent's Fang": {"target": "champion", "cutsExisting": true, "refreshOrder": null},
+  "Serylda's Grudge": {"on": ["ability","empowered"], "thresholdSample": null},
   "Stormsurge": {"target": "champion", "areaRadius": null}
  },
  "disputed": {

@@ -5,6 +5,7 @@ import {locksOf} from './fight.js';
 import {control, freedBy, residualAtUse, durationLeft, readyPurges, armorShield, purifySelf, immuneShare, afterCleanse, fixedControl} from './defense.js';
 import {hasteFor} from './attack-items.js';
 import {energyProcs, dashEvent} from './mobility.js';
+import {itemProtection, shieldRate} from './item-debuffs.js';
 import {combatBonus, averageShred, targetedMagic} from './magic-items.js';
 import {fighterEffect} from './fighter-items.js';
 import {attackWindow, criticalEvent} from './critical-items.js';
@@ -441,8 +442,7 @@ export function shieldCut(core, u) {
   let best = 0;
   u.fx.forEach((f, i) => {
     if (!f.effects.antishield || !u.kept('antishield', i)) return;
-    const cut = (word, cap) => Math.min(f.effects[cap] ? u.num(f.effects[cap][0].terms[0]) : 100, worth(u, f.effects[word][0].terms, u));
-    const single = cut('antishield', 'shieldcap');
+    const single = shieldRate(u, f, false);
     if (!f.effects.groupcut) { best = Math.max(best, single); return; }
     // Đinh Ba chỉ kích hoạt bằng sát thương chiêu. Ước lượng theo số lần trúng của từng loại chiêu.
     let hits = 0, wide = 0;
@@ -451,7 +451,7 @@ export function shieldCut(core, u) {
       hits += n;
       if (k.f.has.has('group')) wide += n;
     }
-    if (hits) best = Math.max(best, single + (cut('groupcut', 'groupcap') - single) * wide / hits);
+    if (hits) best = Math.max(best, single + (shieldRate(u, f, true) - single) * wide / hits);
   });
   return best;
 }
@@ -614,7 +614,11 @@ export function effort(core, u, team, front, focus = FOCUS) {
   for (let i = 0; i < count; i++) {
     const d = met[i][1], dealt = d.p + d.m + d.t;
     const actualHeal = healed[i] + foes[i].received * OWN * dealt * (foes[i].u.force?.recover ?? 0);
-    pace += aim[i] / sum * dealt / T / (foes[i].u.hp + actualHeal * (1 - own.activeCut) + shielded[i] * (1 - own.leak));
+    // shielded chỉ gồm khiên từ bộ chiêu. Khiên trang bị cần lượng đã quan sát trên đúng đích.
+    const shield = u.state?.equipmentShield;
+    const net = shield && shield.id === foes[i].name && itemProtection(core, u, shield.hit, {existing: shield.existing, fresh: shield.fresh, heal: 0});
+    const extra = net ? net.existing + net.fresh : 0;
+    pace += aim[i] / sum * dealt / T / (foes[i].u.hp + actualHeal * (1 - own.activeCut) + shielded[i] * (1 - own.leak) + extra);
   }
   return {pace, real};
 }
