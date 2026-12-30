@@ -334,3 +334,15 @@ test('Rồng kế tiếp: trận nào chọn loại nào cũng có câu trả l�
     assert.ok(few.dragon.length && !few.dragon.some(t => /rồi mới|bắt lẻ|phục kích|[Ưư]u tiên tranh/.test(t) && !/đề phòng/.test(t)), `#${i} thiếu ${gone}: ${few.dragon}`);
   }
 });
+
+test('đã đủ sáu món và có giảm hồi máu: đổi món khác không được tạo hai nguồn không cộng dồn', () => {
+  const m = play('dragon', 'Jinx', ['Shen', 'Vi', 'Ahri', null, 'Lulu'], ['Dr. Mundo', 'Xin Zhao', 'Swain', 'Nilah', 'Sona']);
+  const bought = ['Chempunk Chainsword', "Berserker's Greaves", 'Infinity Edge', 'Bloodthirster', 'Yun Tal Wildarrows', "Runaan's Hurricane"];
+  const kit = now(m, {foe: 'Swain', bought}).kit;
+  assert.equal(kit.next, null);
+  assert.ok(kit.trades.length);
+  for (const {item, out} of kit.trades) {
+    const after = bought.filter(n => n !== out).concat(item);
+    assert.ok(after.filter(n => data.items[n].gives.includes('antiheal')).length <= 1, after.join());
+  }
+});

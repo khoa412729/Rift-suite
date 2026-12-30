@@ -163,7 +163,9 @@ const GEAR = {
   lock: name => name === 'Mercurial Scimitar' ? ['giải khống chế của', 'giải khống chế'] : ['giảm khống chế của', 'giảm khống chế'],
   shield: () => ['phá lá chắn của', 'phá lá chắn'], burst: name => name === 'Guardian Angel' ? ['hồi sinh khi bị', 'hồi sinh một lần'] : ['sống sót trước', 'sống sót khi bị dồn sát thương'],
   hits: () => ['tăng tốc độ đánh cho', 'tăng tốc độ đánh cho đội'], spells: () => ['tăng sức mạnh phép cho', 'tăng sức mạnh phép cho đội'],
-  tough: (name, data) => data.items[name].group === 'armorPen' ? ['xuyên giáp của', 'xuyên giáp'] : ['hạ nhanh', 'hạ nhanh tướng nhiều máu'],
+  pen: () => ['xuyên giáp của', 'xuyên giáp'], shred: () => ['giảm giáp của', 'giảm giáp'],
+  mpen: () => ['xuyên kháng phép của', 'xuyên kháng phép'], mshred: () => ['giảm kháng phép của', 'giảm kháng phép'],
+  tough: () => ['hạ nhanh', 'hạ nhanh tướng nhiều máu'],
 };
 /** Thành phần đó đã có gì. Hiệu ứng bật tắt thì gọi tên, còn lại thì ghi con số. */
 const HAVE = {heal: () => 'giảm hồi máu', burst: () => 'ngưng đọng', lock: f => f.has.has('cleanse') ? 'giải khống chế' : 'lá chắn chặn một chiêu', magic: f => `${most(f, 'mr')} kháng phép`, physical: f => `${most(f, 'armor')} giáp`, tough: f => f.effects.mpen ? `${most(f, 'mpen')}% xuyên kháng phép` : `${most(f, 'pen')}% xuyên giáp`};
@@ -183,8 +185,8 @@ export function gearLines(data, draft, base, size) {
   if (!plan) return null;
   const note = ({name, cause}) => {
     if (!cause) return {name, note: null};
-    const [full, short] = GEAR[cause.kind](name, data), text = [2, 1].map(k => `${full} ${cause.who.slice(0, k).join(', ')}`).find(s => wordCount(s) <= 6), first = !told.has(cause.kind) && text;
-    told.add(cause.kind);
+    const effect = cause.via ?? cause.kind, [full, short] = GEAR[effect](name), text = [2, 1].map(k => `${full} ${cause.who.slice(0, k).join(', ')}`).find(s => wordCount(s) <= 6), first = !told.has(effect) && text;
+    told.add(effect);
     const early = earlyPart(data, name, cause.kind);
     return {name, note: first || short, ...early && {early}};
   };

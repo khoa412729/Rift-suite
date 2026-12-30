@@ -163,3 +163,11 @@ test('Yuumi: lá chắn chỉ để dành cho đúng những người mà câu g
     assert.ok(m.targets.every(t => !/[Kk]hống chế trước/.test(t.act)));
   }
 });
+
+test('lý do mua gọi đúng xuyên kháng phép và giảm giáp', () => {
+  const magic = five(['Ornn', 'Maokai', 'Galio', "Cho'Gath", 'Braum']), armor = five(['Malphite', 'Rammus', 'Lissandra', 'Varus', 'Leona']);
+  const shown = (me, lane, enemies) => makeBuild(data, draft({me, lane, enemies})).items.filter(i => i.note);
+  const mage = shown('Ahri', 'mid', magic), fighter = shown('Aatrox', 'jungle', armor);
+  assert.match(mage.find(i => i.name === 'Void Staff')?.note ?? '', /^xuyên kháng phép/);
+  assert.match(fighter.find(i => i.name === 'Black Cleaver')?.note ?? '', /^giảm giáp/);
+});
