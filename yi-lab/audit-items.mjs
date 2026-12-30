@@ -27,6 +27,53 @@ const stat = (shop, n, f, k) => {
   return start[n]?.[key] ?? Object.values(start).find(x => x.to === n)?.[after];
 };
 
+// Đối chiếu theo nghĩa của trường và đơn vị công bố. Không trộn chỉ số thường trực
+// với chỉ số cùng tên chỉ được cấp sau khi kích hoạt, hoặc đánh xa với cận chiến.
+function checkEffect(shop, name, f, change) {
+  const {field, id, unit, after} = change, key = field.slice('effect.'.length);
+  const one = rows => rows?.length === 1 ? rows[0] : undefined;
+  const effect = (word, when = '') => one(f.effects[word]?.filter(e => e.when.join(':') === when && !e.guess));
+  const hit = (type, when) => one(f.damage.filter(d => d.type === type && d.when.join(':') === when && !d.guess && d.times === 1));
+  const term = (e, tag = '') => one(e?.terms.filter(t => t.unit === tag && !t.scale));
+  const scalar = pair => pair && pair[0] === pair[1] ? pair[0] : undefined;
+  const number = (e, tag) => scalar(term(e, tag)?.v);
+  const value = (word, when) => number(effect(word, when));
+  const rule = shop.effects[name], growth = shop.support.growth;
+  const formula = e => e?.terms.length === 2 ? [number(e), number(e,'ap') / 100] : null;
+  const shield = term(effect('shield','low'));
+  const heal = effect('heal','u');
+  const base = Object.entries(shop.grown).find(([,v]) => v.to === name)?.[0] ?? name;
+  const fields = {
+    on_hit_healing: ['health', () => value('heal','a')],
+    attack_speed_granted: ['ratio', () => value('as','o') / 100],
+    bolt_damage: ['damage', () => number(hit('m','o'))],
+    bolt_movement_speed: ['ratio', () => value('msp','o') / 100],
+    shield_melee_range: ['health', () => shield?.level && shield.v],
+    shield_ranged_range: ['health', () => shield?.level && shield.far],
+    first_projectile_damage: ['formula', () => formula(hit('m','o'))],
+    secondary_projectile_damage: ['formula', () => formula(effect('echoextra'))],
+    active_damage: ['formula', () => formula(hit('m','o'))],
+    mana_refund_ratio: ['ratio', () => rule?.championDamageToMana],
+    health_per_stack: ['health', () => rule?.growth?.hp],
+    mana_per_stack: ['resource', () => rule?.growth?.mana],
+    spellblade_ap_ratio: ['ratio', () => number(hit('m','b'),'ap') / 100],
+    gold_per_minute: ['gold_per_minute', () => f.effects.support && Object.values(shop.support.start).some(v => v.to === name) && growth.gold * 60 / growth.interval],
+    cooldown: ['seconds', () => scalar(f.cd)],
+    heal_shield_power_per_stack: ['ratio', () => shop.tear.gain[base]?.harmony?.maxManaFraction],
+    trigger_health_threshold: ['health', () => value('regenreq')],
+    energized_stacks_per_attack: ['stacks', () => value('extraenergy')],
+    normal_crit_multiplier: ['ratio', () => value('forcedcrit') / 100],
+    true_damage_ratio: ['ratio', () => value('naturaltrue') / 100],
+    target_current_health_ratio_melee: ['ratio', () => number(hit('p','a'),'cur') / 100],
+    heal_max_health_ratio_per_second: ['ratio', () => number(heal,'own') / 100 / scalar(heal?.for)],
+    damage_redirect_ratio: ['ratio', () => value('redirect') / 100],
+  };
+  const [kind, get] = fields[key] ?? [];
+  const expected = unit === 'formula' && one(after?.terms)?.variable === 'ability_power' ? [after.base, after.terms[0].coefficient] : after;
+  const actual = get?.();
+  return {name, id, field, unit, expected, actual, match: kind === unit && same(expected, actual)};
+}
+
 export function auditItems(core, details = false) {
   if (spawnSync('git', ['cat-file', '-e', ref + '^{commit}'], {cwd}).status !== 0) return {available: false, ref};
   const {items, shop, itemSources: book} = core;
@@ -34,7 +81,7 @@ export function auditItems(core, details = false) {
   const files = Object.fromEntries(Object.entries(book.image).map(([id, path]) => [id, source(path.split('#')[0])]));
   const changes = source(book.changes).changes.filter(c => c.entity_id.startsWith('item:'));
   const facts = {...items, ...shop.parts, ...Object.fromEntries(Object.values(shop.grown).map(x => [x.to, x.facts]))};
-  const rows = [], errors = [], unused = new Set(changes.map(c => c.id)), seen = new Set(), counts = {}, fields = {};
+  const rows = [], effects = [], errors = [], unused = new Set(changes.map(c => c.id)), seen = new Set(), counts = {}, fields = {};
   for (const [name, text] of Object.entries(facts)) {
     const meta = book.items[name], f = read(text), observed = new Map(), published = new Map();
     if (!meta?.image?.length) { errors.push(name + ' thiếu nguồn'); continue; }
@@ -61,7 +108,13 @@ export function auditItems(core, details = false) {
     for (const id of meta.changes ?? []) {
       const change = changes.find(x => x.id === id);
       if (!change || itemId(change.entity_id) !== normalize(name) || !unused.delete(id)) { errors.push(name + ' sai bản vá ' + id); continue; }
-      if (change.field !== 'price' && !change.field.startsWith('stats.')) continue;
+      if (change.field.startsWith('effect.')) {
+        const check = checkEffect(shop, name, f, change);
+        effects.push(check);
+        if (equipmentSource(core, name, change.field).status !== "official") errors.push(name + " thiếu nguồn " + change.field);
+        if (!check.match) errors.push('Hiệu ứng ' + id);
+        continue;
+      }
       const k = patchLabels[change.field.replace(/^stats\./, '')];
       if (!k || !Number.isFinite(change.after)) { errors.push('Chưa đọc được ' + id); continue; }
       const n = change.unit === 'ratio' ? 100 : 1;
@@ -81,8 +134,8 @@ export function auditItems(core, details = false) {
     }
   }
   errors.push(...unused);
-  return {available: true, ref, entries: Object.keys(facts).length, images: seen.size, changes: changes.length, checked: rows.length, counts, fields, errors,
-    ...(details ? {rows} : {})};
+  return {available: true, ref, entries: Object.keys(facts).length, images: seen.size, changes: changes.length, checked: rows.length, effectChecks: effects.length, counts, fields, errors,
+    ...(details ? {rows, effects} : {})};
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const audit = auditItems(loadData().core, process.argv.includes('--details'));

@@ -5,28 +5,29 @@ import {read} from './read.js';
 import {role} from './role.js';
 import {LANES, effort, grind, mean, score, teamOf} from './score.js';
 import {diversOf} from './clash.js';
-import {attaches, gift, gives, hosted} from './aid.js';
+import {attaches, gift, gives, hosted, ownerBlessing} from './aid.js';
 
 const kitted = (core, name, lane, extra = []) => { const b = usualOf(core, name, lane); return unit(core, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...extra]); };
 const rowsOf = (core, team) => LANES.filter(l => known(core, team[l])).map(l => [l, team[l]]);
 const hideOf = (core, name) => once(core, `hide ${name}`, () => { const {hp, armor, mr} = read(core.map.epics[name].facts).effects; return {hp: mid(hp[0].terms[0].v), armor: mid(armor[0].terms[0].v), mr: mid(mr[0].terms[0].v)}; });
 /** Phần giáp và kháng phép tướng này làm mục tiêu mất đi. Cả đội cùng hưởng. */
 const rend = (core, name, lane) => once(core, `rend ${name} ${lane}`, () => { const u = kitted(core, name, lane), of = w => 1 - Math.min(0.5, Math.max(u.sum(w), ...kitOf(core, name).map(({f}) => most(f, w))) / 100 * 0.8); return {armor: of('shred'), mr: of('mshred')}; });
-const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {hp, armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {hp, armor: armor * worn.armor, mr: mr * worn.mr}); });
+const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {hp, armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {hp, estimateUncapped: true, armor: armor * worn.armor, mr: mr * worn.mr}); });
 /** Sát thương thường gặp của một đường lên Baron, tính theo tỉ lệ được chọn. Luôn lấy từ Core lúc chưa chỉnh, để bản vá của tướng không có mặt không làm đổi lời khuyên. */
 const usual = (now, lane) => once(yard(now), `grind usual ${lane}`, () => {
   const core = yard(now), rows = Object.entries(core.meta.lanes[lane]).filter(([n, r]) => r[1] > 0 && known(core, n) && core.builds[n]?.[lane]);
   const total = rows.reduce((s, [, r]) => s + r[1], 0);
-  return total ? rows.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / total : null;
+  return total ? rows.reduce((s, [n, r]) => s + harm(core, n, lane, '', rend(core, n, lane)) * r[1], 0) / total : null;
 });
 
 /** Tốc độ hạ Baron so với một đội năm người thường gặp (`rate`), so với chính những vị trí đang có mặt (`par`), và ai góp nhiều nhất. */
 export function baronOf(core, team) {
-  const rows = rowsOf(core, team), worn = me => rows.filter(([, n]) => n !== me).map(([l, n]) => rend(core, n, l)).reduce((a, b) => ({armor: Math.max(0.5, a.armor * b.armor), mr: Math.max(0.5, a.mr * b.mr)}), {armor: 1, mr: 1});
-  const top = rows.map(([lane, who]) => ({who, lane, by: harm(core, who, lane, '', worn(who))})).sort((a, b) => b.by - a.by);
+  const rows = rowsOf(core, team), worn = rows.map(([l, n]) => rend(core, n, l)).reduce((a, b) => ({armor: Math.max(0.5, a.armor * b.armor), mr: Math.max(0.5, a.mr * b.mr)}), {armor: 1, mr: 1});
+  const blessing = (lane, who) => rows.length > 1 && gives(core, who) ? ownerBlessing(core, kitted(core, who, lane)) : '';
+  const top = rows.map(([lane, who]) => ({who, lane, by: harm(core, who, lane, blessing(lane, who), worn)})).sort((a, b) => b.by - a.by);
   // Tốc độ đánh và sát thương mà hỗ trợ trao cho đồng đội dồn vào người đánh nhanh nhất.
   const [first] = top, given = first ? top.slice(1).filter(x => gives(core, x.who)).map(x => gift(core, kitted(core, x.who, x.lane), first.lane === 'dragon')).filter(Boolean).join(' ') : '';
-  if (given) first.by = Math.max(first.by, harm(core, first.who, first.lane, given, worn(first.who)));
+  if (given) first.by = Math.max(first.by, harm(core, first.who, first.lane, [blessing(first.lane, first.who), given].filter(Boolean).join(' '), worn));
   const by = top.reduce((s, x) => s + x.by, 0);
   const ratio = lanes => {
     const values = lanes.map(l => usual(core, l));

@@ -1,10 +1,12 @@
 // Một tướng với một bộ trang bị và ngọc: chỉ số ở giữa trận. Mọi phần của Lab tính từ đây.
+import {fighterStacks, hasteFor, carveSpeed, overdrive} from './attack-items.js';
 import {aidEvent} from './aid-items.js';
 import {read, baseOf, manaOf} from './read.js';
 import {itemAt} from './growth.js';
 import {attackRangeAt, capSpeed, levelStats} from './levels.js';
 import {supportStats} from './shop.js';
 import {movementEnabled} from './mobility.js';
+import {magicLayers, fullRamp} from './magic-items.js';
 
 const KEYS = ['Q', 'W', 'E', 'R'], GROWN = 0.66, KILLED = 0.4;
 // Mô hình giữa trận không cố định cấp tướng. GROWN lấy 66% quãng tăng chỉ số gốc từ cấp 1 tới 15.
@@ -65,6 +67,21 @@ const defenses = (core, name) => once(core, `defenses ${name}`, () => {
   return rows;
 });
 
+/** Mỗi đích trong vùng chỉ được ghi một lần. Bản ghi hỏng khác với vùng trống. */
+export function nearbyTargets(targets, range) {
+  const amount = n => Number.isFinite(n) && n >= 0;
+  const target = id => typeof id === 'string' && id.length > 0 || Number.isSafeInteger(id);
+  const kinds = ['champion', 'minion', 'monster', 'epic'];
+  if (!Array.isArray(targets) || !amount(range)) return null;
+  const reached = [], seen = new Set();
+  for (const t of targets) {
+    if (!target(t?.id) || seen.has(t.id) || !kinds.includes(t.type) || !amount(t.distance)) return null;
+    seen.add(t.id);
+    if (t.distance <= range) reached.push(t);
+  }
+  return reached;
+}
+
 /** Tướng giữa trận với những trang bị, ngọc, phép cho trước. `drop` bỏ một nhóm hiệu ứng của món cuối, dùng để hỏi món đó có ích nhờ đâu. */
 export function unit(core, name, parts, drop = null, state = null) {
   const b = once(core, `base ${name}`, () => ({...baseOf(core.champions[name].base), pool: manaOf(core.champions[name].mana)?.pool}));
@@ -106,7 +123,9 @@ export function unit(core, name, parts, drop = null, state = null) {
     return end > cap ? cap * (1 - cap / (2 * end)) : end / 2;
   };
   // null nghĩa là hiệu ứng khác, 0 là có điều kiện nhưng chưa kích hoạt.
-  const layers = (f, e, w) => {
+  const layers = (f, e, w, i) => {
+    if (w === 'shred' && f.effects.carve) return !state?.carve && state?.afterTrigger ? most(f, 'carve') : fighterStacks(f, w, 'carve', state?.carve);
+    if (w === 'focus' && f.effects.focuscap) return fighterStacks(f, w, 'focuscap', state?.focus);
     if (e.when[0] === 'full' && f.effects.combatstack) return combatShare(f, state);
     if (e.when[0] !== 'o') return null;
     const show = state?.afterTrigger;
@@ -128,7 +147,7 @@ export function unit(core, name, parts, drop = null, state = null) {
         : Number(state.flurryElapsed >= 0 && state.flurryElapsed < mid(e.for));
       if (w === 'critup') return count(state?.permanentHits) ? Math.min(1, state.permanentHits * num(f.effects.critgain[0].terms[0]) / num(e.terms[0])) : Number(Boolean(show));
     }
-    return null;
+    return magicLayers(core.shop?.effects?.[parts[i]], f, w, e, state);
   };
   const enabled = (f, e, word) => {
     if (word === 'manaregen' && !b.pool) return false;
@@ -137,16 +156,25 @@ export function unit(core, name, parts, drop = null, state = null) {
     if (word === 'weaken' && f.effects.attacked && state?.attackedAgo != null) return state.attackedAgo >= 0 && state.attackedAgo < mid(e.for);
     if (!e.when.length) return true;
     if (!state || e.when.length !== 1) return false;
+    if (e.when[0] === 'u' && f.effects.overdrive) return overdrive(f, e, state);
+    if (word === 'ms' && f.effects.carve) return carveSpeed(f, state.carve, num) === num(e.terms[0]);
     if (f.effects.bless && e.when[0] === 'o') return Boolean(f.blessActive);
     if (e.when[0] === 'o' && (f.effects.aftercombat || f.effects.energized || f.effects.stride)) return movementEnabled(f, e, word, state);
     if (f.effects.momentum) return e.when[0] === 'full' ? momentum(f) === 1 : momentum(f) > 0;
     if (e.when[0] === 'o' && (f.effects.catcher || f.effects.eitherlock)) {
-      if (!state.controlEvent) return Boolean(state.afterTrigger);
-      const {kind, distance, elapsed = 0} = state.controlEvent;
+      const observed = f.effects.eitherlock && state.fighter?.[parts[fx.indexOf(f)]];
+      const event = observed === undefined ? state.controlEvent : observed;
+      if (!event) return observed === undefined && Boolean(state.afterTrigger);
+      const {kind, distance, elapsed = 0, ready, champion, sinceUse} = event;
       if (f.effects.catcher) return ['slow', 'immobilize'].includes(kind) && elapsed >= 0 && elapsed < num(f.effects.catcher[0].terms[0]);
-      return state.controlEvent.ready !== false && ['received', 'immobilize'].includes(kind) && distance <= f.range && elapsed >= 0 && elapsed < mid(e.for);
+      const close = observed ? champion === true && (ready === true || sinceUse != null) &&
+        nearbyTargets(event.targets, f.range)?.some(t => t.type === 'champion')
+        : Number.isFinite(distance) && distance >= 0 && distance <= f.range;
+      return Boolean(close && ready !== false && champion !== false && (sinceUse == null || Number.isFinite(sinceUse) && f.cd && sinceUse >= mid(f.cd))
+        && ['received', 'immobilize'].includes(kind) && Number.isFinite(elapsed) && elapsed >= 0 && e.for && elapsed < mid(e.for));
     }
     if (e.when[0] === 'full') {
+      if (f.effects.combatamp) return fullRamp(f, state.combatSeconds);
       if (f.effects.combatstack) return combatShare(f, state) === 1;
       return f.effects.spellstack && state.spellStacks >= most(f, 'spellstack');
     }
@@ -174,6 +202,7 @@ export function unit(core, name, parts, drop = null, state = null) {
       const since = state.quickElapsed - most(f, 'immune');
       return since >= 0 && e.for && since < mid(e.for);
     }
+    if (e.when[0] === 'low' && f.effects.bloodlimit) return Number.isFinite(state.health) && state.health >= 0 && state.health < most(f, 'bloodlimit') / 100;
     if (e.when[0] === 'low' && f.effects.lifeline) {
       const {before, after, ready, elapsed = 0} = state.lifeHit ?? {}, threshold = most(f, 'lifeline') / 100;
       return ready && before >= threshold && after < threshold && elapsed >= 0 && (!e.for || elapsed < mid(e.for));
@@ -190,7 +219,7 @@ export function unit(core, name, parts, drop = null, state = null) {
     for (let i = 0; i < fx.length; i++) if (kept(word, i)) {
       const f = fx[i];
       for (const e of f.effects[word] ?? []) if (e.percent === percent) {
-        const factor = layers(f, e, word);
+        const factor = layers(f, e, word, i);
         if (factor == null && !enabled(f, e, word)) continue;
         const stacks = factor ?? (e.when[0] === 'o' && f.effects.critstack ? Math.min(state.critStacks, most(f, 'critstack')) : 1);
         const share = f.effects.momentum && word === 'ms' ? momentum(f) : 1;
@@ -213,7 +242,7 @@ export function unit(core, name, parts, drop = null, state = null) {
     let left = 1;
     for (const e of own) left *= 1 - worth(u, e.terms, u) / 100;
     for (let i = 0; i < fx.length; i++) if (kept(word, i)) for (const e of fx[i].effects[word] ?? []) {
-      const stacks = layers(fx[i], e, word) ?? (e.when.length ? 0 : 1);
+      const stacks = layers(fx[i], e, word, i) ?? (e.when.length ? 0 : 1);
       if (stacks) left *= 1 - stacks * worth(u, e.terms, u) / 100;
     }
     return Math.max(0.2, left);
@@ -270,6 +299,15 @@ export function unit(core, name, parts, drop = null, state = null) {
     u.bad += (base + u.bad) * (by / 100 + (1 + GROWN * 14) * share('levelad'));
   }
   u.ad = base + u.bad;
+  // Tăng tầm đánh tạm thời không đổi phân loại cận chiến hay đánh xa.
+  if (state?.scope?.champion === true) {
+    const {damagedAgo, elapsed} = state.scope;
+    if (Number.isFinite(damagedAgo) && Number.isFinite(elapsed)) fx.forEach((f, i) => {
+      if (!f.effects.credit || !kept('reach', i) || !(damagedAgo >= 0 && damagedAgo <= most(f, 'credit'))) return;
+      const e = f.effects.reach?.find(e => e.when[0] === 'k' && e.for);
+      if (e && elapsed >= 0 && elapsed < mid(e.for)) u.range += num(e.terms[0]);
+    });
+  }
   // Tăng năng lượng sau khi đổi chỉ số trang bị. Không cho phần tăng này quay lại cộng tiếp sức mạnh phép thuật.
   for (const e of passive.effects.mana ?? []) if (e.percent) u.mana *= 1 + worth(u, e.terms, u);
   u.bmana = u.mana - (b.pool ? grown(b.pool) : 0);
@@ -317,7 +355,7 @@ export function activeStats(core, u, time = FIGHT) {
   if (!spells.length) return u;
   let ad = 0, ap = 0;
   for (const k of spells) {
-    const {casts, share} = rhythm(k, u.sum('haste'), time), up = Math.min(share, most(k.f, 'for') * casts / time);
+    const {casts, share} = rhythm(k, hasteFor(u, k.key), time), up = Math.min(share, most(k.f, 'for') * casts / time);
     const gain = word => (k.f.effects[word] ?? []).reduce((s, e) =>
       s + (!e.when.length && !e.percent ? worth(u, e.terms, u) : 0), 0);
     // Phần nhân tổng của trang bị đã có trong u.ad và u.ap. Chỉ nhân vào phần cộng mới.

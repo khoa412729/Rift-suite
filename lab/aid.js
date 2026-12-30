@@ -1,4 +1,5 @@
 // Giúp đồng đội: một tướng trao được gì cho đồng đội, và trao cho ai thì đội được lợi nhất.
+import {hasteFor} from './attack-items.js';
 import {aidEvent} from './aid-items.js';
 import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 import {HARD, LOCK, isFrontline, lasts, leansOnAttacks, swell, trouble} from './fight.js';
@@ -16,6 +17,20 @@ export const shared = (core, name) => /\bally\b/.test(core.items[name] ?? '');
 /** Có chiêu hồi máu, lá chắn hay tốc độ đánh cho đồng đội thì giá trị của tướng nằm ở cả người được giúp. */
 export const gives = (core, name) => once(core, `gives ${name}`, () => attaches(core, name) || kitHelps(core, name));
 
+/** Phần người trao nhận khi đang giúp một đồng minh, cùng mức duy trì với gift. */
+export function ownerBlessing(core, u) {
+  if (!u.fx.some(f => f.effects.bless)) return '';
+  const kit = kitOf(core, u.name);
+  const kind = kit.some(({f}) => f.effects.mend) ? 'heal' :
+    kit.some(({key, f}) => key !== 'P' && f.has.has('ally') && f.effects.shield) ? 'shield' : null;
+  if (!kind) return '';
+  return u.fx.flatMap(f => {
+    if (!f.effects.bless) return [];
+    const buff = aidEvent(core, f, {target:'ally', kind})?.owner;
+    return Object.entries(buff ?? {}).map(([k,v]) => (k === 'onHitMagic' ? 'a:m' : k) + Math.round(v * UP));
+  }).join(' ');
+}
+
 /** Những gì `u` trao cho một đồng đội trong một lượt giao tranh, viết bằng ký hiệu của Core để cộng thẳng vào người nhận.
  *  `friend`: người nhận là đồng đội đã được bám lâu nhất, tức người đi cùng đường.
  *  `event` ràng buộc hiệu ứng trang bị. Dùng aidEvent nếu cần số thô của riêng sự kiện. */
@@ -25,7 +40,7 @@ export function gift(core, u, friend = false, event = u.state?.aid) {
   const total = (f, w) => (f.effects[w] ?? []).filter(e => !e.percent).reduce((s, e) => s + worth(u, e.terms, u), 0);
   for (const {key, f} of kitOf(core, u.name)) {
     if (!helps(f)) continue;
-    const {casts, share} = key === 'P' ? {casts: 1.5, share: 1} : rhythm({key, f}, u.sum('haste'));
+    const {casts, share} = key === 'P' ? {casts: 1.5, share: 1} : rhythm({key, f}, hasteFor(u, key));
     const power = casts * (key === 'R' ? 1 + u.sum('ampult') / 100 : 1);
     sum.heal += total(f, 'mend') * power;
     if (f.has.has('ally') && key !== 'P') { sum.shield += total(f, 'shield') * power; sum.as += most(f, 'as') * share; if (f.has.has('cleanse')) purges++; }
