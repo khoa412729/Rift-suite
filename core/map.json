@@ -63,7 +63,12 @@
   "turret": {"melee": 0.2, "ramp": [1, 1.5, 2.1, 2.7], "pen": 0.5, "burns": 1500},
   "crystal": {"first": 50, "slow": 30, "grows": 160, "least": [0.02, 0.087], "most": [0.033, 0.189], "within": 850},
   "waves": {"from": 480, "until": 1080, "every": 150, "ms": 25, "xp": 10, "champions": 0.6},
-  "smite": {"damage": [600, 1000, 1400], "stacks": [0, 8, 20], "every": 20, "keeps": 3, "gold": 30, "behind": 55, "monsters": 0.5, "heal": [100, 260]},
+  "smite": {
+   "damage": [600, 1000, 1400], "stacks": [0, 8, 20], "every": 20, "keeps": 3, "gold": 30, "behind": 55,
+   "after": {"every": 30, "jungleRiver": {"inCombatPct": 5, "outOfCombatPct": 10}, "campGold": {"amount": 20, "lastReported": "7.3"}},
+   "burn": {"target": "monster", "facts": "s:tL18~158+10bad+12ap+20bar+20bmr+4bhp", "extraTicks": 2, "healPerSecond": [5, 35]},
+   "monsters": 0.5, "heal": [100, 260], "healOn": "largeMonsterKill", "maxHealLevel": 9
+  },
   "share": {"jungler": {"from": 0.3, "until": 900}, "laner": {"from": 0.5, "to": 0.8, "until": 720}},
   "bounty": {"farm": 30, "takedown": 4},
   "recall": {"channel": 6, "ms": [40, 80]},

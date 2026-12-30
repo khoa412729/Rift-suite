@@ -30,8 +30,16 @@ test('chỉ số gốc hợp lý ở cả 144 tướng', () => {
   for (const [n, r] of Object.entries(champions)) {
     const b = baseOf(r.base);
     for (const [k, lo, hi] of [['hp', 400, 3200], ['ad', 40, 190], ['armor', 15, 160], ['mr', 25, 120], ['as', 0.5, 1.4], ['range', 100, 700]]) assert.ok(b[k][0] >= lo && b[k][1] <= hi && b[k][0] <= b[k][1], `${n} ${k} ${b[k]}`);
-    // Hệ số phải thấp hơn tốc độ đánh cấp 1: tướng nào cũng có sẵn một phần tốc độ đánh cộng thêm.
-    assert.ok(b.as[0] > b.ratio * 1.03, `${n} ${b.as[0]} ${b.ratio}`);
+    // Bảng tốc độ đánh của Riot 7.3 ghi riêng Graves có 0% cộng thêm lúc đầu. Giữ kiểm tra cũ cho các tướng khác.
+    if (n === 'Graves') {
+      assert.equal(b.ratio, 0.7);
+      assert.deepEqual(b.as, [0.7, Number((0.7 * (1 + 14 * 0.021)).toFixed(3))]);
+      // Trúng đủ bốn viên được 144–200% sức mạnh công kích, kể cả đòn cơ bản.
+      const d = read(r.P).damage[0];
+      assert.equal(d.type, 'p');
+      assert.deepEqual(d.when, ['a']);
+      assert.deepEqual(d.terms.map(t => [t.unit, t.level, ...t.v.map(x => 100 + x)]), [['ad', true, 144, 200]]);
+    } else assert.ok(b.as[0] > b.ratio * 1.03, `${n} ${b.as[0]} ${b.ratio}`);
     assert.ok(b.ms >= 300 && b.ms <= 380 && b.ratio >= 0.3 && b.ratio <= 1, `${n} ${b.ms} ${b.ratio}`);
   }
 });
@@ -192,4 +200,11 @@ test('chiêu cho cả giáp lẫn kháng phép thì ghi đủ hai loại; chỉ 
   }
   const armor = Object.entries(champions).filter(([, c]) => ['P', 'Q', 'W', 'E', 'R'].some(k => { const f = read(c[k] ?? ''); return f.effects.armor && !f.effects.mr; })).map(([n]) => n);
   assert.deepEqual(armor.sort(), ['Graves', 'Malphite', 'Wukong']);
+});
+
+test('không lặp từ chỉ cơ chế khi chưa ghi trị số', () => {
+  for (const [name, c] of Object.entries(champions)) for (const key of 'PQWER') {
+    const words = c[key].split(' ').filter(w => /^[a-z]+$/i.test(w));
+    assert.equal(new Set(words).size, words.length, `${name} ${key}`);
+  }
 });

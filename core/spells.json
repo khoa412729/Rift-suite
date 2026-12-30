@@ -1,11 +1,11 @@
 {
- "Flash": "blink",
- "Smite": "objective",
- "Ignite": "o:tL72~380 grievous",
- "Barrier": "shieldL120~560",
- "Exhaust": "weakall40 slow35x2.5 aimed",
- "Heal": "healL110~400 mendL110~400 ms30",
- "Ghost": "ms25 for8 reset",
- "Cleanse": "cleanse",
- "Teleport": "map"
+ "Flash": "blink cd150",
+ "Smite": "objective cd10 ch2 refill45",
+ "Ignite": "o:tL72~380 over5 aimed sight5 grievous60x5 cd100",
+ "Barrier": "shieldL120~560x2.5 cd100",
+ "Exhaust": "weakall40x2.5 slow35x2.5 aimed cd100",
+ "Heal": "healL110~400 mendL110~400 ms30x2 cd100",
+ "Ghost": "ms25 for8 reset cd90",
+ "Cleanse": "cleanse immune0.25 cd110",
+ "Teleport": "map channel3.5 cd180"
 }
