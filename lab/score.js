@@ -171,6 +171,13 @@ function force(core, x, time = T) {
   }
   x.fx.forEach((f, i) => {
     const last = f.has.has('finish') && f.damage.length ? 1.3 : 1, cd = f.cd ? mid(f.cd) : 60, times = {a: swings * echo, s: time * (x.near ? 0.7 : 0.3), o: Math.min(1 + Math.floor(time / cd), f.has.has('threeatk') ? swings / 3 : Infinity), b: Math.min(casts, time / 1.5, swings + procs), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
+    // Một chiêu trúng nhiều lần chỉ kích một lần lên cùng tướng, không kích lên mục tiêu lớn.
+    const single = core.shop?.effects?.[x.parts[i]]?.perTargetPerUse;
+    if (single) {
+      if (still) return;
+      times.c = spellHits * single;
+      times.a = swings * single;
+    }
     for (const d of f.damage) {
       const terms = d.terms.filter(t => x.kept(t.unit === 'max' || t.unit === 'cur' ? 'share' : 'plain', i)), [when] = d.when, n = when ? times[when] ?? (Number(when) ? swings / Number(when) : 0) : 1;
       if (d.type === 'x' || d.type === 'g' || !terms.length) continue;
@@ -180,7 +187,7 @@ function force(core, x, time = T) {
       // khỏi phần được hút máu, không cộng thêm sát thương. Tối đa một lần mỗi đòn đánh.
       const carried = when === 'b' ? d.times * Math.min(n, swings) * last : 0;
       hurt(v, d.times * n * last, d.type, {swing: swing(when), basic: swing(when), carried, dot: when === 's'});
-      if (procs && swing(when)) hurt(v, d.times * procs * (when === 'a' ? echo : 1 / Number(when)) * last, d.type, {basic: true});
+      if (!single && procs && swing(when)) hurt(v, d.times * procs * (when === 'a' ? echo : 1 / Number(when)) * last, d.type, {basic: true});
     }
     if (x.kept('heal', i)) for (const e of f.effects.heal ?? []) if (e.when.length && e.when[0] !== 'low') mend(cut(e.terms), times[e.when[0]] ?? 0, e.when[0] === 'a');
   });

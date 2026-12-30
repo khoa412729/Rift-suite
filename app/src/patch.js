@@ -345,6 +345,13 @@ function standIn(tally, items, type, build, at) {
   return [...tally[type] ?? [], ...tally.all].find(n => items[n] && !build.includes(n) && !groups.includes(items[n].group));
 }
 
+/** Dùng cùng luật khi mở tệp và khi áp trực tiếp bộ tự chỉnh vào danh sách hiện tại. */
+function validBuild(goods, lane, build) {
+  const parts = build?.items, boots = build?.boots;
+  return Array.isArray(parts) && parts.length === 5 && typeof boots === 'string' && Object.hasOwn(goods, boots) && goods[boots].boots
+    && purchases(goods, lane, [...parts, boots]).length === 6 && (lane !== 'support' || goods[parts[0]].group === 'quest');
+}
+
 /** Chồng phần cập nhật của người dùng lên dữ liệu gốc, trả về bộ dữ liệu mới. */
 export function applyUpdates(data, u) {
   const champions = {...data.champions}, builds = {...data.builds}, rhythm = {...data.rhythm}, items = {...data.items}, added = Object.keys(u.champions);
@@ -376,7 +383,7 @@ export function applyUpdates(data, u) {
   }
   for (const [key, b] of Object.entries(u.builds)) {
     const [name, lane] = key.split('|');
-    if (builds[name]?.[lane] && b.items.every(i => items[i]) && items[b.boots]) builds[name] = {...builds[name], [lane]: {...builds[name][lane], items: b.items, boots: b.boots, alt: undefined, note: undefined, own: true}};
+    if (key === `${name}|${lane}` && LANES.includes(lane) && Object.hasOwn(builds, name) && builds[name][lane] && validBuild(items, lane, b)) builds[name] = {...builds[name], [lane]: {...builds[name][lane], items: b.items, boots: b.boots, alt: undefined, note: undefined, own: true}};
   }
   const since = data.patches?.[0]?.v ?? '', skipped = [];
   const active = between([...new Map(u.patches.map(p => [p.v, p])).values()], since);
@@ -471,8 +478,7 @@ export function restoreUpdates(data, text, issues = []) {
   for (const [n, i] of Object.entries(out.items)) goods[n] = data.items[i.like];
   for (const [k, b] of dict(raw.builds)) {
     const [n, l] = k.split('|'), parts = list(b?.items);
-    if (k === `${n}|${l}` && champ(n) && LANES.includes(l) && parts.length === 5 && thing(b.boots) && goods[b.boots].boots
-      && purchases(goods, l, [...parts, b.boots]).length === 6 && (l !== 'support' || goods[parts[0]].group === 'quest')) out.builds[k] = {items: parts, boots: b.boots};
+    if (k === `${n}|${l}` && champ(n) && LANES.includes(l) && validBuild(goods, l, b)) out.builds[k] = {items: parts, boots: b.boots};
     else issues.push('Đã bỏ bộ trang bị không hợp lệ.');
   }
   const m = raw.meta;

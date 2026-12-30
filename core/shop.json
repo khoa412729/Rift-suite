@@ -234,7 +234,7 @@
  },
  "tear": {
   "rule": {"part": "Tear of the Goddess", "limit": 1, "cap": 700, "maxTriggers": 3, "window": 10, "automatic": true},
-  "gain": {"Tear of the Goddess": {"mana":5,"refund":0.1,"on":["spend"]}, "Archangel's Staff": {"mana":14,"refund":0.25,"on":["spend"]}, "Manamune": {"mana":14,"refund":0.15,"on":["attack","spend"]}, "Whispering Circlet": {"mana":14,"refund":0.25,"on":["spend"],"limitConflict":{"status":"conflict","riot73":2,"owner":3}}, "Winter's Approach": {"mana":14,"refund":0.15,"on":["attack","spend","hitByChampion","hitByStructure","hitByEpic"]}}
+  "gain": {"Tear of the Goddess": {"mana":5,"refund":0.1,"on":["spend"]}, "Archangel's Staff": {"mana":14,"refund":0.25,"on":["spend"]}, "Manamune": {"mana":14,"refund":0.15,"on":["attack","spend"]}, "Whispering Circlet": {"mana":14,"refund":0.25,"on":["spend"],"limitConflict":{"status":"conflict","riot73":2,"owner":3},"harmony":{"maxManaFraction":0.0025,"unitConversion":null}}, "Winter's Approach": {"mana":14,"refund":0.15,"on":["attack","spend","hitByChampion","hitByStructure","hitByEpic"]}}
  },
  "support": {
   "start": {"Relic Shield": {"to":"Bulwark of the Mountain"}, "Spectral Sickle": {"to":"Black Mist Scythe","ad":10,"ap":20,"afterAd":14,"afterAp":28}},
@@ -249,15 +249,20 @@
   "Bami's Cinder": {"minionMonsterMultiplier": 1.15},
   "Bandleglass Mirror": {"baseManaRegen": 0.5},
   "Catalyst of Aeons": {"championDamageToMana": 0.15, "spentManaToHealth": 0.2, "healthCap": 15},
+  "Diadem of Songs": {"trigger": "inCombatWithChampion", "actor": ["self","recentlyHealedOrShieldedAlly"], "recentSeconds": 3, "interval": 1, "target": "lowestHealthAlly", "range": 800, "selfEligible": null, "firstTick": null},
   "Fated Ashes": {"trigger": "damagingAbility", "monsterMagicShown": 15, "monsterMagicAt72": 45, "monsterReplacesBase": null, "tickSeconds": null},
+  "Fimbulwinter": {"trigger": "impairMovement", "target": "champion", "boostAboveEnemies": 1, "nearbyRange": null},
   "Forbidden Idol": {"baseManaRegen": 0.25},
   "Haunting Guise": {"inCombatWith": "champion", "interval": 1, "damageAmpStep": 0.02},
   "Hextech Alternator": {"on": ["damagingAbility","empoweredAttack"], "target": "champion"},
   "Kircheis Shard": {"trigger": "damageChampion", "cooldownReductionPerAttack": 1},
   "Lost Chapter": {"levelUpMana": 0.2, "duration": 3},
+  "Muramana": {"trigger": ["attack","abilityDamage"], "target": "champion", "perTargetPerUse": 1},
   "Phage": {"stacks": false},
   "Quicksilver Sash": {"unavailable": ["airborne","knockback"]},
+  "Rod of Ages": {"championDamageToMana": 0.2, "spentManaToHealth": 0.2, "healthCap": 25, "growth": {"interval":35,"cap":10,"hp":20,"mana":40,"ap":4}},
   "Seeker's Armguard": {"whileActive": ["untargetable","invulnerable","noMovement","noAttacks","noCasts","noItems"]},
+  "Seraph's Embrace": {"trigger": "damageLowersHealthBelow", "threshold": 0.35, "shieldSeconds": 2},
   "Sheen": {"trigger": "cast", "nextAttackWithin": 10, "structureReduced": true, "structureRatio": null}
  },
  "disputed": {
@@ -270,10 +275,11 @@
   "price": {"source": "owner10-11Dec", "overrides": {"Fated Ashes":"7.3h","Stormsurge":"7.3i"}, "combine": "derived"},
   "sell": {"source": "WR:Gold", "patch": null, "status": "sourced"},
   "boots": {"from": "7.2", "effects": "owner11Dec", "status": "sourced"},
-  "tear": {"charge": "owner11Dec", "triggerLimit": "owner10-11Dec", "status": "sourced"},
+  "tear": {"charge": "owner11Dec", "triggerLimit": "owner10-11Dec", "status": "sourced", "baseGain": "7.2a", "seraphShield": "7.2a", "attackAndDefense": "7.3", "harmony": "7.3a", "healShieldPower": "7.3d", "evolved": "owner11Dec"},
   "support": {"tribute": "7.0", "facts": "owner10Dec", "blockedNearQuest": "WR:Relic Shield", "status": "sourced"},
   "groups": {"series": "7.0", "active": "7.2", "activeLimit": "7.0", "activeCrossCheck": "WildRifter 7.3h", "magicPen": "WildRifter 7.3f", "status": "sourced", "inferred": ["Lord Dominik's Regard","Dusk and Dawn","Immortal Shieldbow"]},
   "effects": {"source": "owner11Dec", "status": "sourced"},
-  "unknown": {"saleRounding": true, "supportTie": true, "tearEventOrder": true, "runaanMelee": true}
+  "unknown": {"saleRounding": true, "supportTie": true, "tearEventOrder": true, "runaanMelee": true},
+  "rod": {"base": "7.2", "growth": "7.3f", "interval": "owner11Dec", "status": "sourced", "intervalConflict": {"WR:Rod of Ages":15}}
  }
 }

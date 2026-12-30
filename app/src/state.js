@@ -1,10 +1,10 @@
 // Trạng thái của một trận: một nơi duy nhất giữ những gì người chơi đã nhập. Mọi gợi ý đều tính lại từ đây. Hàm thuần.
 import {LANES} from './base.js';
-import {purchases} from './shop.js';
+import {purchases, recordedItems} from './shop.js';
 
 export const VERSION = 4;
 export const STAGES = ['setup', 'ban', 'pick', 'ready', 'live'];
-/** Tình hình trong trận do người chơi ghi. `team`: thế trận của đội; `self`: bạn đang mạnh hay yếu; `foe`, `ally`: người đang mạnh nhất mỗi bên; `away`: ai đang vắng mặt; `bought`: món đã mua, theo thứ tự mua; `dragon`: loại Rồng kế tiếp. */
+/** Tình hình trong trận do người chơi ghi. `team`: thế trận của đội; `self`: bạn đang mạnh hay yếu; `foe`, `ally`: người đang mạnh nhất mỗi bên; `away`: ai đang vắng mặt; `bought`: món đã mua, theo thứ tự mua; `upgraded`: dạng đã nâng nếu tệp ghi rõ; `dragon`: loại Rồng kế tiếp. */
 export const LIVE = {team: 'even', self: 'even', foe: null, ally: null, away: [], bought: [], dragon: null};
 /** Lượt cấm có thật nhưng không ghi lại được. Khác với null là chưa ghi. */
 export const UNKNOWN = '?';
@@ -70,7 +70,9 @@ export function canEnter(s, stage) {
 /** Tình hình trong trận chỉ được nhắc tới người đang có trong đội hình. */
 function present(s, live) {
   const of = side => ORDER.filter(id => id !== slotOf(s) && sideOf(s, id) === side).map(id => s.draft[id].champion).filter(Boolean), [allies, enemies] = [of('ally'), of('enemy')], step = x => ['ahead', 'behind'].includes(x) ? x : 'even', all = x => [...new Set(Array.isArray(x) ? x : [])];
-  return {team: step(live?.team), self: step(live?.self), foe: enemies.includes(live?.foe) ? live.foe : null, ally: allies.includes(live?.ally) ? live.ally : null, away: all(live?.away).filter(n => allies.includes(n) || enemies.includes(n)), bought: all(live?.bought).slice(0, 6), dragon: ['Infernal', 'Mountain', 'Ocean'].includes(live?.dragon) ? live.dragon : null};
+  const bought = all(live?.bought).slice(0, 6);
+  const upgraded = bought.filter(n => typeof n === 'string' && typeof live?.upgraded?.[n] === 'string').map(n => [n, live.upgraded[n]]);
+  return {team: step(live?.team), self: step(live?.self), foe: enemies.includes(live?.foe) ? live.foe : null, ally: allies.includes(live?.ally) ? live.ally : null, away: all(live?.away).filter(n => allies.includes(n) || enemies.includes(n)), bought, ...upgraded.length && {upgraded: Object.fromEntries(upgraded)}, dragon: ['Infernal', 'Mountain', 'Ocean'].includes(live?.dragon) ? live.dragon : null};
 }
 /** Giữ các phần liên quan khớp nhau sau mỗi thay đổi: ghế của người chơi, vị trí trùng trong đội, tướng bạn đã cấm. */
 function settle(s) {
@@ -87,9 +89,10 @@ const swapIn = (l, i, v) => l.map((x, k) => k === i ? v : x);
 /** Đổi tướng của bạn thì trang bị đã mua không còn đúng nữa. */
 export function reduce(s, a) {
   const next = change(s, a);
+  // LOAD đã qua readState theo dữ liệu của tệp. Bảng của trận đang mở có thể thuộc bản khác.
   if (a.type === 'LOAD' || !next.live.bought.length) return next;
-  if (mineOf(next) !== mineOf(s)) return {...next, live: {...next.live, bought: []}};
-  if (a.items && next.playerRole !== s.playerRole) return {...next, live: {...next.live, bought: purchases(a.items, next.playerRole, next.live.bought)}};
+  if (mineOf(next) !== mineOf(s)) return {...next, live: present(next, {...next.live, bought: []})};
+  if (a.items && next.playerRole !== s.playerRole) return {...next, live: present(next, {...next.live, bought: purchases(a.items, next.playerRole, next.live.bought)})};
   return next;
 }
 function change(s, a) {
@@ -133,7 +136,12 @@ function change(s, a) {
     }
     case 'GOTO': return canEnter(s, a.stage) ? {...s, stage: a.stage} : s;
     case 'OVERRIDE': return {...s, overrides: {...s.overrides, ...a.change}};
-    case 'LIVE': return {...s, live: present(s, {...s.live, ...a.change})};
+    case 'LIVE': {
+      const live = {...s.live, ...a.change, upgraded: s.live.upgraded};
+      // Lọc trước khi cắt sáu ô để món không hợp lệ ở đầu không đẩy mất giày ở cuối.
+      if (a.items) live.bought = mineOf(s) ? purchases(a.items, s.playerRole, live.bought) : [];
+      return {...s, live: present(s, live)};
+    }
     case 'NEW_MATCH': return newState({matchId: s.matchId + 1, championPool: s.championPool, playerRole: s.playerRole, meta: s.overrides.meta});
     case 'RESET': return newState();
     case 'LOAD': return settle(a.state);
@@ -209,9 +217,9 @@ export function readState(given, data, {pool = null} = {}) {
   s.confirmed = {setup: Boolean(raw.confirmed?.setup) && setupReady(s), ban: Boolean(raw.confirmed?.ban), pick: Boolean(raw.confirmed?.pick) && draftDone(s)};
   s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), meta: METAS.includes(o.meta) ? o.meta : 1};
   s.stage = STAGES.includes(raw.stage) ? raw.stage : 'setup';
-  const saved = list(raw.live?.bought), bought = mineOf(s) ? purchases(data.items, s.playerRole, saved) : [];
-  if (bought.length !== saved.length) issues.push('Đã bỏ trang bị đã mua không hợp lệ.');
-  s.live = {...raw.live, bought};
+  const saved = list(raw.live?.bought), record = mineOf(s) ? recordedItems(data, s.playerRole, raw.live) : {bought: []};
+  if (record.bought.length !== saved.length) issues.push('Đã bỏ trang bị đã mua không hợp lệ.');
+  s.live = {...raw.live, ...record};
   return {state: settle(s), issues};
 }
 

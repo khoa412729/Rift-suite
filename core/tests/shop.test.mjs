@@ -49,6 +49,14 @@ test('phân biệt thiếu nhánh, mồ côi, vòng ghép, tên trùng, phí âm
   corrupt(s => { s.grown.Manamune.from = 600; });
   corrupt(s => { s.grown['Boots of Mana'].from = -1; });
   corrupt(s => { s.tear.rule.cap = '700'; });
+  corrupt(s => { s.tear.rule.cap = 701; });
+  corrupt(s => { s.grown.Manamune.facts = s.grown.Manamune.facts.replace('mana1200', 'mana1300'); });
+  corrupt(s => { s.grown.Manamune.facts = s.grown.Manamune.facts.replace('gold2900', 'gold2950'); });
+  corrupt(s => { s.effects['Rod of Ages'].growth.interval = 0; });
+  corrupt(s => { s.effects['Rod of Ages'].growth.hp = 22; });
+  corrupt((s, items) => { items['Rod of Ages'] = items['Rod of Ages'].replace('mana400 ', ''); });
+  corrupt(s => { s.parts['Tear of the Goddess'] = 'gold400 mana700 grow'; });
+  corrupt(s => { s.tear.gain['Whispering Circlet'].harmony.maxManaFraction = 25; });
   corrupt(s => { s.tear.gain['Manamune'] = null; });
   corrupt(s => { s.tear.gain['Whispering Circlet'].limitConflict.riot73 = 0; });
   corrupt((s, items) => { items['Long Sword'] = 123; });
@@ -86,4 +94,24 @@ test('nếu có bản lưu thì đối chiếu đủ công thức, số lượng
   assert.deepEqual(result.archive.conflicts.sort(), ['Immortal Shieldbow', "Seeker's Armguard", 'Yun Tal Wildarrows']);
   assert.deepEqual(result.archive.superseded.sort(), ['Fated Ashes', 'Stormsurge']);
   assert.deepEqual(result.archive.errors, []);
+});
+
+test('dạng sau đổi có điều kiện và mốc riêng, không lấy nhầm số từ thông báo cũ', () => {
+  const f = n => read(shop.grown[n].facts), e = shop.effects;
+  const s = f("Archangel's Staff");
+  assert.deepEqual(s.effects.shield[0].terms[0].v, [16, 16]);
+  assert.deepEqual(s.cd, [70, 70]);
+  assert.equal(e["Seraph's Embrace"].threshold, 0.35);
+  assert.equal(e["Seraph's Embrace"].shieldSeconds, 2);
+  assert.equal(e.Muramana.perTargetPerUse, 1);
+  assert.equal(e.Muramana.target, 'champion');
+  const [hit, skill] = f('Manamune').damage;
+  assert.deepEqual([hit.terms[0].v[0], skill.terms[0].v[0], skill.terms[0].far[0]], [1.5, 3.5, 3]);
+  const diadem = e['Diadem of Songs'];
+  assert.deepEqual([diadem.recentSeconds, diadem.interval, diadem.range], [3, 1, 800]);
+  assert.equal(f('Whispering Circlet').effects.mend[0].terms[0].v[0], 0.8);
+  assert.equal(shop.tear.gain['Whispering Circlet'].harmony.maxManaFraction, 0.0025);
+  assert.equal(e.Fimbulwinter.trigger, 'impairMovement');
+  assert.equal(e.Fimbulwinter.boostAboveEnemies, 1);
+  assert.equal(f("Winter's Approach").effects.hp[1].terms[0].v[0], 15);
 });
