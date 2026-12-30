@@ -31,6 +31,25 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Mốc đầu `837ffbb`, [CI](https://github.com/khoa412729/Rift-suite/actions/runs/52762324752) đạt bốn nhóm. Đo lại 1.339/1.367 câu trang bị. Đối chiếu `64d91ff` có 254 hàng khác hai đầu, 23 hàng đổi dạng, 147 hàng chưa ghép. Giữ #62 ở bản nháp, chặng 8 tạm dừng.
 - Kiểm tra phần nhập tình hình và Rồng kế tiếp ở Trong trận. Tái hiện tràn 15 px ở 320×568. Sửa thử của #63 vẫn tràn 37 px ở 568×320 trên headless shell. Giữ cách xếp hẹp cho thanh bước tới 639 px, ghép hai câu hỏi trên một hàng từ 720 px. Kiểm lại 320–720 px ở cả hai chiều, gồm các điểm chuyển bố cục trên headless shell và Chromium. Giữ nguyên mức chạm tối thiểu và thời gian chờ.
 
+#### Phạm vi và mốc đo lại
+
+- Phần ngoài Core đã khép lại ở [#64](https://github.com/khoa412729/Rift-suite/pull/64), `e96da3f`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52768163073) đạt 4/4. Cả hai trình duyệt đạt 86/86 khi chạy riêng. Khi so file dựng với `837ffbb`, chỉ khác CSS. Chặng 8 và bản AI không thuộc đợt này.
+- Kiểm lại từ `837ffbb` với `node yi-lab/audit-core.mjs --details`, `node yi-lab/lineups.mjs --rows`, `node lab/bench.mjs` và đủ 1.367 câu trang bị. Giữ bộ đối chứng gồm 1.548 trận và 10.836 trạng thái. Không lấy điểm trang bị hoặc tỉ lệ đúng chiều làm căn cứ sửa số.
+
+| Nhóm | Dữ kiện lúc vào | Chỗ dùng, giả định và ảnh hưởng nếu sai |
+|---|---|---|
+| Tướng | 144, trong đó 120 dùng năng lượng. Khớp 957/960 dãy gốc với gói cũ sau khi áp thay đổi. Ba dãy của Nidalee và Ryze giữ số Riot. Tốc đánh khớp 141/141 có đối chứng. | `unit`, `role`, `score` dùng tướng ở mức trưởng thành giả định. Chưa có hồi máu tự nhiên hay đường tăng từng cấp để tính trao đổi ngắn. |
+| Kỹ năng | 144 nội tại, 576 chiêu. 572 chiêu có số hồi, 4 theo điều kiện. Tầm có số 322, ước lượng 168, trống 86. Nguồn có 1.643 dãy, trước đây chỉ so được hai đầu của 1.473. | `read` và `unit` thường đưa số trung bình cho Lab. Hai đầu giống nhau chưa đủ phân biệt dạng, đơn vị, mục tiêu và số lần trúng. Tầm ảnh hưởng việc chọn người có thể lao vào. |
+| Kho đồ, ngọc, phép | 118 món, 48 thành phần, 11 dạng nâng cấp. 597/597 giá và chỉ số tĩnh khớp, 109/110 công thức có đối chứng. 52 ngọc, 9 phép. | `app/data/items.json` và `parts.json` giữ tên cùng nhóm hoặc thuộc tính cho Strat. `builds`, `pools` không chứa 14 món. Có 20 ngọc và Thanh Tẩy ngoài bộ gốc và phụ. Các lựa chọn ngoài bộ có thể vẫn được chọn qua logic khác. Cần kiểm riêng cộng dồn, hồi nội tại, giải khống chế và điều kiện trong `unit`, `score`, `gear`. |
+| Hệ thống và bản đồ | 10 bãi, 5 nhóm mục tiêu, 11 hiệu ứng, 4 loại trụ, 5 loại lính, 3 loại địa hình trong `core/map.json`. Mốc Cua khác bản cũ do Riot 7.3. | `app/data/map.json` có tên và câu mô tả. `epic`, `clear` dùng quy tắc Core nhưng 45 giây nửa vòng và ngưỡng hụt 5 giây là mô hình. Không coi là thời gian thực đo. |
+| Dữ kiện ngoài Core | Trong `app/data` còn có tên và chiêu, 859 nhãn, 144 nhịp độ, 290 kèo đường, 207 bộ, 500 cặp khắc chế, 108 cặp phối hợp, lịch sử patch và tỉ lệ theo đường (185 chính, 5 phụ, 17 thiếu). | `champions`, `abilities`, `heroes`, `rhythm`, `duels`, `counters`, `synergies`, `runes`, `spells` còn văn bản phục vụ người chơi. Không suy ngược công thức từ lời khuyên. `app/data/patches.json` ghi hướng thay đổi, `meta.json` là mẫu có ngày và nguồn, tách khỏi dữ kiện cơ chế. |
+
+#### Đối chiếu từng bậc
+
+1. Theo mốc `837ffbb`, Yi Lab truy lại đủ 254 hàng khác số, 23 hàng đổi dạng và 147 hàng chưa ghép bằng mã nguồn. Bảng `core/ranks.json` giữ 6.202 giá trị thuộc 1.643 dãy, trong đó 11 dãy không tăng giảm đều. So với ảnh cũ có 1.637 bản chép khớp, 4 thay theo 7.3i (Diana W, Ezreal W, Seraphine Q) và 2 xung đột (Hwei EE, Rell W). Không tính dãy khớp là cơ chế đã xác minh. Xem cách tra tại [Core](../core/README.md#giá-trị-từng-bậc).
+2. Sửa số cơ bản, hệ số hoặc thời lượng của Annie, Ashe, Bard, Draven, Fiora, Nilah, Rammus, Sion, Twitch. Giữ cùng 1.473 hàng thì còn 249 hàng khác hai đầu. Phép so rộng hơn có 277/1.588 khác, 55 không so hai đầu. Những con số ấy còn bao gồm các phép gộp, nhánh khác và mô hình Lab. Đối chiếu từng bậc là một phép kiểm riêng.
+3. Dọn rừng đọc bậc hai của chiêu nâng đầu tiên ở cấp 4 khi hai đầu và đơn vị còn đúng. Giữ 7/51 trường hợp cần Bùa Xanh trước. Khớp lại trọng số trên 389 cặp, đúng chiều 363/500 và 73/111, thứ hạng 0,6975 và 0,6497. Trước khi khớp trọng số, 19 đầu ra trang bị đổi khi gặp đội có Draven, Ashe hoặc Rammus, cả 1.367 câu giữ kết quả cũ. Không thay ngưỡng.
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.

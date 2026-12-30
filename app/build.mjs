@@ -9,13 +9,16 @@ const text = p => fs.readFileSync(at(p), 'utf8');
 const base64 = p => fs.readFileSync(at(p)).toString('base64');
 const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'pools', 'items', 'parts', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'map', 'meta'];
 /** Dữ kiện của Core và phần tính của Lab nằm ở thư mục riêng của chúng, dùng chung với Yi Lab. */
-const CORE = ['champions', 'items', 'shop', 'runes', 'spells', 'map'], VENDOR = ['preact', 'preact-hooks', 'htm'];
+const CORE = ['champions', 'ranks', 'items', 'shop', 'runes', 'spells', 'map'], VENDOR = ['preact', 'preact-hooks', 'htm'];
 const AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-strat-omega.html';
 /** Mã nguồn ghi tên bản offline; bản dùng với AI đổi sang tên của nó khi dựng. */
 const NAME = 'Rift Strat Ω', AI_NAME = 'Rift Strat AI';
 
 const tables = (names, dir) => Object.fromEntries(names.map(t => [t, JSON.parse(text(`${dir}/${t}.json`))]));
-export const loadData = () => ({...tables(TABLES, 'data'), core: tables(CORE, '../core')});
+export function loadData() {
+  const data = tables(TABLES, 'data');
+  return {...data, core: {...tables(CORE, '../core'), version: data.patches[0]?.v}};
+}
 
 /** Bỏ những dòng chỉ có chú thích và khoảng thụt đầu dòng: chúng dành cho người đọc mã nguồn, trong file dựng ra chỉ thêm nặng. */
 export const bare = code => code.replace(/^[ \t]*(?:\/\/.*|\/\*[\s\S]*?\*\/[ \t]*)\n/gm, '').replace(/^[ \t]+/gm, '');
