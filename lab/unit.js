@@ -4,6 +4,7 @@ import {read, baseOf, manaOf} from './read.js';
 import {itemAt} from './growth.js';
 import {attackRangeAt, capSpeed, levelStats} from './levels.js';
 import {supportStats} from './shop.js';
+import {movementEnabled} from './mobility.js';
 
 const KEYS = ['Q', 'W', 'E', 'R'], GROWN = 0.66, KILLED = 0.4;
 // Mô hình giữa trận không cố định cấp tướng. GROWN lấy 66% quãng tăng chỉ số gốc từ cấp 1 tới 15.
@@ -136,6 +137,7 @@ export function unit(core, name, parts, drop = null, state = null) {
     if (!e.when.length) return true;
     if (!state || e.when.length !== 1) return false;
     if (f.effects.bless && e.when[0] === 'o') return Boolean(f.blessActive);
+    if (e.when[0] === 'o' && (f.effects.aftercombat || f.effects.energized || f.effects.stride)) return movementEnabled(f, e, word, state);
     if (f.effects.momentum) return e.when[0] === 'full' ? momentum(f) === 1 : momentum(f) > 0;
     if (e.when[0] === 'o' && (f.effects.catcher || f.effects.eitherlock)) {
       if (!state.controlEvent) return Boolean(state.afterTrigger);
@@ -202,6 +204,7 @@ export function unit(core, name, parts, drop = null, state = null) {
   const up = word => 1 + sum(word, true) / 100, base = grown(b.ad), own = {hp: grown(b.hp), armor: grown(b.armor), mr: grown(b.mr)};
   // Jhin: tốc độ đánh không làm đòn đánh nhanh hơn.
   const slow = kitOf(core, name)[0].f.has.has('slowatk'), u = {name, parts, fx, drop, enabled, momentum, state, stacked: state?.spellStacks !== undefined, near, range, ratio: slow ? 0 : b.ratio, base, mana: b.pool ? grown(b.pool) + sum('mana') : 0, sum, kept, num};
+  if (state?.energy) u.range += Math.min(sum('reachcap'), range * sum('reach') / 100);
   // Xuyên theo phần trăm từ nội tại và từng trang bị nhân vào phần giáp hay kháng phép còn lại.
   // Giữ trần xuyên 80% của mô hình. Không coi hiệu ứng cần kích hoạt là nội tại thường trực.
   u.penLeft = word => {

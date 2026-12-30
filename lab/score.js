@@ -3,6 +3,7 @@
 import {once, known, kitOf, most, mid, perHit, speedBonus, unit, worth, usualOf, moved, yard, rhythm, activeStats, FIGHT, coefficient, critScale, sameTrigger, revival} from './unit.js';
 import {locksOf} from './fight.js';
 import {control, freedBy, residualAtUse, durationLeft, readyPurges, armorShield, purifySelf, immuneShare, afterCleanse, fixedControl} from './defense.js';
+import {energyProcs, dashEvent} from './mobility.js';
 
 export const mean = l => l.reduce((a, b) => a + b, 0) / l.length;
 export const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
@@ -180,6 +181,14 @@ function force(core, x, time = T) {
   x.fx.forEach((f, i) => {
     const cd = f.cd ? mid(f.cd) : 60, times = {a: swings + repeated, s: time * (x.near ? 0.7 : 0.3), o: Math.min(1 + Math.floor(time / cd), f.has.has('threeatk') ? swings / 3 : Infinity), b: Math.min(casts, time / 1.5, swings + procs), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
     if (still && f.effects.championsonly) return;
+    if (f.effects.energized) times.o = energyProcs(f, x.state?.energy, swings);
+    if ((f.effects.shots || f.effects.stride) && x.state?.dashItem != null) {
+      const hit = dashEvent(core, x, x.state.dashItem);
+      if (hit && x.kept('plain', i) && (still ? ['monster', 'epic'].includes(hit.target) : hit.target === 'champion')) {
+        hurt({flat: hit.physical ?? hit.magic, part: 0}, 1, hit.physical != null ? 'p' : 'm');
+      }
+      return;
+    }
     if (f.effects.pulse) times.o = Math.floor(time / most(f, 'pulse')) * (x.near ? 0.7 : 0.3);
     if (f.effects.defy && Number.isFinite(x.state?.damagedThenDied) && x.state.damagedThenDied >= 0 && x.state.damagedThenDied <= most(f, 'defy')) times.k = 1;
     // Chưa có diễn biến cụ thể thì giữ một lần kích hoạt tiềm năng như với đòn đánh đã tích đủ đà.
@@ -199,6 +208,7 @@ function force(core, x, time = T) {
       const terms = d.terms.filter(t => x.kept(t.unit === 'max' || t.unit === 'cur' ? 'share' : 'plain', i)), [when] = d.when, n = when ? times[when] ?? (Number(when) ? swings / Number(when) : 0) : 1;
       if (d.type === 'x' || d.type === 'g' || !terms.length) continue;
       const v = cut(terms);
+      if (still && f.effects.arcmagic) v.flat = most(f, 'arcmagic');
       if (still && f.effects.monsters) {
         const mult = most(f, 'monsters') / 100;
         v.flat *= mult; v.part *= mult;

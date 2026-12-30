@@ -246,6 +246,8 @@
   "wards": {"target": "revealedEnemyGreenWard", "reveal": ["sweeper","controlWard","scryerBloom"], "before": 1, "after": 2}
  },
  "effects": {
+  "Galeforce": {"preferChampion": true, "range": null, "perMissile": null},
+  "Statikk Shiv": {"level": [1,5,9,13], "secondary": [3,4,5,6], "onHitSecondary": true, "procOrder": null},
   "Bami's Cinder": {"minionMonsterMultiplier": 1.15},
   "Catalyst of Aeons": {"championDamageToMana": 0.15, "spentManaToHealth": 0.2, "healthCap": 15},
   "Diadem of Songs": {"trigger": "inCombatWithChampion", "actor": ["self","recentlyHealedOrShieldedAlly"], "recentSeconds": 3, "interval": 1, "target": "lowestHealthAlly", "range": 800, "selfEligible": null, "firstTick": null},
@@ -268,6 +270,7 @@
   "Immortal Shieldbow": {"status": "conflict", "published": "7.3", "previous": ["Noonquiver","Pickaxe"]}
  },
  "evidence": {
+  "energized": {"cap": "https://wiki.leagueoflegends.com/en-us/Template:Tip_data/Wr_energized", "stackDamage": "2.5", "status": "historical", "attackBase": null, "distancePerCharge": null, "carryover": null},
   "recipe": {"archive": "7.3g", "comparison": "ownerIcons", "status": "matchedExceptDisputed", "outside": ["Mejai's Soulstealer"]},
   "price": {"source": "owner10-11Dec", "overrides": {"Fated Ashes":"7.3h","Stormsurge":"7.3i"}, "combine": "derived"},
   "sell": {"source": "WR:Gold", "patch": null, "status": "sourced"},
