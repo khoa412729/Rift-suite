@@ -50,3 +50,22 @@ test('Vương Miện Khúc Ca xét từng nhịp đã quan sát, không tự ch�
   for (const fail of [{distance: 801}, {affectedAgo: 3.01}, {self: true}, {inChampionCombat: false},
     {actor: 'enemy'}, {lowestHealthAlly: false}, {event: 'abilityDamage'}]) assert.equal(tick(fail), null);
 });
+
+test('Băng Giáp chỉ tạo khiên sau khi đổi dạng và hạn chế di chuyển tướng địch, đọc ngưỡng từ Core', () => {
+  const event = {target: 'champion', event: 'impairMovement', ready: true, count: 2};
+  const hit = (d, n, charge, change = {}) => afterChange(d, wearing("Winter's Approach", n, charge, d), {...event, ...change});
+  assert.equal(hit(core, 'Ahri', 699), null);
+  for (const x of [{target: 'monster'}, {target: 'minion'}, {event: 'damage'}, {count: -1}, {count: 1.2}, {count: undefined}, {ready: false}, {elapsed: 3}])
+    assert.equal(hit(core, 'Ahri', 700, x), null);
+  for (const [n, mult] of [['Ahri', 0.5], ['Vi', 1]]) {
+    const amount = mult * (120 + 0.045 * wearing("Winter's Approach", n).mana);
+    const full = hit(core, n, 700, {elapsed: 2.99});
+    close(full.shield, amount * 1.8);
+    assert.deepEqual([full.duration, full.cooldown], [3, 8]);
+    close(hit(core, n, 700, {count: 1}).shield, amount);
+    const change = structuredClone(core);
+    change.shop.effects.Fimbulwinter.boostAboveEnemies = 2;
+    close(hit(change, n, 700).shield, amount);
+    close(hit(change, n, 700, {count: 3}).shield, amount * 1.8);
+  }
+});

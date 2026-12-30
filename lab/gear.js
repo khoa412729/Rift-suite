@@ -3,7 +3,8 @@
 import {read} from './read.js';
 import {once, known, most, unit, usualOf, factsOf} from './unit.js';
 import {isFrontline} from './fight.js';
-import {mean, LANES, fixedLock, teamOf, usualTeams, fillTeam, effort, score} from './score.js';
+import {lockResponse} from './defense.js';
+import {mean, LANES, teamOf, usualTeams, fillTeam, effort, score} from './score.js';
 import {role, sides, damageRank} from './role.js';
 import {edge as laneEdge} from './meet.js';
 import {gives, shared, attaches, gift, hosts, hosted, dived} from './aid.js';
@@ -167,6 +168,8 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans =
     const part = list => mean(over(list, parts, null)) - mean(over(list, parts, words));
     // Thay một người có thể đổi giá trị món gián tiếp. Chỉ nêu nguồn có cơ chế mà món thực sự khắc chế.
     const foes = now[0].team.foes, effects = effectsOf(core, name);
+    const spell = found.kind === 'lock' && effects.has('quicksilver') && have.find(n => effectsOf(core, n).has('summonerpurge'));
+    const answer = lock => lockResponse(core, effects, lock, spell && effectsOf(core, spell));
     const deals = ([lane, who]) => {
       if (found.kind === 'magic') return role(core, who, lane).magic > 0.4;
       if (found.kind === 'physical') return role(core, who, lane).magic < 0.6;
@@ -175,7 +178,7 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans =
       if (found.kind === 'burst' && effects.has('weakall')) return f.dives;
       if (found.kind === 'heal') return f.heal > 0 || f.mend > 0 || f.u.force?.recover > 0;
       if (found.kind === 'shield') return f.shield > 0 || f.aid > 0;
-      if (found.kind === 'lock') return f.locks.some(l => effects.has('guard') || l.w > fixedLock(l));
+      if (found.kind === 'lock') return f.locks.some(answer);
       return true;
     };
     const whole = part(now), rows = Object.entries(seen).filter(deals).flatMap(([lane, who]) => {
@@ -199,6 +202,12 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans =
         return !u ? 0 : !via ? u.hp : via === 'pen' || via === 'shred' ? u.armor : u.mr;
       };
       who.sort((a, b) => thick(b) - thick(a));
+    }
+    if (found.kind === 'lock' && effects.has('quicksilver') && who.length) {
+      const before = who.filter(n => !foes.find(f => f.name === n).locks.some(l => answer(l) === 'after'));
+      // Câu về người đầu tiên chỉ được đi cùng những người có cùng cách xử lý.
+      if (before.includes(who[0])) { found.via = 'anticipate'; who = before; }
+      else who = who.filter(n => !before.includes(n));
     }
     return who.length ? {...found, who} : null;
   };

@@ -8,7 +8,7 @@ import {fillTeam, usualTeams, teamOf} from '../score.js';
 import {ridePlan} from '../aid.js';
 
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../${f}`, import.meta.url)));
-const core = {champions: json('core/champions.json'), items: json('core/items.json'), shop: json('core/shop.json'), runes: json('core/runes.json'), spells: json('core/spells.json'), builds: json('app/data/builds.json'), meta: json('app/data/meta.json')};
+const core = {map: json('core/map.json'), champions: json('core/champions.json'), items: json('core/items.json'), shop: json('core/shop.json'), runes: json('core/runes.json'), spells: json('core/spells.json'), builds: json('app/data/builds.json'), meta: json('app/data/meta.json')};
 const five = (baron, jungle, mid, dragon, support) => ({baron, jungle, mid, dragon, support}), LANE = {'Master Yi': 'jungle', Jinx: 'dragon', Darius: 'baron', Ornn: 'baron', Ahri: 'mid'};
 const TEAMS = {
   control: five('Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona'), tanks: five('Dr. Mundo', 'Sion', 'Galio', "Cho'Gath", 'Braum'), magic: five('Rumble', 'Amumu', 'Syndra', 'Ziggs', 'Zyra'),

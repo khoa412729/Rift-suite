@@ -70,7 +70,10 @@ test('Core chỉ ghi dữ kiện: không có câu chữ, không có nhãn vai tr
 
 test('không ghi hai lần cùng một chỉ số của một trang bị, trừ khi món đó thật sự cộng thêm lần nữa', () => {
   const items = JSON.parse(fs.readFileSync(new URL('../items.json', import.meta.url))), twice = Object.entries(items).filter(([, t]) => { const w = t.split(' '); return new Set(w).size < w.length; }).map(([n]) => n);
-  assert.deepEqual(twice, ['Rod of Ages', 'Yun Tal Wildarrows']);
+  assert.deepEqual(twice, ['Rod of Ages']);
+  assert.deepEqual(items['Rod of Ages'].split(' ').filter(w => w === 'mana400'), ['mana400', 'mana400']);
+  const as = read(items['Yun Tal Wildarrows']).effects.as;
+  assert.deepEqual(as.map(e => [e.when, e.terms[0].v, e.for]), [[[], [35, 35], null], [['o'], [35, 35], [6, 6]]]);
 });
 
 test('năng lượng: tướng nào có chiêu tốn năng lượng thì có lượng năng lượng, và ngược lại', () => {

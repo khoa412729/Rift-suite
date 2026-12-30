@@ -6,6 +6,6 @@
  "Exhaust": "weakall40x2.5 slow35x2.5 aimed cd100",
  "Heal": "healL110~400 mendL110~400 ms30x2 cd100",
  "Ghost": "ms25 for8 reset cd90",
- "Cleanse": "cleanse immune0.25 cd110",
+ "Cleanse": "cleanse summonerpurge immune0.25 cd110",
  "Teleport": "map channel3.5 cd180"
 }

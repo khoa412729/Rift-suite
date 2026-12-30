@@ -1,10 +1,12 @@
 // Giúp đồng đội: một tướng trao được gì cho đồng đội, và trao cho ai thì đội được lợi nhất.
+import {aidEvent} from './aid-items.js';
 import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 import {HARD, LOCK, isFrontline, lasts, leansOnAttacks, swell, trouble} from './fight.js';
 import {rhythm, teamOf, usualTeams, fillTeam, effort, strike, mean, aidBonus, sharedWound, shieldCut} from './score.js';
 
 /** Bám hẳn vào một đồng đội thì mọi chiêu đều dành cho người đó; tướng khác chia cho cả nhóm (SPREAD). LAND là phần máu và lá chắn tới đúng lúc cần. */
 const SPREAD = 0.55, LAND = 0.75, UP = 0.7;
+const CONTROL = ['slow', 'silence', ...Object.keys(LOCK)];
 /** Tướng này bám vào đồng đội được, và khi đó không ai chọn làm mục tiêu được. */
 export const attaches = (core, name) => kitOf(core, name).some(({f}) => f.has.has('untouchable') && f.has.has('ally'));
 const helps = f => f.has.has('ally') || Boolean(f.effects.mend);
@@ -15,9 +17,10 @@ export const shared = (core, name) => /\bally\b/.test(core.items[name] ?? '');
 export const gives = (core, name) => once(core, `gives ${name}`, () => attaches(core, name) || kitHelps(core, name));
 
 /** Những gì `u` trao cho một đồng đội trong một lượt giao tranh, viết bằng ký hiệu của Core để cộng thẳng vào người nhận.
- *  `friend`: người nhận là đồng đội đã được bám lâu nhất, tức người đi cùng đường. */
-export function gift(core, u, friend = false) {
-  const part = attaches(core, u.name) ? 1 : SPREAD, sum = {shield: 0, heal: 0, as: 0, ap: 0, hit: 0, amp: 0, delay: 0, antishield: 0, aegis: 0}, words = new Set();
+ *  `friend`: người nhận là đồng đội đã được bám lâu nhất, tức người đi cùng đường.
+ *  `event` ràng buộc hiệu ứng trang bị. Dùng aidEvent nếu cần số thô của riêng sự kiện. */
+export function gift(core, u, friend = false, event = u.state?.aid) {
+  const part = attaches(core, u.name) ? 1 : SPREAD, sum = {shield: 0, heal: 0, as: 0, ap: 0, hit: 0, amp: 0, redirect: 0, antishield: 0, aegis: 0}, words = new Set();
   let purges = 0;
   const total = (f, w) => (f.effects[w] ?? []).filter(e => !e.percent).reduce((s, e) => s + worth(u, e.terms, u), 0);
   for (const {key, f} of kitOf(core, u.name)) {
@@ -29,17 +32,52 @@ export function gift(core, u, friend = false) {
   }
   let more = u.sum('healout');
   if (friend) for (const {f} of kitOf(core, u.name)) { more += most(f, 'friend'); sum.hit += total(f, 'friendhit') * UP; }
+  // Khi không có lịch sử kích hoạt, chỉ ước lượng trao chỉ số nếu bộ chiêu thật sự có thể kích hoạt.
+  const possible = sum.heal > 0 ? {kind: 'heal', target: 'ally'} : sum.shield > 0 ? {kind: 'shield', target: 'ally'} : null;
   u.fx.forEach((f, i) => {
     if (f.has.has('weakall') && u.kept('weakall', i)) words.add(`weakall${most(f, 'weakall')}`);
     if (f.has.has('aura') && f.effects.mamp && u.kept('mamp', i)) words.add(`mamp${most(f, 'mamp')}`);
     if (!helps(f)) return;
+    if (f.effects.selfcast && (u.state?.purify?.self || u.state?.purify?.ready === false || (f.effects.uncontrolled && u.state?.purify?.controlled))) return;
     const on = w => u.kept(w, i);
+    if (f.effects.bless) {
+      const buff = aidEvent(core, f, event ?? possible)?.ally;
+      if (buff && on('hits')) {
+        sum.as += (buff.as ?? 0) * UP;
+        sum.hit += (buff.onHitMagic ?? 0) * UP;
+      }
+      if (buff && on('spells')) {
+        sum.ap += (buff.ap ?? 0) * UP;
+        if (buff.haste) sum.haste = (sum.haste ?? 0) + buff.haste * UP;
+      }
+      return;
+    }
+    if (f.effects.siphon || f.effects.nova || event && (f.effects.nearallies || f.effects.windup && f.effects.targetlevel)) {
+      const ally = aidEvent(core, f, event)?.ally;
+      if (ally?.heal && on('mend')) sum.heal += ally.heal;
+      if (ally?.msp && on('msp')) sum.msp = (sum.msp ?? 0) + ally.msp;
+      return;
+    }
+    if (f.effects.controlhaste) {
+      const can = event ? aidEvent(core, f, event)?.takenPct : kitOf(core, u.name).some(k => CONTROL.some(w => k.f.has.has(w)));
+      if (can && on('mark')) sum.amp += most(f, 'mark') * 0.5;
+      return;
+    }
+    if (f.effects.relay && event) {
+      const sent = aidEvent(core, f, event);
+      if (sent && sent.recipient === (event.recipient ?? 'initial')) {
+        if (on('mend')) sum.heal += sent.ally.heal ?? 0;
+        if (on('shield')) sum.shield += sent.ally.shield ?? 0;
+      }
+      return;
+    }
+    // Nhịp hồi theo giây cần biết người tham chiến và đồng minh được chọn.
+    if (f.effects.mend?.some(e => e.when.includes('s'))) return;
     sum.heal += total(f, 'mend') * (f.cd && f.cd[0] < 20 ? 1.6 : 1) * (on('mend') ? 1 : 0);
     sum.shield += total(f, 'shield'); if (on('aegis')) sum.aegis += total(f, 'aegis');
-    if (on('hits')) { sum.as += most(f, 'as') * UP; sum.hit += f.damage.filter(d => d.when[0] === 'a').reduce((s, d) => s + mid(d.terms[0].v), 0) * UP; }
-    if (on('spells') && f.has.has('healout')) sum.ap += (f.effects.ap ?? []).slice(1).reduce((s, e) => s + mid(e.terms[0].v), 0) * UP;
-    sum.amp += most(f, 'mark') * 0.5;
-    if (f.has.has('guard')) sum.delay += most(f, 'guard') * 1.7;
+    if (on('hits')) { sum.as += (f.effects.catcher ? u.enabled(f, f.effects.as[0], 'as') ? u.num(f.effects.as[0].terms[0]) : 0 : most(f, 'as')) * UP; sum.hit += f.damage.filter(d => d.when[0] === 'a').reduce((s, d) => s + mid(d.terms[0].v), 0) * UP; }
+    if (f.effects.shareheal && on('heal') && !(u.state?.allyDistance > f.range)) sum.heal += total(f, 'heal');
+    if (f.effects.redirect && on('redirect') && u.state?.vowNearby !== false) sum.redirect += most(f, 'redirect');
     if (f.has.has('cleanse') && on('cleanse')) purges++;
   });
   // Giữ số nguồn dùng độc lập. Một chiêu và một món có thể dùng vào hai lần khống chế khác nhau.
@@ -48,8 +86,8 @@ export function gift(core, u, friend = false) {
   const cut = sharedWound(core, u, UP);
   if (cut) words.add(cut);
   sum.antishield = shieldCut(core, u) * UP;
-  sum.shield *= part * LAND * (1 + (more + aidBonus(u, 'shield')) / 100);
-  sum.heal *= part * LAND * (1 + (more + aidBonus(u, 'mend')) / 100);
+  sum.shield *= part * LAND * (1 + (more + (event ? 0 : aidBonus(u, 'shield'))) / 100);
+  sum.heal *= part * LAND * (1 + (more + (event ? 0 : aidBonus(u, 'mend'))) / 100);
   return [...words, ...Object.entries(sum).filter(([, v]) => v >= 1).map(([w, v]) => `${w === 'hit' ? 'a:m' : w}${Math.round(w === 'shield' || w === 'heal' ? v / 5 : v) * (w === 'shield' || w === 'heal' ? 5 : 1)}`)].join(' ');
 }
 
@@ -64,7 +102,7 @@ export const hosted = (core, name, lane, given, real = true, scope = core) => on
  *  Người bám vào đồng đội chỉ dùng được chiêu chừng nào người đó còn sống (`own`), nên người trụ lâu giữa giao tranh cũng đáng bám. */
 export function hosts(core, u, allies, enemies, seen = enemies, mine = allies) {
   const given = gift(core, u), close = gift(core, u, true), me = u.name, rides = attaches(core, me);
-  return once(core, `hosts ${me} ${LANES.map(l => `${allies[l]}${mine[l] ? '' : '~'}`).join()} ${LANES.map(l => `${enemies[l]}${seen[l] ? '' : '~'}`).join()} ${u.parts}`, () => {
+  return once(core, `hosts ${me} ${LANES.map(l => `${allies[l]}${mine[l] ? '' : '~'}`).join()} ${LANES.map(l => `${enemies[l]}${seen[l] ? '' : '~'}`).join()} ${u.parts} ${given}|${close}`, () => {
     const own = rides ? mean(teamOf(core, me, enemies, seen).foes.map(f => { const d = strike(core, u, f.u); return (d.p + d.m + d.t) / f.u.hp; })) / 8 : 0;
     return LANES.filter(l => known(core, allies[l]) && allies[l] !== me).map(lane => {
       const who = allies[lane], real = Boolean(mine[lane]), body = hosted(core, who, lane, '', real), front = isFrontline(body.core, who, lane), team = teamOf(core, who, enemies, seen), of = g => { const x = hosted(core, who, lane, g, real), e = effort(x.core, x, team, front, x.near ? CLOSE : AWAY); return {...e, work: e.pace * e.real}; };

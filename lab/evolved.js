@@ -1,5 +1,6 @@
 // Kết quả trước giảm trừ, tăng hồi máu và giới hạn theo lượng máu thiếu.
 // used là số lần đã kích hoạt trên đúng nạn nhân trong lần dùng chiêu hoặc đòn đánh này.
+import {armorShield} from './defense.js';
 import {mid, worth} from './unit.js';
 
 const ratio = n => Number.isFinite(n) && n >= 0 && n <= 1;
@@ -10,6 +11,10 @@ export function afterChange(core, u, e) {
   if (i < 0 || !e) return null;
   const rule = core.shop.effects[u.parts[i]], f = u.fx[i];
   if (!rule || rule.target === 'champion' && rule.target !== e.target) return null;
+  if (f.effects.multiguard) {
+    const shield = armorShield(core, u, e);
+    return shield ? {shield, duration: mid(f.effects.shield[0].for), cooldown: mid(f.cd)} : null;
+  }
   if (rule.perTargetPerUse && rule.trigger.includes(e.event)) {
     if (!Number.isInteger(e.used) || e.used < 0 || e.used >= rule.perTargetPerUse || !u.kept('plain', i)) return null;
     const hit = f.damage.find(d => d.when[0] === (e.event === 'attack' ? 'a' : 'c'));

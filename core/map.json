@@ -74,6 +74,27 @@
   "bounty": {"farm": 30, "takedown": 4},
   "recall": {"channel": 6, "ms": [40, 80]},
   "fight": {"as": 3, "crit": 2},
+  "control": {
+   "ordinary": ["stun", "root", "charm", "fear", "taunt", "sleep", "polymorph", "silence", "blind", "slow"],
+   "fixed": ["stasis"],
+   "immune": {"yes": ["knockup", "push", "pull", "suppress"]},
+   "ten": {"minSeconds": 0.5, "no": ["knockup", "push", "pull", "suppress", "nearsight", "drowsy"]},
+   "cleanse": {"no": ["suppress", "nearsight"]},
+   "allycleanse": {"no": ["knockup", "push", "pull", "suppress"]},
+   "quicksilver": {"no": ["knockup", "push", "pull"], "yes": ["suppress", "nearsight"], "unavailable": ["knockup", "push", "pull", "stasis"], "all": true},
+   "approach": {
+    "Alistar": {"W": "dash"}, "Karma": {"W": "tether"}, "Maokai": {"W": "dash"}, "Nautilus": {"R": "wave"},
+    "Nocturne": {"E": "tether"}, "Pantheon": {"W": "dash"}, "Poppy": {"E": "dash"}, "Tristana": {"R": "projectile"},
+    "Twisted Fate": {"W": "attack"}, "Vayne": {"E": "projectile"}, "Vi": {"R": "dash"}
+   },
+   "suppression": {
+    "Ambessa": {"skill":"R","carried":true,"releases":null},
+    "Sett": {"skill":"R","carried":true,"releases":null},
+    "Skarner": {"skill":"R","carried":true,"releases":true},
+    "Urgot": {"skill":"R","carried":false,"stopsExecution":true,"stopsNextPull":true,"stopsCurrentPull":false},
+    "Warwick": {"skill":"R","carried":false,"stopsDamage":true,"stopsChannel":false}
+   }
+  },
   "soul": {"dragons": 3, "of": "terrain"}
  },
  "unsure": []

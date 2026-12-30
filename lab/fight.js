@@ -53,7 +53,25 @@ export function trouble(core, me, foe) {
 }
 
 // Khống chế do bộ chiêu của địch quyết định. Chỉ nhóm chặn đòn đánh phụ thuộc vào lối đánh của mình.
-export const locksOf = (core, foe) => known(core, foe) ? obstacles(core, foe, false).filter(x => x.group === 'lock') : [];
+export function locksOf(core, foe) {
+  if (!known(core, foe)) return [];
+  const kit = kitOf(core, foe), {f} = kit[0], kind = Object.keys(LOCK).find(k => f.effects[k]);
+  // Khống chế trên đòn đánh cần đòn đánh, không tự gắn vào chiêu cuối trúng nhiều người.
+  const list = obstacles(core, foe, false).filter(x => x.group === 'lock' && !(x.via === 'P' && f.effects.hit));
+  if (kind && f.effects.hit) {
+    list.push({who: foe, key: 'P', group: 'lock', kind, w: LOCK[kind] * Math.min(2.5, lasts(f, kind)) * lands(f)});
+  }
+  for (const l of list) {
+    const source = kit.find(k => k.key === (l.via ?? l.key)).f;
+    const approach = core.map?.rules?.control?.approach?.[foe]?.[l.key];
+    if (approach && source.effects.aimed && !l.via) l.approach = approach;
+    const constraint = core.map?.rules?.control?.suppression?.[foe];
+    if (l.kind === 'suppress' && constraint?.skill === l.key) l.restraint = constraint;
+    // Giữ riêng số giây có dữ kiện. Không dùng trọng số hay thời gian mặc định làm số giây gốc.
+    if (source.effects[l.kind]?.some(e => e.terms.length)) l.seconds = lasts(source, l.kind);
+  }
+  return list;
+}
 function obstacles(core, foe, attacks) {
   const out = [];
   for (const {key, f} of kitOf(core, foe)) {

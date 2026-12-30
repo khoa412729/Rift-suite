@@ -46,7 +46,8 @@ const opens = (kit, {key, f}) => { const own = held(f) * (some(f, 'cond') ? goes
 /** Các mức thô, chưa so với tướng khác. */
 export const amounts = (now, name, lane) => { const core = moved(now, name, lane) ? now : yard(now); return once(core, `amounts ${name} ${lane}`, () => {
   const m = measure(core, name, lane), b = usualOf(core, name, lane), kit = kitOf(core, name), own = kit.filter(k => k.key !== 'P');
-  const u = unit(core, name, b ? [...b.runes, b.boots, ...b.items.slice(0, 4)] : []), cut = through(u), hit = strike(core, u, SOFT), hard = strike(core, u, WALL), harm = hit.p + hit.m + hit.t, haste = 1 + u.sum('haste') / 100;
+  // So sức gây sát thương trong cùng lượt giao tranh với gear, gồm hiệu ứng lên tầng từ đòn đánh.
+  const u = unit(core, name, b ? [...b.runes, b.boots, ...b.items.slice(0, 4)] : [], null, {afterTrigger: true}), cut = through(u), hit = strike(core, u, SOFT), hard = strike(core, u, WALL), harm = hit.p + hit.m + hit.t, haste = 1 + u.sum('haste') / 100;
   // Kháng cần đánh trúng địch chỉ giúp sau khi đã áp sát, không giúp hứng đòn trên đường vào.
   const body = unit(core, name, b ? b.items : []), tough = toughness(kit, body, m.near);
   const before = kit.filter(({f}) => !some(f, 'needshit')), entry = before.length === kit.length ? tough : toughness(before, body, m.near);
