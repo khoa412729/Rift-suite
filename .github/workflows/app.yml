@@ -23,6 +23,8 @@ jobs:
         with: {node-version: 22}
       - if: matrix.part == 'lab'
         run: |
+          # Năm tệp theo bậc và các nguồn đối chứng nằm ở đúng mốc lưu trữ này.
+          git fetch --depth=1 --no-tags origin 64d91ffc93911e1302332afd613bc03d19caf4e1
           node app/build.mjs --check
           node app/build.mjs --ai
           node --test core/tests/*.test.mjs lab/tests/*.test.mjs yi-lab/tests/*.test.mjs

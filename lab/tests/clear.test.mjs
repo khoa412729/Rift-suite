@@ -59,3 +59,23 @@ test('một chiêu đắt chỉ học ở cấp ba không tiêu năng lượng �
   assert.equal(needsBlue(order('QWE'), 'Lillia'), true);
   assert.equal(needsBlue(order('WEQ'), 'Lillia'), false);
 });
+
+test('bậc hai dùng số thật, không áp giá cũ cho chiêu đã dán patch', async () => {
+  const {clearCost} = await import('../clear.js');
+  assert.deepEqual(clearCost(core, 'Skarner', 'Q', 2), {cost: 45, cd: 5.5});
+  assert.deepEqual(clearCost(core, 'Amumu', 'W', 2), {cost: 11, cd: 1});
+  assert.deepEqual(clearCost(core, 'Aurelion Sol', 'Q', 2), {cost: 24, cd: 1});
+  assert.deepEqual(clearCost(with_('Skarner', {Q: 'm10 cd8 mp12'}), 'Skarner', 'Q', 2), {cost: 12, cd: 8});
+  assert.equal(clearCost(core, 'Zed', 'Q', 1), null);
+});
+
+test('chỉ thay hồi chiêu bậc giữa thì chi phí và các bậc khác đứng yên', async () => {
+  const {clearCost} = await import('../clear.js');
+  const changed = structuredClone(core);
+  const cd = changed.ranks.champions.Skarner.Q.castCdSec;
+  cd[2] = 4.75;
+  assert.deepEqual(clearCost(changed, 'Skarner', 'Q', 1), clearCost(core, 'Skarner', 'Q', 1));
+  assert.deepEqual(clearCost(changed, 'Skarner', 'Q', 2), {cost: 45, cd: 4.75});
+  cd[1] = 80;
+  assert.deepEqual(clearCost(changed, 'Skarner', 'Q', 2), clearCost(core, 'Skarner', 'Q', 1));
+});
