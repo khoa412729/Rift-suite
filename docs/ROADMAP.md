@@ -97,11 +97,29 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 | 216 chiều phối hợp, thứ hạng | 0,7290 | 0,7290 |
 
 `node lab/fit.mjs` đo chéo trên chênh lệch trực tiếp trước khi trừ mức thường của từng tướng. Thứ hạng 0,730 xuống 0,727, đúng chiều 0,757 xuống 0,751. Hai phép đo trả lời hai câu khác nhau. Kết quả có tăng có giảm, chưa đủ để kết luận thắng nhiều trận hơn.
+
 ### Cập nhật và thao tác trên màn hình nhỏ
 
 - [#51](https://github.com/khoa412729/Rift-suite/pull/51) đã gộp ở `f368019`. Phát hiện dòng đổi hệ số phép sang công vẫn có thể thay số phép trong Core. Nay Lab giữ nguyên khi hai vế khác đơn vị hoặc có nhiều cách đọc. Không suy hướng tăng giảm từ riêng dòng lỗi. Bỏ ngày không có thật cả khi đưa vào dữ liệu gốc, chặn tiêu đề chỉ tên League of Legends mà thiếu tên Tốc Chiến, kiểm số và loại trùng phiên bản khi phục hồi. Tiêu đề chung không chứng minh trò chơi hay nguồn. Nên kiểm lại phần xem trước với thông báo của Riot.
 - Gõ tiếng Việt, Enter lúc còn ghép chữ từng chốt tướng. Ở 802×293 thanh dưới che nhiệm vụ của trận mẫu. Sau khi thu khoảng đệm, mép dưới nhiệm vụ ở 235 px, thanh điều hướng bắt đầu ở 250 px. Ở 320×568 nút Rồng nhỏ nhất tăng từ 34 lên 42 px.
 - Thử riêng phần sửa Strat bằng Chromium cắt mạng. Cả 7 khung từ 320×568 tới 1366×768 qua năm bước, ghi vắng mặt, tải lại, xuất rồi nhập tệp, hủy cập nhật, không thấy lỗi JavaScript hay gọi mạng tự động. Một lượt mỗi khung điện thoại chuẩn cho trung vị mở tệp 1.602 → 1.911 ms, Cấm 100 → 100, Chọn 669 → 514, Sẵn sàng 1.497 → 1.204, Trong trận 200 → 239. Máy chạy nhiều việc cùng lúc, không suy ra tốc độ trên máy thật. Thẻ nhiệm vụ mẫu có 34 cụm chữ, phần Ghi nhớ 124. Chưa đo người chơi hiểu và quyết định được gì trong 30–60 giây.
+
+### Nguồn và độ phủ của dữ liệu
+
+[#52](https://github.com/khoa412729/Rift-suite/pull/52) đã gộp ở `b380e58`. Chạy `node yi-lab/audit-core.mjs --details` tại thư mục gốc. Cần có mốc `64d91ff` ở nhánh lưu trữ để so với số cũ. Lệnh chỉ đọc, không tải ảnh hay gọi mạng. Bảng nguồn, cách so, sai số làm tròn và các mâu thuẫn đã xác minh nằm trong [Core](../core/README.md).
+
+| Phần | Kết quả ở bản 7.3i | Giới hạn và ảnh hưởng |
+|---|---|---|
+| Chỉ số 144 tướng, 120 dùng năng lượng | 957/960 dãy trùng số cũ đã áp 7.3h/i. Ba dãy giáp và kháng phép của Nidalee, Ryze giữ số của Riot. Tốc đánh khớp 140/141 trước sửa, 141/141 sau sửa | Chưa có Hwei, Rek'Sai, Sylas trong bảng so tốc đánh. Xayah có hai số tăng trưởng trong cùng bài, giữ số ở mục tướng |
+| Nội tại và 576 chiêu | 572 hồi theo thời gian, 4 theo điều kiện. Tầm chủ động có 322 số, 168 ước lượng, 86 để trống. Nội tại Katarina còn một tầm ước lượng | Trong 86 chiêu, 71 không cần tầm, 15 thiếu. Ở mốc đầu, 443/447 cặp số hồi so được trùng hai đầu dãy bậc. Không suy ra thời lượng, điều kiện hay số lần trúng từ đó |
+| 118 món, 48 thành phần, 11 dạng nâng cấp | 597/597 trường giá và chỉ số tĩnh so được khớp. Khớp 109 công thức, thiếu nguồn so cho Mejai's Soulstealer | Chưa xác nhận thứ tự nhân hiệu ứng. 14 món ngoài bộ và nhóm thay, trong đó Phantom Dancer, Stormsurge vẫn có thể được chọn khi dẫn trước |
+| 52 ngọc, 9 phép | 19/19 thời gian hồi của ngọc so được khớp. Phép có số hồi từ 0 lên 9/9 | Có 20 ngọc ngoài bộ gốc và phụ. Luật tình huống còn có thể chọn Perseverance, Demolish và phép Thanh Tẩy. Có số hồi chưa có nghĩa là Lab mô phỏng khi nào dùng được |
+| Bản đồ | 35/36 mốc trùng ghi chép trong game. Giữ Cua Kỳ Cục ở giây 90 theo Riot 7.3 | Không cộng 20 vàng mỗi bãi sau mốc Trừng Phạt cuối vào thu nhập khi chưa xác nhận sau 7.3f. Kiểm lại hệ số máu cộng thêm khi đốt quái, ảnh ghi 4%, bài 7.3 cũ ghi 3% |
+| Đường, cặp tướng | 207 bộ. 185 có số Tencent Cao Thủ trở lên ngày 27/12, 5 ở bảng khác, 17 thiếu. 500 cặp khắc chế, 108 cặp phối hợp không trùng | 859 nhãn, 144 dòng nhịp độ và 290 tình huống đi đường vẫn do người viết. Không có mẫu trận độc lập để suy ra hiệu quả thắng |
+
+- Sửa tốc đánh Graves theo bảng Riot 7.3, từ 0,805–1,011 thành 0,7–0,906. Phép thử cũ đòi mọi tướng có trên 3% cộng thêm lúc đầu. Giữ nguyên cho 143 tướng, kiểm chính xác hệ số, hai đầu tốc đánh và đòn trúng đủ bốn viên cho Graves. Xóa nhãn tăng tiến lặp của Nasus. Hai phần sát thương giống nhau của chiêu 1 Lee Sin ứng với hai lượt, giữ cả hai.
+- Đọc lại 9 phép, tách hồi lượt Trừng Phạt khỏi hồi giữa hai lần dùng và cộng dồn tài nguyên. Khớp lại trên 389 cặp cho cùng trọng số như #51. Đúng chiều còn 370/500, nhóm cất riêng 75/111. Giữ sửa theo nguồn.
+- Còn ước lượng chia đôi sát thương chuẩn của Gwen, Rek'Sai và Vel'Koz, dấu hỏi ở Catalyst of Aeons và Fleet Footwork. Chưa phát hiện số từ bản PC qua các phép đối chiếu này. Chưa thể loại trừ trên mọi chi tiết.
 
 ## Các chặng
 

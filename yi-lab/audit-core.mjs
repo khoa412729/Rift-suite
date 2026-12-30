@@ -1,0 +1,207 @@
+// node yi-lab/audit-core.mjs. Chỉ đọc, không cần mạng. Bản sao Git đủ lịch sử thì đối chiếu thêm với ảnh cũ và các sửa đổi của Riot.
+// Chỉ số khớp với nguồn là một phép so sánh dữ liệu, không phải điểm chính xác của lời khuyên hay kiểm chứng trong game.
+import {execFileSync, spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {loadData} from '../app/build.mjs';
+import {baseOf, manaOf, read} from '../lab/read.js';
+
+const data = loadData(), {core, builds, meta} = data, {champions, items, shop, map} = core;
+const size = o => Object.keys(o).length, byName = Object.entries(champions), details = process.argv.includes('--details');
+const moves = keys => byName.flatMap(([n, c]) => [...keys].map(k => ({id: `${n} ${k}`, f: read(c[k])})));
+function abilities(keys) {
+  const rows = moves(keys), names = test => rows.filter(({f}) => test(f)).map(x => x.id);
+  return {
+    total: rows.length, cooldown: names(f => f.cd).length, noCooldown: names(f => f.has.has('nocd')),
+    range: names(f => f.range && !f.guessRange).length, approximateRange: names(f => f.guessRange).length, noRange: names(f => f.range == null).length,
+    approximateTrueDamage: names(f => f.has.has('truehalf')),
+    ...(details ? {estimated: names(f => f.guessRange), missing: names(f => f.range == null)} : {}),
+  };
+}
+
+function coverage() {
+  const lanes = Object.entries(builds).flatMap(([n, ls]) => Object.keys(ls).map(l => [n, l]));
+  const all = Object.values(builds).flatMap(Object.values).flatMap(b => b.alt ? [b, b.alt] : [b]);
+  const inventory = new Set([...all.flatMap(b => [...b.items, ...(b.pool ?? [])]), ...Object.values(data.pools).flat()]);
+  const outside = k => Object.keys(core[k]).filter(n => !all.some(b => b[k]?.includes(n)));
+  return {
+    patch: data.patches[0].v, patchHistory: data.patches.map(p => p.v), champions: size(champions), mana: byName.filter(([, c]) => c.mana).length,
+    tags: Object.values(data.champions).reduce((n, c) => n + c.tags.length, 0), rhythm: size(data.rhythm), duels: data.duels.length,
+    active: abilities('QWER'), passive: abilities('P'), counters: data.counters.length, synergies: data.synergies.length,
+    uniqueCounters: new Set(data.counters.map(x => [x.by, x.vs].join('|'))).size,
+    uniqueSynergies: new Set(data.synergies.map(x => [x.a, x.b].sort().join('|'))).size,
+    repeatedTokens: byName.flatMap(([n, c]) => [...'PQWER'].filter(k => new Set(c[k].split(' ')).size < c[k].split(' ').length).map(k => `${n} ${k}`)),
+    metaDate: meta.date, roles: lanes.length, mainRates: lanes.filter(([n, l]) => meta.lanes[l][n]).length,
+    otherRates: lanes.filter(([n, l]) => meta.few?.[n]?.[l]).length,
+    noLaneRate: lanes.filter(([n, l]) => !meta.lanes[l][n] && !meta.few?.[n]?.[l]).map(x => x.join(' ')),
+    items: size(items), parts: size(shop.parts), recipes: size(shop.paths), upgraded: size(shop.grown), runes: size(core.runes), spells: size(core.spells),
+    // Chưa tính các lựa chọn thêm trong mã như hai thế trận, Ngọc Tàn Phá Hủy Diệt hay Thanh Tẩy.
+    outsideBuildsAndPools: Object.keys(items).filter(n => !data.items[n].boots && !data.items[n].start && !inventory.has(n)),
+    outsideBaseRunes: outside('runes'), outsideBaseSpells: outside('spells'),
+    estimates: [items, shop.parts, core.runes, core.spells].flatMap(t => Object.keys(t).filter(n => t[n].includes('?'))),
+    map: Object.fromEntries(['camps', 'epics', 'gains', 'towers', 'minions', 'terrain', 'places', 'rules'].map(k => [k, size(map[k])])),
+  };
+}
+
+const ref = '64d91ffc93911e1302332afd613bc03d19caf4e1', cwd = fileURLToPath(new URL('../', import.meta.url));
+const source = file => execFileSync('git', ['show', `${ref}:${file}`], {cwd, encoding: 'utf8', maxBuffer: 5e6});
+const json = file => JSON.parse(source(file));
+
+// So mức 1 và 15. Bản 7.3g ghi mức tăng mỗi cấp. Cho phép sai số dưới 1 đơn vị ở cấp 15 do làm tròn khi hiển thị.
+function baseStats(stats, changes) {
+  const names = Object.fromEntries(byName.map(([n]) => [n.toLowerCase().replace(/[^a-z]/g, ''), n]));
+  const fields = {base_armor: ['armor', 0], base_attack_damage: ['ad', 0], base_health: ['hp', 0], base_mana_regen: ['manaRegen', 0], attack_damage_growth: ['ad', 1], armor_growth: ['armor', 1]};
+  for (const {entity_id: id, field, after} of changes) {
+    if (!id.startsWith('champion:')) continue;
+    const n = names[id.slice(9).replace(/-/g, '')], stat = fields[field.replace(/^stats\./, '')];
+    if (stat) stats[n][stat[0]][stat[1]] = after;
+    if (field === 'stats.base_movement_speed_published') stats[n].ms = after * 100;
+  }
+  const differences = [];
+  let checked = 0;
+  for (const [n, c] of byName) {
+    const {hp, ad, armor, mr, ms} = baseOf(c.base), mana = manaOf(c.mana);
+    for (const [k, v] of Object.entries({hp, ad, armor, mr, ms: [ms, ms], mana: mana?.pool, manaRegen: mana?.regen})) {
+      const old = stats[n], p = k === 'ms' ? [old?.ms, 0] : old?.[k];
+      if (!p && !v) continue;
+      checked++;
+      if (!v || !p || v[0] !== p[0] || Math.abs(v[1] - p[0] - 14 * p[1]) >= 1) differences.push(`${n} ${k}`);
+    }
+  }
+  return {checked, differences};
+}
+
+// Công thức Riot 7.3. Chênh tới 0,001 có thể do làm tròn hoặc cắt tới ba chữ số ở nguồn.
+function speedAndRecipes({attackSpeed, recipes}) {
+  const result = () => ({checked: 0, unchecked: [], differences: []}), speed = result(), paths = result();
+  for (const [name, c] of byName) {
+    const r = attackSpeed[name];
+    if (!r) { speed.unchecked.push(name); continue; }
+    const {as, ratio} = baseOf(c.base), first = r.base + r.bonus * r.ratio;
+    speed.checked++;
+    if (ratio !== r.ratio || Math.abs(as[0] - first) > 0.001001 || Math.abs(as[1] - first - 14 * r.growth * ratio) > 0.001001) speed.differences.push(name);
+  }
+  const sameParts = a => [...a].sort().join('|');
+  for (const [name, list] of Object.entries(shop.paths)) {
+    if (!recipes[name]) { paths.unchecked.push(name); continue; }
+    paths.checked++;
+    if (sameParts(list) !== sameParts(recipes[name].parts)) paths.differences.push(name);
+  }
+  return {speed, paths};
+}
+
+const capture = name => json(`core/evidence/owner_client_tooltip_intake_2026-12-${name}.json`);
+// Chỉ đối chiếu giá và các chỉ số tĩnh có cùng đơn vị. Hiệu ứng, công thức, hồi phục tài nguyên và số cần diễn giải phải đọc riêng.
+function shopStats(changes, folders) {
+  const samples = folders.Items.map(({sample}) => ({entity_candidate: sample.entity_candidate, stats: sample.facts}));
+  const rows = [...samples, ...capture('11_items2').observations, ...capture('11_items3').observations];
+  const names = new Map([...Object.entries(data.items).map(([k, x]) => [x.vn, k]), ...Object.entries(data.parts).map(([k, n]) => [n, k]), ['Giáp Chân Bất Tử', 'Immortal Treads']]);
+  const facts = {...items, ...shop.parts, ...Object.fromEntries(Object.values(shop.grown).map(g => [g.to, g.facts]))};
+  const keys = {
+    price_gold: 'gold', gold: 'gold', max_health: 'hp', health: 'hp', max_mana: 'mana', attack_damage: 'ad', attack_speed_bonus: 'as', attack_speed_fraction: 'as',
+    ability_haste: 'haste', magic_resistance: 'mr', lifesteal_fraction: 'lifesteal', armor_penetration_fraction: 'pen', move_speed_fraction: 'msp', armor: 'armor',
+    tenacity_fraction: 'ten', armor_penetration_flat: 'flatpen', critical_chance_fraction: 'crit', critical_strike_fraction: 'crit', critical_strike_chance: 'crit',
+    ability_power: 'ap', heal_shield_power_fraction: 'healout', magic_penetration_flat: 'flatmpen', magic_penetration_fraction: 'mpen', move_speed_flat: 'ms', movement_speed: 'ms',
+  };
+  const seen = new Set(), compared = new Set(), differences = [], superseded = [];
+  for (const row of rows) {
+    const n = row.entity_candidate.split(' / ').map(x => names.get(x) ?? x).find(x => facts[x]);
+    if (!n) continue;
+    const f = read(facts[n]);
+    for (const [label, v] of Object.entries({...row.stats, ...(row.price_gold ? {price_gold: row.price_gold} : {})})) {
+      const k = keys[label], id = `${n} ${k}`;
+      if (!k || !Number.isFinite(v) || seen.has(id)) continue;
+      seen.add(id);
+      compared.add(n);
+      const pct = label.endsWith('_fraction') || ['critical_strike_chance', 'attack_speed_bonus'].includes(label);
+      const patch = k === 'gold' && changes.find(c => c.entity_id === row.identity_candidate?.entity_id && c.field === 'price' && c.before === v);
+      if (patch) superseded.push(id);
+      const want = patch ? patch.after : v * (pct ? 100 : 1), got = f.effects[k]?.[0]?.terms[0]?.v[0];
+      if (!Number.isFinite(got) || Math.abs(want - got) > 1e-6) differences.push(id);
+    }
+  }
+  return {checked: seen.size, entries: compared.size, superseded, differences, unchecked: Object.keys(facts).filter(n => !compared.has(n))};
+}
+
+// Chỉ thời gian hồi chiêu ghi trực tiếp trên ảnh. Tích lượt, hồi sau khi rời giao tranh và chiêu hồi theo đòn đánh không suy từ đây.
+function cooldowns(rows, table, labels) {
+  const names = new Map(Object.entries(labels).map(([k, x]) => [x.vn ?? x, k]));
+  const seen = new Set(), checked = new Set(), differences = [];
+  for (const {entity_candidate: title, facts} of rows) {
+    const n = title.split(' / ').map(s => names.get(s) ?? s).find(k => table[k]);
+    if (!n) continue;
+    seen.add(n);
+    const want = facts.cooldown_s_endpoints ?? (facts.cooldown_s == null ? null : [facts.cooldown_s, facts.cooldown_s]);
+    if (!want) continue;
+    checked.add(n);
+    const got = read(table[n]).cd;
+    if (!got || got[0] !== want[0] || got[1] !== want[1]) differences.push(n);
+  }
+  return {matchedNames: seen.size, checked: checked.size, differences, unmatched: Object.keys(table).filter(n => !seen.has(n))};
+}
+
+// Mốc giờ ở các ảnh ngày 10/12. Ghi cả số xung đột để người kiểm tra đọc lại thông báo chính thức.
+function times(files) {
+  const differences = [];
+  let checked = 0;
+  const check = (n, k, value) => {
+    const key = ['camps', 'epics', 'places', 'minions', 'gains'].find(kind => map[kind][n]);
+    if (map[key]?.[n]?.[k] !== value) differences.push(`${n} ${k}`);
+    checked++;
+  };
+  const get = i => files[i].sample.facts;
+  for (const [index, n] of [[35, 'Gromp'], [36, 'Greater Murk Wolf'], [37, 'Blue Sentinel'], [51, 'Crimson Raptor'], [53, 'Red Brambleback'], [64, 'Krug'], [66, 'Elemental Dragon'], [81, 'Rift Scuttler'], [87, 'Melee Minion'], [90, 'Caster Minion'], [93, 'Cannon Minion'], [98, 'Siege Minion']]) {
+    check(n, 'first', get(index).first_spawn_s); check(n, 'again', get(index).respawn_s);
+  }
+  check('Rift Herald', 'first', get(44).spawn_s); check('Rift Herald', 'until', get(44).despawn_displayed_s);
+  check('Elemental Dragon', 'until', get(68).despawn_s);
+  check('Elder Dragon', 'first', get(107).elder_first_spawn_s_timeline); check('Elder Dragon', 'again', get(78).respawn_s);
+  check('Baron Nashor', 'first', get(106).baron_first_spawn_s); check('Hexgate', 'first', get(60).first_spawn_s);
+  check('Hand of Baron', 'recall', get(43).recall_channel_s);
+  for (const [i, n] of [[37, 'Blue Buff'], [53, 'Red Buff'], [43, 'Hand of Baron'], [78, 'Aspect of the Dragon']]) check(n, 'for', get(i).buff_duration_s);
+  return {checked, differences};
+}
+
+// Cột chỉ số của ảnh 7.3h. So hai đầu của mỗi dãy, không suy ngược bậc giữa, dạng biến hình, điều kiện kích hoạt hay số lần trúng.
+// Khác số có thể do cập nhật sau ảnh, thời gian tích lượt khác hồi chiêu, làm tròn, cộng nhiều đòn hoặc lỗi OCR.
+function ranks() {
+  const grouped = {}, different = [];
+  let total = 0;
+  for (let i = 1; i <= 5; i++) {
+    const csv = source(`core/research/champion-ocr/2026-12-23/qa-full/rank-effective-0${i}.csv`);
+    for (const line of csv.trim().split(/\r?\n/).slice(1)) {
+      total++;
+      // Trong năm tệp này chỉ cột rank_values có dấu phẩy thập phân và được bọc ngoặc kép.
+      const cols = line.replace(/"([\d.,%|]+)"/g, (_, v) => v.replaceAll(',', '.')).split(',');
+      if (cols.length !== 13) throw new Error(`Không đọc được hàng ${cols[0]}`);
+      const [id, , who, key, , , group, values] = cols, name = ({'Ngộ Không': 'Wukong', "K'Sante": "K'Santé"})[who] ?? who;
+      if (!champions[name]?.[key]) continue;
+      const f = read(champions[name][key]), numbers = values.split('|').map(v => Number(v.replace('%', '')));
+      const terms = rows => rows.flatMap(r => r.terms.map(t => t.v)), fx = (...words) => terms(words.flatMap(w => f.effects[w] ?? []));
+      const pairs = {
+        cooldown: f.cd ? [f.cd] : [], resource_cost: fx('mp'), damage: terms(f.damage), healing: fx('heal', 'mend', 'leech', 'vamp'),
+        shield: fx('shield', 'mshield', 'aegis'), slow: fx('slow'), attack_speed: fx('as'), move_speed: fx('ms', 'msp'),
+        armor: fx('armor', 'shred', 'pen', 'resist'), magic_resist: fx('mr', 'mshred', 'mpen', 'resist'),
+      }[group];
+      if (!pairs) continue;
+      const g = grouped[group] ??= {rows: 0, sameNumbers: 0};
+      g.rows++;
+      if (pairs.some(([a, b]) => numbers[0] === a && numbers.at(-1) === b)) g.sameNumbers++;
+      else different.push(`${id} ${name} ${key} ${group}`);
+    }
+  }
+  return {total, grouped, ...(details ? {different} : {})};
+}
+
+const report = coverage();
+if (spawnSync('git', ['cat-file', '-e', `${ref}^{commit}`], {cwd}).status === 0) {
+  const changes = json('core/patches/reported_changes.json').changes.filter(c => c.mode === 'standard_balance' && ['7.3h', '7.3i'].includes(c.patch));
+  const {stats, combat} = json('laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json');
+  const folders = Object.fromEntries(capture('10').folders.map(f => [f.name, f.files]));
+  report.archive = {
+    ref, baseStats: baseStats(stats, changes), ...speedAndRecipes(combat), shopStats: shopStats(changes, folders),
+    spellCooldowns: cooldowns(folders.Spells.map(f => f.sample), core.spells, data.spells),
+    runeCooldowns: cooldowns(folders.Runes.flatMap(f => f.sample.entities), core.runes, data.runes),
+    mapTimes: times(folders['Map Elements']), rankCandidates: ranks(),
+  };
+} else report.archive = 'Thiếu nhánh archive/before-strategist-only ở máy này, bỏ qua đối chiếu với bản cũ.';
+console.log(JSON.stringify(report, null, 2));

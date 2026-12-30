@@ -32,6 +32,7 @@ Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`m
 | `over3` `for5` | sát thương trải trong 3 giây, tác dụng trong 5 giây |
 | `cd14~8` `ch2` | hồi chiêu; tích được 2 lần |
 | `fixedrank` | đã có từ cấp 1 và không nhận điểm nâng. Jayce có năm bậc ở mỗi chiêu cơ bản ([Wiki Tốc Chiến](https://wiki.leagueoflegends.com/en-us/WR:Jayce), [Riot 2.6](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-6/)). Cấp 5 nâng tiếp chiêu ưu tiên, phù hợp với [thứ tự nâng tham khảo](https://thenexus.store/wild-rift/champions/jayce). Chiêu đổi dạng của Nidalee vẫn tăng bậc |
+| `refill45` | tích lại một lượt dùng sau 45 giây. `cd` là thời gian giữa hai lần dùng |
 | `nocd` | không hồi theo thời gian: phải đủ nộ, đủ cộng dồn hoặc nhặt được |
 | `mp55~70` `s:mp12` | năng lượng tiêu hao mỗi lần dùng, mỗi giây khi đang bật. Chiêu cuối không ghi vì Lab chưa cần |
 | `r450` | tầm có nguồn. `@1`–`@4` là tầm ước lượng: sát người, trung bình, xa, rất xa |
@@ -62,7 +63,11 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 - Hệ số tốc độ đánh của Rek'Sai và Sylas chưa có trang nào ghi thẳng, nên tính ngược từ tốc độ đánh cấp 1, cấp 15 và mức tăng 2% mỗi cấp: 0,625 và 0,645. Mức tăng của Rek'Sai lấy từ thông báo 7.3h của Riot, của Sylas từ Wild Rift Core.
 - Cách hoạt động của từng chiêu: ảnh chụp trong game do chủ dự án cung cấp ở bản 7.3h, cập nhật theo thông báo 7.3i của Riot.
 - Thành phần, công thức và 18 ngọc thêm sau: ảnh chụp trong game của chủ dự án, đối chiếu với dữ liệu nhà phát hành Tencent bản 7.3 (phần số của nguồn này đã cũ nên chỉ dùng phần mô tả). Tên tệp hình lấy theo Data Dragon của Riot.
+- Chín phép bổ trợ có thời gian hồi trong ghi chép từ ảnh ngày 10/12/2026 của chủ dự án. Trừng Phạt có hai lượt, hồi một lượt sau 45 giây và cần cách nhau ít nhất 10 giây. Dịch Chuyển vận 3,5 giây và chỉ tới công trình trong 6 phút đầu theo [6.2](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-6-2/), hồi sau 180 giây theo [7.3h](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/). Thiêu Đốt giảm 60% hồi máu trong 5 giây, khớp [2.4](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-4/) về mức giảm.
+- Graves có tốc độ đánh cơ bản và hệ số cùng bằng 0,7, không có phần cộng thêm ở cấp 1, tăng 2,1% mỗi cấp theo bảng cuối [7.3](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/). [7.3f](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/) chỉ đổi giáp. [Lịch sử thay đổi của Graves](https://www.riftpatchnotes.com/champion/graves) không ghi lần thay đổi nào mới hơn. Nội tại trong ảnh 7.3h và trang này đều cho 144% sức mạnh công kích khi trúng cả bốn viên ở cấp 1. Core cộng riêng phần vượt đòn đánh gốc, từ 44% tới 100%. Chưa mô phỏng nạp đạn hay số viên thực sự trúng.
 - Bản đồ: thông báo cập nhật 6.0, 6.2, 7.2c, 7.3, 7.3a, 7.3b, 7.3d, 7.3f, 7.3h của Riot và ảnh chụp trong game của chủ dự án ngày 10/12/2026. Giờ xuất hiện và hồi lại của bùa lấy từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Monster).
+- Trừng Phạt theo [7.3](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/) của Riot. Cộng dồn tài nguyên trong `rules.smite` khác lượt dùng phép. Sau khi tiêu đủ 20 cộng dồn, `after` ghi chu kỳ mới 30 giây và phần trăm tốc chạy trong rừng, trên sông. Bản này còn nêu thêm 20 vàng mỗi bãi sau mốc đó. [7.3f](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3f/) hạ vàng khi tiêu cộng dồn xuống 30 hoặc 55 nếu đủ điều kiện gỡ chênh lệch. Cần kiểm tra trong game khoản thêm 20 vàng có còn áp dụng cùng mức mới. Vì vậy `campGold` ghi riêng số được công bố ở 7.3, chưa cộng vào tiền của người chơi.
+- Đốt quái tính mỗi giây, còn tối đa hai lần sau khi ngừng đánh. Sát thương gốc theo [7.3a](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/) rồi 7.3f. Hệ số giáp và kháng phép cộng thêm đều 20% theo 7.3f. Hệ số máu cộng thêm lấy 4% theo ảnh của chủ dự án ngày 10/12/2026, khác 3% trong bài tiếng Anh 7.3 trước đó. Hồi mỗi giây khi đánh quái tách khỏi hồi khi hạ quái lớn. Chưa dùng các mốc này để suy thời gian dọn rừng.
 - Năm chỗ trên bản đồ từng có nguồn ghi khác nhau, bốn chỗ đầu chốt ngày 28/12/2026 sau khi đọc thông báo từ 7.3 tới 7.3i:
   - Giáp sau khi vỡ một lớp giáp trụ: 20 trong 10 giây. Bản 7.3 đặt 30 trong 20 giây, bản 7.3a giảm xuống. Ảnh trụ ngoài còn ghi đúng số của bản 7.3, tức phần hướng dẫn trong game chưa cập nhật.
   - Rồng Nước: hồi 2,8% máu đã mất mỗi 5 giây. Mức 2% là số trước bản 7.2c.
@@ -78,3 +83,15 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 - Kháng phép từ chiêu của Jax, Leona, Nasus, Kennen, Olaf, Gwen, Jayce từng bị bỏ sót, chỉ ghi giáp; bổ sung ngày 29/12/2026 theo [WildRiftFire](https://www.wildriftfire.com/), đối chiếu Jax, Nasus, Kennen với League of Legends Wiki. Phần cộng thêm khi chiêu cuối của Jax trúng nhiều tướng chưa ghi.
 - 168 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
 - 86 chiêu không ghi tầm. 71 chiêu chỉ tác động lên chính mình, đòn đánh của mình hoặc bản đồ nên không cần; 15 chiêu còn lại (lướt, dịch chuyển hoặc tỏa quanh mình) thì ảnh và Wiki đều không ghi số.
+
+## Đối chiếu ngoại tuyến
+
+Chạy `node yi-lab/audit-core.mjs` ở gốc kho để đếm dữ kiện, vai trò thiếu tỉ lệ thắng, tầm ước lượng, từ lặp và lựa chọn nằm ngoài bộ trang bị hoặc ngọc gốc. Lựa chọn ngoài bộ gốc vẫn có thể được Lab đưa vào theo tình huống. Thêm `--details` để xem từng tầm và các hàng chỉ số theo bậc cần đọc lại.
+
+Nếu máy có bản lưu `archive/before-strategist-only` tại `64d91ff`, lệnh còn đối chiếu ba nhóm sau mà không tải dữ liệu mới.
+
+- Chỉ số và công thức ghép trong gói 7.3g, áp dụng các thay đổi đã ghi của 7.3h và 7.3i cho chỉ số gốc. Tốc độ đánh dùng hệ số riêng của từng tướng. Số làm tròn ở cấp 15 có thể lệch dưới một đơn vị, riêng tốc độ đánh tới 0,001.
+- Giá, chỉ số tĩnh của trang bị, thời gian hồi trực tiếp của phép và ngọc, mốc bản đồ trong ghi chép ảnh của chủ dự án ngày 10–11/12/2026. Một thay đổi giá mới hơn có thể thay số trong ảnh.
+- Cột chỉ số theo bậc trích từ ảnh 7.3h. Chỉ so hai đầu từng dãy với các số trong nhóm tương ứng. Hai đầu trùng vẫn có thể khác đơn vị hoặc điều kiện. Khác số có thể do cách gộp nhiều lượt trúng, thời gian tích lại khác thời gian hồi, lỗi đọc ảnh hoặc cập nhật sau đó.
+
+Cần đọc lại nguồn trước khi sửa. Chẳng hạn, bảng cũ ghi khác giáp và kháng phép của Nidalee, giáp của Ryze, nhưng Core khớp thông báo [7.2b](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2b/) và [7.2c](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2c/) của Riot. Ảnh Cua Kỳ Cục còn ghi giây 85 trong khi [7.3](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/) đã đổi sang giây 90.
