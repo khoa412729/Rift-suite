@@ -18,6 +18,17 @@ function abilities(keys) {
   };
 }
 
+// Một dãy số của ảnh có thể bị điền cả vào lượng cơ bản lẫn hệ số. Chỉ đánh dấu để tra lại đơn vị.
+function repeatedScales() {
+  const rows = [];
+  for (const {id, f} of moves('PQWER')) for (const {terms} of [...f.damage, ...Object.values(f.effects).flat()]) {
+    const [first, ...rest] = terms;
+    if (!first || first.unit || first.v[0] === first.v[1]) continue;
+    for (const t of rest) if (t.unit && t.v.every((x, i) => x === first.v[i])) rows.push(`${id} ${t.unit}`);
+  }
+  return rows;
+}
+
 function coverage() {
   const lanes = Object.entries(builds).flatMap(([n, ls]) => Object.keys(ls).map(l => [n, l]));
   const all = Object.values(builds).flatMap(Object.values).flatMap(b => b.alt ? [b, b.alt] : [b]);
@@ -29,6 +40,7 @@ function coverage() {
     active: abilities('QWER'), passive: abilities('P'), counters: data.counters.length, synergies: data.synergies.length,
     uniqueCounters: new Set(data.counters.map(x => [x.by, x.vs].join('|'))).size,
     uniqueSynergies: new Set(data.synergies.map(x => [x.a, x.b].sort().join('|'))).size,
+    repeatedScales: repeatedScales(),
     repeatedTokens: byName.flatMap(([n, c]) => [...'PQWER'].filter(k => new Set(c[k].split(' ')).size < c[k].split(' ').length).map(k => `${n} ${k}`)),
     metaDate: meta.date, roles: lanes.length, mainRates: lanes.filter(([n, l]) => meta.lanes[l][n]).length,
     otherRates: lanes.filter(([n, l]) => meta.few?.[n]?.[l]).length,
@@ -164,32 +176,42 @@ function times(files) {
 // Cột chỉ số của ảnh 7.3h. So hai đầu của mỗi dãy, không suy ngược bậc giữa, dạng biến hình, điều kiện kích hoạt hay số lần trúng.
 // Khác số có thể do cập nhật sau ảnh, thời gian tích lượt khác hồi chiêu, làm tròn, cộng nhiều đòn hoặc lỗi OCR.
 function ranks() {
-  const grouped = {}, different = [];
-  let total = 0;
+  const grouped = {}, different = [], forms = {}, other = {};
+  const duration = {'Mê Hoặc': 'charm', 'Hất Tung': 'knockup', 'Câm Lặng': 'silence', 'Hoảng Sợ': 'fear', 'Choáng': 'stun', 'Trói Chân': 'root', 'Mù': 'blind'};
+  const skip = (why, key) => { why[key] = (why[key] ?? 0) + 1; };
+  let total = 0, checked = 0;
   for (let i = 1; i <= 5; i++) {
     const csv = source(`core/research/champion-ocr/2026-12-23/qa-full/rank-effective-0${i}.csv`);
     for (const line of csv.trim().split(/\r?\n/).slice(1)) {
       total++;
       // Trong năm tệp này chỉ cột rank_values có dấu phẩy thập phân và được bọc ngoặc kép.
-      const cols = line.replace(/"([\d.,%|]+)"/g, (_, v) => v.replaceAll(',', '.')).split(',');
+      const cols = line.replace(/"([\d.,%|]+)"/g, (_, v) => v.replaceAll(',', ':')).split(',');
       if (cols.length !== 13) throw new Error(`Không đọc được hàng ${cols[0]}`);
-      const [id, , who, key, , , group, values] = cols, name = ({'Ngộ Không': 'Wukong', "K'Sante": "K'Santé"})[who] ?? who;
-      if (!champions[name]?.[key]) continue;
-      const f = read(champions[name][key]), numbers = values.split('|').map(v => Number(v.replace('%', '')));
+      const [id, , who, key, , label, family, values] = cols, name = ({'Ngộ Không': 'Wukong', "K'Sante": "K'Santé"})[who] ?? who;
+      if (!champions[name]?.[key]) { skip(forms, name); continue; }
+      // OCR ghi 1.200 sát thương (một nghìn hai trăm), 1,375 giây và đôi khi 3.5 giây.
+      const numbers = values.split('|').map(v => Number(v.replace('%', '').replace(/^(\d+)\.(\d{3})$/, '$1$2').replace(':', '.')));
+      if (!numbers.every(Number.isFinite)) throw new Error(`Không đọc được số ở ${id}`);
+      const f = read(champions[name][key]), title = label.split('|').at(-1);
+      const group = family === 'duration' && title === 'Thời Gian Tích Trữ' ? 'recharge' : family;
       const terms = rows => rows.flatMap(r => r.terms.map(t => t.v)), fx = (...words) => terms(words.flatMap(w => f.effects[w] ?? []));
+      const kind = duration[title.replace(/^Thời Gian /, '')];
       const pairs = {
-        cooldown: f.cd ? [f.cd] : [], resource_cost: fx('mp'), damage: terms(f.damage), healing: fx('heal', 'mend', 'leech', 'vamp'),
+        cooldown: f.cd ? [f.cd] : [], resource_cost: fx('mp'), damage: terms(f.damage), healing: fx('heal', 'mend', 'leech', 'vamp', 'recover'),
+        recharge: f.charges > 1 && f.cd ? [f.cd] : [],
+        duration: kind ? fx(kind) : title === 'Thời Gian Làm Chậm' ? (f.effects.slow ?? []).map(e => e.for).filter(Boolean) : null,
         shield: fx('shield', 'mshield', 'aegis'), slow: fx('slow'), attack_speed: fx('as'), move_speed: fx('ms', 'msp'),
         armor: fx('armor', 'shred', 'pen', 'resist'), magic_resist: fx('mr', 'mshred', 'mpen', 'resist'),
       }[group];
-      if (!pairs) continue;
+      if (!pairs) { skip(other, group); continue; }
+      checked++;
       const g = grouped[group] ??= {rows: 0, sameNumbers: 0};
       g.rows++;
       if (pairs.some(([a, b]) => numbers[0] === a && numbers.at(-1) === b)) g.sameNumbers++;
       else different.push(`${id} ${name} ${key} ${group}`);
     }
   }
-  return {total, grouped, ...(details ? {different} : {})};
+  return {total, checked, skippedForms: forms, skippedByGroup: other, grouped, ...(details ? {different} : {})};
 }
 
 const report = coverage();

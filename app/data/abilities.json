@@ -38,7 +38,7 @@
   "Heimerdinger": {"W": "shot", "E": "stun shot"},
   "Hwei": {"Q": "shot", "E": "fear root pull shot", "R": "shot"},
   "Irelia": {"Q": "dash", "E": "stun group"},
-  "Janna": {"Q": "knockup group shot", "R": "push group channel"},
+  "Janna": {"Q": "knockup group shot", "R": "push group"},
   "Jarvan IV": {"Q": "knockup dash", "R": "trap group dash"},
   "Jax": {"Q": "dash aimed", "E": "stun group dodge"},
   "Jayce": {"Q": "shot dash onhit", "E": "push aimed"},

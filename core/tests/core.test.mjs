@@ -163,7 +163,13 @@ test('chiêu lao tới, chặn lướt và phải đứng vận: ghi đủ theo 
   for (const [n, k] of [['Olaf', 'E'], ['Hecarim', 'E'], ["K'Santé", 'R'], ['Camille', 'R'], ['Aurora', 'E'], ['Thresh', 'Q']]) has(n, k, 'dash');
   has('Thresh', 'Q', 'needshit');
   has('Taliyah', 'E', 'ground'); has('Lissandra', 'R', 'untouchable');
-  for (const [n, k] of [['Samira', 'R'], ['Aurelion Sol', 'Q'], ['Janna', 'R']]) has(n, k, 'channel');
+  for (const [n, k] of [['Samira', 'R'], ['Aurelion Sol', 'Q'], ['Katarina', 'R']]) has(n, k, 'channel');
+  // Riot 4.3d cho phép Janna di chuyển tự do sau khi bật chiêu cuối.
+  has('Janna', 'R', 'push', 'group', 'mend');
+  const wind = read(champions.Janna.R);
+  assert.equal(wind.has.has('channel'), false);
+  assert.deepEqual(wind.effects.mend[0].for, [3, 3]);
+  assert.deepEqual(wind.effects.mend[0].terms.map(t => [t.unit, ...t.v]), [['', 150, 300], ['ap', 90, 90]]);
   has('Amumu', 'P', 'amp', 'exposed');
 });
 
