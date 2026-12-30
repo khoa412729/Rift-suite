@@ -143,3 +143,21 @@ test('sửa phần trăm máu trong công thức có hệ số kép, giữ nguy�
     assert.deepEqual(found(core.champions.Fiddlesticks, ['Q', 'Damage: ' + value]), [], value);
   }
 });
+
+test('cập nhật đúng loại hút máu, giữ điều kiện và không thay số trùng của loại khác', () => {
+  const update = (name, line) => locate(core.champions[name], [{title: name, lines: [change(line)]}]).facts;
+  const morgana = [{key: 'P', was: 'spellvamp20', now: 'spellvamp15'}], nasus = [{key: 'P', was: 'physvampL6~24', now: 'physvampL5~20'}];
+  for (const line of ['Spell Vamp: 20% → 15%', 'Ability Vamp: 20% → 15%', 'Hút máu từ kỹ năng: 20% → 15%', 'Healing: 20% → 15%']) assert.deepEqual(update('Morgana', line), morgana, line);
+  for (const line of ['Physical Vamp: 20% → 15%', 'Omnivamp: 20% → 15%']) assert.deepEqual(update('Morgana', line), [], line);
+  for (const line of ['Physical Vamp: 6/12/18/24% → 5/10/15/20%', 'Hút máu vật lý: 6/12/18/24% → 5/10/15/20%']) assert.deepEqual(update('Nasus', line), nasus, line);
+  for (const line of ['Hút máu toàn phần: 6/12/18/24% → 5/10/15/20%', 'Spell Vamp: 6/12/18/24% → 5/10/15/20%']) assert.deepEqual(update('Nasus', line), [], line);
+  assert.deepEqual(update('Ambessa', 'Hút máu từ kỹ năng: 12,5/15/17,5% → 13/16/18%'), [{key: 'R', was: 'perm:spellvamp12.5~17.5', now: 'perm:spellvamp13~18'}]);
+  assert.deepEqual(update('Vayne', 'Omnivamp: 10% → 8%'), [{key: 'W', was: 'vamp10', now: 'vamp8'}]);
+});
+
+test('dòng chỉ ghi "hồi máu" đổi được phần hồi theo sát thương dù chỉ có một con số', () => {
+  const update = (name, line) => locate(core.champions[name], [{title: name, lines: [change(line)]}]).facts;
+  assert.deepEqual(update('Camille', 'Healing: 80% → 70%'), [{key: 'W', was: 'leech80', now: 'leech70'}]);
+  assert.deepEqual(update('Fiddlesticks', 'Hồi máu: 40/45/50/55% → 35/40/45/50%'), [{key: 'W', was: 'rawleech40~55', now: 'rawleech35~50'}]);
+  assert.deepEqual(update('Lee Sin', 'Healing: 20/30/40/50% → 15/25/35/45%'), [{key: 'W', was: 'hitvamp20~50', now: 'hitvamp15~45'}]);
+});

@@ -153,7 +153,9 @@ const is = (...words) => t => words.includes(t.word), LOCKS = [[/stun|choang/, '
 const COST = /mana (cost|consum)|nang luong tieu hao|tieu hao nang luong/;
 /** Tên của dòng nói về loại mục nào trong Core. Dòng nào đứng trên thì xét trước. */
 const KINDS = [
-  [/cooldown|hoi chieu/, is('cd')], [COST, is('mp')], [/^price|^gia\b|gia tien/, is('gold')], [/shield|la chan/, t => /shield/i.test(t.word)], [/\bheal(?!th)|hoi mau|hoi phuc/, is('heal', 'mend', 'vamp')], [/slow|lam cham/, is('slow')],
+  // Ba loại hút máu xét trước dòng "hồi máu" chung, vì cùng con số mà khác loại là hai dữ kiện khác nhau.
+  [/spell vamp|ability vamp|hut mau (tu )?k[yi] nang/, is('spellvamp')], [/physical vamp|hut mau vat ly/, is('physvamp', 'vampmiss')], [/omnivamp|hut mau toan phan/, is('vamp')],
+  [/cooldown|hoi chieu/, is('cd')], [COST, is('mp')], [/^price|^gia\b|gia tien/, is('gold')], [/shield|la chan/, t => /shield/i.test(t.word)], [/\bheal(?!th)|hoi mau|hoi phuc/, t => ['heal', 'mend', 'leech', 'rawleech'].includes(t.word) || /vamp$|^vampmiss$/.test(t.word)], [/slow|lam cham/, is('slow')],
   [/attack speed|toc do (danh|tan cong)/, is('as')], [/movement speed|toc do di chuyen/, is('ms', 'msp')], [/haste|diem hoi/, is('haste')], [/shred|penetration|xuyen|giam giap/, t => /shred|pen/.test(t.word)], ...LOCKS.map(([re, w]) => [re, is(w)]),
   [/damage reduction|giam sat thuong/, t => t.word.startsWith('dr')], [/range|\btam\b/, is('r')], [/crit|chi mang/, t => /crit/.test(t.word)], [/^(max(imum)? |bonus |base )?health$|^mau( toi da| cong them)?$/, is('hp')], [/^ability power$|^suc manh phep( thuat)?$/, is('ap')],
   [/^(bonus )?attack damage$|^suc manh cong kich( cong them)?$/, is('ad')], [/^armor and magic|^giap va khang/, is('resist', 'armor', 'mr')], [/^(bonus )?armor$|^giap( cong them)?$/, is('armor')], [/^(bonus )?magic resist\w*$|^khang phep( cong them)?$/, is('mr')], [/damage|sat thuong/, t => Boolean(t.hurts)],
