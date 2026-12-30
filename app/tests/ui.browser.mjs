@@ -376,6 +376,7 @@ test('trong trận: đánh dấu món đã mua thì có món kế tiếp; đủ 
   assert.equal((await all())[0], odd); assert.equal((await all()).length, 6);
   for (let i = 0; i < 5; i++) await a.page.click('#now-buy .items [data-item][aria-pressed=false]');
   assert.equal(await a.has('#next-buy'), false); assert.match(await a.text('#now-buy'), /Đã đủ trang bị/);
+  assert.match(await a.text('#now-buy'), /Từ 10:00, nếu chưa nâng cấp/);
   await a.done();
 });
 

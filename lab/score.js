@@ -322,7 +322,7 @@ function safety(core, u) {
   const spellGuard = added && !u.stacked && charged.effects.spellstack[0].for ? {mr: worth(u, added.terms, u) * (1 + u.sum('mr', true) / 100), count: most(charged, 'spellstack'), duration: mid(charged.effects.spellstack[0].for)} : null;
   return {
     spellGuard, stay: u.fx.reduce((s, f, i) => s * (1 - (u.kept('ten', i) ? (f.effects.ten ?? []).filter(e => !e.when.length).reduce((a, e) => a + u.num(e.terms[0]), 0) : 0) / 100), 1),
-    cleanse: has('cleanse'), guard: has('guard'), stasis: has('stasis'), revive: revival(u, {lethal: true, ready: true}), gain, solid: u.hp + steady('block') + gain * (late('shield') + steady('heal') + OWN * spells.shield), magic: gain * (late('mshield') + OWN * spells.magic), aegis: gain * steady('aegis'),
+    cleanse: has('cleanse'), purges: Math.max(1, steady('cleanse')), guard: has('guard'), stasis: has('stasis'), revive: revival(u, {lethal: true, ready: true}), gain, solid: u.hp + steady('block') + gain * (late('shield') + steady('heal') + OWN * spells.shield), magic: gain * (late('mshield') + OWN * spells.magic), aegis: gain * steady('aegis'),
     cut, activeCut: cut ? wounds(u, core) / 100 : 0, leak: shieldCut(core, u) / 100, tame: u.sum('weakall') / 100 * 0.9, spread: (1 - u.sum('delay') / 100 * 0.6) * (1 - spells.during),
   };
 }
@@ -330,6 +330,21 @@ function safety(core, u) {
 /** Kỳ vọng thời gian gỡ được nếu dùng đúng vào hiệu ứng nặng nhất đã trúng. */
 function longest(list, focus) {
   return list.sort((a, b) => b - a).reduce((sum, w, i) => sum + w * focus * (1 - focus) ** i, 0);
+}
+
+// Nếu có cả chiêu và trang bị thì dùng vào hai lần trúng khác nhau.
+// Trước mỗi hiệu ứng, xác suất còn lượt bằng xác suất đã trúng ít hơn số lượt đang có.
+export function cleansedTime(list, focus, uses) {
+  if (!list.length || !Number.isSafeInteger(uses) || uses < 1) return 0;
+  if (uses === 1) return longest(list, focus);
+  const count = Math.min(list.length, uses), chance = Array(count).fill(0);
+  chance[0] = 1;
+  let total = 0;
+  for (const w of list.sort((a, b) => b - a)) {
+    total += w * focus * chance.reduce((s, p) => s + p, 0);
+    for (let i = count - 1; i >= 0; i--) chance[i] += focus * ((chance[i - 1] ?? 0) - chance[i]);
+  }
+  return total;
 }
 
 /** Tình huống món đang sẵn sàng. Trận phải kéo dài qua cả thời điểm gục và thời gian nằm chờ.
@@ -367,7 +382,7 @@ export function effort(core, u, team, front, focus = FOCUS) {
     if (full) full.push(w);
     if (loose && w > firm[i]) loose.push(w - firm[i]);
   }
-  const chain = 1 - Math.min(0.6, all * (1 - focus) * 0.5 / length), stuck = Math.max(0, all * focus - (loose ? longest(loose, focus) * 0.8 : 0) - (full ? longest(full, focus) * 0.5 : 0)) / chain;
+  const chain = 1 - Math.min(0.6, all * (1 - focus) * 0.5 / length), stuck = Math.max(0, all * focus - (loose ? cleansedTime(loose, focus, own.purges) * 0.8 : 0) - (full ? longest(full, focus) * 0.5 : 0)) / chain;
   // Kiệt Sức làm một tướng địch yếu đi trong vài giây: có ích khi người gây nhiều sát thương áp sát được, và địch càng nhiều người như thế thì càng dễ có lúc dùng.
   let top = 0;
   if (own.tame) for (let i = 0; i < count; i++) if (foes[i].dives) { const [o] = met[i]; top = Math.max(top, (o.p + o.m + o.t) / total); }

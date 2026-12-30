@@ -64,6 +64,13 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Trên bộ đề cố định được 1.339/1.367, giữ nguyên kết quả đúng hoặc sai ở từng câu so với #66. Có 244 bộ đổi đầu ra, 38 chỉ thay thứ tự. Hai vị trí của Olaf chỉ qua ở bản thử chưa giới hạn thời gian đánh tiếp sau khi hồi sinh. Không ghi nhận hai câu này. Không thay đáp án hoặc sàn trên main.
 - `node yi-lab/audit-effects.mjs --details` tách 4.939 lần đổi số, 3.519 lần gỡ hiệu ứng và 223 lần đổi thời lượng. Kiểm soát 207/207 cặp tướng và đường, phản ứng của HP, giáp, kháng phép cùng chiều. `fit` cho 0,730 và 0,760. `bench` cho 364/500 và 75/111, thứ hạng 0,7004 và 0,6514. Phép so hai đầu trên cùng 1.473 dãy còn 244 khác. Thay đổi cách tính hay điểm số đều chưa xác nhận được cơ chế trong game.
 
+#### Luật mua và biến đổi trang bị
+
+- [#67](https://github.com/khoa412729/Rift-suite/pull/67) đã gộp tại `35a13ac`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52778649478) đạt 4/4. Review tự động về sau phát hiện bộ đọc bản vá chưa đọc được hệ số ghép trong cùng một công thức. Ví dụ gồm máu hiện tại nhân theo phép và hệ số chí mạng của trang bị. Giữ ca này trong nhóm kiểm cập nhật trang bị.
+- Ghi đủ 151 đường ghép gồm 41 đường cho thành phần. `node core/check-shop.mjs` đối chiếu 151 đường theo biểu tượng, 150 theo tên trong gói lưu trữ. Trên ảnh, giá khác 7.3i dùng giá Riot mới hơn cho Bão Tố và Tro Tàn Định Mệnh. Ba công thức khác nguồn cũ giữ cả hai căn cứ trong [Core](../core/README.md#cửa-hàng-và-điều-kiện-biến-đổi). Chưa biết cách làm tròn tiền bán và có được tích lần thứ ba trong 10 giây của Vòng Thì Thầm.
+- Đưa các nhóm mua về Core. Dây Chuyền Chuộc Tội là món kích hoạt, Vòng Thì Thầm thuộc hệ Nước Mắt. Thử 144 tướng × 5 đường × 5 chế độ với một đội hình địch cố định, thay khi trùng người. Trước điều chỉnh có 100 bộ chứa hai kích hoạt, sau điều chỉnh 0/3.600. Lời nhắc nâng giày đọc thời gian và chênh giá từ Core, không giả định người chơi đã đủ thời gian hay chưa nâng.
+- Khi sửa luật mua, bộ Milio gặp nhiều khống chế từng đạt nhờ đề xuất cả Chuộc Tội và Chuông. Lab gom chiêu và trang bị có thể giải cho đồng đội thành một nút. Nay tính hai nguồn độc lập khi có hai lần trúng, không gỡ hai lần một khống chế. Giữ nguyên đề, nhóm mua và sàn.
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.
