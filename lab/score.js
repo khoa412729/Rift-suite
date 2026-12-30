@@ -176,3 +176,27 @@ export const usualTeams = (core, me) => once(core, `usual ${me}`, () => Array.fr
   });
   return team;
 }));
+
+/** Bù chỗ còn trống ở đội địch bằng người thường gặp ở đúng đường đó. Giữ những ô mẫu còn hợp lệ trước
+ *  để một tướng đi được nhiều đường không chiếm hai chỗ. Hết người để bù thì để trống. */
+export function fillTeam(teams, i, foes, skip, core) {
+  const out = {...foes}, used = new Set([...Object.values(foes), ...skip]);
+  for (const lane of LANES) if (!out[lane] && teams[i][lane] && !used.has(teams[i][lane])) {
+    out[lane] = teams[i][lane];
+    used.add(out[lane]);
+  }
+  for (const lane of LANES) if (!out[lane]) {
+    for (let k = 1; k < teams.length; k++) {
+      const name = teams[(i + k) % teams.length][lane];
+      if (name && !used.has(name)) { out[lane] = name; used.add(name); break; }
+    }
+    // Một bảng quá lệch có thể chỉ sinh ra một người mỗi đường trong cả 61 đội.
+    // Hết người trong mẫu thì xét những tướng còn tỉ lệ chọn dương ở đường đó.
+    if (!out[lane] && core) {
+      const rest = Object.entries(core.meta.lanes[lane]).filter(([n, r]) => r[1] > 0 && known(core, n) && core.builds[n]?.[lane] && !used.has(n));
+      const [name] = rest.sort((a, b) => b[1][1] - a[1][1])[0] ?? [];
+      if (name) { out[lane] = name; used.add(name); }
+    }
+  }
+  return out;
+}

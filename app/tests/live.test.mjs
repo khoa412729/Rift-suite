@@ -346,3 +346,44 @@ test('đã đủ sáu món và có giảm hồi máu: đổi món khác không �
     assert.ok(after.filter(n => data.items[n].gives.includes('antiheal')).length <= 1, after.join());
   }
 });
+
+test('một món đã mua thay cả nhóm xuyên giáp và giảm hồi máu vẫn có đủ sáu ô', () => {
+  const m = play('baron', 'Aatrox', [null, 'Vi', 'Orianna', 'Jinx', 'Lulu'], ['Dr. Mundo', 'Warwick', 'Vladimir', 'Samira', 'Soraka']);
+  const bought = ['Mortal Reminder'], {kit} = now(m, {bought}), names = kit.items.map(i => i.name);
+  assert.equal(new Set(names).size, 6, names.join());
+  assert.equal(names.filter(n => data.items[n].group === 'armorPen').length, 1);
+  assert.equal(names.filter(n => data.items[n].gives.includes('antiheal')).length, 1);
+  assert.deepEqual(kit.items.filter(i => i.owned).map(i => i.name), bought);
+});
+
+test('đã mua món khác: còn chỗ thì giữ những món có lý do đối phó đội địch', () => {
+  const m = play('mid', 'Ahri', ['Malphite', 'Vi', null, 'Jinx', 'Lulu'], ['Ornn', 'Sion', 'Galio', "Cho'Gath", 'Braum']);
+  const bought = ["Rylai's Crystal Scepter"], keep = m.loadout.items.filter(i => i.note).map(i => i.name);
+  assert.ok(keep.length && keep.length < 5 && !m.loadout.items.some(i => bought.includes(i.name)));
+  const {kit} = now(m, {bought}), names = kit.items.map(i => i.name);
+  assert.equal(new Set(names).size, 6);
+  assert.ok(keep.every(n => names.includes(n)), `mất ${keep.filter(n => !names.includes(n))}`);
+});
+
+test('tướng hồi máu đang mạnh: ưu tiên món có cùng tác dụng đã chọn, không mua cả hai', () => {
+  const m = play('baron', 'Nasus', [null, 'Vi', 'Orianna', 'Jinx', 'Lulu'], ['Aatrox', 'Warwick', 'Vladimir', 'Samira', 'Soraka']);
+  const heals = i => data.items[i.name].gives.includes('antiheal'), chosen = m.loadout.items.find(heals)?.name;
+  assert.ok(chosen);
+  const {kit} = now(m, {foe: 'Warwick'});
+  assert.deepEqual(kit.items.filter(heals).map(i => i.name), [chosen]);
+  assert.equal(kit.answer, chosen);
+  const next = now(m, {foe: 'Warwick', bought: m.loadout.items.slice(0, 2).map(i => i.name)}).kit.next;
+  assert.equal(next.name, chosen);
+  assert.equal(next.why, 'Warwick hồi máu nhiều.');
+});
+
+test('hỗ trợ đã mua năm món thường: giữ nguyên món đã mua và dành ô cuối cho giày', () => {
+  const m = play('support', 'Braum', ['Malphite', 'Vi', 'Ahri', 'Caitlyn'], FOES);
+  const bought = ["Warmog's Armor", 'Thornmail', 'Heartsteel', 'Force of Nature', 'Frozen Heart'];
+  for (const foe of [null, 'Yasuo']) {
+    const {kit} = now(m, {bought, foe});
+    assert.equal(kit.items.length, 6);
+    assert.deepEqual(kit.items.filter(i => i.owned).map(i => i.name), bought);
+    assert.ok(data.items[kit.next?.name]?.boots);
+  }
+});

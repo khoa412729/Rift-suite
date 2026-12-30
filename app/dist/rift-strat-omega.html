@@ -1557,7 +1557,27 @@ used.add(team[lane]);
 return team;
 }));
 
-return {mean, LANES, rhythm, strike, grind, teamOf, effort, score, usualTeams};
+function fillTeam(teams, i, foes, skip, core) {
+const out = {...foes}, used = new Set([...Object.values(foes), ...skip]);
+for (const lane of LANES) if (!out[lane] && teams[i][lane] && !used.has(teams[i][lane])) {
+out[lane] = teams[i][lane];
+used.add(out[lane]);
+}
+for (const lane of LANES) if (!out[lane]) {
+for (let k = 1; k < teams.length; k++) {
+const name = teams[(i + k) % teams.length][lane];
+if (name && !used.has(name)) { out[lane] = name; used.add(name); break; }
+}
+if (!out[lane] && core) {
+const rest = Object.entries(core.meta.lanes[lane]).filter(([n, r]) => r[1] > 0 && known(core, n) && core.builds[n]?.[lane] && !used.has(n));
+const [name] = rest.sort((a, b) => b[1][1] - a[1][1])[0] ?? [];
+if (name) { out[lane] = name; used.add(name); }
+}
+}
+return out;
+}
+
+return {mean, LANES, rhythm, strike, grind, teamOf, effort, score, usualTeams, fillTeam};
 })();
 const $lab_role = (() => {
 const {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} = $lab_unit;
@@ -2225,7 +2245,7 @@ return {ABILITY, KEY, speak};
 const $lab_aid = (() => {
 const {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} = $lab_unit;
 const {HARD, LOCK, isFrontline, lasts, leansOnAttacks, swell, trouble} = $lab_fight;
-const {rhythm, teamOf, usualTeams, effort, strike, mean} = $lab_score;
+const {rhythm, teamOf, usualTeams, fillTeam, effort, strike, mean} = $lab_score;
 
 const SPREAD = 0.55, LAND = 0.75, UP = 0.7;
 const attaches = (core, name) => kitOf(core, name).some(({f}) => f.has.has('untouchable') && f.has.has('ally'));
@@ -2291,10 +2311,12 @@ function followOf(core, mates) {
 const rows = mates.flatMap(who => kitOf(core, who).filter(({key, f}) => key !== 'P' && f.has.has('group') && !f.has.has('cond')).flatMap(({key, f}) => HARD.filter(k => f.has.has(k)).map(k => ({who, key, w: LOCK[k] * lasts(f, k) * (f.has.has('unstoppable') ? 1.3 : 1)}))));
 return rows.sort((a, b) => b.w - a.w)[0] ?? null;
 }
-function ridePlan(core, {me, lane, allies, enemies, strong = [], live = false}) {
+function ridePlan(core, {me, lane, allies, enemies, strong = [], live = false, bans = []}) {
 if (!known(core, me) || !attaches(core, me)) return null;
 const mates = only(core, allies), foes = only(core, enemies), b = usualOf(core, me, lane), u = unit(core, me, b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : []), kit = kitOf(core, me).filter(k => k.key !== 'P');
-const full = live && Object.keys(foes).length > 0 || LANES.every(l => foes[l]), taken = Object.values({...mates, ...foes}), teams = full ? [foes] : usualTeams(core, me).filter((_, i) => i % STEP === 0).map(t => Object.fromEntries(LANES.filter(l => foes[l] || !taken.includes(t[l])).map(l => [l, foes[l] ?? t[l]])));
+const full = live && Object.keys(foes).length > 0 || LANES.every(l => foes[l]), usual = full ? [] : usualTeams(core, me);
+const skip = [me, ...bans, ...Object.values(mates)], teams = full ? [foes] : usual.flatMap((_, i) => i % STEP ? [] : [fillTeam(usual, i, foes, skip, core)]).filter(t => LANES.some(l => t[l]));
+if (!teams.length) return null;
 const all = teams.map(t => hosts(core, u, mates, t, foes)), of = (who, k) => mean(all.map(l => Number(l.find(x => x.who === who)[k]))), names = Object.values(mates).sort((x, y) => strong.includes(y) - strong.includes(x) || of(y, 'gain') - of(x, 'gain')), [host = null, next = null] = names, [top = null] = [...names].sort((x, y) => of(y, 'lift') - of(x, 'lift'));
 const up = swell(strong), near = Object.values(foes), locks = near.flatMap(n => trouble(core, host ?? me, n)).filter(x => x.group === 'lock').sort((x, y) => y.w * up(y.who) - x.w * up(x.who)), team = near.length && host ? teamOf(core, host, foes, foes) : null;
 const rush = team ? team.foes.filter(f => f.dives).sort((x, y) => y.force * up(y.u.name) - x.force * up(x.u.name)).map(f => f.u.name) : [], [danger] = locks, across = BOT.map(l => foes[l]).filter(Boolean);
@@ -2313,7 +2335,7 @@ const $lab_gear = (() => {
 const {read} = $lab_read;
 const {once, known, most, unit, usualOf, factsOf} = $lab_unit;
 const {isFrontline} = $lab_fight;
-const {mean, LANES, teamOf, usualTeams, effort, score} = $lab_score;
+const {mean, LANES, teamOf, usualTeams, fillTeam, effort, score} = $lab_score;
 const {role, sides} = $lab_role;
 const {edge: laneEdge} = $lab_meet;
 const {gives, shared, attaches, gift, hosts, hosted} = $lab_aid;
@@ -2335,14 +2357,23 @@ const special = (core, n) => { const {has} = read(core.items[n] ?? ''); return [
 const FEW = 11;
 const SELF = 0.35, FRONT = 0.7, MATES = [0.6, 0.3], EVEN = 0.95;
 const helper = (core, me, base) => gives(core, me) && (attaches(core, me) || base.items.filter(n => shared(core, n)).length > 1);
-function scale(core, {me, lane, enemies, allies = {}, strong = []}, base) {
+function scale(core, {me, lane, enemies, allies = {}, strong = [], bans = []}, base) {
 const front = isFrontline(core, me, lane), usual = usualTeams(core, me), only = m => Object.fromEntries(Object.entries(m).filter(([, n]) => known(core, n))), seen = only(enemies), near = only(allies), aids = helper(core, me, base), rides = aids && attaches(core, me), memo = new Map();
 const plain = aids ? unit(core, me, [...base.runes, base.boots, ...base.items.slice(0, 3)]) : null;
-const matesOf = (i, foes, have) => { const out = {}, used = new Set([me, ...Object.values(foes), ...Object.values(have)]); for (const l of LANES) if (l !== lane) { out[l] = have[l] ?? Array.from({length: usual.length}, (_, k) => usual[(i * 4 + 7 + k) % usual.length][l]).find(n => !used.has(n)); used.add(out[l]); } return out; };
+const context = `${me} ${lane} ${plain?.parts ?? ''}`;
+const matesOf = (i, foes, have, skip) => { const out = {}, used = new Set([me, ...Object.values(foes), ...Object.values(have), ...skip]); for (const l of LANES) if (l !== lane) { out[l] = have[l] ?? Array.from({length: usual.length}, (_, k) => usual[(i * 4 + 7 + k) % usual.length][l]).find(n => !used.has(n)); used.add(out[l]); } return out; };
 const even = ([a, b, c, ...rest]) => b?.near && c && !c.near && c.gain > b.gain * EVEN ? [a, c, b, ...rest] : [a, b, c, ...rest].filter(Boolean);
 const helped = list => rides ? [list.find(h => h.present && strong.includes(h.who)) ?? list[0]].filter(Boolean) : lane !== 'support' || list.findIndex(h => h.lane === 'dragon') < 2 ? even(list).slice(0, 2) : [list.find(h => h.lane === 'dragon'), list[0]];
-const match = (i, foes, have, real) => ({team: teamOf(core, me, foes, real), mates: aids ? helped(hosts(core, plain, matesOf(i, foes, have), foes, real, have)).map((h, k) => ({...h, part: rides ? 1 : MATES[k], team: teamOf(core, h.who, foes, real)})) : []});
-const teams = (left, step = 1) => LANES.every(l => left[l]) ? [match(0, left, near, left)] : usual.map((t, i) => [t, i]).filter(([, i]) => i % step === 0).map(([t, i]) => match(i, Object.fromEntries(LANES.map(l => [l, left[l] ?? t[l]])), near, left)), now = teams(seen), refs = once(core, `refs ${me} ${lane} ${aids}`, () => usual.map((t, i) => match(i, t, {}, {})));
+const match = (i, foes, have, real, skip = []) => ({team: teamOf(core, me, foes, real), mates: aids ? helped(hosts(core, plain, matesOf(i, foes, have, skip), foes, real, have)).map((h, k) => ({...h, part: rides ? 1 : MATES[k], team: teamOf(core, h.who, foes, real)})) : []});
+const skip = [me, ...bans, ...Object.values(seen), ...Object.values(near)];
+const teams = (left, step = 1) => LANES.every(l => left[l]) ? [match(0, left, near, left, skip)] : usual.flatMap((_, i) => {
+if (i % step) return [];
+const foes = fillTeam(usual, i, left, skip, core);
+return LANES.some(l => foes[l]) ? [match(i, foes, near, left, skip)] : [];
+});
+const now = teams(seen);
+if (!now.length) return null;
+const refs = once(core, `refs ${context}`, () => usual.map((t, i) => match(i, t, {}, {})));
 const units = new Map(), id = (parts, drop) => `${parts.join()}|${drop ?? ''}`;
 const over = (list, parts, drop) => {
 const k = id(parts, drop);
@@ -2350,7 +2381,7 @@ if (!units.has(k)) { const u = unit(core, me, parts, drop); units.set(k, {u: {..
 const {u, given, close} = units.get(k);
 return list.map(({team, mates}) => (rides ? 0 : (aids ? front ? FRONT : SELF : 1) * score(effort(core, u, team, front), front)) + mates.reduce((s, m) => { const x = hosted(core, m.who, m.lane, m.lane === 'dragon' ? close : given, m.present); return s + m.part * score(effort(x.core, x, m.team, m.front), m.front); }, 0));
 };
-const here = (parts, drop) => { const k = id(parts, drop); if (!memo.has(k)) memo.set(k, over(now, parts, drop)); return memo.get(k); }, normal = (parts, drop) => once(core, `normal ${me} ${lane} ${id(parts, drop)}`, () => over(refs, parts, drop));
+const here = (parts, drop) => { const k = id(parts, drop); if (!memo.has(k)) memo.set(k, over(now, parts, drop)); return memo.get(k); }, normal = (parts, drop) => once(core, `normal ${context} ${id(parts, drop)}`, () => over(refs, parts, drop));
 const beside = (have, name) => have.filter(n => n !== name && !(isBoots(core, name) && isBoots(core, n)));
 const weigh = (have, name) => {
 const from = beside(have, name), gain = (a, b) => a.map((v, i) => v - b[i]), runs = gain(normal([...from, name], null), normal(from, null)), got = mean(gain(here([...from, name], null), here(from, null)));
@@ -2377,7 +2408,10 @@ return top ? {...found, who: [top.who]} : null;
 }
 const part = list => mean(over(list, parts, null)) - mean(over(list, parts, words));
 const deals = ([lane, who]) => { const {magic} = TWIN[found.kind] ? role(core, who, lane) : {magic: 0.5}; return found.kind === 'magic' ? magic > 0.4 : found.kind !== 'physical' || magic < 0.6; };
-const whole = part(now), rows = Object.entries(seen).filter(deals).map(([lane, who]) => ({who, lost: whole - part(teams({...seen, [lane]: null}, FEW))})).sort((a, b) => b.lost - a.lost);
+const whole = part(now), rows = Object.entries(seen).filter(deals).flatMap(([lane, who]) => {
+const left = teams({...seen, [lane]: null}, FEW);
+return left.length ? [{who, lost: whole - part(left)}] : [];
+}).sort((a, b) => b.lost - a.lost);
 const bare = old ? [...beside(have, name), old] : beside(have, name), sum = list => mean(over(list, parts, null)) - mean(over(list, bare, null)), full = sum(now), blamed = rows.filter((x, i) => !i || x.lost > rows[0].lost * 0.4).slice(0, 3).map(x => x.who);
 const real = n => { const [lane] = Object.entries(seen).find(([, x]) => x === n); return sum(teams({...seen, [lane]: null}, FEW)) < full + NOISE; };
 let who = blamed.filter(real);
@@ -2416,15 +2450,17 @@ const guarded = (core, {me, lane, allies}, base) => lane === 'support' && !helpe
 
 function gearPlan(core, draft, base, {clash = () => false, keep = 3, limit = 3, sure = SURE} = {}) {
 const aids = known(core, draft.me) && helper(core, draft.me, base);
-if (!known(core, draft.me) || !Object.values({...draft.enemies, ...aids ? draft.allies : {}}).some(n => known(core, n))) return null;
+if (!known(core, draft.me) || !Object.values(draft.enemies).some(n => known(core, n)) && !(aids && Object.values(draft.allies ?? {}).some(n => known(core, n)))) return null;
 const options = [...new Set([...base.items, ...base.pool ?? [], ...base.first ?? []])], conflicts = [];
 for (let i = 0; i < options.length; i++) for (let j = 0; j < i; j++) if (clash(options[i], options[j])) conflicts.push([i, j]);
-const mates = aids ? LANES.map(l => draft.allies?.[l]) : guarded(core, draft, base), strong = aids && attaches(core, draft.me) ? mates.filter(n => draft.strong?.includes(n)) : null;
-const key = JSON.stringify([draft.me, draft.lane, LANES.map(l => draft.enemies[l]), mates, strong, base.items, base.boots, base.runes, base.spells, base.pool, base.first, conflicts, keep, limit, sure]);
+const mates = LANES.map(l => draft.allies?.[l]), strong = aids && attaches(core, draft.me) ? mates.filter(n => draft.strong?.includes(n)) : null;
+const key = JSON.stringify([draft.me, draft.lane, LANES.map(l => draft.enemies[l]), mates, strong, draft.bans, base.items, base.boots, base.runes, base.spells, base.pool, base.first, conflicts, keep, limit, sure]);
 return once(core, `plan ${key}`, () => choose(core, draft, base, clash, keep, limit, sure));
 }
 function choose(core, draft, base, clash, keep, limit, sure) {
-const wall = keep < 2, {weigh, worth, why, cause, front} = scale(core, draft, base), [opener] = base.items, out = {items: base.items.map((name, at) => ({name, at, cause: null})), boots: {name: base.boots, cause: null}, runes: [...base.runes], spells: [...base.spells], causes: {}, changes: 0};
+const by = scale(core, draft, base);
+if (!by) return null;
+const wall = keep < 2, {weigh, worth, why, cause, front} = by, [opener] = base.items, out = {items: base.items.map((name, at) => ({name, at, cause: null})), boots: {name: base.boots, cause: null}, runes: [...base.runes], spells: [...base.spells], causes: {}, changes: 0};
 const hits = !front || role(core, draft.me, draft.lane).harm >= HARM, around = but => [...out.runes, out.boots.name, out.spells[1], out.items[0].name, ...out.items.filter(i => i.at && i.cause).map(i => i.name)].filter(n => n !== but);
 const shelter = (a, b) => hits && [a, b].every(n => plates(core, n) >= 25) && (armed(core, b) || !armed(core, a)) && covers(core, a, 'magic') !== covers(core, b, 'magic');
 const pick = (by, have, old, options, least) => {
@@ -2439,7 +2475,7 @@ if (twin > 0) out.items[twin] = {name: opener, at: twin, cause: null};
 }
 const shoes = out.changes < limit ? better(base.boots, BOOTS.filter(n => core.items[n]), SAFE) : null;
 if (shoes) { out.boots = shoes; out.changes++; }
-const shooter = guarded(core, draft, base), kept = shooter && usualOf(core, shooter, 'dragon'), aid = kept && scale(core, {me: shooter, lane: 'dragon', enemies: draft.enemies}, kept), forCarry = (old, options, least) => pick(aid, [...kept.runes, kept.boots, ...kept.items.slice(0, 3)], old, options, least);
+const shooter = guarded(core, draft, base), kept = shooter && usualOf(core, shooter, 'dragon'), aid = kept && scale(core, {...draft, me: shooter, lane: 'dragon', allies: {...draft.allies, dragon: null, support: draft.me}}, kept), forCarry = (old, options, least) => pick(aid, [...kept.runes, kept.boots, ...kept.items.slice(0, 3)], old, options, least);
 for (const [list, options] of [[out.spells, SPELLS(draft.lane)], [out.runes, RUNES]]) {
 const at = list.findIndex(n => options.includes(n)), won = at >= 0 && (aid && list === out.spells ? forCarry : better)(list[at], options === RUNES ? ['Perseverance'] : options, list === out.spells && draft.lane === 'support' ? 1 : KEEP);
 if (won) { list[at] = won.name; out.causes[won.name] = won.cause; }
@@ -4517,6 +4553,7 @@ function swapsFor(data, type, items, enemies) {
 const out = [];
 for (const {item, when} of needs(data, type, enemies)) {
 if (items.some(i => i.name === item) || out.some(s => s.item === item)) continue;
+if (data.items[item].gives.includes('antiheal') && items.some(i => data.items[i.name].gives.includes('antiheal'))) continue;
 const at = roomFor(data, items, item);
 if (at >= 0) out.push({item, out: items[at].name, when: `${when}.`});
 }
@@ -5854,6 +5891,7 @@ return [
 function rideTalk(data, now, ally, gone, leave) {
 const p = rideLines(data, now), usual = rideLines(data, {...now, strong: []})?.host;
 if (gone) return [p ? `Tạm bám ${p.host}, chuyển sang ${ally} ngay khi ${ally} trở lại.` : `Bám ${ally} ngay khi ${ally} trở lại.`];
+if (!p) return [];
 if (p.host !== ally) return [`${ally} gây ít sát thương hơn: vẫn bám ${p.host}${leave ? '' : `, vào giao tranh ngay sau ${ally}`}.`];
 return [usual === ally ? `Bám ${ally} liên tục, dành mọi chiêu cho ${ally}.` : `Bám ${ally} thay cho ${usual}: giúp người đang mạnh nhất có lợi hơn.`];
 }
@@ -5891,13 +5929,28 @@ case 'baron': return `${left}${no}: lấy Baron, chưa có Baron thì lấy Rồ
 function kitNow(data, draft, live, fed) {
 const b = makeBuild(data, draft, live.self === 'even' ? 'match' : live.self), item = n => data.items[n], bought = [...new Set(live.bought)].filter(n => item(n) && !item(n).start).slice(0, 6), clash = (n, l) => l.some(x => x !== n && (item(x).boots && item(n).boots || item(x).group && item(x).group === item(n).group));
 const quest = i => item(i.name).group === 'quest', first = b.items.find(i => !quest(i)), cures = n => item(n).gives.includes('antiheal'), cured = bought.some(cures);
-const useless = n => bought.includes(n) || clash(n, bought) || cured && cures(n), rest = b.items.filter(i => !useless(i.name)), need = fed?.item && !useless(fed.item) ? fed.item : null;
+const useless = n => bought.includes(n) || clash(n, bought) || cured && cures(n), rest = b.items.filter(i => !useless(i.name));
+const wanted = fed?.item && cures(fed.item) ? rest.find(i => cures(i.name))?.name ?? fed.item : fed?.item;
+const need = wanted && !useless(wanted) ? wanted : null;
 const begun = bought.some(n => !item(n).boots && !quest({name: n})), early = i => quest(i) || i.name === first.name && !begun || item(i.name).boots;
 if (need && bought.length < 6) {
 const at = rest.findIndex(i => i.name === need), out = at < 0 ? roomFor(data, rest, need) : at;
 if (out >= 0 && !(rest[out].name === first.name && at < 0)) { const [old] = rest.splice(out, 1); rest.splice(rest.filter(early).length, 0, at < 0 ? {name: need, note: null} : old); }
 }
-while (bought.length + rest.length > 6) rest.splice(Math.max(rest.findLastIndex(i => !i.note && !early(i) && i.name !== need), rest.length - 1 - (item(rest.at(-1).name).boots ? 1 : 0)) , 1);
+while (bought.length + rest.length > 6) {
+const last = rest.findLastIndex(i => !i.note && !early(i) && i.name !== need);
+const spare = rest.findLastIndex(i => !quest(i) && !item(i.name).boots && i.name !== need);
+const at = last >= 0 ? last : spare >= 0 ? spare : rest.findLastIndex(i => !item(i.name).boots);
+rest.splice(at >= 0 ? at : rest.length - 1, 1);
+}
+if (bought.length + rest.length < 6) {
+const base = makeBuild(data, draft, b.useAlt ? 'alt' : 'base'), spare = [...base.items.map(i => i.name), ...data.pools[b.type] ?? []];
+for (const name of spare) {
+if (bought.length + rest.length >= 6) break;
+const plan = rest.map(i => i.name);
+if (item(name) && !item(name).boots && item(name).group !== 'quest' && !useless(name) && !plan.includes(name) && !clash(name, plan) && !(cures(name) && plan.some(cures))) rest.push({name, note: null});
+}
+}
 const mark = ({name}) => ({name, tag: item(name).boots ? 'Giày' : item(name).group === 'quest' ? 'Nhiệm vụ' : null}), items = [...bought.map(name => ({...mark({name}), owned: true})), ...rest.map(i => ({...mark(i), owned: false}))], next = rest.find(i => !quest(i)) ?? null, answer = need && rest.some(i => i.name === need) ? need : null, said = next && (next.name === answer ? fed.why : next.note ? `${next.note[0].toUpperCase()}${next.note.slice(1)}.` : null);
 const trades = next ? [] : [need && {item: need, when: fed.why}, ...b.swaps].filter((x, i, l) => x && !bought.includes(x.item) && !(cured && cures(x.item)) && l.findIndex(y => y && y.item === x.item) === i).map(x => ({item: x.item, out: bought[roomFor(data, bought.map(name => ({name, note: b.items.find(i => i.name === name)?.note ?? null})), x.item)], when: x.when})).filter(x => x.out).slice(0, 3);
 const soon = !next ? null : next.early ?? (next.name === answer ? ['burst', 'lock', fed.kind].map(k => earlyPart(data, answer, k)).find(Boolean) : null);

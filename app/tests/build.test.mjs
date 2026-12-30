@@ -222,3 +222,12 @@ test('tướng đẩy lẻ gặp đối thủ khó cản: đổi ngọc phòng t
   assert.ok(!has(at('Fiora', 'Jax'), 'Demolish') && !has(at('Malphite', 'Volibear'), 'Demolish') && !has(build('baron', 'Fiora', [], []), 'Demolish'));
   for (const b of [easy]) assert.equal(new Set(b.runes).size, 5);
 });
+
+test('đã khắc chế hồi máu thì không gợi ý đổi thêm món cùng hiệu ứng', () => {
+  const heals = n => data.items[n].gives.includes('antiheal'), enemies = ['Aatrox', 'Warwick', 'Vladimir', 'Samira', 'Soraka'];
+  for (const [me, lane] of [['Nasus', 'baron'], ['Senna', 'support'], ['Urgot', 'baron']]) {
+    const b = build(lane, me, [], enemies), have = names(b);
+    assert.equal(have.filter(heals).length, 1, me);
+    for (const {out, item} of b.swaps) assert.ok([...have.filter(n => n !== out), item].filter(heals).length <= 1, `${me} đổi ${out} lấy ${item}`);
+  }
+});

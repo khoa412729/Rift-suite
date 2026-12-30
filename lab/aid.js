@@ -1,7 +1,7 @@
 // Giúp đồng đội: một tướng trao được gì cho đồng đội, và trao cho ai thì đội được lợi nhất.
 import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 import {HARD, LOCK, isFrontline, lasts, leansOnAttacks, swell, trouble} from './fight.js';
-import {rhythm, teamOf, usualTeams, effort, strike, mean} from './score.js';
+import {rhythm, teamOf, usualTeams, fillTeam, effort, strike, mean} from './score.js';
 
 /** Bám hẳn vào một đồng đội thì mọi chiêu đều dành cho người đó; tướng khác chia cho cả nhóm (SPREAD). LAND là phần máu và lá chắn tới đúng lúc cần. */
 const SPREAD = 0.55, LAND = 0.75, UP = 0.7;
@@ -84,10 +84,12 @@ function followOf(core, mates) {
 }
 /** Tướng bám được vào đồng đội thì bám ai, vì sao, người đó gục thì chuyển sang ai, để dành chiêu cho lúc nào, và ở đường thì khi nào được rời ra.
  *  Tướng không bám được thì trả về null. Chưa đủ đội địch thì phần còn thiếu lấy theo các trận hay gặp; `live`: trận đang diễn ra, người không có tên là đang vắng mặt. */
-export function ridePlan(core, {me, lane, allies, enemies, strong = [], live = false}) {
+export function ridePlan(core, {me, lane, allies, enemies, strong = [], live = false, bans = []}) {
   if (!known(core, me) || !attaches(core, me)) return null;
   const mates = only(core, allies), foes = only(core, enemies), b = usualOf(core, me, lane), u = unit(core, me, b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : []), kit = kitOf(core, me).filter(k => k.key !== 'P');
-  const full = live && Object.keys(foes).length > 0 || LANES.every(l => foes[l]), taken = Object.values({...mates, ...foes}), teams = full ? [foes] : usualTeams(core, me).filter((_, i) => i % STEP === 0).map(t => Object.fromEntries(LANES.filter(l => foes[l] || !taken.includes(t[l])).map(l => [l, foes[l] ?? t[l]])));
+  const full = live && Object.keys(foes).length > 0 || LANES.every(l => foes[l]), usual = full ? [] : usualTeams(core, me);
+  const skip = [me, ...bans, ...Object.values(mates)], teams = full ? [foes] : usual.flatMap((_, i) => i % STEP ? [] : [fillTeam(usual, i, foes, skip, core)]).filter(t => LANES.some(l => t[l]));
+  if (!teams.length) return null;
   const all = teams.map(t => hosts(core, u, mates, t, foes)), of = (who, k) => mean(all.map(l => Number(l.find(x => x.who === who)[k]))), names = Object.values(mates).sort((x, y) => strong.includes(y) - strong.includes(x) || of(y, 'gain') - of(x, 'gain')), [host = null, next = null] = names, [top = null] = [...names].sort((x, y) => of(y, 'lift') - of(x, 'lift'));
   const up = swell(strong), near = Object.values(foes), locks = near.flatMap(n => trouble(core, host ?? me, n)).filter(x => x.group === 'lock').sort((x, y) => y.w * up(y.who) - x.w * up(x.who)), team = near.length && host ? teamOf(core, host, foes, foes) : null;
   const rush = team ? team.foes.filter(f => f.dives).sort((x, y) => y.force * up(y.u.name) - x.force * up(x.u.name)).map(f => f.u.name) : [], [danger] = locks, across = BOT.map(l => foes[l]).filter(Boolean);

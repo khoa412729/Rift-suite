@@ -44,6 +44,7 @@ function teamTalk(data, draft, plan, {team: state, self, foe}, moment, counted, 
 function rideTalk(data, now, ally, gone, leave) {
   const p = rideLines(data, now), usual = rideLines(data, {...now, strong: []})?.host;
   if (gone) return [p ? `Tạm bám ${p.host}, chuyển sang ${ally} ngay khi ${ally} trở lại.` : `Bám ${ally} ngay khi ${ally} trở lại.`];
+  if (!p) return [];
   if (p.host !== ally) return [`${ally} gây ít sát thương hơn: vẫn bám ${p.host}${leave ? '' : `, vào giao tranh ngay sau ${ally}`}.`];
   return [usual === ally ? `Bám ${ally} liên tục, dành mọi chiêu cho ${ally}.` : `Bám ${ally} thay cho ${usual}: giúp người đang mạnh nhất có lợi hơn.`];
 }
@@ -86,14 +87,31 @@ function kitNow(data, draft, live, fed) {
   const b = makeBuild(data, draft, live.self === 'even' ? 'match' : live.self), item = n => data.items[n], bought = [...new Set(live.bought)].filter(n => item(n) && !item(n).start).slice(0, 6), clash = (n, l) => l.some(x => x !== n && (item(x).boots && item(n).boots || item(x).group && item(x).group === item(n).group));
   const quest = i => item(i.name).group === 'quest', first = b.items.find(i => !quest(i)), cures = n => item(n).gives.includes('antiheal'), cured = bought.some(cures);
   // Hai món giảm hồi máu không cộng dồn: đã mua một món thì món thứ hai không còn tác dụng đó.
-  const useless = n => bought.includes(n) || clash(n, bought) || cured && cures(n), rest = b.items.filter(i => !useless(i.name)), need = fed?.item && !useless(fed.item) ? fed.item : null;
+  const useless = n => bought.includes(n) || clash(n, bought) || cured && cures(n), rest = b.items.filter(i => !useless(i.name));
+  const wanted = fed?.item && cures(fed.item) ? rest.find(i => cures(i.name))?.name ?? fed.item : fed?.item;
+  const need = wanted && !useless(wanted) ? wanted : null;
   // Món đáp ứng tướng địch đứng ngay sau một món chính và giày. Món nhiệm vụ của hỗ trợ tự nâng cấp, không phải mua.
   const begun = bought.some(n => !item(n).boots && !quest({name: n})), early = i => quest(i) || i.name === first.name && !begun || item(i.name).boots;
   if (need && bought.length < 6) {
     const at = rest.findIndex(i => i.name === need), out = at < 0 ? roomFor(data, rest, need) : at;
     if (out >= 0 && !(rest[out].name === first.name && at < 0)) { const [old] = rest.splice(out, 1); rest.splice(rest.filter(early).length, 0, at < 0 ? {name: need, note: null} : old); }
   }
-  while (bought.length + rest.length > 6) rest.splice(Math.max(rest.findLastIndex(i => !i.note && !early(i) && i.name !== need), rest.length - 1 - (item(rest.at(-1).name).boots ? 1 : 0)) , 1);
+  // Bỏ món chưa có lý do trước. Nếu hỗ trợ thực sự đã mua năm món thường thì ô cuối chỉ còn chỗ cho giày.
+  while (bought.length + rest.length > 6) {
+    const last = rest.findLastIndex(i => !i.note && !early(i) && i.name !== need);
+    const spare = rest.findLastIndex(i => !quest(i) && !item(i.name).boots && i.name !== need);
+    const at = last >= 0 ? last : spare >= 0 ? spare : rest.findLastIndex(i => !item(i.name).boots);
+    rest.splice(at >= 0 ? at : rest.length - 1, 1);
+  }
+  // Một món như Lời Nhắc Tử Vong có thể thay cả món xuyên giáp lẫn món giảm hồi máu. Bù ô trống từ bộ gốc cùng lối chơi.
+  if (bought.length + rest.length < 6) {
+    const base = makeBuild(data, draft, b.useAlt ? 'alt' : 'base'), spare = [...base.items.map(i => i.name), ...data.pools[b.type] ?? []];
+    for (const name of spare) {
+      if (bought.length + rest.length >= 6) break;
+      const plan = rest.map(i => i.name);
+      if (item(name) && !item(name).boots && item(name).group !== 'quest' && !useless(name) && !plan.includes(name) && !clash(name, plan) && !(cures(name) && plan.some(cures))) rest.push({name, note: null});
+    }
+  }
   const mark = ({name}) => ({name, tag: item(name).boots ? 'Giày' : item(name).group === 'quest' ? 'Nhiệm vụ' : null}), items = [...bought.map(name => ({...mark({name}), owned: true})), ...rest.map(i => ({...mark(i), owned: false}))], next = rest.find(i => !quest(i)) ?? null, answer = need && rest.some(i => i.name === need) ? need : null, said = next && (next.name === answer ? fed.why : next.note ? `${next.note[0].toUpperCase()}${next.note.slice(1)}.` : null);
   const trades = next ? [] : [need && {item: need, when: fed.why}, ...b.swaps].filter((x, i, l) => x && !bought.includes(x.item) && !(cured && cures(x.item)) && l.findIndex(y => y && y.item === x.item) === i).map(x => ({item: x.item, out: bought[roomFor(data, bought.map(name => ({name, note: b.items.find(i => i.name === name)?.note ?? null})), x.item)], when: x.when})).filter(x => x.out).slice(0, 3);
   // Lý do mua là bảng số của tướng đang mạnh, nhưng thành phần có hiệu ứng dùng được ngay (ngưng đọng, giải khống chế) vẫn đáng mua sớm hơn thành phần chỉ thêm giáp.
