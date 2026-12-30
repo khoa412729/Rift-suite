@@ -4205,12 +4205,37 @@ return marks.map((x, i) => !x && marks[i - 1] && marks[i - 1] === marks[i + 1] ?
 const edgeOf = (marks, countered) => { const s = marks.reduce((x, y) => x + y, 0); return Math.abs(s) >= (countered ? 1 : 2) ? Math.sign(s) : 0; };
 
 const FROM = ['ngay từ đầu', 'từ cấp 3', 'từ cấp 5', 'khi có trang bị đầu'], BEFORE = ['', 'trước cấp 3', 'trước cấp 5', 'trước khi có trang bị đầu'];
+const windows = marks => {
+const out = [];
+marks.forEach((side, i) => {
+if (!side) return;
+if (i && marks[i - 1] === side) out.at(-1).end = i;
+else out.push({side, start: i, end: i});
+});
+return out;
+};
+const span = ({start, end}) => {
+if (end === 3) return FROM[start];
+if (!start) return BEFORE[end + 1];
+return start === end ? `ở ${STAGES[start].toLowerCase()}` : 'ở cấp 3–5';
+};
+const stageSpan = (marks, side) => windows(marks).filter(w => w.side === side).map(w => w.start === 0 && w.end === 0 ? 'ở cấp 1–2' : span(w)).join(' và ');
+
 function stageText(marks, foe) {
-const up = marks.indexOf(1), down = marks.indexOf(-1), end = x => marks.lastIndexOf(x) + 1;
-if (up < 0 && down < 0) return null;
-if (down < 0) return up ? `Trao đổi cầm chừng với ${foe} lúc đầu, chủ động giao tranh ${FROM[up]}.` : end(1) > 3 ? `Có lợi thế trước ${foe} ngay từ đầu, gây áp lực liên tục.` : `Gây áp lực lên ${foe} ${BEFORE[end(1)]}, sau đó hai bên cân sức.`;
-if (up < 0) return down ? `Giao tranh với ${foe} ${BEFORE[down]}, sau mốc đó ${foe} mạnh hơn.` : end(-1) > 3 ? `${foe} có lợi thế ngay từ đầu: giữ máu, chấp nhận nhường lính.` : `Nhường ${foe} ${BEFORE[end(-1)]}, sau đó hai bên cân sức.`;
-return up < down ? `Gây áp lực lên ${foe} ${BEFORE[down]}, sau đó tránh đấu tay đôi.` : `Nhường ${foe} ${BEFORE[up]}, sau đó chủ động giao tranh.`;
+const parts = windows(marks);
+if (!parts.length) return null;
+const [a, b] = parts, press = a.side > 0, first = press ? `Gây áp lực lên ${foe}` : `Nhường ${foe}`;
+if (parts.length === 1) {
+if (!a.start && a.end === 3) return press ? `Có lợi thế trước ${foe} ngay từ đầu, gây áp lực liên tục.` : `${foe} có lợi thế ngay từ đầu: giữ máu, chấp nhận nhường lính.`;
+return `${first} ${span(a)}${a.end < 3 ? ', sau đó hai bên cân sức' : ''}.`;
+}
+if (parts.every(w => w.side === a.side)) return `${first} ${stageSpan(marks, a.side)}.`;
+if (parts.length === 2) {
+const next = a.end + 1 === b.start && b.end === 3 ? press ? 'tránh đấu tay đôi' : 'chủ động giao tranh' : `${press ? 'lùi' : 'ép lại'} ${span(b)}`;
+return `${first} ${span(a)}, sau đó ${next}.`;
+}
+const at = ['cấp 1–2', 'cấp 3–4', 'cấp 5', 'có trang bị đầu'];
+return `Gặp ${foe}, ${marks.flatMap((x, i) => x ? [`${at[i]} ${x > 0 ? 'ép' : 'nhường'}`] : []).join(', ')}.`;
 }
 
 function how(data, me, foe, marks) {
@@ -4307,7 +4332,7 @@ const [worst] = out.sort((a, b) => b.w - a.w);
 return worst && worst.w >= 1.8 ? {problem: worst.problem, fix: worst.fix, w: cap(worst.w, 5)} : null;
 }
 
-return {traits, mainLocks, answers, tipFor, handle, outranged, rhythm, STAGES, stages, edgeOf, stageText, how, duel, wave, botLane, laneCombo, offLane, adapt};
+return {traits, mainLocks, answers, tipFor, handle, outranged, rhythm, STAGES, stages, edgeOf, stageSpan, stageText, how, duel, wave, botLane, laneCombo, offLane, adapt};
 })();
 const $src_fight = (() => {
 const {join} = $src_base;
@@ -4459,7 +4484,7 @@ const p = data.core && !rideLines(data, draft) ? clashPlan(coreOf(data), draft) 
 if (!p) return null;
 const heard = heardIn(covered), front = p.front || Object.values(draft.allies).some(n => data.champions[n].tags.includes('front')), o = ['shoot', 'cast'].includes(p.job) ? farLines(p, heard, draft.live, draft.weak) : p.job === 'guard' ? guardLines(p, heard, draft.me) : closeLines(p, heard, front, draft.me, draft.weak);
 const {near, thin} = p;
-return {near, soft: thin, thin: thin && !near, target: near ? p.walls[0] ?? p.target : p.target, why: near ? null : because(p.why) || null, job: p.job, opener: p.opener?.who ?? null, ward: null, guard: null, ...o, lines: o.lines.slice(0, 3)};
+return {near, walls: p.walls, soft: thin, thin: thin && !near, target: near ? p.walls[0] ?? p.target : p.target, why: near ? null : because(p.why) || null, job: p.job, opener: p.opener?.who ?? null, ward: null, guard: null, ...o, lines: o.lines.slice(0, 3)};
 }
 
 const fightLines = (data, draft, covered = '') => own(data, draft, covered) ?? clashLines(data, draft, covered);
@@ -5199,7 +5224,7 @@ const $src_play = (() => {
 const {LANES, BOT, LANE_VN, damageOf, isSquishyCarry, join, facing, softTarget, carryOf, starOf, toYou} = $src_base;
 const {versus} = $src_pick;
 const {nextBuys, answerTo} = $src_build;
-const {handle, how, wave, stages, stageText, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} = $src_lab;
+const {handle, how, wave, stages, stageText, stageSpan, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} = $src_lab;
 const {WHERE, junglePath, jungleTalk, mapPlan, firstMinute} = $src_map;
 const {readTeam, peakOf, powerOf, rolesOf, gapsOf, ableToOpen} = $src_team;
 const {combos} = $src_why;
@@ -5357,7 +5382,7 @@ if (!a.length || !b.length) continue;
 const direct = data.counters.flatMap(c => a.includes(c.by) && b.includes(c.vs) ? [{score: c.power, text: `${c.by} khắc chế ${c.vs}: ${c.why}.`}] : a.includes(c.vs) && b.includes(c.by) ? [{score: -c.power, text: `${c.by} khắc chế ${c.vs}: ${c.why}.`}] : []);
 const marks = stages(data, a, b, lane), edge = edgeOf(marks, direct.some(x => Math.abs(x.score) > 1)), top = direct.filter(x => Math.sign(x.score) === edge).sort((x, y) => Math.abs(y.score) - Math.abs(x.score))[0];
 const [win, lose] = edge > 0 ? [a, b] : [b, a], reach = lane === 'baron' && outranged(data, lose[0], win[0]), at = marks.indexOf(edge), strong = [...win].sort((x, y) => rhythm(data, y).pace[at] - rhythm(data, x).pace[at])[0];
-const when = at ? ['', 'từ cấp 3', 'từ cấp 5', 'khi có trang bị đầu'][at] : marks[3] === edge ? 'ngay từ đầu trận' : 'ở đầu trận';
+const when = edge && stageSpan(marks, edge);
 out.push({lane, us: a, them: b, marks, edge, why: !edge ? null : toYou(draft.me, top?.text ?? (reach ? `${win[0]} đánh xa, ${lose[0]} khó tiếp cận.` : `${strong} mạnh hơn ${when}.`))});
 }
 return out;
@@ -5461,7 +5486,7 @@ const phases = [
 const map = mapPlan(data, draft, {red, edges, path, roles, peak: peakOf(data, team, enemies), poking: has(me, 'poke') || theirs?.id === 'dive', near, ride: ride?.host ?? null});
 const [weak, strong] = selfLines(data, draft), [usualWeak, usualStrong] = ride ? RIDE.states(ride, threats.filter(t => facePlan(coreOf(data), draft, t.name)?.kills).map(t => t.name), leaveOf(coreOf(data), draft.me, enemies), prey) : kind === 'carry' && LANELESS[draft.lane] ? [LANELESS[draft.lane], STATES.carry[1]] : STATES[kind], mine = edges.find(l => l.lane === (draft.lane === 'support' ? 'dragon' : draft.lane)), beat = mine ? {marks: mine.marks, text: stageText(mine.marks, join(mine.them))} : null;
 return {
-...base, bare: lab?.bare ?? base.fight, also: (lab ?? ride)?.lines[1] ?? null, ward: ride?.host ?? null, poke: ride?.poke ?? null, keep: lab?.ward ?? null, near: lab?.near ?? false, guard: ride?.guard ?? lab?.guard ?? null, locks, task: taskOf(data, {draft, kind, prey, thin, lab, ride, threats, carry, edges}), kind, win: style?.win ?? 'Giành lợi thế ở đường rồi chuyển thành lợi thế tại Rồng.', job, dont: (style?.shape ? style.avoid : gaps[0]?.text) ?? style?.avoid ?? 'Tránh đổi mạng khi chưa rõ vị trí rừng địch.',
+...base, bare: lab?.bare ?? base.fight, also: (lab ?? ride)?.lines[1] ?? null, ward: ride?.host ?? null, poke: ride?.poke ?? null, keep: lab?.ward ?? null, near: lab?.near ?? false, walls: lab?.walls ?? [], guard: ride?.guard ?? lab?.guard ?? null, locks, task: taskOf(data, {draft, kind, prey, thin, lab, ride, threats, carry, edges}), kind, win: style?.win ?? 'Giành lợi thế ở đường rồi chuyển thành lợi thế tại Rồng.', job, dont: (style?.shape ? style.avoid : gaps[0]?.text) ?? style?.avoid ?? 'Tránh đổi mạng khi chưa rõ vị trí rừng địch.',
 style: style?.plan ?? null, theirs, roles, gaps, phases, path, map, power: foe && team.length > 1 ? {us: power, them: foe, text: word} : null, threats, lanes: edges, beat, own: ownLine(data, draft, r.self), prey: enemies.length ? prey : null, thin, preyWhy: lab?.why ? `${upper(lab.why)}.` : null, states: {behind: weak ?? usualWeak, ahead: strong ?? usualStrong}, worry, pair, buys: {behind: nextBuys(data, draft, 'behind'), ahead: nextBuys(data, draft, 'ahead')},
 };
 }
@@ -5492,7 +5517,31 @@ return out.join('\n');
 
 return {makePlay, makePlan, whenFed, howTo, specific, planText};
 })();
+const $lab_target = (() => {
+const {known} = $lab_unit;
+const {fleeOf} = $lab_clash;
+const {stillOf} = $lab_lane;
+
+function targetOrder(core, foes, {prey, near, walls, thin, protect, ward, held, rush, ranged, antitank}) {
+const one = ({name, frail, fixed, front, dps, peel}) => {
+const main = name === prey, first = rush[0] === name;
+if (protect && ward && rush.includes(name)) return {kind: 'protect', first, held: held.includes(name), rank: first ? 5 : held.includes(name) ? 4.5 : 4};
+if (near && !protect && (main || walls?.includes(name) || front)) return {kind: 'near', main, front: front || walls?.includes(name), rank: main ? 5 : 4};
+if (front && !(main && thin)) return {kind: 'front', rank: antitank ? 1.6 : 0.4};
+if (!protect && ranged && rush.includes(name) && !main) return {kind: 'diver', rank: 2.4};
+const check = fixed && core && known(core, name), escape = check ? fleeOf(core, name) : null;
+const stuck = fixed && (!check || !escape && stillOf(core, name));
+const rank = (frail ? 2 : 0) + (stuck ? 1 : 0) + (dps ? 0.6 : 0) + (peel ? 0.7 : 0) + (main ? protect ? 1 : 6 : 0);
+return {kind: frail ? 'frail' : peel ? 'peel' : 'other', rank, main, stuck, escape};
+};
+return foes.map(foe => ({name: foe.name, ...one(foe)})).sort((a, b) => b.rank - a.rank);
+}
+
+return {targetOrder};
+})();
 const $src_field = (() => {
+const {targetOrder} = $lab_target;
+const {coreOf} = $src_tell;
 const {has, isSquishyCarry, softTarget, carryOf} = $src_base;
 
 const is = (data, n, ...t) => t.some(x => has(data, n, x));
@@ -5501,17 +5550,32 @@ const rushers = (data, plan) => [...new Set([...plan.guard?.rush ?? [], ...plan.
 function targets(data, draft, plan) {
 const {me} = draft, foes = Object.values(draft.enemies), prey = plan.prey ?? softTarget(data, draft.enemies), held = plan.guard?.who ?? [], rush = [...new Set([...held, ...rushers(data, plan)])], guard = ['peel', 'hold'].includes(plan.kind), ward = plan.ward ?? plan.keep ?? (plan.roles.carry && plan.roles.carry !== me ? plan.roles.carry : carryOf(data, draft.allies));
 const aim = plan.ward && plan.poke, tell = (act, alt) => aim ? `Nhắm ${plan.poke} ${alt}` : act;
-const one = n => {
-const frail = isSquishyCarry(data, n), fixed = is(data, n, 'immobile'), first = rush[0] === n;
-if (guard && ward && rush.includes(n)) return {rank: first ? 5 : held.includes(n) ? 4.5 : 4, act: held.includes(n) ? plan.guard.acts?.[n] ?? plan.guard.act : plan.locks === false ? 'Đề phòng' : 'Khống chế trước', why: held.includes(n) && plan.guard.why ? plan.guard.why : first ? `Đe dọa ${ward} nhiều nhất.` : `Có thể áp sát ${ward}.`};
-if (plan.near && !guard && is(data, n, 'front')) return {rank: n === prey ? 3.2 : 3, act: 'Hạ khi đứng gần nhất', why: 'Đứng ở tuyến trước, tới được ngay.'};
-if (is(data, n, 'front') && !(n === prey && plan.thin)) return {rank: is(data, me, 'antitank') ? 1.6 : 0.4, act: is(data, me, 'antitank') ? 'Hạ khi đứng gần nhất' : 'Không dồn chiêu', why: 'Chống chịu cao, hạ gục lâu.'};
-if (!guard && is(data, me, 'ranged') && isSquishyCarry(data, me) && rush.includes(n) && n !== prey) return {rank: 2.4, act: 'Hạ khi lao vào', why: 'Tự tiến vào tầm của bạn, đồng đội khống chế là hạ được.'};
-const rank = (frail ? 2 : 0) + (fixed ? 1 : 0) + (is(data, n, 'dps') ? 0.6 : 0) + (is(data, n, 'peel') ? 0.7 : 0) + (n === prey ? guard ? 1 : 6 : 0);
-if (frail) return {rank, act: n === prey ? tell('Ưu tiên hạ gục', 'vào người này trước') : tell('Mục tiêu kế tiếp', 'khi người này lộ diện'), why: n === prey && plan.preyWhy ? plan.preyWhy : fixed ? 'Mỏng và không có chiêu cơ động.' : 'Mỏng, gây nhiều sát thương.'};
-return is(data, n, 'peel') ? {rank, act: 'Buộc dùng hết chiêu bảo vệ', why: 'Còn chiêu bảo vệ thì khó hạ chủ lực địch.'} : {rank, act: tell('Hạ khi tiện', 'khi không còn ai mỏng hơn'), why: 'Không phải nguồn sát thương chính.'};
+const rows = foes.map(name => ({
+name, frail: isSquishyCarry(data, name), fixed: is(data, name, 'immobile'),
+front: is(data, name, 'front'), dps: is(data, name, 'dps'), peel: is(data, name, 'peel'),
+}));
+const antitank = is(data, me, 'antitank'), order = targetOrder(data.core && coreOf(data), rows, {
+prey, near: plan.near, walls: plan.walls, thin: plan.thin, protect: guard, ward, held, rush,
+ranged: is(data, me, 'ranged') && isSquishyCarry(data, me), antitank,
+});
+const label = t => {
+switch (t.kind) {
+case 'protect': return {
+act: t.held ? plan.guard.acts?.[t.name] ?? plan.guard.act : plan.locks === false ? 'Đề phòng' : 'Khống chế trước',
+why: t.held && plan.guard.why ? plan.guard.why : t.first ? `Đe dọa ${ward} nhiều nhất.` : `Có thể áp sát ${ward}.`,
 };
-return foes.map(n => ({name: n, ...one(n)})).sort((a, b) => b.rank - a.rank);
+case 'near': return {act: 'Hạ khi đứng gần nhất', why: t.front ? 'Đứng ở tuyến trước, tới được ngay.' : 'Đánh người trong tầm, không đuổi sâu.'};
+case 'front': return {act: antitank ? 'Hạ khi đứng gần nhất' : 'Không dồn chiêu', why: 'Chống chịu cao, hạ gục lâu.'};
+case 'diver': return {act: 'Hạ khi lao vào', why: 'Tự tiến vào tầm của bạn, đồng đội khống chế là hạ được.'};
+case 'frail': return {
+act: t.main ? tell('Ưu tiên hạ gục', 'vào người này trước') : tell('Mục tiêu kế tiếp', 'khi người này lộ diện'),
+why: t.main && plan.preyWhy ? plan.preyWhy : t.stuck ? 'Mỏng và không có chiêu cơ động.' : t.escape ? `Mỏng, có ${t.escape} để tự vệ.` : 'Mỏng, gây nhiều sát thương.',
+};
+case 'peel': return {act: 'Buộc dùng hết chiêu bảo vệ', why: 'Còn chiêu bảo vệ thì khó hạ chủ lực địch.'};
+default: return {act: tell('Hạ khi tiện', 'khi không còn ai mỏng hơn'), why: 'Không phải nguồn sát thương chính.'};
+}
+};
+return order.map(t => ({name: t.name, rank: t.rank, ...label(t)}));
 }
 
 const W = 360, H = 480;
@@ -5535,7 +5599,7 @@ for (const name of groups.guard) nodes.push({name, side, x: Math.min(300, (by?.x
 }
 for (let k = 0; k < 40; k++) for (const a of nodes) for (const b of nodes) if (a !== b && Math.abs(a.y - b.y) < 50 && Math.abs(a.x - b.x) < 54) { const d = a.x <= b.x ? -2 : 2; a.x = Math.max(28, Math.min(W - 28, a.x + d)); b.x = Math.max(28, Math.min(W - 28, b.x - d)); }
 const at = n => nodes.some(x => x.name === n), links = [], link = (from, to, type, text) => { if (at(from) && at(to) && from !== to) links.push({from, to, kind: type, text}); };
-const all = rushers(data, plan), rush = foes.includes(focus) ? [focus, ...all.filter(n => n !== focus)] : all, victim = !['peel', 'hold'].includes(kind) && isSquishyCarry(data, me) && (roles.carry === me || !ward || lane === 'dragon') ? me : ward ?? us.find(n => isSquishyCarry(data, n)) ?? me, who = victim === me ? 'bạn' : victim, prey = plan.prey ?? softTarget(data, draft.enemies);
+const all = rushers(data, plan), rush = all.includes(focus) ? [focus, ...all.filter(n => n !== focus)] : all, victim = !['peel', 'hold'].includes(kind) && isSquishyCarry(data, me) && (roles.carry === me || !ward || lane === 'dragon') ? me : ward ?? us.find(n => isSquishyCarry(data, n)) ?? me, who = victim === me ? 'bạn' : victim, prey = plan.prey ?? softTarget(data, draft.enemies);
 rush.slice(0, 3).forEach(n => link(n, victim, 'threat', `${n} áp sát ${who}`));
 if (!rush.length) foes.filter(n => is(data, n, 'engage')).slice(0, 2).forEach(n => link(n, victim, 'threat', `${n} mở giao tranh vào ${who}`));
 const wall = foes.find(n => is(data, n, 'front'));

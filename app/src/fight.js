@@ -174,7 +174,7 @@ function clashLines(data, draft, covered) {
   if (!p) return null;
   const heard = heardIn(covered), front = p.front || Object.values(draft.allies).some(n => data.champions[n].tags.includes('front')), o = ['shoot', 'cast'].includes(p.job) ? farLines(p, heard, draft.live, draft.weak) : p.job === 'guard' ? guardLines(p, heard, draft.me) : closeLines(p, heard, front, draft.me, draft.weak);
   const {near, thin} = p;
-  return {near, soft: thin, thin: thin && !near, target: near ? p.walls[0] ?? p.target : p.target, why: near ? null : because(p.why) || null, job: p.job, opener: p.opener?.who ?? null, ward: null, guard: null, ...o, lines: o.lines.slice(0, 3)};
+  return {near, walls: p.walls, soft: thin, thin: thin && !near, target: near ? p.walls[0] ?? p.target : p.target, why: near ? null : because(p.why) || null, job: p.job, opener: p.opener?.who ?? null, ward: null, guard: null, ...o, lines: o.lines.slice(0, 3)};
 }
 
 /** Cách đánh giao tranh của tướng đang chơi, do Lab tính. Chưa biết địch là ai thì trả về null. */

@@ -73,3 +73,30 @@ test('tướng tự thêm chưa có nhịp đường thì tính theo đặc đi�
   const own = {...data, champions: {...data.champions, Mới: {...data.champions.Darius}}, builds: {...data.builds, Mới: data.builds.Darius}};
   assert.ok(early(stages(own, ['Mới'], ['Nasus'], 'baron')) > 0);
 });
+
+test('lợi thế ngắn hoặc đứt quãng thì chỉ khuyên ở đúng mốc đó', () => {
+  const window = at('Aatrox', "Cho'Gath", 'baron');
+  assert.deepEqual(window, [0, 1, 0, 0]);
+  assert.match(stageText(window, "Cho'Gath"), /cấp 3–4/);
+  assert.match(stageText(at("Cho'Gath", 'Aatrox', 'baron'), 'Aatrox'), /cấp 3–4/);
+  assert.doesNotMatch(stageText(window, "Cho'Gath"), /từ cấp 3/);
+  const earlyLate = at('Fiora', 'Mordekaiser', 'baron');
+  assert.deepEqual(earlyLate, [1, 0, 0, 1]);
+  for (const side of [1, -1]) {
+    const line = stageText(earlyLate.map(x => side * x), 'Mordekaiser');
+    assert.match(line, /cấp 1–2.*trang bị đầu/);
+    assert.doesNotMatch(line, /liên tục|từ đầu/);
+  }
+  assert.match(stageText([0, 0, -1, 0], 'Diana'), /cấp 5/);
+  assert.doesNotMatch(stageText([0, 0, -1, 0], 'Diana'), /Giao tranh với Diana trước|sau mốc đó/);
+  assert.match(stageText([-1, -1, 0, 1], 'Karma'), /trước cấp 5.*trang bị đầu/);
+});
+
+test('cả 81 dải điểm đều diễn đạt được trong một câu, kể cả hai tên dài ở đường đôi', () => {
+  const foe = 'Nunu & Willump và Twisted Fate';
+  for (let i = 0; i < 81; i++) {
+    const marks = [1, 3, 9, 27].map(k => Math.floor(i / k) % 3 - 1), line = stageText(marks, foe);
+    if (!marks.some(Boolean)) assert.equal(line, null);
+    else assert.ok(line.includes(foe) && wordCount(line) <= 25 && !/undefined|null/.test(line), `${marks} ${line}`);
+  }
+});

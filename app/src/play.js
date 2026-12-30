@@ -2,7 +2,7 @@
 import {LANES, BOT, LANE_VN, damageOf, isSquishyCarry, join, facing, softTarget, carryOf, starOf, toYou} from './base.js';
 import {versus} from './pick.js';
 import {nextBuys, answerTo} from './build.js';
-import {handle, how, wave, stages, stageText, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} from './lab.js';
+import {handle, how, wave, stages, stageText, stageSpan, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} from './lab.js';
 import {WHERE, junglePath, jungleTalk, mapPlan, firstMinute} from './map.js';
 import {readTeam, peakOf, powerOf, rolesOf, gapsOf, ableToOpen} from './team.js';
 import {combos} from './why.js';
@@ -176,7 +176,7 @@ function laneEdges(data, draft) {
     const direct = data.counters.flatMap(c => a.includes(c.by) && b.includes(c.vs) ? [{score: c.power, text: `${c.by} khắc chế ${c.vs}: ${c.why}.`}] : a.includes(c.vs) && b.includes(c.by) ? [{score: -c.power, text: `${c.by} khắc chế ${c.vs}: ${c.why}.`}] : []);
     const marks = stages(data, a, b, lane), edge = edgeOf(marks, direct.some(x => Math.abs(x.score) > 1)), top = direct.filter(x => Math.sign(x.score) === edge).sort((x, y) => Math.abs(y.score) - Math.abs(x.score))[0];
     const [win, lose] = edge > 0 ? [a, b] : [b, a], reach = lane === 'baron' && outranged(data, lose[0], win[0]), at = marks.indexOf(edge), strong = [...win].sort((x, y) => rhythm(data, y).pace[at] - rhythm(data, x).pace[at])[0];
-    const when = at ? ['', 'từ cấp 3', 'từ cấp 5', 'khi có trang bị đầu'][at] : marks[3] === edge ? 'ngay từ đầu trận' : 'ở đầu trận';
+    const when = edge && stageSpan(marks, edge);
     out.push({lane, us: a, them: b, marks, edge, why: !edge ? null : toYou(draft.me, top?.text ?? (reach ? `${win[0]} đánh xa, ${lose[0]} khó tiếp cận.` : `${strong} mạnh hơn ${when}.`))});
   }
   return out;
@@ -292,7 +292,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   const map = mapPlan(data, draft, {red, edges, path, roles, peak: peakOf(data, team, enemies), poking: has(me, 'poke') || theirs?.id === 'dive', near, ride: ride?.host ?? null});
   const [weak, strong] = selfLines(data, draft), [usualWeak, usualStrong] = ride ? RIDE.states(ride, threats.filter(t => facePlan(coreOf(data), draft, t.name)?.kills).map(t => t.name), leaveOf(coreOf(data), draft.me, enemies), prey) : kind === 'carry' && LANELESS[draft.lane] ? [LANELESS[draft.lane], STATES.carry[1]] : STATES[kind], mine = edges.find(l => l.lane === (draft.lane === 'support' ? 'dragon' : draft.lane)), beat = mine ? {marks: mine.marks, text: stageText(mine.marks, join(mine.them))} : null;
   return {
-    ...base, bare: lab?.bare ?? base.fight, also: (lab ?? ride)?.lines[1] ?? null, ward: ride?.host ?? null, poke: ride?.poke ?? null, keep: lab?.ward ?? null, near: lab?.near ?? false, guard: ride?.guard ?? lab?.guard ?? null, locks, task: taskOf(data, {draft, kind, prey, thin, lab, ride, threats, carry, edges}), kind, win: style?.win ?? 'Giành lợi thế ở đường rồi chuyển thành lợi thế tại Rồng.', job, dont: (style?.shape ? style.avoid : gaps[0]?.text) ?? style?.avoid ?? 'Tránh đổi mạng khi chưa rõ vị trí rừng địch.',
+    ...base, bare: lab?.bare ?? base.fight, also: (lab ?? ride)?.lines[1] ?? null, ward: ride?.host ?? null, poke: ride?.poke ?? null, keep: lab?.ward ?? null, near: lab?.near ?? false, walls: lab?.walls ?? [], guard: ride?.guard ?? lab?.guard ?? null, locks, task: taskOf(data, {draft, kind, prey, thin, lab, ride, threats, carry, edges}), kind, win: style?.win ?? 'Giành lợi thế ở đường rồi chuyển thành lợi thế tại Rồng.', job, dont: (style?.shape ? style.avoid : gaps[0]?.text) ?? style?.avoid ?? 'Tránh đổi mạng khi chưa rõ vị trí rừng địch.',
     style: style?.plan ?? null, theirs, roles, gaps, phases, path, map, power: foe && team.length > 1 ? {us: power, them: foe, text: word} : null, threats, lanes: edges, beat, own: ownLine(data, draft, r.self), prey: enemies.length ? prey : null, thin, preyWhy: lab?.why ? `${upper(lab.why)}.` : null, states: {behind: weak ?? usualWeak, ahead: strong ?? usualStrong}, worry, pair, buys: {behind: nextBuys(data, draft, 'behind'), ahead: nextBuys(data, draft, 'ahead')},
   };
 }
