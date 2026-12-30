@@ -66,6 +66,21 @@ const defenses = (core, name) => once(core, `defenses ${name}`, () => {
   return rows;
 });
 
+/** Mỗi đích trong vùng chỉ được ghi một lần. Bản ghi hỏng khác với vùng trống. */
+export function nearbyTargets(targets, range) {
+  const amount = n => Number.isFinite(n) && n >= 0;
+  const target = id => typeof id === 'string' && id.length > 0 || Number.isSafeInteger(id);
+  const kinds = ['champion', 'minion', 'monster', 'epic'];
+  if (!Array.isArray(targets) || !amount(range)) return null;
+  const reached = [], seen = new Set();
+  for (const t of targets) {
+    if (!target(t?.id) || seen.has(t.id) || !kinds.includes(t.type) || !amount(t.distance)) return null;
+    seen.add(t.id);
+    if (t.distance <= range) reached.push(t);
+  }
+  return reached;
+}
+
 /** Tướng giữa trận với những trang bị, ngọc, phép cho trước. `drop` bỏ một nhóm hiệu ứng của món cuối, dùng để hỏi món đó có ích nhờ đâu. */
 export function unit(core, name, parts, drop = null, state = null) {
   const b = once(core, `base ${name}`, () => ({...baseOf(core.champions[name].base), pool: manaOf(core.champions[name].mana)?.pool}));
@@ -142,10 +157,16 @@ export function unit(core, name, parts, drop = null, state = null) {
     if (e.when[0] === 'o' && (f.effects.aftercombat || f.effects.energized || f.effects.stride)) return movementEnabled(f, e, word, state);
     if (f.effects.momentum) return e.when[0] === 'full' ? momentum(f) === 1 : momentum(f) > 0;
     if (e.when[0] === 'o' && (f.effects.catcher || f.effects.eitherlock)) {
-      if (!state.controlEvent) return Boolean(state.afterTrigger);
-      const {kind, distance, elapsed = 0} = state.controlEvent;
+      const observed = f.effects.eitherlock && state.fighter?.[parts[fx.indexOf(f)]];
+      const event = observed === undefined ? state.controlEvent : observed;
+      if (!event) return observed === undefined && Boolean(state.afterTrigger);
+      const {kind, distance, elapsed = 0, ready, champion, sinceUse} = event;
       if (f.effects.catcher) return ['slow', 'immobilize'].includes(kind) && elapsed >= 0 && elapsed < num(f.effects.catcher[0].terms[0]);
-      return state.controlEvent.ready !== false && ['received', 'immobilize'].includes(kind) && distance <= f.range && elapsed >= 0 && elapsed < mid(e.for);
+      const close = observed ? champion === true && (ready === true || sinceUse != null) &&
+        nearbyTargets(event.targets, f.range)?.some(t => t.type === 'champion')
+        : Number.isFinite(distance) && distance >= 0 && distance <= f.range;
+      return Boolean(close && ready !== false && champion !== false && (sinceUse == null || Number.isFinite(sinceUse) && f.cd && sinceUse >= mid(f.cd))
+        && ['received', 'immobilize'].includes(kind) && Number.isFinite(elapsed) && elapsed >= 0 && e.for && elapsed < mid(e.for));
     }
     if (e.when[0] === 'full') {
       if (f.effects.combatamp) return fullRamp(f, state.combatSeconds);
@@ -176,6 +197,7 @@ export function unit(core, name, parts, drop = null, state = null) {
       const since = state.quickElapsed - most(f, 'immune');
       return since >= 0 && e.for && since < mid(e.for);
     }
+    if (e.when[0] === 'low' && f.effects.bloodlimit) return Number.isFinite(state.health) && state.health >= 0 && state.health < most(f, 'bloodlimit') / 100;
     if (e.when[0] === 'low' && f.effects.lifeline) {
       const {before, after, ready, elapsed = 0} = state.lifeHit ?? {}, threshold = most(f, 'lifeline') / 100;
       return ready && before >= threshold && after < threshold && elapsed >= 0 && (!e.for || elapsed < mid(e.for));
@@ -272,6 +294,15 @@ export function unit(core, name, parts, drop = null, state = null) {
     u.bad += (base + u.bad) * (by / 100 + (1 + GROWN * 14) * share('levelad'));
   }
   u.ad = base + u.bad;
+  // Tăng tầm đánh tạm thời không đổi phân loại cận chiến hay đánh xa.
+  if (state?.scope?.champion === true) {
+    const {damagedAgo, elapsed} = state.scope;
+    if (Number.isFinite(damagedAgo) && Number.isFinite(elapsed)) fx.forEach((f, i) => {
+      if (!f.effects.credit || !kept('reach', i) || !(damagedAgo >= 0 && damagedAgo <= most(f, 'credit'))) return;
+      const e = f.effects.reach?.find(e => e.when[0] === 'k' && e.for);
+      if (e && elapsed >= 0 && elapsed < mid(e.for)) u.range += num(e.terms[0]);
+    });
+  }
   // Tăng năng lượng sau khi đổi chỉ số trang bị. Không cho phần tăng này quay lại cộng tiếp sức mạnh phép thuật.
   for (const e of passive.effects.mana ?? []) if (e.percent) u.mana *= 1 + worth(u, e.terms, u);
   u.bmana = u.mana - (b.pool ? grown(b.pool) : 0);

@@ -342,5 +342,22 @@
  "glorymove": "số tầng tối thiểu để tăng tốc độ di chuyển",
  "squall": "ngưỡng phần trăm máu tối đa của tướng địch phải gây sát thương trong khoảng giây sau x để đánh dấu và tăng tốc",
  "stormdelay": "số giây từ khi đánh dấu tới lúc sát thương nổ, đích chết sớm thì nổ ngay ra xung quanh",
- "stormgold": "lượng vàng nhận khi đích bị đánh dấu chết trước lúc nổ"
+ "stormgold": "lượng vàng nhận khi đích bị đánh dấu chết trước lúc nổ",
+ "firstcrit": "đòn đánh đầu lên tướng khi sẵn sàng chí mạng, sát thương o là tổng của đòn thay cho sát thương thường",
+ "excess": "khiên nhận phần hút máu từ đòn đánh vượt máu tối đa, shield ghi sức chứa tối đa",
+ "pairwindow": "trong số giây này cần hai đòn đánh hoặc lần tung chiêu riêng trúng cùng tướng địch",
+ "perchamp": "gây sát thương lên kẻ địch trong bán kính, hồi một lần cho mỗi tướng địch trúng",
+ "nightstrike": "khi sẵn sàng, đòn đánh lên tướng gây sát thương cộng thêm và làm chậm, tham gia hạ tướng làm mới hồi chiêu",
+ "barrage": "số đòn đánh được cường hóa sau khi dùng chiêu cuối, sau x là cửa sổ tính bằng giây",
+ "forcedcrit": "phần trăm sát thương chí mạng thông thường của đòn được bảo đảm chí mạng",
+ "naturaltrue": "đòn vốn đã chí mạng giữ đủ sát thương và thêm sát thương chuẩn theo phần trăm sát thương của đòn đó",
+ "magnify": "mức tăng tối đa theo phần trăm sát thương của đòn đánh dựa trên khoảng cách đến mục tiêu",
+ "maxdist": "khoảng cách tới mục tiêu để đạt mức tăng sát thương đòn đánh tối đa",
+ "credit": "số giây từ khi gây sát thương lên tướng đến lúc tướng đó chết để được tăng tầm đánh",
+ "bloodlimit": "dưới ngưỡng phần trăm máu này đạt tối đa mức tăng sức mạnh công kích theo lượng máu đã mất",
+ "windbolts": "số đích phụ gần đó tối đa mỗi đòn đánh, mỗi tia gây sát thương vật lý ghi ở g",
+ "bolthit": "tia phụ được áp dụng hiệu ứng trên đòn đánh",
+ "collect": "kết liễu tướng địch nếu sau khi nhận sát thương còn dưới ngưỡng phần trăm máu tối đa",
+ "execstep": "điểm phần trăm tăng vĩnh viễn cho ngưỡng sau mỗi lần kết liễu",
+ "execgold": "vàng cộng thêm khi kết liễu tướng bằng hiệu ứng này"
 }

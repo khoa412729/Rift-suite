@@ -5,6 +5,8 @@ import {locksOf} from './fight.js';
 import {control, freedBy, residualAtUse, durationLeft, readyPurges, armorShield, purifySelf, immuneShare, afterCleanse, fixedControl} from './defense.js';
 import {energyProcs, dashEvent} from './mobility.js';
 import {combatBonus, averageShred, targetedMagic} from './magic-items.js';
+import {fighterEffect} from './fighter-items.js';
+import {attackWindow, criticalEvent} from './critical-items.js';
 
 export const mean = l => l.reduce((a, b) => a + b, 0) / l.length;
 export const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
@@ -62,7 +64,9 @@ function force(core, x, time = T) {
     fired += shots;
     procs += shots * most(k.f, 'onhitx') / 100;
   }
-  const swings = (rounds && passive.effects.reload ? rounds / ((rounds - 1) / speed + most(passive, 'reload')) : speed) * Math.max(0, time - busy) * (still ? 0.9 : x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0, held: 0, heldPart: 0};
+  const attempts = (rounds && passive.effects.reload ? rounds / ((rounds - 1) / speed + most(passive, 'reload')) : speed) * Math.max(0, time - busy) * (still ? 0.9 : x.near ? 0.7 : 0.8);
+  const {swings, basic, critical, pure} = attackWindow(x, speed, attempts, time, crit, 1 + big, !still);
+  const casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0, held: 0, heldPart: 0};
   // Tách một công thức thành phần cố định và phần theo máu mục tiêu.
   const ultimate = pct('ampult'), wide = pct('ampwide'), boostHeal = 1 + x.sum('healout') / 100;
   let shield = 0, magic = 0;
@@ -104,8 +108,8 @@ function force(core, x, time = T) {
   }, 0);
   // Với phần đã nêu riêng mức hồi cao hơn trong chiêu cuối, chưa nhân thêm một lần nữa.
   const self = 1 + most(ult.f, 'selfamp') / 100 * up, direct = fromKit('directvamp') / self, spells = fromKit('spellvamp');
-  hurt({flat: x.ad * (1 + crit * big), part: 0}, swings, 'p', {swing: true, basic: true, attack: true});
   let recover = 0, during = 0, hitvamp = 0, directHits = 0, enhanced = 0, magicHits = 0;
+  hurt({flat: basic, part: 0}, swings, 'p', {swing: true, basic: true, attack: true});
   // Một chiêu có hai phần sát thương vẫn chỉ để lại một dấu mỗi lần trúng.
   const spellHits = kit.reduce((s, k) =>
     s + (k.key !== 'P' && k.f.damage.some(d => !d.when.length) ? k.casts * (still ? 1 : chance(k.f)) : 0), 0);
@@ -212,7 +216,7 @@ function force(core, x, time = T) {
       return;
     }
     const cd = f.cd ? mid(f.cd) : 60, times = {a: swings + repeated, s: time * (x.near ? 0.7 : 0.3), o: Math.min(1 + Math.floor(time / cd), f.has.has('threeatk') ? swings / 3 : Infinity), b: bladeCount(f), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
-    if (still && f.effects.championsonly) return;
+    if (f.effects.firstcrit || still && f.effects.championsonly) return;
     if (f.effects.energized) times.o = energyProcs(f, x.state?.energy, swings);
     if ((f.effects.shots || f.effects.stride) && x.state?.dashItem != null) {
       const hit = dashEvent(core, x, x.state.dashItem);
@@ -225,6 +229,11 @@ function force(core, x, time = T) {
     if (f.effects.echo) times.o = x.state?.echoReady === false ? 0 : Math.min(eligible, Math.ceil(time / cd));
     const burn = f.effects.blackfire || f.effects.torment;
     if (burn) times.c = sustained(f.effects.blackfire ? directHits : eligible, f.over, time);
+    if (f.effects.nightstrike && x.state?.nightstrike !== undefined) {
+      const hit = criticalEvent(core, x, x.parts[i], x.state.nightstrike);
+      if (hit?.physical && x.kept('plain', i)) hurt({flat: hit.physical, part: 0}, 1, 'p');
+      return;
+    }
     if (f.effects.pulse) times.o = Math.floor(time / most(f, 'pulse')) * (x.near ? 0.7 : 0.3);
     if (f.effects.defy && Number.isFinite(x.state?.damagedThenDied) && x.state.damagedThenDied >= 0 && x.state.damagedThenDied <= most(f, 'defy')) times.k = 1;
     // Chưa có diễn biến cụ thể thì giữ một lần kích hoạt tiềm năng như với đòn đánh đã tích đủ đà.
@@ -239,6 +248,14 @@ function force(core, x, time = T) {
       if (still) return;
       times.c = spellHits * single;
       times.a = swings * single;
+    }
+    const name = x.parts[i], seen = x.state?.fighter?.[name];
+    if (seen !== undefined && f.damage.length) {
+      const result = fighterEffect(x, name, seen);
+      // Đánh trúng lính không đồng nghĩa với đánh trúng tướng hoặc quái.
+      const matches = t => (seen.selected == null || t.id === seen.selected) && result.hits.includes(t.id) &&
+        (still ? ['monster', 'epic'].includes(t.type) : t.type === 'champion');
+      times.o = result?.active && (!result.hits || seen.targets.some(matches)) ? 1 : 0;
     }
     for (const d of f.damage) {
       const formula = still && f.effects.monsterburn ? f.effects.monsterburn[0].terms : d.terms;
@@ -274,6 +291,7 @@ function force(core, x, time = T) {
       if (!single && procs && swing(when)) hurt(v, d.times * procs * (when === 'a' ? 1 : 1 / Number(when)), d.type, {basic: true});
     }
     if (f.effects.shareheal && x.state?.ultimateElapsed != null) times.u = x.enabled(f, f.effects.heal[0], 'heal') ? 1 : 0;
+    if (f.effects.perchamp) return;
     if (x.kept('heal', i)) for (const e of f.effects.heal ?? []) if (e.when.length && e.when[0] !== 'low') {
       if (e.when[0] === 'b' && rule?.healTarget === 'champion') {
         if (!still) heals.blade = {floor: rule.healFloorBaseAD[x.near ? 0 : 1] * x.base, rate: cut(e.terms).part, count: times.b};
@@ -282,8 +300,8 @@ function force(core, x, time = T) {
   });
   return {
     // Chỉ phần vật lý của đòn đánh cơ bản có thể là đòn chí mạng.
-    spellHits, curse, orb, marks, amp, critleech: most(passive, 'critleech') / 100, hitvamp, basic: x.ad * (1 + crit * big) * swings * amp,
-    rows: [...rows.values()], heals, shield, magic, recover, self, during, critical: x.ad * crit * (1 + big) * swings * amp, vamp: (pct('vamp') + rampVamp) / 100 + fromKit('vamp') + fromKit('zonevamp'), steal: pct('lifesteal') / 100, physical: fromKit('physvamp') + kit.reduce((s, k) => s + (k.f.has.has('vampmiss') ? missing(k.f) * most(k.f, 'vampmiss') / 100 : 0), 0), giant: pct('giant') / 100, giantcap: x.sum('giantcap'),
+    spellHits, curse, orb, marks, amp, critleech: most(passive, 'critleech') / 100, hitvamp, basic: basic * swings * amp, pure,
+    rows: [...rows.values()], heals, shield, magic, recover, self, during, critical: critical * amp, vamp: (pct('vamp') + rampVamp) / 100 + fromKit('vamp') + fromKit('zonevamp'), steal: pct('lifesteal') / 100, physical: fromKit('physvamp') + kit.reduce((s, k) => s + (k.f.has.has('vampmiss') ? missing(k.f) * most(k.f, 'vampmiss') / 100 : 0), 0), giant: pct('giant') / 100, giantcap: x.sum('giantcap'),
     armor: (1 - Math.min(0.5, pct('shred') / 100 * 0.8)) * x.penLeft('pen'), mr: (1 - Math.min(0.5, pct('mshred') / 100 * 0.8)) * x.penLeft('mpen'), flat: x.sum('flatpen'), mflat: x.sum('flatmpen'), magicAmp: magicExposure(x),
   };
 }
@@ -322,6 +340,8 @@ export function strike(core, x, y) {
     if (r.basic) out.hits += v;
     if (r.carriedFlat || r.carriedPart) out.carried += (r.carriedFlat + r.carriedPart * y.hp) * by;
   }
+  // Phần chuẩn của Cung chỉ lấy đòn gốc trước giảm trừ. Không lặp với hiệu ứng trên đòn.
+  out.t += o.pure * less;
   if (o.critleech || o.hitvamp) out.heal += ((o.critical - blockedCrit) * o.critleech + (o.basic - blockedCrit) * o.hitvamp) * taken.p * block * less * amp;
   out.heal += o.heals.flat + o.heals.part * y.hp + (o.heals.swingFlat + o.heals.swingPart * y.hp) * less + (out.p + out.m + out.t) * o.vamp + out.hits * o.steal + out.p * o.physical;
   const blade = o.heals.blade;
@@ -338,7 +358,7 @@ export function grind(core, x, {armor, mr, hp = BODY}) {
   return o.rows.reduce((s, r) => {
     const amount = (r.flat + r.part * (r.cap || r.itemMax ? hp : BODY)) * (1 + (r.finisher ?? 0) * HP.miss);
     return s + Math.min(r.cap ?? Infinity, Math.max(r.low ?? 0, amount)) * taken[r.k];
-  }, 0) / LONG;
+  }, o.pure) / LONG;
 }
 
 /** Có một trong những hiệu ứng này thì tướng đánh gần tới được tận nơi mục tiêu đang đứng. */
@@ -436,6 +456,13 @@ function safety(core, u) {
   const has = w => u.fx.some((f, i) => f.has.has(w) && u.kept(w, i));
   const steady = w => u.fx.reduce((s, f, i) => {
     if (!u.kept(w, i) || !f.effects[w]) return s;
+    // Phép so không có trạng thái chỉ ước lượng tiềm năng một lần hồi hoặc một khiên.
+    // Khi đã có sự kiện, không lấy lại trần khi thiếu máu đã mất hay chưa đủ điều kiện.
+    if ((w === 'heal' || w === 'shield') && (f.effects.excess || f.effects.firstcrit || f.effects.pairwindow || f.effects.perchamp)) {
+      const name = u.parts[i], seen = u.state?.fighter?.[name];
+      if (seen === undefined) return s + worth(u, f.effects[w][0].terms, u);
+      return s + (fighterEffect(u, name, seen)?.[w] ?? 0);
+    }
     if (w === 'mshield' && f.effects.magicquiet && u.state?.magicQuiet < most(f, 'magicquiet')) return s;
     let value = 0;
     for (const e of f.effects[w]) {
@@ -450,6 +477,10 @@ function safety(core, u) {
   const potential = w => u.fx.reduce((s, f, i) => {
     if (!u.kept(w, i)) return s;
     const observed = (f.effects.lifeline && u.state?.lifeHit) || (f.effects.magiclow && u.state?.magicHit);
+    if (w === 'shield' && f.effects.decay && f.effects.lifeline) {
+      const seen = observed || u.state?.fighter?.[u.parts[i]];
+      if (seen !== undefined) return s + (fighterEffect(u, u.parts[i], seen)?.shield ?? 0);
+    }
     for (const e of f.effects[w] ?? []) if (e.when[0] === 'low' && !e.percent && (!observed || (w !== 'hp' && u.enabled(f, e, w)))) s += worth(u, e.terms, u);
     return s;
   }, 0);
