@@ -549,6 +549,36 @@ test('dán bản cập nhật của Riot: đọc ra, sửa được, áp dụng 
   await a.done();
 });
 
+test('xem trước giá và công thức trang bị, không ghi đè bản cũ và hoàn tác đúng thứ tự', async () => {
+  const a = await open(360, 616), p = a.page;
+  const first = "Wild Rift Patch Notes 9.5\nITEMS\nStormsurge\nBuild Path: Hextech Alternator + Aether Wisp → Hextech Alternator + Blasting Wand\nSeeker's Armguard\nPrice: 1400 → 1450";
+  const second = "Tốc Chiến - Bản cập nhật 9.5a\nTrang bị\nGiáp Tay Seeker\nGiá: 1450 → 1500";
+  const saved = () => p.evaluate(() => JSON.parse(localStorage.getItem('rift-suite-cap-nhat'))?.patches);
+  await a.menu('data');
+  for (const bad of [first.replace('Wild Rift ', ''), first.replace('9.5', '7.2a'), first + '\nWild Rift Patch Notes 9.6', first.replace('Blasting Wand', 'Stormsurge')]) {
+    await p.fill('#paste', bad);
+    assert.ok(!await a.has('#paste-apply'), bad);
+  }
+  await p.fill('#paste', first);
+  assert.match(await a.text('.found'), /Giáp Tay Seeker/);
+  assert.match(await a.text('.found'), /công thức ghép.*Quyền Trượng Bão Tố/);
+  await a.fits('thành phần và công thức vừa dán');
+  await p.click('#paste-apply');
+  assert.deepEqual((await saved())[0].recipes[0].now, ['Hextech Alternator', 'Blasting Wand']);
+  await p.fill('#paste', first.replace('1450', '1500'));
+  assert.ok(!await a.has('#paste-apply'));
+  assert.match(await a.text('.found'), /đã lưu/);
+  await p.fill('#paste', second);
+  await p.click('#paste-apply');
+  assert.equal((await saved())[1].parts[0].facts[0].now, 'gold1500');
+  await p.click('#own-changes li:first-child button');
+  assert.match(await a.text('.update'), /không khớp/);
+  await p.click('#own-changes li:first-child button');
+  assert.doesNotMatch(await a.text('.update'), /không khớp/);
+  assert.deepEqual(await saved(), []);
+  await a.done();
+});
+
 test('ngày sai không được báo thành công, xóa món giữa lúc dán phải đọc lại bản cập nhật', async () => {
   const a = await open(360, 616), p = a.page;
   await a.menu('data');

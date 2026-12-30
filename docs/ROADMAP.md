@@ -71,6 +71,13 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Đưa các nhóm mua về Core. Dây Chuyền Chuộc Tội là món kích hoạt, Vòng Thì Thầm thuộc hệ Nước Mắt. Thử 144 tướng × 5 đường × 5 chế độ với một đội hình địch cố định, thay khi trùng người. Trước điều chỉnh có 100 bộ chứa hai kích hoạt, sau điều chỉnh 0/3.600. Lời nhắc nâng giày đọc thời gian và chênh giá từ Core, không giả định người chơi đã đủ thời gian hay chưa nâng.
 - Khi sửa luật mua, bộ Milio gặp nhiều khống chế từng đạt nhờ đề xuất cả Chuộc Tội và Chuông. Lab gom chiêu và trang bị có thể giải cho đồng đội thành một nút. Nay tính hai nguồn độc lập khi có hai lần trúng, không gỡ hai lần một khống chế. Giữ nguyên đề, nhóm mua và sàn.
 
+#### Cập nhật và hoàn tác trang bị
+
+- [#68](https://github.com/khoa412729/Rift-suite/pull/68) gộp tại `628b0a7`, [CI PR](https://github.com/khoa412729/Rift-suite/actions/runs/52780030658) đạt 4/4. Đối chiếu lại 1.339/1.367, 14 bộ thay đổi và không câu nào đổi kết quả đúng sai.
+- Bộ cập nhật đọc tên Anh và Việt, giá mua, công thức nhiều tầng, số bản, hệ số và điều kiện cận/xa. Cùng một bản chỉ so với dữ kiện trước bản. Kiểm lại cả các món dùng thành phần vừa đổi giá. Không lấy lời chú thích, giá bán, tướng PC hay chỉ số của chế độ phụ thay cho dữ liệu Tốc Chiến. Sửa lỗi bỏ qua đơn vị ghép ở [review #67](https://github.com/khoa412729/Rift-suite/pull/67#discussion_r5099753249).
+- Thử lại [7.3h](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/) ở EN và VI trên mốc cũ. Cả hai cùng thay nhánh cận chiến Gươm Vô Danh và hai chỉ số của Tro Tàn Định Mệnh. Giữ mốc dữ liệu 7.3i. Tách thao tác thuần số khỏi trường hợp thêm, xóa, làm lại, đổi đơn vị hoặc cơ chế chưa định danh được. Các trường hợp này phải đọc bài gốc và sửa Core thủ công.
+- Dùng `node app/tools/read-patch.mjs --dry-run URL` để xem danh sách bảng cần ghi. Khi ghi thật, nếu một bảng lỗi thì khôi phục các bảng vừa thay. Với bản lưu trên máy, xóa một bản có thể làm bản sau mất số cũ tương ứng. Ứng dụng thông báo phần chưa áp dụng và thử lại khi khôi phục bản trước.
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.

@@ -1,6 +1,7 @@
 // Đưa thay đổi của một bản cập nhật vào Core. Patch notes ghi "số cũ → số mới"; chỗ nào trong Core đang giữ đúng số cũ đó thì đổi sang số mới.
 // Nhờ đối chiếu bằng số nên không cần biết tên chiêu. Không chắc thì bỏ qua: thà thiếu một thay đổi còn hơn đổi nhầm chiêu.
-import {read, span} from './read.js';
+import {read, span, UNIT} from './read.js';
+import {validTree, growthField} from './shop-patch.js';
 
 const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[–—]/g, '-').replace(/：/g, ':');
 const N = '\\d+(?:\\.\\d+)?', LIST = new RegExp(`${N}\\s*%?(?:\\s*(?:/|~|-)\\s*${N}\\s*%?)*`);
@@ -41,7 +42,7 @@ export function change(line) {
 }
 
 // Từng mục trong một dòng của Core, tách ra để thay số rồi ghép lại y như cũ.
-const NUM = '-?[\\d.]+(?:~[\\d.]+)?', TERM = new RegExp(`^(L?)(${NUM})(/${NUM})?(bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base)?$`);
+const NUM = '-?[\\d.]+(?:~[\\d.]+)?', TERM = new RegExp(`^(L?)(${NUM})(/${NUM})?(${UNIT})?$`);
 const show = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, near = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < (Math.abs(b[i]) < 10 ? 0.011 : 0.51));
 const termsOf = s => { const l = s.split('+').map(p => p.match(TERM)); return l.every(Boolean) ? l.map(([, L, v, far = '', unit = '']) => ({L, v: span(v), far, unit})) : null; };
 function split(token) {
@@ -53,6 +54,100 @@ function split(token) {
   return null;
 }
 const merge = t => t.when + t.word + t.terms.map(x => x.L + show(x.v) + x.far + x.unit).join('+') + t.tail + (t.lasts ? `x${show(t.lasts)}` : '') + (t.end ?? '');
+
+export const validShop = validTree;
+
+// Tránh khớp giá bán vào giá mua, xuyên thẳng vào xuyên theo phần trăm hoặc giá trị của một tầng vào chỉ số gốc.
+const PRICE = /^(?:(?:total|purchase) )?price$|^(?:tong )?gia(?: tien| mua)?$/;
+const ITEM = [
+  [PRICE, 'gold'], [/^attack damage$|^suc manh cong kich$/, 'ad'], [/^ability power$|^suc manh phep(?: thuat)?$/, 'ap'],
+  [/^(?:max(?:imum)? )?health$|^mau(?: toi da)?$/, 'hp'], [/^(?:max(?:imum)? )?mana$|^nang luong(?: toi da)?$/, 'mana'],
+  [/^(?:armor|giap)$/, 'armor'], [/^magic resist(?:ance)?$|^khang phep$/, 'mr'], [/^(?:ability haste|diem hoi ky nang|diem hoi chieu)$/, 'haste'],
+  [/^attack speed$|^toc do (?:danh|tan cong)$/, 'as'], [/^movement speed$|^toc do di chuyen$/, 'ms', 'msp'],
+  [/^(?:flat )?armor penetration$|^xuyen giap$/, 'flatpen', 'pen'], [/^(?:flat )?magic penetration$|^xuyen phep$/, 'flatmpen', 'mpen'],
+  [/^critical (?:rate|(?:strike )?chance)$|^ti le chi mang$/, 'crit'], [/^lifesteal$|^hut mau(?: don danh)?$/, 'lifesteal'],
+  [/^damage redirected$|^sat thuong chuyen huong$/, 'redirect'], [/^omnivamp$|^hut mau toan phan$/, 'vamp'], [/^tenacity$|^khang hieu ung$/, 'ten'], [/^heal and shield power$|^suc manh hoi mau va la chan$/, 'healout'],
+  [/^(?:cooldown|(?:thoi gian )?hoi chieu)$/, 'cd'], [/^on.hit healing$|^hoi mau tren don danh$/, 'heal'],
+  [/^physical damage$|^sat thuong vat ly$/, 'p'], [/^magic(?:al)? damage$|^sat thuong phep$/, 'm'], [/^true damage$|^sat thuong chuan$/, 't'],
+  [/^(?:(?:melee|ranged) )?damage$|^sat thuong(?: can chien|danh xa|tam xa)?$/, 'damage'],
+];
+const PERCENT = new Set('as msp crit pen mpen redirect lifesteal vamp ten healout'.split(' '));
+const same = (a, b) => a.every((x, i) => x === b[i]);
+
+/** Nhãn phải có nghĩa rõ ràng và mỗi hạng tử phải đọc hết cả đơn vị. */
+export function itemChange(line) {
+  const clean = fold(line).replace(/(\d),(\d)/g, '$1.$2'), m = clean.match(/^([^:→]+):([^→]+)→([^→]+)$/);
+  if (!m) return null;
+  const label = m[1].trim();
+  if (PRICE.test(label) && /\d[.,]\d/.test(line)) return null;
+  const terms = text => text.split('+').map(s => {
+    const x = /^(\d+(?:\.\d+)?)\s*(%?)\s*(.*)$/.exec(s.trim());
+    if (!x || Number(x[1]) > Number.MAX_SAFE_INTEGER) return null;
+    const n = Number(x[1]), pct = Boolean(x[2]), suffix = x[3];
+    let unit = '';
+    if (pct && suffix) {
+      if (!/^(?:(?:bonus|base|total) )?(?:attack damage|ad|ability power|ap|armor|magic resist(?:ance)?|health|mana|suc manh cong kich|smck|suc manh phep(?: thuat)?|smpt|giap|khang phep|mau|nang luong)(?: cong them| co ban)?$|^(?:target's )?(?:current|missing|max(?:imum)?) health$|^mau (?:hien tai|da mat|toi da)$|^crit(?:ical (?:rate|strike chance))?$|^ti le chi mang$/.test(suffix)) return null;
+      unit = /crit|chi mang/.test(suffix) ? 'crit' : /base|co ban/.test(suffix) ? 'base' : unitOf(suffix);
+      if (!unit || unit === 'base' && unitOf(suffix) !== 'ad') return null;
+    } else if (suffix && !(PRICE.test(label) && /^(gold|vang)$/.test(suffix)) && !(/hoi chieu|cooldown/.test(label) && /^(giay|s|seconds?)$/.test(suffix))) return null;
+    return {v: [n, n], unit, pct, ranks: 1};
+  });
+  const from = terms(m[2]), to = terms(m[3]);
+  return from.length !== to.length || from.some((v, i) => !v || !to[i] || v.pct !== to[i].pct || v.unit !== to[i].unit) ? null : {label, from, to};
+}
+
+function itemWay(tokens, {label, from, to}) {
+  const type = ITEM.find(([re]) => re.test(label));
+  if (!type || from.length !== to.length || [...from, ...to].some(x => x.ranks !== 1)) return [];
+  const word = from[0].pct && type[2] ? type[2] : type[1], far = /ranged|danh xa|tam xa/.test(label), close = /melee|can chien/.test(label);
+  if (/^flat /.test(label) && from[0].pct || word === 'gold' && !Number.isSafeInteger(to[0].v[0])) return [];
+  const ways = [];
+  for (const was of tokens) {
+    const t = split(was);
+    if (!t?.terms || !(word === 'damage' ? t.hurts : t.word === word) || t.terms.length !== from.length || t.tail === '%') continue;
+    if (!t.hurts && (word === 'heal' ? t.when !== 'a:' : t.when !== '')) continue;
+    if (t.hurts && (t.when.includes('s:') || t.word === 'x')) continue;
+    if (!from.every((x, i) => {
+      const y = t.terms[i], side = Boolean(y.far);
+      if (side !== (far || close) || !same(x.v, far ? span(y.far.slice(1)) : y.v)) return false;
+      if (t.hurts) return x.pct === Boolean(y.unit) && (x.unit === y.unit || side && x.pct && !x.unit);
+      return !y.unit && !x.unit && x.pct === PERCENT.has(word);
+    })) continue;
+    const terms = t.terms.map((x, i) => far ? {...x, far: '/' + show(to[i].v)} : {...x, v: to[i].v});
+    const fact = {key: '', was, now: merge({...t, terms})};
+    if (sound(false, fact)) ways.push(fact);
+  }
+  return ways;
+}
+
+/** Đối chiếu từng dòng với món trước bản, không lấy số vừa thay làm căn cứ cho dòng sau cùng bản. */
+function itemFacts(entry, blocks) {
+  const tokens = entry.split(' '), lines = blocks.flatMap(b => b.lines), byToken = new Map();
+  for (const x of lines) {
+    if (!x) continue;
+    const ways = itemWay(tokens, x);
+    if (ways.length !== 1) continue;
+    const [f] = ways;
+    if (!byToken.has(f.was)) byToken.set(f.was, []);
+    byToken.get(f.was).push(f);
+  }
+  const facts = [];
+  let changed = 0;
+  for (const [was, group] of byToken) {
+    const [first, second] = group;
+    if (group.length === 1) { facts.push(first); changed++; continue; }
+    // Hai dòng cận và xa có thể cùng đổi một ký hiệu. Gộp thành một lần thay nguyên cả hai nhánh.
+    if (group.length !== 2) continue;
+    const before = split(was), a = split(first.now), b = split(second.now);
+    const side = t => t.terms.some((v, i) => v.far !== before.terms[i].far);
+    if (side(a) === side(b)) continue;
+    const [near, far] = side(a) ? [b, a] : [a, b];
+    const terms = near.terms.map((v, i) => ({...v, far: far.terms[i].far}));
+    facts.push({key: '', was, now: merge({...near, terms})});
+    changed += 2;
+  }
+  return {facts, missed: lines.length - changed};
+}
 
 const is = (...words) => t => words.includes(t.word), LOCKS = [[/stun|choang/, 'stun'], [/root|troi/, 'root'], [/knock|hat tung/, 'knockup'], [/charm|me hoac/, 'charm'], [/fear|hoang so/, 'fear'], [/taunt|khieu khich/, 'taunt'], [/silence|cam lang/, 'silence'], [/suppress|ap che/, 'suppress'], [/polymorph|bien hinh/, 'polymorph'], [/ground|troi chan/, 'ground']];
 const COST = /mana (cost|consum)|nang luong tieu hao|tieu hao nang luong/;
@@ -86,7 +181,7 @@ function ways(text, {label, from, to}) {
       const terms = t.terms.map(x => ({...x}));
       let hit = 0;
       for (const [k, x] of from.entries()) {
-        const want = unit(x), j = t.terms.findIndex(y => (want === null ? ours : want === y.unit || want === 'max' && y.unit === 'own' || want === 'own' && y.unit === 'bhp') && matches(k, y.v) && (x.L === y.L || !x.L));
+        const want = unit(x), j = t.terms.findIndex(y => (want === null ? ours && !/(?:ad|ap|bar|bmr)(?:cur|max|miss|own)$/.test(y.unit) : want === y.unit || want === 'max' && y.unit === 'own' || want === 'own' && y.unit === 'bhp') && matches(k, y.v) && (x.L === y.L || !x.L));
         if (j >= 0) { hit++; terms[j].v = to[k].v; } else if (moved[k]) return false;
       }
       // Không đúng loại mục mà cũng không có gì riêng (đơn vị hay đủ số theo bậc) thì một con số trùng nhau chưa nói lên điều gì.
@@ -124,7 +219,8 @@ const swap = (text, was, now) => { const p = text.split(' '), i = p.indexOf(was)
  * `facts`: [{key, was, now}] theo thứ tự phải đổi; `missed`: số dòng không ứng với dữ kiện nào.
  */
 export function locate(entry, blocks) {
-  const now = typeof entry === 'string' ? {'': entry} : {...entry}, facts = [], keys = Object.keys(now).filter(k => k !== 'base');
+  if (typeof entry === 'string' && /^gold\d/.test(entry)) return itemFacts(entry, blocks);
+  const now = typeof entry === 'string' ? {'': entry} : {...entry}, facts = [], keys = Object.keys(now).filter(k => k !== 'base' && typeof now[k] === 'string');
   let missed = 0;
   for (const {title, lines: all} of blocks) {
     const lines = all.filter(Boolean), basic = now.base && BASIC.test(fold(title)), rest = [];
@@ -155,6 +251,16 @@ export function sound(champion, f) {
   if (![f?.key, f?.was, f?.now].every(x => typeof x === 'string' && x.length < 80) || /\s|^$/.test(f.was) || /\s|^$/.test(f.now)) return false;
   if (champion && BASE.includes(f.key)) return SPAN.test(f.now) && (!['ms', 'ratio'].includes(f.key) || !f.now.includes('~'));
   if (/^(?:gold|r)\d/.test(f.was) && !/^(?:gold|r)\d+$/.test(f.now)) return false;
+  if (!champion) {
+    const a = split(f.was), b = split(f.now);
+    if (!a?.terms || !b?.terms || b.word in Object.prototype || a.when !== b.when || a.tail !== b.tail) return false;
+    if (['crit', 'pen', 'mpen', 'slow', 'ten', 'redirect'].includes(b.word) && b.terms.some(t => !t.unit && t.v.some(v => v > 100))) return false;
+    // Dấu ~ là dữ kiện tăng theo cấp, ở cả hai nhánh cận và xa, kể cả thời lượng.
+    const parts = x => x.replace(/\d+(?:\.\d+)?/g, '#');
+    if (parts(f.was) !== parts(f.now)) return false;
+  }
+  if (!champion && (f.was === f.now || /^gold/.test(f.was) && !/^gold[1-9]\d*$/.test(f.now) ||
+    /^(?:cd|refill)0(?:~|$)/.test(f.now) || (f.now.match(/[\d.]+/g) ?? []).some(x => !Number.isFinite(Number(x)) || Number(x) > Number.MAX_SAFE_INTEGER))) return false;
   return (champion ? ['P', 'Q', 'W', 'E', 'R'].includes(f.key) : f.key === '') && shape(f.was) === shape(f.now)
     && (f.now.match(/[\d.~]+/g) ?? []).every(n => SPAN.test(n)) && !read(f.now).unknown.length;
 }
@@ -163,13 +269,43 @@ export function sound(champion, f) {
  * Core mới sau khi đổi `list` = {champions, items, runes, parts}, mỗi phần là [{name, facts}]. Chỗ nào không còn đúng số cũ thì giữ nguyên, nên áp dụng hai lần cũng như một.
  * `yard` là Core trước khi đổi: mức thường của Lab luôn tính từ đó, nên tướng không bị chỉnh thì kết luận giữ nguyên.
  */
-export function revised(core, list) {
+export function revised(core, list, skipped = []) {
   const out = {...core, yard: core.yard ?? core, champions: {...core.champions}, items: {...core.items}, runes: {...core.runes}};
   for (const {name, facts = []} of list.champions ?? []) {
     const c = out.champions[name];
     if (c) out.champions[name] = facts.reduce((x, f) => f.key in x && f.key !== 'base' ? {...x, [f.key]: swap(x[f.key], f.was, f.now)} : BASE.includes(f.key) ? {...x, base: place(x.base, f)} : x, c);
   }
   if (core.shop) out.shop = {...core.shop, parts: {...core.shop.parts}};
-  for (const [kind, all] of [['items', out.items], ['runes', out.runes], ['parts', out.shop?.parts ?? {}]]) for (const {name, facts = []} of list[kind] ?? []) if (typeof all[name] === 'string') all[name] = facts.reduce((x, f) => swap(x, f.was, f.now), all[name]);
+  const shopOK = validShop(core, list);
+  for (const [kind, all] of [['items', out.items], ['runes', out.runes], ['parts', out.shop?.parts ?? {}]]) {
+    const edits = new Map();
+    for (const {name, facts = []} of list[kind] ?? []) {
+      if (!Object.hasOwn(all, name) || typeof all[name] !== 'string') { skipped.push(name); continue; }
+      if (!edits.has(name)) edits.set(name, []);
+      edits.get(name).push(...facts);
+    }
+    for (const [name, facts] of edits) {
+      // Một bản chỉ so với số gốc. Hai lượt nối đuôi nhau hay hai số mới cho cùng một mục đều mơ hồ.
+      const tokens = all[name].split(' '), next = [...tokens], before = new Set(), after = new Set(), clash = new Set();
+      for (const f of facts) {
+        if (before.has(f?.was) || after.has(f?.was)) clash.add(f?.was);
+        if (before.has(f?.now) || after.has(f?.now)) clash.add(f?.now);
+        before.add(f?.was);
+        after.add(f?.now);
+      }
+      for (const f of facts) {
+        const i = tokens.indexOf(f?.was);
+        if (i < 0 || i !== tokens.lastIndexOf(f.was) || clash.has(f.was) || clash.has(f.now) || tokens.includes(f.now) ||
+          !sound(false, f) || !shopOK && (f.was.startsWith('gold') || growthField(core.shop, name, f))) {
+          skipped.push(name);
+          continue;
+        }
+        next[i] = f.now;
+      }
+      all[name] = next.join(' ');
+    }
+  }
+  if (list.recipes?.length && shopOK) out.shop.paths = {...out.shop.paths, ...Object.fromEntries(list.recipes.map(r => [r.name, [...r.now]]))};
+  if (!shopOK && Array.isArray(list.recipes)) skipped.push(...list.recipes.map(r => r?.name));
   return out;
 }

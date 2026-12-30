@@ -127,3 +127,19 @@ test('đọc được thay đổi nhỏ hơn sai số làm tròn khi con số g�
   assert.deepEqual(found({W: 'slow40x1.49'}, slow), []);
   assert.deepEqual(found({W: 'cd12.5~10.5'}, ['Tích lượt', 'Cooldown: 12.5/12/11/10.5s → 12.5/11.5/11/10.5s']), []);
 });
+
+test('sửa phần trăm máu trong công thức có hệ số kép, giữ nguyên hệ số và dấu ước lượng', () => {
+  const cases = [
+    ['Fiddlesticks', 'Q', '4/5/6/7% current health → 5/6/7/8% current health', 'm4~7cur+1.5apcur', 'm5~8cur+1.5apcur'],
+    ['Lillia', 'P', '6% max health → 7% max health', 'c:m6max+1.2apmax?', 'c:m7max+1.2apmax?'],
+    ['Ambessa', 'R', '10/17.5/25% missing health → 12/20/28% missing health', 'p200~400+10~25miss+5badmiss+5apmiss', 'p200~400+12~28miss+5badmiss+5apmiss'],
+  ];
+  for (const [name, key, line, was, now] of cases) {
+    const entry = core.champions[name], facts = locate(entry, blocks([key, 'Damage: ' + line])).facts;
+    assert.deepEqual(facts, [{key, was, now}], name);
+    assert.equal(revised(core, {champions: [{name, facts}]}).champions[name][key], entry[key].replace(was, now));
+  }
+  for (const value of ['1.5% AP → 2% AP', '1.5% current health → 2% current health', '1.5% → 2%']) {
+    assert.deepEqual(found(core.champions.Fiddlesticks, ['Q', 'Damage: ' + value]), [], value);
+  }
+});

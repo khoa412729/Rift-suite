@@ -1055,7 +1055,8 @@ return list.sort((a, b) => a[1] - b[1] || played(b[0]) - played(a[0])).slice(0, 
 return {search};
 })();
 const $lab_read = (() => {
-const UNIT = 'bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base|crit|(?:ad|bad|ap)(?:max|cur|miss|own)|(?:bar|bmr)max', NUM = '-?[\\d.]+(?:~[\\d.]+)?';
+const UNIT = 'bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base|crit|(?:ad|bad|ap)(?:max|cur|miss|own)|(?:bar|bmr)max';
+const NUM = '-?[\\d.]+(?:~[\\d.]+)?';
 const TERM = new RegExp(`^(L?)(${NUM})(?:/(${NUM}))?(${UNIT})?$`), DAMAGE = /^([pmtax])(L?-?[\d.].*?)(?:\*([\d.]+))?(\?)?$/, WORD = /^([A-Za-z]+?)(?:(L?-?\d(?:max|[^x%?])*?)(%?)(?:x([\d.~]+))?)?(\?)?$/;
 const WHEN = /^(?:[naso2-6ubck]|low|perm|full):/, REACH = [0, 300, 650, 900, 1300];
 
@@ -1102,7 +1103,7 @@ const [pool, regen] = text.replaceAll('?', '').split(' ').map(span);
 return {pool, regen, guess: text.includes('?')};
 }
 
-return {span, read, baseOf, manaOf};
+return {UNIT, span, read, baseOf, manaOf};
 })();
 const $lab_levels = (() => {
 const {baseOf, manaOf, read} = $lab_read;
@@ -2183,8 +2184,86 @@ return {...b, alt: undefined, spells, items: refit(data, b, lane)};
 
 return {TANK, MELEE_AD, canBuy, purchases, canRemove, borrow};
 })();
+const $lab_shop_patch = (() => {
+const own = (table, n) => typeof n === 'string' && Object.hasOwn(table, n);
+const amount = text => Number(/^gold([1-9]\d*)\b/.exec(text)?.[1]);
+const positive = x => Number.isSafeInteger(x) && x > 0;
+const equal = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+const matches = (parts, prices, fee, price, total) => {
+if (prices !== undefined && (!Array.isArray(prices) || prices.length !== parts.length || prices.some((v, i) => v !== null && v !== price(parts[i])))) return false;
+return fee === undefined || Number.isSafeInteger(fee) && fee >= 0 && parts.reduce((s, n) => s + price(n), fee) === total;
+};
+
+function growthField(shop, name, f) {
+if (!f || !shop) return false;
+if (own(shop.tear?.gain ?? {}, name) && /^mana\d+$/.test(f.was)) {
+const cap = 'mana' + shop.tear.rule.cap;
+if (f.was === cap || f.now === cap || own(shop.grown ?? {}, name)) return true;
+}
+const growth = shop.effects?.[name]?.growth;
+if (!growth) return false;
+return ['hp', 'mana', 'ap'].some(k => {
+const limit = k + (growth[k] * growth.cap);
+return f.was === limit || f.now === limit;
+});
+}
+
+function validTree(core, patch) {
+const {parts = {}, paths: before = {}, grown = {}, rules, support} = core.shop ?? {};
+const paths = {...before}, prices = new Map(), recipes = patch.recipes === undefined ? [] : patch.recipes;
+const old = n => amount(parts[n] ?? core.items[n]), price = n => prices.get(n) ?? old(n);
+if (!Array.isArray(recipes)) return false;
+for (const kind of ['parts', 'items']) {
+const rows = patch[kind] ?? [], table = kind === 'parts' ? parts : core.items;
+if (!Array.isArray(rows)) return false;
+for (const row of rows) {
+if (!row || row.facts !== undefined && !Array.isArray(row.facts)) return false;
+if (row.facts?.some(f => growthField(core.shop, row.name, f))) return false;
+for (const f of row.facts ?? []) if (/^gold/.test(f?.was) || /^gold/.test(f?.now)) {
+const n = row.name, next = amount(f.now);
+if (!own(table, n) || prices.has(n) || f.key !== '' || f.was !== 'gold' + old(n) || !positive(next) || f.now !== 'gold' + next) return false;
+prices.set(n, next);
+}
+}
+}
+if (!prices.size && !recipes.length) return true;
+const quest = support?.start ?? {};
+for (const [n, x] of Object.entries(quest)) if ((prices.has(n) || prices.has(x.to)) && price(n) !== price(x.to)) return false;
+for (const [n, x] of Object.entries(grown)) if (prices.has(n) && (x.from == null ? price(n) !== amount(x.facts) : price(n) >= amount(x.facts))) return false;
+const locked = [rules?.boots?.base ?? 'Boots of Speed', core.shop?.tear?.rule?.part ?? 'Tear of the Goddess'];
+const basic = new Set(rules?.basic ?? Object.values(before).flat().filter(n => !own(before, n) && own(core.items, n)));
+const seen = new Set(), count = (a, key) => a.filter(n => n === key).length;
+for (const r of recipes) {
+if (!own(before, r?.name) || seen.has(r.name)) return false;
+const {name, was, now} = r;
+if (![was, now].every(a => Array.isArray(a) && a.length && a.every(x => own(parts, x) || basic.has(x)))) return false;
+if (!equal(was, before[name]) || locked.some(k => count(was, k) !== count(now, k))) return false;
+if (!matches(was, r.oldPrices, r.oldFee, old, old(name)) || !matches(now, r.prices, r.fee, price, price(name))) return false;
+paths[name] = now;
+seen.add(name);
+}
+const done = new Set(), open = new Set();
+function valid(name) {
+if (done.has(name)) return true;
+if (open.has(name) || !positive(price(name))) return false;
+if (!own(paths, name)) return true;
+open.add(name);
+const children = paths[name];
+if (!children.every(valid) || children.reduce((sum, n) => sum + price(n), 0) > price(name)) return false;
+open.delete(name);
+done.add(name);
+return true;
+}
+if (!Object.keys(paths).every(valid)) return false;
+const used = new Set(Object.values(paths).flat());
+return Object.values(before).every(path => path.every(n => used.has(n)));
+}
+
+return {growthField, validTree};
+})();
 const $lab_revise = (() => {
-const {read, span} = $lab_read;
+const {read, span, UNIT} = $lab_read;
+const {validTree, growthField} = $lab_shop_patch;
 
 const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[–—]/g, '-').replace(/：/g, ':');
 const N = '\\d+(?:\\.\\d+)?', LIST = new RegExp(`${N}\\s*%?(?:\\s*(?:/|~|-)\\s*${N}\\s*%?)*`);
@@ -2219,7 +2298,7 @@ return oldUnit && newUnit && oldUnit !== newUnit || a.pct !== b.pct || ![...a.v,
 return {label, from, to};
 }
 
-const NUM = '-?[\\d.]+(?:~[\\d.]+)?', TERM = new RegExp(`^(L?)(${NUM})(/${NUM})?(bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base)?$`);
+const NUM = '-?[\\d.]+(?:~[\\d.]+)?', TERM = new RegExp(`^(L?)(${NUM})(/${NUM})?(${UNIT})?$`);
 const show = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, near = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < (Math.abs(b[i]) < 10 ? 0.011 : 0.51));
 const termsOf = s => { const l = s.split('+').map(p => p.match(TERM)); return l.every(Boolean) ? l.map(([, L, v, far = '', unit = '']) => ({L, v: span(v), far, unit})) : null; };
 function split(token) {
@@ -2231,6 +2310,96 @@ if ((m = rest.match(/^([A-Za-z]+?)(L?-?\d(?:max|[^x%?])*?)(%?)(?:x([\d.~]+))?(\?
 return null;
 }
 const merge = t => t.when + t.word + t.terms.map(x => x.L + show(x.v) + x.far + x.unit).join('+') + t.tail + (t.lasts ? `x${show(t.lasts)}` : '') + (t.end ?? '');
+
+const validShop = validTree;
+
+const PRICE = /^(?:(?:total|purchase) )?price$|^(?:tong )?gia(?: tien| mua)?$/;
+const ITEM = [
+[PRICE, 'gold'], [/^attack damage$|^suc manh cong kich$/, 'ad'], [/^ability power$|^suc manh phep(?: thuat)?$/, 'ap'],
+[/^(?:max(?:imum)? )?health$|^mau(?: toi da)?$/, 'hp'], [/^(?:max(?:imum)? )?mana$|^nang luong(?: toi da)?$/, 'mana'],
+[/^(?:armor|giap)$/, 'armor'], [/^magic resist(?:ance)?$|^khang phep$/, 'mr'], [/^(?:ability haste|diem hoi ky nang|diem hoi chieu)$/, 'haste'],
+[/^attack speed$|^toc do (?:danh|tan cong)$/, 'as'], [/^movement speed$|^toc do di chuyen$/, 'ms', 'msp'],
+[/^(?:flat )?armor penetration$|^xuyen giap$/, 'flatpen', 'pen'], [/^(?:flat )?magic penetration$|^xuyen phep$/, 'flatmpen', 'mpen'],
+[/^critical (?:rate|(?:strike )?chance)$|^ti le chi mang$/, 'crit'], [/^lifesteal$|^hut mau(?: don danh)?$/, 'lifesteal'],
+[/^damage redirected$|^sat thuong chuyen huong$/, 'redirect'], [/^omnivamp$|^hut mau toan phan$/, 'vamp'], [/^tenacity$|^khang hieu ung$/, 'ten'], [/^heal and shield power$|^suc manh hoi mau va la chan$/, 'healout'],
+[/^(?:cooldown|(?:thoi gian )?hoi chieu)$/, 'cd'], [/^on.hit healing$|^hoi mau tren don danh$/, 'heal'],
+[/^physical damage$|^sat thuong vat ly$/, 'p'], [/^magic(?:al)? damage$|^sat thuong phep$/, 'm'], [/^true damage$|^sat thuong chuan$/, 't'],
+[/^(?:(?:melee|ranged) )?damage$|^sat thuong(?: can chien|danh xa|tam xa)?$/, 'damage'],
+];
+const PERCENT = new Set('as msp crit pen mpen redirect lifesteal vamp ten healout'.split(' '));
+const same = (a, b) => a.every((x, i) => x === b[i]);
+
+function itemChange(line) {
+const clean = fold(line).replace(/(\d),(\d)/g, '$1.$2'), m = clean.match(/^([^:→]+):([^→]+)→([^→]+)$/);
+if (!m) return null;
+const label = m[1].trim();
+if (PRICE.test(label) && /\d[.,]\d/.test(line)) return null;
+const terms = text => text.split('+').map(s => {
+const x = /^(\d+(?:\.\d+)?)\s*(%?)\s*(.*)$/.exec(s.trim());
+if (!x || Number(x[1]) > Number.MAX_SAFE_INTEGER) return null;
+const n = Number(x[1]), pct = Boolean(x[2]), suffix = x[3];
+let unit = '';
+if (pct && suffix) {
+if (!/^(?:(?:bonus|base|total) )?(?:attack damage|ad|ability power|ap|armor|magic resist(?:ance)?|health|mana|suc manh cong kich|smck|suc manh phep(?: thuat)?|smpt|giap|khang phep|mau|nang luong)(?: cong them| co ban)?$|^(?:target's )?(?:current|missing|max(?:imum)?) health$|^mau (?:hien tai|da mat|toi da)$|^crit(?:ical (?:rate|strike chance))?$|^ti le chi mang$/.test(suffix)) return null;
+unit = /crit|chi mang/.test(suffix) ? 'crit' : /base|co ban/.test(suffix) ? 'base' : unitOf(suffix);
+if (!unit || unit === 'base' && unitOf(suffix) !== 'ad') return null;
+} else if (suffix && !(PRICE.test(label) && /^(gold|vang)$/.test(suffix)) && !(/hoi chieu|cooldown/.test(label) && /^(giay|s|seconds?)$/.test(suffix))) return null;
+return {v: [n, n], unit, pct, ranks: 1};
+});
+const from = terms(m[2]), to = terms(m[3]);
+return from.length !== to.length || from.some((v, i) => !v || !to[i] || v.pct !== to[i].pct || v.unit !== to[i].unit) ? null : {label, from, to};
+}
+
+function itemWay(tokens, {label, from, to}) {
+const type = ITEM.find(([re]) => re.test(label));
+if (!type || from.length !== to.length || [...from, ...to].some(x => x.ranks !== 1)) return [];
+const word = from[0].pct && type[2] ? type[2] : type[1], far = /ranged|danh xa|tam xa/.test(label), close = /melee|can chien/.test(label);
+if (/^flat /.test(label) && from[0].pct || word === 'gold' && !Number.isSafeInteger(to[0].v[0])) return [];
+const ways = [];
+for (const was of tokens) {
+const t = split(was);
+if (!t?.terms || !(word === 'damage' ? t.hurts : t.word === word) || t.terms.length !== from.length || t.tail === '%') continue;
+if (!t.hurts && (word === 'heal' ? t.when !== 'a:' : t.when !== '')) continue;
+if (t.hurts && (t.when.includes('s:') || t.word === 'x')) continue;
+if (!from.every((x, i) => {
+const y = t.terms[i], side = Boolean(y.far);
+if (side !== (far || close) || !same(x.v, far ? span(y.far.slice(1)) : y.v)) return false;
+if (t.hurts) return x.pct === Boolean(y.unit) && (x.unit === y.unit || side && x.pct && !x.unit);
+return !y.unit && !x.unit && x.pct === PERCENT.has(word);
+})) continue;
+const terms = t.terms.map((x, i) => far ? {...x, far: '/' + show(to[i].v)} : {...x, v: to[i].v});
+const fact = {key: '', was, now: merge({...t, terms})};
+if (sound(false, fact)) ways.push(fact);
+}
+return ways;
+}
+
+function itemFacts(entry, blocks) {
+const tokens = entry.split(' '), lines = blocks.flatMap(b => b.lines), byToken = new Map();
+for (const x of lines) {
+if (!x) continue;
+const ways = itemWay(tokens, x);
+if (ways.length !== 1) continue;
+const [f] = ways;
+if (!byToken.has(f.was)) byToken.set(f.was, []);
+byToken.get(f.was).push(f);
+}
+const facts = [];
+let changed = 0;
+for (const [was, group] of byToken) {
+const [first, second] = group;
+if (group.length === 1) { facts.push(first); changed++; continue; }
+if (group.length !== 2) continue;
+const before = split(was), a = split(first.now), b = split(second.now);
+const side = t => t.terms.some((v, i) => v.far !== before.terms[i].far);
+if (side(a) === side(b)) continue;
+const [near, far] = side(a) ? [b, a] : [a, b];
+const terms = near.terms.map((v, i) => ({...v, far: far.terms[i].far}));
+facts.push({key: '', was, now: merge({...near, terms})});
+changed += 2;
+}
+return {facts, missed: lines.length - changed};
+}
 
 const is = (...words) => t => words.includes(t.word), LOCKS = [[/stun|choang/, 'stun'], [/root|troi/, 'root'], [/knock|hat tung/, 'knockup'], [/charm|me hoac/, 'charm'], [/fear|hoang so/, 'fear'], [/taunt|khieu khich/, 'taunt'], [/silence|cam lang/, 'silence'], [/suppress|ap che/, 'suppress'], [/polymorph|bien hinh/, 'polymorph'], [/ground|troi chan/, 'ground']];
 const COST = /mana (cost|consum)|nang luong tieu hao|tieu hao nang luong/;
@@ -2257,7 +2426,7 @@ tries.some((unit, stage) => {
 const terms = t.terms.map(x => ({...x}));
 let hit = 0;
 for (const [k, x] of from.entries()) {
-const want = unit(x), j = t.terms.findIndex(y => (want === null ? ours : want === y.unit || want === 'max' && y.unit === 'own' || want === 'own' && y.unit === 'bhp') && matches(k, y.v) && (x.L === y.L || !x.L));
+const want = unit(x), j = t.terms.findIndex(y => (want === null ? ours && !/(?:ad|ap|bar|bmr)(?:cur|max|miss|own)$/.test(y.unit) : want === y.unit || want === 'max' && y.unit === 'own' || want === 'own' && y.unit === 'bhp') && matches(k, y.v) && (x.L === y.L || !x.L));
 if (j >= 0) { hit++; terms[j].v = to[k].v; } else if (moved[k]) return false;
 }
 if (!ours && !from.some(x => x.ranks > 2 || x.unit) && stage !== 1) return false;
@@ -2288,7 +2457,8 @@ const place = (base, {key, was, now}) => { const p = base.split(' '), i = BASE.i
 const swap = (text, was, now) => { const p = text.split(' '), i = p.indexOf(was); if (i < 0) return text; p[i] = now; return p.join(' '); };
 
 function locate(entry, blocks) {
-const now = typeof entry === 'string' ? {'': entry} : {...entry}, facts = [], keys = Object.keys(now).filter(k => k !== 'base');
+if (typeof entry === 'string' && /^gold\d/.test(entry)) return itemFacts(entry, blocks);
+const now = typeof entry === 'string' ? {'': entry} : {...entry}, facts = [], keys = Object.keys(now).filter(k => k !== 'base' && typeof now[k] === 'string');
 let missed = 0;
 for (const {title, lines: all} of blocks) {
 const lines = all.filter(Boolean), basic = now.base && BASIC.test(fold(title)), rest = [];
@@ -2317,32 +2487,71 @@ function sound(champion, f) {
 if (![f?.key, f?.was, f?.now].every(x => typeof x === 'string' && x.length < 80) || /\s|^$/.test(f.was) || /\s|^$/.test(f.now)) return false;
 if (champion && BASE.includes(f.key)) return SPAN.test(f.now) && (!['ms', 'ratio'].includes(f.key) || !f.now.includes('~'));
 if (/^(?:gold|r)\d/.test(f.was) && !/^(?:gold|r)\d+$/.test(f.now)) return false;
+if (!champion) {
+const a = split(f.was), b = split(f.now);
+if (!a?.terms || !b?.terms || b.word in Object.prototype || a.when !== b.when || a.tail !== b.tail) return false;
+if (['crit', 'pen', 'mpen', 'slow', 'ten', 'redirect'].includes(b.word) && b.terms.some(t => !t.unit && t.v.some(v => v > 100))) return false;
+const parts = x => x.replace(/\d+(?:\.\d+)?/g, '#');
+if (parts(f.was) !== parts(f.now)) return false;
+}
+if (!champion && (f.was === f.now || /^gold/.test(f.was) && !/^gold[1-9]\d*$/.test(f.now) ||
+/^(?:cd|refill)0(?:~|$)/.test(f.now) || (f.now.match(/[\d.]+/g) ?? []).some(x => !Number.isFinite(Number(x)) || Number(x) > Number.MAX_SAFE_INTEGER))) return false;
 return (champion ? ['P', 'Q', 'W', 'E', 'R'].includes(f.key) : f.key === '') && shape(f.was) === shape(f.now)
 && (f.now.match(/[\d.~]+/g) ?? []).every(n => SPAN.test(n)) && !read(f.now).unknown.length;
 }
 
-function revised(core, list) {
+function revised(core, list, skipped = []) {
 const out = {...core, yard: core.yard ?? core, champions: {...core.champions}, items: {...core.items}, runes: {...core.runes}};
 for (const {name, facts = []} of list.champions ?? []) {
 const c = out.champions[name];
 if (c) out.champions[name] = facts.reduce((x, f) => f.key in x && f.key !== 'base' ? {...x, [f.key]: swap(x[f.key], f.was, f.now)} : BASE.includes(f.key) ? {...x, base: place(x.base, f)} : x, c);
 }
 if (core.shop) out.shop = {...core.shop, parts: {...core.shop.parts}};
-for (const [kind, all] of [['items', out.items], ['runes', out.runes], ['parts', out.shop?.parts ?? {}]]) for (const {name, facts = []} of list[kind] ?? []) if (typeof all[name] === 'string') all[name] = facts.reduce((x, f) => swap(x, f.was, f.now), all[name]);
+const shopOK = validShop(core, list);
+for (const [kind, all] of [['items', out.items], ['runes', out.runes], ['parts', out.shop?.parts ?? {}]]) {
+const edits = new Map();
+for (const {name, facts = []} of list[kind] ?? []) {
+if (!Object.hasOwn(all, name) || typeof all[name] !== 'string') { skipped.push(name); continue; }
+if (!edits.has(name)) edits.set(name, []);
+edits.get(name).push(...facts);
+}
+for (const [name, facts] of edits) {
+const tokens = all[name].split(' '), next = [...tokens], before = new Set(), after = new Set(), clash = new Set();
+for (const f of facts) {
+if (before.has(f?.was) || after.has(f?.was)) clash.add(f?.was);
+if (before.has(f?.now) || after.has(f?.now)) clash.add(f?.now);
+before.add(f?.was);
+after.add(f?.now);
+}
+for (const f of facts) {
+const i = tokens.indexOf(f?.was);
+if (i < 0 || i !== tokens.lastIndexOf(f.was) || clash.has(f.was) || clash.has(f.now) || tokens.includes(f.now) ||
+!sound(false, f) || !shopOK && (f.was.startsWith('gold') || growthField(core.shop, name, f))) {
+skipped.push(name);
+continue;
+}
+next[i] = f.now;
+}
+all[name] = next.join(' ');
+}
+}
+if (list.recipes?.length && shopOK) out.shop.paths = {...out.shop.paths, ...Object.fromEntries(list.recipes.map(r => [r.name, [...r.now]]))};
+if (!shopOK && Array.isArray(list.recipes)) skipped.push(...list.recipes.map(r => r?.name));
 return out;
 }
 
-return {change, locate, sound, revised};
+return {change, validShop, itemChange, locate, sound, revised};
 })();
 const $src_patch = (() => {
 const {LANES, has, plain} = $src_base;
 const {borrow, purchases, canRemove} = $src_shop;
-const {change, locate, revised, sound} = $lab_revise;
+const {change, locate, revised, sound, itemChange, validShop} = $lab_revise;
+const {growthField} = $lab_shop_patch;
 
 const DAY = 864e5;
 const HEAD = {
 champions: ['champion', 'champions', 'champion adjustments', 'champion changes', 'new champion', 'new champions', 'new', 'tuong', 'tuong moi', 'dieu chinh tuong', 'thay doi tuong'],
-items: ['item', 'items', 'item adjustments', 'item changes', 'new items', 'trang bi', 'dieu chinh trang bi', 'thay doi trang bi'],
+items: ['item', 'items', 'item adjustments', 'item changes', 'new items', 'items removed', 'removed items', 'trang bi moi', 'trang bi bi xoa', 'trang bi', 'dieu chinh trang bi', 'thay doi trang bi'],
 runes: ['runes', 'rune adjustments', 'rune changes', 'ngoc', 'ngoc bo tro', 'dieu chinh ngoc'],
 off: ['systems', 'system changes', 'summoner spells', 'spells', 'rift', 'the rift', 'battlefield', 'map', 'ranked', 'bug fixes', 'game modes', 'related articles', 'features', 'events', 'skins',
 'phep bo tro', 'chien truong', 'he thong', 'thay doi ve he thong', 'xep hang', 'sua loi', 'bai viet lien quan', 'su kien'],
@@ -2377,7 +2586,13 @@ if (up && down && Math.min(up, down) / Math.max(up, down) >= 0.4) return 0;
 return Math.sign(up - down) * (Math.abs(up - down) >= 2 && !(up && down && SHIFT.test(said)) ? 2 : 1);
 }
 
-const order = v => { const [, a, b, c] = v.match(/^(\d+)\.(\d+)([a-z]?)/) ?? [0, 0, 0, '']; return a * 1e5 + b * 100 + (c ? c.charCodeAt(0) - 96 : 0); };
+const order = v => {
+const m = typeof v === 'string' && v.match(/^([1-9]\d*)\.(0|[1-9]\d{0,2})([a-z]?)$/);
+if (!m) return 0;
+const n = m[1] * 1e5 + m[2] * 100 + (m[3] ? m[3].charCodeAt(0) - 96 : 0);
+return Number.isSafeInteger(n) ? n : 0;
+};
+const older = (a, b) => order(a.v) - order(b.v);
 
 function dateIn(text, vietnamese) {
 const m = text.match(/\b(20\d\d)-(\d\d)-(\d\d)(?=T|\b)/), s = text.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/);
@@ -2387,35 +2602,96 @@ const dayFirst = s[1] > 12 || s[2] <= 12 && vietnamese, [d, mo] = dayFirst ? [s[
 return `${s[3]}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
-const age = v => order(v ?? '') || Infinity;
-const older = (a, b) => age(a.v) === age(b.v) ? 0 : age(a.v) - age(b.v);
-const between = (list, since, before = null) => list.filter(p => age(p.v) > order(since) && (!before || age(p.v) < before)).sort(older);
-const coreWith = (core, list) => list.some(hasFacts) ? revised(core, Object.fromEntries(KINDS.map(k => [k, list.flatMap(p => p[k] ?? [])]))) : core;
 const KINDS = ['champions', 'items', 'runes', 'parts'];
+const between = (list, since, before = Infinity) => list.filter(p => order(p.v) > order(since) && order(p.v) < before).sort(older);
+const coreWith = (core, list, skipped) => list.reduce((c, p) => hasFacts(p) ? revised(c, p, skipped) : c, core);
 
-const titleOf = text => text.match(/(patch notes|cập nhật|patch)\s+(\d+\.\d+[a-z]?)\b/i);
+const TITLE = /(patch notes|cập nhật(?: tốc chiến)?|patch)\s+(\d+\.\d+[a-z]?)(?![\w.])/i;
+const MODE = /^(?:(?:aaa )?aram|arena|urf|one for all|ultimate spellbook|all random all mid|vo dai|mot cho tat ca)\b/;
+const REWORK = /^(?:\[?(?:new|removed?|rework(?:ed)?|deleted|moi|da xoa|xoa|loai bo|lam lai)\b|(?:item|passive|unique passive) (?:removed|rework)|(?:trang bi|noi tai) (?:moi|bi xoa|lam lai))|(?:[→:]\s*|\[)(?:removed|rework|deleted|da xoa|loai bo|lam lai)\b/;
+const REVIEW = 'Có thay đổi cơ chế, thêm hoặc xóa trang bị. Giữ nguyên dữ kiện của những món này.';
+const BUY = /^(?:(?:(?:total|purchase) )?price|(?:tong )?gia(?: tien| mua)?)\s*[:：]/;
+const RECIPE = /^(?:recipe|build path|build recipe|cong thuc(?: ghep)?|thanh phan)\s*[:：]/;
 
-const pcNotes = text => {
-const title = plain(text.split(/\r?\n/).find(line => titleOf(line)) ?? '');
-return /\b(?:league of legends|lien minh huyen thoai)\b/.test(title) && !/\b(?:wild rift|toc chien)\b/.test(title);
-};
+function pageOf(text) {
+const lines = text.normalize('NFC').split(/\r?\n/).map(s => s.replace(/[\u200b\u00a0]/g, ' ').trim()).filter(Boolean);
+const end = lines.findIndex(s => /^(?:related articles|(?:nhung )?bai viet lien quan)$/.test(plain(s)));
+if (end >= 0) lines.length = end;
+const titles = lines.filter(line => TITLE.test(line)), title = titles[0]?.match(TITLE);
+const v = title?.[2].toLowerCase(), name = plain(titles[0] ?? '');
+const named = /\b(?:wild rift|toc chien)\b/.test(name);
+const pc = !named && /\b(?:league of legends|lien minh huyen thoai|pc)\b/.test(name);
+const mixed = titles.some(s => s.match(TITLE)[2].toLowerCase() !== v ||
+/\b(?:league of legends|lien minh huyen thoai|pc)\b/.test(plain(s)) && !/\b(?:wild rift|toc chien)\b/.test(plain(s)));
+return {lines, v, named, pc, mixed, date: dateIn(lines.join('\n'), /cập nhật/i.test(title?.[1] ?? ''))};
+}
 
-function readPatch(data, text) {
-if (pcNotes(text)) return null;
-const lines = text.split(/\r?\n/).map(s => s.replace(/[\u200b\u00a0]/g, ' ').trim()).filter(Boolean);
-const title = titleOf(text), v = title?.[2].toLowerCase() ?? null, date = dateIn(text, /cập nhật/i.test(title?.[1] ?? ''));
-const champ = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
-const item = new Map(Object.entries(data.items).filter(([, i]) => !i.start).flatMap(([n, i]) => [[plain(n), n], [plain(i.vn), n]]));
-const piece = new Map(Object.entries(data.parts ?? {}).filter(([n]) => data.core?.shop.parts[n]).flatMap(([n, vn]) => [[plain(n), n], [plain(vn), n]]));
+const gap = (before, v) => order(before) && order(v) > order(before) + 1 && (/\d[a-z]$/.test(v) || order(v) - order(before) > 100);
+const dictionary = rows => new Map(rows.flatMap(([n, vn]) => [n, vn].filter(Boolean).map(s => [plain(s), n])));
+
+function recipeOf(line, name, names) {
+const pair = line.slice(line.search(/[:：]/) + 1).split('→');
+if (pair.length !== 2) return null;
+const recipe = {name};
+for (const [i, side] of pair.entries()) {
+const bits = side.split('+').map(x => x.trim()), parts = [], prices = [];
+const fee = bits.at(-1).match(/^(\d+)(?:\s*(?:gold|vàng))?$/i);
+if (fee) { recipe[i ? 'fee' : 'oldFee'] = Number(fee[1]); bits.pop(); }
+for (const bit of bits) {
+const m = bit.match(/^([^()]+?)(?:\s*\((\d+)(?:\s*(?:gold|vàng))?\))?$/i);
+if (!m || !names.has(plain(m[1]))) return null;
+parts.push(names.get(plain(m[1])));
+prices.push(m[2] ? Number(m[2]) : null);
+}
+if (!parts.length) return null;
+recipe[i ? 'now' : 'was'] = parts;
+if (prices.some(x => x !== null)) recipe[i ? 'prices' : 'oldPrices'] = prices;
+}
+return recipe;
+}
+
+function dropShopChanges(patch) {
+let dropped = patch.recipes?.length ?? 0;
+delete patch.recipes;
+for (const row of [...patch.items, ...patch.parts ?? []]) if (row.facts) {
+const keep = row.facts.filter(f => !f.was.startsWith('gold'));
+dropped += row.facts.length - keep.length;
+if (keep.length) row.facts = keep;
+else delete row.facts;
+}
+if (patch.parts) {
+patch.parts = patch.parts.filter(x => x.facts);
+if (!patch.parts.length) delete patch.parts;
+}
+return dropped;
+}
+
+function readPatch(data, text, review = []) {
+const {lines, v, date, named, pc, mixed} = pageOf(text);
+if (!order(v) || pc || mixed) return null;
+const champ = dictionary(Object.keys(data.champions).map(n => [n]));
+const item = dictionary(Object.entries(data.items).map(([n, i]) => [n, i.vn]));
+const piece = dictionary(Object.entries(data.parts ?? {}).filter(([n]) => data.core?.shop?.parts[n]));
+const ingredients = new Map([...item, ...piece]);
 const rune = new Map(Object.entries(data.runes).flatMap(([n, r]) => [[plain(n), n], [plain(r.vn), n]]));
-const found = {champions: new Map(), items: new Map(), runes: new Map(), parts: new Map()}, unknown = [];
-let part = null, now = null, waiting = null, lost = null, heading = '';
-const open = (kind, name) => { if (!found[kind].has(name)) found[kind].set(name, {name, worth: [], monsters: [], intro: '', blocks: []}); now = found[kind].get(name); heading = ''; };
+const found = Object.fromEntries(KINDS.map(k => [k, new Map()])), unknown = [];
+let added = false, part = null, now = null, waiting = null, lost = null, heading = '';
+const open = (kind, name) => {
+if (!found[kind].has(name)) found[kind].set(name, {kind, name, worth: [], monsters: [], intro: '', blocks: [], recipes: [], prices: 0});
+now = found[kind].get(name);
+if (added) now.rework = true;
+heading = '';
+};
 for (const [i, line] of lines.entries()) {
 const p = plain(line), arrow = line.includes('→'), next = lines[i + 1] ?? '';
-if (/^(aaa )?aram\b/.test(p) || HEAD.off.includes(p)) { part = now = waiting = lost = null; if (p === 'related articles' || p === 'bai viet lien quan') break; continue; }
+if (MODE.test(p)) break;
+if (HEAD.off.includes(p)) { part = now = waiting = lost = null; continue; }
 const head = KINDS.find(k => HEAD[k]?.includes(p));
-if (head) { part = head; now = waiting = lost = null; continue; }
+if ((head === 'items' || !head && part === 'items') && (REWORK.test(p) || p === 'items removed')) {
+if (!review.includes(REVIEW)) review.push(REVIEW);
+if (now && !head) now.rework = true;
+}
+if (head) { added = head === 'items' && /new|removed|moi|xoa/.test(p); part = head; now = waiting = lost = null; continue; }
 if (!part || /^\([a-z0-9]\)/i.test(line) && !arrow) continue;
 if (waiting && !arrow) {
 const said = ` ${p.replace(/[^a-z0-9& ]/g, ' ')} `, name = line.split(' ').length > 5 && [...champ].map(([k, n]) => [said.indexOf(` ${k} `), n]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0]?.[1];
@@ -2436,25 +2712,64 @@ continue;
 if (!arrow && part === 'items' && item.has(p)) { open('items', item.get(p)); continue; }
 if (!arrow && part === 'items' && piece.has(p)) { open('parts', piece.get(p)); continue; }
 if (!arrow && part === 'runes') { if (rune.has(p)) open('runes', rune.get(p)); else if (line.split(' ').length < 7) now = null; continue; }
-if (!arrow && part === 'items' && line.split(' ').length < 7 && !/^(base stats|chi so co ban)/.test(p) && (/^(base stats|chi so co ban)/.test(plain(next)) || !next.includes('→') && next.split(' ').length > 8)) { now = null; continue; }
+if (part === 'items' && !arrow && line.split(' ').length < 7
+&& !/^(?:base stats|chi so co ban|ruined strikes?|cu danh vo danh|sacrifice|guiding light|spellblade|kiem phep)[:：]?$/.test(p)
+&& (next.includes('→') || /^(base stats|chi so co ban)/.test(plain(next)) || next.split(' ').length > 8)) {
+now = null;
+continue;
+}
+if (!now && arrow && part === 'items' && !review.includes(REVIEW)) {
+const note = 'Chưa xác định được tên trang bị cho một số thay đổi.';
+if (!review.includes(note)) review.push(note);
+}
 if (!now) { if (arrow && lost) { unknown.push(lost); lost = null; } continue; }
 if (!arrow) { if (line.split(' ').length > 6) { if (!now.worth.length) now.intro += ` ${line}`; } else heading = line; continue; }
 if (now.blocks.at(-1)?.title !== heading) now.blocks.push({title: heading, lines: []});
-const parsed = change(line);
+const recipe = part === 'items' && RECIPE.test(p), parsed = recipe ? null : part === 'items' ? itemChange(line) : change(line);
 now.blocks.at(-1).lines.push(parsed);
-now.worth.push(...lineWorth(line, parsed));
+if (part === 'items' && BUY.test(p)) now.prices++;
+if (recipe) now.recipes.push(recipeOf(line, now.name, ingredients));
+else now.worth.push(...lineWorth(line, parsed));
 now.monsters.push(/monster|quai/.test(p.split(':')[0]));
 }
-const since = data.since ?? data.patches?.[0]?.v ?? '', fresh = data.core && age(v) > order(since), core = fresh && coreWith(data.core.yard ?? data.core, between(data.mine ?? [], since, age(v))), count = fresh ? {all: 0, read: 0} : null;
+const since = data.since ?? data.patches?.[0]?.v ?? '', fresh = named && data.core && order(v) > order(since);
+const core = fresh && coreWith(data.core.yard ?? data.core, between(data.mine ?? [], since, order(v)));
+const count = fresh ? {all: 0, read: 0} : null, recipes = [], missed = [];
+let malformed = false;
 const facts = (kind, x) => {
 if (!fresh) return {};
-const entry = (kind === 'parts' ? core.shop.parts : core[kind])[x.name], r = entry ? locate(entry, x.blocks) : {facts: []};
-count.all += x.blocks.reduce((s, b) => s + b.lines.length, 0); count.read += r.facts.length;
+const lines = x.blocks.reduce((s, b) => s + b.lines.length, 0);
+count.all += lines;
+if (x.rework) return {};
+const entry = (kind === 'parts' ? core.shop?.parts : core[kind])?.[x.name];
+if (!entry) { missed.push(x.name); return {}; }
+const r = locate(entry, x.blocks);
+if (kind === 'items' || kind === 'parts') {
+const safe = r.facts.filter(f => !growthField(core.shop, x.name, f));
+r.missed += r.facts.length - safe.length;
+r.facts = safe;
+}
+const recipe = x.recipes.length === 1 && x.recipes[0];
+if (x.prices && (x.prices !== 1 || !r.facts.some(f => f.was.startsWith('gold')))) malformed = true;
+if (recipe) recipes.push(recipe);
+else if (x.recipes.length) malformed = true;
+if ((kind === 'items' || kind === 'parts') && r.missed > Number(Boolean(recipe))) missed.push(data.items[x.name]?.vn ?? data.parts[x.name] ?? x.name);
+count.read += kind === 'items' || kind === 'parts' ? lines - r.missed : r.facts.length;
 return r.facts.length ? {facts: r.facts} : {};
 };
-const list = kind => [...found[kind].values()].map(x => ({name: x.name, dir: verdict(x), ...x.monsters.length && x.monsters.every(Boolean) ? {lanes: ['jungle']} : {}, ...facts(kind, x)}));
-const champions = list('champions'), items = list('items'), only = kind => [...found[kind].values()].map(x => ({name: x.name, ...facts(kind, x)})).filter(x => x.facts), runes = only('runes'), parts = only('parts');
-return champions.length || items.length || runes.length || parts.length ? {v: v ?? 'không rõ', date, champions, items, ...runes.length ? {runes} : {}, ...parts.length ? {parts} : {}, unknown, count} : null;
+const list = kind => [...found[kind].values()].map(x => ({name: x.name, dir: x.rework ? 0 : verdict(x), ...x.monsters.length && x.monsters.every(Boolean) ? {lanes: ['jungle']} : {}, ...facts(kind, x)}));
+const patch = {v, date, champions: list('champions'), items: list('items'), unknown, count};
+for (const kind of ['runes', 'parts']) {
+const rows = [...found[kind].values()].map(x => ({name: x.name, ...facts(kind, x)})).filter(x => x.facts);
+if (rows.length) patch[kind] = rows;
+}
+if (recipes.length) { patch.recipes = recipes; count.read += recipes.length; }
+if (missed.length) review.push('Có dòng chưa ghép được của ' + missed.join(', ') + '.');
+if (fresh && (malformed || !validShop(core, patch))) {
+review.push('Giá hoặc công thức ghép chưa khớp. Giữ nguyên giá và công thức hiện tại.');
+count.read -= dropShopChanges(patch);
+}
+return hasFacts(patch) || patch.champions.length || patch.items.length ? patch : null;
 }
 
 const TIER = '2', LANE_ID = {1: 'mid', 2: 'baron', 3: 'dragon', 4: 'support', 5: 'jungle'};
@@ -2510,17 +2825,28 @@ return {meta: {...data.meta, lanes: merged, edited}, changed: changed.size, unkn
 function readPaste(data, text, today) {
 const rates = readRates(data, text, today);
 if (rates) return enough(data, rates.meta.lanes) ? {kind: 'rates', ...rates} : {kind: 'sparse'};
-const patch = readPatch(data, text);
-if (!patch && pcNotes(text)) return {kind: 'pc'};
-if (!patch) { const v = titleOf(text)?.[2].toLowerCase(); return v ? {kind: 'empty', v} : {kind: 'none'}; }
+const page = pageOf(text), review = [], patch = readPatch(data, text, review);
+if (page.pc) return {kind: 'pc'};
+if (page.mixed || !page.named && page.v || !order(page.v) && page.named) return {kind: 'unverified'};
+if (!patch) return page.v ? {kind: 'empty', v: page.v, ...review.length ? {review} : {}} : {kind: 'none'};
 if (patch.date && !validDay(patch.date)) return {kind: 'badDate'};
 const known = data.patches ?? [], same = known.find(p => p.v === patch.v);
-patch.date ??= same?.date ?? (known.every(p => order(p.v) < order(patch.v)) || !order(patch.v) ? today : null);
-return {kind: 'patch', patch};
+const prev = known.find(p => older(p, patch) < 0), next = [...known].reverse().find(p => older(p, patch) > 0);
+const published = known.filter(p => p.date && !p.dateEstimated);
+const since = data.since ?? known[0]?.v ?? '';
+if (patch.date && published.some(p => older(p, patch) < 0 && p.date > patch.date || older(p, patch) > 0 && p.date < patch.date)) return {kind: 'badDate'};
+if (!patch.date && !same && !next) review.push('Bài thiếu ngày công bố. Ngày hôm nay chỉ dùng để so với bảng tỉ lệ thắng.');
+if (!patch.date && !same && !next && today) patch.dateEstimated = true;
+patch.date ??= same?.date ?? (!next ? today : null);
+if (order(patch.v) <= order(since)) return {kind: 'oldPatch', patch};
+if (same) return {kind: 'duplicate', patch};
+if (!hasFacts(patch) && !patch.champions.length && review.length) return {kind: 'empty', v: patch.v, review};
+if (gap(prev?.v, patch.v)) review.push('Có thể còn thiếu bản trước. Chỉ thay số khớp với dữ liệu đã có.');
+return {kind: 'patch', patch, review};
 }
 
 const withPatch = (u, {unknown, count, ...p}) => ({...u, patches: [...u.patches.filter(x => x.v !== p.v), p]});
-const hasFacts = p => KINDS.some(k => p[k]?.some(x => x.facts));
+const hasFacts = p => Boolean(p.recipes?.length) || KINDS.some(k => p[k]?.some(x => x.facts?.length));
 
 const noUpdates = () => ({v: 1, patches: [], champions: {}, items: {}, gone: [], builds: {}, meta: null});
 
@@ -2570,9 +2896,11 @@ for (const [key, b] of Object.entries(u.builds)) {
 const [name, lane] = key.split('|');
 if (builds[name]?.[lane] && b.items.every(i => items[i]) && items[b.boots]) builds[name] = {...builds[name], [lane]: {...builds[name][lane], items: b.items, boots: b.boots, alt: undefined, note: undefined, own: true}};
 }
-const patches = [...(data.patches ?? []).filter(p => !u.patches.some(x => x.v === p.v)), ...u.patches].sort((a, b) => order(b.v) - order(a.v) || (b.date ?? '').localeCompare(a.date ?? ''));
-const since = data.patches?.[0]?.v ?? '', sold = data.core && coreWith(data.core, between(u.patches, since)), core = sold && u.gone.length ? {...sold, items: Object.fromEntries(Object.entries(sold.items).filter(([n]) => items[n])), yard: sold.yard ?? sold} : sold;
-return {...data, champions, builds: added.length || u.gone.length || Object.keys(u.builds).length ? builds : data.builds, rhythm, items, patches, added, meta: u.meta ?? data.meta, since, mine: u.patches, ...core ? {core} : {}};
+const since = data.patches?.[0]?.v ?? '', skipped = [];
+const active = between([...new Map(u.patches.map(p => [p.v, p])).values()], since);
+const patches = [...active].reverse().concat(data.patches ?? []);
+const sold = data.core && coreWith(data.core, active, skipped), core = sold && u.gone.length ? {...sold, items: Object.fromEntries(Object.entries(sold.items).filter(([n]) => items[n])), yard: sold.yard ?? sold} : sold;
+return {...data, champions, builds: added.length || u.gone.length || Object.keys(u.builds).length ? builds : data.builds, rhythm, items, patches, added, meta: u.meta ?? data.meta, since, mine: active, skipped, ...core ? {core} : {}};
 }
 
 const freshPatches = (data, date = data.meta.date) => (data.patches ?? []).filter(p => p.date && Date.parse(p.date) > Date.parse(date) - 2 * DAY);
@@ -2603,14 +2931,54 @@ const facts = (l, champion) => { const good = list(l).filter(f => sound(champion
 const unique = rows => [...new Map(rows.map(x => [x.name, x])).values()];
 const rows = (l, ok, champion) => unique(list(l).filter(x => ok(x?.name) && Number.isInteger(x.dir) && Math.abs(x.dir) <= 2).map(({name: n, dir, lanes, facts: f}) => ({name: n, dir, ...Array.isArray(lanes) && lanes.every(k => LANES.includes(k)) ? {lanes} : {}, ...facts(f, champion)})));
 const only = (kind, l, from) => { const good = list(l).filter(x => own(from ?? {}, x?.name)).map(x => ({name: x.name, ...facts(x.facts, false)})).filter(x => x.facts); return good.length ? {[kind]: unique(good)} : {}; };
+const priceRows = x => [...list(x.items), ...list(x.parts)].flatMap(r => list(r?.facts).filter(f => /^gold/.test(f?.was) || /^gold/.test(f?.now))).length;
+const restoreRecipe = x => {
+const shop = data.core?.shop;
+if (!own(shop?.paths ?? {}, x?.name) || ![x.was, x.now].every(a => Array.isArray(a) && a.length && a.every(n => own(shop.parts, n) || own(data.items, n) && data.items[n].start))) return null;
+const row = {name: x.name, was: x.was, now: x.now};
+for (const k of ['oldPrices', 'prices']) if (x[k] !== undefined) {
+if (!Array.isArray(x[k]) || !x[k].every(n => n === null || Number.isSafeInteger(n) && n > 0)) return null;
+row[k] = x[k];
+}
+for (const k of ['oldFee', 'fee']) if (x[k] !== undefined) {
+if (!Number.isSafeInteger(x[k]) || x[k] < 0) return null;
+row[k] = x[k];
+}
+return row;
+};
 const patches = new Map();
 for (const p of list(raw.patches)) {
-if (typeof p?.v !== 'string' || p.v.length >= 20 || !/^(?:\d+\.\d+[a-z]?|không rõ)$/i.test(p.v) || p.date !== null && !validDay(p.date)) {
+if (typeof p?.v !== 'string' || !order(p.v.toLowerCase()) || p.date !== null && !validDay(p.date)) {
 issues.push('Đã bỏ bản cập nhật có số hiệu hoặc ngày không hợp lệ.');
 continue;
 }
 const v = p.v.toLowerCase();
-patches.set(v, {v, date: p.date, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false), ...only('runes', p.runes, data.runes), ...only('parts', p.parts, data.core?.shop.parts)});
+const patch = {v, date: p.date, ...p.dateEstimated === true ? {dateEstimated: true} : {}, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false),
+...only('runes', p.runes, data.runes), ...only('parts', p.parts, data.core?.shop?.parts)};
+const recipes = list(p.recipes).map(restoreRecipe).filter(Boolean);
+if (recipes.length) patch.recipes = recipes;
+if (p.recipes !== undefined && (!Array.isArray(p.recipes) || p.recipes.length !== recipes.length) || priceRows(p) !== priceRows(patch)) {
+issues.push('Không khôi phục được đầy đủ giá mua và công thức ghép ở bản ' + v + '.');
+dropShopChanges(patch);
+}
+patches.set(v, patch);
+}
+const core = data.core;
+let lastDay = data.patches?.[0]?.date;
+for (const p of between([...patches.values()], data.patches?.[0]?.v ?? '')) {
+if (p.date && !p.dateEstimated) {
+if (p.date < lastDay) {
+issues.push('Ngày công bố bản ' + p.v + ' sớm hơn bản trước.');
+patches.delete(p.v);
+continue;
+}
+lastDay = p.date;
+}
+}
+if (arguments.length >= 3 && core) {
+const skipped = [];
+coreWith(core, between([...patches.values()], data.patches?.[0]?.v ?? ''), skipped);
+if (skipped.length) issues.push('Một số thay đổi đã lưu không khớp với dữ liệu hiện tại.');
 }
 out.patches = [...patches.values()];
 const goods = {...data.items};
@@ -6889,7 +7257,11 @@ return html`<div id="advice-shift" aria-live="polite"><h3 class="label">Lời kh
 function Found({x, onChange, onApply, onCancel}) {
 const {data} = useApp(), buttons = html`<div class="row"><${Btn} kind="gold" id="paste-apply" onClick=${onApply}>Áp dụng<//><${Btn} onClick=${onCancel}>Hủy<//></div>`;
 const unknown = l => l.length > 0 && html`<p class="note bad">Chưa có trong dữ liệu: ${l.join(', ')}. Thêm tướng hoặc trang bị rồi dán lại. Với mã chưa rõ, nhập riêng theo tên tướng.</p>`;
-if (x.kind === 'empty') return html`<div class="found"><h4>Chưa đọc được thay đổi ở bản ${x.v}</h4><p>Nếu bài viết có phần tướng hoặc trang bị, hãy sao chép toàn bộ trang rồi dán lại.</p></div>`;
+if (x.kind === 'unverified') return html`<div class="found"><h4>Chưa xác định được bản cập nhật</h4><p>Dán một bài của Riot có tiêu đề Tốc Chiến và số bản.</p></div>`;
+if (x.kind === 'oldPatch') return html`<div class="found"><h4>Bản ${x.patch.v} đã có hoặc cũ hơn dữ liệu gốc</h4><p>Giữ nguyên dữ liệu hiện tại.</p></div>`;
+if (x.kind === 'duplicate') return html`<div class="found"><h4>Bản ${x.patch.v} đã lưu</h4><p>Muốn thay bản này, hãy xóa bản đã lưu rồi dán lại.</p></div>`;
+const review = x.review?.map(s => html`<p class="note bad" key=${s}>${s}</p>`);
+if (x.kind === 'empty') return html`<div class="found"><h4>Chưa đọc được thay đổi ở bản ${x.v}</h4><p>Nếu bài viết có phần tướng hoặc trang bị, hãy sao chép toàn bộ trang rồi dán lại.</p>${review}</div>`;
 if (x.kind === 'badDate') return html`<div class="found"><h4>Ngày của bản cập nhật không hợp lệ</h4><p>Kiểm tra ngày, tháng và năm rồi dán lại.</p></div>`;
 if (x.kind === 'pc') return html`<div class="found"><h4>Đây là bản cập nhật trên máy tính</h4><p>Hãy dán bản cập nhật của Tốc Chiến.</p></div>`;
 if (x.kind === 'sparse') return html`<div class="found"><h4>Bảng chưa đủ tướng cho cả năm vị trí</h4><p>Hãy sao chép toàn bộ bảng hoặc nhập từng dòng theo mẫu “Baron,Garen,thắng,chọn,cấm” với ba tỉ lệ phần trăm.</p></div>`;
@@ -6898,7 +7270,9 @@ if (x.kind === 'rates' && x.changed) return html`<div class="found"><h4>Cập nh
 if (x.kind === 'rates') return html`<div class="found"><h4>Bảng tỉ lệ thắng ngày ${date(x.meta.date)}</h4><p>${LANES.map(l => `${LANE_NAME[l]} ${Object.keys(x.meta.lanes[l]).length} tướng`).join(', ')}.</p>${unknown(x.unknown)}${buttons}</div>`;
 const {patch} = x, turn = (kind, i, dir) => onChange({...x, patch: {...patch, [kind]: patch[kind].map((c, k) => k === i ? {...c, dir} : c)}});
 const rows = (kind, label) => patch[kind].length > 0 && html`<h3 class="label">${label}</h3><ul class="changes">${patch[kind].map((c, i) => html`<li key=${c.name}>${kind === 'items' ? html`<${Glyph} name=${c.name} size=${32} />` : html`<${Face} name=${c.name} size=${32} />`}<span>${kind === 'items' ? data.items[c.name]?.vn ?? c.name : c.name}${c.lanes && html`<small>chỉ khi đi rừng</small>`}</span><select value=${Math.sign(c.dir)} class=${c.dir > 0 ? 'ok' : c.dir < 0 ? 'bad' : ''} aria-label=${`${c.name} thay đổi`} onChange=${e => turn(kind, i, Number(e.target.value))}>${DIR.map(([d, t]) => html`<option key=${d} value=${d}>${t}</option>`)}</select></li>`)}</ul>`;
-return html`<div class="found"><h4>Bản ${patch.v}${patch.date ? `, ngày ${date(patch.date)}` : ''}</h4><p>Kiểm tra lại các thay đổi và chỉnh nếu chưa đúng.</p>${x.old && html`<p class="note bad">Bản này cũ hơn bảng tỉ lệ thắng hiện tại nên chỉ được ghi nhận, không ảnh hưởng tới gợi ý.</p>`}${rows('champions', 'Tướng')}${rows('items', 'Trang bị')}${patch.runes && html`<p>Ngọc bổ trợ: ${join(patch.runes.map(r => data.runes[r.name].vn))}.</p>`}${unknown(patch.unknown)}
+return html`<div class="found"><h4>Bản ${patch.v}${patch.date && !patch.dateEstimated ? `, ngày ${date(patch.date)}` : ''}</h4><p>Kiểm tra lại các thay đổi và chỉnh nếu chưa đúng.</p>${review}${x.old && html`<p class="note bad">Bản này cũ hơn bảng tỉ lệ thắng hiện tại nên chỉ được ghi nhận, không ảnh hưởng tới gợi ý.</p>`}${rows('champions', 'Tướng')}${rows('items', 'Trang bị')}${patch.runes && html`<p>Ngọc bổ trợ: ${join(patch.runes.map(r => data.runes[r.name].vn))}.</p>`}
+${patch.parts?.length > 0 && html`<p>Thành phần: ${join(patch.parts.map(r => data.parts[r.name]))}.</p>`}
+${patch.recipes && html`<p>Đổi công thức ghép: ${join(patch.recipes.map(r => data.items[r.name]?.vn ?? data.parts[r.name]))}.</p>`}${unknown(patch.unknown)}
 ${patch.count?.read < patch.count?.all && html`<p class="note">Đọc được số liệu của ${patch.count.read} trên ${patch.count.all} thay đổi. Kiểm tra lại hướng tăng giảm của các thay đổi còn lại.</p>`}${!x.old && html`<${Shift} patch=${patch} />`}${buttons}</div>`;
 }
 const Choice = ({id, label, list}) => html`<label><span>${label}</span><select id=${id} name=${id}>${list.map(([v, t]) => html`<option key=${v} value=${v}>${t}</option>`)}</select></label>`;
@@ -6937,15 +7311,18 @@ else { setUpdates({...updates, gone}); say(`Đã loại ${data.items[n].vn} kh�
 return false;
 };
 const without = (kind, k) => { const {[k]: _, ...rest} = updates[kind]; return {...updates, [kind]: rest}; };
+const summary = p => [p.champions.length + ' tướng', p.items.length + ' trang bị',
+...[['runes', 'ngọc'], ['parts', 'thành phần'], ['recipes', 'công thức ghép']].filter(([k]) => p[k]?.length).map(([k, label]) => p[k].length + ' ' + label)].join(', ');
 const own = [
 ...Object.keys(updates.builds).map(k => [k, `${k.split('|')[0]}, ${LANE_NAME[k.split('|')[1]]}: trang bị tự chỉnh`, () => without('builds', k)]),
 ...Object.entries(updates.champions).map(([n, c]) => [n, `${n}: tính theo ${c.like}, vị trí ${join(c.lanes.map(l => LANE_NAME[l]))}`, () => without('champions', n)]),
 ...Object.entries(updates.items).map(([n, c]) => [n, `${n}: tính theo ${data.items[c.like]?.vn ?? c.like}`, () => without('items', n)]),
 ...updates.gone.map(n => [n, `${base.items[n].vn}: đã bị loại khỏi trò chơi`, () => ({...updates, gone: updates.gone.filter(x => x !== n)})]),
-...updates.patches.map(p => [p.v, `Bản ${p.v}: ${p.champions.length} tướng, ${p.items.length} trang bị`, () => ({...updates, patches: updates.patches.filter(x => x.v !== p.v)})]),
+...updates.patches.map(p => [p.v, `Bản ${p.v}: ${summary(p)}`, () => ({...updates, patches: updates.patches.filter(x => x.v !== p.v)})]),
 ...updates.meta ? [['meta', edited.length ? `Bảng tỉ lệ thắng và ${edited.length} dòng tự nhập` : `Tỉ lệ thắng ngày ${date(updates.meta.date)}, ${updates.meta.source}`, () => ({...updates, meta: null})]] : [],
 ];
-return html`<div class="update"><p>${latest ? html`Bản mới nhất đã ghi nhận: <strong>${latest.v}</strong>${latest.date ? `, ${date(latest.date)}` : ''}.` : 'Chưa ghi nhận bản cập nhật nào.'} Tỉ lệ thắng: ${data.meta.source}, ${data.meta.tier}, tính tới ngày ${date(data.meta.date)}.</p>
+return html`<div class="update"><p>${latest ? html`Bản mới nhất đã ghi nhận: <strong>${latest.v}</strong>${latest.date && !latest.dateEstimated ? `, ${date(latest.date)}` : ''}.` : 'Chưa ghi nhận bản cập nhật nào.'} Tỉ lệ thắng: ${data.meta.source}, ${data.meta.tier}, tính tới ngày ${date(data.meta.date)}.</p>
+${data.skipped?.length > 0 && html`<p class="note bad">Đã bỏ qua ${data.skipped.length} thay đổi không khớp với dữ liệu hiện tại. Kiểm tra thứ tự các bản đã lưu.</p>`}
 ${edited.length > 0 && html`<p class="note">Đã thay ${edited.length} dòng bằng số liệu tự nhập, lần gần nhất ngày ${date(edited.at(-1))}.</p>`}
 ${fresh.length > 0 && html`<p class="note">Bản ${join(fresh.map(p => p.v))} chưa phản ánh đầy đủ trong tỉ lệ thắng, nên gợi ý được điều chỉnh theo các tướng được tăng hoặc bị giảm sức mạnh.</p>`}
 <h3 class="label">Dán bản cập nhật hoặc tỉ lệ thắng</h3>
