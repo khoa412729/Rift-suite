@@ -4,7 +4,8 @@ import {damageOf, damageShare, lanesOf, facing, join, softTarget, carryOf, starO
 import {borrow, TANK, MELEE_AD} from './shop.js';
 import {firstLevels} from '../../lab/unit.js';
 import {mainLocks} from './lab.js';
-import {gearLines, sturdyItems, rideLines, easyTower} from './tell.js';
+import {pressureVariant} from '../../lab/gear-pressure.js';
+import {coreOf, gearLines, sturdyItems, rideLines, easyTower} from './tell.js';
 import {fightLines} from './fight.js';
 
 const MAX_CHANGES = 3, MAX_TANK = 5, FIRST = ['Hollow Radiance'];
@@ -35,6 +36,7 @@ function pickBase(data, draft) {
 function variant(data, draft, base, foe) {
   const alt = base.alt;
   if (!alt) return false;
+  if (['physicalDive','mixedThreat'].includes(alt.when)) return Boolean(data.core && pressureVariant(coreOf(data),draft,alt.when));
   const mates = Object.values(draft.allies), has = (n, t) => data.champions[n].tags.includes(t);
   return {
     noAllyFront: () => mates.length > 2 && !mates.some(n => has(n, 'front')),
