@@ -165,6 +165,7 @@ export function supportLine(data, me, mate, across) {
 /** Món này làm gì trước nguyên nhân đó. Có tên tướng thì viết đủ, món sau cùng nguyên nhân chỉ ghi phần nó thêm vào. */
 const GEAR = {
   magic: () => ['chống phép của', 'thêm kháng phép'], physical: () => ['thêm giáp chống', 'thêm giáp'], heal: () => ['giảm hồi máu của', 'giảm hồi máu'],
+  anticipate: () => ['bấm trước khi trúng chiêu của', 'canh bấm trước khống chế'],
   lock: name => name === 'Mercurial Scimitar' ? ['giải khống chế của', 'giải khống chế'] : ['giảm khống chế của', 'giảm khống chế'],
   shield: () => ['phá lá chắn của', 'phá lá chắn'], burst: name => name === 'Guardian Angel' ? ['hồi sinh khi bị', 'hồi sinh một lần'] : ['sống sót trước', 'sống sót khi bị dồn sát thương'],
   hits: () => ['tăng tốc độ đánh cho', 'tăng tốc độ đánh cho đội'], spells: () => ['tăng sức mạnh phép cho', 'tăng sức mạnh phép cho đội'],
@@ -196,7 +197,7 @@ export function gearLines(data, draft, base, size) {
     if (!cause) return {name, note: null};
     const effect = cause.via ?? cause.kind, [full, short] = GEAR[effect](name), text = [2, 1].map(k => `${full} ${cause.who.slice(0, k).join(', ')}`).find(s => wordCount(s) <= 6), first = !told.has(effect) && text;
     told.add(effect);
-    const early = earlyPart(data, name, cause.kind);
+    const early = effect === 'anticipate' ? null : earlyPart(data, name, cause.kind);
     return {name, note: first || short, ...early && {early}};
   };
   const [first, ...rest] = plan.items, items = [note(first)], boots = note(plan.boots);

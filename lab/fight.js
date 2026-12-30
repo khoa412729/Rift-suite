@@ -12,11 +12,13 @@ export const MOVES = ['dash', 'blink', 'untouchable', 'invis'];
 const SPELL = 8, DUMMY = {hp: 3000}, SURE = 0.35;
 
 /** Tướng ở giữa trận với ba trang bị đầu của bộ thường dùng ở đường đó. */
-export const unitOf = (core, name, lane) => once(core, `unit ${name} ${lane}`, () => unit(core, name, (usualOf(core, name, lane)?.items ?? []).slice(0, 3)));
+const firstThree = (core, name, lane) => (usualOf(core, name, lane)?.items ?? []).slice(0, 3);
+export const unitOf = (core, name, lane) => once(core, `unit ${name} ${lane}`, () => unit(core, name, firstThree(core, name, lane)));
 
 /** Sát thương trong một lượt giao tranh ngắn, tách phần từ đòn đánh và phần từ chiêu. */
 const outputOf = (core, name, lane) => once(core, `output ${name} ${lane}`, () => {
-  const u = activeStats(core, unitOf(core, name, lane)), kit = kitOf(core, name);
+  // Cùng cửa sổ 8 giây với phép so đồ. Chỉ tính phần tăng theo đòn đánh trong lượt, không cấp trước lúc vào.
+  const u = activeStats(core, unit(core, name, firstThree(core, name, lane), null, {afterTrigger: true})), kit = kitOf(core, name);
   let hit = u.ad, speed = u.as, spells = 0;
   for (const {key, f} of kit) {
     const cd = f.cd ? mid(f.cd) : key === 'P' ? 0 : SPELL, last = most(f, 'for'), up = key === 'P' || !last ? 1 : Math.min(1, last / Math.max(cd, 1)), share = key === 'R' ? 0.7 : up;
@@ -53,7 +55,25 @@ export function trouble(core, me, foe) {
 }
 
 // Khống chế do bộ chiêu của địch quyết định. Chỉ nhóm chặn đòn đánh phụ thuộc vào lối đánh của mình.
-export const locksOf = (core, foe) => known(core, foe) ? obstacles(core, foe, false).filter(x => x.group === 'lock') : [];
+export function locksOf(core, foe) {
+  if (!known(core, foe)) return [];
+  const kit = kitOf(core, foe), {f} = kit[0], kind = Object.keys(LOCK).find(k => f.effects[k]);
+  // Khống chế trên đòn đánh cần đòn đánh, không tự gắn vào chiêu cuối trúng nhiều người.
+  const list = obstacles(core, foe, false).filter(x => x.group === 'lock' && !(x.via === 'P' && f.effects.hit));
+  if (kind && f.effects.hit) {
+    list.push({who: foe, key: 'P', group: 'lock', kind, w: LOCK[kind] * Math.min(2.5, lasts(f, kind)) * lands(f)});
+  }
+  for (const l of list) {
+    const source = kit.find(k => k.key === (l.via ?? l.key)).f;
+    const approach = core.map?.rules?.control?.approach?.[foe]?.[l.key];
+    if (approach && source.effects.aimed && !l.via) l.approach = approach;
+    const constraint = core.map?.rules?.control?.suppression?.[foe];
+    if (l.kind === 'suppress' && constraint?.skill === l.key) l.restraint = constraint;
+    // Giữ riêng số giây có dữ kiện. Không dùng trọng số hay thời gian mặc định làm số giây gốc.
+    if (source.effects[l.kind]?.some(e => e.terms.length)) l.seconds = lasts(source, l.kind);
+  }
+  return list;
+}
 function obstacles(core, foe, attacks) {
   const out = [];
   for (const {key, f} of kitOf(core, foe)) {

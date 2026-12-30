@@ -9,9 +9,9 @@ const {core} = loadData(), close = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, `
 // Tách đòn đánh khỏi chiêu, không giáp, không bị giảm tốc đánh. Ảnh trang bị ngày 11/12/2026:
 // Vô Cực Kiếm cho 25% cơ hội, nâng sát thương đòn chí mạng từ 200% lên 230%.
 const dummy = {hp: 2000, mr: 0, armor: 0, sum: () => 0};
-function hits(parts) {
+function hits(parts, state) {
   const only = {...core, champions: {Jinx: {base: core.champions.Jinx.base, P: '', Q: '', W: '', E: '', R: ''}}};
-  return strike(only, unit(only, 'Jinx', parts), dummy).hits;
+  return strike(only, unit(only, 'Jinx', parts, null, state), dummy).hits;
 }
 test('Vô Cực Kiếm không cộng phần sát thương chí mạng vào xác suất', () => {
   const normal = hits(['=ad75']), crit = hits(['Infinity Edge']);
@@ -23,8 +23,12 @@ test('cùng xác suất, đổi riêng sát thương chí mạng chỉ làm đ�
   close(hits(['=critdmg10']), hits([]));
 });
 test('Mũi Tên Yun Tal ở mức cộng dồn tối đa cho thêm 25% tỉ lệ chí mạng', () => {
-  close(hits(['Yun Tal Wildarrows']) / hits(['=ad50 as35 as35']), 1.25);
-  close(hits(['Yun Tal Wildarrows', 'Infinity Edge']) / hits(['=ad125 as35 as35']), 0.5 + 0.5 * 2.3);
+  // Ghi rõ tình huống của đề. Đánh xa cần 125 lần để đủ 25%, đợt tăng tốc vừa kích hoạt.
+  const full = {permanentHits: 125, flurryElapsed: 0};
+  close(hits(['Yun Tal Wildarrows']) / hits(['=ad50 as35']), 1);
+  close(hits(['Yun Tal Wildarrows'], {permanentHits: 124}) / hits(['=ad50 as35']), 1.248);
+  close(hits(['Yun Tal Wildarrows'], full) / hits(['=ad50 as35 as35']), 1.25);
+  close(hits(['Yun Tal Wildarrows', 'Infinity Edge'], full) / hits(['=ad125 as35 as35']), 0.5 + 0.5 * 2.3);
 });
 
 test('Giáp Cốt chỉ có ba lần chặn trong một giao tranh ngắn', () => {
