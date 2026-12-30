@@ -5,6 +5,7 @@ import {itemAt} from './growth.js';
 import {attackRangeAt, capSpeed, levelStats} from './levels.js';
 import {supportStats} from './shop.js';
 import {movementEnabled} from './mobility.js';
+import {magicLayers, fullRamp} from './magic-items.js';
 
 const KEYS = ['Q', 'W', 'E', 'R'], GROWN = 0.66, KILLED = 0.4;
 // Mô hình giữa trận không cố định cấp tướng. GROWN lấy 66% quãng tăng chỉ số gốc từ cấp 1 tới 15.
@@ -106,7 +107,7 @@ export function unit(core, name, parts, drop = null, state = null) {
     return end > cap ? cap * (1 - cap / (2 * end)) : end / 2;
   };
   // null nghĩa là hiệu ứng khác, 0 là có điều kiện nhưng chưa kích hoạt.
-  const layers = (f, e, w) => {
+  const layers = (f, e, w, i) => {
     if (e.when[0] === 'full' && f.effects.combatstack) return combatShare(f, state);
     if (e.when[0] !== 'o') return null;
     const show = state?.afterTrigger;
@@ -128,7 +129,7 @@ export function unit(core, name, parts, drop = null, state = null) {
         : Number(state.flurryElapsed >= 0 && state.flurryElapsed < mid(e.for));
       if (w === 'critup') return count(state?.permanentHits) ? Math.min(1, state.permanentHits * num(f.effects.critgain[0].terms[0]) / num(e.terms[0])) : Number(Boolean(show));
     }
-    return null;
+    return magicLayers(core.shop?.effects?.[parts[i]], f, w, e, state);
   };
   const enabled = (f, e, word) => {
     if (word === 'manaregen' && !b.pool) return false;
@@ -147,6 +148,7 @@ export function unit(core, name, parts, drop = null, state = null) {
       return state.controlEvent.ready !== false && ['received', 'immobilize'].includes(kind) && distance <= f.range && elapsed >= 0 && elapsed < mid(e.for);
     }
     if (e.when[0] === 'full') {
+      if (f.effects.combatamp) return fullRamp(f, state.combatSeconds);
       if (f.effects.combatstack) return combatShare(f, state) === 1;
       return f.effects.spellstack && state.spellStacks >= most(f, 'spellstack');
     }
@@ -190,7 +192,7 @@ export function unit(core, name, parts, drop = null, state = null) {
     for (let i = 0; i < fx.length; i++) if (kept(word, i)) {
       const f = fx[i];
       for (const e of f.effects[word] ?? []) if (e.percent === percent) {
-        const factor = layers(f, e, word);
+        const factor = layers(f, e, word, i);
         if (factor == null && !enabled(f, e, word)) continue;
         const stacks = factor ?? (e.when[0] === 'o' && f.effects.critstack ? Math.min(state.critStacks, most(f, 'critstack')) : 1);
         const share = f.effects.momentum && word === 'ms' ? momentum(f) : 1;
@@ -213,7 +215,7 @@ export function unit(core, name, parts, drop = null, state = null) {
     let left = 1;
     for (const e of own) left *= 1 - worth(u, e.terms, u) / 100;
     for (let i = 0; i < fx.length; i++) if (kept(word, i)) for (const e of fx[i].effects[word] ?? []) {
-      const stacks = layers(fx[i], e, word) ?? (e.when.length ? 0 : 1);
+      const stacks = layers(fx[i], e, word, i) ?? (e.when.length ? 0 : 1);
       if (stacks) left *= 1 - stacks * worth(u, e.terms, u) / 100;
     }
     return Math.max(0.2, left);
@@ -317,7 +319,7 @@ export function activeStats(core, u, time = FIGHT) {
   if (!spells.length) return u;
   let ad = 0, ap = 0;
   for (const k of spells) {
-    const {casts, share} = rhythm(k, u.sum('haste'), time), up = Math.min(share, most(k.f, 'for') * casts / time);
+    const {casts, share} = rhythm(k, u.sum('haste') + (k.key === 'R' ? u.sum('ultah') : 0), time), up = Math.min(share, most(k.f, 'for') * casts / time);
     const gain = word => (k.f.effects[word] ?? []).reduce((s, e) =>
       s + (!e.when.length && !e.percent ? worth(u, e.terms, u) : 0), 0);
     // Phần nhân tổng của trang bị đã có trong u.ad và u.ap. Chỉ nhân vào phần cộng mới.
