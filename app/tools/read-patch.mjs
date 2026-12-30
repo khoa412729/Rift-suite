@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadData} from '../build.mjs';
-import {readPaste, older, hasFacts, validDay} from '../src/patch.js';
+import {readPaste, older, hasFacts, validDay, patchIdentity} from '../src/patch.js';
 import {revised} from '../../lab/revise.js';
 
 const KEEP = 6;
@@ -26,7 +26,8 @@ export function fold(data, texts) {
     return x;
   };
   for (const [i, text] of texts.entries()) {
-    const {patch} = parse(text, i);
+    const patch = patchIdentity(text);
+    if (!patch) throw new Error('Không đọc được tên trò chơi, bản cập nhật hoặc ngày ở trang thứ ' + (i + 1));
     if (pages.has(patch.v) && pages.get(patch.v).text !== text) throw new Error('Trùng số bản với hai nội dung khác nhau ở bản ' + patch.v);
     pages.set(patch.v, {text, patch, i});
   }

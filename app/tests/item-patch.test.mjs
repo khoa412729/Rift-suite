@@ -325,3 +325,26 @@ test('tệp nhập không thể nối hai lần sửa một chỉ số trong cù
     assert.equal(lab.revised(base.core, {items: [{name: k, facts: [raw('a:p9/6cur', now)]}]}).items[k], base.core.items[k]);
   }
 });
+
+test('đối chiếu giá phụ thuộc chỉ sau khi xếp trang từ cũ đến mới, không lệ thuộc thứ tự đầu vào', () => {
+  const first = page(price), second = page('Stormsurge\nPrice: 3000 → 3100', '9.4b', '2027-02-04');
+  for (const pages of [[first, second], [second, first], [second, first, first]]) {
+    const result = cli.fold(base, pages);
+    assert.deepEqual(result.read.map(p => p.v), ['9.4a', '9.4b']);
+    assert.deepEqual(result.patches.slice(0, 2).map(p => p.v), ['9.4b', '9.4a']);
+    assert.match(result.core.items.Stormsurge, /^gold3100 /);
+  }
+  assert.throws(() => cli.fold(base, [second]));
+  assert.throws(() => cli.fold(base, [first, second.replace('Wild Rift', 'League of Legends')]));
+  assert.throws(() => cli.fold(base, [first, second.replace('2027-02-04', '2027-02-01')]));
+  assert.match(base.core.items.Stormsurge, /^gold2900 /);
+});
+
+test('sát thương đánh xa và tầm xa thay đúng một nhánh của cùng một món', () => {
+  const name = 'Blade of the Ruined King';
+  for (const label of ['Sát thương đánh xa', 'Sát thương tầm xa', 'Ranged Damage']) {
+    const p = paste(data.items[name].vn + '\n' + label + ': 6% → 5%');
+    assert.deepEqual(p?.items[0].facts, [{key: '', was: 'a:p9/6cur', now: 'a:p9/5cur'}]);
+    assert.match(apply(p).core.items[name], /a:p9\/5cur/);
+  }
+});

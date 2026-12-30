@@ -69,7 +69,7 @@ const ITEM = [
   [/^damage redirected$|^sat thuong chuyen huong$/, 'redirect'], [/^omnivamp$|^hut mau toan phan$/, 'vamp'], [/^tenacity$|^khang hieu ung$/, 'ten'], [/^heal and shield power$|^suc manh hoi mau va la chan$/, 'healout'],
   [/^(?:cooldown|(?:thoi gian )?hoi chieu)$/, 'cd'], [/^on.hit healing$|^hoi mau tren don danh$/, 'heal'],
   [/^physical damage$|^sat thuong vat ly$/, 'p'], [/^magic(?:al)? damage$|^sat thuong phep$/, 'm'], [/^true damage$|^sat thuong chuan$/, 't'],
-  [/^(?:(?:melee|ranged) )?damage$|^sat thuong(?: can chien|danh xa|tam xa)?$/, 'damage'],
+  [/^(?:(?:melee|ranged) )?damage$|^sat thuong(?: (?:can chien|danh xa|tam xa))?$/, 'damage'],
 ];
 const PERCENT = new Set('as msp crit pen mpen redirect lifesteal vamp ten healout'.split(' '));
 const same = (a, b) => a.every((x, i) => x === b[i]);

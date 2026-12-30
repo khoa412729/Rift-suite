@@ -2324,7 +2324,7 @@ const ITEM = [
 [/^damage redirected$|^sat thuong chuyen huong$/, 'redirect'], [/^omnivamp$|^hut mau toan phan$/, 'vamp'], [/^tenacity$|^khang hieu ung$/, 'ten'], [/^heal and shield power$|^suc manh hoi mau va la chan$/, 'healout'],
 [/^(?:cooldown|(?:thoi gian )?hoi chieu)$/, 'cd'], [/^on.hit healing$|^hoi mau tren don danh$/, 'heal'],
 [/^physical damage$|^sat thuong vat ly$/, 'p'], [/^magic(?:al)? damage$|^sat thuong phep$/, 'm'], [/^true damage$|^sat thuong chuan$/, 't'],
-[/^(?:(?:melee|ranged) )?damage$|^sat thuong(?: can chien|danh xa|tam xa)?$/, 'damage'],
+[/^(?:(?:melee|ranged) )?damage$|^sat thuong(?: (?:can chien|danh xa|tam xa))?$/, 'damage'],
 ];
 const PERCENT = new Set('as msp crit pen mpen redirect lifesteal vamp ten healout'.split(' '));
 const same = (a, b) => a.every((x, i) => x === b[i]);
@@ -2624,6 +2624,11 @@ const pc = !named && /\b(?:league of legends|lien minh huyen thoai|pc)\b/.test(n
 const mixed = titles.some(s => s.match(TITLE)[2].toLowerCase() !== v ||
 /\b(?:league of legends|lien minh huyen thoai|pc)\b/.test(plain(s)) && !/\b(?:wild rift|toc chien)\b/.test(plain(s)));
 return {lines, v, named, pc, mixed, date: dateIn(lines.join('\n'), /cập nhật/i.test(title?.[1] ?? ''))};
+}
+
+function patchIdentity(text) {
+const {v, named, pc, mixed, date} = pageOf(text);
+return named && !pc && !mixed && order(v) && validDay(date) ? {v, date} : null;
 }
 
 const gap = (before, v) => order(before) && order(v) > order(before) + 1 && (/\d[a-z]$/.test(v) || order(v) - order(before) > 100);
@@ -3002,7 +3007,7 @@ if (enough(data, lanes)) out.meta = {date: m.date, source: m.source.slice(0, 80)
 return out;
 }
 
-return {older, readPatch, validDay, readRates, readPaste, withPatch, hasFacts, noUpdates, usableName, applyUpdates, freshPatches, patchEffect, restoreUpdates};
+return {older, patchIdentity, readPatch, validDay, readRates, readPaste, withPatch, hasFacts, noUpdates, usableName, applyUpdates, freshPatches, patchEffect, restoreUpdates};
 })();
 const $src_speak = (() => {
 const ABILITY = {P: 'nội tại', Q: 'chiêu 1', W: 'chiêu 2', E: 'chiêu 3', R: 'chiêu cuối'};

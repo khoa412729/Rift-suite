@@ -89,6 +89,12 @@ function pageOf(text) {
   return {lines, v, named, pc, mixed, date: dateIn(lines.join('\n'), /cập nhật/i.test(title?.[1] ?? ''))};
 }
 
+/** Chỉ kiểm tra nhận dạng khi xếp các trang. Chưa có dữ kiện của trang trước để đối chiếu số. */
+export function patchIdentity(text) {
+  const {v, named, pc, mixed, date} = pageOf(text);
+  return named && !pc && !mixed && order(v) && validDay(date) ? {v, date} : null;
+}
+
 // Số bản không liên tiếp là dấu hiệu cần đọc thêm. Có bản chỉ sửa chế độ phụ nên không tự suy ra số liệu bị thiếu.
 const gap = (before, v) => order(before) && order(v) > order(before) + 1 && (/\d[a-z]$/.test(v) || order(v) - order(before) > 100);
 const dictionary = rows => new Map(rows.flatMap(([n, vn]) => [n, vn].filter(Boolean).map(s => [plain(s), n])));
