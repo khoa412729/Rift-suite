@@ -80,3 +80,25 @@ test('Baron dùng lượng máu của Core cho sát thương đã biết trần 
   assert.ok(hit(1500) > hit(1000));
   assert.equal(hit(8000), hit(16000));
 });
+
+test('dự báo Baron không ngoại suy đốt theo toàn bộ máu quái khi chưa rõ trần', () => {
+  const u = unit(core,'Annie',["Liandry's Torment"]);
+  const d = hp => grind(core,u,{hp,armor:110,mr:70});
+  assert.equal(d(8000),d(16000));
+});
+
+test('giảm giáp từ chiêu có lợi cho chính người gây ra, không cấp Rìu Đen khi đánh Baron', () => {
+  const solo = c => baronOf({...c,yard:core},{jungle:'Vi'}).par;
+  const vi = core.champions.Vi;
+  const noPassiveShred = {...core, champions:{...core.champions,Vi:{...vi,P:vi.P.replace('shred20','shred0')}}};
+  assert.ok(solo(core) > solo(noPassiveShred));
+  assert.equal(solo(core),solo({...core,items:{...core.items,'Black Cleaver':core.items['Black Cleaver'].replace('shred6','shred3')}}));
+});
+
+test('khi trao Lư Hương, người trao cũng nhận hiệu ứng, không tự kích nếu đánh một mình', () => {
+  const item = 'Ardent Censer';
+  const c = {...core, yard:core, items:{...core.items,[item]:core.items[item].replace('aidmagic25','aidmagic0')}};
+  const part = book => baronOf(book,{support:'Lulu',dragon:'Jinx'}).top.find(x => x.who === 'Lulu').part;
+  assert.equal(baronOf(c,{support:'Lulu'}).par,baronOf(core,{support:'Lulu'}).par);
+  assert.ok(part(core) > part(c));
+});

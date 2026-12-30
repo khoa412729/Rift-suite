@@ -278,7 +278,7 @@
   "Trinity Force": {"structureRatio": 0.5, "speedStacks": false},
   "Lich Bane": {"structureRatio": 0.5},
   "Iceborn Gauntlet": {"structureRatio": 0.5, "damageRadius": 180, "zoneBase": 180, "zoneBonusArmor": 0.55},
-  "Divine Sunderer": {"structureRatio": 0.5, "damageFloorBaseAD": 1.25, "monsterCapBaseAD": 2.25, "healFloorBaseAD": [0.9, 0.5], "healTarget": "champion"},
+  "Divine Sunderer": {"structureRatio": 0.5, "damageFloorBaseAD": 1.25, "monsterCapBaseAD": 2.25, "healFloorBaseAD": [0.9,0.5], "healTarget": "champion"},
   "Essence Reaver": {"structureRatio": null, "critFlatCap": 80, "manaRestore": 0.5, "manaBasis": null},
   "Dusk and Dawn": {"structureRatio": 0.5, "onHitRepeat": 1, "delay": 0.2},
   "Serpent's Fang": {"target": "champion", "cutsExisting": true, "refreshOrder": null},

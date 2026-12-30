@@ -5,7 +5,7 @@ import {read} from './read.js';
 import {role} from './role.js';
 import {LANES, effort, grind, mean, score, teamOf} from './score.js';
 import {diversOf} from './clash.js';
-import {attaches, gift, gives, hosted} from './aid.js';
+import {attaches, gift, gives, hosted, ownerBlessing} from './aid.js';
 
 const kitted = (core, name, lane, extra = []) => { const b = usualOf(core, name, lane); return unit(core, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...extra]); };
 const rowsOf = (core, team) => LANES.filter(l => known(core, team[l])).map(l => [l, team[l]]);
@@ -17,16 +17,17 @@ const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(co
 const usual = (now, lane) => once(yard(now), `grind usual ${lane}`, () => {
   const core = yard(now), rows = Object.entries(core.meta.lanes[lane]).filter(([n, r]) => r[1] > 0 && known(core, n) && core.builds[n]?.[lane]);
   const total = rows.reduce((s, [, r]) => s + r[1], 0);
-  return total ? rows.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / total : null;
+  return total ? rows.reduce((s, [n, r]) => s + harm(core, n, lane, '', rend(core, n, lane)) * r[1], 0) / total : null;
 });
 
 /** Tốc độ hạ Baron so với một đội năm người thường gặp (`rate`), so với chính những vị trí đang có mặt (`par`), và ai góp nhiều nhất. */
 export function baronOf(core, team) {
-  const rows = rowsOf(core, team), worn = me => rows.filter(([, n]) => n !== me).map(([l, n]) => rend(core, n, l)).reduce((a, b) => ({armor: Math.max(0.5, a.armor * b.armor), mr: Math.max(0.5, a.mr * b.mr)}), {armor: 1, mr: 1});
-  const top = rows.map(([lane, who]) => ({who, lane, by: harm(core, who, lane, '', worn(who))})).sort((a, b) => b.by - a.by);
+  const rows = rowsOf(core, team), worn = rows.map(([l, n]) => rend(core, n, l)).reduce((a, b) => ({armor: Math.max(0.5, a.armor * b.armor), mr: Math.max(0.5, a.mr * b.mr)}), {armor: 1, mr: 1});
+  const blessing = (lane, who) => rows.length > 1 && gives(core, who) ? ownerBlessing(core, kitted(core, who, lane)) : '';
+  const top = rows.map(([lane, who]) => ({who, lane, by: harm(core, who, lane, blessing(lane, who), worn)})).sort((a, b) => b.by - a.by);
   // Tốc độ đánh và sát thương mà hỗ trợ trao cho đồng đội dồn vào người đánh nhanh nhất.
   const [first] = top, given = first ? top.slice(1).filter(x => gives(core, x.who)).map(x => gift(core, kitted(core, x.who, x.lane), first.lane === 'dragon')).filter(Boolean).join(' ') : '';
-  if (given) first.by = Math.max(first.by, harm(core, first.who, first.lane, given, worn(first.who)));
+  if (given) first.by = Math.max(first.by, harm(core, first.who, first.lane, [blessing(first.lane, first.who), given].filter(Boolean).join(' '), worn));
   const by = top.reduce((s, x) => s + x.by, 0);
   const ratio = lanes => {
     const values = lanes.map(l => usual(core, l));

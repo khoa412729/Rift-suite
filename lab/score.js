@@ -78,9 +78,9 @@ function force(core, x, time = T) {
   const cut = terms => ({flat: worth(x, terms.filter(t => !HP[t.unit]), x), part: terms.reduce((s, t) => s + (HP[t.unit] ? coefficient(x, t) / 100 * HP[t.unit] : 0), 0)});
   // Mốc dưới và trần trên quái chỉ áp dụng cho chính lượt trúng đó. Giữ thành dòng riêng
   // tới khi biết máu của mục tiêu. Không chặn cả sát thương của các chiêu cùng loại.
-  const hurt = ({flat, part, low = 0, cap = 0, current = false, finisher = 0, feared = 0, outer = false, ability = false, itemMax = false}, n, type, {swing = false, basic = false, carried = 0, leech = 0, dot = false, attack = false} = {}) => {
-    const k = type === 'a' ? x.phys ? 'p' : 'm' : type === 'x' ? 't' : type, id = low || cap || current || finisher || feared || outer || itemMax ? rows.size : `${k}${swing}${basic}${ability}`;
-    if (!rows.has(id)) rows.set(id, {k, swing, basic, ability, itemMax, hits: 0, flat: 0, part: 0, carriedFlat: 0, carriedPart: 0, leechFlat: 0, leechPart: 0});
+  const hurt = ({flat, part, low = 0, cap = 0, current = false, finisher = 0, feared = 0, outer = false, ability = false}, n, type, {swing = false, basic = false, carried = 0, leech = 0, dot = false, attack = false} = {}) => {
+    const k = type === 'a' ? x.phys ? 'p' : 'm' : type === 'x' ? 't' : type, id = low || cap || current || finisher || feared || outer ? rows.size : `${k}${swing}${basic}${ability}`;
+    if (!rows.has(id)) rows.set(id, {k, swing, basic, ability, hits: 0, flat: 0, part: 0, carriedFlat: 0, carriedPart: 0, leechFlat: 0, leechPart: 0});
     const r = rows.get(id);
     if (flat > 0 || part > 0) r.hits += n;
     if (carried) { r.carriedFlat += flat * carried * amp; r.carriedPart += part * carried * amp; }
@@ -88,7 +88,7 @@ function force(core, x, time = T) {
     if (attack) r.attack = true;
     if (current) { r.current = true; r.leech = leech; }
     if (finisher) { r.finisher = finisher; r.leech = leech; }
-    if (low) { r.low = low * n * amp; r.leech = leech; }
+    if (low) { r.low = low * n * amp; r.leech = leech; if (carried) r.carriedLow = low * carried * amp; }
     if (cap) r.cap = cap * n * amp;
     if (feared) r.feared = feared;
     if (outer) r.outer = outer;
@@ -280,7 +280,6 @@ function force(core, x, time = T) {
         // Một đợt trúng, nhiều giây sát thương. Không suy ra số nhịp kích hoạt hiệu ứng khác.
         v.flat *= f.over;
         v.part *= f.over;
-        v.itemMax = Boolean(still && v.part);
       }
       if (still && f.effects.monsters) {
         const mult = most(f, 'monsters') / 100;
@@ -347,7 +346,7 @@ export function strike(core, x, y) {
     out[r.k] += v;
     if (!r.outer || y.outer !== false) out.heal += (r.leechFlat + r.leechPart * y.hp + (extra ? extra * r.leech : 0)) * by;
     if (r.basic) out.hits += v;
-    if (r.carriedFlat || r.carriedPart) out.carried += (r.carriedFlat + r.carriedPart * y.hp) * by;
+    if (r.carriedFlat || r.carriedPart || r.carriedLow) out.carried += Math.max(r.carriedLow ?? 0, r.carriedFlat + r.carriedPart * y.hp) * by;
   }
   // Phần chuẩn của Cung chỉ lấy đòn gốc trước giảm trừ. Không lặp với hiệu ứng trên đòn.
   out.t += o.pure * less;
@@ -365,7 +364,7 @@ const LONG = 30, BODY = 3000;
 export function grind(core, x, {armor, mr, hp = BODY}) {
   const o = x.long ??= force(core, x, LONG), taken = {p: 100 / (100 + Math.max(0, armor * o.armor - o.flat)), m: 100 / (100 + Math.max(0, mr * o.mr - o.mflat)), t: 1};
   return o.rows.reduce((s, r) => {
-    const amount = (r.flat + r.part * (r.cap || r.itemMax ? hp : BODY)) * (1 + (r.finisher ?? 0) * HP.miss);
+    const amount = (r.flat + r.part * (r.cap ? hp : BODY)) * (1 + (r.finisher ?? 0) * HP.miss);
     return s + Math.min(r.cap ?? Infinity, Math.max(r.low ?? 0, amount)) * taken[r.k];
   }, o.pure) / LONG;
 }

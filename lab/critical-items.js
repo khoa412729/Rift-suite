@@ -90,6 +90,16 @@ export function criticalEvent(core, u, name, e) {
 export function attackWindow(u, speed, swings, time, chance, multiplier, champion) {
   let bonus = 0, extraCrit = 0, pure = 0, forced = 0, amp = 1, first = null;
   u.fx.forEach((f, i) => {
+    // Khi đánh quái liên tục, mỗi đòn chỉ tăng xác suất của các đòn sau.
+    // Cộng cấp số cộng tới trần, giữ trọng số của đòn cuối chưa đủ một lượt.
+    if (!champion && swings > 1 && f.effects.critgain && u.kept('critgain', i) && u.kept('critup', i)) {
+      const step = u.num(f.effects.critgain[0].terms[0]) / 100;
+      const room = Math.min(1 - chance, (most(f, 'critup') - u.sum('critup')) / 100);
+      if (step > 0 && room > 0) {
+        const n = Math.min(Math.floor(swings), Math.ceil(room / step));
+        chance += (step * n * (n - 1) / 2 + (swings - n) * Math.min(room, n * step)) / swings;
+      }
+    }
     if (f.effects.magnify && u.kept('magnify', i)) amp += zoom(f, u.state?.distance) ?? 0;
     if (champion && f.effects.firstcrit && f.cd && mid(f.cd) > 0 && f.damage.length && u.kept('plain', i) && u.kept('firstcrit', i)) {
       const name = u.parts[i], seen = u.state?.fighter?.[name];

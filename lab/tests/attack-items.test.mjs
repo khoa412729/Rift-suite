@@ -120,3 +120,18 @@ test('so sát thương của ba món trong giao tranh có tích tốc đánh, đ
     assert.ok(damageOf(full, ...at) > damageOf(reduced, ...at));
   }
 });
+
+test('đánh liên tục vào quái cộng chí mạng từ đòn sau, không cấp tốc đánh cần trúng tướng', async () => {
+  const {attackWindow} = await import('../critical-items.js');
+  const run = (hits,n) => {
+    const u = wear(yun,{permanentHits:hits},'Jinx');
+    const w = attackWindow(u,1,n,30,u.crit,2,false);
+    close(w.swings,n);
+    return w.basic/u.ad - 1;
+  };
+  close(run(0,1),0);
+  close(run(0,3),0.002);
+  close(run(0,2.5),(0.002+0.004*0.5)/2.5);
+  close(run(124,3),(0.248+0.25*2)/3);
+  close(run(150,25),0.25);
+});

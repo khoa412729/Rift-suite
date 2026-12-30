@@ -17,6 +17,20 @@ export const shared = (core, name) => /\bally\b/.test(core.items[name] ?? '');
 /** Có chiêu hồi máu, lá chắn hay tốc độ đánh cho đồng đội thì giá trị của tướng nằm ở cả người được giúp. */
 export const gives = (core, name) => once(core, `gives ${name}`, () => attaches(core, name) || kitHelps(core, name));
 
+/** Phần người trao nhận khi đang giúp một đồng minh, cùng mức duy trì với gift. */
+export function ownerBlessing(core, u) {
+  if (!u.fx.some(f => f.effects.bless)) return '';
+  const kit = kitOf(core, u.name);
+  const kind = kit.some(({f}) => f.effects.mend) ? 'heal' :
+    kit.some(({key, f}) => key !== 'P' && f.has.has('ally') && f.effects.shield) ? 'shield' : null;
+  if (!kind) return '';
+  return u.fx.flatMap(f => {
+    if (!f.effects.bless) return [];
+    const buff = aidEvent(core, f, {target:'ally', kind})?.owner;
+    return Object.entries(buff ?? {}).map(([k,v]) => (k === 'onHitMagic' ? 'a:m' : k) + Math.round(v * UP));
+  }).join(' ');
+}
+
 /** Những gì `u` trao cho một đồng đội trong một lượt giao tranh, viết bằng ký hiệu của Core để cộng thẳng vào người nhận.
  *  `friend`: người nhận là đồng đội đã được bám lâu nhất, tức người đi cùng đường.
  *  `event` ràng buộc hiệu ứng trang bị. Dùng aidEvent nếu cần số thô của riêng sự kiện. */

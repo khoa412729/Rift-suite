@@ -68,3 +68,11 @@ test('đổi riêng hồi nội tại làm đổi cả phép so đồ và đánh
     close(fn(core,wear('Sheen')),fn(c,wear('Sheen','Vi',[],c)));
   }
 });
+
+test('phần sát thương Búa Rìu phụ thuộc đòn trúng cũng giữ sàn khi máu đích thấp', () => {
+  const u = wear('Divine Sunderer');
+  const dealt = hp => strike(core, u, {hp, mr:0, armor:0, sum:()=>0}).carried;
+  assert.ok(dealt(100) > 0);
+  close(dealt(100), dealt(200));
+  close(dealt(100) / dealt(3000), u.base * 1.25 / 300);
+});
