@@ -84,6 +84,13 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Khi có số cộng dồn, Lab tính từ 0 đến 700 cho Nước Mắt, tự đổi đúng bốn món ở trần, hoàn năng lượng theo hành động thực tế. Trượng Trường Sinh xét giây từ lúc mua, không lấy đồng hồ trận. Kiểm tra theo từng đòn của Muramana, từng nhịp hồi Vương Miện Khúc Ca và ngưỡng 35% máu của Quyền Trượng Đại Thiên Sứ. Khi thiếu trạng thái, phép so đồ trước trận vẫn là dự phóng. Không suy từ dự phóng rằng người chơi đã tích đủ.
 - Bản lưu có tên sau nâng vẫn chỉ chiếm một ô và còn giữ dấu đã nâng khi mở lại. Loại món sai nhóm trước khi đếm sáu ô, không gợi ý nâng lại giày đã nâng, không đổi món khi còn chờ nhiệm vụ. Đổi tướng cũng bỏ trạng thái đã nâng. Các ca mới tái hiện lỗi cũ trước khi sửa. Cụm kiểm cập nhật, trạng thái, cửa hàng và biến đổi đạt 104/104. Kiểm phần Trong trận đạt 36/36.
 
+#### Đối chiếu bộ trang bị theo từng câu
+
+- [CI sau gộp #69](https://github.com/khoa412729/Rift-suite/actions/runs/52783634853) đạt 4/4. [#70](https://github.com/khoa412729/Rift-suite/pull/70) gộp tại `b4c3187`, [CI PR](https://github.com/khoa412729/Rift-suite/actions/runs/52783732901) đạt 4/4.
+- `node yi-lab/review-gear.mjs --details` đo lại đúng 207 cặp, 1.367 câu qua đường dựng bộ đồ của sản phẩm. Thêm `--compare <tệp JSON lần trước>` để đối chiếu từng tướng, đường, đội địch, kể cả thứ tự, giày, phép và trường hợp đổi đúng/sai. Giữ tệp chi tiết bên ngoài sản phẩm.
+- Ở #70, 1.339 câu đạt, mọi lựa chọn trong đề giữ nguyên so với #68. 99/118 món hiện trong bộ theo trận kể cả món đầu và nhiệm vụ, 91 món đi vào tiêu chí chấm, 101 hiện khi có lợi thế, 97 khi thất thế. 16 món chưa gặp kể cả phương án thay thế, 14 món ngoài cả bộ gốc, hướng phụ, danh sách mua thêm và thay thế ở các trận này. Vẫn cần thử trực tiếp từng cơ chế riêng.
+- Đã phân loại 28 câu lệch bằng cách thử lại chính tiêu chí cũ. 3 đổi nhóm chấm, 2 đổi bộ mốc, 1 thiếu tiêu chí cho hướng đang dùng, 6 chỉ đổi thứ tự, 4 vướng cùng nhóm kích hoạt với món mở đầu của Kennen, 2 bị bỏ món có sẵn khi điều chỉnh bộ của Mel và Veigar, 10 có cách thay món khác. Đây là các phép thử giả định, chưa đủ căn cứ đổi đề hay ép Lab chọn món.
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.
