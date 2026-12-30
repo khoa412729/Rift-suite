@@ -109,7 +109,10 @@ test('các mốc của một lượt trúng phải chỉ rõ chiêu, đơn vị 
       const e = f.effects[w];
       if (!e) continue;
       assert.ok(f.damage.length > 0, id);
-      if (['minhit', 'monstercap'].includes(w)) assert.equal(f.damage.length, 1, id);
+      if (['minhit', 'monstercap'].includes(w)) {
+        const when = e[0].when;
+        assert.equal(f.damage.filter(d => !when.length || d.when.join(':') === when.join(':')).length, 1, id);
+      }
       if (w === 'monsterhp') {
         assert.ok(!f.effects.monstercap, id);
         assert.equal(f.damage.filter(d => d.terms.some(t => ['max', 'miss', 'cur'].includes(t.unit))).length, 1, id);

@@ -73,7 +73,9 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans =
   // Mỗi cặp tướng chỉ đánh thử một lần với một bộ trang bị, rồi dùng lại cho mọi đội có tướng đó.
   const over = (list, parts, drop) => {
     const k = id(parts, drop);
-    if (!units.has(k)) { const u = unit(core, me, parts, drop); units.set(k, {u: {...u, met: new Map()}, given: aids ? gift(core, u) : '', close: aids ? gift(core, u, true) : ''}); }
+    // So tiềm năng hút máu đến hết giao tranh ở thời điểm đã kích hoạt như trước.
+    // Chưa có chuỗi đòn trúng để biết lúc nào hiệu ứng bắt đầu.
+    if (!units.has(k)) { const u = unit(core, me, parts, drop, {afterTrigger: true}); units.set(k, {u: {...u, met: new Map()}, given: aids ? gift(core, u) : '', close: aids ? gift(core, u, true) : ''}); }
     const {u, given, close} = units.get(k);
     return list.map(({team, mates}) => (rides ? 0 : (aids ? front ? FRONT : SELF : 1) * score(effort(core, u, team, front), front)) + mates.reduce((s, m) => { const x = hosted(core, m.who, m.lane, m.lane === 'dragon' ? close : given, m.present, units); return s + m.part * score(effort(x.core, x, m.team, m.front), m.front); }, 0));
   };

@@ -1,7 +1,7 @@
 // Đọc ký hiệu của Core thành dữ kiện Lab dùng được. Ký hiệu được mô tả trong core/README.md.
-const UNIT = 'bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base|(?:ad|bad|ap)(?:max|cur|miss|own)|(?:bar|bmr)max', NUM = '-?[\\d.]+(?:~[\\d.]+)?';
+const UNIT = 'bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base|crit|(?:ad|bad|ap)(?:max|cur|miss|own)|(?:bar|bmr)max', NUM = '-?[\\d.]+(?:~[\\d.]+)?';
 const TERM = new RegExp(`^(L?)(${NUM})(?:/(${NUM}))?(${UNIT})?$`), DAMAGE = /^([pmtax])(L?-?[\d.].*?)(?:\*([\d.]+))?(\?)?$/, WORD = /^([A-Za-z]+?)(?:(L?-?\d(?:max|[^x%?])*?)(%?)(?:x([\d.~]+))?)?(\?)?$/;
-const WHEN = /^(?:[naso2-6ubck]|low|perm):/, REACH = [0, 300, 650, 900, 1300];
+const WHEN = /^(?:[naso2-6ubck]|low|perm|full):/, REACH = [0, 300, 650, 900, 1300];
 
 /** "20~140" là từ bậc đầu tới bậc cuối; một số duy nhất là không đổi. */
 export const span = s => { const [a, b] = s.split('~').map(Number); return [a, b ?? a]; };

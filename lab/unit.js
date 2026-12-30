@@ -61,15 +61,27 @@ const defenses = (core, name) => once(core, `defenses ${name}`, () => {
 });
 
 /** Tướng giữa trận với những trang bị, ngọc, phép cho trước. `drop` bỏ một nhóm hiệu ứng của món cuối, dùng để hỏi món đó có ích nhờ đâu. */
-export function unit(core, name, parts, drop = null) {
+export function unit(core, name, parts, drop = null, state = null) {
   const b = once(core, `base ${name}`, () => ({...baseOf(core.champions[name].base), pool: manaOf(core.champions[name].mana)?.pool}));
   const grown = v => v[0] + (v[1] - v[0]) * GROWN, near = b.range[1] <= 330, num = t => mid(near || !t.far ? t.v : t.far);
   const fx = parts.map(p => partOf(core, p)), last = fx.length - 1, kept = (word, i) => !(drop && i === last && drop.includes(word));
   const plain = new Map(), percents = new Map(), sum = (word, percent = false) => { const seen = percent ? percents : plain; let v = seen.get(word); if (v === undefined) seen.set(word, v = total(word, percent)); return v; };
-  const total = (word, percent) => fx.reduce((s, f, i) => s + (kept(word, i) ? (f.effects[word] ?? []).filter(e => !e.when.length && e.percent === percent).reduce((a, e) => a + e.terms.filter(t => !t.unit).reduce((x, t) => x + num(t), 0), 0) : 0), 0);
+  // Chỉ cộng chỉ số tạm thời khi có dữ kiện kích hoạt. Không đoán số cộng dồn từ số giây.
+  const enabled = (f, e, word) => {
+    if (!e.when.length) return true;
+    if (!state || e.when.length !== 1) return false;
+    if (e.when[0] === 'full') return f.effects.spellstack && state.spellStacks >= most(f, 'spellstack');
+    if (e.when[0] === 'low' && f.effects.magiclow) {
+      if (!state.magicHit) return state.afterTrigger && word === 'vamp' && f.has.has('tillend');
+      const {before, after, ready} = state.magicHit, threshold = most(f, 'magiclow') / 100;
+      return ready && before >= threshold && after < threshold;
+    }
+    return false;
+  };
+  const total = (word, percent) => fx.reduce((s, f, i) => s + (kept(word, i) ? (f.effects[word] ?? []).filter(e => enabled(f, e, word) && e.percent === percent).reduce((a, e) => a + e.terms.filter(t => !t.unit).reduce((x, t) => x + num(t), 0), 0) : 0), 0);
   const up = word => 1 + sum(word, true) / 100, base = grown(b.ad), own = {hp: grown(b.hp), armor: grown(b.armor), mr: grown(b.mr)};
   // Jhin: tốc độ đánh không làm đòn đánh nhanh hơn.
-  const slow = kitOf(core, name)[0].f.has.has('slowatk'), u = {name, parts, fx, drop, near, range: b.range[1], ratio: slow ? 0 : b.ratio, base, mana: b.pool ? grown(b.pool) + sum('mana') : 0, sum, kept, num};
+  const slow = kitOf(core, name)[0].f.has.has('slowatk'), u = {name, parts, fx, drop, stacked: state?.spellStacks !== undefined, near, range: b.range[1], ratio: slow ? 0 : b.ratio, base, mana: b.pool ? grown(b.pool) + sum('mana') : 0, sum, kept, num};
   // Xuyên theo phần trăm từ nội tại và từng trang bị nhân vào phần giáp hay kháng phép còn lại.
   // Giữ trần xuyên 80% của mô hình. Không coi hiệu ứng cần kích hoạt là nội tại thường trực.
   u.penLeft = word => {
@@ -112,6 +124,7 @@ export function unit(core, name, parts, drop = null) {
   }
   u.bad += (base + u.bad) * sum('adp') / 100;
   // Tốc độ đánh nhận từ đồng đội cũng là tốc độ đánh cộng thêm.
+  u.critMultiplier = (core.map?.rules?.fight?.crit ?? 2) + sum('critdmg') / 100;
   u.crit = Math.min(1, (sum('crit') + sum('critup')) / 100);
   if (slow) {
     const by = sum('as') * share('adr') + u.crit * 100 * share('critad');
@@ -153,4 +166,20 @@ export function activeStats(core, u, time = FIGHT) {
 /** Điểm phần trăm theo máu cho mỗi 100 điểm chỉ số của người dùng. */
 export const coefficient = (u, t) => t.scale ? u.num(t) * u[t.scale] / 100 : u.num(t);
 /** Giá trị của "60+80ad" khi `u` đánh vào `foe`. */
-export const worth = (u, terms, foe) => terms.reduce((s, t) => s + coefficient(u, t) * (t.unit === '' ? 1 : ({ad: u.ad, bad: u.bad, ap: u.ap, max: foe.hp, cur: foe.hp * 0.6, miss: foe.hp * 0.4, own: u.hp, bhp: u.bhp, ar: u.armor, bar: u.bar, mr: u.mr, bmr: u.bmr, mana: u.mana, bmana: u.bmana, base: u.base}[t.unit]) / 100), 0);
+export const worth = (u, terms, foe) => terms.reduce((s, t) => s + coefficient(u, t) * (t.unit === '' ? 1 : ({ad: u.ad, bad: u.bad, ap: u.ap, max: foe.hp, cur: foe.hp * 0.6, miss: foe.hp * 0.4, own: u.hp, bhp: u.bhp, ar: u.armor, bar: u.bar, mr: u.mr, bmr: u.bmr, mana: u.mana, bmana: u.bmana, base: u.base, crit: u.crit * 100}[t.unit]) / 100), 0);
+
+/** Phần tăng ghi theo tỉ lệ chí mạng và phần tăng phụ thuộc cả sát thương chí mạng. */
+export function critScale(u, f, multiplier = u.critMultiplier) {
+  if (f.effects.critamp) return 1 + u.crit * most(f, 'critamp') / 100;
+  if (f.effects.critbonus) return 1 + u.crit * most(f, 'critbonus') / 100 * (multiplier - 1);
+  return 1;
+}
+
+/** Tiền tố của hiệu ứng khoanh đúng thành phần có cùng điều kiện, như a:perm: hay b:. */
+export const sameTrigger = (e, d) => e.when.length === d.when.length && e.when.every((w, i) => w === d.when[i]);
+
+/** Sát thương mỗi lượt trước khi trừ kháng trên một mục tiêu tướng đã biết. */
+export function damageValue(u, f, d, foe) {
+  const min = f.effects.minhit?.find(e => !e.when.length || sameTrigger(e, d));
+  return Math.max(min ? worth(u, min.terms, u) : 0, worth(u, d.terms, foe)) * critScale(u, f);
+}

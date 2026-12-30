@@ -1,13 +1,13 @@
 // Đấu một với một ở đường hoặc trong rừng: chiêu chính của mình là gì, địch làm chiêu đó trượt hay mất tác dụng bằng chiêu nào,
 // chiêu nào của địch đáng tránh nhất và mình né được không. Trả về kết luận kèm nguyên nhân, không viết câu.
-import {once, known, kitOf, most, mid, unit, worth, usualOf} from './unit.js';
+import {once, known, kitOf, most, mid, unit, damageValue, usualOf} from './unit.js';
 import {role} from './role.js';
 import {HARD, LOCK, isThin, lands, lasts, leansOnAttacks, trouble} from './fight.js';
 
 const has = (f, ...words) => words.some(w => f.has.has(w)), basic = kit => kit.filter(k => k.key !== 'P' && k.key !== 'R'), coolOf = f => f.cd ? mid(f.cd) : 10;
 const DUMMY = {hp: 2000}, TRADE = 10, FAR = 380, BRIEF = 4;
 /** Sát thương của một chiêu thường trong một lượt trao đổi, chiêu hồi nhanh được dùng lại. */
-const punch = (u, {f}) => f.damage.filter(d => d.when[0] !== 'a').reduce((s, d) => s + worth(u, d.terms, DUMMY) * d.times * (d.when[0] === 's' ? Math.min(4, most(f, 'for') || f.over || 3) : 1), 0) * Math.min(2, 1 + Math.floor(TRADE / Math.max(4, coolOf(f))) * 0.4) * lands(f);
+const punch = (u, {f}) => f.damage.filter(d => d.when[0] !== 'a').reduce((s, d) => s + damageValue(u, f, d, DUMMY) * d.times * (d.when[0] === 's' ? Math.min(4, most(f, 'for') || f.over || 3) : 1), 0) * Math.min(2, 1 + Math.floor(TRADE / Math.max(4, coolOf(f))) * 0.4) * lands(f);
 
 /** Chiêu thường gây nhiều sát thương nhất của một tướng. `loose`: địch lướt đi là trượt. `lock`: khống chế kèm theo. */
 export const mainOf = (core, me, lane) => once(core, `main ${me} ${lane}`, () => {

@@ -1,6 +1,6 @@
 // Số liệu của một tướng ở giữa trận: gây sát thương kiểu gì, bền tới đâu, khống chế và di chuyển bằng chiêu nào.
 // Mọi con số đều tính từ chiêu, chỉ số gốc và ba trang bị đầu của bộ thường dùng. Không có nhãn nào được gán tay ở đây.
-import {activeStats, once, known, kitOf, most, mid, perHit, speedBonus, unit, worth, usualOf, moved, yard} from './unit.js';
+import {activeStats, once, known, kitOf, most, mid, perHit, speedBonus, unit, damageValue, usualOf, moved, yard} from './unit.js';
 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
 export const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
@@ -22,7 +22,7 @@ function dealt(u, kit) {
   for (const {key, f, casts, up} of rows) for (const d of f.damage) {
     const type = d.type === 'a' ? u.phys ? 'p' : 'm' : d.type, [when] = d.when, every = Number(when), onHit = when === 'a' || every > 0;
     if (!'pmt'.includes(type)) continue;
-    const v = worth(u, d.terms, DUMMY) * d.times * (onHit ? perHit(d, up) * T * 0.6 : when === 's' ? up * T * 0.5 : casts);
+    const v = damageValue(u, f, d, DUMMY) * d.times * (onHit ? perHit(d, up) * T * 0.6 : when === 's' ? up * T * 0.5 : casts);
     out[type] += v;
     if (d.terms.some(t => t.unit === 'max' || t.unit === 'cur')) {
       out.share += v;

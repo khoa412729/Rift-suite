@@ -1,7 +1,7 @@
 // Một tướng ở một đường góp gì cho cả đội: bền tới đâu, gây sát thương kiểu gì, áp sát, mở giao tranh, bảo vệ đồng đội.
 // Mỗi điều là một mức từ 0 tới 1: phần tướng mà người này hơn, so trên mọi tướng ở mọi đường. Tính từ chiêu và bộ trang bị thường dùng
 // ở đúng đường đó, nên một tướng có thể đỡ đòn ở đường này mà không đỡ đòn ở đường khác. Không có nhãn nào được gán tay.
-import {activeStats, once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
+import {activeStats, once, known, kitOf, most, mid, unit, damageValue, worth, usualOf, moved, yard} from './unit.js';
 import {LOCK, measure} from './measure.js';
 import {magicExposure, strike} from './score.js';
 
@@ -36,7 +36,7 @@ function through(u) {
 /** Sát thương của một lần dùng chiêu lên mục tiêu mỏng, chỉ tính ba giây đầu của chiêu kéo dài. */
 const cast = (u, cut, {f}) => f.damage.reduce((s, d) => {
   const [when] = d.when, every = Number(when), part = cut[d.type === 'a' ? u.phys ? 'p' : 'm' : d.type];
-  return part ? s + worth(u, d.terms, SOFT) * d.times * part * (when === 'a' ? 2 : every ? 3 / every : when === 's' ? Math.min(3, most(f, 'for') || 2.5) : 1) : s;
+  return part ? s + damageValue(u, f, d, SOFT) * d.times * part * (when === 'a' ? 2 : every ? 3 / every : when === 's' ? Math.min(3, most(f, 'for') || 2.5) : 1) : s;
 }, 0) * (f.over > 3 ? 3 / f.over : 1);
 // Nhốt riêng một người thì giữ rất chắc, nhưng đồng đội khó nối theo nên không bằng khống chế cả nhóm.
 const held = f => Math.max(some(f, 'aimed') ? some(f, 'trap') ? 1.1 : some(f, 'lock') ? 0.7 : 0 : 0, ...Object.keys(LOCK).filter(w => some(f, w)).map(w => (HARD.includes(w) || w === 'pull' && some(f, 'group') ? 1 : w === 'root' ? 0.7 : 0.6) * Math.min(1.5, 0.5 + (most(f, w) || 0.8) / 2)));
@@ -54,7 +54,7 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
   const one = own.map(k => ({...k, v: cast(active, cut, k) * Math.min(2, k.f.charges), cool: coolOf(k.f, k.key)}));
   // Loạt chiêu đầu: mỗi chiêu một lần, chiêu hồi nhanh được dùng lại.
   const rush = one.reduce((s, k) => s + k.v * (k.key !== 'R' && k.cool <= 4 ? 1.5 : 1) * (some(k.f, 'finish') ? 1.25 : 1) * (some(k.f, 'reset') && k.key !== 'R' ? 1.3 : 1), 0);
-  const lasting = one.filter(k => k.key !== 'R').reduce((s, k) => s + k.f.damage.filter(d => !['a', 'n'].includes(d.when[0]) && !Number(d.when[0])).reduce((x, d) => x + worth(active, d.terms, SOFT) * d.times * (d.when[0] === 's' ? Math.min(k.cool, 5) : 1), 0) / Math.max(1.5, k.cool / haste), 0);
+  const lasting = one.filter(k => k.key !== 'R').reduce((s, k) => s + k.f.damage.filter(d => !['a', 'n'].includes(d.when[0]) && !Number(d.when[0])).reduce((x, d) => x + damageValue(active, k.f, d, SOFT) * d.times * (d.when[0] === 's' ? Math.min(k.cool, 5) : 1), 0) / Math.max(1.5, k.cool / haste), 0);
   // Chiêu đưa mình tới nơi mà không ai cản được thì chắc hơn chiêu lướt thường, kể cả khi khống chế nằm ở chiêu khác, như Volibear nhảy tới rồi mới làm choáng.
   const sure = f => some(f, 'unstoppable') ? 1.15 : 1, leaps = [{far: own.some(({f}) => most(f, 'ms') >= 40) ? 550 : 0, safe: 1}, ...kit.filter(({f}) => goes(f) && !some(f, 'ally') || some(f, 'unstoppable')).map(({f}) => ({far: Math.min(1100, f.range ?? 450), safe: sure(f)}))];
   const arrive = Math.max(0, ...own.filter(({key, f}) => (goes(f) || some(f, 'untouchable')) && !(key === 'R' && some(f, 'ally'))).map(({key, f}) => Math.min(1000, f.range ?? 450) * (key === 'R' ? 0.8 : 1) * (some(f, 'aimed', 'unstoppable', 'blink') ? 1.2 : 1)));
