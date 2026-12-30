@@ -68,6 +68,13 @@ Bản 8.0 dự kiến ra đầu tháng 1/2027 và đổi nhiều tướng, trang
 
 Kết luận: Lab phải **so trận này với trận bình thường** thay vì đoán ai thắng. Ở chỗ đã có số liệu thật (tỉ lệ thắng, khắc chế đã đối chiếu) thì số liệu được ưu tiên hơn phép tính.
 
+### Kiểm toán trước khi tiếp tục chặng 8 (30/12/2026, giờ Việt Nam)
+
+Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82f870b`. CI trên main [đạt](https://github.com/khoa412729/Rift-suite/actions/runs/52453817048). Dựng lại khớp từng byte (2.596.814 byte), Core + Lab + Yi Lab 200/200, trang bị 1.333/1.367. Không thay sàn, không làm tiếp từng tướng, không cập nhật artifact AI trong đợt này.
+
+- Trong trận, khi Zed vừa mạnh vừa vắng, mục giao tranh bỏ Zed nhưng mục Nên làm vẫn dặn Yi giữ chiêu 1 để né Zed. Nay Lab xét người đang có mặt khi giao việc và vẫn xét cả đội hình khi mua đồ. Khi mỗi bên còn một người, không suy ra lợi thế đấu tay đôi từ giá trị của người vắng. Khi chưa nhập người đi rừng, không gọi Baron dựa vào giả định đối phương không cướp được. Người đi rừng vắng cũng không chứng minh rừng trống.
+- Năm ca mới đều hỏng ở mốc đầu, đạt sau khi sửa. Thử thêm đủ 512 tập người vắng của một trận. Đây là kiểm tra tính nhất quán, chưa đo xác suất lấy được mục tiêu. Còn phải đối chiếu dữ liệu, kiểm tra các lối lên đồ và chạy hồi quy trên sản phẩm đã gộp.
+
 ## Các chặng
 
 Chặng nào cũng phải làm app đổi thấy được. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc. File HTML chỉ gửi cho chủ dự án khi xong hết các chặng (quyết định ngày 25/12/2026); bản trong repo vẫn được dựng lại ở mỗi chặng để kiểm thử.

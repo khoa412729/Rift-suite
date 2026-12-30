@@ -2552,7 +2552,63 @@ away: melee ? null : fleeOf(core, me), tools: helps ? toolsOf(core, me) : null, 
 
 return {pinOf, airOf, goOf, fleeOf, spoilOf, answerOf, diversOf, catchOf, styleOf, canOpen, leadOf, clashPlan};
 })();
+const $lab_epic = (() => {
+const {once, known, kitOf, mid, most, unit, usualOf, yard} = $lab_unit;
+const {HARD, LOCK, isFrontline, lands, lasts} = $lab_fight;
+const {read} = $lab_read;
+const {role} = $lab_role;
+const {LANES, effort, grind, mean, score, teamOf} = $lab_score;
+const {diversOf} = $lab_clash;
+const {attaches, gift, gives, hosted} = $lab_aid;
+
+const kitted = (core, name, lane, extra = []) => { const b = usualOf(core, name, lane); return unit(core, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...extra]); };
+const rowsOf = (core, team) => LANES.filter(l => known(core, team[l])).map(l => [l, team[l]]);
+const hideOf = (core, name) => once(core, `hide ${name}`, () => { const {armor, mr} = read(core.map.epics[name].facts).effects; return {armor: mid(armor[0].terms[0].v), mr: mid(mr[0].terms[0].v)}; });
+const rend = (core, name, lane) => once(core, `rend ${name} ${lane}`, () => { const u = kitted(core, name, lane), of = w => 1 - Math.min(0.5, Math.max(u.sum(w), ...kitOf(core, name).map(({f}) => most(f, w))) / 100 * 0.8); return {armor: of('shred'), mr: of('mshred')}; });
+const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {armor: armor * worn.armor, mr: mr * worn.mr}); });
+const usual = (now, lane) => once(yard(now), `grind usual ${lane}`, () => { const core = yard(now), l = Object.entries(core.meta.lanes[lane]).filter(([n]) => known(core, n) && core.builds[n]?.[lane]); return l.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / l.reduce((s, [, r]) => s + r[1], 0); });
+
+function baronOf(core, team) {
+const rows = rowsOf(core, team), sum = lanes => lanes.reduce((s, l) => s + usual(core, l), 0), worn = me => rows.filter(([, n]) => n !== me).map(([l, n]) => rend(core, n, l)).reduce((a, b) => ({armor: Math.max(0.5, a.armor * b.armor), mr: Math.max(0.5, a.mr * b.mr)}), {armor: 1, mr: 1});
+const top = rows.map(([lane, who]) => ({who, lane, by: harm(core, who, lane, '', worn(who))})).sort((a, b) => b.by - a.by);
+const [first] = top, given = first ? top.slice(1).filter(x => gives(core, x.who)).map(x => gift(core, kitted(core, x.who, x.lane), first.lane === 'dragon')).filter(Boolean).join(' ') : '';
+if (given) first.by = Math.max(first.by, harm(core, first.who, first.lane, given, worn(first.who)));
+const by = top.reduce((s, x) => s + x.by, 0);
+return {rate: by / sum(LANES), par: rows.length ? by / sum(rows.map(([l]) => l)) : 0, top: top.map(x => ({who: x.who, part: x.by / by}))};
+}
+
+const SIDE = 0.59, GAP = 0.006, OPEN = 0.9, LEAST = 3;
+const GROUND = {
+Mountain: (core, team) => team.flatMap(([, who]) => kitOf(core, who).filter(({key, f}) => key !== 'P' && f.has.has('group')).flatMap(({key, f}) => HARD.filter(k => f.has.has(k)).map(k => ({who, key, w: LOCK[k] * lasts(f, k) * lands(f)})))),
+Ocean: (core, team) => team.flatMap(([, who]) => kitOf(core, who).filter(({f}) => f.has.has('sneak') || f.has.has('pull') && f.has.has('shot')).map(({key, f}) => ({who, key: f.has.has('pull') ? key : null, w: f.has.has('pull') ? 2 * lands(f) : 1}))),
+Infernal: (core, team) => diversOf(core, team).map(({who, w}) => ({who, key: null, w: w * 1.5})),
+};
+const best = l => l.filter(x => x.w >= OPEN).sort((a, b) => b.w - a.w)[0] ?? null;
+
+function groundOf(core, ours, theirs, kind) {
+const [m, t] = [ours, theirs].map(x => best(GROUND[kind](core, rowsOf(core, x))));
+return !m && !t ? null : m && (!t || m.w >= t.w) ? {side: 'us', ...m} : {side: 'them', ...t};
+}
+
+function dragonOf(core, ours, theirs, kind) {
+const [us, them] = [ours, theirs].map(t => rowsOf(core, t));
+if (us.length < LEAST || them.length < LEAST) return null;
+const gains = (team, foes) => team.map(([lane, who]) => {
+const front = isFrontline(core, who, lane), t = teamOf(core, who, foes, foes), of = extra => { const u = kitted(core, who, lane, extra); u.met = new Map(); return score(effort(core, u, t, front), front); };
+const r = role(core, who, lane), part = r ? r.harm + (r.tough + r.open + r.guard) * 0.4 : 0.6;
+return {who, by: (of([`${kind} Dragon`]) - of([])) * part};
+}).sort((a, b) => b.by - a.by);
+const mine = gains(us, theirs), others = gains(them, ours), chief = l => (l.find(x => !attaches(core, x.who)) ?? l[0]).who, [a, b] = [mine, others].map(l => mean(l.map(x => x.by))), part = a / (a + b);
+return {side: Math.abs(a - b) < GAP ? null : part >= SIDE ? 'us' : part <= 1 - SIDE ? 'them' : null, star: chief(mine), foe: chief(others)};
+}
+
+const SLOW_BARON = 0.8;
+const baronLosses = (core, team) => baronOf(core, team).rate >= SLOW_BARON ? 2 : 3;
+
+return {baronOf, groundOf, dragonOf, SLOW_BARON, baronLosses};
+})();
 const $lab_now = (() => {
+const {baronLosses} = $lab_epic;
 const {known, kitOf, most} = $lab_unit;
 const {HARD, offers, strikeOf, trouble} = $lab_fight;
 const {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, pinOf} = $lab_clash;
@@ -2605,7 +2661,35 @@ const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin
 return {target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
 }
 
-return {rushOf, leavePlan, facePlan, chains, helpOf, pressPlan};
+const GAP_NOW = 0.35, STRONG_NOW = 1.6;
+function numbersPlan(core, draft, away) {
+const gone = side => Object.values(draft[side]).filter(n => away.includes(n));
+const lost = gone('allies'), down = gone('enemies'), a = 5 - lost.length, b = 5 - down.length;
+const base = {a, b, lost, down};
+if (!lost.length && !down.length) return {...base, reason: 'full'};
+if (!b) return {...base, reason: 'clear', mode: 'take'};
+if (a < b) return {...base, reason: 'less', mode: 'leave'};
+if (a === 1) return {...base, reason: 'solo', mode: 'wait'};
+if (a === b) {
+const missing = side => Object.entries(draft[side]).filter(([, n]) => away.includes(n)).map(([lane, n]) => {
+const r = role(core, n, lane);
+return {n, w: (r ? r.harm + (r.tough + r.open + r.guard) * 0.4 : 1) * (draft.strong?.includes(n) ? STRONG_NOW : 1)};
+}).sort((x, y) => y.w - x.w);
+const mine = missing('allies'), other = missing('enemies'), worth = l => l.reduce((s, x) => s + x.w, 0), gap = worth(other) - worth(mine);
+const mode = gap > GAP_NOW ? 'fight' : gap < -GAP_NOW ? 'wait' : null;
+return {...base, reason: 'equal', mode, who: mode === 'fight' ? other[0].n : mine[0].n};
+}
+const foe = draft.enemies.jungle, mate = draft.lane === 'jungle' ? draft.me : draft.allies.jungle;
+const mode = b < 3 && a - b > 1 ? 'take' : null, more = {...base, mode, mate, foe, smite: Boolean(foe && !down.includes(foe))};
+if (!mate || !foe) return {...more, reason: 'unknown'};
+if (lost.includes(mate) && more.smite && a > 2 && down.length > 1) return {...more, reason: 'noSmite'};
+if (a < 3) return {...more, reason: 'few'};
+const team = Object.fromEntries([[draft.lane, draft.me], ...Object.entries(draft.allies).filter(([, n]) => !lost.includes(n))]);
+const need = baronLosses(core, team) - down.length;
+return need > 0 ? {...more, reason: 'dragon', need} : {...more, reason: 'baron', prize: 'Baron'};
+}
+
+return {rushOf, leavePlan, facePlan, chains, helpOf, pressPlan, numbersPlan};
 })();
 const $src_tell = (() => {
 const {golds, join, wordCount} = $src_base;
@@ -4383,58 +4467,6 @@ return red >= DRY && dry(core, name, CAMP) < red / 2;
 
 return {needsBlue};
 })();
-const $lab_epic = (() => {
-const {once, known, kitOf, mid, most, unit, usualOf, yard} = $lab_unit;
-const {HARD, LOCK, isFrontline, lands, lasts} = $lab_fight;
-const {read} = $lab_read;
-const {role} = $lab_role;
-const {LANES, effort, grind, mean, score, teamOf} = $lab_score;
-const {diversOf} = $lab_clash;
-const {attaches, gift, gives, hosted} = $lab_aid;
-
-const kitted = (core, name, lane, extra = []) => { const b = usualOf(core, name, lane); return unit(core, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...extra]); };
-const rowsOf = (core, team) => LANES.filter(l => known(core, team[l])).map(l => [l, team[l]]);
-const hideOf = (core, name) => once(core, `hide ${name}`, () => { const {armor, mr} = read(core.map.epics[name].facts).effects; return {armor: mid(armor[0].terms[0].v), mr: mid(mr[0].terms[0].v)}; });
-const rend = (core, name, lane) => once(core, `rend ${name} ${lane}`, () => { const u = kitted(core, name, lane), of = w => 1 - Math.min(0.5, Math.max(u.sum(w), ...kitOf(core, name).map(({f}) => most(f, w))) / 100 * 0.8); return {armor: of('shred'), mr: of('mshred')}; });
-const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {armor: armor * worn.armor, mr: mr * worn.mr}); });
-const usual = (now, lane) => once(yard(now), `grind usual ${lane}`, () => { const core = yard(now), l = Object.entries(core.meta.lanes[lane]).filter(([n]) => known(core, n) && core.builds[n]?.[lane]); return l.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / l.reduce((s, [, r]) => s + r[1], 0); });
-
-function baronOf(core, team) {
-const rows = rowsOf(core, team), sum = lanes => lanes.reduce((s, l) => s + usual(core, l), 0), worn = me => rows.filter(([, n]) => n !== me).map(([l, n]) => rend(core, n, l)).reduce((a, b) => ({armor: Math.max(0.5, a.armor * b.armor), mr: Math.max(0.5, a.mr * b.mr)}), {armor: 1, mr: 1});
-const top = rows.map(([lane, who]) => ({who, lane, by: harm(core, who, lane, '', worn(who))})).sort((a, b) => b.by - a.by);
-const [first] = top, given = first ? top.slice(1).filter(x => gives(core, x.who)).map(x => gift(core, kitted(core, x.who, x.lane), first.lane === 'dragon')).filter(Boolean).join(' ') : '';
-if (given) first.by = Math.max(first.by, harm(core, first.who, first.lane, given, worn(first.who)));
-const by = top.reduce((s, x) => s + x.by, 0);
-return {rate: by / sum(LANES), par: rows.length ? by / sum(rows.map(([l]) => l)) : 0, top: top.map(x => ({who: x.who, part: x.by / by}))};
-}
-
-const SIDE = 0.59, GAP = 0.006, OPEN = 0.9, LEAST = 3;
-const GROUND = {
-Mountain: (core, team) => team.flatMap(([, who]) => kitOf(core, who).filter(({key, f}) => key !== 'P' && f.has.has('group')).flatMap(({key, f}) => HARD.filter(k => f.has.has(k)).map(k => ({who, key, w: LOCK[k] * lasts(f, k) * lands(f)})))),
-Ocean: (core, team) => team.flatMap(([, who]) => kitOf(core, who).filter(({f}) => f.has.has('sneak') || f.has.has('pull') && f.has.has('shot')).map(({key, f}) => ({who, key: f.has.has('pull') ? key : null, w: f.has.has('pull') ? 2 * lands(f) : 1}))),
-Infernal: (core, team) => diversOf(core, team).map(({who, w}) => ({who, key: null, w: w * 1.5})),
-};
-const best = l => l.filter(x => x.w >= OPEN).sort((a, b) => b.w - a.w)[0] ?? null;
-
-function groundOf(core, ours, theirs, kind) {
-const [m, t] = [ours, theirs].map(x => best(GROUND[kind](core, rowsOf(core, x))));
-return !m && !t ? null : m && (!t || m.w >= t.w) ? {side: 'us', ...m} : {side: 'them', ...t};
-}
-
-function dragonOf(core, ours, theirs, kind) {
-const [us, them] = [ours, theirs].map(t => rowsOf(core, t));
-if (us.length < LEAST || them.length < LEAST) return null;
-const gains = (team, foes) => team.map(([lane, who]) => {
-const front = isFrontline(core, who, lane), t = teamOf(core, who, foes, foes), of = extra => { const u = kitted(core, who, lane, extra); u.met = new Map(); return score(effort(core, u, t, front), front); };
-const r = role(core, who, lane), part = r ? r.harm + (r.tough + r.open + r.guard) * 0.4 : 0.6;
-return {who, by: (of([`${kind} Dragon`]) - of([])) * part};
-}).sort((a, b) => b.by - a.by);
-const mine = gains(us, theirs), others = gains(them, ours), chief = l => (l.find(x => !attaches(core, x.who)) ?? l[0]).who, [a, b] = [mine, others].map(l => mean(l.map(x => x.by))), part = a / (a + b);
-return {side: Math.abs(a - b) < GAP ? null : part >= SIDE ? 'us' : part <= 1 - SIDE ? 'them' : null, star: chief(mine), foe: chief(others)};
-}
-
-return {baronOf, groundOf, dragonOf};
-})();
 const $src_map = (() => {
 const {BOT, LANE_VN, has, join, wordCount, isSquishyCarry} = $src_base;
 const {makeBuild} = $src_build;
@@ -4442,7 +4474,7 @@ const {rhythm} = $src_lab;
 const {coreOf, splits, rides} = $src_tell;
 const {needsBlue} = $lab_clear;
 const {gankPlan} = $lab_lane;
-const {baronOf, dragonOf, groundOf} = $lab_epic;
+const {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON} = $lab_epic;
 const {kitOffers} = $src_tell;
 
 const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
@@ -4540,8 +4572,8 @@ if (mark('mid') < 0) return `Không vào sông tranh Cua Kỳ Cục: ${enemies.m
 return m > 0 ? `Vào sông khi ${allies.jungle} tranh Cua Kỳ Cục, ${allies.jungle} mạnh hơn ${foe} ở cấp 3–4.` : m < 0 ? `${foe} mạnh hơn ${allies.jungle} ở cấp 3–4: chỉ vào sông để giúp ${allies.jungle} rút lui.` : null;
 }
 
-const FAST = 1.1, SLOW = 0.8;
-const baronNeed = (data, team) => baronOf(coreOf(data), team).rate >= SLOW ? 2 : 3;
+const FAST = 1.1, SLOW = SLOW_BARON;
+const baronNeed = (data, team) => baronLosses(coreOf(data), team);
 function baronTalk(data, {me, lane, allies, enemies}) {
 const team = {...allies, [lane]: me}, foes = Object.values(enemies), name = n => n === me ? 'bạn' : n;
 if (Object.keys(team).length < 4 || foes.length < 3) return [];
@@ -5590,14 +5622,15 @@ return {Notices, Items, Kit, Rows, Look, Jump, Ready};
 })();
 const $src_live = (() => {
 const {has, join, namesFor, toYou} = $src_base;
-const {makeBuild, roomFor} = $src_build;
+const {answerTo, makeBuild, roomFor} = $src_build;
 const {makePlan, whenFed} = $src_play;
 const {fightLines} = $src_fight;
 const {coreOf, earlyPart, rideLines, SAVES} = $src_tell;
 const {goldOf} = $lab_gear;
 const {heldLine, leaveLines, takeLines} = $src_now;
 const {targets} = $src_field;
-const {baronNeed, dragonTalk} = $src_map;
+const {numbersPlan} = $lab_now;
+const {dragonTalk} = $src_map;
 const {peakOf} = $src_team;
 const {speak} = $src_speak;
 const {clashPlan, leadOf} = $lab_clash;
@@ -5643,21 +5676,20 @@ return [!first ? `Địch khó áp sát ${ally}: đi cùng ${ally}, ép trụ v�
 shield && catcher?.stops && !who.includes(catcher.who) && `Nguy hiểm nhất với ${ally} là ${catcher.key} của ${catcher.who}: đứng chắn phía trước ${ally}.`];
 }
 
-function chance(data, draft, away) {
-const gone = side => Object.values(draft[side]).filter(n => away.includes(n)), lost = gone('allies'), down = gone('enemies'), a = 5 - lost.length, b = 5 - down.length;
-if (a === 5 && b === 5) return {text: null};
-if (!b) return {mode: 'take', text: 'Địch không còn ai: phá trụ liên tục, kết thúc trận nếu tới kịp.'};
-if (a < b) return {mode: 'leave', text: `Đội ta kém ${COUNT[b - a]} tướng: lùi về trụ, chờ ${lost.length > 2 ? 'đủ người' : `${join(lost)} trở lại`} rồi mới giao tranh.`};
-const foe = draft.enemies.jungle, theirs = !down.includes(foe), mate = draft.allies.jungle, ours = !lost.includes(mate), need = baronNeed(data, Object.fromEntries([[draft.lane, draft.me], ...Object.entries(draft.allies).filter(([, n]) => !lost.includes(n))]));
-if (a === b) {
-const worth = l => l.reduce((s, {lane, n}) => { const r = role(coreOf(data), n, lane); return s + (r ? r.harm + (r.tough + r.open + r.guard) * 0.4 : 1) * (draft.strong.includes(n) ? 1.6 : 1); }, 0), rows = side => Object.entries(draft[side]).filter(([, n]) => away.includes(n)).map(([lane, n]) => ({lane, n})).sort((x, y) => worth([y]) - worth([x])), [mine, other] = [rows('allies'), rows('enemies')], gap = worth(other) - worth(mine);
-return {mode: gap > 0.35 ? 'fight' : gap < -0.35 ? 'wait' : null, text: `Hai đội còn ${COUNT[a]} tướng${gap > 0.35 ? `, địch thiếu ${other[0].n}: có thể chủ động giao tranh.` : gap < -0.35 ? `, đội ta thiếu ${mine[0].n}: không chủ động giao tranh.` : ': chỉ giao tranh khi địch sai vị trí.'}`};
+function situation({a, b, reason, mode, who, lost, down, mate, foe, smite, need}) {
+const left = `Địch chỉ còn ${COUNT[b]} tướng`, no = smite ? '' : ' và không có Trừng Phạt';
+switch (reason) {
+case 'full': return null;
+case 'clear': return 'Địch không còn ai: phá trụ liên tục, kết thúc trận nếu tới kịp.';
+case 'less': return `Đội ta kém ${COUNT[b - a]} tướng: lùi về trụ, chờ ${lost.length > 2 ? 'đủ người' : `${join(lost)} trở lại`} rồi mới giao tranh.`;
+case 'solo': return 'Mỗi bên chỉ còn một người: giữ trụ, không chủ động giao tranh khi chưa rõ lợi thế.';
+case 'equal': return `Hai đội còn ${COUNT[a]} tướng${mode === 'fight' ? `, địch thiếu ${who}: có thể chủ động giao tranh.` : mode === 'wait' ? `, đội ta thiếu ${who}: không chủ động giao tranh.` : ': chỉ giao tranh khi địch sai vị trí.'}`;
+case 'unknown': return 'Chưa rõ bên nào còn Trừng Phạt: ưu tiên phá trụ nếu có lính.';
+case 'noSmite': return `${left} nhưng đội ta thiếu Trừng Phạt của ${mate}: phá trụ thay vì vào hang.`;
+case 'few': return `${left}: phá trụ gần nhất, chưa đủ người để lấy Baron.`;
+case 'dragon': return `Địch thiếu ${join(down)}${no}: lấy Rồng hoặc phá trụ, Baron cần địch mất thêm ${COUNT[need]} tướng.`;
+case 'baron': return `${left}${no}: lấy Baron, chưa có Baron thì lấy Rồng${smite ? `, đề phòng ${foe} cướp bằng Trừng Phạt` : ''}.`;
 }
-const left = `Địch chỉ còn ${COUNT[b]} tướng`, no = theirs || !foe ? '' : ' và không có Trừng Phạt', mode = b < 3 && a - b > 1 ? 'take' : null;
-if (!ours && theirs && a > 2 && down.length > 1) return {mode, text: `${left} nhưng đội ta thiếu Trừng Phạt của ${mate}: phá trụ thay vì vào hang.`};
-if (down.length < need) return {mode, text: `Địch thiếu ${join(down)}${no}: lấy Rồng hoặc phá trụ, Baron cần địch mất thêm ${COUNT[need - down.length]} tướng.`};
-if (a < 3) return {mode, text: `${left}: phá trụ gần nhất, chưa đủ người để lấy Baron.`};
-return {mode, prize: 'Baron', smite: theirs && Boolean(foe), text: `${left}${no}: lấy Baron, chưa có Baron thì lấy Rồng${theirs && foe ? `, đề phòng ${foe} cướp bằng Trừng Phạt` : ''}.`};
 }
 
 function kitNow(data, draft, live, fed) {
@@ -5681,20 +5713,23 @@ const spare = (scene, covered) => scene && {...scene, lines: scene.lines.filter(
 
 function runLive(data, m, live) {
 const {draft} = m, core = data.core && coreOf(data), power = live.ally && core ? role(core, live.ally, Object.keys(draft.allies).find(l => draft.allies[l] === live.ally))?.harm : 0, strong = [live.foe, power >= CARRIES && live.ally].filter(Boolean), at = {...draft, strong}, plan = strong.length ? makePlan(data, at) : m.plan, advice = [], add = (tag, about, lines) => lines.filter(Boolean).map(s => toYou(draft.me, s)).forEach((text, i) => { if (!advice.some(x => x.text === text)) advice.push({tag: i ? null : tag, about, text}); });
-const {text: verdict, mode, prize, smite} = m.them.length ? chance(data, at, live.away) : {text: null}, here = side => Object.fromEntries(Object.entries(draft[side]).filter(([, n]) => !live.away.includes(n))), now = {...at, allies: here('allies'), enemies: here('enemies'), live: true, leave: mode === 'leave', weak: live.self === 'behind'}, foes = Object.keys(now.enemies).length;
-const fed = live.foe ? whenFed(data, {...now, enemies: draft.enemies}, plan, live.foe, m.loadout?.spells) : null, gone = live.ally && live.away.includes(live.ally), rides = Boolean(rideLines(data, at));
+const numbers = numbersPlan(core, at, live.away), {mode, prize, smite} = numbers, verdict = m.them.length ? situation(numbers) : null;
+const solo = numbers.reason === 'solo', here = side => Object.fromEntries(Object.entries(draft[side]).filter(([, n]) => !live.away.includes(n))), now = {...at, allies: here('allies'), enemies: here('enemies'), live: true, leave: mode === 'leave', weak: live.self === 'behind'}, foes = Object.keys(now.enemies).length;
 const moment = live.away.length ? makePlan(data, now) : plan;
-if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), mode === 'leave' || mode === 'take').filter(Boolean).forEach((x, i) => add(!i && ['leave', 'wait'].includes(mode) ? 'Khi đủ người trở lại' : x.tag, null, [x.text]));
-if (live.self !== 'even' && (foes || !m.them.length)) add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [heldLine(data, now, mode, prize, live.team === 'behind') ?? moment.states[live.self]]);
+const fed = live.foe && !live.away.includes(live.foe) && !solo && mode !== 'take' ? whenFed(data, now, moment, live.foe, m.loadout?.spells) : null;
+const counter = live.foe && live.away.length ? answerTo(data, at, live.foe) : fed;
+const gone = live.ally && live.away.includes(live.ally), rides = Boolean(rideLines(data, at));
+if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), ['leave', 'take', 'wait'].includes(mode)).filter(Boolean).forEach((x, i) => add(!i && ['leave', 'wait', 'take'].includes(mode) ? 'Khi đủ người trở lại' : x.tag, null, [x.text]));
+if (!solo && live.self !== 'even' && (foes || !m.them.length)) add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [heldLine(data, now, mode, prize, live.team === 'behind') ?? moment.states[live.self]]);
 const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
 if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !l.startsWith('Không đấu tay đôi')));
-if (live.ally) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
-const covered = fed ? fed.lines.join(' ') : '', leave = foes && mode === 'leave' ? spare(leaveLines(data, now), covered) : null, take = mode === 'take' ? takeLines(data, now, prize, smite) : null, sure = leave ?? take;
-const scene = foes && !leave ? moment : null, lab = foes && !sure ? fightLines(data, now, covered) ?? rideLines(data, now) : null;
-const open = lab && draft.lane === 'jungle' && live.away.includes(draft.enemies.jungle) ? 'Rừng địch bỏ trống: lấy quái ở đó khi chưa có mục tiêu lớn.' : null;
+if (live.ally && mode !== 'take' && !solo) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
+const covered = fed ? fed.lines.join(' ') : '', leave = foes && mode === 'leave' ? spare(leaveLines(data, now), covered) : null, take = mode === 'take' ? takeLines(data, now, prize, smite) : null, sure = solo ? {title: 'Giữ trụ', lines: []} : leave ?? take;
+const scene = foes && !leave && !solo ? moment : null, lab = foes && !sure ? fightLines(data, now, covered) ?? rideLines(data, now) : null;
+const open = lab && mode !== 'wait' && draft.lane === 'jungle' && live.away.includes(draft.enemies.jungle) ? 'Người đi rừng địch vắng mặt: lấy quái rừng địch nếu có tầm nhìn và chưa có mục tiêu lớn.' : null;
 const clash = !m.them.length ? null : {verdict, title: sure ? sure.title : scene && scene.kind !== 'split' ? scene.task.title : null, lines: (sure?.lines ?? (open ? [...lab.lines.slice(0, 2), open] : foes ? lab?.lines ?? [scene.bare] : [])).map(s => toYou(draft.me, s)).filter(t => !advice.some(x => x.text === t)), targets: scene ? targets(data, now, scene).slice(0, 3).map(t => take ? {...t, act: scene.ward && scene.poke ? `Nhắm ${scene.poke} khi tới tranh` : 'Hạ khi tới tranh'} : t) : []};
 const short = ['leave', 'wait'].includes(mode), dragon = live.dragon && core ? dragonTalk(data, draft, now, live.dragon, {short, press: live.team !== 'behind' && !short}).map(s => toYou(draft.me, s)) : [];
-return speak({advice, clash, dragon, kit: kitNow(data, at, live, fed)});
+return speak({advice, clash, dragon, kit: kitNow(data, at, live, counter)});
 }
 
 return {runLive};
