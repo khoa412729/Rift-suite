@@ -115,3 +115,15 @@ test('đọc lại bản lưu chỉ được đổi phần số, giữ loại, �
     assert.equal(sound(Boolean(key), {key, was, now}), true, now);
   }
 });
+
+test('đọc được thay đổi nhỏ hơn sai số làm tròn khi con số gốc khớp chính xác', () => {
+  const patch = ['Tích lượt', 'Cooldown: 12.5/12/11/10.5s → 13/12.5/11.5/11s'];
+  assert.deepEqual(found({W: 'cd12.5~10.5'}, patch), ['W cd12.5~10.5 > cd13~11']);
+  assert.deepEqual(found({W: 'cd12.4~10.4'}, patch), []);
+  assert.deepEqual(found({W: 'cd12.5~10.5', Q: 'cd12~10'}, patch), ['W cd12.5~10.5 > cd13~11']);
+  assert.deepEqual(found({W: 'cd12.5~10.5', Q: 'cd12.5~10.5'}, patch), []);
+  const slow = ['Làm chậm', 'Slow duration: 1.5s → 1.51s'];
+  assert.deepEqual(found({W: 'slow40x1.5'}, slow), ['W slow40x1.5 > slow40x1.51']);
+  assert.deepEqual(found({W: 'slow40x1.49'}, slow), []);
+  assert.deepEqual(found({W: 'cd12.5~10.5'}, ['Tích lượt', 'Cooldown: 12.5/12/11/10.5s → 12.5/11.5/11/10.5s']), []);
+});

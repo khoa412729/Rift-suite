@@ -68,6 +68,7 @@ function ahead(data, name, lane, draft, metaWeight) {
   const used = taken(draft), out = [], open = LANES.filter(l => !draft.enemies[l]);
   const threats = data.counters.filter(c => c.vs === name && !used.has(c.by)).map(c => ({name: c.by, w: open.reduce((s, l) => {
     const rows = data.meta.lanes[l], total = Object.values(rows).reduce((x, r) => x + r[1], 0);
+    if (!total) return s;
     return s + (facing(l, lane) ? Math.max(0, c.power - 2) : 0.3 * Math.max(0, c.power - 2)) * (rows[c.by]?.[1] ?? 0) / total;
   }, 0)})).filter(t => t.w > 0).sort((a, b) => b.w - a.w);
   const risk = threats.reduce((s, t) => s + t.w, 0), names = threats.slice(0, 2).map(t => t.name);
@@ -178,12 +179,15 @@ export function suggestBans(data, draft, limit = 3) {
     const main = lanesOf(data, n).find(l => data.meta.lanes[l][n]) ?? lanes.sort((a, b) => data.meta.lanes[b][n][1] - data.meta.lanes[a][n][1])[0];
     const [win, pick] = data.meta.lanes[main][n], ban = Math.max(...lanes.map(l => data.meta.lanes[l][n][2]));
     // Bảng tỉ lệ thắng chưa có bản mới: tướng vừa được tăng một mức thì coi như thắng thêm khoảng một điểm phần trăm.
-    // Cấm 100% thì không có lượt ra sân để ước lượng phần thắng. Chỉ tính phần bị cấm.
-    const gain = ban === 100 ? 0 : lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] + (patchEffect(data, n, l)?.dir ?? 0) - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
+    // Hai hàng từ những ngày khác nhau có thể cho tổng chọn và cấm vượt 100%.
+    // Khi đó chặn tần suất có điều kiện ở 100%, rồi giảm trọng số theo phần lượt chọn có thể xảy ra.
+    const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0), free = 100 - ban;
+    const weighted = lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] + (patchEffect(data, n, l)?.dir ?? 0) - 50) * data.meta.lanes[l][n][1], 0);
+    const gain = !free || !total ? 0 : total <= free ? weighted / (1 - ban / 100) : weighted / total * 100 * (free / total);
     // Tướng khó chịu nhất thường chỉ thắng quanh 50% vì hay bị cấm và ai cũng biết đề phòng, nên tỉ lệ bị cấm được tính riêng.
     const reasons = [{score: (draft.metaWeight ?? 1) * Math.max(0, gain / 10 * (facing(main, draft.lane) ? 1.25 : 1)) + ban * (mains.length ? 0.05 : 0.08), text: sentence(firstWords(n, c.threat)), kind: 'meta'}];
-    const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0), often = 1.6 * cap(total / 6, 1) / Math.sqrt(mains.length);
-    for (const m of mains) {
+    const often = mains.length ? 1.6 * cap(Math.min(total, free) / 6, 1) / Math.sqrt(mains.length) : 0;
+    if (often > 0) for (const m of mains) {
       const met = versus(data, m, draft.lane, {[main]: n}), taught = met.find(r => r.kind === 'countered'), net = met.reduce((x, r) => x + r.score, 0);
       if (taught) reasons.push({...taught, score: -taught.score * often, text: taught.text.replace(`Bị ${n} khắc chế:`, `Khắc chế ${m}:`)});
       // Chưa có trong bảng khắc chế thì dùng kết luận của Lab, tính nhẹ hơn vì chưa ai đối chiếu.

@@ -14,17 +14,25 @@ const hideOf = (core, name) => once(core, `hide ${name}`, () => { const {armor, 
 const rend = (core, name, lane) => once(core, `rend ${name} ${lane}`, () => { const u = kitted(core, name, lane), of = w => 1 - Math.min(0.5, Math.max(u.sum(w), ...kitOf(core, name).map(({f}) => most(f, w))) / 100 * 0.8); return {armor: of('shred'), mr: of('mshred')}; });
 const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {armor: armor * worn.armor, mr: mr * worn.mr}); });
 /** Sát thương thường gặp của một đường lên Baron, tính theo tỉ lệ được chọn. Luôn lấy từ Core lúc chưa chỉnh, để bản vá của tướng không có mặt không làm đổi lời khuyên. */
-const usual = (now, lane) => once(yard(now), `grind usual ${lane}`, () => { const core = yard(now), l = Object.entries(core.meta.lanes[lane]).filter(([n]) => known(core, n) && core.builds[n]?.[lane]); return l.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / l.reduce((s, [, r]) => s + r[1], 0); });
+const usual = (now, lane) => once(yard(now), `grind usual ${lane}`, () => {
+  const core = yard(now), rows = Object.entries(core.meta.lanes[lane]).filter(([n, r]) => r[1] > 0 && known(core, n) && core.builds[n]?.[lane]);
+  const total = rows.reduce((s, [, r]) => s + r[1], 0);
+  return total ? rows.reduce((s, [n, r]) => s + harm(core, n, lane) * r[1], 0) / total : null;
+});
 
 /** Tốc độ hạ Baron so với một đội năm người thường gặp (`rate`), so với chính những vị trí đang có mặt (`par`), và ai góp nhiều nhất. */
 export function baronOf(core, team) {
-  const rows = rowsOf(core, team), sum = lanes => lanes.reduce((s, l) => s + usual(core, l), 0), worn = me => rows.filter(([, n]) => n !== me).map(([l, n]) => rend(core, n, l)).reduce((a, b) => ({armor: Math.max(0.5, a.armor * b.armor), mr: Math.max(0.5, a.mr * b.mr)}), {armor: 1, mr: 1});
+  const rows = rowsOf(core, team), worn = me => rows.filter(([, n]) => n !== me).map(([l, n]) => rend(core, n, l)).reduce((a, b) => ({armor: Math.max(0.5, a.armor * b.armor), mr: Math.max(0.5, a.mr * b.mr)}), {armor: 1, mr: 1});
   const top = rows.map(([lane, who]) => ({who, lane, by: harm(core, who, lane, '', worn(who))})).sort((a, b) => b.by - a.by);
   // Tốc độ đánh và sát thương mà hỗ trợ trao cho đồng đội dồn vào người đánh nhanh nhất.
   const [first] = top, given = first ? top.slice(1).filter(x => gives(core, x.who)).map(x => gift(core, kitted(core, x.who, x.lane), first.lane === 'dragon')).filter(Boolean).join(' ') : '';
   if (given) first.by = Math.max(first.by, harm(core, first.who, first.lane, given, worn(first.who)));
   const by = top.reduce((s, x) => s + x.by, 0);
-  return {rate: by / sum(LANES), par: rows.length ? by / sum(rows.map(([l]) => l)) : 0, top: top.map(x => ({who: x.who, part: x.by / by}))};
+  const ratio = lanes => {
+    const values = lanes.map(l => usual(core, l));
+    return values.every(v => v > 0) ? by / values.reduce((a, b) => a + b, 0) : null;
+  };
+  return {rate: ratio(LANES), par: rows.length ? ratio(rows.map(([l]) => l)) : 0, top: top.map(x => ({who: x.who, part: by ? x.by / by : 0}))};
 }
 
 /** SIDE: phần lợi ích một đội phải chiếm để nói Rồng này có lợi cho đội đó hơn, và GAP là mức chênh ít nhất mỗi người: dưới mức đó thì hai đội được lợi như nhau.
@@ -61,7 +69,11 @@ export function dragonOf(core, ours, theirs, kind) {
 
 /** Ngưỡng ước lượng so với tốc độ của một đội đủ năm người. */
 export const SLOW_BARON = 0.8;
-export const baronLosses = (core, team) => baronOf(core, team).rate >= SLOW_BARON ? 2 : 3;
+// Nếu không có mốc so sánh, giữ điều kiện thận trọng nhưng không kết luận đội đánh chậm.
+export const baronLosses = (core, team) => {
+  const {rate} = baronOf(core, team);
+  return rate !== null && rate >= SLOW_BARON ? 2 : 3;
+};
 
 /** Lấy giờ từ bản đồ hiện hành. Chỉ so hai cánh ở lượt đầu nếu hai mục tiêu xuất hiện cùng lúc. */
 export function firstObjectives(core) {

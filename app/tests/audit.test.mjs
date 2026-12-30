@@ -147,3 +147,40 @@ test('lá chắn khi đối phương cùng lao vào phải nêu rõ người đa
     assert.ok(plan.lines[0].includes(first + ' trước') && plan.lines[0].includes(second), plan.lines[0]);
   }
 });
+
+test('không chia cho phần trăm còn lại khi lượt chọn đã vượt số trận có thể chọn', () => {
+  const entry = (pick, ban, plan) => {
+    const lanes = Object.fromEntries(LANES.map(l => [l, {}]));
+    lanes.jungle.Rammus = [55, pick, ban];
+    const source = {...data, patches: [], meta: {...data.meta, lanes}};
+    const [item] = suggestBans(source, draft({lane: 'jungle', plan}));
+    assert.equal(item.pick, pick);
+    assert.equal(item.ban, ban);
+    return item;
+  };
+  // Khi luôn được chọn ở mọi trận còn trống, không thể nhân phần thắng với hơn 100%.
+  const peak = 5 * 100 * 1.25 / 10;
+  assert.ok(Math.abs(entry(5, 95).score - 95 * 0.08 - peak) < 1e-8);
+  for (const pct of [95.001, 97, 99, 99.99, 99.999999, 100]) {
+    const {score} = entry(5, pct);
+    assert.ok(Number.isFinite(score) && score <= pct * 0.08 + peak, String(pct));
+  }
+  assert.ok(Math.abs(entry(5, 99.99).score - entry(5, 100).score) < 1);
+  assert.equal(entry(5, 100).score, 8);
+  // Một lời giải thích riêng phải thực sự góp điểm.
+  for (const [pick, ban] of [[0, 20], [0, 100], [5, 100]]) {
+    const row = entry(pick, ban, 'Master Yi');
+    assert.equal(row.reasons[0].kind, 'meta');
+    assert.equal(row.score, ban * 0.05);
+  }
+  assert.equal(entry(5, 90, 'Master Yi').reasons[0].kind, 'countered');
+});
+
+test('một đường bỏ trống không xóa nguy cơ bị khắc chế ở đường còn số liệu', () => {
+  const lanes = Object.fromEntries(LANES.map(l => [l, {}]));
+  lanes.jungle = {Rammus: [52, 5, 5]};
+  const d = {...data, meta: {...data.meta, lanes}};
+  const r = scorePick(d, draft({lane: 'jungle'}), 'Master Yi');
+  assert.ok(r.reasons.find(x => x.kind === 'open' && x.names.includes('Rammus') && x.score < 0));
+  assert.ok(Number.isFinite(r.score));
+});

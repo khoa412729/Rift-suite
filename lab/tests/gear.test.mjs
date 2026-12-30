@@ -402,3 +402,15 @@ test('hiệu ứng hữu ích nhưng thay từng địch đều có lợi hơn t
   const known = scale(core, {me, lane, enemies: five('Garen', 'Lillia', 'Jayce', 'Draven', 'Nami')}, b);
   assert.ok(known.cause(have, name).who.length);
 });
+
+test('thiếu lượt chọn của cả đường thì không tự gán một đội mẫu hay cân nhắc đổi đồ', () => {
+  const base = core.builds.Darius.baron;
+  for (const jungle of [{}, {Vi: [55, 0, 2]}]) {
+    const c = {...core, meta: {...core.meta, lanes: {...core.meta.lanes, jungle}}};
+    assert.deepEqual(usualTeams(c, 'Darius'), []);
+    const d = {me: 'Darius', lane: 'baron', enemies: TEAMS.magic};
+    assert.equal(scale(c, d, base), null);
+    assert.equal(gearPlan(c, d, base), null);
+    assert.equal(gearShift(c, d, base.items), null);
+  }
+});
