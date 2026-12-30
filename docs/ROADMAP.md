@@ -26,6 +26,8 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 ## Đang ở đâu
 
+**Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.
+
 **Yi Lab: Yi đạt 42/42 câu từ chặng 4 tới nay; Yuumi đạt 28/28 câu từ chặng 6; bộ đề giao tranh cho mọi lối chơi đạt 79/79 ở chặng 7; bộ đề giữa trận: Yi 33/33, Yuumi 29/29.** Lúc đầu là 22/41, sau chặng 1 là 37/41, sau chặng 2 là 41/42. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
 
 | Phần | Lúc đầu | Sau chặng 1 | Sau chặng 2 | Sau chặng 4 | Nhận xét |
@@ -193,6 +195,91 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 - Khi tỉ lệ chọn vượt số trận còn lại sau cấm, Lab chặn tần suất ở 100% và giảm trọng số theo phần lượt chọn khả dĩ. Đây là quy tắc phòng dữ liệu mâu thuẫn. Giữ nguyên số người dùng nhập. Với Rammus rừng, thắng 55%, chọn 5%, cấm 99,99%, điểm cấm từ khoảng 31.258 xuống 8,1242. Ở 100% cấm vẫn là 8 và không gán lý do khắc chế nếu phần đó bằng 0. Đối chiếu 212 cấu hình gồm năm đường và 207 cặp tướng với đường, cả 29.269 dòng của bảng mặc định giữ nguyên.
 - Một đường rỗng không làm mất rủi ro bị khắc chế ở đường khác. Khi không có lượt chọn làm mốc, không tự tạo đội chuẩn để đổi trang bị, không kết luận nhanh hay chậm hơn trung bình khi đánh Baron. Đọc được thay đổi nhỏ như hồi chiêu 12,5 lên 13 giây khi số cũ khớp chính xác và chỉ có một chỗ phù hợp. Nếu chỉ đổi bậc giữa trong dãy lưu hai đầu, vẫn phải xem lại bằng tay.
 - Dọn rừng cấp 1–4 dùng thứ tự học ba chiêu cơ bản. Khi thay riêng chi phí của chiêu cuối giả định từ 10 lên 100, trước sửa có 69 tướng đổi quyết định Bùa Xanh, sau sửa không còn. Thử các mức chi phí với chiêu cuối thật không làm đổi kết quả ở cả hai bản. Với 51 bộ rừng, 7 bộ cần đi Bùa Xanh trước theo mô hình 45 giây cho nửa vòng. Nếu là 40 hay 50 giây thì còn 4 hoặc lên 10. Nếu bỏ riêng 4 năng lượng hồi mỗi giây của Trừng Phạt thì lên 27. Nguồn cũ 3.2 và 3.5 được ghi ngay ở Core. Cần xác minh lại lượng hồi và thời gian dọn thực tế trước khi coi đường đi là chắc chắn.
+
+### Bàn giao đợt kiểm toán ngày 30/12/2026
+
+Mốc sản phẩm là [#61](https://github.com/khoa412729/Rift-suite/pull/61), `118aa5a`. Chủ dự án yêu cầu tạm dừng gần mốc ba giờ. Giữ nguyên bốn phần và một file HTML offline. Chưa tiếp tục chặng 8. Không xuất bản lại Rift Strat AI.
+
+| Phép đo | #47 | #61 |
+|---|---:|---:|
+| HTML dựng lại, byte | 2.596.814 | 2.631.524 |
+| Core, Lab và Yi Lab | 200/200 | 297/297 |
+| Kiểm thử ứng dụng | 432/432 | 292/292 và 200/200 |
+| Trình duyệt | 75/75 ở từng chế độ sau chạy lại | 86/86 Chrome trên CI |
+| Trang bị | 1.333/1.367 | 1.339/1.367 |
+| Yi, Yuumi, giao tranh | 42/42, 28/28, 79/79 | 42/42, 28/28, 79/79 |
+| Trong trận, Yi và Yuumi | 33/33, 29/29 | 33/33, 29/29 |
+| Khắc chế, đúng chiều và thứ hạng | 367/500 và 0,6981 | 363/500 và 0,6977 |
+| Nhóm giữ riêng | 73/111 và 0,6455 | 73/111 và 0,6504 |
+| Phối hợp, 108 cặp hai chiều | 0,7290 | 0,7250 |
+
+Ở #47, chạy riêng trình duyệt còn 3 ca lỗi với headless shell và 11 với Chromium. Chạy lại từng ca đều qua, giữ giới hạn 5 giây. Số #61 lấy từ CI sau gộp, gồm cả kiểm thử màn hình dùng dữ liệu giả của quy trình sẵn có. Hai môi trường khác nhau. So trực tiếp bằng `node lab/bench.mjs` cho thấy chiều khắc chế và thứ hạng phối hợp giảm. Thước đo này dựa vào danh sách của dự án. Không dùng nó để hứa hẹn tỉ lệ thắng.
+
+**Cách kiểm lại.** Chạy `node yi-lab/lineups.mjs --rows` để lưu kết quả mỗi trận ra đầu ra chuẩn và nhận tổng hợp ở đầu ra lỗi. Thử 207 cặp có bộ riêng với năm đội cực đoan và 513 cặp trái đường với một đội mỗi cặp. Mỗi trận có bảy lần thay đổi trạng thái. Kiểm tra tướng đã lấy, thứ tự nhập, trang bị, ngọc, phép, tăng chiêu, người vắng, mua đủ đồ và kế hoạch không bị sửa khi vào trận. Lượt thử ở #47 thấy 13 trận sai cấp của Jayce, hai bộ trong trận mất nhiệm vụ hỗ trợ và 1.548/1.548 ca còn nêu người vắng ở lời khuyên về đối thủ mạnh. Khi đọc lại kết quả, loại các báo động nhầm do khối trống hợp lệ hoặc tên Infinity Edge, Infinity Orb. Thử hình thức và phản ứng với đầu vào không xác nhận phương án tối ưu. Không dùng các đội trong đề trang bị làm đáp án.
+
+**Mức tin cậy.** Cao với khả năng dựng lại tệp, cấu trúc bộ đồ và các lỗi đã có ca tái hiện. Trung bình với số liệu có nguồn cùng phiên bản, điều chỉnh theo đội và suy luận chiến thuật. Thấp với thời gian dọn rừng, ngưỡng tranh mục tiêu, hiệu quả thắng thật và khả năng đọc kịp trên máy người chơi. Còn phải xác minh tầm ước lượng, hồi năng lượng Trừng Phạt, đốt quái, sát thương theo dạng, lúc áp dụng xuyên kháng và khả năng giải từng loại khống chế trong game.
+
+**Ưu tiên khi được tiếp tục.** [#62](https://github.com/khoa412729/Rift-suite/pull/62) ở `7ec366b` chưa gộp. [CI](https://github.com/khoa412729/Rift-suite/actions/runs/52759920884) bắt hai lỗi chọn Master Yi thay Jinx để bảo vệ và bỏ bước quay lại sau mở giao tranh, cùng một câu cuối trận Aatrox lặp 50 lần. Kiểm lại cách xếp người cần bảo vệ, đồng đội tiếp ứng và mục tiêu có thể tiếp cận trước. Tiếp đó kiểm cơ chế giải khống chế, ba trường hợp chậm xuyên phép, chạy lại đủ hai chế độ trình duyệt và thử đọc trên điện thoại thật. Giữ nguyên các kỳ vọng hiện hành. Chưa nghiệm thu toàn bộ đợt kiểm toán để sang chặng 8.
+
+| PR | Mốc main | CI trên PR | CI sau gộp |
+|---|---|---|---|
+| [#48](https://github.com/khoa412729/Rift-suite/pull/48) | `28aa87d` | [52735633173](https://github.com/khoa412729/Rift-suite/actions/runs/52735633173) | [52736894523](https://github.com/khoa412729/Rift-suite/actions/runs/52736894523) |
+| [#49](https://github.com/khoa412729/Rift-suite/pull/49) | `7324abd` | [52737491086](https://github.com/khoa412729/Rift-suite/actions/runs/52737491086) | [52738412311](https://github.com/khoa412729/Rift-suite/actions/runs/52738412311) |
+| [#50](https://github.com/khoa412729/Rift-suite/pull/50) | `29307b1` | [52738615321](https://github.com/khoa412729/Rift-suite/actions/runs/52738615321) | [52739439155](https://github.com/khoa412729/Rift-suite/actions/runs/52739439155) |
+| [#51](https://github.com/khoa412729/Rift-suite/pull/51) | `f368019` | [52739616467](https://github.com/khoa412729/Rift-suite/actions/runs/52739616467) | [52740330614](https://github.com/khoa412729/Rift-suite/actions/runs/52740330614) |
+| [#52](https://github.com/khoa412729/Rift-suite/pull/52) | `b380e58` | [52740641115](https://github.com/khoa412729/Rift-suite/actions/runs/52740641115) | [52741401671](https://github.com/khoa412729/Rift-suite/actions/runs/52741401671) |
+| [#53](https://github.com/khoa412729/Rift-suite/pull/53) | `ea3b64a` | [52741739676](https://github.com/khoa412729/Rift-suite/actions/runs/52741739676) | [52742476798](https://github.com/khoa412729/Rift-suite/actions/runs/52742476798) |
+| [#54](https://github.com/khoa412729/Rift-suite/pull/54) | `89dc7e6` | [52742748976](https://github.com/khoa412729/Rift-suite/actions/runs/52742748976) | [52743580915](https://github.com/khoa412729/Rift-suite/actions/runs/52743580915) |
+| [#55](https://github.com/khoa412729/Rift-suite/pull/55) | `2670324` | [52744359624](https://github.com/khoa412729/Rift-suite/actions/runs/52744359624) | [52745179008](https://github.com/khoa412729/Rift-suite/actions/runs/52745179008) |
+| [#56](https://github.com/khoa412729/Rift-suite/pull/56) | `7a32df8` | [52745385238](https://github.com/khoa412729/Rift-suite/actions/runs/52745385238) | [52746043234](https://github.com/khoa412729/Rift-suite/actions/runs/52746043234) |
+| [#57](https://github.com/khoa412729/Rift-suite/pull/57) | `bd34470` | [52746657818](https://github.com/khoa412729/Rift-suite/actions/runs/52746657818) | [52747451966](https://github.com/khoa412729/Rift-suite/actions/runs/52747451966) |
+| [#58](https://github.com/khoa412729/Rift-suite/pull/58) | `0cb47b6` | [52755557763](https://github.com/khoa412729/Rift-suite/actions/runs/52755557763) | [52756401609](https://github.com/khoa412729/Rift-suite/actions/runs/52756401609) |
+| [#59](https://github.com/khoa412729/Rift-suite/pull/59) | `583c14b` | [52756565624](https://github.com/khoa412729/Rift-suite/actions/runs/52756565624) | [52757452135](https://github.com/khoa412729/Rift-suite/actions/runs/52757452135) |
+| [#60](https://github.com/khoa412729/Rift-suite/pull/60) | `f46e1b3` | [52757627513](https://github.com/khoa412729/Rift-suite/actions/runs/52757627513) | [52758427644](https://github.com/khoa412729/Rift-suite/actions/runs/52758427644) |
+| [#61](https://github.com/khoa412729/Rift-suite/pull/61) | `118aa5a` | [52758799077](https://github.com/khoa412729/Rift-suite/actions/runs/52758799077) | [52759544336](https://github.com/khoa412729/Rift-suite/actions/runs/52759544336) |
+
+### Đối chiếu từng câu trang bị
+
+Số thứ tự theo `gradeGear().filter(r => !r.ok)` ở `82f870b`. Đọc theo thứ tự món lớn, bỏ qua giày và nhiệm vụ. Cột kết quả so với đề gốc. Có 9 câu chuyển sang đạt, 12 câu đổi lựa chọn vẫn chưa đạt, 13 câu chưa đạt giữ nguyên. Không thêm ngoại lệ theo tên tướng.
+
+| Câu | Tướng và đường | Địch | Vì sao trượt và kết quả đo lại |
+|---|---|---|---|
+| 1 | Camille Baron | Đỡ đòn | Lab ưu tiên sống trước Galio, phần trị đỡ đòn chưa đủ để chọn Gươm Suy Vong hay Rìu Đen. Giữ Giáp Thiên Nhiên. Đề chưa xét sát thương chuẩn sẵn có. |
+| 2 | Fiora Baron | Đỡ đòn | Giữ Búa Tiến Công và đồ thủ. Đòn vào điểm yếu đã gây sát thương chuẩn theo máu. Chưa rõ lợi ích đổi món. |
+| 3 | Fizz giữa | Áp sát | **Đạt.** Trước đây hai món cùng bậc thì luôn chọn công. Nay lợi ích phòng thủ vượt rõ, Zhonya từ thứ tư lên thứ ba trước Trượng Hư Vô. |
+| 4 | Galio giữa | Hồi máu | **Đạt.** Mức tăng ròng cũ của Quỷ Thư chỉ 0,0147. Tính lại lượng hồi, thời gian phủ và tự vệ, Quỷ Thư thay Luden ở vị trí ba. |
+| 5 | Galio giữa | Đỡ đòn | Chênh Trượng Hư Vô dưới 0,01 ở mốc đầu. Lab coi Galio là tuyến trước dù lên phép, vẫn ưu tiên Zhonya. Chưa đủ bằng chứng đổi vai. |
+| 6 | Janna hỗ trợ | Áp sát | Lợi thế của Iron Solari so với Chuộc Tội còn nằm trong độ dao động. Có Kiệt Sức. Cần đo thời điểm lá chắn đến tay người bị dồn. |
+| 7 | Kassadin giữa | Hồi máu | **Đạt.** Chênh cũ chưa vượt dao động dù có lý do giảm hồi. Khi lượng hồi và hiệu lực giảm hồi được xét lại, Quỷ Thư lên thứ hai. |
+| 8 | Kayn rừng | Đỡ đòn | Chọn Darkin, có Rìu Đen và Gươm Suy Vong trong ba món đầu. Đề đòi xuyên giáp theo bộ sát thủ ban đầu. Cần đánh giá cả lựa chọn dạng. |
+| 9, 12 | Kennen Baron, giữa | Vật lý | Zhonya cùng nhóm kích hoạt với Đai Tên Lửa ở ô đầu cố định. Không mua cùng lúc. Cần so khả năng vào tầm nếu bỏ Đai. |
+| 10, 13 | Kennen Baron, giữa | Đỡ đòn | Liandry hữu ích trước nhiều máu, từ thứ ba lên thứ hai. Trượng Hư Vô vẫn thứ tư. Chưa biết lúc địch thực sự tích kháng phép. |
+| 11, 14 | Kennen Baron, giữa | Áp sát | Cùng xung đột như 9, 12. Chưa có bằng chứng ngưng đọng tốt hơn khả năng đổi vị trí trước những người áp sát. |
+| 15 | Malphite Baron | Phép | Có Ornn nên đổi sang bộ pháp sư. Có Giày Thủy Ngân và Dây Chuyền Chữ Thập. Đề vẫn chấm theo bộ đỡ đòn. |
+| 16 | Malphite Baron | Vật lý | Cũng đổi vai. Có Giày Thép Gai và Zhonya thứ ba, chưa đủ giáp theo yêu cầu dành cho đỡ đòn. |
+| 17 | Malphite Baron | Thường | Nay giữ nguyên bộ phép, đã bỏ món phá lá chắn không cần thiết. Đề đếm số thay đổi so với bộ đỡ đòn. |
+| 18 | Malphite Baron | Hỗn hợp | Bộ phép giữ nguyên trước hai loại sát thương. Đề vẫn yêu cầu mức phòng thủ của đỡ đòn. |
+| 19 | Mel giữa | Đỡ đòn | Liandry thứ hai, giữ Kính Nhắm Ma Pháp thứ ba. Nay ưu tiên Dây Chuyền Chữ Thập, để Trượng Hư Vô thành lựa chọn đổi. Rủi ro xuyên phép muộn. |
+| 20 | Miss Fortune Rồng | Thường | Khi đồng đội mở được và địch mỏng, chuyển từ chí mạng sang sát lực, thêm Kiếm Ác Xà vì Lux. Đề đếm từ bộ chí mạng. |
+| 21, 22 | Olaf Baron, rừng | Đỡ đòn | Lab coi là tuyến trước. Đã bỏ Chùy Gai, còn Giày Thủy Ngân và Giáp Thiên Nhiên. Rìu Đen chỉ là phương án đổi. Cần đo lợi ích giảm giáp cho đồng đội. |
+| 23 | Pantheon rừng | Hỗn hợp | **Đạt.** Trước đây chỉ có Vũ Điệu Tử Thần ngoài giày. Nay Chùy Gai thay Móng Vuốt Sterak, Giày Thép Gai giúp chống vật lý. |
+| 24 | Ryze giữa | Đỡ đòn | Liandry thứ hai, giữ Quyền Trượng Thiên Thần thứ ba vì là món lõi. Trượng Hư Vô thứ tư. |
+| 25 | Sett Baron | Đỡ đòn | Đã bỏ Vòng Sắt Cổ Tự, còn giày và Giáp Thiên Nhiên. Rìu Đen là phương án đổi. Đề chưa xét sát thương theo máu từ chiêu 1. |
+| 26 | Swain giữa | Đỡ đòn | Liandry thứ hai, Trượng Pha Lê thứ ba. Dây Chuyền Chữ Thập đẩy Trượng Hư Vô từ thứ tư xuống thứ năm. Cần đo cái giá của việc chậm xuyên phép. |
+| 27 | Veigar giữa | Đỡ đòn | Mũ và Liandry trong ba món đầu. Chọn Dây Chuyền Chữ Thập, để Trượng Hư Vô thành phương án đổi khi khó hạ tuyến trước. |
+| 28, 30 | Yasuo Baron, giữa | Phép | **Đạt.** Lợi thế Giày Thủy Ngân nay vượt dao động so với Giày Cuồng Nộ. Khoảng cách khi vượt ở lần sửa đầu chỉ 0,00131, còn nhạy với đội chuẩn. |
+| 29, 31 | Yasuo Baron, giữa | Hỗn hợp | Chùy Gai trùng nhóm với Nỏ Tử Thủ ở ô đầu. Đao Tím chưa đáng bỏ xuyên giáp hoặc Vũ Điệu Tử Thần trong trận này. |
+| 32–34 | Yone Baron, rừng, giữa | Phép | **Đạt.** Từng có kháng phép từ món lớn nhưng giữ Giày Cuồng Nộ. Sau khi tách hiệu quả phòng thủ và kiểm lại khi bớt từng địch, cả ba đường dùng Giày Thủy Ngân. |
+
+**Ba câu mới chưa đạt** đều gặp Ornn, Sion, Galio, Cho'Gath, Braum. Trượng Hư Vô và Dây Chuyền Chữ Thập cùng giá 3.000. Giữ nguyên trang bị đã hoàn thành, ngọc, giày và phép rồi thử riêng hai món ở ô nêu dưới. Trong bảng, hai số là phần trăm máu mục tiêu mất mỗi giây và số giây còn đánh được theo `effort`. Đây là ước lượng từ Lab, chưa phải kết quả chơi thật.
+
+| Tướng và ô so | Chọn Dây Chuyền | Thử Trượng Hư Vô | Rủi ro |
+|---|---|---|---|
+| Ekko rừng, ô 3 | 12,36% và 8,07 giây | 14,69% và 6,52 giây | Mũ vẫn đứng trước Trượng, xuyên phép từ thứ ba xuống thứ năm. |
+| Ekko giữa, ô 3 | 13,29% và 8,07 giây | 15,62% và 6,52 giây | Cùng thứ tự trên khi thay Trừng Phạt bằng Thiêu Đốt. |
+| Twisted Fate giữa, ô 4 | 8,70% và 8,92 giây | 10,01% và 7,58 giây | Có Liandry và Kiếm Tai Ương. Trượng chỉ còn là phương án thay Mũ. |
+
+Chỉ thay Galio bằng Zed sau hai món, mức tăng tương đối của Dây Chuyền ở ba ca lần lượt từ +0,0313, +0,0298, +0,0417 về −0,0303, −0,0313, −0,0019. Lựa chọn có phản ứng với nguồn sát thương. Cả ba vẫn có rủi ro thiếu xuyên phép khi địch mua kháng phép sớm. Chưa có căn cứ ép một thứ tự chung.
 
 ## Các chặng
 
