@@ -11,7 +11,7 @@ const DENY = {dodge: 1.6, blind: 1.3, thorns: 1.5, weaken: 0.8, guard: 1.3};
 export const MOVES = ['dash', 'blink', 'untouchable', 'invis'];
 const SPELL = 8, DUMMY = {hp: 3000}, SURE = 0.35;
 
-/** Tướng ở giữa trận: cấp 11, ba trang bị đầu của bộ thường dùng ở đường đó. */
+/** Tướng ở giữa trận với ba trang bị đầu của bộ thường dùng ở đường đó. */
 export const unitOf = (core, name, lane) => once(core, `unit ${name} ${lane}`, () => unit(core, name, (usualOf(core, name, lane)?.items ?? []).slice(0, 3)));
 
 /** Sát thương trong một lượt giao tranh ngắn, tách phần từ đòn đánh và phần từ chiêu. */
@@ -51,7 +51,10 @@ export function trouble(core, me, foe) {
   if (!known(core, me) || !known(core, foe)) return [];
   const out = [], attacks = leansOnAttacks(core, me);
   for (const {key, f} of kitOf(core, foe)) {
-    const [lock] = Object.keys(LOCK).filter(k => f.has.has(k)).map(kind => ({kind, w: LOCK[kind] * Math.min(2.5, lasts(f, kind)) * lands(f) * (key === 'R' ? 1.25 : 1)})).sort((a, b) => b.w - a.w);
+    const locks = Object.keys(LOCK).filter(k => f.has.has(k)).map(kind => ({kind, w: LOCK[kind] * Math.min(2.5, lasts(f, kind)) * lands(f) * (key === 'R' ? 1.25 : 1)})).sort((a, b) => b.w - a.w);
+    const [lock] = locks;
+    // Hai hiệu ứng bắt đầu cùng lúc. Khi giảm được choáng, vẫn phải chờ hết hất tung.
+    if (lock && f.has.has('overlap')) lock.airborne = locks.find(l => l.kind === 'knockup')?.w ?? 0;
     if (lock && key !== 'P') out.push({who: foe, key, group: 'lock', ...lock});
     const deny = attacks && key !== 'P' && Object.keys(DENY).find(k => f.has.has(k));
     // Chiêu đỡ đòn chỉ đáng kể khi chặn được cả loạt đòn đánh; chỉ chặn một chiêu thì không cản được tướng đánh thường.

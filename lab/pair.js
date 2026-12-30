@@ -10,15 +10,23 @@ function oneWay(core, a, b) {
   const x = measure(core, a), y = measure(core, b), p = role(core, a), q = role(core, b), ka = kitOf(core, a), kb = kitOf(core, b), out = [];
   const add = (id, w, by = null, to = null, how = null) => { if (w >= 0.3) out.push({id, w, who: [a, b], by, to, how}); }, my = (...w) => ka.find(k => w.every(z => has(k.f, z))), its = (...w) => kb.find(k => w.every(z => has(k.f, z)));
   const locks = x.locks.filter(SURE), dash = x.moves.find(m => m.key !== 'R') ?? x.moves[0], comes = x.near && dash ? ramp(Math.max(p.reach, p.open), 0.5, 0.8) : 0, ult = kb[4].f;
-  // Hất tung thì tướng cần mục tiêu đang bay mới dùng được chiêu.
-  const air = locks.filter(l => ['knockup', 'push'].includes(l.kind)).sort((m, n) => (n.kind === 'knockup') - (m.kind === 'knockup'))[0], needs = its('needsAir');
-  if (air && needs) add('air', air.kind === 'knockup' ? 3 : 2.4, air.key, needs.key, air.kind);
+  // Một chiêu có thể vừa hất tung vừa choáng. Xét đủ hiệu ứng dù chỉ giữ một loại khi tính thời gian khống chế.
+  const needs = its('needsAir');
+  if (needs) {
+    // Ưu tiên chiêu có hiệu ứng chính đúng loại. Với hiệu ứng kèm theo, chọn chiêu không phải đứng vận trước.
+    const lifts = kind => {
+      const other = locks.filter(l => ka.some(k => k.key === l.key && has(k.f, kind)));
+      return other.find(l => l.kind === kind) ?? other.find(l => !ka.some(k => k.key === l.key && has(k.f, 'channel'))) ?? other[0];
+    };
+    const up = lifts('knockup'), air = up ?? lifts('push');
+    if (air) add('air', up ? 3 : 2.4, air.key, needs.key, up ? 'knockup' : 'push');
+  }
   // Khống chế cả nhóm, đồng đội nối một chiêu cuối diện rộng. Đẩy lùi thì địch tản ra nên không tính.
   const crowd = locks.filter(l => l.group && l.kind !== 'push' && LOCK[l.kind] >= 0.5).sort((m, n) => (n.key === 'R') - (m.key === 'R') || n.w - m.w)[0], ball = its('ball');
   const cage = has(ka[4].f, 'trap') && has(ka[4].f, 'dash') && has(ka[4].f, 'group');
   if (ball && comes) add('ball', 3 * comes, dash.key, ball.key);
-  else if (crowd && has(ult, 'group') && ult.damage.length) add('follow', 2.6 * ramp(q.flood, 0.5, 0.85) * (crowd.key === 'R' ? 1 : 0.8) * ramp(p.open, 0.35, 0.7), crowd.key, 'R');
-  else if (cage && has(ult, 'group') && ult.damage.length) add('follow', 2.4 * ramp(q.flood, 0.5, 0.85), 'R', 'R', 'cage');
+  else if (!has(ult, 'needsAir') && crowd && has(ult, 'group') && ult.damage.length) add('follow', 2.6 * ramp(q.flood, 0.5, 0.85) * (crowd.key === 'R' ? 1 : 0.8) * ramp(p.open, 0.35, 0.7), crowd.key, 'R');
+  else if (!has(ult, 'needsAir') && cage && has(ult, 'group') && ult.damage.length) add('follow', 2.4 * ramp(q.flood, 0.5, 0.85), 'R', 'R', 'cage');
   const escort = its('escort', 'ally') ?? (has(ult, 'ally') && has(ult, 'knockup') && !has(ult, 'save') ? kb[4] : null);
   if (escort && comes) add('escort', 2 * comes, dash.key, escort.key, has(escort.f, 'save') ? 'save' : 'join');
   // Giữ chân trước để chiêu giữ chân khó trúng của đồng đội chắc chắn trúng.

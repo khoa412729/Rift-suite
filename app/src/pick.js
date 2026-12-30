@@ -59,7 +59,7 @@ function together(data, name, lane, allies, enemies) {
   // Cặp chưa có trong bảng thì Lab xét bộ chiêu của hai tướng; cặp sau chỉ tính một nửa cặp trước.
   Object.entries(allies).filter(([, n]) => n && !known.has(n)).map(([l, n]) => ({l, x: combos(data, name, n)[0]})).filter(c => c.x)
     .map(({l, x}) => ({score: x.w * (facing(l, lane) ? 0.6 : 0.4), text: x.text})).sort((a, b) => b.score - a.score).forEach((c, i) => add(c.score * 0.5 ** i, c.text, 'synergy'));
-  for (const x of joins(coreOf(data), seats({[lane]: name})[0], seats(allies), seats(enemies))) { const [kind, text] = joinText[x.id](x); out.push({id: x.id, score: x.w, text, kind, part: x.part}); }
+  for (const x of joins(coreOf(data), seats({[lane]: name})[0], seats(allies), seats(enemies))) { const [kind, text] = joinText[x.id](x); out.push({id: x.id, score: x.w, text, kind, part: x.part, ...x.id === 'melt' ? {fronts: x.who} : {}}); }
   return out;
 }
 
@@ -91,7 +91,12 @@ export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1
   // Nhiều cách nói về cùng một điều thì chỉ giữ một: hạ được cả nhóm tướng đỡ đòn đã gồm từng cặp, và đã tính giáp của họ.
   const melt = reasons.find(r => r.id === 'melt'), same = melt ? reasons.filter(r => r.id === 'tank' && r.score > 0 || r.id === 'suits' && r.mine && r.score < 0) : [];
   if (same.length) {
-    const sum = melt.score + same.reduce((s, r) => s + (r.id === 'suits' ? r.score * (1 - melt.part) : r.score), 0), kept = sum > 0 ? melt : same.find(r => r.score < 0);
+    // Sát thương chuẩn và theo máu đã góp vào tốc độ hạ mục tiêu bền của cả đội hình.
+    // Nếu mọi người được nêu đều thuộc tuyến trước ấy, giữ lợi thế lớn hơn thay vì cộng hai lần.
+    const covered = same.find(r => r.id === 'tank' && r.mine && r.names?.length && r.names.every(n => melt.fronts.includes(n)));
+    const base = Math.max(melt.score, covered?.score ?? 0);
+    const sum = same.filter(r => r !== covered).reduce((s, r) => s + (r.id === 'suits' ? r.score * (1 - melt.part) : r.score), base);
+    const kept = sum > 0 ? melt : same.find(r => r.score < 0);
     kept.score = cap(sum, MOST);
     reasons = reasons.filter(r => r === kept || r !== melt && !same.includes(r));
   }

@@ -81,3 +81,27 @@ test('nội tại chia tốc đánh cho đồng đội ở gần cũng là một
   const w = a => pair(core, a, "Kog'Maw").find(x => x.id === 'speed' && x.who[0] === a).w;
   assert.ok(w('Nunu & Willump') < w('Lulu'));
 });
+
+test('hất tung vẫn mở được chiêu cuối cần mục tiêu đang bay khi choáng cùng chiêu kéo dài hơn', () => {
+  has('Nautilus', 'Yasuo', 'air', 'R', 'R');
+  has('Sylas', 'Yasuo', 'air', 'E', 'R');
+  const change = R => ({...core, champions: {...core.champions, Nautilus: {...core.champions.Nautilus, R}}});
+  const flight = R => pair(change(R), 'Nautilus', 'Yasuo').filter(x => x.id === 'air');
+  for (const stun of [0.5, 1, 2]) {
+    const rows = flight(`stun${stun} knockup1 overlap aimed cd60`);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].how, 'knockup');
+  }
+  assert.equal(flight('stun2 aimed cd60').length, 0);
+  assert.equal(flight('stun2 knockup1 cond cd60').length, 0);
+});
+
+test('chiêu cuối bắt buộc mục tiêu đang bay không nối được chỉ từ choáng và không tính trùng khi đã có hất tung', () => {
+  for (const ally of NAMES.filter(n => n !== 'Yasuo')) {
+    const rows = pair(core, ally, 'Yasuo').filter(x => x.who[0] === ally);
+    assert.ok(!rows.some(x => x.id === 'follow' && x.to === 'R'), ally);
+    assert.ok(rows.filter(x => x.id === 'air').length <= 1, ally);
+  }
+  assert.equal(pair(core, 'Amumu', 'Yasuo').some(x => x.id === 'air'), false);
+  has('Amumu', 'Ziggs', 'follow', 'R', 'R');
+});

@@ -149,11 +149,15 @@ test('bản đồ: quái, mục tiêu lớn, bùa lợi, trụ, lính và cây c
   for (const [n, x] of Object.entries(epics)) assert.ok(!x.first || x.again || x.most === 1, n);
 });
 
-test('phần tăng theo cấp tướng thì ghi đủ mức cấp 1 và cấp 15, không giảm khi lên cấp', () => {
-  for (const [at, text] of facts) for (const [, v] of text.matchAll(/(?<![A-Za-z])[a-z:0-9+]*?L([\d.]+(?:~[\d.]+)?)/g)) {
+test('đủ mức cấp 1 và cấp 15, thời gian hồi giảm dần, các phần tăng theo cấp không giảm', () => {
+  for (const [at, text] of facts) for (const [term, v] of text.matchAll(/(?<![A-Za-z])[a-z:0-9+]*?L([\d.]+(?:~[\d.]+)?)/g)) {
     const [lo, hi] = v.split('~').map(Number);
-    assert.ok(hi >= lo, `${at}: ${text}`);
+    if (term.startsWith('legcdL')) assert.ok(hi > 0 && hi < lo, `${at}: ${text}`);
+    else assert.ok(hi >= lo, `${at}: ${text}`);
   }
+  const leg = read(champions.Urgot.P).effects.legcd[0].terms[0];
+  assert.ok(leg.level);
+  assert.deepEqual(leg.v, [15, 2]);
   // Mỗi số dưới đây có nguồn ghi trong README: thông báo 7.3b, 7.3, 6.0e, 7.1b, 7.3f.
   for (const [n, want] of Object.entries({Yasuo: 'shieldL77~630', Volibear: 'a:mL12~68+40ap', Lux: 'mL25.5~130.5+25ap', Jax: 'asL30~100', Irelia: 'a:mL10~80+20bad'})) assert.ok(champions[n].P.split(' ').includes(want), n);
 });
@@ -212,5 +216,14 @@ test('không lặp từ chỉ cơ chế khi chưa ghi trị số', () => {
   for (const [name, c] of Object.entries(champions)) for (const key of 'PQWER') {
     const words = c[key].split(' ').filter(w => /^[a-z]+$/i.test(w));
     assert.equal(new Set(words).size, words.length, `${name} ${key}`);
+  }
+});
+
+test('Vọng Âm Hòa Điệu trao thêm một phần hồi máu hoặc lá chắn, không cộng số điểm cố định', () => {
+  const {effects} = read(items['Harmonic Echo']);
+  for (const [k, ratio] of [['mend', 30], ['shield', 35]]) {
+    assert.equal(effects[k]?.length, 1);
+    assert.equal(effects[k][0].percent, true);
+    assert.deepEqual(effects[k][0].terms[0].v, [ratio, ratio]);
   }
 });

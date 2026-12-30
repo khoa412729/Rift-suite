@@ -2,13 +2,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {data, draft, LANES} from './load.mjs';
-import {coreOf} from '../src/tell.js';
+import {coreOf, rideLines} from '../src/tell.js';
 import {makeBuild} from '../src/build.js';
 import {newState} from '../src/state.js';
 import {faceText} from '../src/why.js';
 import {rankBans} from '../src/advise.js';
-import {scorePick, suggestBans} from '../src/pick.js';
+import {scorePick, suggestBans, versus} from '../src/pick.js';
 import {measure} from '../../lab/measure.js';
+import {joins} from '../../lab/team.js';
 import {meet} from '../../lab/meet.js';
 import {needsBlue} from '../../lab/clear.js';
 import {grind} from '../../lab/score.js';
@@ -110,4 +111,39 @@ test('khi địch còn một lượt chưa chọn, chỉ kết luận về nhữ
 test('tướng tự thêm mượn mẫu có chiêu cuối cố định thì không tự suy ra mẫu khác', () => {
   const name = 'Mẫu thử', d = {...data, builds: {...data.builds, [name]: data.builds.Jayce}, champions: {...data.champions, [name]: {...data.champions.Jayce, like: 'Jayce'}}};
   assert.deepEqual(makeBuild(d, draft({lane: 'baron', me: name}), 'base').levels, ['Q', 'W', 'E', 'Q', 'Q']);
+});
+
+test('cùng một nhóm đỡ đòn không được cộng trọn hai lần lợi thế hạ mục tiêu bền', () => {
+  let tested = 0;
+  const crew = team => Object.entries(team).map(([lane, name]) => ({lane, name}));
+  for (const enemies of [{baron: 'Ornn', jungle: 'Malphite', support: 'Nautilus'}, {baron: 'Sion', jungle: 'Rammus', support: 'Leona'}]) {
+    for (const [name, slots] of Object.entries(data.builds)) for (const lane of Object.keys(slots)) {
+      const foes = crew(enemies);
+      if (foes.some(f => f.name === name)) continue;
+      const group = joins(core, {name, lane}, [], foes).find(r => r.id === 'melt');
+      if (!group) continue;
+      const pairs = versus(data, name, lane, enemies);
+      const single = pairs.find(r => r.id === 'tank' && r.mine && r.score > 0);
+      if (!single?.names?.length || !single.names.every(n => group.who.includes(n))) continue;
+      if (pairs.some(x => x.id === 'suits' && x.mine && x.score < 0)) continue;
+      const score = scorePick(data, draft({lane, enemies}), name);
+      const covered = score.reasons.filter(r => r.id === 'melt' || r.id === 'tank' && r.mine && r.score > 0);
+      assert.equal(covered.length, 1, name);
+      assert.equal(covered[0].score, Math.max(group.w, single.score), name);
+      tested++;
+    }
+  }
+  assert.ok(tested > 1);
+});
+
+test('lá chắn khi đối phương cùng lao vào phải nêu rõ người đang mạnh được ưu tiên trước', () => {
+  const allies = {baron: 'Sion', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx'};
+  const enemies = {baron: 'Camille', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Samira', support: 'Pyke'};
+  for (const name of Object.values(enemies)) {
+    const plan = rideLines(data, {me: 'Yuumi', lane: 'support', live: true, allies, enemies, strong: [name]});
+    const [first, second] = plan.guard.who;
+    assert.equal(first, name);
+    assert.ok(second && first !== second);
+    assert.ok(plan.lines[0].includes(first + ' trước') && plan.lines[0].includes(second), plan.lines[0]);
+  }
 });

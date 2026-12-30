@@ -1,7 +1,9 @@
 // Một tướng với một bộ trang bị và ngọc: chỉ số ở giữa trận. Mọi phần của Lab tính từ đây.
-import {read, baseOf} from './read.js';
+import {read, baseOf, manaOf} from './read.js';
 
 const KEYS = ['Q', 'W', 'E', 'R'], GROWN = 0.66, KILLED = 0.4;
+// Mô hình giữa trận không cố định cấp tướng. GROWN lấy 66% quãng tăng chỉ số gốc từ cấp 1 tới 15.
+// Các dãy hiệu ứng theo cấp hoặc bậc chiêu ở đây dùng trung bình hai đầu (mid).
 // KILLED: ngọc chỉ bật sau khi hạ gục thì có tác dụng khoảng bấy nhiêu phần thời gian giao tranh.
 export const mid = v => (v[0] + v[1]) / 2;
 
@@ -41,20 +43,45 @@ export const moved = (core, name, lane) => Boolean(core.yard) && once(core, `mov
 /** Tính về những tướng này thì lấy Core nào: không ai bị chỉnh thì lấy Core cũ, vì kết quả y như trước và phần lớn đã tính sẵn. */
 export const from = (core, ...names) => names.some(n => moved(core, n)) ? core : yard(core);
 
-/** Tướng cấp 11 với những trang bị, ngọc, phép cho trước. `drop` bỏ một nhóm hiệu ứng của món cuối, dùng để hỏi món đó có ích nhờ đâu. */
+// Các chỉ số thường trực đến từ nội tại, kể cả nội tại của chiêu chưa bật. Phân biệt tăng tổng và tăng phần cộng thêm.
+const defenses = (core, name) => once(core, `defenses ${name}`, () => {
+  const rows = [];
+  for (const {key, f} of kitOf(core, name)) for (const [k, bonus] of [['hp', 'bhp'], ['armor', 'bar'], ['mr', 'bmr']]) {
+    for (const w of k === 'hp' ? [k] : [k, 'resist']) for (const e of f.effects[w] ?? []) {
+      if (e.when.includes('perm')) rows.push({k, value: mid(e.terms[0].v), percent: e.percent});
+    }
+    if (key === 'P') for (const e of f.effects[bonus] ?? []) if (e.percent) rows.push({k, value: mid(e.terms[0].v), percent: true, bonus: true});
+  }
+  return rows;
+});
+
+/** Tướng giữa trận với những trang bị, ngọc, phép cho trước. `drop` bỏ một nhóm hiệu ứng của món cuối, dùng để hỏi món đó có ích nhờ đâu. */
 export function unit(core, name, parts, drop = null) {
-  const b = baseOf(core.champions[name].base), grown = v => v[0] + (v[1] - v[0]) * GROWN, near = b.range[1] <= 330, num = t => mid(near || !t.far ? t.v : t.far);
+  const b = once(core, `base ${name}`, () => ({...baseOf(core.champions[name].base), pool: manaOf(core.champions[name].mana)?.pool}));
+  const grown = v => v[0] + (v[1] - v[0]) * GROWN, near = b.range[1] <= 330, num = t => mid(near || !t.far ? t.v : t.far);
   const fx = parts.map(p => partOf(core, p)), last = fx.length - 1, kept = (word, i) => !(drop && i === last && drop.includes(word));
   const plain = new Map(), percents = new Map(), sum = (word, percent = false) => { const seen = percent ? percents : plain; let v = seen.get(word); if (v === undefined) seen.set(word, v = total(word, percent)); return v; };
   const total = (word, percent) => fx.reduce((s, f, i) => s + (kept(word, i) ? (f.effects[word] ?? []).filter(e => !e.when.length && e.percent === percent).reduce((a, e) => a + e.terms.filter(t => !t.unit).reduce((x, t) => x + num(t), 0), 0) : 0), 0);
   const up = word => 1 + sum(word, true) / 100, base = grown(b.ad), own = {hp: grown(b.hp), armor: grown(b.armor), mr: grown(b.mr)};
   // Jhin: tốc độ đánh không làm đòn đánh nhanh hơn.
-  const slow = kitOf(core, name)[0].f.has.has('slowatk'), u = {name, parts, fx, drop, near, range: b.range[1], ratio: slow ? 0 : b.ratio, base, mana: 900 + sum('mana'), sum, kept, num};
-  for (const k of ['hp', 'armor', 'mr']) u[k] = (own[k] + sum(k)) * up(k);
+  const slow = kitOf(core, name)[0].f.has.has('slowatk'), u = {name, parts, fx, drop, near, range: b.range[1], ratio: slow ? 0 : b.ratio, base, mana: b.pool ? grown(b.pool) + sum('mana') : 0, sum, kept, num};
+  // Máu đổi từ năng lượng tính trước phần trăm máu và các tỉ lệ theo máu cộng thêm.
+  const convert = (word, from) => {
+    let extra = 0;
+    for (let i = 0; i < fx.length; i++) if (kept(word, i)) for (const e of fx[i].effects[word] ?? []) {
+      if (!e.when.length && !e.percent) for (const t of e.terms) if (from[t.unit]) extra += num(t) / 100 * from[t.unit];
+    }
+    return extra;
+  };
+  const extra = convert('hp', {mana: u.mana});
+  for (const k of ['hp', 'armor', 'mr']) u[k] = own[k] + sum(k) + (k === 'hp' ? extra : 0);
+  for (const {k, value, percent, bonus} of defenses(core, name)) u[k] += percent ? (u[k] - (bonus ? own[k] : 0)) * value / 100 : value;
+  // Các hệ số nhân tổng chỉ số áp dụng sau khi đã cộng nội tại.
+  for (const k of ['hp', 'armor', 'mr']) u[k] *= up(k);
   Object.assign(u, {bhp: u.hp - own.hp, bar: u.armor - own.armor, bmr: u.mr - own.mr, bad: sum('ad'), ap: sum('ap'), as: grown(b.as) + (slow ? 0 : b.ratio * sum('as') / 100)});
   // Trang bị đổi chỉ số này thành chỉ số khác, và ngọc cộng chỉ số thích ứng.
   const from = {mana: u.mana, bhp: u.bhp, base};
-  for (const f of fx) for (const k of ['ad', 'ap']) for (const t of (f.effects[k] ?? []).filter(e => !e.when.length).flatMap(e => e.terms)) if (from[t.unit]) u[k === 'ad' ? 'bad' : 'ap'] += mid(t.v) / 100 * from[t.unit];
+  u.bad += convert('ad', from); u.ap += convert('ap', from);
   // Phần cộng theo phần trăm nhân mọi nguồn sức mạnh phép thuật, kể cả phần đổi từ chỉ số khác và chỉ số thích ứng.
   const rich = up('ap');
   u.ap *= rich;
@@ -62,10 +89,23 @@ export function unit(core, name, parts, drop = null) {
   const passive = kitOf(core, name)[0].f, share = w => (passive.effects[w] ?? []).reduce((s, e) => s + mid(e.terms[0].v) / 100, 0), more = share('hpfromap') * u.ap, power = share('apfromhp') * u.bhp * rich;
   u.hp += more; u.bhp += more; u.ap += power;
   u.phys = u.bad >= u.ap * 0.6;
-  for (const f of fx) for (const d of f.damage) if (d.type === 'x') { const v = d.terms.reduce((s, t) => s + num(t), 0) * 0.8 * (d.when[0] === 'k' ? KILLED : 1); if (u.phys) u.bad += v; else u.ap += v * 1.67 * rich; }
+  for (const f of fx) for (const d of f.damage) if (d.type === 'x') {
+    const ad = d.terms.reduce((s, t) => s + num(t), 0), active = 0.8 * (d.when[0] === 'k' ? KILLED : 1);
+    if (u.phys) u.bad += ad * active;
+    else u.ap += (f.effects.adaptap ? most(f, 'adaptap') : ad * 1.67) * active * rich;
+  }
   u.bad += (base + u.bad) * sum('adp') / 100;
+  // Tốc độ đánh nhận từ đồng đội cũng là tốc độ đánh cộng thêm.
+  u.crit = Math.min(1, (sum('crit') + sum('critup')) / 100);
+  if (slow) {
+    const by = sum('as') * share('adr') + u.crit * 100 * share('critad');
+    u.bad += (base + u.bad) * (by / 100 + (1 + GROWN * 14) * share('levelad'));
+  }
   u.ad = base + u.bad;
+  // Tăng năng lượng sau khi đổi chỉ số trang bị. Không cho phần tăng này quay lại cộng tiếp sức mạnh phép thuật.
+  for (const e of passive.effects.mana ?? []) if (e.percent) u.mana *= 1 + worth(u, e.terms, u);
+  u.bmana = u.mana - (b.pool ? grown(b.pool) : 0);
   return u;
 }
 /** Giá trị của "60+80ad" khi `u` đánh vào `foe`. */
-export const worth = (u, terms, foe) => terms.reduce((s, t) => s + u.num(t) * (t.unit === '' ? 1 : ({ad: u.ad, bad: u.bad, ap: u.ap, max: foe.hp, cur: foe.hp * 0.6, miss: foe.hp * 0.4, own: u.hp, bhp: u.bhp, ar: u.armor, bar: u.bar, mr: u.mr, bmr: u.bmr, mana: u.mana, base: u.base}[t.unit]) / 100), 0);
+export const worth = (u, terms, foe) => terms.reduce((s, t) => s + u.num(t) * (t.unit === '' ? 1 : ({ad: u.ad, bad: u.bad, ap: u.ap, max: foe.hp, cur: foe.hp * 0.6, miss: foe.hp * 0.4, own: u.hp, bhp: u.bhp, ar: u.armor, bar: u.bar, mr: u.mr, bmr: u.bmr, mana: u.mana, bmana: u.bmana, base: u.base}[t.unit]) / 100), 0);

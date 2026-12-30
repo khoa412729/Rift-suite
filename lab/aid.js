@@ -1,7 +1,7 @@
 // Giúp đồng đội: một tướng trao được gì cho đồng đội, và trao cho ai thì đội được lợi nhất.
 import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 import {HARD, LOCK, isFrontline, lasts, leansOnAttacks, swell, trouble} from './fight.js';
-import {rhythm, teamOf, usualTeams, fillTeam, effort, strike, mean} from './score.js';
+import {rhythm, teamOf, usualTeams, fillTeam, effort, strike, mean, aidBonus, sharedWound, shieldCut} from './score.js';
 
 /** Bám hẳn vào một đồng đội thì mọi chiêu đều dành cho người đó; tướng khác chia cho cả nhóm (SPREAD). LAND là phần máu và lá chắn tới đúng lúc cần. */
 const SPREAD = 0.55, LAND = 0.75, UP = 0.7;
@@ -22,17 +22,17 @@ export function gift(core, u, friend = false) {
   for (const {key, f} of kitOf(core, u.name)) {
     if (!helps(f)) continue;
     const {casts, share} = key === 'P' ? {casts: 1.5, share: 1} : rhythm({key, f}, u.sum('haste'));
-    sum.heal += total(f, 'mend') * casts;
-    if (f.has.has('ally') && key !== 'P') { sum.shield += total(f, 'shield') * casts; sum.as += most(f, 'as') * share; if (f.has.has('cleanse')) words.add('cleanse'); }
+    const power = casts * (key === 'R' ? 1 + u.sum('ampult') / 100 : 1);
+    sum.heal += total(f, 'mend') * power;
+    if (f.has.has('ally') && key !== 'P') { sum.shield += total(f, 'shield') * power; sum.as += most(f, 'as') * share; if (f.has.has('cleanse')) words.add('cleanse'); }
   }
   let more = u.sum('healout');
   if (friend) for (const {f} of kitOf(core, u.name)) { more += most(f, 'friend'); sum.hit += total(f, 'friendhit') * UP; }
   u.fx.forEach((f, i) => {
-    if (f.has.has('grievous') && u.kept('grievous', i)) { words.add('grievous'); if (f.has.has('gold')) words.add('gold'); }
     if (f.has.has('weakall') && u.kept('weakall', i)) words.add(`weakall${most(f, 'weakall')}`);
     if (!helps(f)) return;
     const on = w => u.kept(w, i);
-    if (f.effects.mend?.some(e => e.percent)) more += 15; else sum.heal += total(f, 'mend') * (f.cd && f.cd[0] < 20 ? 1.6 : 1) * (on('mend') ? 1 : 0);
+    sum.heal += total(f, 'mend') * (f.cd && f.cd[0] < 20 ? 1.6 : 1) * (on('mend') ? 1 : 0);
     sum.shield += total(f, 'shield'); if (on('aegis')) sum.aegis += total(f, 'aegis');
     if (on('hits')) { sum.as += most(f, 'as') * UP; sum.hit += f.damage.filter(d => d.when[0] === 'a').reduce((s, d) => s + mid(d.terms[0].v), 0) * UP; }
     if (on('spells') && f.has.has('healout')) sum.ap += (f.effects.ap ?? []).slice(1).reduce((s, e) => s + mid(e.terms[0].v), 0) * UP;
@@ -40,8 +40,12 @@ export function gift(core, u, friend = false) {
     if (f.has.has('guard')) sum.delay += most(f, 'guard') * 1.7;
     if (f.has.has('cleanse') && on('cleanse')) words.add('cleanse');
   });
-  sum.antishield = u.sum('antishield') * UP;
-  sum.shield *= part * LAND * (1 + more / 100); sum.heal *= part * LAND * (1 + more / 100);
+  // Đánh trùng mục tiêu trong lúc hiệu ứng còn tác dụng: cùng ước lượng với phá lá chắn. Thiêu Đốt đã tính riêng.
+  const cut = sharedWound(core, u, UP);
+  if (cut) words.add(cut);
+  sum.antishield = shieldCut(core, u) * UP;
+  sum.shield *= part * LAND * (1 + (more + aidBonus(u, 'shield')) / 100);
+  sum.heal *= part * LAND * (1 + (more + aidBonus(u, 'mend')) / 100);
   return [...words, ...Object.entries(sum).filter(([, v]) => v >= 1).map(([w, v]) => `${w === 'hit' ? 'a:m' : w}${Math.round(w === 'shield' || w === 'heal' ? v / 5 : v) * (w === 'shield' || w === 'heal' ? 5 : 1)}`)].join(' ');
 }
 
@@ -67,6 +71,7 @@ export function hosts(core, u, allies, enemies, seen = enemies, mine = allies) {
 
 /** Từ mức nào thì cả đội địch được coi là áp sát, và khống chế nào đáng để dành lá chắn. */
 const DIVE = 0.45, HEAVY = 1, STEP = 3;
+export const dived = team => team.rush >= DIVE && team.foes.filter(f => f.dives).length > 1;
 /** Rời khỏi người đang bám thì chiêu nào của đối thủ cùng đường bắt được mình: chiêu bắn xa, chiêu lướt tới, chiêu kéo.
  *  Chiêu phải áp sát mới trúng chỉ đáng ngại khi tướng đó có cách tới gần, nên tính vào chiêu dùng để tới gần. */
 const PULLED = 2.5, SHORT = 0.4, OUT = 0.3;
@@ -96,7 +101,7 @@ export function ridePlan(core, {me, lane, allies, enemies, strong = [], live = f
   return {
     host, next, hits: Boolean(host) && leansOnAttacks(core, host), why: !host ? null : strong.includes(host) ? 'strong' : top !== host && of(top, 'near') && !of(host, 'near') ? 'safe' : leansOnAttacks(core, host) ? 'attacks' : top === host ? 'damage' : 'lasts', than: top,
     shield: kit.find(({f}) => f.has.has('ally') && f.effects.shield)?.key ?? null, ult: kit.at(-1).key,
-    when: team && team.rush >= DIVE && rush.length > 1 ? 'dive' : danger?.w >= HEAVY ? 'lock' : 'calm', rush, danger: danger ?? null, follow: followOf(core, Object.values(mates)),
+    when: team && dived(team) ? 'dive' : danger?.w >= HEAVY ? 'lock' : 'calm', rush, danger: danger ?? null, follow: followOf(core, Object.values(mates)),
     leave: leaveOf(core, me, across),
     // Chiêu thường gây sát thương từ chỗ đang bám: nhắm vào ai cũng được, không phải rời ra.
     poke: kit.find(({key, f}) => key !== 'R' && f.damage.length && !f.has.has('ally'))?.key ?? null,

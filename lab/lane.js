@@ -44,8 +44,16 @@ const killOf = (core, who) => { const {f} = kitOf(core, who).at(-1); return has(
 /** Không có cách nào rời chỗ bằng chiêu thường, kể cả lướt qua lính hay qua tướng khác. */
 export const stillOf = (core, who) => !slipOf(core, who) && !leaves(kitOf(core, who));
 
-/** Chiêu thường làm một tướng cứng hẳn lên trước sát thương vật lý trong vài giây. */
-const plateOf = (core, who) => basic(kitOf(core, who)).find(({f}) => Math.max(most(f, 'armor'), most(f, 'resist'), ...(f.effects.armor ?? []).filter(e => e.percent).flatMap(e => e.terms.map(t => mid(t.v)))) >= 25 && !has(f, 'ally'))?.key ?? null;
+// Giáp từ nội tại không mất khi chiêu hết tác dụng. Chỉ dặn lùi nếu chiêu vẫn cường hóa đòn đánh.
+function plateOf(kit) {
+  for (const {key, f} of basic(kit)) {
+    if (has(f, 'ally')) continue;
+    const armor = [...(f.effects.armor ?? []), ...(f.effects.resist ?? [])].filter(e => e.terms.some(t => !t.unit && mid(t.v) >= 25));
+    if (armor.some(e => !e.when.includes('perm'))) return {key, hit: false};
+    if (armor.length && f.damage.some(d => ['a', 'n'].includes(d.when[0]))) return {key, hit: true};
+  }
+  return null;
+}
 /** Chiêu thường của `foe` đáng tránh nhất với `me`. `dodge`: không nhắm thẳng nên né được bằng cách di chuyển; `swing`: đi kèm đòn đánh kế tiếp, lùi ra khỏi tầm đánh là thoát; `veil`: chiêu phải chọn mục tiêu, và chiêu của mình làm địch không chọn được; `stops`: dừng ở mục tiêu trúng đầu tiên nên lính chắn được. */
 const PULLED = 2.5, AFTER = 0.5;
 function sharpOf(core, me, foe) {
@@ -70,10 +78,11 @@ export function lanePlan(core, me, foe, lane) {
   const wall = !guard && main && has(kitOf(core, me).find(k => k.key === main.key).f, 'bolt') ? basic(theirs).find(({f}) => has(f, 'wall', 'reflect'))?.key ?? null : null, block = guard ?? wall;
   // Lướt bằng cách chọn mục tiêu và hồi nhanh: còn lính đứng gần là còn chỗ để lướt đi.
   const hop = !slip && basic(theirs).find(({f}) => has(f, 'dash') && has(f, 'aimed') && (has(f, 'reset') || coolOf(f) <= 7))?.key || null;
+  const plate = role(core, me, lane).magic < 0.3 ? plateOf(theirs) : null;
   return {
     main, hop: main?.loose ? hop : null, gone: main?.loose && !slip ? basic(theirs).find(({f}) => has(f, 'untouchable') && has(f, 'aimed'))?.key ?? null : null, step: step && !step.fast ? step.key : null, block, wall: Boolean(wall), slip: main?.loose && slip ? slip.key : null, run: Boolean(slip?.fast), hide: Boolean(slip?.hide), still: stillOf(core, foe), later: stillOf(core, foe) && exits(theirs.at(-1).f), far,
     net: step && !step.fast && has(kitOf(core, me).find(k => k.key === step.key).f, 'dash') ? [...basic(theirs), passive].find(({f}) => has(f, 'ground'))?.key ?? null : null, kill: stillOf(core, foe) && !exits(theirs.at(-1).f) && isThin(core, foe, lane) ? killOf(core, me) : null,
-    plate: role(core, me, lane).magic < 0.3 ? plateOf(core, foe) : null,
+    plate: plate?.key ?? null, plateHit: plate?.hit ?? false,
     first: main?.lock && has(passive.f, 'guard', 'immune') ? HARD.includes(main.lock) || main.lock === 'push' ? main.lock : null : null, sharp: sharpOf(core, me, foe),
   };
 }

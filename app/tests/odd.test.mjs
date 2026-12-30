@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES, draft, wordCount, seen} from './load.mjs';
 import {suggestPicks} from '../src/pick.js';
+import {laneLines} from '../src/lane.js';
 import {makeBuild} from '../src/build.js';
 import {makePlan, planText} from '../src/play.js';
 import {readTeam} from '../src/team.js';
@@ -103,6 +104,11 @@ test('ba gợi ý cạnh nhau không lặp cùng một lý do khi vẫn còn lý
 
 /** Mỗi câu nói về một thứ thì thứ đó phải có thật trong trận. */
 function claims(text, us, them, at) {
+  const hit = text.match(/Lùi lại khi (.+?) dùng (Q|W|E|chiêu [123]) để cường hóa đòn đánh/);
+  if (hit) {
+    const [, foe, key] = hit, k = key.length === 1 ? key : 'QWE'[Number(key.at(-1)) - 1];
+    assert.ok(them.includes(foe) && /(?:^| )[an]:/.test(data.core.champions[foe][k]), `${at}: ${text}`);
+  }
   // Mỏng hay không là do Lab tính từ chiêu và trang bị; nhãn gán tay bỏ sót vài tướng như Fiddlesticks.
   const thin = them.some(n => isSquishyCarry(data, n) || LANES.some(l => isThin(coreOf(data), n, l)));
   const say = (re, ok, why) => { if (re.test(text)) assert.ok(ok, `${at}: "${text}" nhưng ${why}`); };
@@ -183,4 +189,11 @@ test('đội mình là đội dị thì hướng thắng cũng theo đúng độ
   assert.match(win(ODD[3][1]), /kéo dài giao tranh/);
   assert.match(win(ODD[5][1]), /từ xa/);
   assert.equal(new Set(ODD.map(x => win(x[1]))).size, 7);
+});
+
+test('lời đi đường phân biệt đòn đánh cường hóa với lượng giáp chỉ có sau khi bật chiêu', () => {
+  const advice = foe => laneLines(data, {me: 'Aatrox', lane: 'baron'}, foe).join(' ');
+  assert.match(advice('Malphite'), /cường hóa đòn đánh/);
+  assert.doesNotMatch(advice('Malphite'), /tăng nhiều giáp trong vài giây/);
+  assert.match(advice('Leona'), /tăng nhiều giáp trong vài giây/);
 });
