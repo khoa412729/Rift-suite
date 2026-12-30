@@ -12,11 +12,13 @@ export const MOVES = ['dash', 'blink', 'untouchable', 'invis'];
 const SPELL = 8, DUMMY = {hp: 3000}, SURE = 0.35;
 
 /** Tướng ở giữa trận với ba trang bị đầu của bộ thường dùng ở đường đó. */
-export const unitOf = (core, name, lane) => once(core, `unit ${name} ${lane}`, () => unit(core, name, (usualOf(core, name, lane)?.items ?? []).slice(0, 3)));
+const firstThree = (core, name, lane) => (usualOf(core, name, lane)?.items ?? []).slice(0, 3);
+export const unitOf = (core, name, lane) => once(core, `unit ${name} ${lane}`, () => unit(core, name, firstThree(core, name, lane)));
 
 /** Sát thương trong một lượt giao tranh ngắn, tách phần từ đòn đánh và phần từ chiêu. */
 const outputOf = (core, name, lane) => once(core, `output ${name} ${lane}`, () => {
-  const u = activeStats(core, unitOf(core, name, lane)), kit = kitOf(core, name);
+  // Cùng cửa sổ 8 giây với phép so đồ. Chỉ tính phần tăng theo đòn đánh trong lượt, không cấp trước lúc vào.
+  const u = activeStats(core, unit(core, name, firstThree(core, name, lane), null, {afterTrigger: true})), kit = kitOf(core, name);
   let hit = u.ad, speed = u.as, spells = 0;
   for (const {key, f} of kit) {
     const cd = f.cd ? mid(f.cd) : key === 'P' ? 0 : SPELL, last = most(f, 'for'), up = key === 'P' || !last ? 1 : Math.min(1, last / Math.max(cd, 1)), share = key === 'R' ? 0.7 : up;

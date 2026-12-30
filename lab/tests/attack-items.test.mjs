@@ -108,3 +108,15 @@ test('Móc Diệt Thủy Quái tăng dần theo máu đã mất của từng m�
     }
   }
 });
+
+test('so sát thương của ba món trong giao tranh có tích tốc đánh, độ bền trước khi vào thì chưa', async () => {
+  const {damageOf, bulk, unitOf} = await import('../fight.js');
+  const {builds} = loadData();
+  const full = {...core, builds}, reduced = {...full, items: {...full.items, [rage]: full.items[rage].replace('o:as8', 'o:as0')}};
+  for (const n of ["Kai'Sa", "Kog'Maw"]) {
+    const at = [n, 'dragon'];
+    close(unitOf(full, ...at).as, unitOf(reduced, ...at).as);
+    close(bulk(full, ...at), bulk(reduced, ...at));
+    assert.ok(damageOf(full, ...at) > damageOf(reduced, ...at));
+  }
+});

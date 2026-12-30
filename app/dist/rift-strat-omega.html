@@ -1835,10 +1835,11 @@ const DENY = {dodge: 1.6, blind: 1.3, thorns: 1.5, weaken: 0.8, guard: 1.3};
 const MOVES = ['dash', 'blink', 'untouchable', 'invis'];
 const SPELL = 8, DUMMY = {hp: 3000}, SURE = 0.35;
 
-const unitOf = (core, name, lane) => once(core, `unit ${name} ${lane}`, () => unit(core, name, (usualOf(core, name, lane)?.items ?? []).slice(0, 3)));
+const firstThree = (core, name, lane) => (usualOf(core, name, lane)?.items ?? []).slice(0, 3);
+const unitOf = (core, name, lane) => once(core, `unit ${name} ${lane}`, () => unit(core, name, firstThree(core, name, lane)));
 
 const outputOf = (core, name, lane) => once(core, `output ${name} ${lane}`, () => {
-const u = activeStats(core, unitOf(core, name, lane)), kit = kitOf(core, name);
+const u = activeStats(core, unit(core, name, firstThree(core, name, lane), null, {afterTrigger: true})), kit = kitOf(core, name);
 let hit = u.ad, speed = u.as, spells = 0;
 for (const {key, f} of kit) {
 const cd = f.cd ? mid(f.cd) : key === 'P' ? 0 : SPELL, last = most(f, 'for'), up = key === 'P' || !last ? 1 : Math.min(1, last / Math.max(cd, 1)), share = key === 'R' ? 0.7 : up;
