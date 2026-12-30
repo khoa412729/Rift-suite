@@ -2,7 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {gearShift, gearPlan, firstPart} from '../gear.js';
+import {gearShift, gearPlan, firstPart, scale} from '../gear.js';
+import {fillTeam, usualTeams} from '../score.js';
+import {ridePlan} from '../aid.js';
 
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../${f}`, import.meta.url)));
 const core = {champions: json('core/champions.json'), items: json('core/items.json'), shop: json('core/shop.json'), runes: json('core/runes.json'), spells: json('core/spells.json'), builds: json('app/data/builds.json'), meta: json('app/data/meta.json')};
@@ -154,4 +156,60 @@ test('cùng trận nhưng đổi danh sách hoặc số món được phép thay
   assert.ok(open.items.some(i => pool.includes(i.name)), 'đội hình khiến một món trong danh sách được chọn');
   for (const plan of [ask([]), ask(pool, 0)]) assert.ok(plan.items.every(i => base.items.includes(i.name)), plan.items.map(i => i.name).join());
   assert.deepEqual(ask(pool), open);
+});
+
+test('chuyển giữa hai bộ của cùng tướng hỗ trợ phải như tính từ đầu', () => {
+  const me = 'Lulu', lane = 'support', draft = {me, lane, enemies: TEAMS.control, allies: {baron: 'Ornn', jungle: 'Wukong', mid: 'Yasuo', dragon: 'Jinx'}};
+  const base = core.builds[me][lane], have = [...base.runes, base.boots, base.items[0]], weigh = (c, b) => scale(c, draft, b).weigh(have, 'Morellonomicon');
+  const warm = {...core};
+  weigh(warm, base);
+  for (const {items} of [core.builds.Nami.support, core.builds.Ahri.mid]) {
+    const other = {...base, items};
+    assert.equal(weigh(warm, other).shift, weigh({...core}, other).shift);
+  }
+});
+
+test('đội mẫu không dùng tướng đã chọn, đã cấm hoặc vừa bỏ khi xét lý do', () => {
+  const me = 'Master Yi', teams = usualTeams(core, me), picked = {baron: 'Ornn', jungle: 'Wukong', mid: 'Zed'};
+  const allies = ['Darius', 'Yasuo', 'Jinx', 'Lulu'], bans = ['Lux', 'Ashe', 'Caitlyn', 'Yuumi', 'Blitzcrank'];
+  for (const missing of [null, 'mid']) {
+    const foes = {...picked}, skip = [...allies, ...bans];
+    if (missing) { skip.push(foes[missing]); delete foes[missing]; }
+    teams.forEach((_, i) => {
+      const team = fillTeam(teams, i, foes, skip);
+      for (const [lane, name] of Object.entries(foes)) assert.equal(team[lane], name);
+      const names = LANES.map(l => team[l]);
+      assert.ok(names.every(n => core.champions[n] && !skip.includes(n)), names.join());
+      assert.equal(new Set([me, ...allies, ...names]).size, 10);
+    });
+  }
+});
+
+test('năm tướng chiếm hết mẫu đều bị cấm thì xét người khác còn số liệu, không tính điểm trên đội rỗng', () => {
+  const c = structuredClone(core), me = 'Yuumi', base = c.builds[me].support, bans = ['Darius', 'Lee Sin', 'Galio', 'Ezreal', 'Thresh'];
+  // Bảng giả lệch mạnh, vẫn có nhiều tướng khác mỗi đường.
+  LANES.forEach((lane, i) => {
+    for (const [name, r] of Object.entries(c.meta.lanes[lane])) r[1] = name === bans[i] ? 99.9 : 0.001;
+  });
+  const d = {me, lane: 'support', allies: {dragon: 'Caitlyn'}, enemies: {}, bans};
+  const teams = usualTeams(c, me), skip = [me, ...bans, 'Caitlyn'];
+  assert.ok(teams.every(t => Object.values(t).every(n => bans.includes(n))));
+  const b = scale(c, d, base).weigh([...base.runes, base.boots], base.items[0]);
+  assert.ok(Number.isFinite(b.got) && Number.isFinite(b.shift));
+  const names = Object.values(fillTeam(teams, 0, {}, skip, c));
+  assert.equal(new Set(names).size, 5);
+  assert.ok(names.every(n => !skip.includes(n)));
+});
+
+test('khi hết người để bù ở tất cả các đường thì không đổi đồ hay so mức hỗ trợ theo đối thủ giả', () => {
+  const c = structuredClone(core), me = 'Yuumi', base = c.builds[me].support;
+  const allies = {baron: 'Yone', jungle: 'Diana', mid: 'Sylas', dragon: 'Caitlyn'};
+  const bans = ['Brand', 'Alistar', 'Ashe', 'Blitzcrank', 'Braum', 'Corki', 'Draven', 'Ezreal', 'Galio', 'Hwei'];
+  const used = [me, ...bans, ...Object.values(allies)], d = {me, lane: 'support', allies, enemies: {}, bans};
+  LANES.forEach((l, i) => {
+    for (const name of Object.keys(c.meta.lanes[l])) if (!used.includes(name)) delete c.meta.lanes[l][name];
+    assert.ok(Object.keys(c.meta.lanes[l]).filter(n => c.builds[n]?.[l] && c.meta.lanes[l][n][1] > 0).length > i + 1);
+  });
+  assert.equal(gearPlan(c, d, base), null);
+  assert.equal(ridePlan(c, d), null);
 });

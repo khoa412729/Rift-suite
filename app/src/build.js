@@ -91,7 +91,9 @@ export function roomFor(data, items, item) {
 function swapsFor(data, type, items, enemies) {
   const out = [];
   for (const {item, when} of needs(data, type, enemies)) {
+    // Món giảm hồi máu của lối chơi này có thể khác món Lab vừa chọn cho trận.
     if (items.some(i => i.name === item) || out.some(s => s.item === item)) continue;
+    if (data.items[item].gives.includes('antiheal') && items.some(i => data.items[i.name].gives.includes('antiheal'))) continue;
     const at = roomFor(data, items, item);
     if (at >= 0) out.push({item, out: items[at].name, when: `${when}.`});
   }

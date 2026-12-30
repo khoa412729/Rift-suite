@@ -128,6 +128,12 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 - Khi đã phải chờ, rút hay đổi mục tiêu, bỏ lệnh tranh Rồng xung đột. Trong mẫu Maokai hỗ trợ, hai bên còn bốn người, Lab đã kết luận chờ Sylas nhưng Strat vẫn dặn mở vào Karma. Nay nói cách thoát nếu bị ép, không chỉ đích để lao vào. Không khuyên tiêu Trừng Phạt lúc vào hang khi chưa biết số lượt. Không nêu ngưỡng lấy Baron từ hai người đi rừng.
 - Sức đánh Baron là so sánh tương đối với đội thường gặp. Hai hoặc ba người địch vắng chỉ là mốc kinh nghiệm. Chưa biết máu hiện tại, thời gian hồi sinh, vị trí, tầm nhìn và số lượt phép. Chưa có cơ sở dự đoán bao nhiêu giây hạ xong hay chắc chắn lấy được mục tiêu.
 
+### Đội hình thiếu và trang bị đã mua
+
+- [#54](https://github.com/khoa412729/Rift-suite/pull/54) đã gộp ở `89dc7e6`. Khi chưa biết hai đường cuối, Lab từng bù trùng tướng ở 12.911/113.643 lượt. Thử bỏ từng người để giải thích món, có 2.170/55.890 lượt trùng tướng và 1.348 lượt đưa chính người vừa bỏ trở lại. Hai nhóm có thể giao nhau. Sau sửa giữ đủ mười người khác nhau trên 169.533 lượt này. Cấm một tướng cũng loại họ khỏi các chỗ trống của trận.
+- Thử bảng giả lệch tới mức 61 đội mẫu đều chỉ có cùng năm tướng, sau đó cấm cả năm. Nếu không chọn lại người bị cấm mà vẫn tính trên đội rỗng, điểm thành `NaN`. Nay dùng tướng khác có số liệu ở đường đó. Khi không còn một đối thủ hợp lệ nào, dừng phép so và giữ bộ gốc. Với mười lượt cấm và bốn đồng đội, thử lại cả Sẵn sàng và Trong trận, bộ có đủ sáu ô và không có số vô hạn hay `NaN`.
+- Khi đổi ba món đầu của hỗ trợ, một phép tính cho Lulu từng ra 0,05028 khi dùng lại kết quả cũ và 0,04889 khi tính mới. Nay hai cách khớp. Thử riêng hàm xếp đồ Trong trận ở 156.266 lượt trên 1.367 bộ, với từng món mua và bốn tình huống giảm hồi máu. Số lượt thiếu ô từ 50 về 0, trùng giảm hồi máu từ 24 về 0, loại món đã có lý do dù còn món chưa có lý do từ 4.733 về 0. Nếu hỗ trợ đã mua năm món thường, giữ cả năm và dành ô cuối cho giày.
+
 ## Các chặng
 
 Chặng nào cũng phải làm app đổi thấy được. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc. File HTML chỉ gửi cho chủ dự án khi xong hết các chặng (quyết định ngày 25/12/2026); bản trong repo vẫn được dựng lại ở mỗi chặng để kiểm thử.

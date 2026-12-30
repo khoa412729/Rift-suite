@@ -3,7 +3,7 @@
 import {read} from './read.js';
 import {once, known, most, unit, usualOf, factsOf} from './unit.js';
 import {isFrontline} from './fight.js';
-import {mean, LANES, teamOf, usualTeams, effort, score} from './score.js';
+import {mean, LANES, teamOf, usualTeams, fillTeam, effort, score} from './score.js';
 import {role, sides} from './role.js';
 import {edge as laneEdge} from './meet.js';
 import {gives, shared, attaches, gift, hosts, hosted} from './aid.js';
@@ -38,18 +38,29 @@ const SELF = 0.35, FRONT = 0.7, MATES = [0.6, 0.3], EVEN = 0.95;
 /** Có chiêu giúp đồng đội và thường mua trang bị cho đồng đội thì mới tính giá trị qua đồng đội. */
 const helper = (core, me, base) => gives(core, me) && (attaches(core, me) || base.items.filter(n => shared(core, n)).length > 1);
 /** Phép tính cho một người chơi trong một trận. Đường nào chưa biết là ai thì coi như gặp tướng hay gặp ở đường đó. */
-export function scale(core, {me, lane, enemies, allies = {}, strong = []}, base) {
+export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans = []}, base) {
   const front = isFrontline(core, me, lane), usual = usualTeams(core, me), only = m => Object.fromEntries(Object.entries(m).filter(([, n]) => known(core, n))), seen = only(enemies), near = only(allies), aids = helper(core, me, base), rides = aids && attaches(core, me), memo = new Map();
   // Một trận: đội địch, và hai đồng đội được giúp nhiều nhất nếu tướng này giúp được đồng đội.
   const plain = aids ? unit(core, me, [...base.runes, base.boots, ...base.items.slice(0, 3)]) : null;
-  const matesOf = (i, foes, have) => { const out = {}, used = new Set([me, ...Object.values(foes), ...Object.values(have)]); for (const l of LANES) if (l !== lane) { out[l] = have[l] ?? Array.from({length: usual.length}, (_, k) => usual[(i * 4 + 7 + k) % usual.length][l]).find(n => !used.has(n)); used.add(out[l]); } return out; };
+  // Bộ ngọc và ba món đầu của hỗ trợ ảnh hưởng tới việc chọn người được giúp, kể cả trong đội mẫu.
+  const context = `${me} ${lane} ${plain?.parts ?? ''}`;
+  const matesOf = (i, foes, have, skip) => { const out = {}, used = new Set([me, ...Object.values(foes), ...Object.values(have), ...skip]); for (const l of LANES) if (l !== lane) { out[l] = have[l] ?? Array.from({length: usual.length}, (_, k) => usual[(i * 4 + 7 + k) % usual.length][l]).find(n => !used.has(n)); used.add(out[l]); } return out; };
   // Người đi cùng đường luôn được tính: cả giai đoạn đi đường chỉ giúp được người đó.
   // Đồng đội đang mạnh hơn hẳn là người được bám, dù bình thường người khác hợp hơn.
   // Hai người được lợi ngang nhau thì tính cho người đánh xa: người đánh gần còn tự trụ được.
   const even = ([a, b, c, ...rest]) => b?.near && c && !c.near && c.gain > b.gain * EVEN ? [a, c, b, ...rest] : [a, b, c, ...rest].filter(Boolean);
   const helped = list => rides ? [list.find(h => h.present && strong.includes(h.who)) ?? list[0]].filter(Boolean) : lane !== 'support' || list.findIndex(h => h.lane === 'dragon') < 2 ? even(list).slice(0, 2) : [list.find(h => h.lane === 'dragon'), list[0]];
-  const match = (i, foes, have, real) => ({team: teamOf(core, me, foes, real), mates: aids ? helped(hosts(core, plain, matesOf(i, foes, have), foes, real, have)).map((h, k) => ({...h, part: rides ? 1 : MATES[k], team: teamOf(core, h.who, foes, real)})) : []});
-  const teams = (left, step = 1) => LANES.every(l => left[l]) ? [match(0, left, near, left)] : usual.map((t, i) => [t, i]).filter(([, i]) => i % step === 0).map(([t, i]) => match(i, Object.fromEntries(LANES.map(l => [l, left[l] ?? t[l]])), near, left)), now = teams(seen), refs = once(core, `refs ${me} ${lane} ${aids}`, () => usual.map((t, i) => match(i, t, {}, {})));
+  const match = (i, foes, have, real, skip = []) => ({team: teamOf(core, me, foes, real), mates: aids ? helped(hosts(core, plain, matesOf(i, foes, have, skip), foes, real, have)).map((h, k) => ({...h, part: rides ? 1 : MATES[k], team: teamOf(core, h.who, foes, real)})) : []});
+  // Khi thử bỏ một người để tìm lý do mua, cũng không được đưa người đó trở lại ở ô giả định.
+  const skip = [me, ...bans, ...Object.values(seen), ...Object.values(near)];
+  const teams = (left, step = 1) => LANES.every(l => left[l]) ? [match(0, left, near, left, skip)] : usual.flatMap((_, i) => {
+    if (i % step) return [];
+    const foes = fillTeam(usual, i, left, skip, core);
+    return LANES.some(l => foes[l]) ? [match(i, foes, near, left, skip)] : [];
+  });
+  const now = teams(seen);
+  if (!now.length) return null;
+  const refs = once(core, `refs ${context}`, () => usual.map((t, i) => match(i, t, {}, {})));
   const units = new Map(), id = (parts, drop) => `${parts.join()}|${drop ?? ''}`;
   // Mỗi cặp tướng chỉ đánh thử một lần với một bộ trang bị, rồi dùng lại cho mọi đội có tướng đó.
   const over = (list, parts, drop) => {
@@ -58,7 +69,7 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = []}, base)
     const {u, given, close} = units.get(k);
     return list.map(({team, mates}) => (rides ? 0 : (aids ? front ? FRONT : SELF : 1) * score(effort(core, u, team, front), front)) + mates.reduce((s, m) => { const x = hosted(core, m.who, m.lane, m.lane === 'dragon' ? close : given, m.present); return s + m.part * score(effort(x.core, x, m.team, m.front), m.front); }, 0));
   };
-  const here = (parts, drop) => { const k = id(parts, drop); if (!memo.has(k)) memo.set(k, over(now, parts, drop)); return memo.get(k); }, normal = (parts, drop) => once(core, `normal ${me} ${lane} ${id(parts, drop)}`, () => over(refs, parts, drop));
+  const here = (parts, drop) => { const k = id(parts, drop); if (!memo.has(k)) memo.set(k, over(now, parts, drop)); return memo.get(k); }, normal = (parts, drop) => once(core, `normal ${context} ${id(parts, drop)}`, () => over(refs, parts, drop));
   const beside = (have, name) => have.filter(n => n !== name && !(isBoots(core, name) && isBoots(core, n)));
   /** Thêm `name` vào những món đã có thì trong trận này được lợi hơn bình thường bao nhiêu (`shift`). `runs` là phần lợi trong từng trận bình thường. */
   const weigh = (have, name) => {
@@ -94,7 +105,10 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = []}, base)
     const part = list => mean(over(list, parts, null)) - mean(over(list, parts, words));
     // Món thêm giáp chỉ do người gây sát thương vật lý, thêm kháng phép chỉ do người gây sát thương phép.
     const deals = ([lane, who]) => { const {magic} = TWIN[found.kind] ? role(core, who, lane) : {magic: 0.5}; return found.kind === 'magic' ? magic > 0.4 : found.kind !== 'physical' || magic < 0.6; };
-    const whole = part(now), rows = Object.entries(seen).filter(deals).map(([lane, who]) => ({who, lost: whole - part(teams({...seen, [lane]: null}, FEW))})).sort((a, b) => b.lost - a.lost);
+    const whole = part(now), rows = Object.entries(seen).filter(deals).flatMap(([lane, who]) => {
+      const left = teams({...seen, [lane]: null}, FEW);
+      return left.length ? [{who, lost: whole - part(left)}] : [];
+    }).sort((a, b) => b.lost - a.lost);
     // Vắng người đó mà cả món lại đáng giá hơn thì nhóm hiệu ứng này không phải lý do mua. Đã biết món bị thay thì so với món đó.
     const bare = old ? [...beside(have, name), old] : beside(have, name), sum = list => mean(over(list, parts, null)) - mean(over(list, bare, null)), full = sum(now), blamed = rows.filter((x, i) => !i || x.lost > rows[0].lost * 0.4).slice(0, 3).map(x => x.who);
     const real = n => { const [lane] = Object.entries(seen).find(([, x]) => x === n); return sum(teams({...seen, [lane]: null}, FEW)) < full + NOISE; };
@@ -147,16 +161,18 @@ const guarded = (core, {me, lane, allies}, base) => lane === 'support' && !helpe
  *  `base.pool` là những món người chơi tướng này hay mua thêm: Lab chỉ chọn trong đó. `keep` món đầu là bộ lõi của lối chơi: có thể đổi thứ tự, chỉ thay bằng món cùng công dụng; tướng đỡ đòn chỉ giữ món mở đầu, còn lại chọn theo sát thương phải chịu. `limit` là số món được đổi. `base.first` là những món mở đầu khác, chỉ có ở tướng đỡ đòn. Món mở đầu giữ nguyên chỗ. */
 export function gearPlan(core, draft, base, {clash = () => false, keep = 3, limit = 3, sure = SURE} = {}) {
   const aids = known(core, draft.me) && helper(core, draft.me, base);
-  if (!known(core, draft.me) || !Object.values({...draft.enemies, ...aids ? draft.allies : {}}).some(n => known(core, n))) return null;
+  if (!known(core, draft.me) || !Object.values(draft.enemies).some(n => known(core, n)) && !(aids && Object.values(draft.allies ?? {}).some(n => known(core, n)))) return null;
   // Cùng tên tướng chưa đủ để dùng lại kết quả: danh sách được mua, xung đột giữa các món và số ô được đổi đều có thể khác.
   const options = [...new Set([...base.items, ...base.pool ?? [], ...base.first ?? []])], conflicts = [];
   for (let i = 0; i < options.length; i++) for (let j = 0; j < i; j++) if (clash(options[i], options[j])) conflicts.push([i, j]);
-  const mates = aids ? LANES.map(l => draft.allies?.[l]) : guarded(core, draft, base), strong = aids && attaches(core, draft.me) ? mates.filter(n => draft.strong?.includes(n)) : null;
-  const key = JSON.stringify([draft.me, draft.lane, LANES.map(l => draft.enemies[l]), mates, strong, base.items, base.boots, base.runes, base.spells, base.pool, base.first, conflicts, keep, limit, sure]);
+  const mates = LANES.map(l => draft.allies?.[l]), strong = aids && attaches(core, draft.me) ? mates.filter(n => draft.strong?.includes(n)) : null;
+  const key = JSON.stringify([draft.me, draft.lane, LANES.map(l => draft.enemies[l]), mates, strong, draft.bans, base.items, base.boots, base.runes, base.spells, base.pool, base.first, conflicts, keep, limit, sure]);
   return once(core, `plan ${key}`, () => choose(core, draft, base, clash, keep, limit, sure));
 }
 function choose(core, draft, base, clash, keep, limit, sure) {
-  const wall = keep < 2, {weigh, worth, why, cause, front} = scale(core, draft, base), [opener] = base.items, out = {items: base.items.map((name, at) => ({name, at, cause: null})), boots: {name: base.boots, cause: null}, runes: [...base.runes], spells: [...base.spells], causes: {}, changes: 0};
+  const by = scale(core, draft, base);
+  if (!by) return null;
+  const wall = keep < 2, {weigh, worth, why, cause, front} = by, [opener] = base.items, out = {items: base.items.map((name, at) => ({name, at, cause: null})), boots: {name: base.boots, cause: null}, runes: [...base.runes], spells: [...base.spells], causes: {}, changes: 0};
   // Đấu sĩ đủ bền để tính là tuyến trước vẫn sống bằng sát thương của mình, nên theo thứ tự của tướng gây sát thương. Món phòng thủ chỉ thay được món kém hơn nó trong chính trận này và chưa trị điều đó; món có kèm sát thương được ưu tiên.
   const hits = !front || role(core, draft.me, draft.lane).harm >= HARM, around = but => [...out.runes, out.boots.name, out.spells[1], out.items[0].name, ...out.items.filter(i => i.at && i.cause).map(i => i.name)].filter(n => n !== but);
   // Món thủ nằm trong bộ lõi của tướng gây sát thương chỉ giữ chỗ cho việc sống sót: loại sát thương của địch đổi thì món đổi theo. Món thủ có kèm sát thương thì món thay cũng phải kèm sát thương.
@@ -176,7 +192,7 @@ function choose(core, draft, base, clash, keep, limit, sure) {
   const shoes = out.changes < limit ? better(base.boots, BOOTS.filter(n => core.items[n]), SAFE) : null;
   if (shoes) { out.boots = shoes; out.changes++; }
   // Phép của hỗ trợ dùng để giữ mạng cho xạ thủ, nên tính theo xạ thủ. Người giúp được đồng đội thì phép tính ở trên đã gồm việc đó.
-  const shooter = guarded(core, draft, base), kept = shooter && usualOf(core, shooter, 'dragon'), aid = kept && scale(core, {me: shooter, lane: 'dragon', enemies: draft.enemies}, kept), forCarry = (old, options, least) => pick(aid, [...kept.runes, kept.boots, ...kept.items.slice(0, 3)], old, options, least);
+  const shooter = guarded(core, draft, base), kept = shooter && usualOf(core, shooter, 'dragon'), aid = kept && scale(core, {...draft, me: shooter, lane: 'dragon', allies: {...draft.allies, dragon: null, support: draft.me}}, kept), forCarry = (old, options, least) => pick(aid, [...kept.runes, kept.boots, ...kept.items.slice(0, 3)], old, options, least);
   for (const [list, options] of [[out.spells, SPELLS(draft.lane)], [out.runes, RUNES]]) {
     const at = list.findIndex(n => options.includes(n)), won = at >= 0 && (aid && list === out.spells ? forCarry : better)(list[at], options === RUNES ? ['Perseverance'] : options, list === out.spells && draft.lane === 'support' ? 1 : KEEP);
     if (won) { list[at] = won.name; out.causes[won.name] = won.cause; }
