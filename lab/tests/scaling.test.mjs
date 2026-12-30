@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {amounts} from '../role.js';
+import {effort, teamOf} from '../score.js';
 import {joins} from '../team.js';
 import {kitOf, unit, worth} from '../unit.js';
 import {change, locate} from '../revise.js';
@@ -116,4 +117,21 @@ test('100 sức mạnh phép thuật thêm đúng số điểm vào từng lá c
     const shield = parts => { const u = unit(core, name, parts); return worth(u, terms, u); };
     close(shield(['=ap100']) - shield([]), gain);
   }
+});
+
+test('hất tung trùng thời gian với choáng chỉ tính một lần, giữ phần hất tung khi giảm hoặc giải choáng', () => {
+  const name = 'Nautilus', original = core.champions[name];
+  const free = (R, effect = '') => {
+    const c = {...core, champions: {...core.champions, [name]: {...original, P: '', Q: '', W: '', E: '', R}}};
+    const team = teamOf(c, 'Jinx', {support: name});
+    assert.equal(team.locks.length, 1);
+    const u = {...unit(c, 'Jinx', effect ? ['=' + effect] : []), met: new Map()};
+    return effort(c, u, team, false).real;
+  };
+  const full = original.R, air = full.replace(/stun[\d.~]+/, ''), stun = full.replace(/knockup[\d.~]+/, '');
+  close(free(full), free(stun));
+  assert.ok(free(full, 'ten20') > free(full));
+  close(free(full, 'ten50'), free(air));
+  close(free(full, 'ten50 cleanse'), free(air));
+  assert.ok(free(stun, 'ten50 cleanse') > free(air));
 });

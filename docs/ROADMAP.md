@@ -158,6 +158,15 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 - 254/254 kiểm tra Core, Lab và tích hợp `app/tests/lab.test.mjs`. Khớp lại trên 389 cặp. Đúng chiều 362/500 và 72/111, thứ hạng 0,6968 và 0,6478. Phối hợp 0,7286. Bù đội 244/368 so với 164 khi ẩn đồng đội.
 - Bước này đạt 1.338/1.367. So với #47, 433 câu đổi ít nhất một phần kết quả, 175 đổi tập món tính cả giày, 67 đổi phép. Tám câu chuyển sang đạt và ba câu ngược lại. Hai trường hợp Ekko và một Twisted Fate gặp nhiều đỡ đòn ưu tiên khả năng sống trước xuyên phép. Cần kiểm riêng đánh đổi này. Chưa lấy điểm cao nhất làm mốc nghiệm thu.
 
+### Kiểm lại trên các ca hồi quy trước khi gộp
+
+- Lượt CI [52747583014](https://github.com/khoa412729/Rift-suite/actions/runs/52747583014) chưa đạt. Hai nhóm kiểm tra phát hiện D05, lựa chọn của Yuumi và Aatrox 16–17. Bảng đếm trang bị yêu cầu ghi lại cả số tăng. Không bỏ câu hỏi hay giảm sàn. Đã tái hiện cục bộ và sửa nguyên nhân.
+- Sát thương chuẩn và theo máu đã góp vào tốc độ hạ mục tiêu bền. Nếu lợi thế riêng chỉ nói về những người trong chính nhóm đỡ đòn ấy, giữ điểm lớn hơn thay vì cộng đủ lần nữa. Kiểm thêm hai đội khác trên 207 cặp tướng và đường. Các tình huống xếp hạng cũ đều đạt.
+- Tính nội tại Jhin theo Riot 7.3 và 7.3b. Kể cả tốc đánh nhận từ đồng đội cũng chuyển thành sức mạnh công kích. Giờ dùng chiêu đã được đánh dấu không đánh thường (`noaa`) làm giảm số đòn có thể đánh. Cả hai trường hợp Yuumi bám người đánh gần khi an toàn và người đánh xa khi địch nhiều khống chế đều đạt. Ở đội khống chế, chênh lệch lợi ích ước lượng chỉ 0,590 so với 0,586. Không thể coi đây là lựa chọn chắc chắn hơn trong trận thật. Cần kiểm thêm các chiêu thay đòn đánh nhưng vẫn gây hiệu ứng trên đòn đánh.
+- Khi quyết định thứ tự mua, hai vị trí có cùng sát thương dùng hạng trung bình. Hai vị trí của Aatrox cùng ở 97 và 98 trên thang bắt đầu từ 0, lấy 97,5/207 thay cho 97/207 nên không bị xếp nhầm thành đỡ đòn. Không đổi ngưỡng 0,47.
+- Tách thời gian choáng, làm chậm và bị hất. Phần hất không giải được vẫn còn khi giải phần choáng kéo dài hơn. Trong 143 cặp đồng đội của người cần hất tung để dùng chiêu cuối, nhận diện 45 thay vì 42 cặp có hất hoặc đẩy. Bỏ 50 nhãn nối từ khống chế diện rộng chung chưa kiểm điều kiện, trong đó 24 từng cộng cả hai lần.
+- Sau ghép, 18 kiểm tra tập trung đạt. So với #47, 446/1.367 câu trang bị đổi kết quả được trả về, 202 chỉ đổi thứ tự, 186 đổi tập món hoặc giày, 63 đổi phép. Chuyển sang đạt 6 câu, chuyển sang trượt 3 câu, tổng 1.336. Nâng sàn đấu sĩ 171 → 172, cận chiến chí mạng 42 → 44, giữ 19 nhóm kia. Không giữ 1.338 bằng cách bỏ qua thời gian khống chế. Đúng chiều 363/500 và 73/111, thứ hạng 0,6977 và 0,6504, phối hợp 0,7250. Bù đội 243/368 so với 164 khi ẩn đồng đội. Đây là kết quả trung gian trong đợt kiểm toán.
+
 ## Các chặng
 
 Chặng nào cũng phải làm app đổi thấy được. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc. File HTML chỉ gửi cho chủ dự án khi xong hết các chặng (quyết định ngày 25/12/2026); bản trong repo vẫn được dựng lại ở mỗi chặng để kiểm thử.

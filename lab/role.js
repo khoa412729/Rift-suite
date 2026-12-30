@@ -93,6 +93,15 @@ export const role = (core, name, lane) => !known(core, name) ? null : once(moved
   return out;
 });
 
+/** Khi xếp đồ lấy thứ hạng trung bình của các vị trí bằng sát thương. Mỗi đường của cùng một tướng
+ *  có thể dùng đúng một bộ đồ. Gán cả nhóm vào vị trí thấp nhất có thể đẩy cả nhóm xuống dưới ngưỡng. */
+export const damageRank = (core, name, lane) => {
+  const {harm, force} = role(core, name, lane), list = scale(core, 'harm');
+  const first = list.indexOf(force);
+  // Số đã sửa theo bản cập nhật có thể không trùng lực đánh nào trong mẫu cũ.
+  return first < 0 ? harm : (first + list.lastIndexOf(force)) / (2 * list.length);
+};
+
 /** Đẩy lẻ được một mình: đánh gần, sát thương lên trụ tới từ đòn đánh, và khi vắng mặt thì đội không mất chiêu mở giao tranh hay chiêu cuối diện rộng. */
 export const sides = (core, name, lane) => {
   const r = role(core, name, lane), m = r && measure(core, name, lane), part = m && m.deal.hits / m.deal.all;

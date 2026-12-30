@@ -34,3 +34,36 @@ test('Giáp Cốt chỉ có ba lần chặn trong một giao tranh ngắn', () =
   close(live('Bone Plating'), live('=shieldL90~180'));
   assert.ok(live('Bone Plating') > live('=shieldL30~60'));
 });
+
+test('ép tốc đánh cố định vẫn chuyển phần tốc đánh nhận thêm và tỉ lệ chí mạng thành công', () => {
+  const base = unit(core, 'Jhin', []), more = unit(core, 'Jhin', ['=as40 crit25']);
+  close(base.as, more.as);
+  close(more.ad - base.ad, base.base * (0.4 * 0.30 + 0.25 * 0.40));
+  close(base.ad, base.base * (1 + (1 + 14 * 0.66) * 0.03));
+  close(unit(core, 'Jhin', ['=crit150']).ad, unit(core, 'Jhin', ['=crit100']).ad);
+  const faster = unit(core, 'Jinx', ['=as40 crit25']);
+  assert.ok(faster.as > unit(core, 'Jinx', []).as);
+  close(faster.ad, faster.base);
+});
+
+test('sau ba phát thường là một phát chắc chắn chí mạng rồi nạp đạn', () => {
+  const only = {...core, champions: {Jhin: {base: core.champions.Jhin.base, P: 'slowatk lastcrit4 reload2.5 critpower85', Q: '', W: '', E: '', R: ''}}};
+  const hit = crit => strike(only, unit(only, 'Jhin', ['=crit' + crit]), dummy).hits;
+  const base = unit(only, 'Jhin', []), rounds = 8 * 0.8 / (3 / base.as + 2.5);
+  close(hit(0), base.ad * rounds * (3 + 2 * 0.85));
+  close(hit(100), base.ad * rounds * 4 * 2 * 0.85);
+  close(hit(50), (hit(0) + hit(100)) / 2);
+});
+
+test('chiêu chặn đòn đánh của chính mình thì không thể đánh thường suốt thời gian đó', () => {
+  // Đổi một cờ, giữ sát thương và thời lượng. Chiêu lan sát thương thông thường không chặn đánh.
+  const run = R => {
+    const c = {...core, champions: {Jinx: {base: core.champions.Jinx.base, P: '', Q: '', W: '', E: '', R}}};
+    return strike(c, unit(c, 'Jinx', []), dummy);
+  };
+  const free = run('m100 over4'), held = run('m100 over4 noaa');
+  close(free.hits, run('m100').hits);
+  close(held.hits, free.hits / 2);
+  close(held.m, free.m);
+  close(run('m100 over10 noaa').hits, 0);
+});

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {role, sides} from '../role.js';
+import {role, sides, damageRank} from '../role.js';
 import {joins} from '../team.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, r = (n, l) => role(core, n, l);
@@ -84,4 +84,22 @@ test('đẩy lẻ: phải đánh gần bằng đòn đánh và đội không m�
 test('tướng đánh gần gây nhiều sát thương không được coi là người bảo vệ đồng đội', () => {
   for (const n of ['Aatrox', 'Darius', 'Renekton']) assert.ok(r(n, 'baron').guard < 0.75, n);
   assert.equal(ids('Aatrox', 'baron', [null, 'Vi', 'Orianna', 'Jinx', 'Lulu'], ['Garen', "Kha'Zix", 'Zed', "Kai'Sa", 'Nami']).guard, undefined);
+});
+
+test('thứ hạng sát thương để xếp đồ lấy trung bình khi bằng nhau và giữ nguyên vị trí khi đứng riêng', () => {
+  const all = Object.entries(core.builds).flatMap(([n, lanes]) => Object.keys(lanes).map(l => r(n, l)));
+  let tied = 0;
+  for (const {name, lane, force, harm} of all) {
+    const below = all.filter(x => x.force < force).length, same = all.filter(x => x.force === force).length;
+    const expected = (below + (same - 1) / 2) / all.length;
+    assert.equal(damageRank(core, name, lane), expected, name + ' ' + lane);
+    assert.equal(harm, below / all.length);
+    if (same > 1) tied++;
+  }
+  assert.ok(tied > 0 && tied < all.length);
+  // Thay một chiêu ở bản cập nhật. Lực đánh mới không trùng mẫu cũ thì dùng chỗ nó chen vào.
+  const champions = {...core.champions, Ahri: {...core.champions.Ahri, Q: ''}}, patch = {...core, champions, yard: core};
+  const now = role(patch, 'Ahri', 'mid');
+  assert.ok(!all.some(x => x.force === now.force));
+  assert.equal(damageRank(patch, 'Ahri', 'mid'), all.filter(x => x.force < now.force).length / all.length);
 });

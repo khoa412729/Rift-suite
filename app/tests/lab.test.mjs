@@ -79,6 +79,9 @@ test('Lab: hai tướng cùng đội phối hợp thế nào', () => {
   const said = (a, b) => combos(data, a, b).map(x => x.text).join(' ');
   assert.match(said('Alistar', 'Yasuo'), /Q.*Yasuo.*R/);
   assert.match(said('Yasuo', 'Alistar'), /Q.*Yasuo.*R/);
+  assert.match(said('Nautilus', 'Yasuo'), /Nautilus hất tung bằng R, Yasuo nối R/);
+  assert.doesNotMatch(said('Amumu', 'Yasuo'), /Yasuo nối R/);
+  assert.equal(said('Malphite', 'Yasuo').match(/Yasuo nối R/g)?.length, 1);
   assert.match(said('Leona', 'Kennen'), /Leona.*R.*Kennen.*R/);
   assert.match(said('Hecarim', 'Orianna'), /quả cầu/);
   assert.match(said('Maokai', 'Jhin'), /Jhin.*W/);

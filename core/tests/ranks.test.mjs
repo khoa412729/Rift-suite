@@ -59,3 +59,30 @@ test('không sao chép dãy điểm cơ bản sang hệ số hoặc ngược l�
   assert.deepEqual(terms('Senna', 'Q', 'mend'), [['', 40, 130], ['bad', 40, 40], ['ap', 25, 25]]);
   assert.deepEqual(terms('Rammus', 'W', 'armor'), [['', 30, 30], ['ar', 30, 60]]);
 });
+
+test('khống chế theo bậc dùng thời gian của đúng hiệu ứng', () => {
+  const slow = (name, key) => ability(name, key).effects.slow[0].for;
+  assert.deepEqual(slow('Evelynn', 'W'), [1, 1.75]);
+  assert.deepEqual(slow('Gnar', 'R'), [1.25, 1.75]);
+  assert.deepEqual(terms('Gnar', 'R', 'stun'), [['', 1.25, 1.75]]);
+  assert.deepEqual(terms('Hwei', 'E', 'root'), [['', 1.25, 2]]);
+  assert.deepEqual(terms('Nautilus', 'R', 'knockup'), [['', 1, 1]]);
+  assert.deepEqual(terms('Nautilus', 'R', 'stun'), [['', 1, 2]]);
+});
+
+test('làm chậm của Senna theo công cộng thêm và sức mạnh phép thuật, tăng thời gian theo bậc', () => {
+  assert.deepEqual(terms('Senna', 'Q', 'slow'), [['', 15, 15], ['bad', 10, 10], ['ap', 6, 6]]);
+  assert.deepEqual(ability('Senna', 'Q').effects.slow[0].for, [0.75, 1.5]);
+});
+
+test('thời gian đi cùng đúng hiệu ứng, không nhầm với câm lặng, vận chiêu hay hồi chiêu', () => {
+  for (const [name, key, word, a, b] of [
+    ['Akali', 'W', 'invis', 5.5, 7], ['Senna', 'E', 'invis', 6, 7.5],
+    ['Camille', 'R', 'lock', 2, 3], ['Twisted Fate', 'R', 'sight', 6, 8],
+  ]) assert.deepEqual(terms(name, key, word), [['', a, b]], name);
+  assert.deepEqual(terms('Akali', 'W', 'ms'), [['', 35, 50]]);
+  assert.deepEqual(terms('Garen', 'Q', 'silence'), [['', 1.5, 1.5]]);
+  assert.deepEqual(ability('Garen', 'Q').effects.ms[0].for, [2, 3.5]);
+  assert.deepEqual(ability('Sivir', 'R').effects.ms[0].for, [8, 12]);
+  assert.deepEqual(ability("Vel'Koz", 'Q').effects.slow[0].for, [1, 2.5]);
+});

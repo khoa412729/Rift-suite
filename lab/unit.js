@@ -95,6 +95,12 @@ export function unit(core, name, parts, drop = null) {
     else u.ap += (f.effects.adaptap ? most(f, 'adaptap') : ad * 1.67) * active * rich;
   }
   u.bad += (base + u.bad) * sum('adp') / 100;
+  // Tốc độ đánh nhận từ đồng đội cũng là tốc độ đánh cộng thêm.
+  u.crit = Math.min(1, (sum('crit') + sum('critup')) / 100);
+  if (slow) {
+    const by = sum('as') * share('adr') + u.crit * 100 * share('critad');
+    u.bad += (base + u.bad) * (by / 100 + (1 + GROWN * 14) * share('levelad'));
+  }
   u.ad = base + u.bad;
   // Tăng năng lượng sau khi đổi chỉ số trang bị. Không cho phần tăng này quay lại cộng tiếp sức mạnh phép thuật.
   for (const e of passive.effects.mana ?? []) if (e.percent) u.mana *= 1 + worth(u, e.terms, u);

@@ -30,9 +30,15 @@ function force(core, x, time = T) {
   // Trang bị tăng dần tính ở mức đủ cộng dồn như các món cộng năng lượng. Sát thương chí mạng tính riêng, chỉ áp dụng khi chí mạng.
   // Cùng mức máu đã mất với các công thức theo máu. Chỉ tính khi biết mốc đạt tối đa.
   const missing = f => f.has.has('capmiss') ? Math.min(1, HP.miss * 100 / most(f, 'capmiss')) : 0;
-  const crit = Math.min(1, (x.sum('crit') + x.sum('critup')) / 100), pct = w => x.sum(w) + x.sum(w, true), kit = kitOf(core, x.name).map(k => ({...k, ...rhythm(k, x.sum('haste'), time), vamp: most(k.f, 'vamp'), leech: most(k.f, 'leech') / 100, as: k.f.has.has('ally') ? 0 : most(k.f, 'as') + (k.f.has.has('asmiss') ? missing(k.f) * most(k.f, 'asmiss') : 0)}));
-  const big = (core.map?.rules?.fight?.crit ?? 2) - 1 + x.sum('critdmg') / 100, echo = 1 + pct('onhit') / 100, amp = 1 + pct('amp') / 100 * 0.8;
-  const swings = Math.min(core.map?.rules?.fight?.as ?? 3, x.as + x.ratio * kit.reduce((s, k) => s + k.as / 100 * k.share, 0)) * time * (still ? 0.9 : x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0, held: 0};
+  const pct = w => x.sum(w) + x.sum(w, true), kit = kitOf(core, x.name).map(k => ({...k, ...rhythm(k, x.sum('haste'), time), vamp: most(k.f, 'vamp'), leech: most(k.f, 'leech') / 100, as: k.f.has.has('ally') ? 0 : most(k.f, 'as') + (k.f.has.has('asmiss') ? missing(k.f) * most(k.f, 'asmiss') : 0)}));
+  const passive = kit[0].f, rounds = most(passive, 'lastcrit');
+  const crit = rounds ? x.crit + (1 - x.crit) / rounds : x.crit;
+  const big = ((core.map?.rules?.fight?.crit ?? 2) + x.sum('critdmg') / 100) * ((most(passive, 'critpower') || 100) / 100) - 1, echo = 1 + pct('onhit') / 100, amp = 1 + pct('amp') / 100 * 0.8;
+  // Viên đầu bắn ngay. Khi hết đạn, thời gian nạp thay cho khoảng cách tới đòn kế.
+  const speed = Math.min(core.map?.rules?.fight?.as ?? 3, x.as + x.ratio * kit.reduce((s, k) => s + k.as / 100 * k.share, 0));
+  // Chỉ trừ thời gian không đánh được khi Core ghi rõ. Sát thương kéo dài tự nó không cản đánh.
+  const busy = kit.reduce((s, k) => s + (k.f.has.has('noaa') ? k.f.over * k.casts : 0), 0);
+  const swings = (rounds && passive.effects.reload ? rounds / ((rounds - 1) / speed + most(passive, 'reload')) : speed) * Math.max(0, time - busy) * (still ? 0.9 : x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0, held: 0};
   // Tách một công thức thành phần cố định và phần theo máu mục tiêu.
   const ultimate = pct('ampult'), wide = pct('ampwide'), boostHeal = 1 + x.sum('healout') / 100;
   let shield = 0, magic = 0;
@@ -224,12 +230,12 @@ export function effort(core, u, team, front, focus = FOCUS) {
   }
   total ||= 1; magic /= total;
   // Địch chỉ dồn vào mình một phần chiêu, nhưng đã trúng một khống chế thì các chiêu sau dễ trúng hơn (`chain`).
-  // Giải khống chế gỡ đúng chiêu nặng nhất đã trúng, nên không chia nhỏ theo phần đó.
+  // Giải khống chế gỡ phần có thể giải của chiêu nặng nhất đã trúng. Phần hất tung trùng thời gian vẫn còn.
   let all = 0, loose = 0, worst = 0, k = 0;
   for (let i = 0; i < locks.length; i++) {
-    const w = locks[i].w * (firm[i] ? 1 : own.stay);
+    const w = Math.max(firm[i], locks[i].w * own.stay);
     all += w; worst += w * focus * (1 - focus) ** i;
-    if (!firm[i]) loose += w * focus * (1 - focus) ** k++;
+    if (w > firm[i]) loose += (w - firm[i]) * focus * (1 - focus) ** k++;
   }
   const chain = 1 - Math.min(0.6, all * (1 - focus) * 0.5 / length), stuck = Math.max(0, all * focus - (own.cleanse ? loose * 0.8 : 0) - (own.guard ? worst * 0.5 : 0)) / chain;
   // Kiệt Sức làm một tướng địch yếu đi trong vài giây: có ích khi người gây nhiều sát thương áp sát được, và địch càng nhiều người như thế thì càng dễ có lúc dùng.
@@ -253,7 +259,7 @@ function frame(team, close, focus) {
   if (seen[key]) return seen[key];
   const aim = team.foes.map(f => f.bulk ** (close ? -0.8 : -0.3));
   // Máu hồi trong lúc đứng vận sẽ mất khi bị khống chế: càng nhiều tướng địch có khống chế thì càng khó vận trọn vẹn.
-  return seen[key] = {aim, sum: aim.reduce((a, b) => a + b, 0), held: 1 - (1 - focus) ** new Set(team.locks.map(l => l.who)).size, firm: team.locks.map(l => FIRM.includes(l.kind))};
+  return seen[key] = {aim, sum: aim.reduce((a, b) => a + b, 0), held: 1 - (1 - focus) ** new Set(team.locks.map(l => l.who)).size, firm: team.locks.map(l => FIRM.includes(l.kind) ? l.w : l.airborne ?? 0)};
 }
 /** Hai phần trên gộp theo thang log, để phần chênh của các món cộng được với nhau. Tướng đỡ đòn sống lâu quan trọng hơn gây sát thương. */
 export const score = ({pace, real}, front) => Math.log(pace) * (front ? 0.35 : 0.8) + Math.log(real);

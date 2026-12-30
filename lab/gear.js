@@ -4,7 +4,7 @@ import {read} from './read.js';
 import {once, known, most, unit, usualOf, factsOf} from './unit.js';
 import {isFrontline} from './fight.js';
 import {mean, LANES, teamOf, usualTeams, fillTeam, effort, score} from './score.js';
-import {role, sides} from './role.js';
+import {role, sides, damageRank} from './role.js';
 import {edge as laneEdge} from './meet.js';
 import {gives, shared, attaches, gift, hosts, hosted, dived} from './aid.js';
 
@@ -162,7 +162,7 @@ function edge(x, o, sure, wall) {
   return more > Math.max(wall ? WALL : LEAST, spread * (x.special ? Math.min(sure, SAFE) : sure)) ? more : 0;
 }
 // SAFE: đổi giày thì rẻ, còn món nhắm vào một điều của địch, như hồi máu hay giáp dày, phải qua mức riêng ở `why`. Hai việc này không cần chắc bằng đổi món khác.
-// HARM: tướng tuyến trước gây sát thương từ mức này trở lên thì lên đồ như tướng gây sát thương. Mức cũ 0,5 nằm sát Aatrox, nên khi có tầm thật của chiêu 1 thì Aatrox (0,48) bị xếp nhầm sang lối mua món phòng thủ trước.
+// HARM: tướng tuyến trước gây sát thương từ mức này trở lên thì lên đồ như tướng gây sát thương. Các vị trí đồng hạng cùng lấy thứ hạng ở giữa.
 // Phép và ngọc còn có ích lúc đấu đường mà phép tính này chỉ xét giao tranh, nên đổi khó hơn (KEEP). Riêng hỗ trợ chọn giữa Thiêu Đốt và Kiệt Sức, hai phép đều dành cho giao tranh.
 const PART = 0.6, TOWER = 0.6, SLOT = 0.02, MOVE = 2, AGAIN = 0.3, PAIR = 0.01, SURE = 1, CLEAR = 1.3, SAFE = 0.85, KEEP = 2.5, HARM = 0.47, ARMED = 1.5, RUNES = ['Bone Plating', 'Second Wind', 'Perseverance'], SPELLS = lane => lane === 'support' ? ['Ignite', 'Exhaust'] : ['Ignite', 'Barrier', 'Cleanse'], BOOTS = ["Mercury's Treads", 'Plated Steelcaps'];
 
@@ -186,7 +186,7 @@ function choose(core, draft, base, clash, keep, limit, sure) {
   if (!by) return null;
   const wall = keep < 2, {weigh, worth, why, cause, steady, front, rush} = by, [opener] = base.items, out = {items: base.items.map((name, at) => ({name, at, cause: null})), boots: {name: base.boots, cause: null}, runes: [...base.runes], spells: [...base.spells], causes: {}, changes: 0};
   // Đấu sĩ đủ bền để tính là tuyến trước vẫn sống bằng sát thương của mình, nên theo thứ tự của tướng gây sát thương. Món phòng thủ chỉ thay được món kém hơn nó trong chính trận này và chưa trị điều đó; món có kèm sát thương được ưu tiên.
-  const hits = !front || role(core, draft.me, draft.lane).harm >= HARM, around = but => [...out.runes, out.boots.name, out.spells[1], out.items[0].name, ...out.items.filter(i => i.at && i.cause).map(i => i.name)].filter(n => n !== but);
+  const hits = !front || damageRank(core, draft.me, draft.lane) >= HARM, around = but => [...out.runes, out.boots.name, out.spells[1], out.items[0].name, ...out.items.filter(i => i.at && i.cause).map(i => i.name)].filter(n => n !== but);
   // Món thủ nằm trong bộ lõi của tướng gây sát thương chỉ giữ chỗ cho việc sống sót: loại sát thương của địch đổi thì món đổi theo. Món thủ có kèm sát thương thì món thay cũng phải kèm sát thương.
   const shelter = (a, b) => hits && [a, b].every(n => plates(core, n) >= 25) && (armed(core, b) || !armed(core, a)) && covers(core, a, 'magic') !== covers(core, b, 'magic');
   /** Trong những lựa chọn thay cho `old`, cái nào tăng giá trị hơn hẳn. */

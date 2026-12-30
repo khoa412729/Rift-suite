@@ -51,7 +51,10 @@ export function trouble(core, me, foe) {
   if (!known(core, me) || !known(core, foe)) return [];
   const out = [], attacks = leansOnAttacks(core, me);
   for (const {key, f} of kitOf(core, foe)) {
-    const [lock] = Object.keys(LOCK).filter(k => f.has.has(k)).map(kind => ({kind, w: LOCK[kind] * Math.min(2.5, lasts(f, kind)) * lands(f) * (key === 'R' ? 1.25 : 1)})).sort((a, b) => b.w - a.w);
+    const locks = Object.keys(LOCK).filter(k => f.has.has(k)).map(kind => ({kind, w: LOCK[kind] * Math.min(2.5, lasts(f, kind)) * lands(f) * (key === 'R' ? 1.25 : 1)})).sort((a, b) => b.w - a.w);
+    const [lock] = locks;
+    // Hai hiệu ứng bắt đầu cùng lúc. Khi giảm được choáng, vẫn phải chờ hết hất tung.
+    if (lock && f.has.has('overlap')) lock.airborne = locks.find(l => l.kind === 'knockup')?.w ?? 0;
     if (lock && key !== 'P') out.push({who: foe, key, group: 'lock', ...lock});
     const deny = attacks && key !== 'P' && Object.keys(DENY).find(k => f.has.has(k));
     // Chiêu đỡ đòn chỉ đáng kể khi chặn được cả loạt đòn đánh; chỉ chặn một chiêu thì không cản được tướng đánh thường.
