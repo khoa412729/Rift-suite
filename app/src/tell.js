@@ -96,7 +96,7 @@ const RIDE = {
   strong: p => `${p.host} đang mạnh nhất đội.`, attacks: p => `${p.host} tận dụng tốc độ đánh và lượng máu hồi tốt nhất đội.`, damage: p => `${p.host} tận dụng lá chắn và lượng máu hồi tốt nhất đội.`,
   safe: p => `${p.host} đứng xa, khó bị khống chế hơn ${p.than}.`, lasts: p => `${p.host} trụ lâu hơn ${p.than} trong giao tranh nên nhận được nhiều máu hồi hơn.`,
 };
-const hostLine = (host, grabs) => grabs.length ? `Bám ${host} ngay khi hội quân, đừng tách đội vì ${join(grabs.slice(0, 2).map(x => x.who))} bắt được ${host} từ xa.` : `Địch khó bắt được ${host} từ xa: cùng ${host} đẩy đường trước khi Baron xuất hiện, quay về khi đội tập hợp.`;
+const hostLine = (host, grabs) => grabs.length ? `Bám ${host} ngay khi hội quân, không tách đội vì ${join(grabs.slice(0, 2).map(x => x.who))} bắt được ${host} từ xa.` : `Địch khó bắt được ${host} từ xa: cùng ${host} đẩy đường trước khi Baron xuất hiện, quay về khi đội tập hợp.`;
 /** Tướng bám vào đồng đội: bám ai, để dành chiêu cho lúc nào, người đó gục thì chuyển sang ai. Tướng khác, hoặc chưa có đồng đội nào, thì trả về null. */
 export function rideLines(data, draft) {
   const p = data.core ? ridePlan(coreOf(data), draft) : null;

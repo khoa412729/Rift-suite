@@ -176,6 +176,8 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 - Urgot không đánh thường trong lúc xả đạn nhưng chiêu vẫn kích hoạt nội tại và hiệu ứng trên đòn. Thời gian hồi từng chân giảm theo cấp nên kiểm đúng chiều giảm, khóa hai đầu 15 và 2 giây, tiếp tục kiểm mọi giá trị tăng như cũ. Nhịp giữa trận vẫn là ước lượng. Với Yuumi, nếu hai người cùng lao vào, nêu đích dùng lá chắn trước. Bỏ câu mở giao tranh trùng, rút hai mẫu 26 và 145 chữ xuống 21 và 132.
 - So với #47, 524/1.367 câu đổi kết quả, 195 chỉ đổi thứ tự, 272 đổi tập món hoặc giày, 65 đổi phép. Chín câu chuyển sang đạt, ba chuyển ngược, còn 28. Nâng sàn cận chiến chí mạng từ 44 lên 47. Tổng 1.339, không đổi đáp án. Đúng chiều 363/500 và 73/111, thứ hạng 0,6977 và 0,6504. Phối hợp 0,7250. Bù đội 244/368 so với 163 khi ẩn đồng đội.
 
+- Lượt [52754463809](https://github.com/khoa412729/Rift-suite/actions/runs/52754463809) chỉ còn một lỗi dùng từ nói ở câu nhắc Yuumi. Đã chuyển sang văn viết, qua cả bốn bài kiểm câu chữ, giữ giới hạn độ dài.
+
 ## Các chặng
 
 Chặng nào cũng phải làm app đổi thấy được. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc. File HTML chỉ gửi cho chủ dự án khi xong hết các chặng (quyết định ngày 25/12/2026); bản trong repo vẫn được dựng lại ở mỗi chặng để kiểm thử.
