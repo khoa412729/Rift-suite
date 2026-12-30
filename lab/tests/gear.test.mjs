@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {revised} from '../revise.js';
 import {gearShift, gearPlan, firstPart, scale} from '../gear.js';
 import {fillTeam, usualTeams, teamOf} from '../score.js';
 import {ridePlan} from '../aid.js';
@@ -347,4 +348,57 @@ test('so riêng tác dụng phòng thủ của cả hai món, không lấy độ
   const more = by.steady(after, cleanse, 'lock', resist);
   assert.ok(Number.isFinite(more) && more > 0);
   assert.equal(by.steady(after, resist, 'lock', cleanse), Infinity);
+});
+
+test('đổi tốc độ di chuyển ở một bản vá không làm mất giới hạn một đôi giày', () => {
+  const next = "Mercury's Treads", have = [...YI.runes, YI.spells[1], YI.items[0]];
+  const shoes = Object.keys(items).filter(n => items[n].boots);
+  const patched = revised(core, {items: shoes.map(name => ({name, facts: [{key: '', was: 'ms45', now: 'ms40'}]}))});
+  const by = scale(patched, {me: 'Master Yi', lane: 'jungle', enemies: TEAMS.magic}, YI);
+  for (const name of shoes) {
+    assert.match(patched.items[name], /\bms40\b/);
+    assert.deepEqual(by.weigh([...have, name], next), by.weigh(have, next), name);
+  }
+  const other = 'Heartsteel', c = {...core, items: {...core.items, [other]: core.items[other] + ' ms45'}};
+  const regular = scale(c, {me: 'Master Yi', lane: 'jungle', enemies: TEAMS.magic}, YI);
+  assert.notEqual(regular.weigh([...have, other], next).got, regular.weigh(have, next).got);
+});
+
+/** Giá trị có thể đổi vì ai đó làm đội địch bớt sát thương, hoặc khiến người khác sống lâu hơn.
+ *  Đó chưa phải bằng chứng chính họ gây khống chế, áp sát hay hồi máu. */
+function reason(me, lane, enemies, name) {
+  const b = core.builds[me][lane], have = [...b.runes, b.boots, ...b.items.slice(0, 3)];
+  return scale(core, {me, lane, enemies}, b).cause(have, name);
+}
+
+test('Kiệt Sức chỉ nêu người áp sát có thật kể cả lúc đội địch còn thiếu', () => {
+  const seen = {dragon: "Cho'Gath"}, why = enemies => reason('Jinx', 'dragon', enemies, 'Exhaust');
+  assert.equal(why(seen), null);
+  assert.deepEqual(why({...seen, baron: 'Kayle', jungle: 'Zed'}).who, ['Zed']);
+  const enemies = five('Ornn', 'Sion', 'Galio', "Cho'Gath", 'Braum'), found = why(enemies);
+  const divers = teamOf(core, 'Jinx', enemies, enemies).foes.filter(f => f.dives).map(f => f.name);
+  assert.ok(found.who.includes('Galio') && found.who.every(n => divers.includes(n)));
+});
+
+test('Thanh Tẩy không quy khống chế cho người chỉ hất tung hay đẩy lùi', () => {
+  const enemies = five('Kalista', 'Hecarim', 'Vladimir', 'Tristana', 'Seraphine');
+  const found = reason('Galio', 'mid', enemies, 'Cleanse');
+  assert.ok(found.who.includes('Seraphine') && !found.who.includes('Kalista') && !found.who.includes('Tristana'));
+});
+
+test('Vết Thương Sâu không quy công hồi máu cho người chỉ có lá chắn', () => {
+  const enemies = five('Vayne', 'Diana', 'Ekko', 'Twitch', 'Nautilus');
+  const found = reason("Kog'Maw", 'dragon', enemies, 'Mortal Reminder');
+  assert.ok(found.who.includes('Vayne') && !found.who.includes('Nautilus'));
+});
+
+test('hiệu ứng hữu ích nhưng thay từng địch đều có lợi hơn thì chưa có người để nêu tên', () => {
+  const me = 'Ezreal', lane = 'mid', b = core.builds[me][lane], name = 'Guardian Angel';
+  const have = [...b.runes, b.boots, b.spells[1], b.items[0]];
+  const seen = {baron: 'Fiora', jungle: 'Master Yi', mid: 'Viktor'};
+  const by = scale(core, {me, lane, enemies: seen, allies: {baron: 'Wukong', jungle: 'Diana', dragon: 'Miss Fortune', support: 'Sett'}, bans: ['Camille', 'Caitlyn', 'Zilean']}, b);
+  assert.equal(by.why(have, name).kind, 'burst');
+  assert.equal(by.cause(have, name), null);
+  const known = scale(core, {me, lane, enemies: five('Garen', 'Lillia', 'Jayce', 'Draven', 'Nami')}, b);
+  assert.ok(known.cause(have, name).who.length);
 });

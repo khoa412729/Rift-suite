@@ -29,12 +29,17 @@ function NowDo({m, x, live, set}) {
 }
 function NowBuy({x, live, set}) {
   const {data, s} = useApp(), vn = vnOf(data), {kit} = x, others = Object.keys(data.items).filter(n => canBuy(data.items, s.playerRole, live.bought, n) && !kit.items.some(i => i.name === n)).sort((a, b) => vn(a).localeCompare(vn(b), 'vi')), tap = n => set({bought: live.bought.includes(n) ? live.bought.filter(y => y !== n) : [...live.bought, n]});
+  // Món nhiệm vụ tự nâng cấp nên không hiện ở “Mua tiếp”, nhưng người chơi có thể bán rồi ghi món khác.
+  const full = live.bought.length === 6, more = !full && others.length > 0;
+  const quest = !kit.next && kit.items.find(i => !i.owned && data.items[i.name].group === 'quest');
+  const count = full ? 'Đã đủ trang bị.' : `Đã ghi ${live.bought.length}/6 món.${quest ? ' Món nhiệm vụ tự nâng cấp.' : ''}`;
   return html`<${Module} title="Mua tiếp" icon="shield" id="now-buy">
     <div aria-live="polite">${kit.next ? html`<div class="next-buy" id="next-buy" data-next=${kit.next.name}><${Glyph} name=${kit.next.name} size=${54} /><div><strong>${vn(kit.next.name)}</strong>${(kit.next.why || kit.why) && html`<p>${kit.next.why ?? kit.why}</p>`}</div></div>${kit.next.early && html`<p id="buy-early" class="buy-early"><${Glyph} name=${kit.next.early.name} size=${30} /><span>${kit.next.early.text}</span></p>`}`
-      : html`<p id="kit-full">${`Đã đủ trang bị. ${kit.upgrade ? `Nâng cấp ${vn(kit.upgrade.name)} trước (${golds(kit.upgrade.gold)} vàng)${kit.trades.length ? ', sau đó có thể đổi:' : '.'}` : kit.trades.length ? 'Khi còn dư vàng, có thể đổi:' : 'Không cần đổi thêm.'}`}</p>${kit.trades.length > 0 && html`<ul class="swaps">${kit.trades.map(t => html`<li key=${t.item}><${Glyph} name=${t.out} size=${34} /><${Icon} name="arrow-right" size=${15} /><${Glyph} name=${t.item} size=${34} /><span>${t.when}<small>${vn(t.item)} thay ${vn(t.out)}</small></span></li>`)}</ul>`}`}</div>
+      : html`<p id=${full ? 'kit-full' : 'kit-count'}>${`${count} ${kit.upgrade ? `Nâng cấp ${vn(kit.upgrade.name)} trước (${golds(kit.upgrade.gold)} vàng)${kit.trades.length ? ', sau đó có thể đổi:' : '.'}` : kit.trades.length ? 'Khi còn dư vàng, có thể đổi:' : 'Không cần đổi thêm.'}`}</p>${kit.trades.length > 0 && html`<ul class="swaps">${kit.trades.map(t => html`<li key=${t.item}><${Glyph} name=${t.out} size=${34} /><${Icon} name="arrow-right" size=${15} /><${Glyph} name=${t.item} size=${34} /><span>${t.when}<small>${vn(t.item)} thay ${vn(t.out)}</small></span></li>`)}</ul>`}`}</div>
     <h3 class="label">Chạm vào món đã mua</h3>
     <ol class="items">${kit.items.map((i, k) => html`<li key=${i.name}><button type="button" class=${cx('item', i.owned && 'owned', kit.next?.name === i.name && 'on')} aria-pressed=${i.owned} data-item=${i.name} onClick=${() => tap(i.name)}><span class="item-n">${i.owned ? html`<${Icon} name="check" size=${16} />` : k + 1}</span><${Glyph} name=${i.name} size=${44} /><small>${vn(i.name)}</small></button></li>`)}</ol>
-    ${kit.next && html`<${Fold} label="Đã mua món khác"><div class="fields"><select id="bought-other" aria-label="Món đã mua ngoài danh sách" value="" onChange=${e => { if (e.target.value) tap(e.target.value); e.target.value = ''; }}><option value="">Chọn món đã mua</option>${others.map(n => html`<option key=${n} value=${n}>${vn(n)}</option>`)}</select></div><//>`}
+    ${quest && more && html`<p class="note">Nếu đã bán ${vn(quest.name)}, hãy ghi món thay thế bên dưới.</p>`}
+    ${more && html`<${Fold} label="Đã mua món khác"><div class="fields"><select id="bought-other" aria-label="Món đã mua ngoài danh sách" value="" onChange=${e => { if (e.target.value) tap(e.target.value); e.target.value = ''; }}><option value="">Chọn món đã mua</option>${others.map(n => html`<option key=${n} value=${n}>${vn(n)}</option>`)}</select></div><//>`}
   <//>`;
 }
 function NowFight({m, x, live, set}) {
