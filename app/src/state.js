@@ -1,5 +1,6 @@
 // Trạng thái của một trận: một nơi duy nhất giữ những gì người chơi đã nhập. Mọi gợi ý đều tính lại từ đây. Hàm thuần.
 import {LANES} from './base.js';
+import {purchases} from './shop.js';
 
 export const VERSION = 4;
 export const STAGES = ['setup', 'ban', 'pick', 'ready', 'live'];
@@ -86,7 +87,10 @@ const swapIn = (l, i, v) => l.map((x, k) => k === i ? v : x);
 /** Đổi tướng của bạn thì trang bị đã mua không còn đúng nữa. */
 export function reduce(s, a) {
   const next = change(s, a);
-  return a.type !== 'LOAD' && next.live.bought.length && mineOf(next) !== mineOf(s) ? {...next, live: {...next.live, bought: []}} : next;
+  if (a.type === 'LOAD' || !next.live.bought.length) return next;
+  if (mineOf(next) !== mineOf(s)) return {...next, live: {...next.live, bought: []}};
+  if (a.items && next.playerRole !== s.playerRole) return {...next, live: {...next.live, bought: purchases(a.items, next.playerRole, next.live.bought)}};
+  return next;
 }
 function change(s, a) {
   switch (a.type) {
@@ -140,11 +144,15 @@ function change(s, a) {
 const PAST = 30, QUIET = ['GOTO', 'CONFIRM', 'OVERRIDE'];
 /** Trận kèm các bước trước đó để hoàn tác. Chuyển bước hay đổi cách xem thì không tính là một thay đổi. */
 export function history(h, a) {
-  if (a.type === 'UNDO') return h.past.length ? {now: h.past.at(-1), past: h.past.slice(0, -1)} : h;
-  // Dữ liệu vừa bỏ một tướng: tướng đó cũng phải rời khỏi trận và mọi bước hoàn tác.
-  if (a.type === 'DATA') { const fix = s => readState(s, a.data).state; return {now: fix(h.now), past: h.past.map(fix)}; }
+  if (a.type === 'UNDO') return h.past.length ? {...h.past.at(-1), past: h.past.slice(0, -1)} : h;
+  const updates = a.updates ?? h.updates;
+  // Mở tệp thay cả dữ liệu và trận. Xóa tướng sau đó chỉ ảnh hưởng tới các bước trên cùng bộ dữ liệu.
+  if (a.type === 'DATA') {
+    const fix = s => readState(s, a.data).state;
+    return {now: fix(h.now), updates, past: h.past.map(x => x.updates === h.updates ? {now: fix(x.now), updates} : x)};
+  }
   const now = reduce(h.now, a);
-  return now === h.now ? h : {now, past: QUIET.includes(a.type) ? h.past : [...h.past.slice(1 - PAST), h.now]};
+  return now === h.now ? h : {now, updates, past: QUIET.includes(a.type) ? h.past : [...h.past.slice(1 - PAST), {now: h.now, updates: h.updates}]};
 }
 
 const list = x => Array.isArray(x) ? x : [];
@@ -156,15 +164,18 @@ function fromV2(raw, pool) {
     draft[`${mark}${i + 1}`] = {champion, role: LANES.find(l => champion && raw.fixed?.[side]?.[l] === champion) ?? null};
   }
   const picked = Object.values(draft).some(x => x.champion), begun = picked || list(raw.bans).length > 0;
-  return {draftSide: first ? 'first' : 'second', pickOrder: (raw.slot ?? 0) + 1, playerRole: raw.lane, intendedPrimary: raw.plan ?? null, championPool: pool, allyBans: ours, enemyBans: foes, myBan: raw.myBan, draft, confirmed: {setup: begun, ban: picked}, stage: picked ? 'pick' : begun ? 'ban' : 'setup'};
+  return {draftSide: first ? 'first' : 'second', pickOrder: Number.isInteger(raw.slot) ? raw.slot + 1 : 1, playerRole: raw.lane, intendedPrimary: raw.plan ?? null, championPool: pool, allyBans: ours, enemyBans: foes, myBan: raw.myBan, draft, confirmed: {setup: begun, ban: picked}, stage: picked ? 'pick' : begun ? 'ban' : 'setup'};
 }
 
 /** Đọc lại một trận đã lưu hoặc được nhập vào. Phần sai thì bỏ và ghi lại lý do, không làm hỏng cả trận. */
 export function readState(given, data, {pool = null} = {}) {
   if (!given || typeof given !== 'object' || Array.isArray(given)) return {state: null, issues: ['Nội dung này không phải một trận đã lưu.']};
+  if (given.v > VERSION) return {state: null, issues: ['Trận này thuộc phiên bản mới hơn.']};
+  const shape = given.v === 2 ? [given.allies, given.enemies, given.bans].some(Array.isArray)
+    : Array.isArray(given.championPool) || Array.isArray(given.allyBans) || ORDER.some(id => given.draft?.[id]);
+  if (!shape) return {state: null, issues: ['Không tìm thấy dữ liệu trận trong nội dung này.']};
   const raw = given.v === 2 ? fromV2(given, pool ?? []) : given;
-  if (!raw.draft && !raw.championPool && !raw.allyBans) return {state: null, issues: ['Không tìm thấy dữ liệu trận trong nội dung này.']};
-  const issues = [], known = n => typeof n === 'string' && Object.hasOwn(data.champions, n), o = raw.overrides ?? {}, short = n => String(n).slice(0, 24);
+  const issues = [], known = n => typeof n === 'string' && Object.hasOwn(data.champions, n), o = raw.overrides ?? {}, short = n => typeof n === 'string' ? n.slice(0, 24) : 'sai kiểu dữ liệu';
   const s = newState({matchId: Number.isInteger(raw.matchId) && raw.matchId > 0 ? raw.matchId : 1});
   s.draftSide = ['first', 'second'].includes(raw.draftSide) ? raw.draftSide : null;
   s.sideGuessed = raw.sideGuessed === true && s.draftSide !== null;
@@ -192,13 +203,15 @@ export function readState(given, data, {pool = null} = {}) {
     const row = raw.draft?.[id], name = row?.champion, role = LANES.includes(row?.role) ? row.role : null;
     if (name && (!known(name) || bans.includes(name) || used.has(name))) { issues.push(`Đã bỏ tướng không hợp lệ ở lượt ${id}: ${short(name)}.`); continue; }
     if (name) used.add(name);
-    s.draft[id] = {champion: name ?? null, role: role && !roles[id[0]].has(role) ? role : null};
+    s.draft[id] = {champion: name || null, role: role && !roles[id[0]].has(role) ? role : null};
     if (role) roles[id[0]].add(role);
   }
   s.confirmed = {setup: Boolean(raw.confirmed?.setup) && setupReady(s), ban: Boolean(raw.confirmed?.ban), pick: Boolean(raw.confirmed?.pick) && draftDone(s)};
   s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), meta: METAS.includes(o.meta) ? o.meta : 1};
   s.stage = STAGES.includes(raw.stage) ? raw.stage : 'setup';
-  s.live = {...raw.live, bought: list(raw.live?.bought).filter(n => typeof n === 'string' && Object.hasOwn(data.items, n) && !data.items[n].start)};
+  const saved = list(raw.live?.bought), bought = mineOf(s) ? purchases(data.items, s.playerRole, saved) : [];
+  if (bought.length !== saved.length) issues.push('Đã bỏ trang bị đã mua không hợp lệ.');
+  s.live = {...raw.live, bought};
   return {state: settle(s), issues};
 }
 

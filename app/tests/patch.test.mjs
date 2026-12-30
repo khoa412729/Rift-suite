@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, draft} from './load.mjs';
 import {readPatch, readRates, readPaste, applyUpdates, restoreUpdates, noUpdates, patchEffect} from '../src/patch.js';
-import {scorePick, chores} from '../src/pick.js';
+import {scorePick, chores, suggestBans, assignLanes} from '../src/pick.js';
+import {makeBuild} from '../src/build.js';
 
 // Đoạn mẫu tự viết theo đúng bố cục trang của Riot, không chép nguyên văn.
 const EN = `WILD RIFT PATCH NOTES 7.9X
@@ -208,4 +209,81 @@ test('tướng tự thêm chưa có trong Core: phần tính sẵn bỏ qua, cá
   const d = applyUpdates(data, {...noUpdates(), champions: {Zaahen: {like: 'Aatrox', lanes: ['baron']}}});
   assert.equal(chores(d).length, chores(data).length);
   for (const job of chores(d)) job();
+});
+
+test('dán bảng Tencent phải đúng ngày, đơn vị và đủ đường để Lab bốc được đội mẫu', () => {
+  const row = {hero_id: Object.keys(data.heroes).find(k => data.heroes[k] === 'Garen'), win_rate: 0.5, appear_rate: 0.05, forbid_rate: 0, dtstatdate: '20261230'};
+  const json = rows => JSON.stringify({data: {2: {2: rows}}});
+  for (const rows of [{}, [null], ...[{dtstatdate: '20261232'}, {dtstatdate: null}, {win_rate: null}, {win_rate: ''}, {appear_rate: -0.1}, {forbid_rate: 2}, {win_rate: 55}].map(bad => [{...row, ...bad}])]) {
+    assert.equal(readRates(data, json(rows)), null, JSON.stringify(rows));
+  }
+  assert.equal(readPaste(data, json([row])).kind, 'sparse', 'một tướng không thể thay bảng năm đường');
+  const withOne = applyUpdates(data, {...noUpdates(), champions: {Mới: {like: 'Vi', lanes: ['jungle']}}});
+  const r = readRates(withOne, json([row, {...row, hero_id: '99999'}]));
+  assert.deepEqual(r.unknown, ['mã 99999'], 'không suy ra mã từ việc có đúng một tướng tự thêm');
+  assert.equal(r.meta.lanes.baron.Mới, undefined);
+  assert.equal(readRates(data, 'baron,Garen,52,5,3,2'), null, 'dấu phẩy thập phân lẫn dấu ngăn cột thì không đoán');
+});
+
+test('CSV thay ngày số liệu của đúng tướng và đường đã ghi, cả sau khi tải lại', () => {
+  const u = {...noUpdates(), patches: [{v: '9.9', date: '2027-02-03', champions: [{name: 'Vi', dir: 1}, {name: 'Garen', dir: 1}], items: []}]};
+  const first = applyUpdates(data, u), p = readRates(first, 'jungle,Vi,50,3,1', '2027-02-06');
+  const next = applyUpdates(data, {...u, meta: p.meta}), q = readRates(next, 'mid,Ahri,51,5,1', '2027-02-07');
+  const loaded = applyUpdates(data, restoreUpdates(data, JSON.stringify({...u, meta: q.meta})));
+  for (const d of [next, loaded]) {
+    assert.equal(patchEffect(d, 'Vi', 'jungle'), null);
+    assert.deepEqual(patchEffect(d, 'Vi', 'baron'), patchEffect(first, 'Vi', 'baron'));
+    assert.deepEqual(patchEffect(d, 'Garen', 'baron'), {dir: 1, v: '9.9'});
+    assert.equal(d.meta.date, data.meta.date, 'không nâng ngày cả bảng');
+  }
+});
+
+test('bảng tự nhập có lượt chọn 0%, cấm 100% hoặc tướng chỉ xuất hiện ở đường lạ vẫn xếp đủ người và tính điểm hữu hạn', () => {
+  const {meta} = readRates(data, 'mid,Bard,52,12,1\njungle,Amumu,50,0,100\nbaron,Garen,55,0,1', '2027-02-06'), d = applyUpdates(data, {...noUpdates(), meta});
+  const bans = suggestBans(d, draft({lane: 'baron', plan: 'Aatrox'}), 200);
+  assert.equal(bans.find(x => x.name === 'Bard').lane, 'mid');
+  assert.ok(bans.every(x => Number.isFinite(x.score)));
+  assert.deepEqual(assignLanes(d, ['Garen'], {}, ['baron']), {baron: 'Garen'});
+});
+
+test('mượn bộ cho tướng tự thêm phải đúng vị trí, kể cả giày và món nhiệm vụ', () => {
+  const lanes = Object.keys(data.meta.lanes);
+  for (const like of Object.keys(data.builds)) {
+    const d = applyUpdates(data, {...noUpdates(), champions: {Mới: {like, lanes}}});
+    for (const lane of lanes) {
+      const b = d.builds.Mới[lane], at = `${like} ${lane}`;
+      assert.equal(b.spells.includes('Smite'), lane === 'jungle', at);
+      assert.equal(new Set(b.spells).size, 2, at);
+      assert.ok(d.items[b.boots].boots, at);
+      assert.equal(new Set(b.items).size, 5, at);
+      assert.equal(b.items.filter(n => d.items[n].group === 'quest').length, Number(lane === 'support'), at);
+      if (lane === 'support') assert.equal(d.items[b.items[0]].group, 'quest', at);
+    }
+  }
+});
+
+test('tệp lưu có bộ tự chỉnh sai luật thì bỏ đúng bộ, kể cả trùng nhóm hoặc giày ở ô khác', () => {
+  const {items, boots} = data.builds.Garen.baron, key = 'Garen|baron';
+  const open = b => restoreUpdates(data, JSON.stringify({...noUpdates(), builds: {[key]: b}})).builds;
+  const good = {items, boots};
+  assert.deepEqual(open(good), {[key]: good});
+  for (const bad of [{items, boots: 'Eclipse'}, {items: Array(5).fill('Eclipse'), boots}, ...['Boots of Mana', 'Long Sword', 'Black Mist Scythe', 'Mortal Reminder'].map(n => ({items: [n, ...items.slice(1)], boots}))]) {
+    assert.deepEqual(open(bad), {}, JSON.stringify(bad));
+  }
+});
+
+test('bỏ một món nhiệm vụ vẫn giữ món nhiệm vụ ở ô đầu, kể cả khi mượn bộ', () => {
+  for (const removed of ['Black Mist Scythe', 'Bulwark of the Mountain']) {
+    const d = applyUpdates(data, {...noUpdates(), gone: [removed]});
+    for (const b of Object.values(d.builds)) if (b.support) assert.equal(d.items[b.support.items[0]].group, 'quest');
+    assert.equal(d.items[makeBuild(d, draft({me: 'Garen', lane: 'support'})).items[0].name].group, 'quest');
+  }
+});
+
+test('tệp loại hết giày hoặc cả hai món nhiệm vụ không được làm hỏng mọi bộ trang bị', () => {
+  for (const gone of [Object.keys(data.items).filter(n => data.items[n].boots), ['Black Mist Scythe', 'Bulwark of the Mountain']]) {
+    const issues = [], u = restoreUpdates(data, {...noUpdates(), gone}, issues);
+    assert.deepEqual(u.gone, []);
+    assert.ok(issues.length);
+  }
 });

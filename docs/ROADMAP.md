@@ -75,6 +75,10 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 - Trong trận, khi Zed vừa mạnh vừa vắng, mục giao tranh bỏ Zed nhưng mục Nên làm vẫn dặn Yi giữ chiêu 1 để né Zed. Nay Lab xét người đang có mặt khi giao việc và vẫn xét cả đội hình khi mua đồ. Khi mỗi bên còn một người, không suy ra lợi thế đấu tay đôi từ giá trị của người vắng. Khi chưa nhập người đi rừng, không gọi Baron dựa vào giả định đối phương không cướp được. Người đi rừng vắng cũng không chứng minh rừng trống.
 - Năm ca mới đều hỏng ở mốc đầu, đạt sau khi sửa. Thử thêm đủ 512 tập người vắng của một trận. Đây là kiểm tra tính nhất quán, chưa đo xác suất lấy được mục tiêu. Còn phải đối chiếu dữ liệu, kiểm tra các lối lên đồ và chạy hồi quy trên sản phẩm đã gộp.
 
+- [#48](https://github.com/khoa412729/Rift-suite/pull/48) đã gộp ở `28aa87d`. Kiểm tiếp dữ liệu người chơi nhập vào Strat cho thấy một dòng sửa tay từng làm đổi ngày của cả bảng. Nay giữ ngày theo dòng, không suy tên từ mã Tencent lạ, bỏ bảng thiếu người để ghép đường. Bảng chỉ có một đường lạ cho tướng, tỉ lệ chọn 0% hay cấm 100% đều phải cho kết quả hữu hạn.
+- Hoàn tác sau mở tệp nay lấy lại cả trận lẫn dữ liệu của trận. Khi hết chỗ lưu, app báo cho người chơi và giữ lượt mới nhất nếu tải lại trong cùng thẻ. Khi gặp định dạng mới hơn thì không ghi đè lên máy. Vẫn cần lưu ra tệp trước khi đóng thẻ nếu trình duyệt chặn ghi.
+- Thêm tướng theo 144 mẫu ở cả năm vị trí từng có 177/720 bộ sai quy tắc, nay còn 0. Lần lượt bỏ 112 món không phải món khởi đầu trên 207 bộ, số trường hợp mất món nhiệm vụ giảm từ 39/23.184 xuống 0. Nhập lại được 207/207 bộ gốc. Các phép thử này chỉ kiểm tra ô đồ, nhóm đồ, món nhiệm vụ và Trừng Phạt.
+
 ## Các chặng
 
 Chặng nào cũng phải làm app đổi thấy được. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc. File HTML chỉ gửi cho chủ dự án khi xong hết các chặng (quyết định ngày 25/12/2026); bản trong repo vẫn được dựng lại ở mỗi chặng để kiểm thử.

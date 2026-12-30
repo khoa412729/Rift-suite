@@ -1,9 +1,9 @@
 // Cập nhật dữ liệu ngay trong ứng dụng: dán patch notes hoặc bảng tỉ lệ thắng, thêm tướng và trang bị mới, bỏ trang bị đã bị xóa.
 import {html, Face, Glyph, Btn, Fold, Segmented, date, useApp, useEffect, useMemo, useRef, useState, LANE_NAME} from './kit.js';
 import {LANES, join} from '../src/base.js';
-import {readPaste, freshPatches, applyUpdates, withPatch, hasFacts} from '../src/patch.js';
+import {readPaste, freshPatches, applyUpdates, withPatch, hasFacts, usableName} from '../src/patch.js';
+import {canRemove} from '../src/shop.js';
 import {adviceShift} from '../src/shift.js';
-import {search} from '../src/search.js';
 import {roster} from '../src/advise.js';
 
 const PAGE = {notes: 'https://wildrift.leagueoflegends.com/vi-vn/news/game-updates/', rates: 'https://mlol.qt.qq.com/go/lgame_battle_info/hero_rank_list_v2'}, DIR = [[1, 'Được tăng'], [0, 'Không đổi'], [-1, 'Bị giảm']];
@@ -22,9 +22,11 @@ function Shift({patch}) {
 /** Ứng dụng đọc được gì từ đoạn vừa dán; chỉnh lại được trước khi áp dụng. */
 function Found({x, onChange, onApply, onCancel}) {
   const {data} = useApp(), buttons = html`<div class="row"><${Btn} kind="gold" id="paste-apply" onClick=${onApply}>Áp dụng<//><${Btn} onClick=${onCancel}>Hủy<//></div>`;
-  const unknown = l => l.length > 0 && html`<p class="note bad">Chưa có trong dữ liệu: ${l.join(', ')}. Thêm ở mục “Tướng và trang bị mới” bên dưới.</p>`;
+  const unknown = l => l.length > 0 && html`<p class="note bad">Chưa có trong dữ liệu: ${l.join(', ')}. Thêm tướng hoặc trang bị rồi dán lại. Với mã chưa rõ, nhập riêng theo tên tướng.</p>`;
   if (x.kind === 'empty') return html`<div class="found"><h4>Bản ${x.v} không thay đổi tướng hay trang bị</h4><p>Không cần cập nhật. Nếu bài viết có phần tướng hoặc trang bị, hãy sao chép lại toàn bộ trang rồi dán lại.</p></div>`;
+  if (x.kind === 'sparse') return html`<div class="found"><h4>Bảng chưa đủ tướng cho cả năm vị trí</h4><p>Hãy sao chép toàn bộ bảng hoặc nhập từng dòng theo mẫu “Baron,Garen,thắng,chọn,cấm” với ba tỉ lệ phần trăm.</p></div>`;
   if (x.kind === 'none') return html`<div class="found"><h4>Không đọc được nội dung này</h4><p>Hãy sao chép toàn bộ trang, từ tiêu đề tới hết phần trang bị.</p></div>`;
+  if (x.kind === 'rates' && x.changed) return html`<div class="found"><h4>Cập nhật ${x.changed} dòng tỉ lệ thắng</h4><p>Các dòng khác giữ nguyên số liệu và ngày cũ.</p>${unknown(x.unknown)}${buttons}</div>`;
   if (x.kind === 'rates') return html`<div class="found"><h4>Bảng tỉ lệ thắng ngày ${date(x.meta.date)}</h4><p>${LANES.map(l => `${LANE_NAME[l]} ${Object.keys(x.meta.lanes[l]).length} tướng`).join(', ')}.</p>${unknown(x.unknown)}${buttons}</div>`;
   const {patch} = x, turn = (kind, i, dir) => onChange({...x, patch: {...patch, [kind]: patch[kind].map((c, k) => k === i ? {...c, dir} : c)}});
   const rows = (kind, label) => patch[kind].length > 0 && html`<h3 class="label">${label}</h3><ul class="changes">${patch[kind].map((c, i) => html`<li key=${c.name}>${kind === 'items' ? html`<${Glyph} name=${c.name} size=${32} />` : html`<${Face} name=${c.name} size=${32} />`}<span>${kind === 'items' ? data.items[c.name].vn : c.name}${c.lanes && html`<small>chỉ khi đi rừng</small>`}</span><select value=${Math.sign(c.dir)} class=${c.dir > 0 ? 'ok' : c.dir < 0 ? 'bad' : ''} aria-label=${`${c.name} thay đổi`} onChange=${e => turn(kind, i, Number(e.target.value))}>${DIR.map(([d, t]) => html`<option key=${d} value=${d}>${t}</option>`)}</select></li>`)}</ul>`;
@@ -34,11 +36,12 @@ function Found({x, onChange, onApply, onCancel}) {
 const Choice = ({id, label, list}) => html`<label><span>${label}</span><select id=${id} name=${id}>${list.map(([v, t]) => html`<option key=${v} value=${v}>${t}</option>`)}</select></label>`;
 
 export function UpdateBox() {
-  const {data, updates, setUpdates, say, s, act} = useApp(), [paste, setPaste] = useState(null), box = useRef(null), names = useMemo(() => roster(data), [data]), goods = useMemo(() => Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), [data]);
-  const fresh = freshPatches(data), latest = data.patches[0], clear = () => { setPaste(null); box.current.value = ''; };
+  const {base, data, updates, setUpdates, say, s, act} = useApp(), [paste, setPaste] = useState(null), box = useRef(null), names = useMemo(() => roster(data), [data]), goods = useMemo(() => Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), [data]);
+  const edited = Object.values(data.meta.edited ?? {}).sort(), fresh = freshPatches(data), latest = data.patches[0], clear = () => { setPaste(null); box.current.value = ''; };
   const read = text => {
     if (!text.trim()) return setPaste(null);
-    const x = readPaste(data, text, new Date().toLocaleDateString('en-CA'));
+    const today = new Date();
+    const x = readPaste(data, text, new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
     setPaste(x.kind === 'patch' ? {...x, old: !hasFacts(x.patch) && !freshPatches({...data, patches: [x.patch]}).length} : x);
   };
   const apply = () => {
@@ -47,25 +50,34 @@ export function UpdateBox() {
   const form = run => e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.currentTarget)); if (run(f)) e.currentTarget.reset(); };
   const addChampion = f => {
     const name = f['nc-name'].trim();
-    if (!name || search(data, name, 200).some(n => n.toLowerCase() === name.toLowerCase())) { say(name ? 'Tướng này đã có trong dữ liệu.' : 'Chưa nhập tên tướng.'); return false; }
-    setUpdates({...updates, champions: {...updates.champions, [name]: {like: f['nc-like'], lanes: [f['nc-lane']]}}}); say(`Đã thêm ${name}.`); return true;
+    if (!usableName(name)) { say('Hãy nhập tên tướng hợp lệ.'); return false; }
+    if (names.some(n => n.toLowerCase() === name.toLowerCase())) { say('Tướng này đã có trong dữ liệu.'); return false; }
+    setUpdates({...updates, champions: {...updates.champions, [name]: {like: data.champions[f['nc-like']].like ?? f['nc-like'], lanes: [f['nc-lane']]}}}); say(`Đã thêm ${name}.`); return true;
   };
   const addItem = f => {
     const name = f['ni-name'].trim();
-    if (!name || Object.entries(data.items).some(([n, i]) => [n, i.vn].some(x => x.toLowerCase() === name.toLowerCase()))) { say(name ? 'Trang bị này đã có trong dữ liệu.' : 'Chưa nhập tên trang bị.'); return false; }
-    setUpdates({...updates, items: {...updates.items, [name]: {like: f['ni-like']}}}); say(`Đã thêm ${name}.`); return true;
+    if (!usableName(name)) { say('Hãy nhập tên trang bị hợp lệ.'); return false; }
+    if (Object.entries({...base.items, ...data.items}).some(([n, i]) => [n, i.vn].some(x => x.toLowerCase() === name.toLowerCase()))) { say('Trang bị này đã có trong dữ liệu.'); return false; }
+    setUpdates({...updates, items: {...updates.items, [name]: {like: data.items[f['ni-like']].like ?? f['ni-like']}}}); say(`Đã thêm ${name}.`); return true;
   };
-  const dropItem = f => { const n = f['og-name']; if (updates.items[n]) say('Trang bị này do bạn thêm, hãy xóa trong danh sách bên dưới.'); else { setUpdates({...updates, gone: [...updates.gone, n]}); say(`Đã loại ${data.items[n].vn} khỏi mọi bộ trang bị.`); } return false; };
+  const dropItem = f => {
+    const n = f['og-name'], gone = [...updates.gone, n];
+    if (updates.items[n]) say('Trang bị này do bạn thêm, hãy xóa trong danh sách bên dưới.');
+    else if (!canRemove(base, gone)) say('Cần giữ đủ năm món, một đôi giày và món nhiệm vụ cho hỗ trợ.');
+    else { setUpdates({...updates, gone}); say(`Đã loại ${data.items[n].vn} khỏi mọi bộ trang bị.`); }
+    return false;
+  };
   const without = (kind, k) => { const {[k]: _, ...rest} = updates[kind]; return {...updates, [kind]: rest}; };
   const own = [
+    ...Object.keys(updates.builds).map(k => [k, `${k.split('|')[0]}, ${LANE_NAME[k.split('|')[1]]}: trang bị tự chỉnh`, () => without('builds', k)]),
     ...Object.entries(updates.champions).map(([n, c]) => [n, `${n}: tính theo ${c.like}, vị trí ${join(c.lanes.map(l => LANE_NAME[l]))}`, () => without('champions', n)]),
     ...Object.entries(updates.items).map(([n, c]) => [n, `${n}: tính theo ${data.items[c.like]?.vn ?? c.like}`, () => without('items', n)]),
-    ...updates.gone.map(n => [n, `${data.core.items[n]?.vn ?? n}: đã bị loại khỏi trò chơi`, () => ({...updates, gone: updates.gone.filter(x => x !== n)})]),
-    ...Object.keys(updates.builds).map(k => [k, `${k.split('|')[0]}, ${LANE_NAME[k.split('|')[1]]}: trang bị tự chỉnh`, () => without('builds', k)]),
+    ...updates.gone.map(n => [n, `${base.items[n].vn}: đã bị loại khỏi trò chơi`, () => ({...updates, gone: updates.gone.filter(x => x !== n)})]),
     ...updates.patches.map(p => [p.v, `Bản ${p.v}: ${p.champions.length} tướng, ${p.items.length} trang bị`, () => ({...updates, patches: updates.patches.filter(x => x.v !== p.v)})]),
-    ...updates.meta ? [['meta', `Tỉ lệ thắng ngày ${date(updates.meta.date)}, ${updates.meta.source}`, () => ({...updates, meta: null})]] : [],
+    ...updates.meta ? [['meta', edited.length ? `Bảng tỉ lệ thắng và ${edited.length} dòng tự nhập` : `Tỉ lệ thắng ngày ${date(updates.meta.date)}, ${updates.meta.source}`, () => ({...updates, meta: null})]] : [],
   ];
   return html`<div class="update"><p>${latest ? html`Bản mới nhất đã ghi nhận: <strong>${latest.v}</strong>${latest.date ? `, ${date(latest.date)}` : ''}.` : 'Chưa ghi nhận bản cập nhật nào.'} Tỉ lệ thắng: ${data.meta.source}, ${data.meta.tier}, tính tới ngày ${date(data.meta.date)}.</p>
+    ${edited.length > 0 && html`<p class="note">Đã thay ${edited.length} dòng bằng số liệu tự nhập, lần gần nhất ngày ${date(edited.at(-1))}.</p>`}
     ${fresh.length > 0 && html`<p class="note">Bản ${join(fresh.map(p => p.v))} chưa phản ánh đầy đủ trong tỉ lệ thắng, nên gợi ý được điều chỉnh theo các tướng được tăng hoặc bị giảm sức mạnh.</p>`}
     <h3 class="label">Dán bản cập nhật hoặc tỉ lệ thắng</h3>
     <p>Mở <${Out} to=${PAGE.notes}>trang cập nhật của Riot<//> hoặc <${Out} to=${PAGE.rates}>số liệu của Tencent<//>, sao chép toàn bộ trang rồi dán vào đây.</p>

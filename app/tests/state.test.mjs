@@ -219,3 +219,29 @@ test('sửa bên chọn khi đã ghi tướng: đội ta vẫn là đội ta, b�
   const both = reduce(s, {type: 'SETUP', change: {draftSide: 'second', pickOrder: 1}});
   assert.deepEqual([slotOf(both), of(both, 'ally')], ['R1', of(s, 'ally')]);
 });
+
+test('không biến tệp chỉ có số phiên bản hoặc trường sai kiểu thành một trận mới', () => {
+  for (const bad of [{v: 2}, {v: 4, draft: 3, championPool: 'x'}, {v: 4, allyBans: {}}, {v: 4, draft: []}]) assert.equal(readState(bad, data).state, null);
+});
+
+test('nhập tệp rồi hoàn tác giữ nguyên cả trận và dữ liệu của từng bên', () => {
+  const before = {champions: {'Tướng Thử': {like: 'Vi', lanes: ['jungle']}}}, after = {champions: {}};
+  const game = {...setup(), championPool: ['Tướng Thử']}, start = {now: game, past: [], updates: before};
+  const played = history(start, {type: 'PICK', id: 'B3', name: 'Tướng Thử'});
+  const opened = history(played, {type: 'LOAD', state: full(setup()), updates: after});
+  assert.deepEqual(opened.updates, after);
+  const edited = history(opened, {type: 'DATA', updates: {...after, gone: ['Eclipse']}, data});
+  const undo = h => history(h, {type: 'UNDO'});
+  assert.deepEqual(undo(edited), played);
+  assert.deepEqual(undo(undo(edited)), start);
+});
+
+test('lọc trang bị đã mua khi mở tệp và khi sửa vị trí, không mất món còn hợp lệ', () => {
+  const s = full(setup()), bought = ['Black Mist Scythe', 'Boots of Mana', 'Plated Steelcaps', 'Black Cleaver', 'Mortal Reminder', 'Eclipse'];
+  const opened = readState({...s, live: {bought}}, data).state;
+  assert.deepEqual(opened.live.bought, ['Black Mist Scythe', 'Boots of Mana', 'Black Cleaver', 'Eclipse']);
+  const moved = reduce(opened, {type: 'SETUP', change: {playerRole: 'mid'}, items: data.items});
+  assert.deepEqual(moved.live.bought, ['Boots of Mana', 'Black Cleaver', 'Eclipse']);
+  const other = ['Abyssal Mask', 'Ardent Censer', 'Eclipse', 'Redemption', 'Manamune', 'Black Cleaver', 'Boots of Mana'];
+  assert.deepEqual(readState({...moved, live: {bought: other}}, data).state.live.bought, [...other.slice(0, 5), 'Boots of Mana']);
+});

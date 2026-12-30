@@ -2,6 +2,7 @@
 import {html, Module, Icon, Face, Glyph, Btn, Fold, Empty, Segmented, useApp, useMemo, cx, vnOf} from './kit.js';
 import {Jump, Notices, Rows} from './ready.js';
 import {golds} from '../src/base.js';
+import {canBuy} from '../src/shop.js';
 import {runMatch} from '../src/match.js';
 import {runLive} from '../src/live.js';
 
@@ -27,7 +28,7 @@ function NowDo({m, x, live, set}) {
   <//>`;
 }
 function NowBuy({x, live, set}) {
-  const {data} = useApp(), vn = vnOf(data), {kit} = x, others = Object.keys(data.items).filter(n => !data.items[n].start && !kit.items.some(i => i.name === n)).sort((a, b) => vn(a).localeCompare(vn(b), 'vi')), tap = n => set({bought: live.bought.includes(n) ? live.bought.filter(y => y !== n) : [...live.bought, n]});
+  const {data, s} = useApp(), vn = vnOf(data), {kit} = x, others = Object.keys(data.items).filter(n => canBuy(data.items, s.playerRole, live.bought, n) && !kit.items.some(i => i.name === n)).sort((a, b) => vn(a).localeCompare(vn(b), 'vi')), tap = n => set({bought: live.bought.includes(n) ? live.bought.filter(y => y !== n) : [...live.bought, n]});
   return html`<${Module} title="Mua tiếp" icon="shield" id="now-buy">
     <div aria-live="polite">${kit.next ? html`<div class="next-buy" id="next-buy" data-next=${kit.next.name}><${Glyph} name=${kit.next.name} size=${54} /><div><strong>${vn(kit.next.name)}</strong>${(kit.next.why || kit.why) && html`<p>${kit.next.why ?? kit.why}</p>`}</div></div>${kit.next.early && html`<p id="buy-early" class="buy-early"><${Glyph} name=${kit.next.early.name} size=${30} /><span>${kit.next.early.text}</span></p>`}`
       : html`<p id="kit-full">${`Đã đủ trang bị. ${kit.upgrade ? `Nâng cấp ${vn(kit.upgrade.name)} trước (${golds(kit.upgrade.gold)} vàng)${kit.trades.length ? ', sau đó có thể đổi:' : '.'}` : kit.trades.length ? 'Khi còn dư vàng, có thể đổi:' : 'Không cần đổi thêm.'}`}</p>${kit.trades.length > 0 && html`<ul class="swaps">${kit.trades.map(t => html`<li key=${t.item}><${Glyph} name=${t.out} size=${34} /><${Icon} name="arrow-right" size=${15} /><${Glyph} name=${t.item} size=${34} /><span>${t.when}<small>${vn(t.item)} thay ${vn(t.out)}</small></span></li>`)}</ul>`}`}</div>
