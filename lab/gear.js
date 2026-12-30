@@ -73,7 +73,7 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans =
     const k = id(parts, drop);
     if (!units.has(k)) { const u = unit(core, me, parts, drop); units.set(k, {u: {...u, met: new Map()}, given: aids ? gift(core, u) : '', close: aids ? gift(core, u, true) : ''}); }
     const {u, given, close} = units.get(k);
-    return list.map(({team, mates}) => (rides ? 0 : (aids ? front ? FRONT : SELF : 1) * score(effort(core, u, team, front), front)) + mates.reduce((s, m) => { const x = hosted(core, m.who, m.lane, m.lane === 'dragon' ? close : given, m.present); return s + m.part * score(effort(x.core, x, m.team, m.front), m.front); }, 0));
+    return list.map(({team, mates}) => (rides ? 0 : (aids ? front ? FRONT : SELF : 1) * score(effort(core, u, team, front), front)) + mates.reduce((s, m) => { const x = hosted(core, m.who, m.lane, m.lane === 'dragon' ? close : given, m.present, units); return s + m.part * score(effort(x.core, x, m.team, m.front), m.front); }, 0));
   };
   const here = (parts, drop) => { const k = id(parts, drop); if (!memo.has(k)) memo.set(k, over(now, parts, drop)); return memo.get(k); }, normal = (parts, drop) => once(core, `normal ${context} ${id(parts, drop)}`, () => over(refs, parts, drop));
   const beside = (have, name) => have.filter(n => n !== name && !(isBoots(core, name) && isBoots(core, n)));

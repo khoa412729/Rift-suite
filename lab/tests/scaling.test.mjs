@@ -153,3 +153,16 @@ test('gỡ hoặc chặn khống chế theo phần thời gian thực sự tiế
   assert.ok(Math.abs(free(slight, 'ten30 cleanse') - free(covered, 'ten30 cleanse')) < 0.001);
   assert.ok(free(covered, 'ten30 cleanse') > free(covered, 'ten30'));
 });
+
+test('giữ một bản chỉ số cho mỗi địch và đường, tách biệt bản đã cập nhật', () => {
+  const enemies = {support: 'Nautilus'}, foe = (c, me, seen) => teamOf(c, me, enemies, seen).foes[0];
+  const a = foe(core, 'Jinx'), b = foe(core, 'Ahri');
+  assert.ok(a.locks.length);
+  assert.ok(a.u === b.u, 'đổi tướng của mình không tạo thêm bản sao của địch');
+  const before = core.champions.Nautilus;
+  const next = {...core, yard: core, champions: {...core.champions, Nautilus: {...before, R: ''}}};
+  const real = foe(next, 'Jinx', enemies), sample = foe(next, 'Ahri');
+  assert.ok(sample.u === a.u && real.u !== a.u);
+  assert.ok(a.locks.some(l => l.key === 'R'));
+  assert.ok(!real.locks.some(l => l.key === 'R'));
+});

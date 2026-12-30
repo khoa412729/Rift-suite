@@ -49,7 +49,13 @@ export const lasts = (f, kind) => Math.max(0, ...(f.effects[kind] ?? []).map(e =
 /** Chiêu của `foe` cản trở `me`, nặng nhất đứng trước. `group`: lock là khống chế, deny là làm đòn đánh mất tác dụng, last là không thể hạ gục. */
 export function trouble(core, me, foe) {
   if (!known(core, me) || !known(core, foe)) return [];
-  const out = [], attacks = leansOnAttacks(core, me);
+  return obstacles(core, foe, leansOnAttacks(core, me));
+}
+
+// Khống chế do bộ chiêu của địch quyết định. Chỉ nhóm chặn đòn đánh phụ thuộc vào lối đánh của mình.
+export const locksOf = (core, foe) => known(core, foe) ? obstacles(core, foe, false).filter(x => x.group === 'lock') : [];
+function obstacles(core, foe, attacks) {
+  const out = [];
   for (const {key, f} of kitOf(core, foe)) {
     const locks = Object.keys(LOCK).filter(k => f.has.has(k)).map(kind => ({kind, w: LOCK[kind] * Math.min(2.5, lasts(f, kind)) * lands(f) * (key === 'R' ? 1.25 : 1)})).sort((a, b) => b.w - a.w);
     const [lock] = locks;

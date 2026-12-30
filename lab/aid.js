@@ -53,7 +53,8 @@ export function gift(core, u, friend = false) {
 const CLOSE = 0.34, AWAY = 0.24;
 const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'], BOT = ['dragon', 'support'];
 /** Đồng đội với bộ thường dùng, có thêm phần được trao. Đồng đội giả định của trận mẫu (`real` sai) luôn tính theo Core trước khi chỉnh, như địch giả định trong `teamOf`. */
-export const hosted = (core, name, lane, given, real = true) => once(core, `hosted ${name} ${lane} ${given} ${real}`, () => { const home = real && moved(core, name, lane) ? core : yard(core), b = usualOf(home, name, lane); return {...unit(home, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...given ? [`=${given}`] : []]), core: home, met: new Map()}; });
+// Khi thử nhiều cách lên đồ, mỗi cách trao chỉ số khác nhau. Chỉ giữ các bản thử tới hết lượt so đó.
+export const hosted = (core, name, lane, given, real = true, scope = core) => once(given ? scope : core, `hosted ${name} ${lane} ${given} ${real}`, () => { const home = real && moved(core, name, lane) ? core : yard(core), b = usualOf(home, name, lane); return {...unit(home, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...given ? [`=${given}`] : []]), core: home, met: new Map()}; });
 /** Đồng đội nào nhận sự giúp đỡ của `u` thì đội được lợi nhất trước đội địch này. `gain` là phần sức đánh tăng thêm, tính bằng số tướng địch hạ thêm được.
  *  `mine`: đồng đội có thật trong trận, những người khác là giả định.
  *  Người bám vào đồng đội chỉ dùng được chiêu chừng nào người đó còn sống (`own`), nên người trụ lâu giữa giao tranh cũng đáng bám. */

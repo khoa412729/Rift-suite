@@ -1,7 +1,7 @@
 // Một tướng làm được bao nhiêu việc trong giao tranh trước một đội địch: gây sát thương nhanh tới đâu, và còn đánh được bao lâu.
 // Lên đồ (gear.js) và chọn người để giúp (aid.js) đều so các trận bằng phép tính này.
 import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
-import {trouble} from './fight.js';
+import {locksOf} from './fight.js';
 
 export const mean = l => l.reduce((a, b) => a + b, 0) / l.length;
 export const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
@@ -164,17 +164,17 @@ function mending(core, u) {
 /** Phần máu và lá chắn thật sự cản được mình: của bản thân tướng đó, và của đồng đội dồn cho đúng người đang bị đánh. */
 const OWN = 0.7, HELP = 0.6;
 /** Một tướng địch ở một đường, tính sẵn những gì không phụ thuộc vào trang bị của mình. */
-const foeOf = (core, me, name, lane) => once(core, `foe ${me} ${name} ${lane}`, () => {
+const foeOf = (core, name, lane) => once(core, `foe ${name} ${lane}`, () => {
   const b = usualOf(core, name, lane), u = unit(core, name, b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : []);
-  return {core, name, id: `${name} ${lane}${moved(core, name, lane) ? ' mới' : ''}`, u, ...mending(core, u), bulk: u.hp * (1 + (u.armor + u.mr) / 200), locks: trouble(core, me, name).filter(x => x.group === 'lock')};
+  return {core, name, id: `${name} ${lane}${moved(core, name, lane) ? ' mới' : ''}`, u, ...mending(core, u), bulk: u.hp * (1 + (u.armor + u.mr) / 200), locks: locksOf(core, name)};
 });
 /** Một đội địch: ai hồi máu cho ai, và những chiêu khống chế, nặng nhất đứng trước. `seen`: địch của trận này; đường khác là tướng của ngày thường. */
-export const teamOf = (core, me, enemies, seen = {}) => once(core, `team ${me} ${LANES.map(l => `${enemies[l]}${seen[l] ? '' : '~'}`).join()}`, () => {
-  const foes = LANES.filter(l => known(core, enemies[l])).map(l => foeOf(seen[l] && moved(core, enemies[l], l) ? core : yard(core), me, enemies[l], l)), help = k => foes.reduce((s, f) => s + f[k], 0) * HELP, mend = help('mend'), aid = help('aid');
+export const teamOf = (core, me, enemies, seen = {}) => once(core, `team ${known(core, me)} ${LANES.map(l => `${enemies[l]}${seen[l] ? '' : '~'}`).join()}`, () => {
+  const foes = LANES.filter(l => known(core, enemies[l])).map(l => foeOf(seen[l] && moved(core, enemies[l], l) ? core : yard(core), enemies[l], l)), help = k => foes.reduce((s, f) => s + f[k], 0) * HELP, mend = help('mend'), aid = help('aid');
   // Địch càng bền thì giao tranh càng dài: khả năng sống lâu vẫn có ích.
   // Phần sát thương tới từ những tướng áp sát được: chúng dồn vào một người trong vài giây, nên lá chắn tức thời và ngưng đọng đáng giá hơn.
   const rush = foes.reduce((s, f) => s + (f.dives ? f.force : 0), 0) / foes.reduce((s, f) => s + f.force, 0);
-  return {foes, rush, healed: foes.map(f => f.received * (f.heal * OWN + (mend - f.separate * HELP))), shielded: foes.map(f => f.received * (f.shield * OWN + aid)), locks: foes.flatMap(f => f.locks).sort((a, b) => b.w - a.w), length: 14 * Math.sqrt(mean(foes.map(f => f.bulk)) / 4500)};
+  return {foes, rush, healed: foes.map(f => f.received * (f.heal * OWN + (mend - f.separate * HELP))), shielded: foes.map(f => f.received * (f.shield * OWN + aid)), locks: known(core, me) ? foes.flatMap(f => f.locks).sort((a, b) => b.w - a.w) : [], length: 14 * Math.sqrt(mean(foes.map(f => f.bulk)) / 4500)};
 });
 
 // Các nguồn cùng hiệu ứng không cộng dồn. Trong một lượt giao tranh, dùng mức mạnh nhất đủ điều kiện.
