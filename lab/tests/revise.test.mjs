@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {read} from '../read.js';
-import {change, locate, revised} from '../revise.js';
+import {change, locate, revised, sound} from '../revise.js';
 
 const core = loadData().core;
 /** Các dòng của một tướng hay món: [tên chiêu, dòng, dòng…]. */
@@ -90,4 +90,28 @@ test('mức tiêu hao năng lượng: đổi đúng mức tiêu hao, không đ�
   assert.deepEqual(found(kit, ['Golden Aegis', 'Mana Cost: 30 → 15']), ['W mp30 > mp15']);
   assert.deepEqual(found(kit, ['Snowball', 'Năng lượng tiêu hao: 55/60/65/70 → 25/30/35/40']), ['E mp55~70 > mp25~40']);
   assert.deepEqual(found(KIT, ['Khác', 'Mana Cost: 50/85/120/155 → 25/30/35/40']), [], 'Core không ghi mức tiêu hao đó thì không đổi sát thương');
+});
+
+test('khác đơn vị hay dòng thiếu rõ ràng thì không ghi đè con số trùng tình cờ', () => {
+  for (const line of [
+    'Damage: 50/85/120/155 + 30% Ability Power → 60/105/150/195 + 50% Attack Damage',
+    'Làm chậm: 20%/25%/30%/35% → 30 giây',
+    'Cooldown: 10/9.5/9/8.5s → 8.5.1s',
+    'Cooldown: 10/9.5/9/8.5s → 8s → 6s',
+  ]) assert.deepEqual(found(KIT, ['Glitter', line]), [], line);
+  for (const line of ['Base Attack Range: 5.45 → 575', 'Movement Speed: 340 → 3.45', 'Base Armor: 34 → 31 + 5%']) {
+    assert.deepEqual(found(KIT, ['Base Stats', line]), [], line);
+  }
+});
+
+test('đọc lại bản lưu chỉ được đổi phần số, giữ loại, đơn vị và số hợp lệ', () => {
+  for (const [key, was, now] of [
+    ['armor', '34~104', '..'], ['ms', '340', '341~345'], ['ratio', '0.625', '0.7~0.8'],
+    ['Q', 'cd10~8.5', 'cd..'], ['Q', 'cd10~8.5', 'cd1~2~3'], ['Q', 'cd10~8.5', 'stun7'],
+    ['Q', 'm50~155+30ap', 'm50~155+30ad'], ['Q', 'm50~155+30ap', 'm50~155+3..2ap'],
+    ['', 'o:m140+20ap', 'a:m150+20ap'], ['', 'gold2800', 'gold2.3.4'],
+  ]) assert.equal(sound(Boolean(key), {key, was, now}), false, now);
+  for (const [key, was, now] of [['Q', 'slow20~35x1', 'slow20x1.2'], ['ms', '340', '345'], ['', 'gold2800', 'gold3000']]) {
+    assert.equal(sound(Boolean(key), {key, was, now}), true, now);
+  }
 });

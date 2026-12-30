@@ -22,10 +22,11 @@ const BUFF = /buff|boost|stronger|strengthen|extra|more power|some love|tang suc
 const numbers = s => (s.replace(/\([^)]*(level|cấp)[^)]*\)/gi, '').match(/\d+(?:[.,]\d+)?/g) ?? []).map(n => Number(n.replace(',', '.')));
 
 /** Một dòng "trước → sau": phần lợi là số dương, phần hại là số âm. Dòng vừa lợi vừa hại thì trả cả hai. */
-function lineWorth(line) {
+function lineWorth(line, parsed) {
   const [left, after] = line.split('→'), at = left.lastIndexOf(':'), label = plain(at < 0 ? '' : left.slice(0, at)), a = numbers(at < 0 ? left : left.slice(at + 1)), b = numbers(after);
   if (!a.length) return [];
   if (!b.length) return /remov|loai bo|bo/.test(plain(after)) ? [-0.5] : [];
+  if (!parsed) return [];
   const mean = l => l.reduce((x, y) => x + y, 0) / l.length;
   const pairs = a.length === b.length ? a.map((x, i) => [x, b[i]]) : [[mean(a), mean(b)]];
   const changes = pairs.map(([x, y]) => (y - x) / Math.max(Math.abs(x), 0.01)).filter(c => Math.abs(c) >= 0.01);
@@ -48,12 +49,12 @@ const order = v => { const [, a, b, c] = v.match(/^(\d+)\.(\d+)([a-z]?)/) ?? [0,
 
 /** Ngày của bài: mã nguồn trang ghi kiểu máy, còn chép tay thì tiếng Anh ghi tháng trước, tiếng Việt ghi ngày trước. */
 function dateIn(text, vietnamese) {
-  const m = text.match(/\b(20\d\d)-(\d\d)-(\d\d)T/), s = text.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/);
+  const m = text.match(/\b(20\d\d)-(\d\d)-(\d\d)(?=T|\b)/), s = text.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/);
   // Ngày của bài đứng trước, ngày của các bài liên quan đứng sau.
   if (m && !(s?.index < m.index)) return m.slice(1).join('-');
   if (!s) return null;
   const dayFirst = s[1] > 12 || s[2] <= 12 && vietnamese, [d, mo] = dayFirst ? [s[1], s[2]] : [s[2], s[1]];
-  return mo > 12 || d > 31 ? null : `${s[3]}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
+  return `${s[3]}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
 /** Bài không ghi số bản thì coi là bản mới nhất. */
@@ -67,8 +68,15 @@ const KINDS = ['champions', 'items', 'runes', 'parts'];
 
 const titleOf = text => text.match(/(patch notes|cập nhật|patch)\s+(\d+\.\d+[a-z]?)\b/i);
 
+// Không suy đoán trò chơi từ số phiên bản. Chặn tiêu đề ghi trò chơi khác, giữ tiêu đề đầy đủ League of Legends: Wild Rift.
+const pcNotes = text => {
+  const title = plain(text.split(/\r?\n/).find(line => titleOf(line)) ?? '');
+  return /\b(?:league of legends|lien minh huyen thoai)\b/.test(title) && !/\b(?:wild rift|toc chien)\b/.test(title);
+};
+
 /** Đọc trang patch notes người dùng chép vào, tiếng Anh hay tiếng Việt. Không ra được gì thì trả null. */
 export function readPatch(data, text) {
+  if (pcNotes(text)) return null;
   const lines = text.split(/\r?\n/).map(s => s.replace(/[\u200b\u00a0]/g, ' ').trim()).filter(Boolean);
   const title = titleOf(text), v = title?.[2].toLowerCase() ?? null, date = dateIn(text, /cập nhật/i.test(title?.[1] ?? ''));
   const champ = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
@@ -109,8 +117,9 @@ export function readPatch(data, text) {
     if (!now) { if (arrow && lost) { unknown.push(lost); lost = null; } continue; }
     if (!arrow) { if (line.split(' ').length > 6) { if (!now.worth.length) now.intro += ` ${line}`; } else heading = line; continue; }
     if (now.blocks.at(-1)?.title !== heading) now.blocks.push({title: heading, lines: []});
-    now.blocks.at(-1).lines.push(change(line));
-    now.worth.push(...lineWorth(line));
+    const parsed = change(line);
+    now.blocks.at(-1).lines.push(parsed);
+    now.worth.push(...lineWorth(line, parsed));
     now.monsters.push(/monster|quai/.test(p.split(':')[0]));
   }
   // Đối chiếu với Core ngay trước bản này. Bản mà Core đã có sẵn thì thôi.
@@ -128,7 +137,7 @@ export function readPatch(data, text) {
 
 const TIER = '2', LANE_ID = {1: 'mid', 2: 'baron', 3: 'dragon', 4: 'support', 5: 'jungle'};
 const LANE_WORD = {baron: 'baron', top: 'baron', jungle: 'jungle', rung: 'jungle', jg: 'jungle', mid: 'mid', giua: 'mid', dragon: 'dragon', rong: 'dragon', adc: 'dragon', bot: 'dragon', support: 'support', 'ho tro': 'support', sup: 'support'};
-const validDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+export const validDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 const percent = x => (typeof x === 'number' || typeof x === 'string' && /^\d+(?:\.\d+)?$/.test(x.trim())) && x >= 0 && x <= 1 ? Math.round(Number(x) * 1e4) / 100 : NaN;
 // Khi bốc tới đường thứ i, Lab đã loại chính người chơi và i tướng trước đó. Phải còn ít nhất một tướng có bộ đồ cho đường đó.
 const enough = (data, lanes) => LANES.every((l, i) => Object.keys(lanes[l]).filter(n => lanes[l][n][1] > 0 && data.core?.champions[n] && data.builds[n]?.[l]).length > i + 1);
@@ -183,7 +192,9 @@ export function readPaste(data, text, today) {
   const rates = readRates(data, text, today);
   if (rates) return enough(data, rates.meta.lanes) ? {kind: 'rates', ...rates} : {kind: 'sparse'};
   const patch = readPatch(data, text);
+  if (!patch && pcNotes(text)) return {kind: 'pc'};
   if (!patch) { const v = titleOf(text)?.[2].toLowerCase(); return v ? {kind: 'empty', v} : {kind: 'none'}; }
+  if (patch.date && !validDay(patch.date)) return {kind: 'badDate'};
   // Trang không có ngày: bản đã biết thì lấy ngày cũ, bản mới hơn mọi bản đã biết thì coi như ra hôm nay.
   const known = data.patches ?? [], same = known.find(p => p.v === patch.v);
   patch.date ??= same?.date ?? (known.every(p => order(p.v) < order(patch.v)) || !order(patch.v) ? today : null);
@@ -276,9 +287,20 @@ export function restoreUpdates(data, text, issues = []) {
   if (canRemove(data, gone)) out.gone = gone;
   else issues.push('Không thể loại các món này vì không còn đủ trang bị.');
   const facts = (l, champion) => { const good = list(l).filter(f => sound(champion, f)).map(({key, was, now}) => ({key, was, now})); return good.length ? {facts: good} : {}; };
-  const rows = (l, ok, champion) => list(l).filter(x => ok(x?.name) && Number.isInteger(x.dir) && Math.abs(x.dir) <= 2).map(({name: n, dir, lanes, facts: f}) => ({name: n, dir, ...Array.isArray(lanes) && lanes.every(k => LANES.includes(k)) ? {lanes} : {}, ...facts(f, champion)}));
-  const only = (kind, l, from) => { const good = list(l).filter(x => own(from ?? {}, x?.name)).map(x => ({name: x.name, ...facts(x.facts, false)})).filter(x => x.facts); return good.length ? {[kind]: good} : {}; };
-  for (const p of list(raw.patches)) if (typeof p?.v === 'string' && p.v.length < 20 && (p.date === null || validDay(p.date))) out.patches.push({v: p.v, date: p.date, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false), ...only('runes', p.runes, data.runes), ...only('parts', p.parts, data.core?.shop.parts)});
+  // Như khi dán lại một bản đã có, mỗi phiên bản và mỗi tên chỉ tính một lần.
+  const unique = rows => [...new Map(rows.map(x => [x.name, x])).values()];
+  const rows = (l, ok, champion) => unique(list(l).filter(x => ok(x?.name) && Number.isInteger(x.dir) && Math.abs(x.dir) <= 2).map(({name: n, dir, lanes, facts: f}) => ({name: n, dir, ...Array.isArray(lanes) && lanes.every(k => LANES.includes(k)) ? {lanes} : {}, ...facts(f, champion)})));
+  const only = (kind, l, from) => { const good = list(l).filter(x => own(from ?? {}, x?.name)).map(x => ({name: x.name, ...facts(x.facts, false)})).filter(x => x.facts); return good.length ? {[kind]: unique(good)} : {}; };
+  const patches = new Map();
+  for (const p of list(raw.patches)) {
+    if (typeof p?.v !== 'string' || p.v.length >= 20 || !/^(?:\d+\.\d+[a-z]?|không rõ)$/i.test(p.v) || p.date !== null && !validDay(p.date)) {
+      issues.push('Đã bỏ bản cập nhật có số hiệu hoặc ngày không hợp lệ.');
+      continue;
+    }
+    const v = p.v.toLowerCase();
+    patches.set(v, {v, date: p.date, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false), ...only('runes', p.runes, data.runes), ...only('parts', p.parts, data.core?.shop.parts)});
+  }
+  out.patches = [...patches.values()];
   const goods = {...data.items};
   for (const [n, i] of Object.entries(out.items)) goods[n] = data.items[i.like];
   for (const [k, b] of dict(raw.builds)) {

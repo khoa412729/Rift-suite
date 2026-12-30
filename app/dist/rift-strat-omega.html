@@ -633,6 +633,7 @@ label.field input { width: 100%; min-height: 46px; padding: 0 12px; margin-top: 
 }
 @media (max-width: 359px) {
   .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #next-dragon { grid-template-columns: 1fr; }
   .brand small { display: none; }
 }
 @media (min-width: 520px) {
@@ -763,6 +764,14 @@ label.field input { width: 100%; min-height: 46px; padding: 0 12px; margin-top: 
   .toast.up { bottom: 60px; }
   .sheet { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
   .sheet-in { padding-top: 8px; }
+  .verdict { grid-template-columns: 142px minmax(0, 1fr); }
+  .verdict .poster { min-height: 178px; }
+  .verdict-head { padding: 10px 16px 0; }
+  .verdict h2 { font-size: 32px; margin: 2px 0 4px; }
+  .verdict-meta { margin-top: 4px; }
+  .verdict-text { padding: 5px 16px 10px; }
+  .verdict-line { font-size: 16px; line-height: 1.4; }
+  .why-task { margin-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
@@ -1762,11 +1771,20 @@ const n = m[0].match(new RegExp(N, 'g')).map(Number);
 return {L: grows && n.length === 2 ? 'L' : '', v: [n[0], n.at(-1)], unit: unitOf(p.replace(m[0], ' ')), ranks: n.length, pct: m[0].includes('%') || /^\s*%/.test(p.slice(m.index + m[0].length))};
 }).filter(Boolean);
 }
+const scale = (key, x) => key === 'ms' && x < 10 || key === 'range' && x < 20 ? 100 : 1;
 function change(line) {
-const [left, right] = line.split('→');
-if (!right) return null;
+const [left, right, extra] = line.split('→');
+if (!right || extra !== undefined || /\d[.,]\d+[.,]\d|[.,][.,]\d|(?:^|[:+→])\s*[-−]\s*\d/.test(line)) return null;
 const s = fold(left).replace(/(\d),(\d)/g, '$1.$2'), at = s.lastIndexOf(':'), from = side(at < 0 ? s : s.slice(at + 1)), to = side(fold(right).replace(/(\d),(\d)/g, '$1.$2'));
-return from.length && to.length ? {label: at < 0 ? '' : s.slice(0, at).trim(), from, to} : null;
+const label = at < 0 ? '' : s.slice(0, at).trim(), named = unitOf(label), key = STAT.find(([re]) => re.test(label))?.[1];
+if (/\d\s*(?:ms\b|milli|mili giay)/.test(fold(line)) || /^(?:price|gia)\b|gia tien/.test(label) && /\d[.,]\d/.test(line)) return null;
+if (!from.length || from.length !== to.length || from.some((a, i) => {
+const b = to[i];
+const oldUnit = a.unit || (from.length === 1 && named), newUnit = b.unit || (to.length === 1 && named);
+return oldUnit && newUnit && oldUnit !== newUnit || a.pct !== b.pct || ![...a.v, ...b.v].every(Number.isFinite)
+|| scale(key, a.v[0]) !== scale(key, b.v[0]);
+})) return null;
+return {label, from, to};
 }
 
 const NUM = '-?[\\d.]+(?:~[\\d.]+)?', TERM = new RegExp(`^(L?)(${NUM})(/${NUM})?(bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|base)?$`);
@@ -1821,10 +1839,10 @@ const best = l => l.length && !(l[1]?.score === l[0].score && l[1].was !== l[0].
 const BASE = ['hp', 'ad', 'armor', 'mr', 'as', 'ms', 'range', 'ratio'], LEVELS = 14, BASIC = /^(base stats?|chi so co ban)/, STEP = /(per|moi|theo|each) (level|cap)/;
 const STAT = [[/regen|hoi phuc|mana|nang luong/, null], [/health|\bmau\b/, 'hp'], [/magic resist|khang phep/, 'mr'], [/armor|\bgiap\b/, 'armor'], [/attack range|tam (danh|tan cong)/, 'range'], [/movement|di chuyen/, 'ms'], [/attack speed|toc do danh/, 'as'], [/attack damage|suc manh cong kich/, 'ad']];
 const tidy = x => Math.round(x * 1000) / 1000;
-function stat(base, {label, from: [a], to: [b]}) {
+function stat(base, {label, from, to}) {
 const key = STAT.find(([re]) => re.test(label))?.[1], at = BASE.indexOf(key), was = base.split(' ')[at];
-if (!key || /\?/.test(was)) return null;
-const v = span(was), k = key === 'ms' && a.v[0] < 10 || key === 'range' && a.v[0] < 20 ? 100 : 1, [x, y] = [a.v[0] * k, b.v[0] * k];
+if (!key || /\?/.test(was) || from.length !== 1 || to.length !== 1 || from[0].ranks !== 1 || to[0].ranks !== 1) return null;
+const v = span(was), k = scale(key, from[0].v[0]), [x, y] = [from[0].v[0] * k, to[0].v[0] * k];
 if (STEP.test(label)) {
 const unit = key === 'as' ? Number(base.split(' ')[7]) * LEVELS : LEVELS, off = to => Math.abs(v[1] - v[0] - to * unit), slack = (key === 'as' ? 0.0051 : 0.051) * unit;
 return Number.isFinite(unit) && off(x) < slack && off(x) < off(y) ? {key, was, now: show([v[0], tidy(v[0] + y * unit)])} : null;
@@ -1861,9 +1879,13 @@ missed += sure ? sure.hits.filter(h => !h).length : rest.length;
 return {facts, missed};
 }
 
+const SPAN = /^\d+(?:\.\d+)?(?:~\d+(?:\.\d+)?)?$/, shape = s => s.replace(/[\d.~]+(?!:)/g, '#');
 function sound(champion, f) {
 if (![f?.key, f?.was, f?.now].every(x => typeof x === 'string' && x.length < 80) || /\s|^$/.test(f.was) || /\s|^$/.test(f.now)) return false;
-return champion && BASE.includes(f.key) ? /^[\d.]+(~[\d.]+)?$/.test(f.now) : (champion ? ['P', 'Q', 'W', 'E', 'R'].includes(f.key) : f.key === '') && !read(f.now).unknown.length;
+if (champion && BASE.includes(f.key)) return SPAN.test(f.now) && (!['ms', 'ratio'].includes(f.key) || !f.now.includes('~'));
+if (/^(?:gold|r)\d/.test(f.was) && !/^(?:gold|r)\d+$/.test(f.now)) return false;
+return (champion ? ['P', 'Q', 'W', 'E', 'R'].includes(f.key) : f.key === '') && shape(f.was) === shape(f.now)
+&& (f.now.match(/[\d.~]+/g) ?? []).every(n => SPAN.test(n)) && !read(f.now).unknown.length;
 }
 
 function revised(core, list) {
@@ -1901,10 +1923,11 @@ const BUFF = /buff|boost|stronger|strengthen|extra|more power|some love|tang suc
 
 const numbers = s => (s.replace(/\([^)]*(level|cấp)[^)]*\)/gi, '').match(/\d+(?:[.,]\d+)?/g) ?? []).map(n => Number(n.replace(',', '.')));
 
-function lineWorth(line) {
+function lineWorth(line, parsed) {
 const [left, after] = line.split('→'), at = left.lastIndexOf(':'), label = plain(at < 0 ? '' : left.slice(0, at)), a = numbers(at < 0 ? left : left.slice(at + 1)), b = numbers(after);
 if (!a.length) return [];
 if (!b.length) return /remov|loai bo|bo/.test(plain(after)) ? [-0.5] : [];
+if (!parsed) return [];
 const mean = l => l.reduce((x, y) => x + y, 0) / l.length;
 const pairs = a.length === b.length ? a.map((x, i) => [x, b[i]]) : [[mean(a), mean(b)]];
 const changes = pairs.map(([x, y]) => (y - x) / Math.max(Math.abs(x), 0.01)).filter(c => Math.abs(c) >= 0.01);
@@ -1924,11 +1947,11 @@ return Math.sign(up - down) * (Math.abs(up - down) >= 2 && !(up && down && SHIFT
 const order = v => { const [, a, b, c] = v.match(/^(\d+)\.(\d+)([a-z]?)/) ?? [0, 0, 0, '']; return a * 1e5 + b * 100 + (c ? c.charCodeAt(0) - 96 : 0); };
 
 function dateIn(text, vietnamese) {
-const m = text.match(/\b(20\d\d)-(\d\d)-(\d\d)T/), s = text.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/);
+const m = text.match(/\b(20\d\d)-(\d\d)-(\d\d)(?=T|\b)/), s = text.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/);
 if (m && !(s?.index < m.index)) return m.slice(1).join('-');
 if (!s) return null;
 const dayFirst = s[1] > 12 || s[2] <= 12 && vietnamese, [d, mo] = dayFirst ? [s[1], s[2]] : [s[2], s[1]];
-return mo > 12 || d > 31 ? null : `${s[3]}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
+return `${s[3]}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
 const age = v => order(v ?? '') || Infinity;
@@ -1939,7 +1962,13 @@ const KINDS = ['champions', 'items', 'runes', 'parts'];
 
 const titleOf = text => text.match(/(patch notes|cập nhật|patch)\s+(\d+\.\d+[a-z]?)\b/i);
 
+const pcNotes = text => {
+const title = plain(text.split(/\r?\n/).find(line => titleOf(line)) ?? '');
+return /\b(?:league of legends|lien minh huyen thoai)\b/.test(title) && !/\b(?:wild rift|toc chien)\b/.test(title);
+};
+
 function readPatch(data, text) {
+if (pcNotes(text)) return null;
 const lines = text.split(/\r?\n/).map(s => s.replace(/[\u200b\u00a0]/g, ' ').trim()).filter(Boolean);
 const title = titleOf(text), v = title?.[2].toLowerCase() ?? null, date = dateIn(text, /cập nhật/i.test(title?.[1] ?? ''));
 const champ = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
@@ -1978,8 +2007,9 @@ if (!arrow && part === 'items' && line.split(' ').length < 7 && !/^(base stats|c
 if (!now) { if (arrow && lost) { unknown.push(lost); lost = null; } continue; }
 if (!arrow) { if (line.split(' ').length > 6) { if (!now.worth.length) now.intro += ` ${line}`; } else heading = line; continue; }
 if (now.blocks.at(-1)?.title !== heading) now.blocks.push({title: heading, lines: []});
-now.blocks.at(-1).lines.push(change(line));
-now.worth.push(...lineWorth(line));
+const parsed = change(line);
+now.blocks.at(-1).lines.push(parsed);
+now.worth.push(...lineWorth(line, parsed));
 now.monsters.push(/monster|quai/.test(p.split(':')[0]));
 }
 const since = data.since ?? data.patches?.[0]?.v ?? '', fresh = data.core && age(v) > order(since), core = fresh && coreWith(data.core.yard ?? data.core, between(data.mine ?? [], since, age(v))), count = fresh ? {all: 0, read: 0} : null;
@@ -2048,7 +2078,9 @@ function readPaste(data, text, today) {
 const rates = readRates(data, text, today);
 if (rates) return enough(data, rates.meta.lanes) ? {kind: 'rates', ...rates} : {kind: 'sparse'};
 const patch = readPatch(data, text);
+if (!patch && pcNotes(text)) return {kind: 'pc'};
 if (!patch) { const v = titleOf(text)?.[2].toLowerCase(); return v ? {kind: 'empty', v} : {kind: 'none'}; }
+if (patch.date && !validDay(patch.date)) return {kind: 'badDate'};
 const known = data.patches ?? [], same = known.find(p => p.v === patch.v);
 patch.date ??= same?.date ?? (known.every(p => order(p.v) < order(patch.v)) || !order(patch.v) ? today : null);
 return {kind: 'patch', patch};
@@ -2135,9 +2167,19 @@ const gone = [...new Set(list(raw.gone))].filter(n => own(data.items, n) && !dat
 if (canRemove(data, gone)) out.gone = gone;
 else issues.push('Không thể loại các món này vì không còn đủ trang bị.');
 const facts = (l, champion) => { const good = list(l).filter(f => sound(champion, f)).map(({key, was, now}) => ({key, was, now})); return good.length ? {facts: good} : {}; };
-const rows = (l, ok, champion) => list(l).filter(x => ok(x?.name) && Number.isInteger(x.dir) && Math.abs(x.dir) <= 2).map(({name: n, dir, lanes, facts: f}) => ({name: n, dir, ...Array.isArray(lanes) && lanes.every(k => LANES.includes(k)) ? {lanes} : {}, ...facts(f, champion)}));
-const only = (kind, l, from) => { const good = list(l).filter(x => own(from ?? {}, x?.name)).map(x => ({name: x.name, ...facts(x.facts, false)})).filter(x => x.facts); return good.length ? {[kind]: good} : {}; };
-for (const p of list(raw.patches)) if (typeof p?.v === 'string' && p.v.length < 20 && (p.date === null || validDay(p.date))) out.patches.push({v: p.v, date: p.date, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false), ...only('runes', p.runes, data.runes), ...only('parts', p.parts, data.core?.shop.parts)});
+const unique = rows => [...new Map(rows.map(x => [x.name, x])).values()];
+const rows = (l, ok, champion) => unique(list(l).filter(x => ok(x?.name) && Number.isInteger(x.dir) && Math.abs(x.dir) <= 2).map(({name: n, dir, lanes, facts: f}) => ({name: n, dir, ...Array.isArray(lanes) && lanes.every(k => LANES.includes(k)) ? {lanes} : {}, ...facts(f, champion)})));
+const only = (kind, l, from) => { const good = list(l).filter(x => own(from ?? {}, x?.name)).map(x => ({name: x.name, ...facts(x.facts, false)})).filter(x => x.facts); return good.length ? {[kind]: unique(good)} : {}; };
+const patches = new Map();
+for (const p of list(raw.patches)) {
+if (typeof p?.v !== 'string' || p.v.length >= 20 || !/^(?:\d+\.\d+[a-z]?|không rõ)$/i.test(p.v) || p.date !== null && !validDay(p.date)) {
+issues.push('Đã bỏ bản cập nhật có số hiệu hoặc ngày không hợp lệ.');
+continue;
+}
+const v = p.v.toLowerCase();
+patches.set(v, {v, date: p.date, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false), ...only('runes', p.runes, data.runes), ...only('parts', p.parts, data.core?.shop.parts)});
+}
+out.patches = [...patches.values()];
 const goods = {...data.items};
 for (const [n, i] of Object.entries(out.items)) goods[n] = data.items[i.like];
 for (const [k, b] of dict(raw.builds)) {
@@ -2159,7 +2201,7 @@ if (enough(data, lanes)) out.meta = {date: m.date, source: m.source.slice(0, 80)
 return out;
 }
 
-return {older, readPatch, readRates, readPaste, withPatch, hasFacts, noUpdates, usableName, applyUpdates, freshPatches, patchEffect, restoreUpdates};
+return {older, readPatch, validDay, readRates, readPaste, withPatch, hasFacts, noUpdates, usableName, applyUpdates, freshPatches, patchEffect, restoreUpdates};
 })();
 const $src_speak = (() => {
 const ABILITY = {P: 'nội tại', Q: 'chiêu 1', W: 'chiêu 2', E: 'chiêu 3', R: 'chiêu cuối'};
@@ -3705,6 +3747,7 @@ return () => { if (d.open) d.close(); };
 const plays = n => role === 'all' || playsRole(data, n, role), found = q.trim() ? search(data, q, 40) : all, names = found.filter(plays), yours = !q.trim() && cfg.first ? cfg.first.filter(plays) : [], rest = names.filter(n => !yours.includes(n));
 const choose = n => { if (n && n !== UNKNOWN && cfg.block(n)) return; const next = n && following(s, target); cfg.pick(n); if (!cfg.multi && !next) return onClose(); if (next) { setTarget(next); list.current.scrollTop = 0; } if (q) { setQ(''); box.current?.focus(); } };
 const walk = e => {
+if (e.isComposing || e.keyCode === 229) return;
 const rows = [...list.current.querySelectorAll('button:not(:disabled)')], i = rows.indexOf(document.activeElement), cols = getComputedStyle(list.current.querySelector('.pick-grid') ?? list.current).gridTemplateColumns.split(' ').length || 1;
 const go = {ArrowDown: cols, ArrowUp: -cols, ArrowRight: 1, ArrowLeft: -1}[e.key];
 if (e.key === 'Enter' && document.activeElement === box.current) { const n = [...yours, ...rest].find(x => !cfg.block(x)); if (n && q.trim()) { e.preventDefault(); choose(n); } return; }
@@ -5971,15 +6014,17 @@ return html`<div id="advice-shift" aria-live="polite"><h3 class="label">Lời kh
 function Found({x, onChange, onApply, onCancel}) {
 const {data} = useApp(), buttons = html`<div class="row"><${Btn} kind="gold" id="paste-apply" onClick=${onApply}>Áp dụng<//><${Btn} onClick=${onCancel}>Hủy<//></div>`;
 const unknown = l => l.length > 0 && html`<p class="note bad">Chưa có trong dữ liệu: ${l.join(', ')}. Thêm tướng hoặc trang bị rồi dán lại. Với mã chưa rõ, nhập riêng theo tên tướng.</p>`;
-if (x.kind === 'empty') return html`<div class="found"><h4>Bản ${x.v} không thay đổi tướng hay trang bị</h4><p>Không cần cập nhật. Nếu bài viết có phần tướng hoặc trang bị, hãy sao chép lại toàn bộ trang rồi dán lại.</p></div>`;
+if (x.kind === 'empty') return html`<div class="found"><h4>Chưa đọc được thay đổi ở bản ${x.v}</h4><p>Nếu bài viết có phần tướng hoặc trang bị, hãy sao chép toàn bộ trang rồi dán lại.</p></div>`;
+if (x.kind === 'badDate') return html`<div class="found"><h4>Ngày của bản cập nhật không hợp lệ</h4><p>Kiểm tra ngày, tháng và năm rồi dán lại.</p></div>`;
+if (x.kind === 'pc') return html`<div class="found"><h4>Đây là bản cập nhật trên máy tính</h4><p>Hãy dán bản cập nhật của Tốc Chiến.</p></div>`;
 if (x.kind === 'sparse') return html`<div class="found"><h4>Bảng chưa đủ tướng cho cả năm vị trí</h4><p>Hãy sao chép toàn bộ bảng hoặc nhập từng dòng theo mẫu “Baron,Garen,thắng,chọn,cấm” với ba tỉ lệ phần trăm.</p></div>`;
 if (x.kind === 'none') return html`<div class="found"><h4>Không đọc được nội dung này</h4><p>Hãy sao chép toàn bộ trang, từ tiêu đề tới hết phần trang bị.</p></div>`;
 if (x.kind === 'rates' && x.changed) return html`<div class="found"><h4>Cập nhật ${x.changed} dòng tỉ lệ thắng</h4><p>Các dòng khác giữ nguyên số liệu và ngày cũ.</p>${unknown(x.unknown)}${buttons}</div>`;
 if (x.kind === 'rates') return html`<div class="found"><h4>Bảng tỉ lệ thắng ngày ${date(x.meta.date)}</h4><p>${LANES.map(l => `${LANE_NAME[l]} ${Object.keys(x.meta.lanes[l]).length} tướng`).join(', ')}.</p>${unknown(x.unknown)}${buttons}</div>`;
 const {patch} = x, turn = (kind, i, dir) => onChange({...x, patch: {...patch, [kind]: patch[kind].map((c, k) => k === i ? {...c, dir} : c)}});
-const rows = (kind, label) => patch[kind].length > 0 && html`<h3 class="label">${label}</h3><ul class="changes">${patch[kind].map((c, i) => html`<li key=${c.name}>${kind === 'items' ? html`<${Glyph} name=${c.name} size=${32} />` : html`<${Face} name=${c.name} size=${32} />`}<span>${kind === 'items' ? data.items[c.name].vn : c.name}${c.lanes && html`<small>chỉ khi đi rừng</small>`}</span><select value=${Math.sign(c.dir)} class=${c.dir > 0 ? 'ok' : c.dir < 0 ? 'bad' : ''} aria-label=${`${c.name} thay đổi`} onChange=${e => turn(kind, i, Number(e.target.value))}>${DIR.map(([d, t]) => html`<option key=${d} value=${d}>${t}</option>`)}</select></li>`)}</ul>`;
+const rows = (kind, label) => patch[kind].length > 0 && html`<h3 class="label">${label}</h3><ul class="changes">${patch[kind].map((c, i) => html`<li key=${c.name}>${kind === 'items' ? html`<${Glyph} name=${c.name} size=${32} />` : html`<${Face} name=${c.name} size=${32} />`}<span>${kind === 'items' ? data.items[c.name]?.vn ?? c.name : c.name}${c.lanes && html`<small>chỉ khi đi rừng</small>`}</span><select value=${Math.sign(c.dir)} class=${c.dir > 0 ? 'ok' : c.dir < 0 ? 'bad' : ''} aria-label=${`${c.name} thay đổi`} onChange=${e => turn(kind, i, Number(e.target.value))}>${DIR.map(([d, t]) => html`<option key=${d} value=${d}>${t}</option>`)}</select></li>`)}</ul>`;
 return html`<div class="found"><h4>Bản ${patch.v}${patch.date ? `, ngày ${date(patch.date)}` : ''}</h4><p>Kiểm tra lại các thay đổi và chỉnh nếu chưa đúng.</p>${x.old && html`<p class="note bad">Bản này cũ hơn bảng tỉ lệ thắng hiện tại nên chỉ được ghi nhận, không ảnh hưởng tới gợi ý.</p>`}${rows('champions', 'Tướng')}${rows('items', 'Trang bị')}${patch.runes && html`<p>Ngọc bổ trợ: ${join(patch.runes.map(r => data.runes[r.name].vn))}.</p>`}${unknown(patch.unknown)}
-${patch.count?.read < patch.count?.all && html`<p class="note">Đọc được số liệu của ${patch.count.read} trên ${patch.count.all} thay đổi. Phần còn lại chỉ dùng để xét tướng mạnh lên hay yếu đi.</p>`}${!x.old && html`<${Shift} patch=${patch} />`}${buttons}</div>`;
+${patch.count?.read < patch.count?.all && html`<p class="note">Đọc được số liệu của ${patch.count.read} trên ${patch.count.all} thay đổi. Kiểm tra lại hướng tăng giảm của các thay đổi còn lại.</p>`}${!x.old && html`<${Shift} patch=${patch} />`}${buttons}</div>`;
 }
 const Choice = ({id, label, list}) => html`<label><span>${label}</span><select id=${id} name=${id}>${list.map(([v, t]) => html`<option key=${v} value=${v}>${t}</option>`)}</select></label>`;
 
@@ -5992,6 +6037,7 @@ const today = new Date();
 const x = readPaste(data, text, new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
 setPaste(x.kind === 'patch' ? {...x, old: !hasFacts(x.patch) && !freshPatches({...data, patches: [x.patch]}).length} : x);
 };
+useEffect(() => { if (box.current?.value) read(box.current.value); }, [data]);
 const apply = () => {
 setUpdates(paste.kind === 'rates' ? {...updates, meta: paste.meta} : withPatch(updates, paste.patch)); say(paste.kind === 'rates' ? 'Đã thay bảng tỉ lệ thắng.' : paste.old ? `Đã ghi nhận bản ${paste.patch.v}.` : `Đã áp dụng bản ${paste.patch.v} vào gợi ý.`); clear();
 };

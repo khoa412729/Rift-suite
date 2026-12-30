@@ -614,6 +614,7 @@ label.field input { width: 100%; min-height: 46px; padding: 0 12px; margin-top: 
 }
 @media (max-width: 359px) {
   .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #next-dragon { grid-template-columns: 1fr; }
   .brand small { display: none; }
 }
 @media (min-width: 520px) {
@@ -744,6 +745,14 @@ label.field input { width: 100%; min-height: 46px; padding: 0 12px; margin-top: 
   .toast.up { bottom: 60px; }
   .sheet { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
   .sheet-in { padding-top: 8px; }
+  .verdict { grid-template-columns: 142px minmax(0, 1fr); }
+  .verdict .poster { min-height: 178px; }
+  .verdict-head { padding: 10px 16px 0; }
+  .verdict h2 { font-size: 32px; margin: 2px 0 4px; }
+  .verdict-meta { margin-top: 4px; }
+  .verdict-text { padding: 5px 16px 10px; }
+  .verdict-line { font-size: 16px; line-height: 1.4; }
+  .why-task { margin-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
