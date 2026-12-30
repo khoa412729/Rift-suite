@@ -39,7 +39,7 @@
   "Ring of Revelation": "gold300 haste5",
   "Seeker's Armguard": "gold1400 ap35 armor20 stasis2.5 cd150",
   "Serrated Dirk": "gold1000 ad20 flatpen8",
-  "Sheen": "gold800 haste10 b:p100base cd1.5",
+  "Sheen": "gold800 haste10 b:p100base cd1.5 hitwindow10",
   "Spectre's Cowl": "gold1100 hp175 mr20 o:hpregen150x10 afterhit",
   "Tear of the Goddess": "gold400 mana200 mana700 grow",
   "Vampiric Scepter": "gold1200 ad20 lifesteal8",
@@ -262,7 +262,13 @@
   "Rod of Ages": {"championDamageToMana": 0.2, "spentManaToHealth": 0.2, "healthCap": 25, "growth": {"interval":35,"cap":10,"hp":20,"mana":40,"ap":4}},
   "Seeker's Armguard": {"whileActive": ["untargetable","invulnerable","noMovement","noAttacks","noCasts","noItems"]},
   "Seraph's Embrace": {"trigger": "damageLowersHealthBelow", "threshold": 0.35, "shieldSeconds": 2},
-  "Sheen": {"trigger": "cast", "nextAttackWithin": 10, "structureReduced": true, "structureRatio": null}
+  "Sheen": {"structureRatio": 0.5},
+  "Trinity Force": {"structureRatio": 0.5, "speedStacks": false},
+  "Lich Bane": {"structureRatio": 0.5},
+  "Iceborn Gauntlet": {"structureRatio": 0.5, "damageRadius": 180, "zoneBase": 180, "zoneBonusArmor": 0.55},
+  "Divine Sunderer": {"structureRatio": 0.5, "damageFloorBaseAD": 1.25, "monsterCapBaseAD": 2.25, "healFloorBaseAD": [0.9, 0.5], "healTarget": "champion"},
+  "Essence Reaver": {"structureRatio": null, "critFlatCap": 80, "manaRestore": 0.5, "manaBasis": null},
+  "Dusk and Dawn": {"structureRatio": 0.5, "onHitRepeat": 1, "delay": 0.2}
  },
  "disputed": {
   "Seeker's Armguard": {"status": "conflict", "published": "7.2", "previous": ["Blasting Wand","Cloth Armor"]},

@@ -172,14 +172,18 @@ function force(core, x, time = T) {
     }
   }
   // Tách đòn đánh khỏi lần lặp hiệu ứng. Chỉ đòn sau khi đủ cộng dồn mới tham gia chu kỳ.
+  // Với lịch tung chiêu chưa biết, giới hạn theo số lần dùng, đòn có thể mang hiệu ứng và hồi của từng món.
+  const bladeCount = f => Math.min(casts, swings + procs, f.cd ? Math.ceil(time / mid(f.cd)) : Infinity);
   let repeated = 0;
   x.fx.forEach((f, i) => {
+    const extra = core.shop?.effects?.[x.parts[i]]?.onHitRepeat;
+    if (extra && x.kept('plain', i)) repeated += extra * bladeCount(f);
     if (!f.effects.repeatattack || !x.kept('onhit', i)) return;
     const start = Math.max(0, most(f, 'rage') - (x.state?.rage ?? 0));
     repeated += most(f, 'onhit') * Math.max(0, swings - start) / most(f, 'repeatattack');
   });
   x.fx.forEach((f, i) => {
-    const cd = f.cd ? mid(f.cd) : 60, times = {a: swings + repeated, s: time * (x.near ? 0.7 : 0.3), o: Math.min(1 + Math.floor(time / cd), f.has.has('threeatk') ? swings / 3 : Infinity), b: Math.min(casts, time / 1.5, swings + procs), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
+    const cd = f.cd ? mid(f.cd) : 60, times = {a: swings + repeated, s: time * (x.near ? 0.7 : 0.3), o: Math.min(1 + Math.floor(time / cd), f.has.has('threeatk') ? swings / 3 : Infinity), b: bladeCount(f), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
     if (still && f.effects.championsonly) return;
     if (f.effects.energized) times.o = energyProcs(f, x.state?.energy, swings);
     if ((f.effects.shots || f.effects.stride) && x.state?.dashItem != null) {
@@ -198,7 +202,7 @@ function force(core, x, time = T) {
     }
     if (f.effects.momentum && x.state?.momentum != null) times.o = x.momentum(f);
     // Một chiêu trúng nhiều lần chỉ kích một lần lên cùng tướng, không kích lên mục tiêu lớn.
-    const single = core.shop?.effects?.[x.parts[i]]?.perTargetPerUse;
+    const rule = core.shop?.effects?.[x.parts[i]], single = rule?.perTargetPerUse;
     if (single) {
       if (still) return;
       times.c = spellHits * single;
@@ -208,6 +212,10 @@ function force(core, x, time = T) {
       const terms = d.terms.filter(t => x.kept(t.unit === 'max' || t.unit === 'cur' ? 'share' : 'plain', i)), [when] = d.when, n = when ? times[when] ?? (Number(when) ? swings / Number(when) : 0) : 1;
       if (d.type === 'x' || d.type === 'g' || !terms.length) continue;
       const v = cut(terms);
+      if (when === 'b' && rule?.damageFloorBaseAD) {
+        v.low = rule.damageFloorBaseAD * x.base;
+        if (still) v.cap = rule.monsterCapBaseAD * x.base;
+      }
       if (still && f.effects.arcmagic) v.flat = most(f, 'arcmagic');
       if (still && f.effects.monsters) {
         const mult = most(f, 'monsters') / 100;
@@ -227,7 +235,11 @@ function force(core, x, time = T) {
       if (!single && procs && swing(when)) hurt(v, d.times * procs * (when === 'a' ? 1 : 1 / Number(when)), d.type, {basic: true});
     }
     if (f.effects.shareheal && x.state?.ultimateElapsed != null) times.u = x.enabled(f, f.effects.heal[0], 'heal') ? 1 : 0;
-    if (x.kept('heal', i)) for (const e of f.effects.heal ?? []) if (e.when.length && e.when[0] !== 'low') mend(cut(e.terms), times[e.when[0]] ?? 0, e.when[0] === 'a');
+    if (x.kept('heal', i)) for (const e of f.effects.heal ?? []) if (e.when.length && e.when[0] !== 'low') {
+      if (e.when[0] === 'b' && rule?.healTarget === 'champion') {
+        if (!still) heals.blade = {floor: rule.healFloorBaseAD[x.near ? 0 : 1] * x.base, rate: cut(e.terms).part, count: times.b};
+      } else mend(cut(e.terms), times[e.when[0]] ?? 0, e.when[0] === 'a');
+    }
   });
   return {
     // Chỉ phần vật lý của đòn đánh cơ bản có thể là đòn chí mạng.
@@ -260,6 +272,8 @@ export function strike(core, x, y) {
   }
   if (o.critleech || o.hitvamp) out.heal += ((o.critical - blockedCrit) * o.critleech + (o.basic - blockedCrit) * o.hitvamp) * taken.p * block * less * amp;
   out.heal += o.heals.flat + o.heals.part * y.hp + (o.heals.swingFlat + o.heals.swingPart * y.hp) * less + (out.p + out.m + out.t) * o.vamp + out.hits * o.steal + out.p * o.physical;
+  const blade = o.heals.blade;
+  if (blade) out.heal += blade.count * Math.max(blade.floor, blade.rate * y.hp);
   const healFactor = o.self * (1 + x.sum('healboost') / 100);
   out.heal *= healFactor; out.held *= healFactor;
   return out;
