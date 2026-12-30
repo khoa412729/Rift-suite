@@ -2846,9 +2846,9 @@ let shield = 0, magic = 0;
 const boost = {Q: 1 + pct('ampabil') / 100 * 0.8, R: 1 + (wide && kit.at(-1).f.has.has('group') ? wide : ultimate) / 100};
 boost.W = boost.E = boost.Q;
 const cut = terms => ({flat: worth(x, terms.filter(t => !HP[t.unit]), x), part: terms.reduce((s, t) => s + (HP[t.unit] ? coefficient(x, t) / 100 * HP[t.unit] : 0), 0)});
-const hurt = ({flat, part, low = 0, cap = 0, current = false, finisher = 0, feared = 0, outer = false, ability = false}, n, type, {swing = false, basic = false, carried = 0, leech = 0, dot = false, attack = false} = {}) => {
-const k = type === 'a' ? x.phys ? 'p' : 'm' : type === 'x' ? 't' : type, id = low || cap || current || finisher || feared || outer ? rows.size : `${k}${swing}${basic}${ability}`;
-if (!rows.has(id)) rows.set(id, {k, swing, basic, ability, hits: 0, flat: 0, part: 0, carriedFlat: 0, carriedPart: 0, leechFlat: 0, leechPart: 0});
+const hurt = ({flat, part, low = 0, cap = 0, current = false, finisher = 0, feared = 0, outer = false, ability = false, itemMax = false}, n, type, {swing = false, basic = false, carried = 0, leech = 0, dot = false, attack = false} = {}) => {
+const k = type === 'a' ? x.phys ? 'p' : 'm' : type === 'x' ? 't' : type, id = low || cap || current || finisher || feared || outer || itemMax ? rows.size : `${k}${swing}${basic}${ability}`;
+if (!rows.has(id)) rows.set(id, {k, swing, basic, ability, itemMax, hits: 0, flat: 0, part: 0, carriedFlat: 0, carriedPart: 0, leechFlat: 0, leechPart: 0});
 const r = rows.get(id);
 if (flat > 0 || part > 0) r.hits += n;
 if (carried) { r.carriedFlat += flat * carried * amp; r.carriedPart += part * carried * amp; }
@@ -3028,6 +3028,7 @@ if (still && f.effects.arcmagic) v.flat = most(f, 'arcmagic');
 if (burn) {
 v.flat *= f.over;
 v.part *= f.over;
+v.itemMax = Boolean(still && v.part);
 }
 if (still && f.effects.monsters) {
 const mult = most(f, 'monsters') / 100;
@@ -3100,10 +3101,10 @@ return out;
 }
 
 const LONG = 30, BODY = 3000;
-function grind(core, x, {armor, mr, hp = BODY}) {
+function grind(core, x, {armor, mr, hp = BODY, estimateUncapped = false}) {
 const o = x.long ??= force(core, x, LONG), taken = {p: 100 / (100 + Math.max(0, armor * o.armor - o.flat)), m: 100 / (100 + Math.max(0, mr * o.mr - o.mflat)), t: 1};
 return o.rows.reduce((s, r) => {
-const amount = (r.flat + r.part * (r.cap ? hp : BODY)) * (1 + (r.finisher ?? 0) * HP.miss);
+const amount = (r.flat + r.part * (r.cap || (r.itemMax && !estimateUncapped) ? hp : BODY)) * (1 + (r.finisher ?? 0) * HP.miss);
 return s + Math.min(r.cap ?? Infinity, Math.max(r.low ?? 0, amount)) * taken[r.k];
 }, o.pure) / LONG;
 }
@@ -5103,7 +5104,7 @@ const kitted = (core, name, lane, extra = []) => { const b = usualOf(core, name,
 const rowsOf = (core, team) => LANES.filter(l => known(core, team[l])).map(l => [l, team[l]]);
 const hideOf = (core, name) => once(core, `hide ${name}`, () => { const {hp, armor, mr} = read(core.map.epics[name].facts).effects; return {hp: mid(hp[0].terms[0].v), armor: mid(armor[0].terms[0].v), mr: mid(mr[0].terms[0].v)}; });
 const rend = (core, name, lane) => once(core, `rend ${name} ${lane}`, () => { const u = kitted(core, name, lane), of = w => 1 - Math.min(0.5, Math.max(u.sum(w), ...kitOf(core, name).map(({f}) => most(f, w))) / 100 * 0.8); return {armor: of('shred'), mr: of('mshred')}; });
-const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {hp, armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {hp, armor: armor * worn.armor, mr: mr * worn.mr}); });
+const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {hp, armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {hp, estimateUncapped: true, armor: armor * worn.armor, mr: mr * worn.mr}); });
 const usual = (now, lane) => once(yard(now), `grind usual ${lane}`, () => {
 const core = yard(now), rows = Object.entries(core.meta.lanes[lane]).filter(([n, r]) => r[1] > 0 && known(core, n) && core.builds[n]?.[lane]);
 const total = rows.reduce((s, [, r]) => s + r[1], 0);

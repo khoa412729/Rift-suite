@@ -83,7 +83,9 @@ test('Baron dùng lượng máu của Core cho sát thương đã biết trần 
 
 test('dự báo Baron không ngoại suy đốt theo toàn bộ máu quái khi chưa rõ trần', () => {
   const u = unit(core,'Annie',["Liandry's Torment"]);
-  const d = hp => grind(core,u,{hp,armor:110,mr:70});
+  const d = hp => grind(core,u,{hp,armor:110,mr:70,estimateUncapped:true});
+  const measured = hp => grind(core,u,{hp,armor:110,mr:70});
+  assert.ok(measured(16000) > measured(8000));
   assert.equal(d(8000),d(16000));
 });
 

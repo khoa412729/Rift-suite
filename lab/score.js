@@ -78,9 +78,9 @@ function force(core, x, time = T) {
   const cut = terms => ({flat: worth(x, terms.filter(t => !HP[t.unit]), x), part: terms.reduce((s, t) => s + (HP[t.unit] ? coefficient(x, t) / 100 * HP[t.unit] : 0), 0)});
   // Mốc dưới và trần trên quái chỉ áp dụng cho chính lượt trúng đó. Giữ thành dòng riêng
   // tới khi biết máu của mục tiêu. Không chặn cả sát thương của các chiêu cùng loại.
-  const hurt = ({flat, part, low = 0, cap = 0, current = false, finisher = 0, feared = 0, outer = false, ability = false}, n, type, {swing = false, basic = false, carried = 0, leech = 0, dot = false, attack = false} = {}) => {
-    const k = type === 'a' ? x.phys ? 'p' : 'm' : type === 'x' ? 't' : type, id = low || cap || current || finisher || feared || outer ? rows.size : `${k}${swing}${basic}${ability}`;
-    if (!rows.has(id)) rows.set(id, {k, swing, basic, ability, hits: 0, flat: 0, part: 0, carriedFlat: 0, carriedPart: 0, leechFlat: 0, leechPart: 0});
+  const hurt = ({flat, part, low = 0, cap = 0, current = false, finisher = 0, feared = 0, outer = false, ability = false, itemMax = false}, n, type, {swing = false, basic = false, carried = 0, leech = 0, dot = false, attack = false} = {}) => {
+    const k = type === 'a' ? x.phys ? 'p' : 'm' : type === 'x' ? 't' : type, id = low || cap || current || finisher || feared || outer || itemMax ? rows.size : `${k}${swing}${basic}${ability}`;
+    if (!rows.has(id)) rows.set(id, {k, swing, basic, ability, itemMax, hits: 0, flat: 0, part: 0, carriedFlat: 0, carriedPart: 0, leechFlat: 0, leechPart: 0});
     const r = rows.get(id);
     if (flat > 0 || part > 0) r.hits += n;
     if (carried) { r.carriedFlat += flat * carried * amp; r.carriedPart += part * carried * amp; }
@@ -280,6 +280,7 @@ function force(core, x, time = T) {
         // Một đợt trúng, nhiều giây sát thương. Không suy ra số nhịp kích hoạt hiệu ứng khác.
         v.flat *= f.over;
         v.part *= f.over;
+        v.itemMax = Boolean(still && v.part);
       }
       if (still && f.effects.monsters) {
         const mult = most(f, 'monsters') / 100;
@@ -361,10 +362,12 @@ export function strike(core, x, y) {
 
 /** Sát thương mỗi giây `x` gây lên một mục tiêu lớn đứng yên (`armor`, `mr`) khi đánh liên tục. Khi chưa có trần hoặc chưa biết máu thực, dùng máu mục tiêu mẫu như trước. */
 const LONG = 30, BODY = 3000;
-export function grind(core, x, {armor, mr, hp = BODY}) {
+// Phép tính trực tiếp dùng máu được cung cấp cho công thức đốt của trang bị.
+// Dự báo tương đối có thể dùng cùng máu mẫu cho các hiệu ứng chưa rõ trần.
+export function grind(core, x, {armor, mr, hp = BODY, estimateUncapped = false}) {
   const o = x.long ??= force(core, x, LONG), taken = {p: 100 / (100 + Math.max(0, armor * o.armor - o.flat)), m: 100 / (100 + Math.max(0, mr * o.mr - o.mflat)), t: 1};
   return o.rows.reduce((s, r) => {
-    const amount = (r.flat + r.part * (r.cap ? hp : BODY)) * (1 + (r.finisher ?? 0) * HP.miss);
+    const amount = (r.flat + r.part * (r.cap || (r.itemMax && !estimateUncapped) ? hp : BODY)) * (1 + (r.finisher ?? 0) * HP.miss);
     return s + Math.min(r.cap ?? Infinity, Math.max(r.low ?? 0, amount)) * taken[r.k];
   }, o.pure) / LONG;
 }
