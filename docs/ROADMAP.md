@@ -50,6 +50,12 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 2. Sửa số cơ bản, hệ số hoặc thời lượng của Annie, Ashe, Bard, Draven, Fiora, Nilah, Rammus, Sion, Twitch. Giữ cùng 1.473 hàng thì còn 249 hàng khác hai đầu. Phép so rộng hơn có 277/1.588 khác, 55 không so hai đầu. Những con số ấy còn bao gồm các phép gộp, nhánh khác và mô hình Lab. Đối chiếu từng bậc là một phép kiểm riêng.
 3. Dọn rừng đọc bậc hai của chiêu nâng đầu tiên ở cấp 4 khi hai đầu và đơn vị còn đúng. Giữ 7/51 trường hợp cần Bùa Xanh trước. Khớp lại trọng số trên 389 cặp, đúng chiều 363/500 và 73/111, thứ hạng 0,6975 và 0,6497. Trước khi khớp trọng số, 19 đầu ra trang bị đổi khi gặp đội có Draven, Ashe hoặc Rammus, cả 1.367 câu giữ kết quả cũ. Không thay ngưỡng.
 
+#### Chỉ số tướng theo cấp
+
+- [#65](https://github.com/khoa412729/Rift-suite/pull/65) đã gộp tại `7bed959`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52773032019) đạt 4/4. Đối chiếu 816 mức tăng chỉ số ở 144 tướng và 141 bộ hệ số tốc đánh theo Riot. Ba tướng còn lại dùng số suy dẫn. Hồi máu tự nhiên có 143 dãy theo nguồn lưu trữ và một xung đột Shyvana. Kiểm cả 2.160 trường hợp tướng và cấp, không dùng số chưa rõ làm 0.
+- Tầm đánh theo cấp của Kayle, Tristana, theo Sương của Senna và trần tốc đánh của Zeri có phép thử riêng. Cấp đầu dọn rừng dùng đường tăng năng lượng suy dẫn, vẫn 7/51 cần Bùa Xanh trước. Số hồi máu theo cấp chưa dùng để dự đoán trực tiếp kết quả trụ đường.
+- Sau khớp trọng số, thứ hạng 0,6988, chiều 361/500 và 72/111, nhóm riêng 0,6493. Đối chứng cùng trọng số mới khi tắt dữ kiện cấp cho cùng tám lần đổi chiều, ba đúng thêm và năm sai thêm. Ở nhóm riêng chỉ Blitzcrank gặp Milio đổi chiều. Không chỉnh số hay ngưỡng để gỡ điểm. Giữ nguyên kết quả 1.339/1.367, chỉ đổi chỗ Cuồng Cung và Nỏ Thần Dominik trong bộ Zeri khi gặp nhiều khống chế.
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.

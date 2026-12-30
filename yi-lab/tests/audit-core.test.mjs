@@ -73,3 +73,14 @@ test('giữ mốc 254, 23 và 147 cố định, kể cả hàng đã chuyển d�
   assert.equal(review.find(r => r.id === 1518).reason, 'corrected');
   assert.ok(review.every(r => r.values.length >= 3 && r.expected.length === r.values.length));
 });
+
+test('đối chiếu mức tăng từng chỉ số riêng với hai đầu đã làm tròn', () => {
+  if (typeof archive === 'string') return;
+  assert.deepEqual(archive.levels.differences, []);
+  assert.equal(archive.levels.growth, 144 * 4 + 120 * 2);
+  assert.equal(archive.levels.speed, 141);
+  assert.equal(archive.levels.regen, 143);
+  assert.deepEqual(archive.levels.regenConflict, ['Shyvana']);
+  assert.deepEqual(archive.levels.derivedSpeed.sort(), ['Hwei', "Rek'Sai", 'Sylas']);
+  assert.deepEqual(archive.levels.updated.sort(), ['Nocturne.ad', 'Tristana.ad', 'Ziggs.armor']);
+});

@@ -27,7 +27,7 @@ const outputOf = (core, name, lane) => once(core, `output ${name} ${lane}`, () =
       else if (key !== 'P') spells += v * (d.when[0] === 's' ? Math.min(SPELL, last || f.over || 3) : 1) * Math.min(3, 1 + Math.floor(SPELL / Math.max(cd, 1))) * (d.when[0] === 'n' ? 0.5 : 1);
     }
   }
-  return {attacks: hit * Math.min(3, speed) * SPELL * 0.7, spells};
+  return {attacks: hit * Math.min(u.speedCap, speed) * SPELL * 0.7, spells};
 });
 export const damageOf = (core, name, lane) => { const o = outputOf(core, name, lane); return o.attacks + o.spells; };
 const sharpens = f => ['as', 'onhit', 'onhitx', 'reach'].some(w => f.has.has(w)) || f.damage.some(d => ['a', 'n'].includes(d.when[0]) || Number(d.when[0]));
