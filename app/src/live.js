@@ -5,11 +5,11 @@ import {answerTo, makeBuild, roomFor} from './build.js';
 import {makePlan, whenFed} from './play.js';
 import {fightLines} from './fight.js';
 import {coreOf, earlyPart, rideLines, SAVES} from './tell.js';
-import {goldOf} from '../../lab/gear.js';
+import {upgradeOf} from '../../lab/shop.js';
 import {heldLine, leaveLines, takeLines} from './now.js';
 import {targets} from './field.js';
 import {numbersPlan, dragonCall} from '../../lab/now.js';
-import {dragonTalk} from './map.js';
+import {dragonTalk, stamp} from './map.js';
 import {peakOf} from './team.js';
 import {speak} from './speak.js';
 import {clashPlan, leadOf} from '../../lab/clash.js';
@@ -117,8 +117,11 @@ function kitNow(data, draft, live, fed) {
   // Lý do mua là bảng số của tướng đang mạnh, nhưng thành phần có hiệu ứng dùng được ngay (ngưng đọng, giải khống chế) vẫn đáng mua sớm hơn thành phần chỉ thêm giáp.
   const soon = !next ? null : next.early ?? (next.name === answer ? ['burst', 'lock', fed.kind].map(k => earlyPart(data, answer, k)).find(Boolean) : null);
   // Đủ sáu món rồi thì vàng dư dành cho giày trước: rẻ hơn mọi lần đổi món.
-  const shoes = bought.find(n => item(n).boots), grown = !next && data.core?.shop.grown[shoes], upgrade = grown ? {name: shoes, gold: goldOf(coreOf(data), grown.to) - goldOf(coreOf(data), shoes)} : null;
-  return {items, answer, upgrade, next: next && {name: next.name, why: said, early: soon && {name: soon.name, text: soon.text}}, why: live.self === 'even' ? null : b.why, trades};
+  const shoes = bought.find(n => item(n).boots), grown = !next && data.core?.shop.grown[shoes];
+  const offer = grown && upgradeOf(coreOf(data), shoes);
+  const upgrade = offer && !offer.automatic ? {name: shoes, gold: offer.fee} : null;
+  const upgradeFrom = upgrade && Number.isFinite(grown.from) ? stamp(grown.from) : null;
+  return {items, answer, upgrade, upgradeFrom, next: next && {name: next.name, why: said, early: soon && {name: soon.name, text: soon.text}}, why: live.self === 'even' ? null : b.why, trades};
 }
 
 /** Bỏ câu bảo giữ một chiêu đã được dặn giữ cho việc khác. */

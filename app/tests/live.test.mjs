@@ -303,6 +303,11 @@ test('mua tiếp: nói thành phần nào mua sớm đã đủ dùng; đủ sáu
   assert.match(kit.next.early.text, /Giáp Tay Seeker: 1\.400 vàng/);
   assert.equal(kit.upgrade, null, 'còn món phải mua thì chưa nâng cấp giày');
   assert.deepEqual(now(m, {bought: plan}).kit.upgrade, {name: boots, gold: 1000});
+  assert.equal(kit.upgradeFrom, null);
+  assert.equal(now(m, {bought: plan}).kit.upgradeFrom, '10:00');
+  const grown = {...data.core.shop.grown, [boots]: {...data.core.shop.grown[boots], from: 605}};
+  const adjusted = {...data, core: {...data.core, shop: {...data.core.shop, grown}}};
+  assert.equal(runLive(adjusted, m, {...LIVE, bought: plan}).kit.upgradeFrom, '10:05');
 });
 
 test('Rồng kế tiếp: nói Rồng đó có lợi cho đội nào hơn và địa hình mới giúp chiêu nào', () => {

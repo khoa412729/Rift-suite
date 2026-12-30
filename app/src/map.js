@@ -44,7 +44,7 @@ function duelOf(data, draft, edges) {
   return data.counters.some(c => c.power > 1 && c.by === foe && c.vs === us.jungle) ? Math.min(m, 0) : m;
 }
 
-const stamp = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+export const stamp = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 /** Các mốc trên đường thời gian: tên trong ứng dụng, phút lấy từ Core. */
 export function timesOf(data) {
   const {dragon, herald, together} = firstObjectives(data.core);

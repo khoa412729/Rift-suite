@@ -3,6 +3,7 @@
 // Dựng bản dùng với AI để đăng lên claude.ai: node app/build.mjs --ai (file này không đưa vào Git)
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {shopGroups} from '../lab/shop.js';
 
 const at = p => new URL(p, import.meta.url);
 const text = p => fs.readFileSync(at(p), 'utf8');
@@ -16,8 +17,21 @@ const NAME = 'Rift Strat Ω', AI_NAME = 'Rift Strat AI';
 
 const tables = (names, dir) => Object.fromEntries(names.map(t => [t, JSON.parse(text(`${dir}/${t}.json`))]));
 export function loadData() {
-  const data = tables(TABLES, 'data');
-  return {...data, core: {...tables(CORE, '../core'), version: data.patches[0]?.v}};
+  const data = tables(TABLES, 'data'), core = {...tables(CORE, '../core'), version: data.patches[0]?.v};
+  applyShopGroups(data.items, core.shop);
+  return {...data, core};
+}
+
+/** Nhóm mua của Core bao gồm cả thành phần. Danh sách chọn của app chỉ có đồ hoàn chỉnh. */
+export function applyShopGroups(items, shop) {
+  const groups = shopGroups(shop);
+  for (const [name, item] of Object.entries(items)) {
+    const group = groups[name];
+    if (group === 'boots') item.boots = true;
+    else delete item.boots;
+    if (group && !item.boots && !item.start) item.group = group;
+    else delete item.group;
+  }
 }
 
 /** Bỏ những dòng chỉ có chú thích và khoảng thụt đầu dòng: chúng dành cho người đọc mã nguồn, trong file dựng ra chỉ thêm nặng. */

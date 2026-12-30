@@ -18,13 +18,14 @@ export const gives = (core, name) => once(core, `gives ${name}`, () => attaches(
  *  `friend`: người nhận là đồng đội đã được bám lâu nhất, tức người đi cùng đường. */
 export function gift(core, u, friend = false) {
   const part = attaches(core, u.name) ? 1 : SPREAD, sum = {shield: 0, heal: 0, as: 0, ap: 0, hit: 0, amp: 0, delay: 0, antishield: 0, aegis: 0}, words = new Set();
+  let purges = 0;
   const total = (f, w) => (f.effects[w] ?? []).filter(e => !e.percent).reduce((s, e) => s + worth(u, e.terms, u), 0);
   for (const {key, f} of kitOf(core, u.name)) {
     if (!helps(f)) continue;
     const {casts, share} = key === 'P' ? {casts: 1.5, share: 1} : rhythm({key, f}, u.sum('haste'));
     const power = casts * (key === 'R' ? 1 + u.sum('ampult') / 100 : 1);
     sum.heal += total(f, 'mend') * power;
-    if (f.has.has('ally') && key !== 'P') { sum.shield += total(f, 'shield') * power; sum.as += most(f, 'as') * share; if (f.has.has('cleanse')) words.add('cleanse'); }
+    if (f.has.has('ally') && key !== 'P') { sum.shield += total(f, 'shield') * power; sum.as += most(f, 'as') * share; if (f.has.has('cleanse')) purges++; }
   }
   let more = u.sum('healout');
   if (friend) for (const {f} of kitOf(core, u.name)) { more += most(f, 'friend'); sum.hit += total(f, 'friendhit') * UP; }
@@ -39,8 +40,10 @@ export function gift(core, u, friend = false) {
     if (on('spells') && f.has.has('healout')) sum.ap += (f.effects.ap ?? []).slice(1).reduce((s, e) => s + mid(e.terms[0].v), 0) * UP;
     sum.amp += most(f, 'mark') * 0.5;
     if (f.has.has('guard')) sum.delay += most(f, 'guard') * 1.7;
-    if (f.has.has('cleanse') && on('cleanse')) words.add('cleanse');
+    if (f.has.has('cleanse') && on('cleanse')) purges++;
   });
+  // Giữ số nguồn dùng độc lập. Một chiêu và một món có thể dùng vào hai lần khống chế khác nhau.
+  if (purges) words.add(purges === 1 ? 'cleanse' : 'cleanse' + purges);
   // Đánh trùng mục tiêu trong lúc hiệu ứng còn tác dụng: cùng ước lượng với phá lá chắn. Thiêu Đốt đã tính riêng.
   const cut = sharedWound(core, u, UP);
   if (cut) words.add(cut);
