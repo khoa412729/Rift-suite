@@ -1,5 +1,6 @@
 // Một tướng với một bộ trang bị và ngọc: chỉ số ở giữa trận. Mọi phần của Lab tính từ đây.
 import {read, baseOf, manaOf} from './read.js';
+import {attackRangeAt, capSpeed} from './levels.js';
 
 const KEYS = ['Q', 'W', 'E', 'R'], GROWN = 0.66, KILLED = 0.4;
 // Mô hình giữa trận không cố định cấp tướng. GROWN lấy 66% quãng tăng chỉ số gốc từ cấp 1 tới 15.
@@ -58,13 +59,19 @@ const defenses = (core, name) => once(core, `defenses ${name}`, () => {
 /** Tướng giữa trận với những trang bị, ngọc, phép cho trước. `drop` bỏ một nhóm hiệu ứng của món cuối, dùng để hỏi món đó có ích nhờ đâu. */
 export function unit(core, name, parts, drop = null) {
   const b = once(core, `base ${name}`, () => ({...baseOf(core.champions[name].base), pool: manaOf(core.champions[name].mana)?.pool}));
-  const grown = v => v[0] + (v[1] - v[0]) * GROWN, near = b.range[1] <= 330, num = t => mid(near || !t.far ? t.v : t.far);
+  // Chỉ lấy cấp đại diện cho tầm có mốc cấp. Không tự chọn dạng tướng hay cộng dồn.
+  const range = once(core, `reach ${name}`, () => {
+    const rule = core.levels?.champions?.[name]?.range;
+    if (!rule?.at && !rule?.perLevel) return b.range[1];
+    return attackRangeAt(core, name, 1 + Math.round(GROWN * (core.levels.gains.length - 1))) ?? b.range[1];
+  });
+  const grown = v => v[0] + (v[1] - v[0]) * GROWN, near = range <= 330, num = t => mid(near || !t.far ? t.v : t.far);
   const fx = parts.map(p => partOf(core, p)), last = fx.length - 1, kept = (word, i) => !(drop && i === last && drop.includes(word));
   const plain = new Map(), percents = new Map(), sum = (word, percent = false) => { const seen = percent ? percents : plain; let v = seen.get(word); if (v === undefined) seen.set(word, v = total(word, percent)); return v; };
   const total = (word, percent) => fx.reduce((s, f, i) => s + (kept(word, i) ? (f.effects[word] ?? []).filter(e => !e.when.length && e.percent === percent).reduce((a, e) => a + e.terms.filter(t => !t.unit).reduce((x, t) => x + num(t), 0), 0) : 0), 0);
   const up = word => 1 + sum(word, true) / 100, base = grown(b.ad), own = {hp: grown(b.hp), armor: grown(b.armor), mr: grown(b.mr)};
   // Jhin: tốc độ đánh không làm đòn đánh nhanh hơn.
-  const slow = kitOf(core, name)[0].f.has.has('slowatk'), u = {name, parts, fx, drop, near, range: b.range[1], ratio: slow ? 0 : b.ratio, base, mana: b.pool ? grown(b.pool) + sum('mana') : 0, sum, kept, num};
+  const slow = kitOf(core, name)[0].f.has.has('slowatk'), u = {name, parts, fx, drop, near, range, ratio: slow ? 0 : b.ratio, base, mana: b.pool ? grown(b.pool) + sum('mana') : 0, sum, kept, num};
   // Máu đổi từ năng lượng tính trước phần trăm máu và các tỉ lệ theo máu cộng thêm.
   const convert = (word, from) => {
     let extra = 0;
@@ -78,7 +85,8 @@ export function unit(core, name, parts, drop = null) {
   for (const {k, value, percent, bonus} of defenses(core, name)) u[k] += percent ? (u[k] - (bonus ? own[k] : 0)) * value / 100 : value;
   // Các hệ số nhân tổng chỉ số áp dụng sau khi đã cộng nội tại.
   for (const k of ['hp', 'armor', 'mr']) u[k] *= up(k);
-  Object.assign(u, {bhp: u.hp - own.hp, bar: u.armor - own.armor, bmr: u.mr - own.mr, bad: sum('ad'), ap: sum('ap'), as: grown(b.as) + (slow ? 0 : b.ratio * sum('as') / 100)});
+  const attacks = capSpeed(core, name, grown(b.as) + u.ratio * sum('as') / 100, u.ratio);
+  Object.assign(u, {bhp: u.hp - own.hp, bar: u.armor - own.armor, bmr: u.mr - own.mr, bad: sum('ad') + attacks.extraAd, ap: sum('ap'), as: attacks.speed, speedCap: attacks.cap});
   // Trang bị đổi chỉ số này thành chỉ số khác, và ngọc cộng chỉ số thích ứng.
   const from = {mana: u.mana, bhp: u.bhp, base};
   u.bad += convert('ad', from); u.ap += convert('ap', from);

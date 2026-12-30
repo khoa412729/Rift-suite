@@ -1,4 +1,5 @@
 // Vòng dọn rừng đầu trận: bắt đầu từ Bùa Đỏ thì có cạn năng lượng trước khi lấy được Bùa Xanh không.
+import {levelStats} from './levels.js';
 import {rankFact} from './ranks.js';
 import {manaOf, read} from './read.js';
 import {kitOf, known, most, once} from './unit.js';
@@ -34,10 +35,11 @@ function dry(core, name, at, {jungle, flat, maxPct, haste, duration}) {
     .map(({key}) => ({key, ...clearCost(core, name, key, 1), second: build?.skill?.[0] === key ? clearCost(core, name, key, 2) : null}))
     .sort((a, b) => b.cost / b.cd - a.cost / a.cd);
   for (const [i, s] of casts.entries()) s.learn = (order ? order.indexOf(s.key) : i) + 1;
+  const levels = [1, 2, 3, 4].map(l => levelStats(core, name, l));
   let mana = pool[0], lost = 0;
   for (let t = 0; t < HALF * 2; t += STEP) {
-    const level = Math.min(4, 1 + Math.floor(t / CAMP)), max = pool[0] + (pool[1] - pool[0]) / 14 * (level - 1), blue = t >= at && t < at + duration, ready = casts.filter(s => s.learn > 0 && s.learn <= level);
-    mana = Math.min(max, mana + STEP * (regen[0] / 5 + jungle + (blue ? flat + max * maxPct / 100 : 0)));
+    const level = Math.min(4, 1 + Math.floor(t / CAMP)), stats = levels[level - 1], max = stats?.mana ?? (pool[0] + (pool[1] - pool[0]) / 14 * (level - 1)), blue = t >= at && t < at + duration, ready = casts.filter(s => s.learn > 0 && s.learn <= level);
+    mana = Math.min(max, mana + STEP * ((stats?.mp5 ?? regen[0]) / 5 + jungle + (blue ? flat + max * maxPct / 100 : 0)));
     for (const s of ready) {
       if ((next[s.key] ?? 0) > t) continue;
       const {cost, cd} = level >= 4 && s.second ? s.second : s;
