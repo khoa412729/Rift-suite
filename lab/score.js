@@ -3,7 +3,7 @@
 import {once, known, kitOf, most, mid, perHit, speedBonus, unit, worth, usualOf, moved, yard, rhythm, activeStats, FIGHT, coefficient, critScale, sameTrigger, revival} from './unit.js';
 import {locksOf} from './fight.js';
 import {control, freedBy, residualAtUse, durationLeft, readyPurges, armorShield, purifySelf, immuneShare, afterCleanse, fixedControl} from './defense.js';
-import {hasteFor} from './attack-items.js';
+import {hasteFor, sharedCarve} from './attack-items.js';
 import {energyProcs, dashEvent} from './mobility.js';
 import {itemProtection, shieldRate} from './item-debuffs.js';
 import {combatBonus, averageShred, targetedMagic} from './magic-items.js';
@@ -270,6 +270,7 @@ function force(core, x, time = T) {
       const formula = still && f.effects.monsterburn ? f.effects.monsterburn[0].terms : d.terms;
       const terms = formula.filter(t => x.kept(t.unit === 'max' || t.unit === 'cur' ? 'share' : 'plain', i)), [when] = d.when, n = when ? times[when] ?? (Number(when) ? swings / Number(when) : 0) : 1;
       if (d.type === 'x' || d.type === 'g' || !terms.length) continue;
+      if (f.effects.siege && !(Number.isSafeInteger(Number(when)) && Number(when) > 0)) continue;
       const v = cut(terms);
       if (when === 'b' && rule?.damageFloorBaseAD) {
         v.low = rule.damageFloorBaseAD * x.base;
@@ -325,7 +326,13 @@ function force(core, x, time = T) {
 export function strike(core, x, y) {
   // Nội suy theo máu cộng thêm của tướng địch. Nếu chỉ có tổng máu của mục tiêu mẫu, không đoán phần cộng thêm.
   const o = x.force ??= force(core, x), out = {p: 0, m: 0, t: 0, hits: 0, carried: 0, heal: 0, held: o.heals.held + o.heals.heldPart * y.hp}, less = Math.max(0, 1 - y.sum('weaken') / 100), amp = 1 + (o.giantcap > 0 ? o.giant * Math.min(1, Math.max(0, y.bhp ?? 0) / o.giantcap) : 0);
-  const taken = {p: 100 / (100 + Math.max(0, y.armor * o.armor - o.flat)), m: o.magicAmp * 100 / (100 + Math.max(0, y.mr * o.mr - o.mflat)), t: 1}, block = 1 - y.sum('drattack') / 100, blockedCrit = o.critical * y.sum('drcrit') / 100;
+  // force được dùng lại giữa nhiều đích. Không mang các tầng của tướng A sang tướng B.
+  const carved = x.state?.carve?.targetId, targetId = y.targetId ?? y.name;
+  const onTarget = y.carve ? sharedCarve(y.carve, targetId) : null;
+  // Lấy mức đã ghi trên đích thay cho dự phóng. Không trừ thêm lần nữa cho người cầm.
+  const armor = onTarget != null ? (1 - onTarget) * x.penLeft('pen')
+    : carved === undefined || carved === targetId ? o.armor : x.penLeft('pen');
+  const taken = {p: 100 / (100 + Math.max(0, y.armor * armor - o.flat)), m: o.magicAmp * 100 / (100 + Math.max(0, y.mr * o.mr - o.mflat)), t: 1}, block = 1 - y.sum('drattack') / 100, blockedCrit = o.critical * y.sum('drcrit') / 100;
   // Các dòng kỹ năng tách riêng để không nhân nhầm lần nổ của trang bị khác.
   const spellMr = o.curse ? o.magicAmp * 100 / (100 + Math.max(0, y.mr * (1 - o.curse) * o.mr - o.mflat)) : taken.m;
   let marked = 1;

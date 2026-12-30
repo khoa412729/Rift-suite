@@ -88,17 +88,12 @@ export function criticalEvent(core, u, name, e) {
 // Dự phóng trên đòn đánh gốc. Thêm tốc độ chỉ tới lúc hết số đòn hoặc hết thời gian.
 // Đòn được bảo đảm chí mạng thay thế đòn thường. Nhánh vốn chí mạng chỉ cộng phần chuẩn.
 export function attackWindow(u, speed, swings, time, chance, multiplier, champion) {
-  let bonus = 0, extraCrit = 0, pure = 0, forced = 0, amp = 1, first = null;
+  let amp = 1, first = null, step = 0, room = 0, opening = null, empowered = 0;
   u.fx.forEach((f, i) => {
-    // Khi đánh quái liên tục, mỗi đòn chỉ tăng xác suất của các đòn sau.
-    // Cộng cấp số cộng tới trần, giữ trọng số của đòn cuối chưa đủ một lượt.
-    if (!champion && swings > 1 && f.effects.critgain && u.kept('critgain', i) && u.kept('critup', i)) {
-      const step = u.num(f.effects.critgain[0].terms[0]) / 100;
-      const room = Math.min(1 - chance, (most(f, 'critup') - u.sum('critup')) / 100);
-      if (step > 0 && room > 0) {
-        const n = Math.min(Math.floor(swings), Math.ceil(room / step));
-        chance += (step * n * (n - 1) / 2 + (swings - n) * Math.min(room, n * step)) / swings;
-      }
+    // Tích từ đòn trước. Đợi biết số đòn sau tăng tốc rồi mới tính phần chí mạng.
+    if (!champion && f.effects.critgain && u.kept('critgain', i) && u.kept('critup', i)) {
+      step = u.num(f.effects.critgain[0].terms[0]) / 100;
+      room = Math.min(1 - chance, (most(f, 'critup') - u.sum('critup')) / 100);
     }
     if (f.effects.magnify && u.kept('magnify', i)) amp += zoom(f, u.state?.distance) ?? 0;
     if (champion && f.effects.firstcrit && f.cd && mid(f.cd) > 0 && f.damage.length && u.kept('plain', i) && u.kept('firstcrit', i)) {
@@ -113,14 +108,25 @@ export function attackWindow(u, speed, swings, time, chance, multiplier, champio
     if (!w?.active) return;
     const fast = u.kept('as', i) ? Math.min(u.speedCap, speed + u.ratio * w.speedBonus) : speed;
     const available = Math.min(1, w.seconds / time) * swings;
-    const empowered = Math.min(w.left, available * fast / speed);
+    opening = w;
+    empowered = Math.min(w.left, available * fast / speed);
     swings += empowered * (1 - speed / fast);
-    forced = empowered * (1 - chance);
-    const normal = u.ad * multiplier;
-    bonus = forced * (normal * w.forced - u.ad);
-    extraCrit = forced * normal * w.forced;
-    pure = empowered * chance * normal * w.natural;
   });
+  // Số lần chí mạng tăng thêm kỳ vọng trong n đòn đầu. Chỉ đòn cuối có thể nhận
+  // trọng số lẻ. Tính riêng cửa sổ của Cung, không cho nó hưởng tầng tích về sau.
+  const gained = n => {
+    if (!(step > 0 && room > 0 && n > 1)) return 0;
+    const rising = Math.min(Math.floor(n), Math.ceil(room / step));
+    return step * rising * (rising - 1) / 2 + (n - rising) * Math.min(room, rising * step);
+  };
+  let bonus = 0, extraCrit = 0, pure = 0, forced = 0;
+  if (opening) {
+    const natural = empowered * chance + gained(empowered), normal = u.ad * multiplier;
+    forced = empowered - natural;
+    bonus = forced * (normal * opening.forced - u.ad);
+    extraCrit = forced * normal * opening.forced;
+    pure = natural * normal * opening.natural;
+  }
   // Giáo Thiên Ly chỉ thay phần đòn chưa chí mạng. Khi cùng bật và chưa có thứ tự,
   // giả định các lượt bảo đảm trùng nhau, giữ sát thương của Cung trên lượt trùng.
   if (first) {
@@ -128,6 +134,7 @@ export function attackWindow(u, speed, swings, time, chance, multiplier, champio
     bonus += rolled * (first.hit - u.ad);
     extraCrit += rolled * first.hit;
   }
+  if (swings > 0) chance += gained(swings) / swings;
   const basic = (u.ad * (1 + chance * (multiplier - 1)) + (swings ? bonus / swings : 0)) * amp;
   const critical = (u.ad * chance * multiplier * swings + extraCrit) * amp;
   return {swings, basic, critical, pure};
