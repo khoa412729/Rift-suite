@@ -178,6 +178,11 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 
 - Lượt [52754463809](https://github.com/khoa412729/Rift-suite/actions/runs/52754463809) chỉ còn một lỗi dùng từ nói ở câu nhắc Yuumi. Đã chuyển sang văn viết, qua cả bốn bài kiểm câu chữ, giữ giới hạn độ dài.
 
+### Bộ nhớ khi thử trang bị qua nhiều trận
+
+- Lab từng giữ một bản số liệu địch cho mỗi tướng người chơi thử, dù các chỉ số và khống chế đó giống nhau. Nay dùng chung theo tướng địch, đường và bản dữ liệu. Các bộ chỉ số tạm khi thử từng cách hỗ trợ đồng đội chỉ tồn tại trong lượt so. Thử xóa chiêu cuối Nautilus ở bản cập nhật không làm mất chiêu ở đội mẫu.
+- Đo hai lần chạy riêng trên Node 24, đọc vùng nhớ JavaScript sau khi thu gom rác. Với 144 tướng × 61 đội thường gặp, số bản địch từ 22.100 còn 180, bộ nhớ từ 122,14 còn 11,75 MiB, thời gian CPU từ 19,97 còn 1,68 giây. Với 500 trận đủ người (`randomDraft` số 1–500 rồi `makeBuild`), bộ nhớ từ 483,88 còn 68,78 MiB, thời gian CPU từ 84,04 còn 71,57 giây. Các số liệu so đội và kết quả trang bị lưu ra trùng từng byte giữa hai bản thử. Đây là phép đo riêng thay đổi bộ nhớ, chưa đo trên điện thoại thật.
+
 ## Các chặng
 
 Chặng nào cũng phải làm app đổi thấy được. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc. File HTML chỉ gửi cho chủ dự án khi xong hết các chặng (quyết định ngày 25/12/2026); bản trong repo vẫn được dựng lại ở mỗi chặng để kiểm thử.
