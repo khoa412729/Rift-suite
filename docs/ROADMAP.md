@@ -141,6 +141,13 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 - Thử 8.820 cặp cùng đường có bộ đồ và 15.655 kèo hai người mỗi bên, lấy mỗi cặp đường Rồng và hỗ trợ đối chiếu với mỗi cặp thứ 53, bỏ người trùng. Đổi bên cho điểm đối nhau và đảo vị trí hai người cùng đường giữ đúng điểm ở cả 24.475 lượt. Có 2.165 lượt cần xem kỹ vì lợi thế ngắn hoặc đứt quãng. Chẳng hạn Aatrox gặp Cho'Gath chỉ hơn ở cấp 3–4 nhưng từng được khuyên đánh từ cấp 3. Đã giới hạn câu theo các mốc. Có 3.952 lượt đổi cách nói, không đổi dải điểm. Kiểm thêm cả 81 dải có thể với tên dài.
 - Các mốc dựa vào nhịp độ viết tay. Khắc chế mạnh còn được ép đúng chiều ở cấp 3 hoặc trang bị đầu theo quy tắc đã phê duyệt. Không lấy việc trùng khớp ở chính các mốc này làm bằng chứng độc lập về độ chính xác của khắc chế.
 
+### Thời gian của chiêu và khả năng ngắt chiêu
+
+- [#56](https://github.com/khoa412729/Rift-suite/pull/56) đã gộp ở `7a32df8`. [Riot 4.3d](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-4-3d/) cho Janna di chuyển sau khi tung Gió Mùa. Hai bảng và bài thử cũ vẫn coi Janna phải đứng vận. Sửa cả hai nơi, giữ kiểm Samira và Aurelion Sol, thêm Katarina và kiểm không ngắt được Gió Mùa. Trong 143 đối thủ, 79 từng được tính lợi thế ngắt chiêu sai trong Lab, 94 được ghép với chiêu này trong phần đối đáp. Sau sửa đều còn 0. Đối chiếu cả câu thực sự hiện cho Alistar và Janna.
+- Số giây để tích lại một lượt từng chỉ đúng ở 1/6 dãy so được. Đã sửa Amumu, Caitlyn, Milio, Vel'Koz, Vi theo ghi chép trong game và [Riot 7.2d](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2d/). Cả sáu dãy nay trùng hai đầu. Chưa mô phỏng chính xác thời điểm bấm lần thứ hai.
+- Mở rộng phép đối chiếu theo bậc ở Yi Lab. Trong 1.643 hàng trích được, so hai đầu của 1.473 hàng. Bỏ riêng 23 hàng đổi dạng và 147 hàng chưa ghép được đơn vị hoặc hiệu ứng tương đương. Chênh từ 276 hàng ở #47 xuống 271 ở đây. Chênh số là đầu mối để đọc lại nguồn, không tự động tính là dữ liệu sai.
+- Khi khớp lại 389 cặp, trọng số ngắt chiêu đổi 1,43 → 1,71. Trên 500 cặp, thứ hạng 0,6953, đúng chiều 364. Trên 111 cặp cất riêng, thứ hạng 0,6486, đúng chiều 74. Giữ sửa có nguồn dù số đúng chiều giảm. Bài bù đội đạt 248/368 so với 156/368 khi chọn không xét đội hình.
+
 ## Các chặng
 
 Chặng nào cũng phải làm app đổi thấy được. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc. File HTML chỉ gửi cho chủ dự án khi xong hết các chặng (quyết định ngày 25/12/2026); bản trong repo vẫn được dựng lại ở mỗi chặng để kiểm thử.
