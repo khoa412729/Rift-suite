@@ -96,6 +96,37 @@ function baseStats(stats, changes) {
   return {checked, differences};
 }
 
+// Đối chiếu hệ số chưa làm tròn, kể cả khi cùng một số cuối có thể đến từ nhiều mức tăng.
+function levelChecks(stats, speed, changes, gains) {
+  const table = core.levels;
+  const result = {growth: 0, regen: 0, speed: 0, regenConflict: [], derivedSpeed: [], updated: [], differences: []};
+  const check = (key, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) result.differences.push(key); };
+  check('gains', table.gains, gains);
+  for (const [name] of byName) {
+    const row = table.champions[name], old = stats[name], as = speed[name];
+    for (const k of ['hp','ad','armor','mr','mana','manaRegen']) {
+      const value = row[k === 'manaRegen' ? 'mp5' : k];
+      if (old[k]) result.growth++;
+      check(name + '.' + k, value, old[k]?.[1]);
+    }
+    check(name + '.hp5', row.hp5, old.hpRegen);
+    if (row.conflict?.includes('hp5')) result.regenConflict.push(name);
+    else result.regen++;
+    if (as) {
+      check(name + '.speed', row.speed, [as.base, as.bonus, as.growth]);
+      check(name + '.speedPatch', row.speedPatch ?? table.source.speed, as.patch);
+      result.speed++;
+    } else result.derivedSpeed.push(name);
+  }
+  for (const [patch, fields] of Object.entries(table.source.changes)) for (const path of fields) {
+    const [name, k] = path.split('.');
+    const c = changes.find(c => c.patch === patch && c.entity_id === 'champion:' + name.toLowerCase() && c.field === 'stats.' + (k === 'ad' ? 'attack_damage' : k) + '_growth');
+    check(path + '.patch', table.champions[name][k], c?.after);
+    result.updated.push(path);
+  }
+  return result;
+}
+
 // Công thức Riot 7.3. Chênh tới 0,001 có thể do làm tròn hoặc cắt tới ba chữ số ở nguồn.
 function speedAndRecipes({attackSpeed, recipes}) {
   const result = () => ({checked: 0, unchecked: [], differences: []}), speed = result(), paths = result();
@@ -251,10 +282,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const report = coverage();
   if (spawnSync('git', ['cat-file', '-e', `${ref}^{commit}`], {cwd}).status === 0) {
     const changes = json('core/patches/reported_changes.json').changes.filter(c => c.mode === 'standard_balance' && ['7.3h', '7.3i'].includes(c.patch));
-    const {stats, combat} = json('laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json');
+    const {stats, combat, growth} = json('laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json');
     const folders = Object.fromEntries(capture('10').folders.map(f => [f.name, f.files]));
+    // baseStats áp các thay đổi 7.3h và 7.3i lên bản lưu trước khi kiểm tra mức tăng.
+    const base = baseStats(stats, changes);
     report.archive = {
-      ref, baseStats: baseStats(stats, changes), ...speedAndRecipes(combat), shopStats: shopStats(changes, folders),
+      ref, baseStats: base, levels: levelChecks(stats, combat.attackSpeed, changes, growth), ...speedAndRecipes(combat), shopStats: shopStats(changes, folders),
       spellCooldowns: cooldowns(folders.Spells.map(f => f.sample), core.spells, data.spells),
       runeCooldowns: cooldowns(folders.Runes.flatMap(f => f.sample.entities), core.runes, data.runes),
       mapTimes: times(folders['Map Elements']), rankCandidates: ranks(changes),

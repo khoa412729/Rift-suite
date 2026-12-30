@@ -35,7 +35,7 @@ function dealt(u, kit) {
     if (f.range >= FAR) out.far += v;
     if (f.has.has('dash') || f.has.has('blink')) out.move += v;
   }
-  const basic = hit * Math.min(3, speed) * T * 0.65;
+  const basic = hit * Math.min(u.speedCap, speed) * T * 0.65;
   out.p += basic; out.hits += basic; out.all = out.p + out.m + out.t;
   return out;
 }

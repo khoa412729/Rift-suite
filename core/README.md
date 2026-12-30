@@ -5,6 +5,7 @@
 | File | Nội dung |
 |---|---|
 | `champions.json` | Chỉ số gốc và năm chiêu `P Q W E R`, mỗi tướng một dòng |
+| `levels.json` | Mức tăng theo cấp, hồi máu tự nhiên, hệ số tốc đánh và mốc tầm đánh |
 | `ranks.json` | Dãy số từng bậc, mã hàng nguồn và phiên bản |
 | `items.json`, `runes.json`, `spells.json` | Chỉ số và hiệu ứng |
 | `shop.json` | `parts` là thành phần, `paths` là công thức ghép, `grown` là bản nâng cấp hoặc biến đổi của trang bị và giày |
@@ -112,6 +113,14 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
 - Kháng phép từ chiêu của Jax, Leona, Nasus, Kennen, Olaf, Gwen, Jayce từng bị bỏ sót, chỉ ghi giáp; bổ sung ngày 29/12/2026 theo [WildRiftFire](https://www.wildriftfire.com/), đối chiếu Jax, Nasus, Kennen với League of Legends Wiki. Phần cộng thêm khi chiêu cuối của Jax trúng nhiều tướng chưa ghi.
 - 168 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
 - 86 chiêu không ghi tầm. 71 chiêu chỉ tác động lên chính mình, đòn đánh của mình hoặc bản đồ nên không cần; 15 chiêu còn lại (lướt, dịch chuyển hoặc tỏa quanh mình) thì ảnh và Wiki đều không ghi số.
+
+### Chỉ số theo cấp
+
+- `levels.json` chỉ lưu phần bổ sung cho `base` và `mana`. Trong `champions`, các số đơn là mức tăng mỗi cấp. `hp5` là cặp [mức đầu, mức tăng] của hồi máu mỗi 5 giây. `mp5` là mức tăng của hồi năng lượng mỗi 5 giây. Nguồn là [gói 7.3g ở bản lưu](https://github.com/khoa412729/Rift-suite/blob/64d91ffc93911e1302332afd613bc03d19caf4e1/laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json) lấy số cơ bản từ Tencent Trung Quốc qua [Wild Rift Stats](https://github.com/TimLindeijer/wildrift-stats). Đã áp 7.3h cho Nocturne, Tristana và 7.3i cho Ziggs. Không suy ngược hệ số từ số cuối đã làm tròn. Senna có mức tăng AD bằng 0, Thresh có mức tăng giáp bằng 0.
+- [Riot 7.3](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/) cho mức tăng tốc đánh khi từ cấp n lên n+1 bằng mức tăng chuẩn nhân (0,7 + 0,04 × n), bắt đầu bằng 0,74 và tổng là 14 ở cấp 15. `gains` là dãy hệ số này, số đầu bằng 0. Với các chỉ số khác, dùng đường tăng của bản lưu cho cấp giữa, là **suy dẫn** theo nguồn Tencent, chưa có xác nhận của Riot. Tính trong `lab/levels.js` trước trang bị và chiêu. `lab/clear.js` dùng năng lượng và hồi năng lượng của từng cấp 1–4. Chỉ số theo cấp ngừng áp dụng khi sai phiên bản hoặc khi bản dán đã thay chỉ số liên quan.
+- `speed` gồm tốc đánh gốc, phần cộng thêm ban đầu và mức tăng mỗi cấp, hai số sau là tỉ lệ, 0,025 là 2,5%. Tốc đánh bằng số gốc cộng hệ số riêng trong `base` nhân tổng các tỉ lệ thêm. Thay đổi theo [7.3a](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3a/) và [7.3d](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/) được ghi riêng. Ba trường hợp thiếu bảng Riot giữ `null` ở hai vị trí đầu, dùng tốc đánh cấp 1 và mức tăng để tính tiếp. Xem [Hwei](https://wiki.leagueoflegends.com/en-us/WR:Hwei) và ghi chú Rek'Sai, Sylas bên trên. Trần chung đọc từ bản đồ. [Zeri](https://www.wildriftfire.com/guide/zeri) có trần 1,5 đòn mỗi giây và đổi 60% số điểm tốc đánh vượt trần sang AD theo 7.3. Phần đổi của trang bị được tính một lần, chưa quy đổi thêm mọi hiệu ứng tăng tốc đánh tạm thời.
+- `conflict` chặn hồi máu Shyvana. Gói 7.3g ghi 12 ở cấp 1 và tăng 0,81, [7.3d](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3d/) gọi 9 → 12 là mức tăng mỗi cấp. Chưa có bằng chứng đủ để chọn một trong hai cách hiểu.
+- Tầm đánh theo [ghi chú 7.3h](https://github.com/khoa412729/Rift-suite/blob/64d91ffc93911e1302332afd613bc03d19caf4e1/core/knowledge/champion_mechanics.json) và [thay đổi của Riot](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/). [Kayle](https://www.wildriftfire.com/guide/kayle) đạt 550 ở cấp 5, 600 ở cấp 13. [Tristana](https://wildrift.leagueoflegends.com/en-us/champions/tristana/) bắt đầu ở 575 và tăng 10 mỗi cấp. E và R tăng cùng lượng, chưa có số xác nhận tầm gốc hai chiêu cũng đổi ở 7.3h. Không cộng 30 vào chúng theo suy đoán. Senna tăng theo nhóm 20 Sương. Gnar Tí Nị chỉ có [hai đầu](https://wiki.leagueoflegends.com/en-us/Template:WR_Data_Gnar/Mini_Gnar), không nội suy các cấp giữa. Không biết dạng của Jayce thì API theo cấp trả về `null`. Lab so giữa trận vẫn dùng mô hình 66% mức trưởng thành, riêng tầm có mốc đổi theo cấp thì lấy cấp đại diện 10.
 
 ### Giá trị từng bậc
 
