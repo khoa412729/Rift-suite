@@ -6,7 +6,7 @@ import {rhythm} from './lab.js';
 import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
 import {gankPlan} from '../../lab/lane.js';
-import {baronOf, dragonOf, groundOf} from '../../lab/epic.js';
+import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON} from '../../lab/epic.js';
 import {kitOffers} from './tell.js';
 
 export const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
@@ -122,9 +122,9 @@ function crab(data, draft, path, edges) {
 }
 
 /** Tốc độ hạ Baron so với đội thường gặp: từ FAST trở lên là nhanh, dưới SLOW là chậm. */
-const FAST = 1.1, SLOW = 0.8;
+const FAST = 1.1, SLOW = SLOW_BARON;
 /** Những người này (theo vị trí) cần địch mất mấy tướng mới lấy Baron an toàn. */
-export const baronNeed = (data, team) => baronOf(coreOf(data), team).rate >= SLOW ? 2 : 3;
+export const baronNeed = (data, team) => baronLosses(coreOf(data), team);
 /** Baron: đội có hạ nhanh được không, và địch có chiêu nào trúng cả nhóm trong hang hẹp không. */
 function baronTalk(data, {me, lane, allies, enemies}) {
   const team = {...allies, [lane]: me}, foes = Object.values(enemies), name = n => n === me ? 'bạn' : n;

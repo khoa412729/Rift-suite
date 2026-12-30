@@ -58,3 +58,7 @@ export function dragonOf(core, ours, theirs, kind) {
   const mine = gains(us, theirs), others = gains(them, ours), chief = l => (l.find(x => !attaches(core, x.who)) ?? l[0]).who, [a, b] = [mine, others].map(l => mean(l.map(x => x.by))), part = a / (a + b);
   return {side: Math.abs(a - b) < GAP ? null : part >= SIDE ? 'us' : part <= 1 - SIDE ? 'them' : null, star: chief(mine), foe: chief(others)};
 }
+
+/** Ngưỡng ước lượng so với tốc độ của một đội đủ năm người. */
+export const SLOW_BARON = 0.8;
+export const baronLosses = (core, team) => baronOf(core, team).rate >= SLOW_BARON ? 2 : 3;

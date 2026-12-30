@@ -1,4 +1,5 @@
 // Lúc trận đang diễn ra: kém người thì rút bằng gì, tướng địch đang mạnh thì giữ chiêu nào cho người đó. Trả về kết luận kèm nguyên nhân, không viết câu.
+import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
 import {HARD, offers, strikeOf, trouble} from './fight.js';
 import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, pinOf} from './clash.js';
@@ -62,4 +63,36 @@ export function pressPlan(core, draft) {
   if (!main || !p.melee) return null;
   const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin = p.pin && p.pin.key !== go?.key ? p.pin : null;
   return {target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
+}
+
+/** Người vắng mặt vẫn ảnh hưởng đến mua đồ, nhưng không tham gia giao tranh hiện tại.
+ * Khi ngang quân số, so phần sức mạnh bị mất. Chênh lệch 0,35 và hệ số 1,6
+ * là ước lượng của Lab, không dùng chúng để dự đoán thắng một trận đấu tay đôi. */
+const GAP_NOW = 0.35, STRONG_NOW = 1.6;
+export function numbersPlan(core, draft, away) {
+  const gone = side => Object.values(draft[side]).filter(n => away.includes(n));
+  const lost = gone('allies'), down = gone('enemies'), a = 5 - lost.length, b = 5 - down.length;
+  const base = {a, b, lost, down};
+  if (!lost.length && !down.length) return {...base, reason: 'full'};
+  if (!b) return {...base, reason: 'clear', mode: 'take'};
+  if (a < b) return {...base, reason: 'less', mode: 'leave'};
+  if (a === 1) return {...base, reason: 'solo', mode: 'wait'};
+  if (a === b) {
+    const missing = side => Object.entries(draft[side]).filter(([, n]) => away.includes(n)).map(([lane, n]) => {
+      const r = role(core, n, lane);
+      return {n, w: (r ? r.harm + (r.tough + r.open + r.guard) * 0.4 : 1) * (draft.strong?.includes(n) ? STRONG_NOW : 1)};
+    }).sort((x, y) => y.w - x.w);
+    const mine = missing('allies'), other = missing('enemies'), worth = l => l.reduce((s, x) => s + x.w, 0), gap = worth(other) - worth(mine);
+    const mode = gap > GAP_NOW ? 'fight' : gap < -GAP_NOW ? 'wait' : null;
+    return {...base, reason: 'equal', mode, who: mode === 'fight' ? other[0].n : mine[0].n};
+  }
+  const foe = draft.enemies.jungle, mate = draft.lane === 'jungle' ? draft.me : draft.allies.jungle;
+  const mode = b < 3 && a - b > 1 ? 'take' : null, more = {...base, mode, mate, foe, smite: Boolean(foe && !down.includes(foe))};
+  // Chưa nhập một trong hai người đi rừng thì không biết bên nào có thể kết liễu mục tiêu.
+  if (!mate || !foe) return {...more, reason: 'unknown'};
+  if (lost.includes(mate) && more.smite && a > 2 && down.length > 1) return {...more, reason: 'noSmite'};
+  if (a < 3) return {...more, reason: 'few'};
+  const team = Object.fromEntries([[draft.lane, draft.me], ...Object.entries(draft.allies).filter(([, n]) => !lost.includes(n))]);
+  const need = baronLosses(core, team) - down.length;
+  return need > 0 ? {...more, reason: 'dragon', need} : {...more, reason: 'baron', prize: 'Baron'};
 }
