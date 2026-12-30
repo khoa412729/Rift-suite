@@ -159,7 +159,13 @@ for (const [w, h] of SIDEWAYS) {
 test('ở 320×568 mọi nút chọn Rồng đều đủ lớn để chạm', async () => {
   const a = await open(320, 568, {state: YI('live')});
   await a.page.waitForSelector('#next-dragon');
+  await a.page.evaluate(() => document.fonts.ready);
   await a.fits('trong trận, màn hình hẹp');
+  for (const [width, height] of [[359, 616], [360, 616], [361, 616], [519, 812], [520, 812], [559, 320], [560, 320], [568, 320], [639, 320], [640, 320], [719, 320], [720, 320], [320, 568]]) {
+    await a.page.setViewportSize({width, height});
+    await a.still();
+    await a.fits(`trong trận, ${width}×${height}`);
+  }
   await a.done();
 });
 

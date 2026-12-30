@@ -26,6 +26,13 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 ## Đang ở đâu
 
+### Kiểm định Core từ #63 (30/12/2026, giờ Việt Nam)
+
+- Mốc đầu `837ffbb`, [CI](https://github.com/khoa412729/Rift-suite/actions/runs/52762324752) đạt bốn nhóm. Đo lại 1.339/1.367 câu trang bị. Đối chiếu `64d91ff` có 254 hàng khác hai đầu, 23 hàng đổi dạng, 147 hàng chưa ghép. Giữ #62 ở bản nháp, chặng 8 tạm dừng.
+- Kiểm tra phần nhập tình hình và Rồng kế tiếp ở Trong trận. Tái hiện tràn 15 px ở 320×568. Sửa thử của #63 vẫn tràn 37 px ở 568×320 trên headless shell. Giữ cách xếp hẹp cho thanh bước tới 639 px, ghép hai câu hỏi trên một hàng từ 720 px. Kiểm lại 320–720 px ở cả hai chiều, gồm các điểm chuyển bố cục trên headless shell và Chromium. Giữ nguyên mức chạm tối thiểu và thời gian chờ.
+
+### Mốc trước khi kiểm định Core
+
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.
 
 **Yi Lab: Yi đạt 42/42 câu từ chặng 4 tới nay; Yuumi đạt 28/28 câu từ chặng 6; bộ đề giao tranh cho mọi lối chơi đạt 79/79 ở chặng 7; bộ đề giữa trận: Yi 33/33, Yuumi 29/29.** Lúc đầu là 22/41, sau chặng 1 là 37/41, sau chặng 2 là 41/42. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
