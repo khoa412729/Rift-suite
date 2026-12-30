@@ -70,7 +70,7 @@ test('Gươm Ma chỉ nhận tốc chạy theo phần trăm trong sáu giây. Yu
 });
 
 test('Gươm Vô Danh đọc máu hiện tại, sàn mỗi lần, trần riêng lên quái và đếm đủ ba lần trên cùng tướng', () => {
-  for (const [n, raw] of [['Garen', 180], ['Ashe', 120]]) {
+  for (const [n, raw] of [['Garen', 180], ['Ashe', 140]]) {
     const hit = (target, currentHp, hits = 3, ready = true) => event(n, null, bork, {target, currentHp, hits, ready});
     assert.equal(hit('champion', 2000).physical, raw);
     assert.equal(hit('minion', 2000).physical, raw);
@@ -84,7 +84,7 @@ test('Gươm Vô Danh đọc máu hiện tại, sàn mỗi lần, trần riêng 
     assert.equal(hit('champion'), null);
   }
   const next = structuredClone(core);
-  next.items[bork] = next.items[bork].replace('9/6cur', '7/6cur');
+  next.items[bork] = next.items[bork].replace('9/7cur', '7/7cur');
   assert.equal(event('Garen', null, bork, {target:'champion', currentHp: 2000}, next).physical, 140);
 });
 

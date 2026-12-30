@@ -102,12 +102,8 @@ export function magicEvent(core, u, name, e) {
   }
   if (f.effects.echo) {
     if (e.ready !== true) return null;
-    // Ghi số đích hụt được quan sát, không suy ngược từ số địch đứng gần khi hai nguồn chưa khớp.
-    if (e.missing != null) {
-      const conflict = core.itemSources?.items[name]?.conflict?.secondaryTargets;
-      const limit = rule.secondaryTargets ?? Math.max(...Object.values(conflict ?? {}));
-      if (!count(e.missing) || e.missing > limit) return null;
-    }
+    // Trần số đích do Riot công bố không cho biết có bao nhiêu đích thực sự trúng.
+    if (e.missing != null && (!count(e.missing) || !count(rule.secondaryTargets) || e.missing > rule.secondaryTargets)) return null;
     const extraEach = magic(f.effects.echoextra[0].terms);
     return {magic: magic(), extraEach, extra: e.missing == null ? null : extraEach * e.missing, cooldown: f.cd[0]};
   }

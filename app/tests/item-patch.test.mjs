@@ -85,7 +85,7 @@ test('không tách riêng giá khi một phần công thức hỏng ở trang ho
 });
 
 test('đổi chỉ số và từng hệ số, giữ đơn vị, loại sát thương, điều kiện và nhánh cận hoặc xa', () => {
-  const body = "Blade of the Ruined King\nBase Stats\nAttack Damage: 40 → 42\nAttack Speed: 30% → 32%\nLifesteal: 12% → 14%\nRanged Damage: 6% → 5%\nStormsurge\nMagic damage: 125 + 10% AP → 130 + 11% AP";
+  const body = "Blade of the Ruined King\nBase Stats\nAttack Damage: 40 → 42\nAttack Speed: 30% → 32%\nLifesteal: 12% → 14%\nRanged Damage: 7% → 5%\nStormsurge\nMagic damage: 125 + 10% AP → 130 + 11% AP";
   const n = apply(paste(body)).core;
   assert.match(n.items['Blade of the Ruined King'], /ad42 as32 lifesteal14 a:p9\/5cur/);
   assert.match(n.items.Stormsurge, /o:m130\+11ap/);
@@ -223,7 +223,7 @@ test('không bỏ nguyên liệu bắt buộc hoặc biến nâng giày thành m
 });
 
 test('đọc đồng thời hai nhánh cận và xa, kiểm đúng thứ tự khi thay giá trên nhiều phiên bản', () => {
-  const text = 'Blade of the Ruined King\nRanged Damage: 6% → 5%\nMelee Damage: 9% → 10%';
+  const text = 'Blade of the Ruined King\nRanged Damage: 7% → 5%\nMelee Damage: 9% → 10%';
   const p = paste(text);
   assert.deepEqual(p.count, {all: 2, read: 2});
   assert.match(apply(p).core.items['Blade of the Ruined King'], /a:p10\/5cur/);
@@ -320,9 +320,9 @@ test('tệp nhập không thể nối hai lần sửa một chỉ số trong cù
     assert.ok(skipped.includes(n));
     assert.equal(next.items[n], base.core.items[n].replace('msp6', 'msp7'));
   }
-  for (const now of ['a:p9/6~15cur', 'a:p9/6~6cur', 'a:p9~12/6cur']) {
-    assert.equal(lab.sound(false, raw('a:p9/6cur', now)), false);
-    assert.equal(lab.revised(base.core, {items: [{name: k, facts: [raw('a:p9/6cur', now)]}]}).items[k], base.core.items[k]);
+  for (const now of ['a:p9/7~15cur', 'a:p9/7~7cur', 'a:p9~12/7cur']) {
+    assert.equal(lab.sound(false, raw('a:p9/7cur', now)), false);
+    assert.equal(lab.revised(base.core, {items: [{name: k, facts: [raw('a:p9/7cur', now)]}]}).items[k], base.core.items[k]);
   }
 });
 
@@ -343,8 +343,8 @@ test('đối chiếu giá phụ thuộc chỉ sau khi xếp trang từ cũ đế
 test('sát thương đánh xa và tầm xa thay đúng một nhánh của cùng một món', () => {
   const name = 'Blade of the Ruined King';
   for (const label of ['Sát thương đánh xa', 'Sát thương tầm xa', 'Ranged Damage']) {
-    const p = paste(data.items[name].vn + '\n' + label + ': 6% → 5%');
-    assert.deepEqual(p?.items[0].facts, [{key: '', was: 'a:p9/6cur', now: 'a:p9/5cur'}]);
+    const p = paste(data.items[name].vn + '\n' + label + ': 7% → 5%');
+    assert.deepEqual(p?.items[0].facts, [{key: '', was: 'a:p9/7cur', now: 'a:p9/5cur'}]);
     assert.match(apply(p).core.items[name], /a:p9\/5cur/);
   }
 });

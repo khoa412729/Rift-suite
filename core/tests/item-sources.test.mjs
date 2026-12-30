@@ -32,9 +32,9 @@ test('mỗi món, thành phần và dạng nâng cấp có địa chỉ riêng t
 
 test('nguồn áp dụng theo trường và đúng phiên bản, kể cả lớp dữ liệu cục bộ', () => {
   const name = 'Force of Nature';
-  assert.equal(equipmentSource(core, name, 'trigger').status, 'conflict');
+  assert.equal(equipmentSource(core, name, 'trigger').status, 'official');
   assert.equal(equipmentSource(core, name, 'gold').status, 'sourced');
-  assert.equal(equipmentSource(core, 'Immortal Shieldbow', 'recipe').status, 'conflict');
+  assert.equal(equipmentSource(core, 'Immortal Shieldbow', 'recipe').status, 'official');
   assert.equal(equipmentSource(core, 'toString').status, 'unknown');
   assert.equal(equipmentSource({...core, version: '7.3j'}, name).status, 'unknown');
   const changed = {...core, yard: core, items: {...core.items, [name]: core.items[name].replace('mr60', 'mr50')}};
@@ -44,9 +44,10 @@ test('nguồn áp dụng theo trường và đúng phiên bản, kể cả lớp
 
 test('chỉ gắn nguồn cho trường đã đối chiếu, giữ riêng mâu thuẫn và số dẫn xuất', () => {
   const status = (item, field, book = core) => equipmentSource(book, item, field).status;
+  for (const [name, key] of [['Whispering Circlet', 'chargesPer10s'], ['Crimson Lucidity', 'castorhelp'], ['Blade of the Ruined King', 'rangedCurrentHealthPct'], ['Yun Tal Wildarrows', 'recipe']]) assert.equal(status(name, key), 'official', name);
   assert.equal(status('Force of Nature', 'ap'), 'unknown');
   assert.equal(status("Luden's Echo", 'toString'), 'unknown');
-  assert.equal(status("Luden's Echo", 'secondaryTargets'), 'conflict');
+  assert.equal(status("Luden's Echo", 'secondaryTargets'), 'official');
   assert.equal(status('Stormsurge', 'gold'), 'official');
   assert.equal(status('Stormsurge', 'recipe'), 'sourced');
   assert.equal(status('Amplifying Tome', 'recipe'), 'notApplicable');

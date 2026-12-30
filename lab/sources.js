@@ -17,7 +17,7 @@ export function equipmentSource(core, name, field) {
   if (field == null) return {...row, status: 'sourced'};
   if (typeof field !== 'string' || !field) return unknown;
   if (record(row.conflict, field) || field === 'recipe' && row.recipe === 'conflict') return {...row, status: 'conflict'};
-  if (field === 'recipe') return {...row, status: record(core.shop?.paths, name) ? 'sourced' : 'notApplicable'};
+  if (field === 'recipe') return {...row, status: !record(core.shop?.paths, name) ? 'notApplicable' : row.recipe === 'official' ? 'official' : 'sourced'};
   for (const [k, status] of [['stats', 'sourced'], ['cross', 'corroborated'], ['official', 'official'], ['derived', 'derived']]) {
     if (row[k]?.split(' ').includes(field)) return {...row, status};
   }

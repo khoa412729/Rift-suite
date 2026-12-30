@@ -75,9 +75,8 @@ export function upgradeOf(core, name, state = {}) {
 export function chargeMana(shop, name, {event, charge, triggers}) {
   const {gain, rule} = shop.tear;
   if (!own(gain, name) || !count(charge) || !count(triggers)) return null;
-  if (charge >= rule.cap || !gain[name].on.includes(event) || triggers >= rule.maxTriggers) return 0;
-  const limit = gain[name].limitConflict;
-  if (limit && triggers >= Math.min(limit.riot73, limit.owner)) return null;
+  if (charge >= rule.cap || !gain[name].on.includes(event)) return 0;
+  if (triggers >= (gain[name].maxTriggers ?? rule.maxTriggers)) return 0;
   return Math.min(rule.cap - charge, gain[name].mana);
 }
 

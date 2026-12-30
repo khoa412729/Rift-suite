@@ -103,7 +103,7 @@ test('chỉ nhận nguồn theo trường và không áp giá trị mặc địn
     [chapter, 'levelUpMana'], [seek, 'cd'], ['Recurve Bow', 'onHitPhysical']]) assert.equal(equipmentSource(core, name, field).status, 'official', name);
   assert.equal(equipmentSource(core, 'Phage', 'stacks').status, 'sourced');
   assert.equal(equipmentSource(core, catalyst, 'healthCap').status, 'sourced');
-  assert.equal(equipmentSource(core, seek, 'recipe').status, 'conflict');
+  assert.equal(equipmentSource(core, seek, 'recipe').status, 'official');
   assert.equal(event('toString', 'attackHit', attacked), null);
 });
 

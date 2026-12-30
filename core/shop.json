@@ -112,7 +112,7 @@
   "Horizon Focus": ["Fiendish Codex", "Fiendish Codex", "Amplifying Tome"],
   "Hullbreaker": ["Jaurim's Fist", "Jaurim's Fist"],
   "Iceborn Gauntlet": ["Glacial Shroud", "Kindlegem", "Sheen"],
-  "Immortal Shieldbow": ["Noonquiver", "Long Sword", "Brawler's Gloves"],
+  "Immortal Shieldbow": ["Noonquiver", "Pickaxe"],
   "Imperial Mandate": ["Bandleglass Mirror", "Blasting Wand"],
   "Infinity Edge": ["B. F. Sword", "Pickaxe", "Brawler's Gloves"],
   "Infinity Orb": ["Hextech Alternator", "Needlessly Large Rod"],
@@ -163,7 +163,7 @@
   "Rod of Ages": ["Blasting Wand", "Catalyst of Aeons"],
   "Runaan's Hurricane": ["Zeal", "Kircheis Shard"],
   "Rylai's Crystal Scepter": ["Giant's Belt", "Blasting Wand", "Amplifying Tome"],
-  "Seeker's Armguard": ["Amplifying Tome", "Cloth Armor"],
+  "Seeker's Armguard": ["Blasting Wand", "Cloth Armor"],
   "Serpent's Fang": ["Caulfield's Warhammer", "Serrated Dirk"],
   "Serrated Dirk": ["Long Sword"],
   "Serylda's Grudge": ["Caulfield's Warhammer", "Last Whisper"],
@@ -197,7 +197,7 @@
   "Wit's End": ["Recurve Bow", "Negatron Cloak", "Dagger"],
   "Yordle Trap": ["Kindlegem", "Cloth Armor", "Null-Magic Mantle"],
   "Youmuu's Ghostblade": ["Serrated Dirk", "Caulfield's Warhammer"],
-  "Yun Tal Wildarrows": ["Kircheis Shard", "B. F. Sword"],
+  "Yun Tal Wildarrows": ["Noonquiver", "Pickaxe", "Kircheis Shard"],
   "Zeal": ["Brawler's Gloves", "Dagger"],
   "Zeke's Convergence": ["Kindlegem", "Cloth Armor", "Null-Magic Mantle"],
   "Zhonya's Hourglass": ["Seeker's Armguard", "Needlessly Large Rod"]
@@ -234,7 +234,7 @@
  },
  "tear": {
   "rule": {"part": "Tear of the Goddess", "limit": 1, "cap": 700, "maxTriggers": 3, "window": 10, "automatic": true},
-  "gain": {"Tear of the Goddess": {"mana":5,"refund":0.1,"on":["spend"]}, "Archangel's Staff": {"mana":14,"refund":0.25,"on":["spend"]}, "Manamune": {"mana":14,"refund":0.15,"on":["attack","spend"]}, "Whispering Circlet": {"mana":14,"refund":0.25,"on":["spend"],"limitConflict":{"status":"conflict","riot73":2,"owner":3},"harmony":{"maxManaFraction":0.0025,"unitConversion":null}}, "Winter's Approach": {"mana":14,"refund":0.15,"on":["attack","spend","hitByChampion","hitByStructure","hitByEpic"]}}
+  "gain": {"Tear of the Goddess": {"mana":5,"refund":0.1,"on":["spend"]}, "Archangel's Staff": {"mana":14,"refund":0.25,"on":["spend"]}, "Manamune": {"mana":14,"refund":0.15,"on":["attack","spend"]}, "Whispering Circlet": {"mana":14,"refund":0.25,"on":["spend"],"limitConflict":{"status":"official","riot73":2,"owner":3},"harmony":{"maxManaFraction":0.0025,"unitConversion":null},"maxTriggers":2}, "Winter's Approach": {"mana":14,"refund":0.15,"on":["attack","spend","hitByChampion","hitByStructure","hitByEpic"]}}
  },
  "support": {
   "start": {"Relic Shield": {"to":"Bulwark of the Mountain"}, "Spectral Sickle": {"to":"Black Mist Scythe","ad":10,"ap":20,"afterAd":14,"afterAp":28}},
@@ -263,7 +263,7 @@
   "Kircheis Shard": {"trigger": "damageChampion", "cooldownReductionPerAttack": 1},
   "Liandry's Torment": {"on": ["ability","empowered"], "inCombatWith": "champion", "refresh": null},
   "Lost Chapter": {"levelUpMana": 0.2, "duration": 3},
-  "Luden's Echo": {"on": ["ability","empowered"], "secondaryTargets": null, "extraType": null},
+  "Luden's Echo": {"on": ["ability","empowered"], "secondaryTargets": 5, "extraType": null},
   "Malignance": {"on": ["ability"], "target": "champion", "ultimate": true, "radius": null, "tickSeconds": null},
   "Mejai's Soulstealer": {"on": ["kill","assist","death"]},
   "Muramana": {"trigger": ["attack","abilityDamage"], "target": "champion", "perTargetPerUse": 1},
@@ -286,17 +286,17 @@
   "Stormsurge": {"target": "champion", "areaRadius": null}
  },
  "disputed": {
-  "Seeker's Armguard": {"status": "conflict", "published": "7.2", "previous": ["Blasting Wand","Cloth Armor"]},
-  "Yun Tal Wildarrows": {"status": "conflict", "published": "7.3", "previous": ["Noonquiver","Pickaxe","Kircheis Shard"]},
-  "Immortal Shieldbow": {"status": "conflict", "published": "7.3", "previous": ["Noonquiver","Pickaxe"]}
+  "Seeker's Armguard": {"status": "official", "published": "7.2", "previous": ["Blasting Wand","Cloth Armor"], "client": ["Amplifying Tome","Cloth Armor"]},
+  "Yun Tal Wildarrows": {"status": "official", "published": "7.3", "previous": ["Noonquiver","Pickaxe","Kircheis Shard"], "client": ["Kircheis Shard","B. F. Sword"]},
+  "Immortal Shieldbow": {"status": "official", "published": "7.3", "previous": ["Noonquiver","Pickaxe"], "client": ["Noonquiver","Long Sword","Brawler's Gloves"]}
  },
  "evidence": {
   "energized": {"cap": "https://wiki.leagueoflegends.com/en-us/Template:Tip_data/Wr_energized", "stackDamage": "2.5", "status": "historical", "attackBase": null, "distancePerCharge": null, "carryover": null},
-  "recipe": {"archive": "7.3g", "comparison": "ownerIcons", "status": "matchedExceptDisputed", "outside": ["Mejai's Soulstealer"]},
+  "recipe": {"archive": "7.3g", "comparison": "ownerIcons", "status": "officialOverridesIcons", "outside": ["Mejai's Soulstealer"]},
   "price": {"source": "owner10-11Dec", "overrides": {"Fated Ashes":"7.3h","Stormsurge":"7.3i"}, "combine": "derived"},
   "sell": {"source": "WR:Gold", "patch": null, "status": "sourced"},
   "boots": {"from": "7.2", "effects": "owner11Dec", "status": "sourced"},
-  "tear": {"charge": "owner11Dec", "triggerLimit": "owner10-11Dec", "status": "sourced", "baseGain": "7.2a", "seraphShield": "7.2a", "attackAndDefense": "7.3", "harmony": "7.3a", "healShieldPower": "7.3d", "evolved": "owner11Dec"},
+  "tear": {"charge": "owner11Dec", "triggerLimit": "owner10-11Dec", "status": "sourced", "baseGain": "7.2a", "seraphShield": "7.2a", "attackAndDefense": "7.3", "harmony": "7.3a", "healShieldPower": "7.3d", "evolved": "owner11Dec", "circletLimit": "7.3"},
   "support": {"tribute": "7.0", "facts": "owner10Dec", "blockedNearQuest": "WR:Relic Shield", "status": "sourced"},
   "groups": {"series": "7.0", "active": "7.2", "activeLimit": "7.0", "activeCrossCheck": "WildRifter 7.3h", "magicPen": "WildRifter 7.3f", "status": "sourced", "inferred": ["Lord Dominik's Regard","Dusk and Dawn","Immortal Shieldbow"]},
   "effects": {"source": "owner11Dec", "status": "sourced"},

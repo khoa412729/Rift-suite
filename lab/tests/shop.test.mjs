@@ -19,6 +19,9 @@ test('trừ tiền theo nhánh đang có, không trừ lại nguyên liệu củ
   assert.equal(quotePurchase(core, "Zhonya's Hourglass", ['Cloth Armor', 'Amplifying Tome', 'Amplifying Tome']).due, 1800);
   assert.equal(quotePurchase(core, "Zhonya's Hourglass", ["Seeker's Armguard"]).due, 1900);
   assert.equal(quotePurchase(core, 'Redemption', ["Seeker's Armguard"]), null);
+  assert.equal(quotePurchase(core, "Seeker's Armguard", ['Blasting Wand', 'Cloth Armor']).due, 100);
+  assert.equal(quotePurchase(core, 'Yun Tal Wildarrows', ['Noonquiver', 'Pickaxe', 'Kircheis Shard']).due, 100);
+  assert.equal(quotePurchase(core, 'Immortal Shieldbow', ['Noonquiver', 'Pickaxe']).due, 900);
   assert.equal(quotePurchase(core, 'Zed'), null);
   assert.equal(quotePurchase(core, 'Bulwark of the Mountain'), null);
   assert.equal(quotePurchase(core, 'Diadem of Songs'), null);
@@ -86,7 +89,7 @@ test('nước mắt cộng đúng hành động và chỉ cộng phần còn thi
   assert.equal(add("Archangel's Staff", 'spend'), 14);
   assert.equal(add('Whispering Circlet', 'attack'), 0);
   assert.equal(add('Whispering Circlet', 'spend', 0, 1), 14);
-  assert.equal(add('Whispering Circlet', 'spend', 0, 2), null);
+  assert.equal(add('Whispering Circlet', 'spend', 0, 2), 0);
   assert.equal(add('Whispering Circlet', 'spend', 0, 3), 0);
   assert.equal(add('Manamune', 'attack', 696), 4);
   assert.equal(add('Manamune', 'attack', 0, 3), 0);

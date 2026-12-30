@@ -271,7 +271,7 @@
  "apfromhp": "sức mạnh phép thuật bằng bấy nhiêu phần trăm máu cộng thêm",
  "avenge": "góp sức hạ kẻ vừa giết đồng minh thì hồi sinh đồng minh đó",
  "magiclow": "ngưỡng phần trăm máu cần bị sát thương phép đánh tụt xuống dưới để kích hoạt",
- "spellstack": "số cộng dồn từ sát thương tướng địch và thời gian tồn tại, chưa chốt sát thương kỹ năng hay sát thương phép",
+ "spellstack": "số cộng dồn từ sát thương phép của tướng địch và thời gian tồn tại theo giây",
  "refreshhit": "gây sát thương lên tướng địch làm mới thời gian giữ cộng dồn",
  "tillend": "duy trì hiệu ứng đến khi kết thúc giao tranh",
  "marked": "chỉ nhắm được tướng đang có dấu của mình",
