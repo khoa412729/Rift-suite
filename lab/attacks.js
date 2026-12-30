@@ -19,6 +19,21 @@ export function hitEffect(core, u, name, e) {
   const i = u.parts.indexOf(name), f = u.fx[i];
   if (!f || !e) return null;
   const d = f.damage[0];
+  if (f.effects.siege || f.effects.cleave) {
+    if (e.kind !== 'attack' || !d) return null;
+    const rate = u.near ? 1 : most(f, 'rangedhit') / 100;
+    if (f.effects.siege) {
+      // after đếm riêng các đòn hợp lệ, không đoán cách chuyển bộ đếm giữa hai đích.
+      const structure = ['turret', 'structure'].includes(e.target);
+      if (!ready(e.after) || !(structure || e.target === 'champion' || e.target === 'epic')) return null;
+      const terms = structure ? f.effects.siege[0].terms : d.terms;
+      return {physical: e.after % Number(d.when[0]) ? 0 : worth(u, terms, e) * rate};
+    }
+    if (!['champion', 'minion', 'monster', 'epic'].includes(e.target) && !(e.target === 'turret' && f.effects.turret)) return null;
+    if (e.sinceLast == null ? e.ready !== true : e.ready === false || !amount(e.sinceLast) || e.sinceLast < mid(f.cd)) return null;
+    const wave = e.behind === true ? worth(u, f.effects.g[0].terms, e) * rate : e.behind === false ? 0 : null;
+    return {physical: worth(u, d.terms, e) * rate, wave};
+  }
   if (f.effects.samefoe) {
     if (!amount(e.currentHp) || !['champion', 'minion', 'monster', 'epic'].includes(e.target)) return null;
     const physical = Math.min(monster(e.target) ? most(f, 'monstercap') : Infinity, Math.max(most(f, 'minhit'), worth(u, d.terms, e)));

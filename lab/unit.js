@@ -1,4 +1,5 @@
 // Một tướng với một bộ trang bị và ngọc: chỉ số ở giữa trận. Mọi phần của Lab tính từ đây.
+import {fighterStacks, hasteFor, carveSpeed, overdrive} from './attack-items.js';
 import {aidEvent} from './aid-items.js';
 import {read, baseOf, manaOf} from './read.js';
 import {itemAt} from './growth.js';
@@ -123,6 +124,8 @@ export function unit(core, name, parts, drop = null, state = null) {
   };
   // null nghĩa là hiệu ứng khác, 0 là có điều kiện nhưng chưa kích hoạt.
   const layers = (f, e, w, i) => {
+    if (w === 'shred' && f.effects.carve) return !state?.carve && state?.afterTrigger ? most(f, 'carve') : fighterStacks(f, w, 'carve', state?.carve);
+    if (w === 'focus' && f.effects.focuscap) return fighterStacks(f, w, 'focuscap', state?.focus);
     if (e.when[0] === 'full' && f.effects.combatstack) return combatShare(f, state);
     if (e.when[0] !== 'o') return null;
     const show = state?.afterTrigger;
@@ -153,6 +156,8 @@ export function unit(core, name, parts, drop = null, state = null) {
     if (word === 'weaken' && f.effects.attacked && state?.attackedAgo != null) return state.attackedAgo >= 0 && state.attackedAgo < mid(e.for);
     if (!e.when.length) return true;
     if (!state || e.when.length !== 1) return false;
+    if (e.when[0] === 'u' && f.effects.overdrive) return overdrive(f, e, state);
+    if (word === 'ms' && f.effects.carve) return carveSpeed(f, state.carve, num) === num(e.terms[0]);
     if (f.effects.bless && e.when[0] === 'o') return Boolean(f.blessActive);
     if (e.when[0] === 'o' && (f.effects.aftercombat || f.effects.energized || f.effects.stride)) return movementEnabled(f, e, word, state);
     if (f.effects.momentum) return e.when[0] === 'full' ? momentum(f) === 1 : momentum(f) > 0;
@@ -350,7 +355,7 @@ export function activeStats(core, u, time = FIGHT) {
   if (!spells.length) return u;
   let ad = 0, ap = 0;
   for (const k of spells) {
-    const {casts, share} = rhythm(k, u.sum('haste') + (k.key === 'R' ? u.sum('ultah') : 0), time), up = Math.min(share, most(k.f, 'for') * casts / time);
+    const {casts, share} = rhythm(k, hasteFor(u, k.key), time), up = Math.min(share, most(k.f, 'for') * casts / time);
     const gain = word => (k.f.effects[word] ?? []).reduce((s, e) =>
       s + (!e.when.length && !e.percent ? worth(u, e.terms, u) : 0), 0);
     // Phần nhân tổng của trang bị đã có trong u.ad và u.ap. Chỉ nhân vào phần cộng mới.

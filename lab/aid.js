@@ -1,4 +1,5 @@
 // Giúp đồng đội: một tướng trao được gì cho đồng đội, và trao cho ai thì đội được lợi nhất.
+import {hasteFor} from './attack-items.js';
 import {aidEvent} from './aid-items.js';
 import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 import {HARD, LOCK, isFrontline, lasts, leansOnAttacks, swell, trouble} from './fight.js';
@@ -25,7 +26,7 @@ export function gift(core, u, friend = false, event = u.state?.aid) {
   const total = (f, w) => (f.effects[w] ?? []).filter(e => !e.percent).reduce((s, e) => s + worth(u, e.terms, u), 0);
   for (const {key, f} of kitOf(core, u.name)) {
     if (!helps(f)) continue;
-    const {casts, share} = key === 'P' ? {casts: 1.5, share: 1} : rhythm({key, f}, u.sum('haste'));
+    const {casts, share} = key === 'P' ? {casts: 1.5, share: 1} : rhythm({key, f}, hasteFor(u, key));
     const power = casts * (key === 'R' ? 1 + u.sum('ampult') / 100 : 1);
     sum.heal += total(f, 'mend') * power;
     if (f.has.has('ally') && key !== 'P') { sum.shield += total(f, 'shield') * power; sum.as += most(f, 'as') * share; if (f.has.has('cleanse')) purges++; }
