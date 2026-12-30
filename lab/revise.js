@@ -69,8 +69,11 @@ const ELSEWHERE = /monster|minion|turret|tower|\bquai\b|\blinh\b|\btru\b|\bbua\b
 /** Các cách đổi `text` theo một dòng, tốt nhất đứng trước: [{i, was, now, score}]. */
 function ways(text, {label, from, to}) {
   if (ELSEWHERE.test(label) || from.length !== to.length) return [];
-  const kind = KINDS.find(([re]) => re.test(label))?.[1], tokens = text.split(' '), out = [], moved = from.map((x, k) => !near(x.v, to[k].v));
+  const kind = KINDS.find(([re]) => re.test(label))?.[1], tokens = text.split(' '), out = [], moved = from.map((x, k) => x.v.some((v, i) => v !== to[k].v[i]));
   if (!moved.includes(true)) return [];
+  // Dung sai chỉ dành cho số cũ đã làm tròn. Nếu chính thay đổi nhỏ đến mức cùng nằm trong dung sai,
+  // phải khớp đúng số cũ, tránh áp lên một phiên bản gần giống.
+  const matches = (k, values) => moved[k] && near(from[k].v, to[k].v) ? from[k].v.every((v, i) => v === values[i]) : near(from[k].v, values);
   const put = (i, score, next) => { const now = merge(next); if (now !== tokens[i]) out.push({i, was: tokens[i], now, score}); };
   // Đơn vị: đúng như dòng ghi; dòng chỉ ghi đơn vị ở tên; hoặc quên ghi thì chỉ nhận khi là phần trăm hay đủ số theo bậc chiêu.
   const named = unitOf(label), loose = from.length === 1 && !from[0].unit && !named && (from[0].pct || from[0].ranks > 2), tries = [x => x.unit, ...from.length === 1 && !from[0].unit && named ? [() => named] : [], ...loose ? [() => null] : []];
@@ -78,12 +81,12 @@ function ways(text, {label, from, to}) {
     const t = split(raw), ours = t && Boolean(kind?.(t));
     // Dòng đã nói rõ loại mục mà mục này không thuộc loại đó thì con số trùng nhau chỉ là tình cờ.
     if (!t || !ours && (COST.test(label) || kind && !(t.hurts && named) || ['cd', 'r', 'gold'].includes(t.word))) return;
-    if (LASTS.test(label) && ours && t.lasts) { if (from.length === 1 && near(from[0].v, t.lasts)) put(i, 3, {...t, lasts: to[0].v}); return; }
+    if (LASTS.test(label) && ours && t.lasts) { if (from.length === 1 && matches(0, t.lasts)) put(i, 3, {...t, lasts: to[0].v}); return; }
     tries.some((unit, stage) => {
       const terms = t.terms.map(x => ({...x}));
       let hit = 0;
       for (const [k, x] of from.entries()) {
-        const want = unit(x), j = t.terms.findIndex(y => (want === null ? ours : want === y.unit || want === 'max' && y.unit === 'own' || want === 'own' && y.unit === 'bhp') && near(x.v, y.v) && (x.L === y.L || !x.L));
+        const want = unit(x), j = t.terms.findIndex(y => (want === null ? ours : want === y.unit || want === 'max' && y.unit === 'own' || want === 'own' && y.unit === 'bhp') && matches(k, y.v) && (x.L === y.L || !x.L));
         if (j >= 0) { hit++; terms[j].v = to[k].v; } else if (moved[k]) return false;
       }
       // Không đúng loại mục mà cũng không có gì riêng (đơn vị hay đủ số theo bậc) thì một con số trùng nhau chưa nói lên điều gì.

@@ -41,6 +41,8 @@ const helper = (core, me, base) => gives(core, me) && (attaches(core, me) || bas
 /** Phép tính cho một người chơi trong một trận. Đường nào chưa biết là ai thì coi như gặp tướng hay gặp ở đường đó. */
 export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans = []}, base) {
   const front = isFrontline(core, me, lane), usual = usualTeams(core, me), only = m => Object.fromEntries(Object.entries(m).filter(([, n]) => known(core, n))), seen = only(enemies), near = only(allies), aids = helper(core, me, base), rides = aids && attaches(core, me), memo = new Map();
+  // Không so với bảng thiếu nguyên một đường. Bước nhập của Strat cũng chặn bảng này.
+  if (!usual.length) return null;
   // Một trận: đội địch, và hai đồng đội được giúp nhiều nhất nếu tướng này giúp được đồng đội.
   const plain = aids ? unit(core, me, [...base.runes, base.boots, ...base.items.slice(0, 3)]) : null;
   // Bộ ngọc và ba món đầu của hỗ trợ ảnh hưởng tới việc chọn người được giúp, kể cả trong đội mẫu.
@@ -205,8 +207,8 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans =
 export function gearShift(core, draft, names) {
   const usual = usualOf(core, draft.me, draft.lane);
   if (!known(core, draft.me) || !usual || !Object.values(draft.enemies).some(n => known(core, n))) return null;
-  const {weigh} = scale(core, draft, usual), have = [...usual.runes, usual.boots, usual.items[0]];
-  return names.map(n => weigh(have, n));
+  const by = scale(core, draft, usual), have = [...usual.runes, usual.boots, usual.items[0]];
+  return by ? names.map(n => by.weigh(have, n)) : null;
 }
 
 /** Hơn nhau dưới chừng này thì không đáng đổi món, dù trận nào cũng cho kết quả như nhau. Tướng đỡ đòn đổi được gần hết bộ trang bị nên cần chênh rõ hơn (WALL). */

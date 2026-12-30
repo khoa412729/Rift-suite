@@ -55,3 +55,17 @@ test('cùng lợi ích địa hình thì thứ tự đưa đội vào không quy
   const a = five(['Darius', 'Evelynn', 'Orianna', 'Jinx', 'Pyke']);
   for (const kind of ['Ocean', 'Mountain', 'Infernal']) assert.equal(groundOf(core, a, a, kind), null);
 });
+
+test('không có tỉ lệ chọn tham chiếu thì chưa thể kết luận tốc độ hạ Baron', () => {
+  const team = five(['Ornn', 'Master Yi', 'Orianna', 'Jinx', 'Janna']);
+  for (const jungle of [{}, {Vi: [55, 0, 2]}]) {
+    const c = {...core, meta: {...core.meta, lanes: {...core.meta.lanes, jungle}}};
+    const {rate, par, top} = baronOf(c, team);
+    assert.equal(rate, null);
+    assert.equal(par, null);
+    assert.ok(top.length === 5 && top.every(x => Number.isFinite(x.part)));
+    const short = baronOf(c, {...team, jungle: null});
+    assert.equal(short.rate, null);
+    assert.ok(Number.isFinite(short.par) && short.par > 0);
+  }
+});

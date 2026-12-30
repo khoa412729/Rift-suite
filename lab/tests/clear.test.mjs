@@ -30,3 +30,32 @@ test('chỉ một nhóm nhỏ tướng đi rừng cần Bùa Xanh trước', () 
   const junglers = Object.keys(data.builds).filter(n => data.builds[n].jungle), need = junglers.filter(n => needsBlue(core, n));
   assert.ok(need.length >= 4 && need.length <= junglers.length / 5, need.join(', '));
 });
+
+test('duyệt cấp 1–4 không dùng chiêu cuối chưa học hay nội tại như một nút bấm', () => {
+  // Dùng một chiêu giả hồi nhanh, chỉ đổi năng lượng, cả hai trường hợp đều chưa thể học.
+  for (const [n, c] of Object.entries(core.champions)) {
+    if (!c.mana || c.R.includes('transform')) continue;
+    const before = needsBlue(core, n);
+    for (const key of ['R', 'P']) for (const mp of [10, 100]) {
+      assert.equal(needsBlue(with_(n, {[key]: 'm10 cd5 mp' + mp}), n), before, n);
+    }
+  }
+});
+
+test('lượng hồi khi đi rừng, tác dụng và thời gian có bùa lấy từ bản đồ', () => {
+  const {map} = core, buff = map.gains['Blue Buff'], change = patch => ({...core, map: {...map, gains: {...map.gains, 'Blue Buff': {...buff, ...patch}}}});
+  const plenty = {...map.rules.smite, manaPerSecond: {jungleRiver: 100}};
+  assert.equal(needsBlue(core, 'Lillia'), true);
+  for (const c of [change({for: 0}), change({manaPerSecond: {flat: 0, maxPct: 0}}), {...core, map: {...map, rules: {...map.rules, smite: plenty}}}, {...core, map: null}]) {
+    assert.equal(needsBlue(c, 'Lillia'), false);
+  }
+});
+
+test('một chiêu đắt chỉ học ở cấp ba không tiêu năng lượng ở hai bãi đầu', () => {
+  // Mỗi lần tốn 80, hồi sau 5 giây. Từ bãi ba đến Bùa Xanh chỉ tốn 6 × 80.
+  // Từ bãi một phải có 12 × 80, vượt cả lượng ban đầu cộng hồi trong 60 giây.
+  const c = with_('Lillia', {Q: 'm10 cd5 mp80', W: 'm10 cd5', E: 'm10 cd5'});
+  const order = open => ({...c, builds: {...core.builds, Lillia: {jungle: {...core.builds.Lillia.jungle, open}}}});
+  assert.equal(needsBlue(order('QWE'), 'Lillia'), true);
+  assert.equal(needsBlue(order('WEQ'), 'Lillia'), false);
+});

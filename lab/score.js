@@ -296,12 +296,13 @@ export const usualTeams = (core, me) => once(core, `usual ${me}`, () => Array.fr
   const used = new Set([me]), team = {};
   LANES.forEach((lane, n) => {
     const rows = Object.entries(core.meta.lanes[lane]).filter(([name]) => known(core, name) && core.builds[name]?.[lane] && !used.has(name)), all = rows.reduce((s, [, r]) => s + r[1], 0);
+    if (!all) return;
     let left = ((i * [1, 2, 4, 7, 8][n] + n * 3) % REFS + 0.5) / REFS * all;
     team[lane] = (rows.find(([, r]) => (left -= r[1]) <= 0) ?? rows[0])[0];
     used.add(team[lane]);
   });
   return team;
-}));
+}).filter(team => LANES.every(l => team[l])));
 
 /** Bù chỗ còn trống ở đội địch bằng người thường gặp ở đúng đường đó. Giữ những ô mẫu còn hợp lệ trước
  *  để một tướng đi được nhiều đường không chiếm hai chỗ. Hết người để bù thì để trống. */
