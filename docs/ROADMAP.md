@@ -81,6 +81,22 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 - [#49](https://github.com/khoa412729/Rift-suite/pull/49) đã gộp ở `7324abd`. Khi kiểm trang bị, phát hiện Lab dùng lại bộ cũ cả khi đổi danh sách món hoặc giới hạn số lần đổi. Lúc chỉ giữ món đầu, lệnh lấy món lõi không tìm thấy lại lấy nhầm món cuối. Nay giữ thứ tự đã tính. Trong 148 câu của 24 cặp có bộ đỡ đòn, 121 thứ tự đổi, 27 giữ nguyên, tập món, giày, phép và kết quả chấm từng câu không đổi (144/148). Khi đã đủ đồ và có giảm hồi máu thì không đề nghị thêm món giảm hồi máu nữa.
 - Khi nêu lý do mua, bỏ qua việc tính lại cả nhóm hiệu ứng không có trên món. Kiểm riêng tối ưu này cho kết quả từng câu như cũ trên cả 1.367 câu. Nay phân biệt xuyên kháng phép, xuyên giáp và giảm giáp theo cơ chế Lab đã dùng. Trước đó có 110 ghi chú xuyên kháng phép chỉ nói hạ nhanh và 16 ghi chú Rìu Đen gọi giảm giáp là xuyên giáp.
 - Yi Lab từng thiếu đồng đội đường Baron ở 4/1.863 đội hình thử đồ, trong đó hai đội hình dùng để chấm Galio giữa trước đỡ đòn và Ornn hỗ trợ trước khống chế. Bổ sung tướng dự phòng, đủ mười người khác nhau ở cả 1.863 trận. Hai câu đó giữ kết quả cũ. Không thay đáp án hay ngưỡng.
+- [#50](https://github.com/khoa412729/Rift-suite/pull/50) đã gộp ở `29307b1`. Thử từng biến độc lập ở bước Cấm và Chọn cho thấy khi tắt trọng số thắng, chỉ đổi 50,99% thành 51,01% vẫn có thể tăng 0,4 điểm. Nay thưởng dần trong một điểm phần trăm qua mốc cũ và áp dụng trọng số cả ở bước Cấm. Đây là quy tắc làm trơn điểm, chưa phải ước lượng xác suất thắng.
+- Khi chấm khả năng trị đỡ đòn, cùng 150 sát thương chuẩn lên hình nộm 3.000 máu mà viết thành 5% máu tối đa thì được tính hai lần. Đã trừ phần giao nhau và khớp lại trọng số trên 389 cặp. Trong 100 lượt chọn đủ đội hình (hạt giống 490619–490718), ở nhóm năm lựa chọn đầu từng có 19 câu gộp nhầm sát thương chuẩn với sát thương theo máu. Chạy lại còn 0. Điểm vẫn xét toàn nhóm, câu chỉ nêu ví dụ cùng cơ chế. Đội hình chưa đủ thì nêu giới hạn đó.
+- [Jayce](https://wiki.leagueoflegends.com/en-us/WR:Jayce) đổi dạng được từ cấp 1 và không thể tăng bậc chiêu cuối. [Riot 2.6](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-6/) ghi năm bậc chiêu cơ bản. Đề cũ bắt mọi tướng tăng chiêu cuối ở cấp 5. Giữ kiểm tra đó cho 143 tướng, khóa năm cấp đầu của Jayce theo chiêu tăng được. Đây là sửa kỳ vọng sai có căn cứ. Không thay sàn điểm.
+- Thử thay ngày bảng 30 lần, tính lại vai trò Vayne đường Rồng và thu hồi bộ nhớ bằng Node `--expose-gc`. Bộ nhớ heap cuối thử nghiệm giảm từ khoảng 74 MiB xuống 10 MiB khi không còn giữ bảng cũ bằng tham chiếu mạnh. Chưa đo RAM trên điện thoại.
+
+**Đo lại tương tác** bằng `node lab/bench.mjs` đã có đầu ra trực tiếp. Thứ hạng là tỉ phần đối thủ so sánh bị xếp thấp hơn, không phải tỉ lệ đoán trúng lựa chọn đầu tiên. Các nhãn do dự án tuyển chọn, nhóm cất riêng cũng đã được dùng để kiểm hồi quy qua nhiều phiên bản.
+
+| Thước đo | #47 | Sau sửa điểm và khớp lại |
+|---|---:|---:|
+| 500 cặp khắc chế, thứ hạng | 0,6981 | 0,6964 |
+| 500 cặp, đúng chiều | 367/500 | 371/500 |
+| 111 cặp cất riêng, thứ hạng | 0,6455 | 0,6478 |
+| 111 cặp cất riêng, đúng chiều | 73/111 | 75/111 |
+| 216 chiều phối hợp, thứ hạng | 0,7290 | 0,7290 |
+
+`node lab/fit.mjs` đo chéo trên chênh lệch trực tiếp trước khi trừ mức thường của từng tướng. Thứ hạng 0,730 xuống 0,727, đúng chiều 0,757 xuống 0,751. Hai phép đo trả lời hai câu khác nhau. Kết quả có tăng có giảm, chưa đủ để kết luận thắng nhiều trận hơn.
 
 ## Các chặng
 

@@ -1,5 +1,7 @@
 // Thước đo cho phần tướng gặp tướng: trong những cặp khắc chế đã đối chiếu, một cách chấm có đặt đúng tướng khắc chế lên cao không.
 // Dùng khi khớp trọng số (lab/fit.mjs) và khi kiểm thử. App không nạp file này.
+import {fileURLToPath} from 'node:url';
+
 const LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
 /** Trộn tên thành một số, để chia nhóm lần nào cũng như nhau. */
 const mix = s => { let x = 7; for (const c of s) x = Math.imul(x, 31) + c.charCodeAt(0) >>> 0; x = Math.imul(x ^ x >>> 15, 2246822519) >>> 0; return (x ^ x >>> 13) >>> 0; };
@@ -38,4 +40,16 @@ export function pairBench(data) {
     }
     return {n, rank: rank / n};
   };
+}
+
+// Đo đúng điểm tương đối của bản đang chạy, tách nhóm để riêng. Không khớp trọng số ở đây.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const {loadData} = await import('../app/build.mjs'), {edge} = await import('./meet.js'), {pair} = await import('./pair.js');
+  const data = loadData(), core = {...data.core, meta: data.meta, builds: data.builds}, {run} = counterBench(data);
+  const score = (a, b) => edge(core, a, b);
+  const synergy = pairBench(data)((a, b) => {
+    const l = pair(core, a, b);
+    return l.length ? l[0].w + l.slice(1).reduce((s, x) => s + x.w * 0.3, 0) : 0;
+  });
+  console.log(JSON.stringify({all: run(score), aside: run(score, held), synergy}, null, 2));
 }

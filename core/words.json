@@ -43,6 +43,7 @@
  "finish": "mạnh hơn hoặc kết liễu khi mục tiêu còn ít máu",
  "flatmpen": "xuyên kháng phép, số cố định",
  "flatpen": "xuyên giáp, số cố định",
+ "fixedrank": "chiêu có sẵn từ đầu trận và không thể nâng bậc",
  "for": "thời gian tác dụng, tính bằng giây",
  "g": "sát thương lan sang mục tiêu đứng gần",
  "giant": "tăng sát thương lên mục tiêu nhiều máu hơn",

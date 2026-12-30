@@ -22,6 +22,8 @@ function train(rows) {
   return w;
 }
 const scoreBy = w => (a, b) => gap(a, b).reduce((s, v, k) => s + v * w[k], 0);
+// Hồi quy dùng chênh lệch trực tiếp. Khi chơi, Lab còn trừ mức thường của mỗi tướng (edge).
+// Đo riêng bản đưa vào sản phẩm bằng node lab/bench.mjs.
 const cross = {n: 0, rank: 0, side: 0};
 for (let seed = 0; seed < 3; seed++) for (let f = 0; f < 5; f++) {
   const out = c => fold(c, `@${seed}`) === f, r = run(scoreBy(train(open.filter(c => !out(c)))), c => !held(c) && out(c));

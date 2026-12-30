@@ -150,7 +150,7 @@ test('món khởi đầu, nâng chiêu từng cấp, món nên đổi: đủ và
       assert.ok(data.items[b.start].start, at);
       assert.equal(b.start === 'Relic Shield' || b.start === 'Spectral Sickle', d.lane === 'support', at);
       assert.deepEqual([...b.levels.slice(0, 3)].sort(), ['E', 'Q', 'W'], at);
-      assert.equal(b.levels[4], 'R', at);
+      assert.equal(b.levels[4], d.me === 'Jayce' ? 'Q' : 'R', at);
       assert.equal(new Set(l).size, 6, at);
       assert.ok(b.swaps.length <= 5, at);
       for (const s of b.swaps) {
