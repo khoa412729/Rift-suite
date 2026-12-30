@@ -7,7 +7,7 @@ import {makeBuild} from '../app/src/build.js';
 import {canBuy} from '../app/src/shop.js';
 import {coreOf} from '../app/src/tell.js';
 import {scale} from '../lab/gear.js';
-import {ENTRIES, gradeGear, kindOf, WANT} from './gear.mjs';
+import {draftOf, ENTRIES, gradeGear, kindOf, WANT} from './gear.mjs';
 
 const evidence = {
   kind: 'Đổi riêng nhóm chấm sang hướng đang dùng thì đạt.',
@@ -27,6 +27,28 @@ const chosen = (b, alt) => alt ? {...b, ...b.alt} : b;
 const pool = (data, b) => b.pool ?? data.pools[b.type] ?? [];
 const mainItem = (data, n) => !data.items[n].boots && !data.items[n].start && data.items[n].group !== 'quest';
 const shape = (data, {type, items, boots, spells}) => ({type, items: items.filter(n => mainItem(data, n)), boots, spells});
+
+// Đối chiếu riêng để phát hiện cả câu đạt nhờ chấm nhầm hướng.
+// Không có tiêu chí thì trả về null, không tính là đúng hay sai.
+export function checkBranch(data, {me, lane, team, o}, useAlt) {
+  const b = chosen(data.builds[me][lane], useAlt);
+  if (b.type !== o.type) throw new Error('Sai hướng trang bị ' + me + ' ' + lane);
+  const rule = WANT[team][kindOf(o.type)];
+  return rule ? Boolean(rule(o, shape(data, b))) : null;
+}
+
+// Mỗi dòng thay đúng một món ở cùng vị trí. Gợi ý có điều kiện không cộng điểm cho bộ chính.
+export function checkSwaps(data, row, swaps, useAlt = false) {
+  const {me, lane, team, kind, o} = row, b = data.builds[me][lane];
+  const quest = chosen(b, useAlt).items.filter(n => data.items[n].group === 'quest');
+  return swaps.map(({item, out, when}) => {
+    const i = o.items.indexOf(out);
+    const held = [...quest, o.boots, ...o.items.filter((_, k) => k !== i)];
+    const legal = i >= 0 && item !== out && canBuy(data.items, lane, held, item) && mainItem(data, item);
+    const pass = legal && Boolean(WANT[team][kind]({...o, items: o.items.with(i, item)}, shape(data,b)));
+    return {item, out, when, at: i < 0 ? null : i + 1, legal, pass};
+  });
+}
 
 // Mỗi chứng cứ phải vượt lại đúng hàm WANT của đề. Không suy ra tiêu chí từ tên tình huống.
 // Giày và món nhiệm vụ không nằm trong o.items, nhưng vẫn chiếm ô khi kiểm tra nhóm loại trừ.
@@ -168,16 +190,35 @@ export function reviewGear(entries = ENTRIES, details = false, before = null) {
     return plan;
   }, entries);
   const misses = [], groups = {}, {items, coverage} = usage(data, entries, rows, plans);
+  const branch = {same: 0, gained: [], lost: [], unrated: [], extra: []};
+  // Đề gốc không tạo câu nếu thiếu tiêu chí cho kiểu mặc định. Chỉ chạy thêm
+  // khi hướng phụ có tiêu chí và chỉ ghi kết quả nếu sản phẩm thật sự chọn hướng đó.
+  for (const {me, lane, kind} of entries) {
+    const base = data.builds[me][lane], alt = kindOf(base.alt?.type);
+    if (!alt || alt === kind) continue;
+    for (const [team, rules] of Object.entries(WANT)) {
+      if (rules[kind] || !rules[alt]) continue;
+      const plan = makeBuild(data, draftOf(me, lane, team));
+      if (!plan.useAlt) continue;
+      const names = plan.items.map(x => x.name);
+      const o = shape(data, {...plan, items: names, boots: names.find(n => data.items[n].boots)});
+      const row = {me, lane, team, o};
+      branch.extra.push({id: key(row), pass: checkBranch(data, row, true), o});
+    }
+  }
   for (const [i, row] of rows.entries()) {
+    const actual = checkBranch(data, row, plans[i].useAlt);
+    if (actual === row.ok) branch.same++;
+    else branch[actual === null ? 'unrated' : actual ? 'gained' : 'lost'].push(key(row));
     if (row.ok) continue;
     const {me, lane, o} = row, plan = plans[i], {draft, useAlt} = plan;
     const base = data.builds[me][lane], b = chosen(base, useAlt);
     const test = diagnose(data, row, useAlt);
     groups[test.reason] = (groups[test.reason] ?? 0) + 1;
-    misses.push({id: key(row), ...test, ...details && {useAlt, when: useAlt ? base.alt.when : null, base: shape(data, base), chosen: shape(data, b),
+    misses.push({number: misses.length + 1, question: i + 1, id: key(row), actual, alternatives: checkSwaps(data, row, plan.swaps, useAlt), ...test, ...details && {useAlt, when: useAlt ? base.alt.when : null, base: shape(data, base), chosen: shape(data, b),
       pool: pool(data, b), o, swaps: plan.swaps.map(x => x.item), probe: scoreProbe(data, draft, plan, b, test, o)}});
   }
-  return {pairs: entries.length, total: rows.length, correct: rows.length - misses.length, groups, evidence, coverage,
+  return {pairs: entries.length, total: rows.length, correct: rows.length - misses.length, groups, evidence, coverage, branch,
     scope: 'shown gồm món đầu trận và sáu ô theo trận. graded chỉ gồm các món và giày đưa vào đề. never xét cả bộ thắng, thua và các món thay thế ở những trận này. outside xét riêng bộ theo trận, mốc gốc, hướng khác, danh sách mua thêm và thay thế.',
     ...before && {diff: compareGear(before.cases ?? before, rows)},
     ...details && {misses, items, cases: rows, caution: 'Điểm đo lại trên cùng mốc chỉ giúp đối chiếu. Chưa thể kết luận vì sao từng ứng viên bị loại, dữ kiện nào sai hay món nào tốt nhất trong trận thật.'}};

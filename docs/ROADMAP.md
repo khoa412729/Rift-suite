@@ -116,6 +116,41 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Chủ dự án bỏ yêu cầu kiểm chứng trong game. Các câu yêu cầu thử, quay hay đo trong trận đã gỡ khỏi tài liệu này và `core/README.md`, chỗ nguồn còn mâu thuẫn ghi là giả định.
 - Bước kế tiếp là Akshan ở chặng 8, bắt đầu khi chủ dự án bảo.
 
+#### Kiểm từng câu trang bị còn lệch sau #75
+
+- [#74](https://github.com/khoa412729/Rift-suite/pull/74) tại `7c2627f`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52860987411) đạt 4/4. Nền #75 tại `4132a67`. Chạy lại `node yi-lab/review-gear.mjs --details` và so bằng `--compare` cho 207 cặp, 1.341/1.367. Không đổi bộ, câu đúng sai hoặc 21 ngưỡng. Không có căn cứ sửa số liệu Core chỉ từ các câu này.
+- Công cụ giữ điểm cũ và đối chiếu thêm hướng thật sự được chọn trên cả câu đúng lẫn sai (`branch`). 5 câu trượt chuyển thành đạt khi dùng đúng nhóm hoặc mốc. Hai câu không có tiêu chí ở hướng đã chọn, kể cả Kayn gặp khiên vốn được tính đúng. Có thêm Malphite gặp đội lao vào, chơi phép và mua Đồng Hồ ở vị trí 3, đạt tiêu chí vốn chỉ có cho pháp sư trong hai hướng của tướng này. Không bù các kết quả này vào điểm gốc.
+- Bảng theo thứ tự 26 câu trượt. Số câu tính từ 1 trong toàn bộ đề. Vị trí mua không tính giày. Thử độc lập mỗi phương án ứng dụng đưa ra (`alternatives`), bỏ đúng món, giữ đúng ô và kiểm nhóm loại trừ. 10 câu có phương án đạt, gồm 6 câu cần đổi cả món đầu. Không cộng điểm cho gợi ý có điều kiện. Nhóm còn lại gồm 6 câu lệch cách chấm, 6 câu thứ tự và 4 câu thiếu xuyên phép sớm dù gợi ý thay có Trượng Hư Vô ở ô 5.
+
+| STT | Câu | Tướng và tình huống | Điểm vướng |
+|---|---|---|---|
+| 1 | 139 | Camille Baron · nhiều đỡ đòn | Rìu Đen và Gươm Suy Vong thiếu lý do đổi đủ mạnh. Đổi Vũ Điệu Tử Thần lấy Rìu Đen ở ô 5 thì đạt. |
+| 2 | 208 | Ekko rừng · nhiều đỡ đòn | Trượng Hư Vô ở ô 5. Đổi chỗ với Dây Chuyền Chữ Thập ở ô 3 thì đạt. |
+| 3 | 216 | Ekko giữa · nhiều đỡ đòn | Trượng Hư Vô ở ô 5. Đổi chỗ với Dây Chuyền Chữ Thập ở ô 3 thì đạt. |
+| 4 | 275 | Galio giữa · nhiều đỡ đòn | Trượng Hư Vô có lý do chống chịu nhưng chưa vượt ngưỡng thay món. Gợi ý thay Mũ Phù Thủy ở ô 5 vẫn muộn. |
+| 5 | 514 | Kayn rừng · nhiều đỡ đòn | Đề chấm sát thủ. Dạng Darkin có Rìu Đen và Gươm Suy Vong, đạt tiêu chí đấu sĩ. |
+| 6 | 519 | Kennen Baron · sát thương vật lý | Đai Tên Lửa chiếm ô đầu và cùng nhóm kích hoạt với Đồng Hồ. Phương án đổi trực tiếp ô đầu thì đạt. |
+| 7 | 521 | Kennen Baron · nhiều đỡ đòn | Trượng Hư Vô ở ô 4. Đổi chỗ với Ngọc Vô Cực ở ô 3 thì đạt. |
+| 8 | 524 | Kennen Baron · lao vào | Đồng Hồ chỉ có thể thay Đai Tên Lửa ở ô đầu. Bộ chính khóa ô này. |
+| 9 | 527 | Kennen giữa · sát thương vật lý | Đai Tên Lửa chiếm ô đầu và cùng nhóm kích hoạt với Đồng Hồ. Phương án đổi trực tiếp ô đầu thì đạt. |
+| 10 | 529 | Kennen giữa · nhiều đỡ đòn | Trượng Hư Vô ở ô 4. Đổi chỗ với Ngọc Vô Cực ở ô 3 thì đạt. |
+| 11 | 532 | Kennen giữa · lao vào | Đồng Hồ chỉ có thể thay Đai Tên Lửa ở ô đầu. Bộ chính khóa ô này. |
+| 12 | 605 | Malphite Baron · sát thương phép | Chơi phép có Dây Chuyền Chữ Thập, đạt yêu cầu pháp sư. Đề đòi ba món kháng phép của đỡ đòn. |
+| 13 | 606 | Malphite Baron · sát thương vật lý | Chơi phép có Đồng Hồ ở ô 3. Đề vẫn đòi giáp và giày của đỡ đòn. |
+| 14 | 609 | Malphite Baron · ít áp lực | Giữ nguyên năm món nhánh phép. Đề so với bộ đỡ đòn nên đếm nhầm số món thay. |
+| 15 | 610 | Malphite Baron · hỗn hợp | Chơi phép nhưng đề hỗn hợp chỉ có tiêu chí cho đỡ đòn và đấu sĩ. Thiếu tiêu chí riêng. |
+| 16 | 642 | Mel giữa · nhiều đỡ đòn | Sau khi chọn Dây Chuyền Chữ Thập, Lab thay Trượng Hư Vô bằng Liandry. Phương án đưa Trượng về ô 5 vẫn muộn. |
+| 17 | 656 | Miss Fortune Rồng · ít áp lực | Chuyển sang sát lực và chỉ thay một món so với nhánh đó. Đề so với bộ chí mạng. |
+| 18 | 754 | Olaf Baron · nhiều đỡ đòn | Gươm Suy Vong xếp sau Giáp Thiên Nhiên rồi mất lý do đổi. Gợi ý Rìu Đen thay Vũ Điệu Tử Thần thì đạt. |
+| 19 | 761 | Olaf rừng · nhiều đỡ đòn | Gươm Suy Vong xếp sau Giáp Thiên Nhiên rồi mất lý do đổi. Gợi ý Rìu Đen thay Vũ Điệu Tử Thần thì đạt. |
+| 20 | 882 | Ryze giữa · nhiều đỡ đòn | Trượng Hư Vô ở ô 4. Đổi chỗ với Quyền Trượng Thiên Thần ở ô 3 thì đạt đề, cần cân nhắc tích năng lượng. |
+| 21 | 923 | Sett Baron · nhiều đỡ đòn | Rìu Đen thiếu lý do đổi đủ mạnh. Thay Giáp Liệt Sĩ ở ô 5 thì đạt. |
+| 22 | 1003 | Swain giữa · nhiều đỡ đòn | Trượng Hư Vô ở ô 5. Đổi chỗ với Trượng Pha Lê ở ô 3 thì đạt. |
+| 23 | 1109 | Twisted Fate giữa · nhiều đỡ đòn | Trượng Hư Vô xếp sau Dây Chuyền Chữ Thập và Liandry. Phương án thay Mũ Phù Thủy ở ô 5 vẫn muộn. |
+| 24 | 1154 | Veigar giữa · nhiều đỡ đòn | Lab thay Trượng Hư Vô bằng Liandry. Gợi ý thay Ngọc Vô Cực ở ô 5 vẫn muộn. |
+| 25 | 1273 | Yasuo Baron · hỗn hợp | Chỉ Vũ Điệu Tử Thần có giáp hoặc kháng phép. Chùy Gai cùng nhóm với Nỏ Tử Thủ, thay ô đầu thì đạt. |
+| 26 | 1280 | Yasuo giữa · hỗn hợp | Chỉ Vũ Điệu Tử Thần có giáp hoặc kháng phép. Chùy Gai cùng nhóm với Nỏ Tử Thủ, thay ô đầu thì đạt. |
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.

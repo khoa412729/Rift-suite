@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {draftOf, ENTRIES, WANT} from '../gear.mjs';
-import {diagnose, scoreProbe, reviewGear, compareGear} from '../review-gear.mjs';
+import {checkSwaps, checkBranch, diagnose, scoreProbe, reviewGear, compareGear} from '../review-gear.mjs';
 
 const data = loadData();
 function sample(me, lane, team, alt = false, change = {}) {
@@ -98,5 +98,41 @@ test('đo độc lập điểm tăng, mốc thường và lý do dù món bị c
   for (const x of probe.scores) {
     assert.ok(x.samples > 0);
     assert.ok(Math.abs(x.got - x.normal - x.shift) < 1e-10);
+  }
+});
+
+test('đối chiếu hướng đang chơi theo hai chiều và tách riêng câu không có tiêu chí', () => {
+  const a = sample('Kayn','jungle','tanks',true);
+  const b = sample('Malphite','baron','mixed',true);
+  const c = sample('Malphite','baron','physical',true,{items:['Infinity Orb','Void Staff',"Rabadon's Deathcap",'Morellonomicon',"Luden's Echo"]});
+  assert.equal(checkBranch(data,a,true),true);
+  assert.equal(checkBranch(data,b,true),null);
+  assert.equal(checkBranch(data,c,true),false);
+  assert.equal(a.ok,false);
+});
+
+test('thử đúng ô thay của sản phẩm, không tự đẩy món lên trước hoặc ghép hai phương án', () => {
+  const row = sample('Kennen','mid','divers'), copy = structuredClone(row);
+  const [first,,,fourth] = row.o.items, item = "Zhonya's Hourglass";
+  const swaps = [{item,out:first},{item,out:fourth},{item,out:'absent'}];
+  assert.deepEqual(checkSwaps(data,row,swaps).map(x => [x.at,x.legal,x.pass]),[[1,true,true],[4,false,false],[null,false,false]]);
+  const late = sample('Kennen','mid','divers',false,{items:['Lich Bane',...row.o.items.slice(1)]});
+  assert.equal(checkSwaps(data,late,swaps)[1].pass,false);
+  assert.deepEqual(row,copy);
+});
+
+test('không bỏ qua tình huống chỉ có tiêu chí ở hướng phụ và không cộng vào điểm gốc', () => {
+  const entries = ENTRIES.filter(x => x.me === 'Malphite' && x.lane === 'baron');
+  const x = reviewGear(entries,true);
+  assert.equal(x.total,Object.values(WANT).filter(w => w.tank).length);
+  assert.equal(x.branch.same + x.branch.gained.length + x.branch.lost.length + x.branch.unrated.length,x.total);
+  assert.ok(x.branch.unrated.includes('Malphite|baron|mixed'));
+  assert.ok(x.branch.extra.some(r => r.id === 'Malphite|baron|divers' && typeof r.pass === 'boolean'));
+  for (const r of x.branch.extra) assert.ok(!x.cases.some(c => c.team === r.id.split('|')[2]));
+  for (const [i,miss] of x.misses.entries()) {
+    assert.equal(miss.number,i+1);
+    const r = x.cases[miss.question-1];
+    assert.equal([r.me,r.lane,r.team].join('|'),miss.id);
+    assert.equal(r.ok,false);
   }
 });
