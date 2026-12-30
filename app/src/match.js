@@ -3,6 +3,7 @@ import {LANES, LANE_VN, facing, join, lanesOf, toYou, wordCount} from './base.js
 import {versus} from './pick.js';
 import {makeBuild} from './build.js';
 import {makePlan, howTo, planText, specific} from './play.js';
+import {firstMinute} from './map.js';
 import {readComp} from './team.js';
 import {STAGES as MARKS, laneCombo, traits} from './lab.js';
 import {rates, seats, resolveRoles, view, evaluate, pairs, clashes, damageProfile, wrongLane} from './advise.js';
@@ -83,11 +84,11 @@ function endings(plan, team, me) {
 }
 
 /** Lời nhắc cuối, 100 tới 140 chữ khi đã đủ hai đội: câu cần nhất đứng trước, còn chỗ mới lấy thêm câu phụ. */
-function reminder(m) {
+function reminder(data, m) {
   const {plan, draft, team} = m, [worst] = plan.threats, of = id => plan.phases.find(p => p.id === id).lines, first = plan.map.times.find(t => t.id === 'first')?.lines ?? [], [pair] = team.pairs, head = [opener(plan, draft.lane)[0], draft.lane === 'jungle' && plan.path ? specific(plan)[0] : null].filter(Boolean), next = worst && freshOf(worst, [...head, plan.bare].filter(Boolean)), out = [], tail = s => /[.!?]$/.test(s) ? s : `${s}.`;
   const add = s => { const x = s && speak(tail(out.length ? toYou(draft.me, s) : s)); if (x && !out.some(o => o.includes(x) || x.includes(o)) && wordCount([...out, x].join(' ')) <= 138) out.push(x); };
   const at = (when, text) => text && `${when}: ${toYou(draft.me, text)}`;
-  [`${draft.me}, ${draft.lane === 'jungle' ? 'đi rừng' : LANE_VN[draft.lane]}: ${plan.task.title[0].toLowerCase()}${plan.task.title.slice(1)}. ${plan.task.why ?? ''}`.trim(), at('Đầu trận', head.join(' ')), plan.worry && `${plan.worry.problem} ${plan.worry.fix}`, worst && (worst.met ? next : worst.tip ?? worst.text), at('Giao tranh', plan.bare), at('Phút 6', first[0]), at('Hướng thắng', plan.win), at('Cuối trận', of('late')[0])].forEach(add);
+  [`${draft.me}, ${draft.lane === 'jungle' ? 'đi rừng' : LANE_VN[draft.lane]}: ${plan.task.title[0].toLowerCase()}${plan.task.title.slice(1)}. ${plan.task.why ?? ''}`.trim(), at('Đầu trận', head.join(' ')), plan.worry && `${plan.worry.problem} ${plan.worry.fix}`, worst && (worst.met ? next : worst.tip ?? worst.text), at('Giao tranh', plan.bare), at(`Phút ${firstMinute(data)}`, first[0]), at('Hướng thắng', plan.win), at('Cuối trận', of('late')[0])].forEach(add);
   for (const s of [plan.theirs?.beat, plan.dont, pair?.text, plan.also, first[1], ...worst?.met ? [] : [worst?.text, worst?.warn], of('gank').at(draft.lane === 'jungle' ? -1 : 0), plan.map.target, plan.map.wards[0], plan.map.steal]) if (wordCount(out.join(' ')) < 104) add(s);
   return out.join(' ');
 }
@@ -111,7 +112,7 @@ export function runMatch(data, s) {
     verdict: {title: plan.task.title, why: plan.task.why, fight: plan.bare}, phases: timeline(plan, draft.lane), rivals: rivals(data, draft, plan), endings: endings(plan, team, draft.me), fight, power: plan.power,
     comps: {us: comp(names, {...draft.allies, [draft.lane]: me}, foes), them: comp(foes, draft.enemies, names)}, fit: {tier: mine.tier, reasons: mine.reasons.filter(r => !['main', 'open'].includes(r.kind) && Math.abs(r.score) >= 0.3).slice(0, 5)}, lanes: plan.lanes,
   });
-  m.reminder = reminder(m);
+  m.reminder = reminder(data, m);
   m.text = [`${planText(data, draft, plan)}`, `Trang bị: ${m.loadout.items.map(i => vn(i.name)).join(', ')}`, `Ngọc bổ trợ: ${m.loadout.runes.map(vn).join(', ')}`, `Phép bổ trợ: ${m.loadout.spells.map(vn).join(', ')}`].join('\n');
   // Phần tính toán dùng lại `draft` và `plan` nên hai thứ đó giữ nguyên mã chiêu; mọi thứ khác đã sẵn sàng để hiện.
   const {draft: d, plan: p, ...shown} = m;

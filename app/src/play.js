@@ -3,7 +3,7 @@ import {LANES, BOT, LANE_VN, damageOf, isSquishyCarry, join, facing, softTarget,
 import {versus} from './pick.js';
 import {nextBuys, answerTo} from './build.js';
 import {handle, how, wave, stages, stageText, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} from './lab.js';
-import {WHERE, junglePath, jungleTalk, mapPlan} from './map.js';
+import {WHERE, junglePath, jungleTalk, mapPlan, firstMinute} from './map.js';
 import {readTeam, peakOf, powerOf, rolesOf, gapsOf, ableToOpen} from './team.js';
 import {combos} from './why.js';
 import {laneLine, pairLines, jungleReason, supportLine, untilOver, rideLines, rideLane, kitOffers, coreOf, splits, done} from './tell.js';
@@ -120,7 +120,7 @@ function goal(data, draft, r, said) {
   if (team.length > 3 && !opener) add(2.2, 'Đội thiếu tướng mở giao tranh: tới Rồng sớm, kiểm soát tầm nhìn và chờ địch chủ động.');
   const tempo = count(team, 'early') - count(team, 'late') - count(enemies, 'early') + count(enemies, 'late');
   if (team.length > 3 && enemies.length > 3) {
-    if (tempo > 2) add(2, 'Đội ta mạnh hơn ở đầu trận: giành mục tiêu ở phút 6, tránh kéo dài trận đấu.');
+    if (tempo > 2) add(2, `Đội ta mạnh hơn ở đầu trận: giành mục tiêu ở phút ${firstMinute(data)}, tránh kéo dài trận đấu.`);
     if (tempo < -2) add(2, 'Đội ta mạnh về cuối trận: nhường Rồng đầu khi thiếu người, chỉ vào hang khi đã có tầm nhìn.');
   }
   const wide = team.filter(n => has(n, 'aoe'));
@@ -318,8 +318,8 @@ export function planText(data, draft, p) {
   const who = [...new Set(jobs.map(x => x[1]).filter(Boolean))].map(n => `${n} (${jobs.filter(x => x[1] === n).map(x => x[0]).join(', ')})`);
   if (who.length > 1) out.push(`Vai trò: ${who.join(', ')}.`);
   if (p.worry) out.push(`Điều chỉnh: ${p.worry.problem} ${p.worry.fix}`);
-  const six = p.map.times.find(t => t.id === 'first');
-  if (six) out.push(`Phút 6: ${six.lines[0]}`);
+  const first = p.map.times.find(t => t.id === 'first');
+  if (first) out.push(`Phút ${firstMinute(data)}: ${first.lines[0]}`);
   if (p.threats.length) out.push(`Đề phòng: ${(p.threats[0].met?.length ? p.threats[0].met : [p.threats[0].tip, p.threats[0].text]).filter(Boolean).join(' ')}`);
   for (const x of p.phases) { const l = [x.id === 'early' ? p.beat?.text : null, ...x.id === 'early' ? specific(p) : x.lines].filter(Boolean); if (l.length) out.push(`${x.title}: ${l.join(' ')}`); }
   return out.join('\n');

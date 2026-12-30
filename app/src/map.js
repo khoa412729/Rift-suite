@@ -6,11 +6,11 @@ import {rhythm} from './lab.js';
 import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
 import {gankPlan} from '../../lab/lane.js';
-import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON} from '../../lab/epic.js';
+import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats} from '../../lab/epic.js';
 import {kitOffers} from './tell.js';
 
 export const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
-const MAX = 25, HARD = /stun|knockup|pull|fear|charm|taunt|root|suppress|trap/;
+const MAX = 25;
 const at = lane => BOT.includes(lane) ? BOT : [lane];
 const across = side => side === 'dragon' ? 'baron' : 'dragon', short = l => l.find(s => wordCount(s) <= MAX) ?? l.at(-1);
 const on = (team, lane) => at(lane).map(l => team[l]).filter(Boolean);
@@ -46,7 +46,16 @@ function duelOf(data, draft, edges) {
 
 const stamp = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 /** Các mốc trên đường thời gian: tên trong ứng dụng, phút lấy từ Core. */
-export const timesOf = data => data.map.times.map(({id, of, what}) => ({id, at: stamp((data.core.map.epics[of] ?? data.core.map.camps[of]).first), what}));
+export function timesOf(data) {
+  const {dragon, herald, together} = firstObjectives(data.core);
+  return data.map.times.flatMap(({id, of, what}) => id === 'first' && !together
+    ? [{id: 'dragon', t: dragon, what: 'Rồng'}, {id: 'herald', t: herald, what: 'Sứ Giả Khe Nứt'}]
+    : [{id, t: (data.core.map.epics[of] ?? data.core.map.camps[of]).first, what}])
+    .sort((a, b) => a.t - b.t).map(({id, t, what}) => ({id, at: stamp(t), what}));
+}
+const minute = t => t % 60 ? stamp(t) : t / 60;
+export const firstMinute = data => minute(firstObjectives(data.core).first);
+const prepareMinute = data => minute(firstObjectives(data.core).prepare);
 /** Phút mà bùa của địch bắt đầu hồi lại sau lần bị lấy đầu tiên. */
 const refill = data => { const {first, again} = data.core.map.camps['Blue Sentinel']; return Math.round((first + again) / 60); };
 /**
@@ -83,6 +92,7 @@ export function jungleTalk(data, draft, path, edges, red, said = '') {
 
 /** Rồng và Sứ Giả xuất hiện cùng lúc ở hai phía: đường nào mạnh hơn ở cấp 5 thì lấy mục tiêu bên đó. */
 function firstPick(data, draft, edges, peak) {
+  if (!firstObjectives(data.core).together) return null;
   const us = {...draft.allies, [draft.lane]: draft.me}, mark = l => edges.find(e => e.lane === l)?.marks[2], bot = mark('dragon'), top = mark('baron');
   if (bot === undefined || top === undefined) return null;
   const name = n => n === draft.me ? 'bạn' : n, foe = draft.enemies.jungle, jungle = edges.find(e => e.lane === 'jungle')?.marks[2] ?? 0;
@@ -95,16 +105,16 @@ function firstPick(data, draft, edges, peak) {
   return {side: 'dragon', text: `Hai phía cân sức: ưu tiên Rồng${jungle && us.jungle && foe ? jungle > 0 ? `, ${name(us.jungle)} mạnh hơn ${foe} ở cấp 5` : `, chỉ vào hang khi ${foe} lộ diện ở xa` : ', lợi ích kéo dài tới cuối trận'}.`};
 }
 
-/** Việc của riêng người chơi ở phút 6, tùy đang đứng ở phía được chọn hay phía còn lại. */
+/** Việc của riêng người chơi trước khi Rồng và Sứ Giả xuất hiện, tùy đang đứng ở phía được chọn hay phía còn lại. */
 function firstJob(data, draft, side, edges) {
   const {lane, allies, enemies, me} = draft, jungler = allies.jungle ?? 'tướng đi rừng';
-  if (lane === 'jungle') return side ? `Dọn xong bãi quái phía ${WHERE[side]} trước phút 6 rồi tới hang cùng ${join(on(allies, side)) || 'đồng đội'}.` : 'Địch lấy một mục tiêu thì lấy ngay mục tiêu ở phía còn lại.';
+  if (lane === 'jungle') return side ? `Dọn xong bãi quái phía ${WHERE[side]} trước phút ${firstMinute(data)} rồi tới hang cùng ${join(on(allies, side)) || 'đồng đội'}.` : 'Địch lấy một mục tiêu thì lấy ngay mục tiêu ở phía còn lại.';
   if (!side) return `Giữ lính và trụ, chỉ tới hang khi ${jungler} gọi và đội đủ người.`;
-  if (lane === 'mid') return edges.find(e => e.lane === 'mid')?.marks[2] < 0 ? `Khó đẩy lính trước ${enemies.mid}: bỏ một đợt lính để tới hang cùng lúc với ${jungler}.` : `Đẩy lính ở phút 5 rồi sang phía ${WHERE[side]} cùng ${jungler}.`;
+  if (lane === 'mid') return edges.find(e => e.lane === 'mid')?.marks[2] < 0 ? `Khó đẩy lính trước ${enemies.mid}: bỏ một đợt lính để tới hang cùng lúc với ${jungler}.` : `Đẩy lính ở phút ${prepareMinute(data)} rồi sang phía ${WHERE[side]} cùng ${jungler}.`;
   const mate = allies[lane === 'dragon' ? 'support' : 'dragon'], foe = on(enemies, lane)[0];
-  if (at(lane).includes(side)) return lane === 'baron' ? `Đẩy lính ở phút 5 rồi vào hang cùng ${jungler}.` : lane === 'support' ? `Rời đường trước phút 6 để kiểm soát tầm nhìn quanh hang, ${mate ?? 'xạ thủ'} đẩy lính rồi theo sau.` : 'Đẩy lính ở phút 5, có mặt tại hang trước địch.';
+  if (at(lane).includes(side)) return lane === 'baron' ? `Đẩy lính ở phút ${prepareMinute(data)} rồi vào hang cùng ${jungler}.` : lane === 'support' ? `Rời đường trước phút ${firstMinute(data)} để kiểm soát tầm nhìn quanh hang, ${mate ?? 'xạ thủ'} đẩy lính rồi theo sau.` : `Đẩy lính ở phút ${prepareMinute(data)}, có mặt tại hang trước địch.`;
   if (lane === 'support') return `Ở cạnh ${mate ?? 'xạ thủ'} giữ trụ, không tới hang Rồng khi thiếu người.`;
-  return lane === 'baron' && makeBuild(data, draft).spells.includes('Teleport') ? 'Đẩy lính ở phút 5, giữ Dịch Chuyển để tới hang khi giao tranh bắt đầu.' : `Ở lại giữ trụ, đẩy lính ngay khi ${me && foe ? foe : 'đối thủ'} rời đường.`;
+  return lane === 'baron' && makeBuild(data, draft).spells.includes('Teleport') ? `Đẩy lính ở phút ${prepareMinute(data)}, giữ Dịch Chuyển để tới hang khi giao tranh bắt đầu.` : `Ở lại giữ trụ, đẩy lính ngay khi ${me && foe ? foe : 'đối thủ'} rời đường.`;
 }
 
 /** Cua đầu tiên: chỉ người đi rừng và người đi đường giữa tới kịp. */
@@ -129,8 +139,8 @@ export const baronNeed = (data, team) => baronLosses(coreOf(data), team);
 function baronTalk(data, {me, lane, allies, enemies}) {
   const team = {...allies, [lane]: me}, foes = Object.values(enemies), name = n => n === me ? 'bạn' : n;
   if (Object.keys(team).length < 4 || foes.length < 3) return [];
-  const {par, top} = baronOf(coreOf(data), team), caught = foes.filter(n => HARD.test(data.abilities[n]?.R ?? '') && /group/.test(data.abilities[n].R));
-  return [par >= FAST ? `Đội ta hạ Baron nhanh nhờ ${join(top.slice(0, 2).map(x => name(x.who)))}: lấy ngay khi hạ được hai tướng địch.` : par >= SLOW ? `Chỉ lấy Baron khi ${name(top[0].who)} còn đủ máu và địch đã mất hai người.` : 'Đội ta hạ Baron chậm: dùng Baron để buộc địch tới giao tranh, chỉ lấy khi địch mất ba người.',
+  const core = coreOf(data), {par, top} = baronOf(core, team), {caught} = riverThreats(core, foes);
+  return [top.length < 5 ? null : par >= FAST ? `Đội ta hạ Baron nhanh nhờ ${join(top.slice(0, 2).map(x => name(x.who)))}: cân nhắc lấy khi địch mất hai người.` : par >= SLOW ? `Cân nhắc Baron khi ${name(top[0].who)} còn đủ máu và địch đã mất hai người.` : 'Đội ta hạ Baron chậm: dùng Baron để buộc địch tới giao tranh, chỉ lấy khi địch mất ba người.',
     caught.length ? `Không tụ trong hang: R của ${join(caught.slice(0, 2))} khống chế được cả nhóm.` : null].filter(Boolean);
 }
 
@@ -141,9 +151,10 @@ const LAND = {
   Infernal: {what: 'có thêm lối vào hang', us: ({who, me}) => me ? 'vòng sang cánh rồi mới lao vào' : `chờ ${who} vòng sang cánh rồi mới giao tranh`, them: ({who}) => `đề phòng ${who} áp sát từ bên cánh`},
 };
 /** Loại Rồng kế tiếp chỉ biết khi đã vào trận: có lợi cho đội nào hơn, địa hình mới giúp chiêu nào. `here`: đội hình chỉ gồm người đang có mặt. `press`: lúc này có nên chủ động tranh không. `short`: đang phải rút hoặc chờ đủ người, nên không nói cách mở giao tranh. */
-export function dragonTalk(data, draft, here, kind, {press, short}) {
+export function dragonTalk(data, draft, here, kind, {info, press, short}) {
   const core = coreOf(data), {vn} = data.map.dragons.find(d => d.id === kind), full = d => [{...d.allies, [d.lane]: d.me}, d.enemies], name = n => n === draft.me ? 'bạn' : n, x = dragonOf(core, ...full(draft), kind), g = groundOf(core, ...full(here), kind);
   if (!x) return [];
+  if (info) return [x.side ? `${vn} có lợi cho ${x.side === 'us' ? 'đội ta' : 'địch'} hơn, nhất là ${name(x.side === 'us' ? x.star : x.foe)}.` : `${vn} giúp hai đội gần như nhau.`];
   const gain = x.side === 'us' ? `${vn} có lợi cho đội ta hơn, nhất là ${name(x.star)}: ${press ? 'ưu tiên tranh' : 'chỉ tranh khi địch thiếu người'}.` : x.side === 'them' ? `${vn} có lợi cho địch hơn, nhất là ${x.foe}: ${press ? 'không để địch lấy dễ dàng' : 'lấy trụ ở phía đối diện khi địch tới hang'}.` : null;
   const {what, us, them} = LAND[kind], land = g && !(short && g.side === 'us') && `Bản đồ đổi theo ${vn} thì ${what}: ${(g.side === 'us' ? us : them)({...g, me: g.who === draft.me})}.`;
   return [gain, land].some(Boolean) ? [gain, land].filter(Boolean) : [`${vn} giúp hai đội gần như nhau, nhiều nhất là ${name(x.star)} và ${x.foe}.`];
@@ -173,26 +184,26 @@ function targetTalk(data, draft, target, path) {
 }
 
 function wards(data, draft, {side, target, path, ride}) {
-  const {lane, enemies} = draft, foe = enemies.jungle, sneak = Object.values(enemies).filter(n => Object.values(data.abilities[n] ?? {}).some(x => /sneak/.test(x)));
+  const {lane, enemies} = draft, foe = enemies.jungle, {sneak} = riverThreats(coreOf(data), Object.values(enemies));
   const river = ['baron', 'dragon'].includes(target) ? target : side, rover = has(data, enemies.mid, 'roam') ? enemies.mid : null;
   const first = {
     jungle: () => `Cắm mắt lối vào rừng địch phía ${WHERE[path.gank]} trước khi gank, tránh bị ${foe ?? 'rừng địch'} phản gank.`,
-    baron: () => side === 'baron' ? 'Trước phút 6, cắm mắt lối từ rừng địch tới hang Baron.' : side ? 'Cắm mắt bụi sông phía Baron, vì bạn ở một mình khi đội tranh Rồng.' : 'Cắm mắt bụi sông phía Baron trước mỗi lần đẩy lính.',
+    baron: () => side === 'baron' ? `Trước phút ${firstMinute(data)}, cắm mắt lối từ rừng địch tới hang Baron.` : side ? 'Cắm mắt bụi sông phía Baron, vì bạn ở một mình khi đội tranh Rồng.' : 'Cắm mắt bụi sông phía Baron trước mỗi lần đẩy lính.',
     mid: () => rover ? `${rover} hay rời đường: cắm mắt hai bên sông, báo hiệu ngay khi ${rover} mất dấu.` : river ? `Cắm mắt bụi sông phía ${WHERE[river]}, hướng ${foe ?? 'rừng địch'} dễ đi qua nhất.` : 'Cắm mắt bụi sông ở phía chưa rõ vị trí rừng địch.',
-    dragon: () => side === 'dragon' ? 'Cắm mắt bụi sông từ cấp 2, giữ một mắt cho cửa hang Rồng trước phút 6.' : 'Cắm mắt bụi sông từ cấp 2, lùi về trụ khi mắt hết hạn.',
+    dragon: () => side === 'dragon' ? `Cắm mắt bụi sông từ cấp 2, giữ một mắt cho cửa hang Rồng trước phút ${firstMinute(data)}.` : 'Cắm mắt bụi sông từ cấp 2, lùi về trụ khi mắt hết hạn.',
     // Người bám vào đồng đội cắm mắt ngay trong lúc đang bám nên việc này là của cả hai.
-    support: () => ride ? side === 'dragon' ? `Cùng ${ride} cắm mắt hai lối từ rừng địch tới hang Rồng trước phút 6.` : side ? `Cùng ${ride} cắm mắt trong hang Rồng trước phút 6 để biết địch lấy lúc nào.` : `Cắm mắt bụi sông và lối vào hang Rồng trong lúc bám ${ride}.` : side === 'dragon' ? 'Trước phút 6, cắm mắt hai lối từ rừng địch tới hang Rồng.' : side ? 'Trước phút 6, cắm mắt trong hang Rồng để biết địch lấy lúc nào.' : 'Cắm mắt bụi sông và lối vào hang Rồng, đi cùng đồng đội khi cắm sâu.',
+    support: () => ride ? side === 'dragon' ? `Cùng ${ride} cắm mắt hai lối từ rừng địch tới hang Rồng trước phút ${firstMinute(data)}.` : side ? `Cùng ${ride} cắm mắt trong hang Rồng trước phút ${firstMinute(data)} để biết địch lấy lúc nào.` : `Cắm mắt bụi sông và lối vào hang Rồng trong lúc bám ${ride}.` : side === 'dragon' ? `Trước phút ${firstMinute(data)}, cắm mắt hai lối từ rừng địch tới hang Rồng.` : side ? `Trước phút ${firstMinute(data)}, cắm mắt trong hang Rồng để biết địch lấy lúc nào.` : 'Cắm mắt bụi sông và lối vào hang Rồng, đi cùng đồng đội khi cắm sâu.',
   }[lane]();
-  return [first, sneak.length ? `Mắt thường không phát hiện ${join(sneak.slice(0, 2))} khi tàng hình: chuẩn bị mắt phát hiện tàng hình.` : null].filter(Boolean);
+  return [first, sneak.length ? `Đặt Mắt Kiểm Soát ở lối vào sông, đề phòng ${join(sneak.slice(0, 2))} tàng hình tới gank.` : null].filter(Boolean);
 }
 
 /** Toàn bộ phần bản đồ của một trận. */
 export function mapPlan(data, draft, {edges, path, roles, peak, poking, red, near = false, ride = null}) {
   const pick = firstPick(data, draft, edges, peak), side = pick?.side ?? null, target = targetOf(data, draft, red), {lane, me} = draft;
   const elder = {early: 'Đội địch mạnh hơn khi trận đấu kéo dài: tận dụng Baron để kết thúc trước mốc này.', late: 'Đội ta mạnh hơn khi trận đấu kéo dài: giữ trụ tới mốc này, tránh giao tranh khi thiếu người.'}[peak];
-  const said = {crab: [crab(data, draft, path, edges)], first: pick ? [pick.text, ride && side === 'dragon' ? `Đẩy lính cùng ${draft.allies.dragon ?? ride} ở phút 5 rồi tới hang trước địch.` : firstJob(data, draft, side, edges)] : [], baron: baronTalk(data, draft), elder: [elder]};
+  const said = {crab: [crab(data, draft, path, edges)], first: pick ? [pick.text, ride && side === 'dragon' ? `Đẩy lính cùng ${draft.allies.dragon ?? ride} ở phút ${prepareMinute(data)} rồi tới hang trước địch.` : firstJob(data, draft, side, edges)] : [], baron: baronTalk(data, draft), elder: [elder]};
   return {
-    side, times: timesOf(data).map(t => ({...t, lines: said[t.id].filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target, path), wards: wards(data, draft, {side, target: target?.lane ?? null, path, ride: ride && (draft.allies.dragon ?? ride)}),
+    side, times: timesOf(data).map(t => ({...t, lines: (said[t.id] ?? []).filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target, path), wards: wards(data, draft, {side, target: target?.lane ?? null, path, ride: ride && (draft.allies.dragon ?? ride)}),
     steal: roles.engage ? `Chờ quái còn khoảng nửa máu rồi ${roles.engage === me ? '' : `để ${roles.engage} `}mở giao tranh.` : poking ? near ? 'Chờ ngoài hang, chỉ vào khi địch đã mất nhiều máu.' : 'Cấu rỉa từ bên ngoài, không vào hang.' : `${lane === 'jungle' ? 'Tranh cướp bằng Trừng Phạt' : 'Bảo vệ tướng đi rừng để tranh cướp'}, rút lui nếu kém quân số.`,
   };
 }

@@ -1,7 +1,8 @@
 // Bản đồ: phút nào làm gì, chọn phía nào khi Rồng và Sứ Giả cùng xuất hiện, rừng địch dễ tới đâu, cắm mắt chỗ nào.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
+import {data, LANES, draft, randomDraft, stateOf, wordCount} from './load.mjs';
+import {runMatch} from '../src/match.js';
 import {makePlan, planText} from '../src/play.js';
 import {baronNeed, timesOf} from '../src/map.js';
 
@@ -206,4 +207,30 @@ test('người đi rừng: câu về hướng gank của địch không trái v�
     if (side === (path.gank === 'dragon' ? 'Rồng' : 'Baron')) { same++; assert.match(t, /phản gank\.$/, t); } else { other++; assert.match(t, /giữ lính gần trụ\.$/, `${path.text} | ${t}`); }
   }
   assert.ok(same > 5 && other > 5, `${same} ${other}`);
+});
+
+test('đổi mốc ở Core thì lời chuẩn bị và cắm mắt cũng đổi, không gộp hai mục tiêu lệch giờ', () => {
+  const d = draft({lane: 'jungle', me: 'Lee Sin', allies: {baron: 'Nasus', mid: 'Orianna', dragon: 'Caitlyn', support: 'Leona'}, enemies: five(['Darius', 'Vi', 'Ahri', 'Vayne', 'Yuumi'])});
+  const later = structuredClone(data), epics = later.core.map.epics;
+  epics['Elemental Dragon'].first = epics['Rift Herald'].first = 420;
+  assert.match(at(makePlan(later, d), 'first').lines.join(' '), /trước phút 7/);
+  const m = runMatch(later, stateOf(randomDraft(0, {full: true})));
+  assert.match(m.reminder, /Phút 7/);
+  assert.doesNotMatch(m.text + m.reminder, /phút 6/i);
+  const sooner = structuredClone(later);
+  sooner.core.map.epics['Rift Herald'].first = 360;
+  assert.ok(!timesOf(sooner).some(t => /Rồng và Sứ Giả/.test(t.what)));
+  assert.equal(makePlan(sooner, d).map.side, null, 'không áp luật đổi chéo mục tiêu cùng lúc');
+});
+
+test('vào hang và cắm mắt xét cơ chế hiện hành trong Core, không chỉ xét bảng nhãn cũ', () => {
+  const d = draft({lane: 'mid', me: 'Orianna', allies: {baron: 'Ornn', jungle: 'Vi', dragon: 'Jinx', support: 'Lulu'}, enemies: five(['Darius', 'Evelynn', 'Fizz', 'Ezreal', 'Karma'])});
+  const p = makePlan(data, d);
+  assert.match(at(p, 'baron').lines.join(' '), /Fizz/);
+  assert.match(p.map.wards.join(' '), /Evelynn/);
+  const no = structuredClone(data);
+  no.core.champions.Fizz.R = 'm250 aimed cd70';
+  no.core.champions.Evelynn.P = '';
+  assert.doesNotMatch(at(makePlan(no, d), 'baron').lines.join(' '), /Fizz/);
+  assert.ok(!makePlan(no, d).map.wards.some(l => /tàng hình/.test(l)));
 });

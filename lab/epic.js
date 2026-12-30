@@ -41,7 +41,7 @@ const best = l => l.filter(x => x.w >= OPEN).sort((a, b) => b.w - a.w)[0] ?? nul
 /** Địa hình của loại Rồng này có lợi cho ai nhất: {side, who, key}, `key` là chiêu được lợi. Không ai được lợi rõ thì trả về null. */
 export function groundOf(core, ours, theirs, kind) {
   const [m, t] = [ours, theirs].map(x => best(GROUND[kind](core, rowsOf(core, x))));
-  return !m && !t ? null : m && (!t || m.w >= t.w) ? {side: 'us', ...m} : {side: 'them', ...t};
+  return m?.w === t?.w ? null : m && (!t || m.w > t.w) ? {side: 'us', ...m} : {side: 'them', ...t};
 }
 
 /** Bùa lợi của một loại Rồng giúp mỗi đội thêm bao nhiêu sức đánh. `side`: đội được lợi hơn, null là như nhau. `star`, `foe`: người được lợi nhất mỗi bên. */
@@ -62,3 +62,20 @@ export function dragonOf(core, ours, theirs, kind) {
 /** Ngưỡng ước lượng so với tốc độ của một đội đủ năm người. */
 export const SLOW_BARON = 0.8;
 export const baronLosses = (core, team) => baronOf(core, team).rate >= SLOW_BARON ? 2 : 3;
+
+/** Lấy giờ từ bản đồ hiện hành. Chỉ so hai cánh ở lượt đầu nếu hai mục tiêu xuất hiện cùng lúc. */
+export function firstObjectives(core) {
+  const dragon = core.map.epics['Elemental Dragon'].first, herald = core.map.epics['Rift Herald'].first;
+  const first = Math.min(dragon, herald);
+  return {dragon, herald, first, together: dragon === herald, prepare: Math.max(0, first - 60)};
+}
+
+/** Khống chế được nhiều người trong hang và khả năng tiếp cận khi ngụy trang. */
+export function riverThreats(core, foes) {
+  const list = foes.filter(n => known(core, n)), check = (n, test) => kitOf(core, n).some(test);
+  const catches = ({key, f}) => key === 'R' && f.has.has('group') && !f.has.has('self') && (f.has.has('trap') || Object.keys(LOCK).some(w => f.has.has(w)));
+  return {
+    caught: list.filter(n => check(n, catches)),
+    sneak: list.filter(n => check(n, ({f}) => f.has.has('sneak'))),
+  };
+}

@@ -26,7 +26,7 @@ export function takeLines(data, draft, prize, smite) {
   const left = Object.values(draft.enemies), ride = rideLines(data, draft), boss = prize === 'Baron';
   return {title: boss ? 'Lấy Baron' : 'Phá trụ', lines: [
     ride && (ride.hits ? `Bám ${ride.host}, dùng ${ride.shield} để tăng tốc độ đánh lên ${boss ? 'Baron' : 'trụ'}.` : `Bám ${ride.host}, giữ ${ride.shield} cho lúc địch tới tranh.`),
-    boss && draft.lane === 'jungle' && (smite ? 'Giữ Trừng Phạt cho lượt kết liễu, không dùng sớm.' : 'Dùng Trừng Phạt ngay khi vào hang để lấy Baron nhanh hơn.'),
+    boss && draft.lane === 'jungle' && (smite ? 'Giữ Trừng Phạt cho lượt kết liễu, không dùng sớm.' : 'Chừa một lượt Trừng Phạt để kết liễu Baron, đề phòng địch còn chiêu cướp.'),
     left.length > 0 && `${join(left)} tới tranh thì ${ride ? 'cả đội ' : ''}hạ ngay, không đuổi theo ra xa.`,
   ].filter(Boolean)};
 }
