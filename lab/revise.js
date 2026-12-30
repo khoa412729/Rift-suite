@@ -6,7 +6,7 @@ const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ
 const N = '\\d+(?:\\.\\d+)?', LIST = new RegExp(`${N}\\s*%?(?:\\s*(?:/|~|-)\\s*${N}\\s*%?)*`);
 const BONUS = /bonus|cong them/, UNITS = [
   [/attack damage|\bad\b|suc manh cong kich|\bsmck\b/, 'ad', 'bad'], [/ability power|\bap\b|suc manh phep|\bsmpt\b/, 'ap', 'ap'], [/missing|da mat|\blost\b/, 'miss', 'miss'], [/current|hien tai/, 'cur', 'cur'],
-  [/max\w* health|mau toi da/, 'max', 'max'], [/health|\bmau\b/, 'own', 'bhp'], [/magic resist|khang phep/, 'mr', 'bmr'], [/armor|\bgiap\b/, 'ar', 'bar'], [/\bmana\b|nang luong/, 'mana', 'mana'],
+  [/max\w* health|mau toi da/, 'max', 'max'], [/health|\bmau\b/, 'own', 'bhp'], [/magic resist|khang phep/, 'mr', 'bmr'], [/armor|\bgiap\b/, 'ar', 'bar'], [/\bmana\b|nang luong/, 'mana', 'bmana'],
 ];
 const unitOf = s => { const u = UNITS.find(([re]) => re.test(s)); return u ? u[BONUS.test(s) ? 2 : 1] : ''; };
 
@@ -41,11 +41,11 @@ export function change(line) {
 }
 
 // Từng mục trong một dòng của Core, tách ra để thay số rồi ghép lại y như cũ.
-const NUM = '-?[\\d.]+(?:~[\\d.]+)?', TERM = new RegExp(`^(L?)(${NUM})(/${NUM})?(bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|base)?$`);
+const NUM = '-?[\\d.]+(?:~[\\d.]+)?', TERM = new RegExp(`^(L?)(${NUM})(/${NUM})?(bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base)?$`);
 const show = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, near = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < (Math.abs(b[i]) < 10 ? 0.011 : 0.51));
 const termsOf = s => { const l = s.split('+').map(p => p.match(TERM)); return l.every(Boolean) ? l.map(([, L, v, far = '', unit = '']) => ({L, v: span(v), far, unit})) : null; };
 function split(token) {
-  const [, when, rest] = token.match(/^((?:(?:[naso2-6ubc]|low):)*)(.*)$/);
+  const [, when, rest] = token.match(/^((?:(?:[naso2-6ubc]|low|perm):)*)(.*)$/);
   let m, terms;
   if ((m = rest.match(/^(cd|r)([\d.~]+)$/))) return {when, word: m[1], terms: termsOf(m[2]), tail: ''};
   if ((m = rest.match(/^([pmtax])(L?-?[\d.].*?)((?:\*[\d.]+)?\??)$/)) && (terms = termsOf(m[2]))) return {when, word: m[1], hurts: true, terms, tail: m[3]};

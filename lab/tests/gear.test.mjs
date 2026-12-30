@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {gearShift, gearPlan, firstPart, scale} from '../gear.js';
-import {fillTeam, usualTeams} from '../score.js';
+import {fillTeam, usualTeams, teamOf} from '../score.js';
 import {ridePlan} from '../aid.js';
 
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../${f}`, import.meta.url)));
@@ -212,4 +212,106 @@ test('khi hết người để bù ở tất cả các đường thì không đ�
   });
   assert.equal(gearPlan(c, d, base), null);
   assert.equal(ridePlan(c, d), null);
+});
+
+test('lá chắn nội tại chỉ bảo vệ người sở hữu, dù chiêu khác còn bảo vệ được đồng đội', () => {
+  const me = 'Lux', lane = 'mid', enemies = five('Darius', 'Vi', 'Zed', 'Jinx', 'Rakan'), base = core.builds[me][lane];
+  const without = {...core, yard: core, champions: {...core.champions, Rakan: {...core.champions.Rakan, P: ''}}};
+  const shields = c => teamOf(c, me, enemies, enemies).shielded;
+  assert.ok(shields(core)[4] > shields(without)[4]);
+  assert.deepEqual(shields(core).slice(0, 4), shields(without).slice(0, 4));
+  const counter = c => scale(c, {me, lane, enemies}, base).worth(base.runes, "Oceanid's Trident", 'shield');
+  assert.ok(counter(core) > counter(without));
+});
+
+test('phần hồi máu cho đồng đội không lặp lại phần đã hồi cho người dùng', () => {
+  const enemies = {mid: 'Zed', support: 'Sona'}, who = core.champions.Sona;
+  const without = {...core, champions: {...core.champions, Sona: {...who, W: who.W.replace(/mend\S+/, '')}}};
+  const full = teamOf(core, 'Lux', enemies), other = teamOf(without, 'Lux', enemies);
+  assert.ok(full.healed[0] > other.healed[0]);
+  assert.equal(full.healed[1], other.healed[1]);
+  const less = teamOf({...core, runes: {...core.runes, Revitalize: ''}}, 'Lux', enemies);
+  assert.ok(full.healed[0] > less.healed[0]);
+  assert.ok(full.shielded[0] > less.shielded[0]);
+});
+
+test('tắt dần hồi máu trong chiêu của địch: giá trị riêng của giảm hồi máu giảm, đổi thứ tự nhập thì không', () => {
+  const enemies = five('Dr. Mundo', 'Olaf', 'Swain', 'Xayah', 'Sona');
+  const strip = keep => {
+    const champions = {...core.champions};
+    for (const n of Object.values(enemies)) if (n !== keep) {
+      champions[n] = {...champions[n]};
+      for (const k of ['P', 'Q', 'W', 'E', 'R']) champions[n][k] = champions[n][k].replace(/\b(?:heal|leech|mend|vamp|vampmiss|recover)\S*/g, '');
+    }
+    return {...core, champions, yard: core};
+  };
+  for (const [me, lane] of [['Mordekaiser', 'baron'], ['Viktor', 'mid']]) {
+    const b = core.builds[me][lane], d = {me, lane, enemies}, item = 'Morellonomicon';
+    const value = (c, draft = d) => scale(c, draft, b).worth([...b.runes, b.boots, b.spells[1], b.items[0]], item, 'heal');
+    const one = strip('Sona'), none = strip();
+    assert.ok(value(core) > value(one) && value(one) > value(none), me);
+    assert.equal(value(core), value(core, {...d, enemies: Object.fromEntries(Object.entries(enemies).reverse())}));
+    assert.ok(!gearPlan(none, d, {...b, pool: [item]}, {clash}).items.some(i => i.name === item));
+  }
+});
+
+test('độ dao động riêng chỉ dùng được khi vắng từng người vẫn còn lợi thế', () => {
+  const b = core.builds.Viktor.mid, have = [...b.runes, b.boots, b.spells[1], b.items[0]];
+  const many = five('Dr. Mundo', 'Olaf', 'Swain', 'Xayah', 'Sona'), one = five('Teemo', 'Gragas', 'Lux', 'Caitlyn', 'Sona');
+  // Đếm số tướng có hồi máu không nói lên mất bao nhiêu sát thương trên người đang bị đánh.
+  // Ghép cùng hiệu ứng hồi của Soraka vào một hoặc cả năm chiêu cuối, giữ nguyên 61 đội tham chiếu.
+  const aid = core.champions.Soraka.R.match(/mend\S+/)[0];
+  const spread = (enemies, names) => {
+    const champions = {...core.champions};
+    for (const n of names) champions[n] = {...champions[n], R: champions[n].R + ' ' + aid};
+    return scale({...core, champions, yard: core}, {me: 'Viktor', lane: 'mid', enemies}, b).steady(have, 'Morellonomicon', 'heal');
+  };
+  assert.equal(spread(one, []), Infinity);
+  assert.equal(spread(one, ['Sona']), Infinity);
+  const all = spread(many, Object.values(many));
+  assert.ok(Number.isFinite(all) && all > 0);
+});
+
+test('món mới cùng công dụng chỉ hơn nhờ tỉ lệ quanh số nhỏ thì giữ món quen trước', () => {
+  const me = 'Ekko', lane = 'mid', enemies = five('Renekton', 'Wukong', 'Vladimir', 'Garen', 'Nautilus');
+  const b = core.builds[me][lane], draft = {me, lane, enemies}, champ = core.champions.Ekko;
+  const before = {...core, champions: {...core.champions, Ekko: {...champ, W: champ.W.replace(/shield\S+/, '')}}};
+  // Chỉ bật lại lá chắn W. Giữa hai trạng thái, cùng tỉ lệ trên 30% nhưng chênh tuyệt đối qua nửa bậc.
+  for (const c of [before, core]) {
+    const p = gearPlan(c, draft, {...b, pool: json('app/data/pools.json')[b.type]}, {clash});
+    const have = [...p.runes, p.boots.name, p.spells[1], p.items[0].name], by = scale(c, draft, b), names = p.items.map(i => i.name);
+    const [old, fresh] = ['Void Staff', "Liandry's Torment"].map(n => by.weigh(have, n));
+    assert.ok(names.includes(old.name) && names.includes(fresh.name), names.join());
+    assert.ok(fresh.shift > old.shift * 1.3);
+    assert.equal(fresh.shift - old.shift <= 0.01, c === before);
+    assert.equal(names.indexOf(old.name) < names.indexOf(fresh.name), c === before, names.join());
+  }
+});
+
+test('chống dồn sát thương thắng được món tấn công cùng bậc khi nhiều địch áp sát cùng lúc', () => {
+  const me = 'Gragas', lane = 'mid', b = core.builds[me][lane], base = {...b, pool: json('app/data/pools.json')[b.type]};
+  const enemies = five('Riven', 'Xin Zhao', 'Yasuo', 'Samira', 'Leona'), d = {me, lane, enemies};
+  const p = gearPlan(core, d, base, {clash}), by = scale(core, d, base), names = p.items.map(i => i.name);
+  const have = [...p.runes, p.boots.name, p.spells[1], p.items[0].name], safe = "Zhonya's Hourglass", pierce = 'Void Staff';
+  assert.ok(by.rush);
+  assert.equal(scale(core, {...d, enemies: five('Gnar', 'Kindred', 'Lux', 'Varus', 'Zyra')}, base).rush, false);
+  assert.ok(by.weigh(have, safe).shift > by.weigh(have, pierce).shift + 0.01);
+  assert.ok(by.why(have, safe, 0.007).by > by.why(have, pierce, 0.007).by + 0.01);
+  assert.ok(names.indexOf(safe) >= 2 && names.indexOf(safe) < names.indexOf(pierce), names.join());
+});
+
+test('một người vẫn đủ nếu công dụng rõ và bản thân món tăng giá trị', () => {
+  const me = 'Janna', lane = 'support', item = 'Morellonomicon', usual = core.builds[me][lane];
+  const base = {...usual, runes: usual.runes.map(n => n === 'Bone Plating' ? 'Second Wind' : n), pool: [item]};
+  const have = [...base.runes, base.boots, base.spells[1], base.items[0]], allies = {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx'};
+  for (const enemy of ['Milio', 'Soraka']) {
+    const d = {me, lane, allies, enemies: five('Teemo', "Kha'Zix", 'Lux', 'Ezreal', enemy)};
+    const by = scale(core, d, base), gain = by.weigh(have, item).shift, old = by.weigh(have, 'Redemption').shift;
+    // Cả hai đều là nguồn thật và món cũ đều giảm giá. Chỉ một trận có lợi thế riêng đủ lớn.
+    assert.equal(by.why(have, item)?.kind, 'heal');
+    assert.equal(by.steady(have, item, 'heal'), Infinity);
+    assert.ok(gain - old > 0.01);
+    assert.equal(gain > 0.01, enemy === 'Soraka');
+    assert.equal(gearPlan(core, d, base, {clash}).items.some(x => x.name === item), gain > 0.01);
+  }
 });

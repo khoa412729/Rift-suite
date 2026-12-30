@@ -214,3 +214,12 @@ test('không lặp từ chỉ cơ chế khi chưa ghi trị số', () => {
     assert.equal(new Set(words).size, words.length, `${name} ${key}`);
   }
 });
+
+test('Vọng Âm Hòa Điệu trao thêm một phần hồi máu hoặc lá chắn, không cộng số điểm cố định', () => {
+  const {effects} = read(items['Harmonic Echo']);
+  for (const [k, ratio] of [['mend', 30], ['shield', 35]]) {
+    assert.equal(effects[k]?.length, 1);
+    assert.equal(effects[k][0].percent, true);
+    assert.deepEqual(effects[k][0].terms[0].v, [ratio, ratio]);
+  }
+});

@@ -6,7 +6,7 @@ import {isFrontline} from './fight.js';
 import {mean, LANES, teamOf, usualTeams, fillTeam, effort, score} from './score.js';
 import {role, sides} from './role.js';
 import {edge as laneEdge} from './meet.js';
-import {gives, shared, attaches, gift, hosts, hosted} from './aid.js';
+import {gives, shared, attaches, gift, hosts, hosted, dived} from './aid.js';
 
 /** Một món có ích nhờ những hiệu ứng nào, gom theo điều nó đối phó, và theo điều nó giúp cho đồng đội (`TOWARD`). */
 const AGAINST = {magic: ['mr', 'mshield', 'mdr'], physical: ['armor', 'drattack', 'drcrit', 'delay'], lock: ['ten', 'cleanse', 'guard'], heal: ['grievous'], tough: ['pen', 'mpen', 'giant', 'shred', 'mshred', 'share'], shield: ['antishield'], burst: ['stasis', 'revive', 'aegis', 'weakall']};
@@ -83,6 +83,18 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans =
     const parts = [...beside(have, n), n];
     return mean(here(parts, null)) - mean(here(parts, words)) - mean(normal(parts, null)) + mean(normal(parts, words));
   };
+  /** Một món có cả máu lẫn giảm hồi máu: máu có thể dao động theo sức đánh của địch mà chẳng liên quan tới
+   *  việc họ hồi được bao nhiêu. Chỉ dùng độ dao động của riêng một hiệu ứng nếu nó vẫn đáng hơn bình thường
+   *  khi thay bất kỳ một địch nào bằng người thường gặp cùng đường. */
+  const steady = (have, n, kind) => {
+    const parts = [...beside(have, n), n], words = AGAINST[kind], whole = normal(parts, null), bare = normal(parts, words);
+    const gains = whole.map((x, i) => x - bare[i]), usual = mean(gains);
+    for (const lane of Object.keys(seen)) {
+      const left = teams({...seen, [lane]: null}, FEW);
+      if (!left.length || mean(over(left, parts, null)) - mean(over(left, parts, words)) <= usual) return Infinity;
+    }
+    return spreadOf(gains);
+  };
   /** Món tăng giá trị là do điều gì của địch: bỏ từng nhóm hiệu ứng của món, nhóm nào làm mất giá trị nhiều nhất.
    *  Chọn một món thay cho món đối nghịch `old`, như kháng phép thay cho giáp, còn có lý do thứ hai: món kia kém hữu ích hơn bình thường. */
   // Đội nào cũng hồi được một ít máu nên phải đáng hơn hẳn mới dành một ô trang bị cho giảm hồi máu.
@@ -127,7 +139,7 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans =
     }
     return who.length ? {...found, who} : null;
   };
-  return {weigh, worth, why, cause, front};
+  return {weigh, worth, why, cause, steady, front, rush: now.every(({team}) => dived(team))};
 }
 
 /** Món nào tăng giá trị trong trận này: `shift` dương là đáng giá hơn bình thường. */
@@ -172,7 +184,7 @@ export function gearPlan(core, draft, base, {clash = () => false, keep = 3, limi
 function choose(core, draft, base, clash, keep, limit, sure) {
   const by = scale(core, draft, base);
   if (!by) return null;
-  const wall = keep < 2, {weigh, worth, why, cause, front} = by, [opener] = base.items, out = {items: base.items.map((name, at) => ({name, at, cause: null})), boots: {name: base.boots, cause: null}, runes: [...base.runes], spells: [...base.spells], causes: {}, changes: 0};
+  const wall = keep < 2, {weigh, worth, why, cause, steady, front, rush} = by, [opener] = base.items, out = {items: base.items.map((name, at) => ({name, at, cause: null})), boots: {name: base.boots, cause: null}, runes: [...base.runes], spells: [...base.spells], causes: {}, changes: 0};
   // Đấu sĩ đủ bền để tính là tuyến trước vẫn sống bằng sát thương của mình, nên theo thứ tự của tướng gây sát thương. Món phòng thủ chỉ thay được món kém hơn nó trong chính trận này và chưa trị điều đó; món có kèm sát thương được ưu tiên.
   const hits = !front || role(core, draft.me, draft.lane).harm >= HARM, around = but => [...out.runes, out.boots.name, out.spells[1], out.items[0].name, ...out.items.filter(i => i.at && i.cause).map(i => i.name)].filter(n => n !== but);
   // Món thủ nằm trong bộ lõi của tướng gây sát thương chỉ giữ chỗ cho việc sống sót: loại sát thương của địch đổi thì món đổi theo. Món thủ có kèm sát thương thì món thay cũng phải kèm sát thương.
@@ -201,7 +213,21 @@ function choose(core, draft, base, clash, keep, limit, sure) {
     const have = around(), owned = out.items.map(i => i.name), late = out.items.filter(i => i.at && !i.cause).map(i => ({...weigh(have, i.name), at: i.at}));
     // Xếp theo phần tăng giá trị giải thích được bằng đội hình địch, không theo tổng: phần còn lại là sai số của phép tính.
     // Trừ tướng đỡ đòn, món thứ hai cùng một lý do kém cần thiết hơn món đầu.
-    const ranked = (base.pool ?? []).filter(n => !owned.includes(n)).map(n => weigh(have, n)).flatMap(x => late.filter(o => (o.at >= keep || clash(o.name, x.name) || shelter(o.name, x.name)) && !owned.some(n => n !== o.name && clash(n, x.name))).map(o => ({x, o, by: edge(x, o, sure, wall)}))).filter(p => p.by).sort((a, b) => b.x.shift - a.x.shift).map(p => ({...p, why: why(have, p.x.name, undefined, wall ? p.o.name : null)})).filter(p => p.why && !(hits && plain(p.why.kind) && (p.o.got >= p.x.got + 0.01 || covers(core, p.o.name, p.why.kind)))).map(p => ({...p, part: p.why.by * (hits && plain(p.why.kind) && armed(core, p.x.name) ? ARMED : 1) * AGAIN ** (wall ? 0 : out.items.filter(i => i.cause?.kind === p.why.kind).length)})).sort((a, b) => b.part - a.part || a.o.shift - b.o.shift);
+    const checks = new Map(), compare = (x, o) => {
+      const ok = edge(x, o, sure, wall), more = x.shift - o.shift;
+      if (!x.special || more <= (wall ? WALL : LEAST) || (ok ? x.shift > LEAST : x.shift <= 0)) return ok;
+      if (!checks.has(x.name)) {
+        const use = why(have, x.name), check = use && ['heal', 'shield'].includes(use.kind);
+        const need = check ? steady(have, x.name, use.kind) * sure : Infinity;
+        checks.set(x.name, {clear: !check || Number.isFinite(need), need: use && Math.min(x.shift, use.by) > need ? need : Infinity});
+      }
+      // Món cũ có thể tự mất giá vì nguyên nhân khác. Nếu món mới tăng chưa qua sàn,
+      // đừng đổi chỉ vì một người mà khi vắng họ, tác dụng khắc chế không còn trên mức thường.
+      const {clear, need} = checks.get(x.name);
+      if (ok) return clear ? ok : 0;
+      return more > need ? more : 0;
+    };
+    const ranked = (base.pool ?? []).filter(n => !owned.includes(n)).map(n => weigh(have, n)).flatMap(x => late.filter(o => (o.at >= keep || clash(o.name, x.name) || shelter(o.name, x.name)) && !owned.some(n => n !== o.name && clash(n, x.name))).map(o => ({x, o, by: compare(x, o)}))).filter(p => p.by).sort((a, b) => b.x.shift - a.x.shift).map(p => ({...p, why: why(have, p.x.name, undefined, wall ? p.o.name : null)})).filter(p => p.why && !(hits && plain(p.why.kind) && (p.o.got >= p.x.got + 0.01 || covers(core, p.o.name, p.why.kind)))).map(p => ({...p, part: p.why.by * (hits && plain(p.why.kind) && armed(core, p.x.name) ? ARMED : 1) * AGAIN ** (wall ? 0 : out.items.filter(i => i.cause?.kind === p.why.kind).length)})).sort((a, b) => b.part - a.part || a.o.shift - b.o.shift);
     // Không nêu được địch nào làm món đó đáng mua thì không đổi: người chơi phải thấy lý do của từng món khác bộ quen dùng.
     let best = null, found = null;
     for (const p of ranked) if (found = cause(have, p.x.name, wall ? p.o.name : null)) { best = p; break; }
@@ -219,7 +245,7 @@ function choose(core, draft, base, clash, keep, limit, sure) {
   // Chênh nhau dưới nửa bậc là sai số của phép tính: coi như ngang nhau, món trị đúng điều địch có được mua trước.
   const place = i => {
     const at = slot.get(i.name), part = why(have, i.name, 0.007, twin(i.name)), x = weigh(have, i.name), up = part ? Math.max(part.by / SLOT, x.shift > 0 ? Math.min(MOVE, x.shift / spreadOf(x.runs)) : 0) : 0, late = hits && ['magic', 'physical', 'lock', 'burst'].includes(part?.kind);
-    return {...i, key: Math.round(Math.max(Math.min(at, late ? 2 : 1), at - up) * 2) / 2, rank: up ? late ? 1 : 0 : 2, late: late && up ? part.kind : null, kind: up ? part.kind : null, got: x.got, shift: x.shift};
+    return {...i, key: Math.round(Math.max(Math.min(at, late ? 2 : 1), at - up) * 2) / 2, rank: up ? late ? 1 : 0 : 2, late: late && up ? part.kind : null, kind: up ? part.kind : null, by: part?.by ?? 0, got: x.got, shift: x.shift};
   };
   // Hai món cùng trị một điều, một món quen dùng và một món vừa đổi vào. Món phòng thủ: món nào lợi hơn trong trận này thì mua trước. Món tấn công: món quen dùng mua trước, trừ khi món mới hơn hẳn.
   const first = (a, b) => {
@@ -227,10 +253,19 @@ function choose(core, draft, base, clash, keep, limit, sure) {
     if (a.late) return b.got - a.got;
     if (!hits) return 0;
     const [old, fresh] = a.cause ? [b, a] : [a, b];
-    return fresh.shift > old.shift * CLEAR ? 0 : old === a ? -1 : 1;
+    // Chênh dưới nửa bậc mua vẫn là sai số, dù tỉ lệ lớn khi mức tăng của món cũ gần 0.
+    return fresh.shift > Math.max(old.shift * CLEAR, old.shift + SLOT / 2) ? 0 : old === a ? -1 : 1;
   };
   // Món tăng giá trị thì mua sớm hơn, nhưng không dồn hai món tình huống lên trước món lõi thứ hai.
-  const placed = out.items.slice(1).map(place), left = placed.map(i => ({...i, key: Math.min(i.key, ...placed.filter(x => first(i, x) < 0 && !i.cause).map(x => x.key))})).sort((a, b) => a.key - b.key || a.rank - b.rank || first(a, b) || a.at - b.at), order = [out.items[0]];
+  const placed = out.items.slice(1).map(place), left = placed.map(i => ({...i, key: Math.min(i.key, ...placed.filter(x => first(i, x) < 0 && !i.cause).map(x => x.key))}));
+  // Nhiều tướng áp sát cùng lúc thì sau hai món đầu mới ưu tiên món chống dồn sát thương cùng bậc.
+  // Cả chênh lệch của món lẫn phần giải thích được đều phải hơn nửa bậc mới đảo thứ tự.
+  for (const i of left) if (rush && i.rank === 1 && i.key >= 2 && AGAINST.burst.some(w => effectsOf(core, i.name).has(w))) {
+    const attack = left.filter(x => !x.rank && x.key === i.key);
+    if (attack.length && attack.every(x => Math.min(i.shift - x.shift, i.by - x.by) > SLOT / 2)) i.rank = -1;
+  }
+  left.sort((a, b) => a.key - b.key || a.rank - b.rank || first(a, b) || a.at - b.at);
+  const order = [out.items[0]];
   // Khi chỉ giữ món mở đầu thì không còn món lõi nào cần chen lên. splice(-1, 1) sẽ lấy nhầm món cuối.
   while (left.length) {
     const k = order.length === 2 && order[1].at >= keep ? left.findIndex(i => i.at < keep) : 0;

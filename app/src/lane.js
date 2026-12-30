@@ -35,7 +35,7 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
   if (block && !told(block)) out.push(`Chờ ${foe} dùng ${block} rồi mới dùng ${mine(tool, block)}: chiêu này chặn ${wall ? 'mọi đạn bay tới' : lock ? `được ${VERB[lock]}` : 'được một chiêu'}.`);
   else if (first) out.push(`Nội tại của ${foe} chặn khống chế đầu tiên: ${tool} trúng lần đầu chỉ phá nội tại, chưa ${VERB[lock]} được.`);
   if (net) out.push(net === 'P' ? `Chờ ${foe} dùng nội tại rồi mới dùng ${step}: nội tại này chặn chiêu lướt và làm hoảng sợ.` : `Không dùng ${step} khi ${foe} còn ${net}: chiêu này chặn mọi chiêu lướt ở gần.`);
-  if (plate && !told(plate)) out.push(`Lùi lại khi ${foe} dùng ${plate}: chiêu này tăng nhiều giáp trong vài giây.`);
+  if (plate && !told(plate)) out.push(p.plateHit ? `Lùi lại khi ${foe} dùng ${plate} để cường hóa đòn đánh.` : `Lùi lại khi ${foe} dùng ${plate}: chiêu này tăng nhiều giáp trong vài giây.`);
   const guard = safe && !(leap && dodge) && net !== top.key ? safe : null;
   out.push(...(top?.w > 1 ? [guard, escape] : [escape, guard]).filter(Boolean));
   if (!wild && (!out.length || out.length < 2 && plate) && !heard) out.unshift(far && step && step !== tool ? `${foe} đánh xa: dùng ${step} áp sát khi ${foe} tiến lên ăn lính, sau đó dùng ${tool}.` : still && then ? `${none}: dùng ${tool} khi ${stops ? 'không có lính chắn giữa' : `${foe} tiến lên ăn lính`}, ${kill ? `từ cấp 5 nối tiếp bằng ${kill} để kết liễu` : 'trúng thì dồn mọi chiêu còn lại'}.` : still ? `${none}: dùng ${tool} mỗi khi ${foe} tiến lên ăn lính${losing ? ' rồi lùi lại' : ''}.` : `Dùng ${then ?? tool} khi ${foe} đứng lại kết liễu lính.`);

@@ -5,7 +5,7 @@ import {role} from './role.js';
 const sum = (l, f) => l.reduce((s, x) => s + f(x), 0), ramp = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a))), top = (l, k) => Math.max(0, ...l.map(x => x[k]));
 /** Mức coi là có rõ và không có của từng việc. Đỡ đòn bắt đầu từ đúng mức tuyến trước (`isFrontline`): dưới mức đó thì không tính là bù được cho đội thiếu tướng đỡ đòn. */
 const FRONT = [0.65, 0.8], OPEN = [0.55, 0.8], MUCH = 0.75;
-const firm = r => ramp(r.tough, ...FRONT), frail = r => r.tough < 0.5, dives = r => r.harm > 0.2 ? ramp(r.reach, 0.55, 0.8) : 0, guards = r => r.guard >= MUCH, bites = r => r.grind < 0.6 ? 0 : (ramp(r.grind, 0.6, 0.95) + ramp(r.pierce, 0.4, 0.9)) / 2, comes = r => r.reach >= MUCH || r.near && r.open >= MUCH;
+const firm = r => ramp(r.entry, ...FRONT), frail = r => r.tough < 0.5, dives = r => r.harm > 0.2 ? ramp(r.reach, 0.55, 0.8) : 0, guards = r => r.guard >= MUCH, bites = r => r.grind < 0.6 ? 0 : (ramp(r.grind, 0.6, 0.95) + ramp(r.pierce, 0.4, 0.9)) / 2, comes = r => r.reach >= MUCH || r.near && r.open >= MUCH;
 /** Phần góp vào sát thương của đội, tướng gây sát thương chính là 1. */
 const deal = r => Math.min(1, r.force / 3000);
 const damage = l => ({magic: sum(l, r => deal(r) * r.magic), physical: sum(l, r => deal(r) * (1 - r.magic))});

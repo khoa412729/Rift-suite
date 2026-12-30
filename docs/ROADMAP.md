@@ -148,6 +148,16 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 - Mở rộng phép đối chiếu theo bậc ở Yi Lab. Trong 1.643 hàng trích được, so hai đầu của 1.473 hàng. Bỏ riêng 23 hàng đổi dạng và 147 hàng chưa ghép được đơn vị hoặc hiệu ứng tương đương. Chênh từ 276 hàng ở #47 xuống 271 ở đây. Chênh số là đầu mối để đọc lại nguồn, không tự động tính là dữ liệu sai.
 - Khi khớp lại 389 cặp, trọng số ngắt chiêu đổi 1,43 → 1,71. Trên 500 cặp, thứ hạng 0,6953, đúng chiều 364. Trên 111 cặp cất riêng, thứ hạng 0,6486, đúng chiều 74. Giữ sửa có nguồn dù số đúng chiều giảm. Bài bù đội đạt 248/368 so với 156/368 khi chọn không xét đội hình.
 
+### Chỉ số chiến đấu và quyết định lên đồ
+
+[#57](https://github.com/khoa412729/Rift-suite/pull/57) đã gộp ở `bd34470`. Đợt đối chiếu tiếp theo ghép thay đổi Core với phép tính sử dụng đúng từng trường. Sửa riêng dữ kiện mà còn dùng công thức cũ từng làm mất điểm ở cả trang bị lẫn bù đội. Các nguồn và phần chưa chắc chắn ghi ở [Core](../core/README.md).
+
+- Tách điểm gốc với hệ số khi hai số tình cờ bằng nhau ở bậc đầu. Sửa hồi máu Warwick, tách sát thương khỏi hồi máu của Ekko, bổ sung sát thương Norra và mức làm chậm theo bậc. Dãy số chiêu khác hàng gốc còn 260/1.473 sau khi ghép. Hai đầu dãy giống nhau chưa xác nhận hai công thức có cùng nghĩa.
+- Bỏ 900 năng lượng mặc định cho mọi tướng. Dùng dãy của từng người và phân biệt tổng với phần cộng thêm. Tính nội tại tăng kháng trước khi bật chiêu. Kháng cần đánh trúng tướng không làm người đó bền hơn trên đường lao vào. Tách 25% tỉ lệ chí mạng và 30 điểm phần trăm sát thương chí mạng của Vô Cực Kiếm, trước đây bị cộng thành 55% tỉ lệ chí mạng.
+- Phân biệt hồi máu cho mình và cho đồng đội, lá chắn và hồi máu, điều kiện và mức giảm hồi máu, loại sát thương, tầm đánh và điều kiện chống lá chắn. Thời gian duy trì, tỉ lệ dồn sát thương, số cộng dồn, phần tác dụng khi trao cho đồng đội và khoảng chênh đủ để đảo món vẫn là ước lượng. Khi cặp món có chênh lệch rất nhỏ, giữ thứ tự cũ. Khi nhiều địch áp sát, ưu tiên chống dồn nếu tác dụng riêng và tổng giá trị đều vượt nửa bậc mua.
+- 254/254 kiểm tra Core, Lab và tích hợp `app/tests/lab.test.mjs`. Khớp lại trên 389 cặp. Đúng chiều 362/500 và 72/111, thứ hạng 0,6968 và 0,6478. Phối hợp 0,7286. Bù đội 244/368 so với 164 khi ẩn đồng đội.
+- Bước này đạt 1.338/1.367. So với #47, 433 câu đổi ít nhất một phần kết quả, 175 đổi tập món tính cả giày, 67 đổi phép. Tám câu chuyển sang đạt và ba câu ngược lại. Hai trường hợp Ekko và một Twisted Fate gặp nhiều đỡ đòn ưu tiên khả năng sống trước xuyên phép. Cần kiểm riêng đánh đổi này. Chưa lấy điểm cao nhất làm mốc nghiệm thu.
+
 ## Các chặng
 
 Chặng nào cũng phải làm app đổi thấy được. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc. File HTML chỉ gửi cho chủ dự án khi xong hết các chặng (quyết định ngày 25/12/2026); bản trong repo vẫn được dựng lại ở mỗi chặng để kiểm thử.

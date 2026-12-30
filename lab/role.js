@@ -15,9 +15,16 @@ function toughness(kit, u, near) {
   for (const {key, f} of kit) {
     if (some(f, 'cond') && key !== 'P' && !some(f, 'shield')) continue;
     const casts = key === 'R' || key === 'P' ? 0.7 : 1 + Math.floor(FIGHT / Math.max(3, coolOf(f, key))) * 0.6, up = Math.min(1, (most(f, 'for') || 2.5) * (key === 'R' ? 1 : casts) / 10), mine = some(f, 'ally') && !near ? 0.4 : 1;
-    for (const w of ['shield', 'heal', 'hp']) for (const e of f.effects[w] ?? []) hp += Math.min(u.hp * 0.6, worth(u, e.terms, SOFT) * (w === 'hp' ? 0.7 : casts) * (some(f, 'cond') ? 0.4 : 1)) * mine;
-    less += most(f, 'dr') / 100 * up;
-    resist += (most(f, 'armor') + most(f, 'mr') + most(f, 'resist') * 2) * up;
+    for (const w of ['shield', 'heal', 'hp']) for (const e of f.effects[w] ?? []) {
+      const target = e.terms.some(t => t.unit === 'miss') ? u : SOFT;
+      hp += Math.min(u.hp * 0.6, worth(u, e.terms, target) * (w === 'hp' ? 0.7 : casts) * (some(f, 'cond') ? 0.4 : 1)) * mine;
+    }
+    // Hồi lại một phần sát thương đã nhận chỉ có ích khi đang bị đánh.
+    less += (most(f, 'dr') + most(f, 'recover')) / 100 * up;
+    // Các hệ số dùng chỉ số trước khi bật chiêu. Cùng một phần trăm kháng cho hai mức tăng khác nhau.
+    for (const k of ['armor', 'mr']) for (const word of [k, 'resist']) for (const e of f.effects[word] ?? []) {
+      if (!e.when.includes('perm')) resist += worth(u, e.terms, u) * (e.percent ? u[k] / 100 : 1) * up;
+    }
   }
   return hp * (1 + resist / 200) / (1 - Math.min(0.5, less));
 }
@@ -40,7 +47,10 @@ const opens = (kit, {key, f}) => { const own = held(f) * (some(f, 'cond') ? goes
 export const amounts = (now, name, lane) => { const core = moved(now, name, lane) ? now : yard(now); return once(core, `amounts ${name} ${lane}`, () => {
   const m = measure(core, name, lane), b = usualOf(core, name, lane), kit = kitOf(core, name), own = kit.filter(k => k.key !== 'P');
   const u = unit(core, name, b ? [...b.runes, b.boots, ...b.items.slice(0, 4)] : []), cut = through(u), hit = strike(core, u, SOFT), hard = strike(core, u, WALL), harm = hit.p + hit.m + hit.t, haste = 1 + u.sum('haste') / 100;
-  const tough = toughness(kit, unit(core, name, b ? b.items : []), m.near), one = own.map(k => ({...k, v: cast(u, cut, k) * Math.min(2, k.f.charges), cool: coolOf(k.f, k.key)}));
+  // Kháng cần đánh trúng địch chỉ giúp sau khi đã áp sát, không giúp hứng đòn trên đường vào.
+  const body = unit(core, name, b ? b.items : []), tough = toughness(kit, body, m.near);
+  const before = kit.filter(({f}) => !some(f, 'needshit')), entry = before.length === kit.length ? tough : toughness(before, body, m.near);
+  const one = own.map(k => ({...k, v: cast(u, cut, k) * Math.min(2, k.f.charges), cool: coolOf(k.f, k.key)}));
   // Loạt chiêu đầu: mỗi chiêu một lần, chiêu hồi nhanh được dùng lại.
   const rush = one.reduce((s, k) => s + k.v * (k.key !== 'R' && k.cool <= 4 ? 1.5 : 1) * (some(k.f, 'finish') ? 1.25 : 1) * (some(k.f, 'reset') && k.key !== 'R' ? 1.3 : 1), 0);
   const lasting = one.filter(k => k.key !== 'R').reduce((s, k) => s + k.f.damage.filter(d => !['a', 'n'].includes(d.when[0]) && !Number(d.when[0])).reduce((x, d) => x + worth(u, d.terms, SOFT) * d.times * (d.when[0] === 's' ? Math.min(k.cool, 5) : 1), 0) / Math.max(1.5, k.cool / haste), 0);
@@ -52,14 +62,14 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
   return {
     // Sát thương lên tướng đỡ đòn đã đủ giáp, và phần giữ được so với khi đánh mục tiêu mỏng: cao nhờ sát thương chuẩn, theo máu hoặc xuyên giáp.
     grind: (hard.p + hard.m + hard.t) * (m.near ? 0.85 : 1), pierce: (hard.p + hard.m + hard.t) / harm,
-    tough, harm, magic: hit.m / harm, steady: (hit.hits / FIGHT + lasting * 0.55) * (m.near ? 0.85 : 1),
+    tough, entry, harm, magic: hit.m / harm, steady: (hit.hits / FIGHT + lasting * 0.55) * (m.near ? 0.85 : 1),
     burst: rush * (1 - Math.max(0, hit.hits / harm - 0.35) * 0.7) * (m.near && !m.moves.length ? 0.7 : 1) * (tough > 7500 ? 0.7 : 1),
     far: m.near ? 0 : one.filter(k => k.key !== 'R' && !goes(k.f) && (k.f.range ?? 0) >= 700).reduce((s, k) => s + k.v * Math.min(1, FIGHT / k.cool), 0) / 700 + Math.max(0, m.range - 600) / 200,
     reach: arrive * (m.near ? 1 : 0.55) * Math.sqrt(Math.min(1.6, harm / 3000)),
     open: Math.max(0, ...own.filter(({f}) => !some(f, 'needsAir', 'proc')).map(k => {
       const {key, f} = k, self = Math.min(1300, f.range ?? 300);
       return opens(kit, k) * (some(f, 'group') ? 1.4 : 1) * (key === 'R' ? 1.25 : 1) * Math.max(self * sure(f), ...leaps.map(l => Math.min(1200, l.far + self * 0.4) * Math.max(l.safe, sure(f))));
-    })) * clamp(tough / STURDY, 0.55, 1.4),
+    })) * clamp(entry / STURDY, 0.55, 1.4),
     guard: own.reduce((s, {key, f}) => {
       const aid = some(f, 'ally') ? 0.1 + (some(f, 'save') ? 1.5 : 0) + (some(f, 'guard', 'cleanse', 'immune') ? 1 : 0) + (some(f, 'shield', 'mshield') ? 0.8 : 0) + (some(f, 'mend') ? 0.6 : 0) + (some(f, 'untouchable', 'stasis') ? 0.8 : 0) : some(f, 'mend') ? 0.6 : 0;
       const stop = some(f, ...HARD, 'push') ? (some(f, 'aimed', 'group') ? 0.5 : 0.35) * Math.min(1.3, 14 / coolOf(f, key)) : some(f, 'root', 'pull', 'ground') ? 0.3 : 0;
@@ -72,7 +82,7 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
     wide: (({f}, k) => (some(f, 'group') ? 1 : 0.3) * (held(f) * 0.8 + (some(kit[0].f, 'cond') ? held(kit[0].f) * 0.3 : 0) + k.v / 1500) + Math.min(1, (f.range ?? 400) / 1300) * 0.2)(kit[4], one[3]),
   };
 }); };
-const PARTS = ['tough', 'harm', 'grind', 'pierce', 'steady', 'burst', 'far', 'reach', 'open', 'guard', 'grip', 'flood', 'wide'];
+const PARTS = ['tough', 'entry', 'harm', 'grind', 'pierce', 'steady', 'burst', 'far', 'reach', 'open', 'guard', 'grip', 'flood', 'wide'];
 const seats = core => once(core, 'seats', () => Object.entries(core.builds).filter(([n]) => known(core, n)).flatMap(([n, lanes]) => Object.keys(lanes).map(l => amounts(core, n, l))));
 const scale = (now, part) => { const core = yard(now); return once(core, `scale ${part}`, () => seats(core).map(x => x[part]).sort((a, b) => a - b)); };
 

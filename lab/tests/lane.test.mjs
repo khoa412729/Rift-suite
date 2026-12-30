@@ -109,3 +109,12 @@ test('làm chậm chưa tới một giây không giữ được ai để đồng
   assert.equal(gankPlan(core, 'Akali', 'Vi', 'Annie').lead, 'mate');
   assert.equal(gankPlan(core, 'Akali', 'Master Yi', 'Annie').lead, null, 'không ai trong hai người giữ được đối thủ');
 });
+
+test('chỉ có giáp thường trực thì không dặn chờ hết giáp sau khi đối thủ bật chiêu', () => {
+  assert.equal(vs('Aatrox', 'Malphite').plateHit, true);
+  assert.equal(vs('Aatrox', 'Leona').plateHit, false);
+  // Cùng lượng giáp, đổi duy nhất từ thường trực sang tạm thời.
+  const c = core.champions.Malphite;
+  const x = {...core, champions: {...core.champions, Malphite: {...c, W: c.W.replace('perm:', '')}}};
+  assert.equal(lanePlan(x, 'Aatrox', 'Malphite', 'baron').plateHit, false);
+});

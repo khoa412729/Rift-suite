@@ -79,3 +79,9 @@ test('rời đồng đội lúc nào ở đầu trận: chờ chiêu khống ch�
   assert.equal(out('Sivir', 'Leona').who, 'Leona'); assert.ok(['Q', 'E'].includes(out('Sivir', 'Leona').key));
   assert.equal(out('Sivir', 'Sona'), null);
 });
+
+test('Lee Sin chỉ nhận lá chắn cho mình, Lulu có thể trao lá chắn cho đồng đội', () => {
+  assert.equal(gives(core, 'Lee Sin'), false);
+  assert.doesNotMatch(gift(core, unit(core, 'Lee Sin', [])), /shield/);
+  assert.match(gift(core, unit(core, 'Lulu', [])), /shield/);
+});

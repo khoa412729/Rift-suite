@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
 import {makeBuild} from '../src/build.js';
+import {earlyPart} from '../src/tell.js';
 
 const five = l => Object.fromEntries(LANES.map((k, i) => [k, l[i]]).filter(([, n]) => n));
 const build = (lane, me, allies, enemies) => makeBuild(data, draft({lane, me, allies: five(allies), enemies: five(enemies)}));
@@ -202,7 +203,7 @@ test('món mua vì một tướng địch: chỉ ra thành phần nên mua sớm
   const zed = build('mid', 'Ahri', [], ['Tryndamere', "Kha'Zix", 'Zed', 'Draven', 'Pyke']);
   assert.deepEqual(early(zed, "Zhonya's Hourglass"), {name: "Seeker's Armguard", gold: 1400, whole: true, text: 'Nên mua sớm Giáp Tay Seeker: 1.400 vàng đã có ngưng đọng.'});
   const heal = build('mid', 'Lux', ['Garen', 'Vi', null, 'Ashe', 'Lulu'], ['Aatrox', 'Warwick', 'Veigar', 'Jinx', 'Soraka']);
-  assert.equal(early(heal, 'Morellonomicon').text, 'Nên mua sớm Ngọc Quên Lãng: 900 vàng đã có giảm hồi máu.');
+  assert.equal(early(heal, 'Morellonomicon').text, 'Mua sớm Ngọc Quên Lãng (900 vàng) giảm 40% hồi máu, nâng cấp lên 50%.');
   assert.ok(build('mid', 'Ahri', [], []).items.every(i => !i.early), 'chưa biết địch thì không có gì phải mua sớm');
   let whole = 0, some = 0;
   for (let i = 0; i < 200; i++) for (const x of makeBuild(data, randomDraft(i + 40)).items) if (x.early) {
@@ -230,4 +231,17 @@ test('đã khắc chế hồi máu thì không gợi ý đổi thêm món cùng 
     assert.equal(have.filter(heals).length, 1, me);
     for (const {out, item} of b.swaps) assert.ok([...have.filter(n => n !== out), item].filter(heals).length <= 1, `${me} đổi ${out} lấy ${item}`);
   }
+});
+
+test('mua sớm giảm hồi máu theo đúng cường độ của thành phần và món hoàn chỉnh', () => {
+  const item = 'Morellonomicon', part = 'Oblivion Orb';
+  for (const name of [item, 'Mortal Reminder', 'Thornmail', 'Chempunk Chainsword']) {
+    const {text} = earlyPart(data, name, 'heal');
+    assert.match(text, /giảm 40% hồi máu, nâng cấp lên 50%\./);
+    assert.ok(wordCount(text) <= 16, text);
+  }
+  const changed = structuredClone(data);
+  changed.core.shop.parts[part] = changed.core.shop.parts[part].replace('grievous40', 'grievous35');
+  changed.core.items[item] = changed.core.items[item].replace('grievous50', 'grievous45');
+  assert.match(earlyPart(changed, item, 'heal').text, /giảm 35% hồi máu, nâng cấp lên 45%\./);
 });

@@ -172,11 +172,15 @@ const GEAR = {
   tough: () => ['hạ nhanh', 'hạ nhanh tướng nhiều máu'],
 };
 /** Thành phần đó đã có gì. Hiệu ứng bật tắt thì gọi tên, còn lại thì ghi con số. */
-const HAVE = {heal: () => 'giảm hồi máu', burst: () => 'ngưng đọng', lock: f => f.has.has('cleanse') ? 'giải khống chế' : 'lá chắn chặn một chiêu', magic: f => `${most(f, 'mr')} kháng phép`, physical: f => `${most(f, 'armor')} giáp`, tough: f => f.effects.mpen ? `${most(f, 'mpen')}% xuyên kháng phép` : `${most(f, 'pen')}% xuyên giáp`};
+const HAVE = {heal: f => most(f, 'grievous') ? `giảm ${most(f, 'grievous')}% hồi máu` : 'giảm hồi máu', burst: () => 'ngưng đọng', lock: f => f.has.has('cleanse') ? 'giải khống chế' : 'lá chắn chặn một chiêu', magic: f => `${most(f, 'mr')} kháng phép`, physical: f => `${most(f, 'armor')} giáp`, tough: f => f.effects.mpen ? `${most(f, 'mpen')}% xuyên kháng phép` : `${most(f, 'pen')}% xuyên giáp`};
 /** Món mua vì một điều của địch mà có thành phần rẻ đã làm được việc đó: nên mua thành phần nào trước. */
 export function earlyPart(data, item, kind) {
   const p = data.core && HAVE[kind] ? firstPart(coreOf(data), item, kind) : null;
-  return p ? {name: p.name, gold: p.gold, whole: p.whole, text: `Nên mua sớm ${data.parts[p.name]}: ${golds(p.gold)} vàng đã có ${HAVE[kind](read(factsOf(coreOf(data), p.name)))}.`} : null;
+  if (!p) return null;
+  const name = data.parts[p.name], price = golds(p.gold), f = read(factsOf(coreOf(data), p.name)), effect = HAVE[kind](f);
+  const full = kind === 'heal' ? most(read(factsOf(coreOf(data), item)), 'grievous') : 0;
+  const text = full > most(f, 'grievous') ? `Mua sớm ${name} (${price} vàng) ${effect}, nâng cấp lên ${full}%.` : `Nên mua sớm ${name}: ${price} vàng đã có ${effect}.`;
+  return {name: p.name, gold: p.gold, whole: p.whole, text};
 }
 /** Đẩy lẻ được mà đối thủ cùng đường khó cản: đối thủ đó là ai. */
 export const easyTower = (data, draft) => data.core ? towerFoe(coreOf(data), draft) : null;
