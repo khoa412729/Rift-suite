@@ -16,9 +16,13 @@ const CHASER = 'Master Yi';
 export const DONE = ['Aatrox', 'Ahri', 'Akali', 'Master Yi', 'Yuumi'];
 const cores = new WeakMap(), plain = new WeakMap();
 const full = (core, {builds, meta}) => {
-  const seen = plain.get(core) ?? [], old = seen.find(x => x.builds === builds && x.meta === meta), x = old ?? {...core, builds, meta};
-  if (!old) plain.set(core, [...seen, x]);
-  return x;
+  // Khi người chơi bỏ một bảng thống kê hoặc bộ đồ, không giữ lại toàn bộ phép tính của bản cũ.
+  if (!plain.has(core)) plain.set(core, new WeakMap());
+  const versions = plain.get(core);
+  if (!versions.has(builds)) versions.set(builds, new WeakMap());
+  const tables = versions.get(builds);
+  if (!tables.has(meta)) tables.set(meta, {...core, builds, meta});
+  return tables.get(meta);
 };
 /** Dữ kiện cho Lab, một bản cho mỗi bộ dữ liệu, để Lab chỉ phải tính mỗi tướng một lần. Core gốc dùng chung cho trước và sau khi áp dụng bản cập nhật. */
 export function coreOf(data) {

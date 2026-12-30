@@ -2,6 +2,7 @@
 // Bộ lúc thắng thế, lúc thua thế và món đáp ứng một tướng vượt trội vẫn theo luật ở đây.
 import {damageOf, damageShare, lanesOf, facing, join, softTarget, carryOf, starOf} from './base.js';
 import {borrow, TANK, MELEE_AD} from './shop.js';
+import {firstLevels} from '../../lab/unit.js';
 import {mainLocks} from './lab.js';
 import {gearLines, sturdyItems, rideLines, easyTower} from './tell.js';
 import {fightLines} from './fight.js';
@@ -190,7 +191,7 @@ function matched(data, draft) {
 function finish(data, draft, {type, items, boots, runes, spells, notes, base, why, changes, useAlt = false}) {
   const order = items.slice(), {skill} = base;
   order.splice(1, 0, boots);
-  return {type, start: startItem(type, draft.lane), items: order, runes, spells, notes, skill: skill.join(''), levels: [...(base.open ?? skill.join('')), skill[0], 'R'], why, swaps: swapsFor(data, type, order, Object.values(draft.enemies)), changes, hasAlt: Boolean(base.alt), useAlt, own: Boolean(base.own)};
+  return {type, start: startItem(type, draft.lane), items: order, runes, spells, notes, skill: skill.join(''), levels: firstLevels(data.core, data.champions[draft.me].like ?? draft.me, base), why, swaps: swapsFor(data, type, order, Object.values(draft.enemies)), changes, hasAlt: Boolean(base.alt), useAlt, own: Boolean(base.own)};
 }
 
 /** Các món mua sau món đầu, không tính giày và món nhiệm vụ; món đầu trận nào cũng giữ. */

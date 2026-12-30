@@ -31,6 +31,7 @@ Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`m
 | `slow40x2` | hiệu ứng, trị số, số giây |
 | `over3` `for5` | sát thương trải trong 3 giây, tác dụng trong 5 giây |
 | `cd14~8` `ch2` | hồi chiêu; tích được 2 lần |
+| `fixedrank` | đã có từ cấp 1 và không nhận điểm nâng. Jayce có năm bậc ở mỗi chiêu cơ bản ([Wiki Tốc Chiến](https://wiki.leagueoflegends.com/en-us/WR:Jayce), [Riot 2.6](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-2-6/)). Cấp 5 nâng tiếp chiêu ưu tiên, phù hợp với [thứ tự nâng tham khảo](https://thenexus.store/wild-rift/champions/jayce). Chiêu đổi dạng của Nidalee vẫn tăng bậc |
 | `nocd` | không hồi theo thời gian: phải đủ nộ, đủ cộng dồn hoặc nhặt được |
 | `mp55~70` `s:mp12` | năng lượng tiêu hao mỗi lần dùng, mỗi giây khi đang bật. Chiêu cuối không ghi vì Lab chưa cần |
 | `r450` | tầm có nguồn. `@1`–`@4` là tầm ước lượng: sát người, trung bình, xa, rất xa |

@@ -17,6 +17,11 @@ export function once(core, id, make) {
 export const yard = core => core.yard ?? core;
 export const known = (core, name) => Boolean(name && core.champions[name]);
 export const kitOf = (core, name) => once(core, `kit ${name}`, () => ['P', ...KEYS].map(key => ({key, f: read(core.champions[name][key])})));
+/** Ba chiêu mở đầu, một điểm cho chiêu ưu tiên rồi đến chiêu cuối nếu nâng được. */
+export function firstLevels(core, name, {open, skill}) {
+  const fixed = core && known(core, name) && kitOf(core, name).find(k => k.key === 'R').f.has.has('fixedrank');
+  return [...(open ?? skill), skill[0], fixed ? skill[0] : 'R'];
+}
 /** Con số lớn nhất của một hiệu ứng, bỏ qua phần tính theo chỉ số. */
 export const most = (f, word) => Math.max(0, ...(f.effects[word] ?? []).flatMap(e => e.terms.filter(t => !t.unit).map(t => mid(t.v))));
 /** Mức giảm tốc đánh của một chiêu, tính theo ba giây: hết trước đó thì chỉ được một phần. */

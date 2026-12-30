@@ -41,11 +41,20 @@ const SPARED = {
   steal: (l, none) => none ? 'Địch không đánh cắp được R.' : 'Địch khó đánh cắp R.', silence: (l, none) => `Địch ${none ? 'không có' : 'ít'} câm lặng.`, outrange: (l, none) => `Địch ${none ? 'không có' : 'ít'} tướng đánh xa hơn.`, tank: () => 'Địch ít sát thương theo máu, dễ đỡ đòn.', mshield: () => 'Địch ít chiêu giảm sát thương phép.', repel: () => 'Địch ít chiêu cản được áp sát.', grab: () => 'Địch ít khống chế tầm xa.', dive: () => 'Địch ít tướng áp sát được tuyến sau.',
 };
 /** Một kết luận của `against` thành lý do. */
-export function faceText({id, mine, w, foes, how, by, high, none}) {
+export function faceText({id, mine, w, foes, how, by, high, none, partial}) {
+  // Điểm tính cả nhóm, nhưng chỉ kể những người cùng cơ chế và cùng chiêu với ví dụ mạnh nhất.
+  const first = foes[0];
+  if (first) {
+    const key = mine ? 'by' : 'vs';
+    foes = foes.filter(f => f.how === how && f[key].join() === first[key].join());
+  }
   const me = upper(slots(mine && foes[0]?.by.length ? foes[0].by : by));
   // Loại sát thương: bên nào cũng có thể hợp hoặc không hợp.
   if (id === 'suits') return mine ? w > 0 ? CAN.suits(me, foes, how) : `Sát thương ${KIND[how]} kém hiệu quả lên ${named(foes)}.` : w < 0 ? SUFFERS.suits(null, null, foes, how) : high ? `${how === 'p' ? 'Giáp' : 'Kháng phép'} ${high === 'firm' ? 'cao, chịu được' : 'khá cao trước'} ${named(foes)}.` : `Ít sợ sát thương ${KIND[how]} của ${named(foes)}.`;
-  if (!foes.length) return (mine ? WASTED : SPARED)[id](slots(by), none, how);
+  if (!foes.length) {
+    const line = (mine ? WASTED : SPARED)[id](slots(by), none, how);
+    return partial ? `Đến lượt này, ${line[0].toLowerCase()}${line.slice(1)}` : line;
+  }
   if (mine) return CAN[id](me, foes, how);
   const who = foes.length === 1 && foes[0].by.length ? `${slots(foes[0].by)} của ${foes[0].name}` : named(foes);
   return SUFFERS[id](upper(slots([...new Set(foes.flatMap(f => f.vs))].slice(0, 2))), who, foes, how);
@@ -60,8 +69,8 @@ export const joinText = {
   magic: () => ['need', 'Đội thiếu sát thương phép.'], physical: () => ['need', 'Đội thiếu sát thương vật lý.'], surplus: x => ['minus', `Đội đã thiên về sát thương ${x.type === 'physical' ? 'vật lý' : 'phép'}, địch dễ chống đỡ.`],
   steady: () => ['need', 'Đội thiếu sát thương liên tục để hạ tướng đỡ đòn.'], frail: () => ['minus', 'Đội đã nhiều tướng mỏng, kém cơ động.'], lock: () => ['need', 'Đội thiếu khống chế.'],
   melt: x => ['plus', `Hạ được tướng đỡ đòn: ${join(x.who.slice(0, 3))}.`], blunt: () => ['minus', 'Địch nhiều tướng đỡ đòn, khó hạ gục.'],
-  kite: () => ['answer', 'Giữ được khoảng cách với đội hình đánh gần.'], brittle: () => ['minus', 'Phải áp sát một đội hình toàn tướng bền.'], weak: () => ['answer', 'Địch ít sát thương, dễ áp sát từ sớm.'], sturdy: () => ['answer', 'Đủ bền trước đội hình dồn sát thương.'],
-  escape: () => ['answer', 'Tự thoát thân được khi địch áp sát.'], 'open field': () => ['answer', 'Địch không có tướng đỡ đòn để cản đường.'], onetype: x => ['answer', `Địch gần như chỉ có sát thương ${x.type === 'physical' ? 'vật lý, lên giáp' : 'phép, lên kháng phép'} là đủ.`],
+  kite: () => ['answer', 'Giữ được khoảng cách với đội hình đánh gần.'], brittle: () => ['minus', 'Phải áp sát nhiều tướng bền.'], weak: () => ['answer', 'Địch ít sát thương, dễ áp sát từ sớm.'], sturdy: () => ['answer', 'Đủ bền trước đội hình dồn sát thương.'],
+  escape: () => ['answer', 'Tự thoát thân được khi địch áp sát.'], 'open field': () => ['answer', 'Chưa thấy tướng đỡ đòn bên địch cản đường.'], onetype: x => ['answer', `Địch thiên hẳn về sát thương ${x.type === 'physical' ? 'vật lý, ưu tiên giáp' : 'phép, ưu tiên kháng phép'}.`],
 };
 
 /** Hai tướng cùng đội phối hợp thế nào; `a` tạo điều kiện, `b` hưởng lợi. */

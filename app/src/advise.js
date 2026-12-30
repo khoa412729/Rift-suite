@@ -61,7 +61,7 @@ const level = v => v >= 4 ? 3 : v >= 2.5 ? 2 : v >= HURT ? 1 : 0;
 export function rankBans(data, s, limit = 3) {
   const lane = s.playerRole ?? 'support', bans = banNames(s), primary = s.intendedPrimary && !bans.includes(s.intendedPrimary) ? s.intendedPrimary : null, pool = backupPool(s).filter(n => !bans.includes(n)), used = ORDER.map(id => s.draft[id].champion).filter(Boolean);
   const mine = new Set([s.intendedPrimary, ...s.championPool]), me = slotOf(s), after = me ? ORDER.slice(ORDER.indexOf(me) + 1).filter(id => sideOf(s, id) === 'enemy').length : 0;
-  const draft = {lane, me: null, allies: {}, enemies: {}, bans: [...bans, ...used], plan: primary, pool: Object.fromEntries((primary ? [primary] : pool).map(n => [n, 2]))};
+  const draft = {lane, metaWeight: s.overrides?.meta, me: null, allies: {}, enemies: {}, bans: [...bans, ...used], plan: primary, pool: Object.fromEntries((primary ? [primary] : pool).map(n => [n, 2]))};
   return suggestBans(data, draft, limit + mine.size).filter(x => !mine.has(x.name)).slice(0, limit).map(x => {
     const own = primary ? severity(data, primary, lane, x.name) : null, hurt = pool.map(name => ({name, ...severity(data, name, lane, x.name)})).filter(p => p.value >= HURT).sort((a, b) => b.value - a.value);
     const flex = LANES.filter(l => (data.meta.lanes[l][x.name]?.[1] ?? 0) >= 1.5).length, why = [], add = (text, src) => why.push({text, src});

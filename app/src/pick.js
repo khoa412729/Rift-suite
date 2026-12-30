@@ -64,7 +64,7 @@ function together(data, name, lane, allies, enemies) {
 }
 
 /** Địch còn lượt thì còn có thể ra tướng khắc mình: tính những tướng khắc chế chưa ai chọn, chưa bị cấm, theo mức hay gặp. */
-function ahead(data, name, lane, draft) {
+function ahead(data, name, lane, draft, metaWeight) {
   const used = taken(draft), out = [], open = LANES.filter(l => !draft.enemies[l]);
   const threats = data.counters.filter(c => c.vs === name && !used.has(c.by)).map(c => ({name: c.by, w: open.reduce((s, l) => {
     const rows = data.meta.lanes[l], total = Object.values(rows).reduce((x, r) => x + r[1], 0);
@@ -74,7 +74,10 @@ function ahead(data, name, lane, draft) {
   if (risk) out.push({score: -cap(risk * 8, 1.5), text: `Dễ bị ${join(names)} khắc chế.`, kind: 'open', names});
   if (draft.enemies[lane]) return out;
   const row = data.meta.lanes[lane][name];
-  if (row && open.length && row[0] > 51 && row[1] + row[2] > 25) out.push({score: 0.4, text: 'Mạnh và thường bị chọn trước.', kind: 'contest'});
+  // Giữ mốc cũ nhưng tăng dần trong một điểm phần trăm để sai số làm tròn không quyết định thứ hạng.
+  // Tỉ lệ cấm cao không cho biết địch có lấy tướng này trước hay không.
+  const contest = row && open.length && 0.4 * cap((row[0] - 51) * metaWeight, 1) * cap(Math.max(0, row[1] + row[2] - 25), 1);
+  if (contest > 0) out.push({score: contest, text: 'Thường được chọn hoặc bị cấm.', kind: 'contest'});
   // Mạnh sớm hay mạnh muộn là điều duy nhất còn lấy từ bản chấm tay: bộ chiêu không cho biết tướng cần bao nhiêu trang bị.
   if (has(data, name, 'late') && !((role(coreOf(data), name, lane)?.tough ?? 0) > 0.7)) out.push({score: -0.4, text: 'Yếu đầu trận, chọn sớm dễ gặp bất lợi.', kind: 'minus'});
   const often = LANES.filter(l => (data.meta.lanes[l][name]?.[1] ?? 0) >= 1.5);
@@ -84,7 +87,7 @@ function ahead(data, name, lane, draft) {
 
 export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1} = {}) {
   const {lane} = draft, row = data.meta.lanes[lane][name] ?? null;
-  let reasons = [...versus(data, name, lane, draft.enemies), ...together(data, name, lane, draft.allies, draft.enemies), ...ahead(data, name, lane, draft)];
+  let reasons = [...versus(data, name, lane, draft.enemies), ...together(data, name, lane, draft.allies, draft.enemies), ...ahead(data, name, lane, draft, metaWeight)];
   // Nhiều cách nói về cùng một điều thì chỉ giữ một: hạ được cả nhóm tướng đỡ đòn đã gồm từng cặp, và đã tính giáp của họ.
   const melt = reasons.find(r => r.id === 'melt'), same = melt ? reasons.filter(r => r.id === 'tank' && r.score > 0 || r.id === 'suits' && r.mine && r.score < 0) : [];
   if (same.length) {
@@ -173,7 +176,7 @@ export function suggestBans(data, draft, limit = 3) {
     // Cấm 100% thì không có lượt ra sân để ước lượng phần thắng. Chỉ tính phần bị cấm.
     const gain = ban === 100 ? 0 : lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] + (patchEffect(data, n, l)?.dir ?? 0) - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
     // Tướng khó chịu nhất thường chỉ thắng quanh 50% vì hay bị cấm và ai cũng biết đề phòng, nên tỉ lệ bị cấm được tính riêng.
-    const reasons = [{score: Math.max(0, gain / 10 * (facing(main, draft.lane) ? 1.25 : 1)) + ban * (mains.length ? 0.05 : 0.08), text: sentence(firstWords(n, c.threat)), kind: 'meta'}];
+    const reasons = [{score: (draft.metaWeight ?? 1) * Math.max(0, gain / 10 * (facing(main, draft.lane) ? 1.25 : 1)) + ban * (mains.length ? 0.05 : 0.08), text: sentence(firstWords(n, c.threat)), kind: 'meta'}];
     const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0), often = 1.6 * cap(total / 6, 1) / Math.sqrt(mains.length);
     for (const m of mains) {
       const met = versus(data, m, draft.lane, {[main]: n}), taught = met.find(r => r.kind === 'countered'), net = met.reduce((x, r) => x + r.score, 0);
