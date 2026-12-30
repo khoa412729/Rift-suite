@@ -221,7 +221,10 @@ function force(core, x, time = T) {
     const cd = f.cd ? mid(f.cd) : 60, times = {a: swings + repeated, s: time * (x.near ? 0.7 : 0.3), o: Math.min(1 + Math.floor(time / cd), f.has.has('threeatk') ? swings / 3 : Infinity), b: bladeCount(f), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
     if (f.effects.firstcrit || still && f.effects.championsonly) return;
     // Một đòn sau mỗi chu kỳ. Chưa biết mốc ra đòn nên chỉ tính trần số lần có thể kích.
-    if (f.effects.cleave) times.o = Math.min(swings, Math.ceil(time / cd));
+    if (f.effects.cleave) {
+      const attacks = swings + fired;
+      times.o = attacks ? Math.min(attacks, Math.ceil(time / cd)) * (swings + procs) / attacks : 0;
+    }
     if (f.effects.energized) times.o = energyProcs(f, x.state?.energy, swings);
     if ((f.effects.shots || f.effects.stride) && x.state?.dashItem != null) {
       const hit = dashEvent(core, x, x.state.dashItem);

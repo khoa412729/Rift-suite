@@ -68,7 +68,8 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
     burst: rush * (1 - Math.max(0, hit.hits / harm - 0.35) * 0.7) * (m.near && !m.moves.length ? 0.7 : 1) * (tough > 7500 ? 0.7 : 1),
     far: m.near ? 0 : one.filter(k => k.key !== 'R' && !goes(k.f) && (k.f.range ?? 0) >= 700).reduce((s, k) => s + k.v * Math.min(1, FIGHT / k.cool), 0) / 700 + Math.max(0, m.range - 600) / 200,
     reach: arrive * (m.near ? 1 : 0.55) * Math.sqrt(Math.min(1.6, harm / 3000)),
-    open: Math.max(0, ...own.filter(({f}) => !some(f, 'needsAir', 'proc')).map(k => {
+    // Khống chế cần kết liễu không có ở đầu giao tranh, dù sát thương trang bị thay đổi.
+    open: Math.max(0, ...own.filter(({f}) => !some(f, 'needsAir', 'proc') && !(some(f, 'finish') && some(f, 'cond'))).map(k => {
       const {key, f} = k, self = Math.min(1300, f.range ?? 300);
       return opens(kit, k) * (some(f, 'group') ? 1.4 : 1) * (key === 'R' ? 1.25 : 1) * Math.max(self * sure(f), ...leaps.map(l => Math.min(1200, l.far + self * 0.4) * Math.max(l.safe, sure(f))));
     })) * clamp(entry / STURDY, 0.55, 1.4),

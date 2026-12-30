@@ -118,6 +118,11 @@ test('Rìu Đại Mãng Xà có chu kỳ thời gian. Sóng chỉ trúng mục t
     close(hit({sinceLast: 1.75}).physical, (25 + 0.03 * 650) * rate);
     close(hit({ready: true}).wave, (80 + 0.1 * 650) * rate);
     assert.equal(hit({ready: true, behind: false}).wave, 0);
+    close(hit({ready: true, waveDistance: 550}).wave, (80 + 0.1 * 650) * rate);
+    assert.equal(hit({ready: true, waveDistance: 550.01}).wave, 0);
+    assert.equal(hit({ready: true, waveDistance: -1}).wave, null);
+    const smaller = change(hydra, 'r550', 'r500');
+    assert.equal(hitEffect(smaller, wear(hydra, null, champ, smaller), hydra, {...e, ready: true, waveDistance: 510}).wave, 0);
     const compare = cd => {
       const book = change(hydra, 'cd1.75', cd);
       return strike(book, wear(hydra, null, champ, book), dummy).p;
@@ -146,8 +151,19 @@ test('Búa Tiến Công tách công trình, quái khủng và tướng, giữ ri
 
 test('nguồn riêng của từng cơ chế, patch cục bộ làm mất hiệu lực nguồn cũ', () => {
   const status = (n, w, data = core) => equipmentSource(data, n, w).status;
-  for (const [item, field] of [[spear, 'basicah'], [plate, 'ultah'], [axe, 'carve'], [hydra, 'cd'], [hull, 'every'], [blades, 'cdr']]) assert.equal(status(item, field), 'official');
+  for (const [item, field] of [[spear, 'basicah'], [plate, 'ultah'], [axe, 'carve'], [hydra, 'cd'], [hydra, 'waveRange'], [hull, 'every'], [blades, 'cdr']]) assert.equal(status(item, field), 'official');
   assert.equal(status(axe, 'speedOverlap'), 'unknown');
   assert.equal(status(hull, 'counterReset'), 'unknown');
   assert.equal(status(spear, 'basicah', {...change(spear, 'basicah20', 'basicah10'), yard: core}), 'unknown');
+});
+
+test('không dựng lịch sử mới khi sự kiện vắng, sai kiểu hoặc mâu thuẫn', () => {
+  const u = wear(blades), s = wear(spear), c = wear(axe), hit = {kind: 'abilityDamage', firstInCast: true, target: 'champion'};
+  assert.equal(remainingAfterAttack(u, null), null);
+  for (const state of [{}, {stacks: 2}, {stacks: -1, elapsed: 2}, {stacks: 3.5, elapsed: 1}]) {
+    assert.equal(nextFocus(s, state, hit), null);
+    assert.equal(nextCarve(c, state, {type: 'p', target: 'champion'}), null);
+  }
+  assert.equal(nextFocus(s, {stacks: 0}, {...hit, sameCastAgo: 0.2}), null);
+  assert.equal(boardingParty(wear(hull), {target: 'siege', near: 'false', ally: true}), null);
 });

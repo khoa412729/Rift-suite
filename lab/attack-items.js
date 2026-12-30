@@ -9,7 +9,7 @@ export const hasteFor = (u, key) => u.sum('haste') + (key === 'R' ? u.sum('ultah
 /** Navori chỉ xử lý một đòn thật. Không đổi giảm % thời gian còn lại thành điểm hồi chiêu cố định. */
 export function remainingAfterAttack(u, event) {
   const f = active(u, 'onattack'), before = event?.cooldowns;
-  if (!f?.effects.cdr || event.kind !== 'attack' || !before || typeof before !== 'object' || Array.isArray(before)) return null;
+  if (!f?.effects.cdr || event?.kind !== 'attack' || !before || typeof before !== 'object' || Array.isArray(before)) return null;
   const after = {...before};
   for (const key of Object.keys(before)) if (basic(key)) {
     if (!valid(before[key])) return null;
@@ -30,13 +30,15 @@ export function fighterStacks(f, word, cap, state) {
       state.elapsed >= f.effects[word][0].for[0]) return 0;
   return Math.min(value(f, cap), state.stacks);
 }
+const observed = s => Number.isSafeInteger(s?.stacks) && s.stacks >= 0 && (valid(s.elapsed) || s.stacks === 0 && s.elapsed == null);
 const gain = (f, w, cap, s) => ({stacks: Math.min(value(f, cap), fighterStacks(f, w, cap, s) + 1), elapsed: 0});
 
 /** sameCastAgo đo từ lần nhận tầng của chính lần tung chiêu này, không khóa chiêu thứ hai. */
 export function nextFocus(u, s, e) {
   const f = active(u, 'focus');
-  if (!f || !s || !e) return null;
+  if (!f || !observed(s) || !e) return null;
   if (e.kind !== 'abilityDamage' || !['champion', 'monster', 'epic'].includes(e.target)) return s;
+  if (e.firstInCast === true && e.sameCastAgo != null) return null;
   if (e.firstInCast !== true) {
     if (!valid(e.sameCastAgo)) return null;
     if (e.sameCastAgo < value(f, 'castlock')) return s;
@@ -46,7 +48,7 @@ export function nextFocus(u, s, e) {
 
 export function nextCarve(u, s, e) {
   const f = active(u, 'carve');
-  if (!f || !s || !e) return null;
+  if (!f || !observed(s) || !e) return null;
   return e.type === 'p' && e.target === 'champion' ? gain(f, 'shred', 'carve', s) : s;
 }
 
@@ -60,7 +62,7 @@ export function carveSpeed(f, s, num) {
 /** Hai đầu số liệu cho lính ở gần. Chưa nội suy thành chỉ số của một cấp cụ thể. */
 export function boardingParty(u, e) {
   const f = active(u, 'boarding');
-  if (!f || !e?.near || !e.ally || !['siege', 'super'].includes(e.target)) return null;
+  if (!f || e?.near !== true || e.ally !== true || !['siege', 'super'].includes(e.target)) return null;
   const range = w => term(f, w).v.map(n => u.near ? n : n * value(f, 'boarding') / 100);
   return {armor: range('siegearmor'), mr: range('siegemr')};
 }

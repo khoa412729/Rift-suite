@@ -169,7 +169,7 @@
   "Terminus": {"image":["3/40"],"changes":["7.3-terminus-price","7.3-terminus-ad","7.3-terminus-as"],"section":"7.3","cross":"ad as gold"},
   "The Collector": {"image":["3/24"],"section":"7.3","stats":"ad crit flatpen gold"},
   "Thornmail": {"image":["3/85"],"changes":["7.3b-thornmail-price"],"stats":"armor hp tradehit grievous","cross":"gold"},
-  "Titanic Hydra": {"image":["3/8"],"section":"7.3","stats":"ad gold hp","effectsAt":"5.0 5.0a","official":"cd cleave","cross":"turret rangedhit wave","reference":"https://wiki.leagueoflegends.com/en-us/WR:Titanic_Hydra"},
+  "Titanic Hydra": {"image":["3/8"],"section":"7.3","stats":"ad gold hp","effectsAt":"5.0 5.0a","official":"cd cleave waveRange turret rangedhit wave","reference":"https://wiki.leagueoflegends.com/en-us/WR:Titanic_Hydra"},
   "Trinity Force": {"image":["3/19"],"section":"7.3","stats":"ad as gold haste hp spellblade cd hitwindow structureRatio speedStacks","reference":"https://wiki.leagueoflegends.com/en-us/WR:Trinity_Force"},
   "Unending Despair": {"image":["3/88"],"stats":"armor gold haste hp mr"},
   "Vampiric Scepter": {"image":["2/3"],"stats":"ad gold lifesteal"},

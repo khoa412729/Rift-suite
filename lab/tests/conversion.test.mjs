@@ -86,6 +86,9 @@ test('loạt đạn thay đòn thường cũng kích hiệu ứng theo đòn v�
   close(many.m, empty.p * 0.7);
   close(less.m, many.m / 2);
   close(shots(70, ['=2:m10']).m, many.m / 2);
+  // Tối đa 5 lần mở cửa sổ trong 8 giây, không tính mỗi viên là một lần.
+  close(shots(70, ['=o:m10 cleave cd1.75']).m, 5 * 10 * 0.7);
+  close(shots(35, ['=o:m10 cleave cd1.75']).m, 5 * 10 * 0.35);
   close(shots(70, ['=as100 crit100']).p, empty.p);
   const withLegs = shots(70, [], '2:p100 legs6 legcd15');
   close(withLegs.p - empty.p, 6 * 100);
@@ -98,4 +101,13 @@ test('chiêu 2 của Urgot vẫn kích hoạt nội tại khi không có đòn �
     return strike(c, unit(c, 'Urgot', ['=haste60']), dummy).p;
   };
   assert.ok(p(u.P) > p(''));
+});
+
+test('giảm sát thương trang bị không biến khống chế cần kết liễu thành cách mở giao tranh', async () => {
+  const {amounts} = await import('../role.js');
+  const d = loadData(), book = {...d.core, builds:d.builds, meta:d.meta};
+  const measure = R => amounts({...book, champions:{...book.champions, Urgot:{...book.champions.Urgot,R}}}, 'Urgot','baron').open;
+  const f = book.champions.Urgot.R;
+  close(measure(f), measure(''));
+  assert.ok(measure(f.replace(' cond','')) > measure(f));
 });

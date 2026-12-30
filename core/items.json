@@ -98,7 +98,7 @@
  "Terminus": "gold3000 ad35 as35 a:m30 alternate3x5 o:armorL5~8 o:mrL5~8 o:pen10% o:mpen10% pencap40?",
  "The Collector": "gold3000 ad50 crit25 flatpen10 collect5 execstep0.1 execgold25",
  "Thornmail": "gold2850 hp200 armor75 tradehit grievous50x3 thorns20+6bar+1bhp",
- "Titanic Hydra": "gold3000 hp450 ad40 o:p25+3bhp o:g80+10bhp group cleave turret rangedhit75 cd1.75",
+ "Titanic Hydra": "gold3000 hp450 ad40 o:p25+3bhp o:g80+10bhp group cleave turret rangedhit75 r550 cd1.75",
  "Trinity Force": "gold3333 hp333 ad36 as30 haste15 b:p200base a:ms20/10x2 cd1.5 hitwindow10",
  "Unending Despair": "gold3000 hp300 armor40 mr40 haste10 o:m3own pulse4 leech250 group championsonly",
  "Void Staff": "gold3000 ap95 mpen40",

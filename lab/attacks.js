@@ -31,7 +31,10 @@ export function hitEffect(core, u, name, e) {
     }
     if (!['champion', 'minion', 'monster', 'epic'].includes(e.target) && !(e.target === 'turret' && f.effects.turret)) return null;
     if (e.sinceLast == null ? e.ready !== true : e.ready === false || !amount(e.sinceLast) || e.sinceLast < mid(f.cd)) return null;
-    const wave = e.behind === true ? worth(u, f.effects.g[0].terms, e) * rate : e.behind === false ? 0 : null;
+    // behind xác nhận mục tiêu phụ trong sóng. Nếu biết cả khoảng cách theo hướng sóng, kiểm tra tầm riêng của nó.
+    const known = e.waveDistance == null || amount(e.waveDistance) && f.range != null;
+    const outside = e.behind === false || known && e.waveDistance != null && e.waveDistance > f.range;
+    const wave = outside ? 0 : e.behind === true && known ? worth(u, f.effects.g[0].terms, e) * rate : null;
     return {physical: worth(u, d.terms, e) * rate, wave};
   }
   if (f.effects.samefoe) {
