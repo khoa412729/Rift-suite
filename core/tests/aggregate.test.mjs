@@ -27,7 +27,14 @@ test('số gộp trong chuỗi chiến đấu khớp các thành phần khi đ�
     const {n, key, values} = rows.get(ids[0]), f = read(core.champions[n][key]);
     const total = values.map((x, i) => x * scale + (ids.length > 1 ? rows.get(ids[1]).values[i] : 0));
     const terms = (kind === 'damage' ? f.damage : f.effects[kind]).filter(e => !e.terms[0].unit);
-    assert.ok(terms.some(e => e.terms[0].v[0] === total[0] && e.terms[0].v[1] === total.at(-1)), n + ' ' + key);
+    if (ids[0] === 988) {
+      // Nilah R tách riêng vòng xoay và lần kéo. Không được mất thành phần hoặc cộng thêm tổng lần nữa.
+      assert.deepEqual(terms.map(e => e.terms[0].v), [[60, 160], [125, 325]]);
+      assert.deepEqual(terms.map(e => e.terms[1].v), [[50, 50], [120, 120]]);
+      assert.ok(terms.every(e => e.type === 'p' && e.terms[1].unit === 'bad' && e.times === 1));
+      assert.deepEqual(total, [185, 335, 485]);
+      assert.deepEqual([0, 1].map(i => terms.reduce((s, e) => s + e.terms[0].v[i], 0)), [total[0], total.at(-1)]);
+    } else assert.ok(terms.some(e => e.terms[0].v[0] === total[0] && e.terms[0].v[1] === total.at(-1)), n + ' ' + key);
   }
 });
 

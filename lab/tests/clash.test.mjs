@@ -123,3 +123,23 @@ test('chiêu phải bắn trúng mới lướt tới: tường chắn đạn và
   assert.deepEqual([by('Vex')?.kind, by('Vex')?.key], ['ground', 'P']);
   assert.equal(spoilOf(core, [['mid', 'Samira']], null, null, goOf(core, 'Vi'))[0], undefined, 'cú lao của Vi không phải đạn');
 });
+
+test('ưu tiên giữ người đánh xa thiếu chiêu thoát khi đội địch có thể lao tới tuyến sau', () => {
+  const enemies = side(['Camille', 'Nocturne', 'Fizz', 'Ashe', 'Soraka']);
+  const help = (me, strong = [], dragon = 'Jinx') => clashPlan(core, {me, lane: 'support',
+    allies: {baron: 'Garen', jungle: 'Master Yi', mid: 'Lux', dragon}, enemies, strong});
+  for (const me of ['Braum', 'Nautilus']) {
+    const p = help(me);
+    assert.ok(p.crowd);
+    assert.equal(p.ward, 'Jinx', me);
+    assert.equal(help(me, ['Master Yi']).ward, 'Master Yi', 'ưu tiên đồng đội đang mạnh do người chơi chỉ rõ');
+    assert.notEqual(help(me, [], 'Ornn').ward, 'Ornn', 'không ưu tiên một vị trí cố định');
+  }
+  assert.equal(help('Nautilus').follow, 'Master Yi', 'người lao vào theo khác người cần được giữ');
+});
+
+test('khi bật chiêu tăng sức tấn công lâu dài vẫn phân biệt được đánh tiếp với dồn chiêu rồi rút', () => {
+  const p = plan('baron', put('baron', 'Aatrox'), FOES);
+  assert.equal(p.lasts, true);
+  assert.equal(p.burst, false);
+});

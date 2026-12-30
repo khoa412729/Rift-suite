@@ -9,10 +9,10 @@ import {attaches, gift, gives, hosted} from './aid.js';
 
 const kitted = (core, name, lane, extra = []) => { const b = usualOf(core, name, lane); return unit(core, name, [...b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : [], ...extra]); };
 const rowsOf = (core, team) => LANES.filter(l => known(core, team[l])).map(l => [l, team[l]]);
-const hideOf = (core, name) => once(core, `hide ${name}`, () => { const {armor, mr} = read(core.map.epics[name].facts).effects; return {armor: mid(armor[0].terms[0].v), mr: mid(mr[0].terms[0].v)}; });
+const hideOf = (core, name) => once(core, `hide ${name}`, () => { const {hp, armor, mr} = read(core.map.epics[name].facts).effects; return {hp: mid(hp[0].terms[0].v), armor: mid(armor[0].terms[0].v), mr: mid(mr[0].terms[0].v)}; });
 /** Phần giáp và kháng phép tướng này làm mục tiêu mất đi. Cả đội cùng hưởng. */
 const rend = (core, name, lane) => once(core, `rend ${name} ${lane}`, () => { const u = kitted(core, name, lane), of = w => 1 - Math.min(0.5, Math.max(u.sum(w), ...kitOf(core, name).map(({f}) => most(f, w))) / 100 * 0.8); return {armor: of('shred'), mr: of('mshred')}; });
-const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {armor: armor * worn.armor, mr: mr * worn.mr}); });
+const harm = (core, name, lane, given = '', worn = {armor: 1, mr: 1}) => once(core, `grind ${name} ${lane} ${given} ${worn.armor} ${worn.mr}`, () => { const {hp, armor, mr} = hideOf(core, 'Baron Nashor'); return grind(core, given ? hosted(core, name, lane, given) : kitted(core, name, lane), {hp, armor: armor * worn.armor, mr: mr * worn.mr}); });
 /** Sát thương thường gặp của một đường lên Baron, tính theo tỉ lệ được chọn. Luôn lấy từ Core lúc chưa chỉnh, để bản vá của tướng không có mặt không làm đổi lời khuyên. */
 const usual = (now, lane) => once(yard(now), `grind usual ${lane}`, () => {
   const core = yard(now), rows = Object.entries(core.meta.lanes[lane]).filter(([n, r]) => r[1] > 0 && known(core, n) && core.builds[n]?.[lane]);

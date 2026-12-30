@@ -69,3 +69,14 @@ test('không có tỉ lệ chọn tham chiếu thì chưa thể kết luận t�
     assert.ok(Number.isFinite(short.par) && short.par > 0);
   }
 });
+
+test('Baron dùng lượng máu của Core cho sát thương đã biết trần lên quái', () => {
+  const name = 'Baron Nashor', baron = core.map.epics[name];
+  const hit = hp => {
+    const copy = {...baron, facts: baron.facts.replace(/hp[\d~]+/, 'hp' + hp)};
+    const c = {...core, yard: core, map: {...core.map, epics: {...core.map.epics, [name]: copy}}};
+    return baronOf(c, {dragon: 'Vayne'}).par;
+  };
+  assert.ok(hit(1500) > hit(1000));
+  assert.equal(hit(8000), hit(16000));
+});

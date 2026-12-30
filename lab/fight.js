@@ -1,6 +1,6 @@
 // Giao tranh: cho bộ chiêu của mười tướng gặp nhau rồi trả lời bốn câu. Chiêu nào của địch cản được mình, phải chờ chiêu nào,
 // đánh ai trước, đồng đội nào giữ mạng cho mình. Hàm thuần, chỉ đọc dữ kiện của Core, trả về kết luận kèm nguyên nhân chứ không viết câu.
-import {once, known, kitOf, most, mid, slowed, unit, worth, usualOf, yard} from './unit.js';
+import {activeStats, once, known, kitOf, most, mid, perHit, speedBonus, slowed, unit, damageValue, usualOf, yard} from './unit.js';
 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
 export const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
@@ -16,14 +16,14 @@ export const unitOf = (core, name, lane) => once(core, `unit ${name} ${lane}`, (
 
 /** Sát thương trong một lượt giao tranh ngắn, tách phần từ đòn đánh và phần từ chiêu. */
 const outputOf = (core, name, lane) => once(core, `output ${name} ${lane}`, () => {
-  const u = unitOf(core, name, lane), kit = kitOf(core, name);
+  const u = activeStats(core, unitOf(core, name, lane)), kit = kitOf(core, name);
   let hit = u.ad, speed = u.as, spells = 0;
   for (const {key, f} of kit) {
     const cd = f.cd ? mid(f.cd) : key === 'P' ? 0 : SPELL, last = most(f, 'for'), up = key === 'P' || !last ? 1 : Math.min(1, last / Math.max(cd, 1)), share = key === 'R' ? 0.7 : up;
-    if (!f.has.has('ally')) speed += u.ratio * most(f, 'as') / 100 * share;
+    speed += u.ratio * speedBonus(f, share) / 100;
     for (const d of f.damage) {
-      const v = worth(u, d.terms, DUMMY) * d.times, every = Number(d.when[0]);
-      if (d.when[0] === 'a') hit += v * share; else if (every) hit += v / every * share;
+      const v = damageValue(u, f, d, DUMMY) * d.times, every = Number(d.when[0]);
+      if (d.when[0] === 'a' || every) hit += v * perHit(d, share);
       else if (key !== 'P') spells += v * (d.when[0] === 's' ? Math.min(SPELL, last || f.over || 3) : 1) * Math.min(3, 1 + Math.floor(SPELL / Math.max(cd, 1))) * (d.when[0] === 'n' ? 0.5 : 1);
     }
   }

@@ -86,3 +86,49 @@ test('thời gian đi cùng đúng hiệu ứng, không nhầm với câm lặng
   assert.deepEqual(ability('Sivir', 'R').effects.ms[0].for, [8, 12]);
   assert.deepEqual(ability("Vel'Koz", 'Q').effects.slow[0].for, [1, 2.5]);
 });
+
+test('chiêu 2 Fiddlesticks khóa đòn đánh khi vận, sát thương cuối đổi theo bậc', () => {
+  const f = ability('Fiddlesticks', 'W');
+  assert.ok(f.has.has('channel') && f.has.has('noaa'));
+  assert.equal(f.over, 2);
+  // Ảnh 7.3h hàng 0350 và 0352. Số trong thông báo 7.0d cũ hơn và khác ảnh.
+  assert.deepEqual(f.damage[0].terms[0].v, [60, 150]);
+  assert.deepEqual(f.damage[1].terms.map(t => [t.unit, ...t.v]), [['miss', 10, 14.5]]);
+});
+
+test('hàng 1043 của Olaf là tốc chạy, không dùng làm dãy hệ số công kích', () => {
+  assert.deepEqual(terms('Olaf', 'R', 'ad'), [['', 5, 25], ['bad', 20, 20]]);
+  assert.deepEqual(terms('Olaf', 'R', 'msp'), [['', 20, 70]]);
+  assert.deepEqual(ability('Olaf', 'R').effects.msp[0].for, [1, 1]);
+});
+
+test('các mốc của một lượt trúng phải chỉ rõ chiêu, đơn vị và thứ tự hợp lý', () => {
+  for (const name of Object.keys(champions)) for (const key of 'PQWER') {
+    const f = ability(name, key), id = name + ' ' + key;
+    for (const w of ['minhit', 'monstercap', 'monsterhp', 'monsters', 'minions', 'rawleech', 'monsterheal', 'minionheal']) {
+      const e = f.effects[w];
+      if (!e) continue;
+      assert.ok(f.damage.length > 0, id);
+      if (['minhit', 'monstercap'].includes(w)) {
+        const when = e[0].when;
+        assert.equal(f.damage.filter(d => !when.length || d.when.join(':') === when.join(':')).length, 1, id);
+      }
+      if (w === 'monsterhp') {
+        assert.ok(!f.effects.monstercap, id);
+        assert.equal(f.damage.filter(d => d.terms.some(t => ['max', 'miss', 'cur'].includes(t.unit))).length, 1, id);
+      }
+      assert.equal(e.length, 1, id);
+      assert.equal(e[0].terms.length, 1, id);
+      const [{unit, v}] = e[0].terms;
+      assert.equal(unit, '', id);
+      assert.ok(v.every(n => Number.isFinite(n) && n > 0), id);
+    }
+    const low = f.effects.minhit?.[0].terms[0].v, cap = f.effects.monstercap?.[0].terms[0].v;
+    if (low && cap) assert.ok(low.every((v, i) => v <= cap[i]), id);
+    if (f.has.has('windup')) assert.ok(f.has.has('channel'), id);
+    if (f.has.has('drduring')) {
+      assert.ok(f.has.has('suppress'), id);
+      assert.deepEqual(f.effects.drduring[0].for, f.effects.suppress[0].terms[0].v, id);
+    }
+  }
+});

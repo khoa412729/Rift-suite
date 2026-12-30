@@ -45,7 +45,7 @@ const NUM = '-?[\\d.]+(?:~[\\d.]+)?', TERM = new RegExp(`^(L?)(${NUM})(/${NUM})?
 const show = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, near = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < (Math.abs(b[i]) < 10 ? 0.011 : 0.51));
 const termsOf = s => { const l = s.split('+').map(p => p.match(TERM)); return l.every(Boolean) ? l.map(([, L, v, far = '', unit = '']) => ({L, v: span(v), far, unit})) : null; };
 function split(token) {
-  const [, when, rest] = token.match(/^((?:(?:[naso2-6ubc]|low|perm):)*)(.*)$/);
+  const [, when, rest] = token.match(/^((?:(?:[naso2-6ubck]|low|perm|full):)*)(.*)$/);
   let m, terms;
   if ((m = rest.match(/^(cd|r)([\d.~]+)$/))) return {when, word: m[1], terms: termsOf(m[2]), tail: ''};
   if ((m = rest.match(/^([pmtax])(L?-?[\d.].*?)((?:\*[\d.]+)?\??)$/)) && (terms = termsOf(m[2]))) return {when, word: m[1], hurts: true, terms, tail: m[3]};
