@@ -2728,7 +2728,7 @@ const best = l => l.filter(x => x.w >= OPEN).sort((a, b) => b.w - a.w)[0] ?? nul
 
 function groundOf(core, ours, theirs, kind) {
 const [m, t] = [ours, theirs].map(x => best(GROUND[kind](core, rowsOf(core, x))));
-return !m && !t ? null : m && (!t || m.w >= t.w) ? {side: 'us', ...m} : {side: 'them', ...t};
+return m?.w === t?.w ? null : m && (!t || m.w > t.w) ? {side: 'us', ...m} : {side: 'them', ...t};
 }
 
 function dragonOf(core, ours, theirs, kind) {
@@ -2746,7 +2746,22 @@ return {side: Math.abs(a - b) < GAP ? null : part >= SIDE ? 'us' : part <= 1 - S
 const SLOW_BARON = 0.8;
 const baronLosses = (core, team) => baronOf(core, team).rate >= SLOW_BARON ? 2 : 3;
 
-return {baronOf, groundOf, dragonOf, SLOW_BARON, baronLosses};
+function firstObjectives(core) {
+const dragon = core.map.epics['Elemental Dragon'].first, herald = core.map.epics['Rift Herald'].first;
+const first = Math.min(dragon, herald);
+return {dragon, herald, first, together: dragon === herald, prepare: Math.max(0, first - 60)};
+}
+
+function riverThreats(core, foes) {
+const list = foes.filter(n => known(core, n)), check = (n, test) => kitOf(core, n).some(test);
+const catches = ({key, f}) => key === 'R' && f.has.has('group') && !f.has.has('self') && (f.has.has('trap') || Object.keys(LOCK).some(w => f.has.has(w)));
+return {
+caught: list.filter(n => check(n, catches)),
+sneak: list.filter(n => check(n, ({f}) => f.has.has('sneak'))),
+};
+}
+
+return {baronOf, groundOf, dragonOf, SLOW_BARON, baronLosses, firstObjectives, riverThreats};
 })();
 const $lab_now = (() => {
 const {baronLosses} = $lab_epic;
@@ -2825,12 +2840,19 @@ const mode = b < 3 && a - b > 1 ? 'take' : null, more = {...base, mode, mate, fo
 if (!mate || !foe) return {...more, reason: 'unknown'};
 if (lost.includes(mate) && more.smite && a > 2 && down.length > 1) return {...more, reason: 'noSmite'};
 if (a < 3) return {...more, reason: 'few'};
+if ([draft.me, ...Object.values(draft.allies), ...Object.values(draft.enemies)].filter(n => known(core, n)).length < 10) return {...more, reason: 'missing'};
 const team = Object.fromEntries([[draft.lane, draft.me], ...Object.entries(draft.allies).filter(([, n]) => !lost.includes(n))]);
 const need = baronLosses(core, team) - down.length;
 return need > 0 ? {...more, reason: 'dragon', need} : {...more, reason: 'baron', prize: 'Baron'};
 }
 
-return {rushOf, leavePlan, facePlan, chains, helpOf, pressPlan, numbersPlan};
+function dragonCall({reason, mode}, team) {
+const info = mode === 'wait' || mode === 'leave' || ['baron', 'noSmite', 'unknown', 'missing', 'few', 'clear'].includes(reason);
+const short = info || team === 'behind';
+return {info, short, press: !short};
+}
+
+return {rushOf, leavePlan, facePlan, chains, helpOf, pressPlan, numbersPlan, dragonCall};
 })();
 const $src_tell = (() => {
 const {golds, join, wordCount} = $src_base;
@@ -4634,11 +4656,11 @@ const {rhythm} = $src_lab;
 const {coreOf, splits, rides} = $src_tell;
 const {needsBlue} = $lab_clear;
 const {gankPlan} = $lab_lane;
-const {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON} = $lab_epic;
+const {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats} = $lab_epic;
 const {kitOffers} = $src_tell;
 
 const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
-const MAX = 25, HARD = /stun|knockup|pull|fear|charm|taunt|root|suppress|trap/;
+const MAX = 25;
 const at = lane => BOT.includes(lane) ? BOT : [lane];
 const across = side => side === 'dragon' ? 'baron' : 'dragon', short = l => l.find(s => wordCount(s) <= MAX) ?? l.at(-1);
 const on = (team, lane) => at(lane).map(l => team[l]).filter(Boolean);
@@ -4667,7 +4689,16 @@ return data.counters.some(c => c.power > 1 && c.by === foe && c.vs === us.jungle
 }
 
 const stamp = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
-const timesOf = data => data.map.times.map(({id, of, what}) => ({id, at: stamp((data.core.map.epics[of] ?? data.core.map.camps[of]).first), what}));
+function timesOf(data) {
+const {dragon, herald, together} = firstObjectives(data.core);
+return data.map.times.flatMap(({id, of, what}) => id === 'first' && !together
+? [{id: 'dragon', t: dragon, what: 'Rồng'}, {id: 'herald', t: herald, what: 'Sứ Giả Khe Nứt'}]
+: [{id, t: (data.core.map.epics[of] ?? data.core.map.camps[of]).first, what}])
+.sort((a, b) => a.t - b.t).map(({id, t, what}) => ({id, at: stamp(t), what}));
+}
+const minute = t => t % 60 ? stamp(t) : t / 60;
+const firstMinute = data => minute(firstObjectives(data.core).first);
+const prepareMinute = data => minute(firstObjectives(data.core).prepare);
 const refill = data => { const {first, again} = data.core.map.camps['Blue Sentinel']; return Math.round((first + again) / 60); };
 function invade(data, draft, path, edges, red) {
 const foe = draft.enemies.jungle, mark = l => edges.find(e => e.lane === l)?.marks[1] ?? 0, thirsty = Boolean(red) && needsBlue(coreOf(data), foe);
@@ -4696,6 +4727,7 @@ return [wait, call].some(Boolean) ? [wait, call].filter(Boolean) : ['Cắm mắt
 }
 
 function firstPick(data, draft, edges, peak) {
+if (!firstObjectives(data.core).together) return null;
 const us = {...draft.allies, [draft.lane]: draft.me}, mark = l => edges.find(e => e.lane === l)?.marks[2], bot = mark('dragon'), top = mark('baron');
 if (bot === undefined || top === undefined) return null;
 const name = n => n === draft.me ? 'bạn' : n, foe = draft.enemies.jungle, jungle = edges.find(e => e.lane === 'jungle')?.marks[2] ?? 0;
@@ -4710,13 +4742,13 @@ return {side: 'dragon', text: `Hai phía cân sức: ưu tiên Rồng${jungle &&
 
 function firstJob(data, draft, side, edges) {
 const {lane, allies, enemies, me} = draft, jungler = allies.jungle ?? 'tướng đi rừng';
-if (lane === 'jungle') return side ? `Dọn xong bãi quái phía ${WHERE[side]} trước phút 6 rồi tới hang cùng ${join(on(allies, side)) || 'đồng đội'}.` : 'Địch lấy một mục tiêu thì lấy ngay mục tiêu ở phía còn lại.';
+if (lane === 'jungle') return side ? `Dọn xong bãi quái phía ${WHERE[side]} trước phút ${firstMinute(data)} rồi tới hang cùng ${join(on(allies, side)) || 'đồng đội'}.` : 'Địch lấy một mục tiêu thì lấy ngay mục tiêu ở phía còn lại.';
 if (!side) return `Giữ lính và trụ, chỉ tới hang khi ${jungler} gọi và đội đủ người.`;
-if (lane === 'mid') return edges.find(e => e.lane === 'mid')?.marks[2] < 0 ? `Khó đẩy lính trước ${enemies.mid}: bỏ một đợt lính để tới hang cùng lúc với ${jungler}.` : `Đẩy lính ở phút 5 rồi sang phía ${WHERE[side]} cùng ${jungler}.`;
+if (lane === 'mid') return edges.find(e => e.lane === 'mid')?.marks[2] < 0 ? `Khó đẩy lính trước ${enemies.mid}: bỏ một đợt lính để tới hang cùng lúc với ${jungler}.` : `Đẩy lính ở phút ${prepareMinute(data)} rồi sang phía ${WHERE[side]} cùng ${jungler}.`;
 const mate = allies[lane === 'dragon' ? 'support' : 'dragon'], foe = on(enemies, lane)[0];
-if (at(lane).includes(side)) return lane === 'baron' ? `Đẩy lính ở phút 5 rồi vào hang cùng ${jungler}.` : lane === 'support' ? `Rời đường trước phút 6 để kiểm soát tầm nhìn quanh hang, ${mate ?? 'xạ thủ'} đẩy lính rồi theo sau.` : 'Đẩy lính ở phút 5, có mặt tại hang trước địch.';
+if (at(lane).includes(side)) return lane === 'baron' ? `Đẩy lính ở phút ${prepareMinute(data)} rồi vào hang cùng ${jungler}.` : lane === 'support' ? `Rời đường trước phút ${firstMinute(data)} để kiểm soát tầm nhìn quanh hang, ${mate ?? 'xạ thủ'} đẩy lính rồi theo sau.` : `Đẩy lính ở phút ${prepareMinute(data)}, có mặt tại hang trước địch.`;
 if (lane === 'support') return `Ở cạnh ${mate ?? 'xạ thủ'} giữ trụ, không tới hang Rồng khi thiếu người.`;
-return lane === 'baron' && makeBuild(data, draft).spells.includes('Teleport') ? 'Đẩy lính ở phút 5, giữ Dịch Chuyển để tới hang khi giao tranh bắt đầu.' : `Ở lại giữ trụ, đẩy lính ngay khi ${me && foe ? foe : 'đối thủ'} rời đường.`;
+return lane === 'baron' && makeBuild(data, draft).spells.includes('Teleport') ? `Đẩy lính ở phút ${prepareMinute(data)}, giữ Dịch Chuyển để tới hang khi giao tranh bắt đầu.` : `Ở lại giữ trụ, đẩy lính ngay khi ${me && foe ? foe : 'đối thủ'} rời đường.`;
 }
 
 function crab(data, draft, path, edges) {
@@ -4737,8 +4769,8 @@ const baronNeed = (data, team) => baronLosses(coreOf(data), team);
 function baronTalk(data, {me, lane, allies, enemies}) {
 const team = {...allies, [lane]: me}, foes = Object.values(enemies), name = n => n === me ? 'bạn' : n;
 if (Object.keys(team).length < 4 || foes.length < 3) return [];
-const {par, top} = baronOf(coreOf(data), team), caught = foes.filter(n => HARD.test(data.abilities[n]?.R ?? '') && /group/.test(data.abilities[n].R));
-return [par >= FAST ? `Đội ta hạ Baron nhanh nhờ ${join(top.slice(0, 2).map(x => name(x.who)))}: lấy ngay khi hạ được hai tướng địch.` : par >= SLOW ? `Chỉ lấy Baron khi ${name(top[0].who)} còn đủ máu và địch đã mất hai người.` : 'Đội ta hạ Baron chậm: dùng Baron để buộc địch tới giao tranh, chỉ lấy khi địch mất ba người.',
+const core = coreOf(data), {par, top} = baronOf(core, team), {caught} = riverThreats(core, foes);
+return [top.length < 5 ? null : par >= FAST ? `Đội ta hạ Baron nhanh nhờ ${join(top.slice(0, 2).map(x => name(x.who)))}: cân nhắc lấy khi địch mất hai người.` : par >= SLOW ? `Cân nhắc Baron khi ${name(top[0].who)} còn đủ máu và địch đã mất hai người.` : 'Đội ta hạ Baron chậm: dùng Baron để buộc địch tới giao tranh, chỉ lấy khi địch mất ba người.',
 caught.length ? `Không tụ trong hang: R của ${join(caught.slice(0, 2))} khống chế được cả nhóm.` : null].filter(Boolean);
 }
 
@@ -4747,9 +4779,10 @@ Mountain: {what: 'hang hẹp lại', us: ({who, me, key}) => `chờ địch vào
 Ocean: {what: 'có thêm bụi cỏ', us: ({who, me, key}) => key ? `dùng ${me ? key : `${key} của ${who}`} từ trong bụi để bắt lẻ` : me ? 'phục kích trong bụi trước khi tranh Rồng' : `để ${who} phục kích trước khi tranh Rồng`, them: ({who, key}) => `cắm mắt trước khi đi qua, đề phòng ${key ? `${key} của ` : ''}${who}`},
 Infernal: {what: 'có thêm lối vào hang', us: ({who, me}) => me ? 'vòng sang cánh rồi mới lao vào' : `chờ ${who} vòng sang cánh rồi mới giao tranh`, them: ({who}) => `đề phòng ${who} áp sát từ bên cánh`},
 };
-function dragonTalk(data, draft, here, kind, {press, short}) {
+function dragonTalk(data, draft, here, kind, {info, press, short}) {
 const core = coreOf(data), {vn} = data.map.dragons.find(d => d.id === kind), full = d => [{...d.allies, [d.lane]: d.me}, d.enemies], name = n => n === draft.me ? 'bạn' : n, x = dragonOf(core, ...full(draft), kind), g = groundOf(core, ...full(here), kind);
 if (!x) return [];
+if (info) return [x.side ? `${vn} có lợi cho ${x.side === 'us' ? 'đội ta' : 'địch'} hơn, nhất là ${name(x.side === 'us' ? x.star : x.foe)}.` : `${vn} giúp hai đội gần như nhau.`];
 const gain = x.side === 'us' ? `${vn} có lợi cho đội ta hơn, nhất là ${name(x.star)}: ${press ? 'ưu tiên tranh' : 'chỉ tranh khi địch thiếu người'}.` : x.side === 'them' ? `${vn} có lợi cho địch hơn, nhất là ${x.foe}: ${press ? 'không để địch lấy dễ dàng' : 'lấy trụ ở phía đối diện khi địch tới hang'}.` : null;
 const {what, us, them} = LAND[kind], land = g && !(short && g.side === 'us') && `Bản đồ đổi theo ${vn} thì ${what}: ${(g.side === 'us' ? us : them)({...g, me: g.who === draft.me})}.`;
 return [gain, land].some(Boolean) ? [gain, land].filter(Boolean) : [`${vn} giúp hai đội gần như nhau, nhiều nhất là ${name(x.star)} và ${x.foe}.`];
@@ -4773,29 +4806,29 @@ return draft.lane === 'jungle' ? `${foe} dễ nhắm ${LANE_VN[lane]} trước, 
 }
 
 function wards(data, draft, {side, target, path, ride}) {
-const {lane, enemies} = draft, foe = enemies.jungle, sneak = Object.values(enemies).filter(n => Object.values(data.abilities[n] ?? {}).some(x => /sneak/.test(x)));
+const {lane, enemies} = draft, foe = enemies.jungle, {sneak} = riverThreats(coreOf(data), Object.values(enemies));
 const river = ['baron', 'dragon'].includes(target) ? target : side, rover = has(data, enemies.mid, 'roam') ? enemies.mid : null;
 const first = {
 jungle: () => `Cắm mắt lối vào rừng địch phía ${WHERE[path.gank]} trước khi gank, tránh bị ${foe ?? 'rừng địch'} phản gank.`,
-baron: () => side === 'baron' ? 'Trước phút 6, cắm mắt lối từ rừng địch tới hang Baron.' : side ? 'Cắm mắt bụi sông phía Baron, vì bạn ở một mình khi đội tranh Rồng.' : 'Cắm mắt bụi sông phía Baron trước mỗi lần đẩy lính.',
+baron: () => side === 'baron' ? `Trước phút ${firstMinute(data)}, cắm mắt lối từ rừng địch tới hang Baron.` : side ? 'Cắm mắt bụi sông phía Baron, vì bạn ở một mình khi đội tranh Rồng.' : 'Cắm mắt bụi sông phía Baron trước mỗi lần đẩy lính.',
 mid: () => rover ? `${rover} hay rời đường: cắm mắt hai bên sông, báo hiệu ngay khi ${rover} mất dấu.` : river ? `Cắm mắt bụi sông phía ${WHERE[river]}, hướng ${foe ?? 'rừng địch'} dễ đi qua nhất.` : 'Cắm mắt bụi sông ở phía chưa rõ vị trí rừng địch.',
-dragon: () => side === 'dragon' ? 'Cắm mắt bụi sông từ cấp 2, giữ một mắt cho cửa hang Rồng trước phút 6.' : 'Cắm mắt bụi sông từ cấp 2, lùi về trụ khi mắt hết hạn.',
-support: () => ride ? side === 'dragon' ? `Cùng ${ride} cắm mắt hai lối từ rừng địch tới hang Rồng trước phút 6.` : side ? `Cùng ${ride} cắm mắt trong hang Rồng trước phút 6 để biết địch lấy lúc nào.` : `Cắm mắt bụi sông và lối vào hang Rồng trong lúc bám ${ride}.` : side === 'dragon' ? 'Trước phút 6, cắm mắt hai lối từ rừng địch tới hang Rồng.' : side ? 'Trước phút 6, cắm mắt trong hang Rồng để biết địch lấy lúc nào.' : 'Cắm mắt bụi sông và lối vào hang Rồng, đi cùng đồng đội khi cắm sâu.',
+dragon: () => side === 'dragon' ? `Cắm mắt bụi sông từ cấp 2, giữ một mắt cho cửa hang Rồng trước phút ${firstMinute(data)}.` : 'Cắm mắt bụi sông từ cấp 2, lùi về trụ khi mắt hết hạn.',
+support: () => ride ? side === 'dragon' ? `Cùng ${ride} cắm mắt hai lối từ rừng địch tới hang Rồng trước phút ${firstMinute(data)}.` : side ? `Cùng ${ride} cắm mắt trong hang Rồng trước phút ${firstMinute(data)} để biết địch lấy lúc nào.` : `Cắm mắt bụi sông và lối vào hang Rồng trong lúc bám ${ride}.` : side === 'dragon' ? `Trước phút ${firstMinute(data)}, cắm mắt hai lối từ rừng địch tới hang Rồng.` : side ? `Trước phút ${firstMinute(data)}, cắm mắt trong hang Rồng để biết địch lấy lúc nào.` : 'Cắm mắt bụi sông và lối vào hang Rồng, đi cùng đồng đội khi cắm sâu.',
 }[lane]();
-return [first, sneak.length ? `Mắt thường không phát hiện ${join(sneak.slice(0, 2))} khi tàng hình: chuẩn bị mắt phát hiện tàng hình.` : null].filter(Boolean);
+return [first, sneak.length ? `Đặt Mắt Kiểm Soát ở lối vào sông, đề phòng ${join(sneak.slice(0, 2))} tàng hình tới gank.` : null].filter(Boolean);
 }
 
 function mapPlan(data, draft, {edges, path, roles, peak, poking, red, near = false, ride = null}) {
 const pick = firstPick(data, draft, edges, peak), side = pick?.side ?? null, target = targetOf(data, draft, red), {lane, me} = draft;
 const elder = {early: 'Đội địch mạnh hơn khi trận đấu kéo dài: tận dụng Baron để kết thúc trước mốc này.', late: 'Đội ta mạnh hơn khi trận đấu kéo dài: giữ trụ tới mốc này, tránh giao tranh khi thiếu người.'}[peak];
-const said = {crab: [crab(data, draft, path, edges)], first: pick ? [pick.text, ride && side === 'dragon' ? `Đẩy lính cùng ${draft.allies.dragon ?? ride} ở phút 5 rồi tới hang trước địch.` : firstJob(data, draft, side, edges)] : [], baron: baronTalk(data, draft), elder: [elder]};
+const said = {crab: [crab(data, draft, path, edges)], first: pick ? [pick.text, ride && side === 'dragon' ? `Đẩy lính cùng ${draft.allies.dragon ?? ride} ở phút ${prepareMinute(data)} rồi tới hang trước địch.` : firstJob(data, draft, side, edges)] : [], baron: baronTalk(data, draft), elder: [elder]};
 return {
-side, times: timesOf(data).map(t => ({...t, lines: said[t.id].filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target, path), wards: wards(data, draft, {side, target: target?.lane ?? null, path, ride: ride && (draft.allies.dragon ?? ride)}),
+side, times: timesOf(data).map(t => ({...t, lines: (said[t.id] ?? []).filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target, path), wards: wards(data, draft, {side, target: target?.lane ?? null, path, ride: ride && (draft.allies.dragon ?? ride)}),
 steal: roles.engage ? `Chờ quái còn khoảng nửa máu rồi ${roles.engage === me ? '' : `để ${roles.engage} `}mở giao tranh.` : poking ? near ? 'Chờ ngoài hang, chỉ vào khi địch đã mất nhiều máu.' : 'Cấu rỉa từ bên ngoài, không vào hang.' : `${lane === 'jungle' ? 'Tranh cướp bằng Trừng Phạt' : 'Bảo vệ tướng đi rừng để tranh cướp'}, rút lui nếu kém quân số.`,
 };
 }
 
-return {WHERE, junglePath, timesOf, jungleTalk, baronNeed, dragonTalk, mapPlan};
+return {WHERE, junglePath, timesOf, firstMinute, jungleTalk, baronNeed, dragonTalk, mapPlan};
 })();
 const $src_team = (() => {
 const {has, damageOf, isSquishyCarry, join, namesFor} = $src_base;
@@ -4820,7 +4853,7 @@ win: 'Tuyến trước đỡ đòn, tuyến sau tấn công mục tiêu gần nh
 split: {name: 'Đẩy lẻ', rare: 0.75, tags: {split: 1.6, roam: 0.3, dashes: 0.2, aoe: -0.3},
 win: 'Một tướng đẩy đường xa, bốn tướng giữ chân địch và tránh giao tranh.', avoid: 'Không để địch mở giao tranh 5 đấu 4.', goal: 'Đẩy đường đối diện một phút trước khi Rồng xuất hiện.', beat: 'Giao tranh ngay khi địch thiếu người, không cử hai tướng đi chặn.'},
 tempo: {name: 'Áp đảo đầu trận', tags: {early: 1.4, roam: 0.4, burst: 0.2, late: -0.6},
-win: 'Giành lợi thế ở đường và rừng, lấy Rồng hoặc Sứ Giả rồi kết thúc sớm.', avoid: 'Tránh kéo dài trận đấu và đổi mạng không cần thiết.', goal: 'Có đủ người tại mục tiêu ở phút 6.', beat: 'Giữ máu, nhường mục tiêu đầu khi thiếu người, chờ đủ trang bị.'},
+win: 'Giành lợi thế ở đường và rừng, lấy Rồng hoặc Sứ Giả rồi kết thúc sớm.', avoid: 'Tránh kéo dài trận đấu và đổi mạng không cần thiết.', goal: 'Tập trung đủ người trước khi mục tiêu đầu xuất hiện.', beat: 'Giữ máu, nhường mục tiêu đầu khi thiếu người, chờ đủ trang bị.'},
 };
 
 const worth = (data, n, id) => Object.entries(STYLES[id].tags).reduce((s, [t, w]) => s + (has(data, n, t) ? w : 0), 0);
@@ -5057,7 +5090,7 @@ function takeLines(data, draft, prize, smite) {
 const left = Object.values(draft.enemies), ride = rideLines(data, draft), boss = prize === 'Baron';
 return {title: boss ? 'Lấy Baron' : 'Phá trụ', lines: [
 ride && (ride.hits ? `Bám ${ride.host}, dùng ${ride.shield} để tăng tốc độ đánh lên ${boss ? 'Baron' : 'trụ'}.` : `Bám ${ride.host}, giữ ${ride.shield} cho lúc địch tới tranh.`),
-boss && draft.lane === 'jungle' && (smite ? 'Giữ Trừng Phạt cho lượt kết liễu, không dùng sớm.' : 'Dùng Trừng Phạt ngay khi vào hang để lấy Baron nhanh hơn.'),
+boss && draft.lane === 'jungle' && (smite ? 'Giữ Trừng Phạt cho lượt kết liễu, không dùng sớm.' : 'Chừa một lượt Trừng Phạt để kết liễu Baron, đề phòng địch còn chiêu cướp.'),
 left.length > 0 && `${join(left)} tới tranh thì ${ride ? 'cả đội ' : ''}hạ ngay, không đuổi theo ra xa.`,
 ].filter(Boolean)};
 }
@@ -5130,7 +5163,7 @@ const {LANES, BOT, LANE_VN, damageOf, isSquishyCarry, join, facing, softTarget, 
 const {versus} = $src_pick;
 const {nextBuys, answerTo} = $src_build;
 const {handle, how, wave, stages, stageText, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} = $src_lab;
-const {WHERE, junglePath, jungleTalk, mapPlan} = $src_map;
+const {WHERE, junglePath, jungleTalk, mapPlan, firstMinute} = $src_map;
 const {readTeam, peakOf, powerOf, rolesOf, gapsOf, ableToOpen} = $src_team;
 const {combos} = $src_why;
 const {laneLine, pairLines, jungleReason, supportLine, untilOver, rideLines, rideLane, kitOffers, coreOf, splits, done} = $src_tell;
@@ -5236,7 +5269,7 @@ const opener = has(me, 'engage') || said.startsWith('Mở giao tranh') ? me : te
 if (team.length > 3 && !opener) add(2.2, 'Đội thiếu tướng mở giao tranh: tới Rồng sớm, kiểm soát tầm nhìn và chờ địch chủ động.');
 const tempo = count(team, 'early') - count(team, 'late') - count(enemies, 'early') + count(enemies, 'late');
 if (team.length > 3 && enemies.length > 3) {
-if (tempo > 2) add(2, 'Đội ta mạnh hơn ở đầu trận: giành mục tiêu ở phút 6, tránh kéo dài trận đấu.');
+if (tempo > 2) add(2, `Đội ta mạnh hơn ở đầu trận: giành mục tiêu ở phút ${firstMinute(data)}, tránh kéo dài trận đấu.`);
 if (tempo < -2) add(2, 'Đội ta mạnh về cuối trận: nhường Rồng đầu khi thiếu người, chỉ vào hang khi đã có tầm nhìn.');
 }
 const wide = team.filter(n => has(n, 'aoe'));
@@ -5413,8 +5446,8 @@ const jobs = [['sát thương chính', p.roles.carry], ['mở giao tranh', p.rol
 const who = [...new Set(jobs.map(x => x[1]).filter(Boolean))].map(n => `${n} (${jobs.filter(x => x[1] === n).map(x => x[0]).join(', ')})`);
 if (who.length > 1) out.push(`Vai trò: ${who.join(', ')}.`);
 if (p.worry) out.push(`Điều chỉnh: ${p.worry.problem} ${p.worry.fix}`);
-const six = p.map.times.find(t => t.id === 'first');
-if (six) out.push(`Phút 6: ${six.lines[0]}`);
+const first = p.map.times.find(t => t.id === 'first');
+if (first) out.push(`Phút ${firstMinute(data)}: ${first.lines[0]}`);
 if (p.threats.length) out.push(`Đề phòng: ${(p.threats[0].met?.length ? p.threats[0].met : [p.threats[0].tip, p.threats[0].text]).filter(Boolean).join(' ')}`);
 for (const x of p.phases) { const l = [x.id === 'early' ? p.beat?.text : null, ...x.id === 'early' ? specific(p) : x.lines].filter(Boolean); if (l.length) out.push(`${x.title}: ${l.join(' ')}`); }
 return out.join('\n');
@@ -5484,6 +5517,7 @@ const {LANES, LANE_VN, facing, join, lanesOf, toYou, wordCount} = $src_base;
 const {versus} = $src_pick;
 const {makeBuild} = $src_build;
 const {makePlan, howTo, planText, specific} = $src_play;
+const {firstMinute} = $src_map;
 const {readComp} = $src_team;
 const {STAGES: MARKS, laneCombo, traits} = $src_lab;
 const {rates, seats, resolveRoles, view, evaluate, pairs, clashes, damageProfile, wrongLane} = $src_advise;
@@ -5551,11 +5585,11 @@ if (lose.length < 3 && worst) add(lose, `Mối đe dọa lớn nhất: ${worst.n
 return {win: win.slice(0, 4), lose: lose.slice(0, 4)};
 }
 
-function reminder(m) {
+function reminder(data, m) {
 const {plan, draft, team} = m, [worst] = plan.threats, of = id => plan.phases.find(p => p.id === id).lines, first = plan.map.times.find(t => t.id === 'first')?.lines ?? [], [pair] = team.pairs, head = [opener(plan, draft.lane)[0], draft.lane === 'jungle' && plan.path ? specific(plan)[0] : null].filter(Boolean), next = worst && freshOf(worst, [...head, plan.bare].filter(Boolean)), out = [], tail = s => /[.!?]$/.test(s) ? s : `${s}.`;
 const add = s => { const x = s && speak(tail(out.length ? toYou(draft.me, s) : s)); if (x && !out.some(o => o.includes(x) || x.includes(o)) && wordCount([...out, x].join(' ')) <= 138) out.push(x); };
 const at = (when, text) => text && `${when}: ${toYou(draft.me, text)}`;
-[`${draft.me}, ${draft.lane === 'jungle' ? 'đi rừng' : LANE_VN[draft.lane]}: ${plan.task.title[0].toLowerCase()}${plan.task.title.slice(1)}. ${plan.task.why ?? ''}`.trim(), at('Đầu trận', head.join(' ')), plan.worry && `${plan.worry.problem} ${plan.worry.fix}`, worst && (worst.met ? next : worst.tip ?? worst.text), at('Giao tranh', plan.bare), at('Phút 6', first[0]), at('Hướng thắng', plan.win), at('Cuối trận', of('late')[0])].forEach(add);
+[`${draft.me}, ${draft.lane === 'jungle' ? 'đi rừng' : LANE_VN[draft.lane]}: ${plan.task.title[0].toLowerCase()}${plan.task.title.slice(1)}. ${plan.task.why ?? ''}`.trim(), at('Đầu trận', head.join(' ')), plan.worry && `${plan.worry.problem} ${plan.worry.fix}`, worst && (worst.met ? next : worst.tip ?? worst.text), at('Giao tranh', plan.bare), at(`Phút ${firstMinute(data)}`, first[0]), at('Hướng thắng', plan.win), at('Cuối trận', of('late')[0])].forEach(add);
 for (const s of [plan.theirs?.beat, plan.dont, pair?.text, plan.also, first[1], ...worst?.met ? [] : [worst?.text, worst?.warn], of('gank').at(draft.lane === 'jungle' ? -1 : 0), plan.map.target, plan.map.wards[0], plan.map.steal]) if (wordCount(out.join(' ')) < 104) add(s);
 return out.join(' ');
 }
@@ -5577,7 +5611,7 @@ Object.assign(m, {
 verdict: {title: plan.task.title, why: plan.task.why, fight: plan.bare}, phases: timeline(plan, draft.lane), rivals: rivals(data, draft, plan), endings: endings(plan, team, draft.me), fight, power: plan.power,
 comps: {us: comp(names, {...draft.allies, [draft.lane]: me}, foes), them: comp(foes, draft.enemies, names)}, fit: {tier: mine.tier, reasons: mine.reasons.filter(r => !['main', 'open'].includes(r.kind) && Math.abs(r.score) >= 0.3).slice(0, 5)}, lanes: plan.lanes,
 });
-m.reminder = reminder(m);
+m.reminder = reminder(data, m);
 m.text = [`${planText(data, draft, plan)}`, `Trang bị: ${m.loadout.items.map(i => vn(i.name)).join(', ')}`, `Ngọc bổ trợ: ${m.loadout.runes.map(vn).join(', ')}`, `Phép bổ trợ: ${m.loadout.spells.map(vn).join(', ')}`].join('\n');
 const {draft: d, plan: p, ...shown} = m;
 return {...speak(shown), text: m.text.split('\n').map(speak).join('\n'), draft: d, plan: p};
@@ -5790,7 +5824,7 @@ const {coreOf, earlyPart, rideLines, SAVES} = $src_tell;
 const {goldOf} = $lab_gear;
 const {heldLine, leaveLines, takeLines} = $src_now;
 const {targets} = $src_field;
-const {numbersPlan} = $lab_now;
+const {numbersPlan, dragonCall} = $lab_now;
 const {dragonTalk} = $src_map;
 const {peakOf} = $src_team;
 const {speak} = $src_speak;
@@ -5846,6 +5880,7 @@ case 'less': return `Đội ta kém ${COUNT[b - a]} tướng: lùi về trụ, c
 case 'solo': return 'Mỗi bên chỉ còn một người: giữ trụ, không chủ động giao tranh khi chưa rõ lợi thế.';
 case 'equal': return `Hai đội còn ${COUNT[a]} tướng${mode === 'fight' ? `, địch thiếu ${who}: có thể chủ động giao tranh.` : mode === 'wait' ? `, đội ta thiếu ${who}: không chủ động giao tranh.` : ': chỉ giao tranh khi địch sai vị trí.'}`;
 case 'unknown': return 'Chưa rõ bên nào còn Trừng Phạt: ưu tiên phá trụ nếu có lính.';
+case 'missing': return 'Đang hơn người nhưng chưa rõ sức đánh hai đội. Ưu tiên phá trụ nếu có lính.';
 case 'noSmite': return `${left} nhưng đội ta thiếu Trừng Phạt của ${mate}: phá trụ thay vì vào hang.`;
 case 'few': return `${left}: phá trụ gần nhất, chưa đủ người để lấy Baron.`;
 case 'dragon': return `Địch thiếu ${join(down)}${no}: lấy Rồng hoặc phá trụ, Baron cần địch mất thêm ${COUNT[need]} tướng.`;
@@ -5875,7 +5910,7 @@ const spare = (scene, covered) => scene && {...scene, lines: scene.lines.filter(
 function runLive(data, m, live) {
 const {draft} = m, core = data.core && coreOf(data), power = live.ally && core ? role(core, live.ally, Object.keys(draft.allies).find(l => draft.allies[l] === live.ally))?.harm : 0, strong = [live.foe, power >= CARRIES && live.ally].filter(Boolean), at = {...draft, strong}, plan = strong.length ? makePlan(data, at) : m.plan, advice = [], add = (tag, about, lines) => lines.filter(Boolean).map(s => toYou(draft.me, s)).forEach((text, i) => { if (!advice.some(x => x.text === text)) advice.push({tag: i ? null : tag, about, text}); });
 const numbers = numbersPlan(core, at, live.away), {mode, prize, smite} = numbers, verdict = m.them.length ? situation(numbers) : null;
-const solo = numbers.reason === 'solo', here = side => Object.fromEntries(Object.entries(draft[side]).filter(([, n]) => !live.away.includes(n))), now = {...at, allies: here('allies'), enemies: here('enemies'), live: true, leave: mode === 'leave', weak: live.self === 'behind'}, foes = Object.keys(now.enemies).length;
+const solo = numbers.reason === 'solo', here = side => Object.fromEntries(Object.entries(draft[side]).filter(([, n]) => !live.away.includes(n))), now = {...at, allies: here('allies'), enemies: here('enemies'), live: true, leave: mode === 'leave' || mode === 'wait', weak: live.self === 'behind'}, foes = Object.keys(now.enemies).length;
 const moment = live.away.length ? makePlan(data, now) : plan;
 const fed = live.foe && !live.away.includes(live.foe) && !solo && mode !== 'take' ? whenFed(data, now, moment, live.foe, m.loadout?.spells) : null;
 const counter = live.foe && live.away.length ? answerTo(data, at, live.foe) : fed;
@@ -5885,11 +5920,14 @@ if (!solo && live.self !== 'even' && (foes || !m.them.length)) add(live.self ===
 const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
 if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !l.startsWith('Không đấu tay đôi')));
 if (live.ally && mode !== 'take' && !solo) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
-const covered = fed ? fed.lines.join(' ') : '', leave = foes && mode === 'leave' ? spare(leaveLines(data, now), covered) : null, take = mode === 'take' ? takeLines(data, now, prize, smite) : null, sure = solo ? {title: 'Giữ trụ', lines: []} : leave ?? take;
-const scene = foes && !leave && !solo ? moment : null, lab = foes && !sure ? fightLines(data, now, covered) ?? rideLines(data, now) : null;
-const open = lab && mode !== 'wait' && draft.lane === 'jungle' && live.away.includes(draft.enemies.jungle) ? 'Người đi rừng địch vắng mặt: lấy quái rừng địch nếu có tầm nhìn và chưa có mục tiêu lớn.' : null;
+const covered = fed ? fed.lines.join(' ') : '';
+const leave = foes && now.leave && !solo ? spare(leaveLines(data, now), covered) : null;
+const take = mode === 'take' ? takeLines(data, now, prize, smite) : null;
+const sure = solo ? {title: 'Giữ trụ', lines: []} : mode === 'wait' ? {title: 'Chờ đồng đội trở lại', lines: leave?.lines ?? []} : now.leave ? leave ?? {title: 'Rút về trụ', lines: []} : take;
+const scene = foes && !now.leave ? moment : null, lab = foes && !sure ? fightLines(data, now, covered) ?? rideLines(data, now) : null;
+const open = lab && draft.lane === 'jungle' && live.away.includes(draft.enemies.jungle) ? 'Người đi rừng địch vắng mặt: lấy quái rừng địch nếu có tầm nhìn và chưa có mục tiêu lớn.' : null;
 const clash = !m.them.length ? null : {verdict, title: sure ? sure.title : scene && scene.kind !== 'split' ? scene.task.title : null, lines: (sure?.lines ?? (open ? [...lab.lines.slice(0, 2), open] : foes ? lab?.lines ?? [scene.bare] : [])).map(s => toYou(draft.me, s)).filter(t => !advice.some(x => x.text === t)), targets: scene ? targets(data, now, scene).slice(0, 3).map(t => take ? {...t, act: scene.ward && scene.poke ? `Nhắm ${scene.poke} khi tới tranh` : 'Hạ khi tới tranh'} : t) : []};
-const short = ['leave', 'wait'].includes(mode), dragon = live.dragon && core ? dragonTalk(data, draft, now, live.dragon, {short, press: live.team !== 'behind' && !short}).map(s => toYou(draft.me, s)) : [];
+const dragon = live.dragon && core ? dragonTalk(data, draft, now, live.dragon, dragonCall(numbers, live.team)).map(s => toYou(draft.me, s)) : [];
 return speak({advice, clash, dragon, kit: kitNow(data, at, live, counter)});
 }
 

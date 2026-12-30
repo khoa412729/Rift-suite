@@ -8,7 +8,7 @@ import {coreOf, earlyPart, rideLines, SAVES} from './tell.js';
 import {goldOf} from '../../lab/gear.js';
 import {heldLine, leaveLines, takeLines} from './now.js';
 import {targets} from './field.js';
-import {numbersPlan} from '../../lab/now.js';
+import {numbersPlan, dragonCall} from '../../lab/now.js';
 import {dragonTalk} from './map.js';
 import {peakOf} from './team.js';
 import {speak} from './speak.js';
@@ -73,6 +73,7 @@ function situation({a, b, reason, mode, who, lost, down, mate, foe, smite, need}
     case 'solo': return 'Mỗi bên chỉ còn một người: giữ trụ, không chủ động giao tranh khi chưa rõ lợi thế.';
     case 'equal': return `Hai đội còn ${COUNT[a]} tướng${mode === 'fight' ? `, địch thiếu ${who}: có thể chủ động giao tranh.` : mode === 'wait' ? `, đội ta thiếu ${who}: không chủ động giao tranh.` : ': chỉ giao tranh khi địch sai vị trí.'}`;
     case 'unknown': return 'Chưa rõ bên nào còn Trừng Phạt: ưu tiên phá trụ nếu có lính.';
+    case 'missing': return 'Đang hơn người nhưng chưa rõ sức đánh hai đội. Ưu tiên phá trụ nếu có lính.';
     case 'noSmite': return `${left} nhưng đội ta thiếu Trừng Phạt của ${mate}: phá trụ thay vì vào hang.`;
     case 'few': return `${left}: phá trụ gần nhất, chưa đủ người để lấy Baron.`;
     case 'dragon': return `Địch thiếu ${join(down)}${no}: lấy Rồng hoặc phá trụ, Baron cần địch mất thêm ${COUNT[need]} tướng.`;
@@ -109,7 +110,7 @@ const spare = (scene, covered) => scene && {...scene, lines: scene.lines.filter(
 export function runLive(data, m, live) {
   const {draft} = m, core = data.core && coreOf(data), power = live.ally && core ? role(core, live.ally, Object.keys(draft.allies).find(l => draft.allies[l] === live.ally))?.harm : 0, strong = [live.foe, power >= CARRIES && live.ally].filter(Boolean), at = {...draft, strong}, plan = strong.length ? makePlan(data, at) : m.plan, advice = [], add = (tag, about, lines) => lines.filter(Boolean).map(s => toYou(draft.me, s)).forEach((text, i) => { if (!advice.some(x => x.text === text)) advice.push({tag: i ? null : tag, about, text}); });
   const numbers = numbersPlan(core, at, live.away), {mode, prize, smite} = numbers, verdict = m.them.length ? situation(numbers) : null;
-  const solo = numbers.reason === 'solo', here = side => Object.fromEntries(Object.entries(draft[side]).filter(([, n]) => !live.away.includes(n))), now = {...at, allies: here('allies'), enemies: here('enemies'), live: true, leave: mode === 'leave', weak: live.self === 'behind'}, foes = Object.keys(now.enemies).length;
+  const solo = numbers.reason === 'solo', here = side => Object.fromEntries(Object.entries(draft[side]).filter(([, n]) => !live.away.includes(n))), now = {...at, allies: here('allies'), enemies: here('enemies'), live: true, leave: mode === 'leave' || mode === 'wait', weak: live.self === 'behind'}, foes = Object.keys(now.enemies).length;
   // Người vắng mặt chỉ ảnh hưởng đến món mua cho cả trận. Lời dặn dùng chiêu chỉ xét người đang có mặt.
   const moment = live.away.length ? makePlan(data, now) : plan;
   const fed = live.foe && !live.away.includes(live.foe) && !solo && mode !== 'take' ? whenFed(data, now, moment, live.foe, m.loadout?.spells) : null;
@@ -122,11 +123,15 @@ export function runLive(data, m, live) {
   const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
   if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !l.startsWith('Không đấu tay đôi')));
   if (live.ally && mode !== 'take' && !solo) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
-  const covered = fed ? fed.lines.join(' ') : '', leave = foes && mode === 'leave' ? spare(leaveLines(data, now), covered) : null, take = mode === 'take' ? takeLines(data, now, prize, smite) : null, sure = solo ? {title: 'Giữ trụ', lines: []} : leave ?? take;
-  const scene = foes && !leave && !solo ? moment : null, lab = foes && !sure ? fightLines(data, now, covered) ?? rideLines(data, now) : null;
+  const covered = fed ? fed.lines.join(' ') : '';
+  // Đã quyết định chờ thì chỉ nêu cách giữ người và thoát khi bị ép, không mở giao tranh theo đội hình trước trận.
+  const leave = foes && now.leave && !solo ? spare(leaveLines(data, now), covered) : null;
+  const take = mode === 'take' ? takeLines(data, now, prize, smite) : null;
+  const sure = solo ? {title: 'Giữ trụ', lines: []} : mode === 'wait' ? {title: 'Chờ đồng đội trở lại', lines: leave?.lines ?? []} : now.leave ? leave ?? {title: 'Rút về trụ', lines: []} : take;
+  const scene = foes && !now.leave ? moment : null, lab = foes && !sure ? fightLines(data, now, covered) ?? rideLines(data, now) : null;
   // Chỉ biết người đi rừng vắng mặt, chưa biết vị trí những địch khác.
-  const open = lab && mode !== 'wait' && draft.lane === 'jungle' && live.away.includes(draft.enemies.jungle) ? 'Người đi rừng địch vắng mặt: lấy quái rừng địch nếu có tầm nhìn và chưa có mục tiêu lớn.' : null;
+  const open = lab && draft.lane === 'jungle' && live.away.includes(draft.enemies.jungle) ? 'Người đi rừng địch vắng mặt: lấy quái rừng địch nếu có tầm nhìn và chưa có mục tiêu lớn.' : null;
   const clash = !m.them.length ? null : {verdict, title: sure ? sure.title : scene && scene.kind !== 'split' ? scene.task.title : null, lines: (sure?.lines ?? (open ? [...lab.lines.slice(0, 2), open] : foes ? lab?.lines ?? [scene.bare] : [])).map(s => toYou(draft.me, s)).filter(t => !advice.some(x => x.text === t)), targets: scene ? targets(data, now, scene).slice(0, 3).map(t => take ? {...t, act: scene.ward && scene.poke ? `Nhắm ${scene.poke} khi tới tranh` : 'Hạ khi tới tranh'} : t) : []};
-  const short = ['leave', 'wait'].includes(mode), dragon = live.dragon && core ? dragonTalk(data, draft, now, live.dragon, {short, press: live.team !== 'behind' && !short}).map(s => toYou(draft.me, s)) : [];
+  const dragon = live.dragon && core ? dragonTalk(data, draft, now, live.dragon, dragonCall(numbers, live.team)).map(s => toYou(draft.me, s)) : [];
   return speak({advice, clash, dragon, kit: kitNow(data, at, live, counter)});
 }

@@ -121,6 +121,13 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 - Đọc lại 9 phép, tách hồi lượt Trừng Phạt khỏi hồi giữa hai lần dùng và cộng dồn tài nguyên. Khớp lại trên 389 cặp cho cùng trọng số như #51. Đúng chiều còn 370/500, nhóm cất riêng 75/111. Giữ sửa theo nguồn.
 - Còn ước lượng chia đôi sát thương chuẩn của Gwen, Rek'Sai và Vel'Koz, dấu hỏi ở Catalyst of Aeons và Fleet Footwork. Chưa phát hiện số từ bản PC qua các phép đối chiếu này. Chưa thể loại trừ trên mọi chi tiết.
 
+### Quyết định khi thiếu người và tranh mục tiêu
+
+- [#53](https://github.com/khoa412729/Rift-suite/pull/53) đã gộp ở `ea3b64a`. Tám ca mới về địa hình, giờ, người có mặt và lời dặn trái nhau đều tái hiện được lỗi trước khi sửa. Đổi riêng giờ Rồng và Sứ Giả sang phút 7 thì cả lời nhắc cuối trận phải đổi. Nếu lệch giờ thì bỏ luật đổi chéo áp dụng cho cùng thời điểm.
+- Khi địa hình có lợi như nhau, không chọn bên ta vì được xét trước. Cảnh báo vào hang giờ theo khống chế nhiều mục tiêu của chiêu cuối trong Core, kể cả Fizz. Việc cắm Mắt Kiểm Soát xét cơ chế tiếp cận ẩn mình theo [Riot 3.2](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-2/).
+- Khi đã phải chờ, rút hay đổi mục tiêu, bỏ lệnh tranh Rồng xung đột. Trong mẫu Maokai hỗ trợ, hai bên còn bốn người, Lab đã kết luận chờ Sylas nhưng Strat vẫn dặn mở vào Karma. Nay nói cách thoát nếu bị ép, không chỉ đích để lao vào. Không khuyên tiêu Trừng Phạt lúc vào hang khi chưa biết số lượt. Không nêu ngưỡng lấy Baron từ hai người đi rừng.
+- Sức đánh Baron là so sánh tương đối với đội thường gặp. Hai hoặc ba người địch vắng chỉ là mốc kinh nghiệm. Chưa biết máu hiện tại, thời gian hồi sinh, vị trí, tầm nhìn và số lượt phép. Chưa có cơ sở dự đoán bao nhiêu giây hạ xong hay chắc chắn lấy được mục tiêu.
+
 ## Các chặng
 
 Chặng nào cũng phải làm app đổi thấy được. Chặng sau chỉ bắt đầu khi chặng trước đạt mốc. File HTML chỉ gửi cho chủ dự án khi xong hết các chặng (quyết định ngày 25/12/2026); bản trong repo vẫn được dựng lại ở mỗi chặng để kiểm thử.

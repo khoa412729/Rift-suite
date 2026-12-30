@@ -50,3 +50,8 @@ test('địa hình mới giúp chiêu nào', () => {
   assert.match(groundOf(core, plain, five(['Ornn', "Kha'Zix", 'Zed', 'Jinx', 'Lulu']), 'Infernal').who, /Zed|Kha'Zix/);
   assert.equal(groundOf(core, five(['Teemo', 'Graves', 'Lux', 'Jinx', 'Lulu']), five(['Mordekaiser', 'Nunu & Willump', 'Orianna', 'Ashe', 'Nami']), 'Infernal'), null, 'không ai lao vào được từ xa thì không nói');
 });
+
+test('cùng lợi ích địa hình thì thứ tự đưa đội vào không quyết định bên được lợi hơn', () => {
+  const a = five(['Darius', 'Evelynn', 'Orianna', 'Jinx', 'Pyke']);
+  for (const kind of ['Ocean', 'Mountain', 'Infernal']) assert.equal(groundOf(core, a, a, kind), null);
+});

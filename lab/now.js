@@ -92,7 +92,16 @@ export function numbersPlan(core, draft, away) {
   if (!mate || !foe) return {...more, reason: 'unknown'};
   if (lost.includes(mate) && more.smite && a > 2 && down.length > 1) return {...more, reason: 'noSmite'};
   if (a < 3) return {...more, reason: 'few'};
+  // Người chưa nhập không phải người đã rời giao tranh. Chưa biết sức đánh thì không nêu ngưỡng Baron.
+  if ([draft.me, ...Object.values(draft.allies), ...Object.values(draft.enemies)].filter(n => known(core, n)).length < 10) return {...more, reason: 'missing'};
   const team = Object.fromEntries([[draft.lane, draft.me], ...Object.entries(draft.allies).filter(([, n]) => !lost.includes(n))]);
   const need = baronLosses(core, team) - down.length;
   return need > 0 ? {...more, reason: 'dragon', need} : {...more, reason: 'baron', prize: 'Baron'};
+}
+
+/** Giá trị của bùa Rồng vẫn hữu ích khi đã có chỉ thị khác, nhưng không ra hai lệnh tranh mục tiêu cùng lúc. */
+export function dragonCall({reason, mode}, team) {
+  const info = mode === 'wait' || mode === 'leave' || ['baron', 'noSmite', 'unknown', 'missing', 'few', 'clear'].includes(reason);
+  const short = info || team === 'behind';
+  return {info, short, press: !short};
 }

@@ -70,3 +70,45 @@ test('mọi tập người vắng của một trận đủ đội hình đều t
     }
   }
 });
+
+test('mất người đi rừng, lời về Rồng không được vừa gọi phá trụ vừa ưu tiên tranh trong hang', () => {
+  const m = game({lane: 'dragon', me: 'Draven', allies: {baron: 'Tryndamere', jungle: "Kha'Zix", mid: 'Zed', support: 'Pyke'}, enemies: {baron: 'Ornn', jungle: 'Sion', mid: 'Galio', dragon: "Cho'Gath", support: 'Braum'}});
+  for (const down of [['Ornn', 'Galio'], ['Ornn', 'Galio', 'Braum']]) {
+    const x = play(m, {dragon: 'Infernal', away: ["Kha'Zix", ...down]});
+    assert.match(x.clash.verdict, /phá trụ/);
+    assert.ok(x.dragon.length, 'vẫn giải thích giá trị của Rồng');
+    assert.doesNotMatch(x.dragon.join(' '), /ưu tiên tranh|lao vào|mới giao tranh/);
+  }
+});
+
+test('người đi rừng địch vắng còn tướng khác thì không tự giả định được tiêu Trừng Phạt lúc vào hang', () => {
+  const x = play(game(), {away: ['Malphite', 'Lee Sin', 'Leona']});
+  assert.equal(x.clash.title, 'Lấy Baron');
+  assert.doesNotMatch(orders(x), /Dùng Trừng Phạt ngay/);
+  assert.match(orders(x), /Trừng Phạt.*kết liễu/);
+});
+
+test('chỉ biết hai người đi rừng thì chưa đủ căn cứ để gọi Baron hay đếm số người phải hạ', () => {
+  const m = game({allies: {jungle: 'Vi'}, lane: 'mid', me: 'Bard', enemies: {jungle: 'Darius', mid: 'Veigar'}});
+  const x = play(m, {away: ['Darius']});
+  assert.match(x.clash.verdict, /chưa rõ|chưa đủ/i);
+  assert.doesNotMatch(x.clash.verdict, /Baron cần|lấy Baron/i);
+});
+
+test('đang kém hai người thì không bảo vượt sông lấy trụ đối diện, kể cả Rồng có lợi cho đối thủ', () => {
+  const m = game({lane: 'support', me: 'Braum', allies: {baron: 'Ornn', jungle: 'Sion', mid: 'Galio', dragon: "Cho'Gath"}, enemies: {baron: 'Tryndamere', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Draven', support: 'Pyke'}});
+  const x = play(m, {dragon: 'Infernal', away: ['Ornn', 'Sion']});
+  assert.match(x.clash.verdict, /lùi/);
+  assert.match(x.dragon.join(' '), /Draven/);
+  assert.doesNotMatch(x.dragon.join(' '), /lấy trụ|tranh|lao vào|phục kích/);
+});
+
+test('bằng người nhưng đã quyết định chờ chủ lực thì không giao nhiệm vụ mở giao tranh', () => {
+  const m = game({me: 'Maokai', lane: 'support', allies: {baron: 'Tryndamere', jungle: 'Dr. Mundo', mid: 'Sylas', dragon: 'Ashe'}, enemies: {baron: 'Fiora', jungle: 'Vi', mid: 'Karma', dragon: 'Lucian', support: 'Senna'}});
+  assert.match(m.verdict.title, /Mở giao tranh/);
+  const x = play(m, {away: ['Sylas', 'Lucian']});
+  assert.match(x.clash.verdict, /không chủ động giao tranh/);
+  assert.doesNotMatch(orders(x), /Mở giao tranh|lao vào Karma/);
+  assert.deepEqual(x.clash.targets, []);
+  assert.ok(x.clash.lines.some(l => /chiêu|rút|chặn/.test(l)));
+});
