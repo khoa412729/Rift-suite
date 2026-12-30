@@ -133,3 +133,27 @@ test('người không tự tiếp cận được thì không bị bảo tiếp c
     if (['dragon', 'support'].includes(m.draft.lane) && data.champions[m.me].tags.includes('ranged')) for (const t of l) assert.match(t, new RegExp(`để (${Object.values(m.draft.allies).join('|')}) `), `#${i} ${m.me}: ${t}`);
   }
 });
+
+test('đã dặn đánh người gần nhất thì không xếp tuyến sau phía trên mục tiêu trên sơ đồ', () => {
+  for (const seed of [81647, 81675, 81844, 81869, 81887, 81905, 81942]) {
+    const m = M.runMatch(data, randomMatch(seed, {roles: true})), aim = M.field(data, m).links.find(l => l.kind === 'mine');
+    assert.match(m.verdict.title, /gần nhất/, String(seed));
+    assert.equal(m.targets[0].name, aim.to, String(seed));
+    assert.match(m.targets[0].act, /gần nhất/);
+    assert.ok(!m.targets.some(t => /Ưu tiên hạ gục/.test(t.act)));
+  }
+});
+
+test('đích có chiêu thoát hoặc tự vệ thì không gán là đứng yên chỉ vì nhãn tay', () => {
+  for (const [seed, name] of [[81600, 'Ziggs'], [81614, 'Aurelion Sol'], [81625, 'Teemo'], [81630, 'Mel']]) {
+    const m = M.runMatch(data, randomMatch(seed, {roles: true})), t = m.targets.find(t => t.name === name);
+    assert.doesNotMatch(t.why, /không có chiêu cơ động/, name);
+    assert.match(t.why, /chiêu 2/, name);
+  }
+});
+
+test('chọn để xem một tướng đánh xa không khiến họ biết áp sát', () => {
+  const m = M.runMatch(data, randomMatch(81600, {roles: true}));
+  const focus = M.field(data, m, 'Ziggs');
+  assert.ok(!focus.links.some(l => l.from === 'Ziggs' && l.text.includes('áp sát')));
+});

@@ -198,13 +198,39 @@ export function stages(data, us, foes, lane) {
 export const edgeOf = (marks, countered) => { const s = marks.reduce((x, y) => x + y, 0); return Math.abs(s) >= (countered ? 1 : 2) ? Math.sign(s) : 0; };
 
 const FROM = ['ngay từ đầu', 'từ cấp 3', 'từ cấp 5', 'khi có trang bị đầu'], BEFORE = ['', 'trước cấp 3', 'trước cấp 5', 'trước khi có trang bị đầu'];
-/** Bốn mốc viết thành câu, cho bản chép ra chữ. Hai bên ngang nhau thì không nói. */
+/** Các đoạn liên tiếp cùng dấu. Mốc cân sức chấm dứt đoạn chứ không tự kéo dài lợi thế. */
+const windows = marks => {
+  const out = [];
+  marks.forEach((side, i) => {
+    if (!side) return;
+    if (i && marks[i - 1] === side) out.at(-1).end = i;
+    else out.push({side, start: i, end: i});
+  });
+  return out;
+};
+const span = ({start, end}) => {
+  if (end === 3) return FROM[start];
+  if (!start) return BEFORE[end + 1];
+  return start === end ? `ở ${STAGES[start].toLowerCase()}` : 'ở cấp 3–5';
+};
+export const stageSpan = (marks, side) => windows(marks).filter(w => w.side === side).map(w => w.start === 0 && w.end === 0 ? 'ở cấp 1–2' : span(w)).join(' và ');
+
+/** Bốn mốc viết thành câu cho kèo đối đầu và bản chép ra chữ. */
 export function stageText(marks, foe) {
-  const up = marks.indexOf(1), down = marks.indexOf(-1), end = x => marks.lastIndexOf(x) + 1;
-  if (up < 0 && down < 0) return null;
-  if (down < 0) return up ? `Trao đổi cầm chừng với ${foe} lúc đầu, chủ động giao tranh ${FROM[up]}.` : end(1) > 3 ? `Có lợi thế trước ${foe} ngay từ đầu, gây áp lực liên tục.` : `Gây áp lực lên ${foe} ${BEFORE[end(1)]}, sau đó hai bên cân sức.`;
-  if (up < 0) return down ? `Giao tranh với ${foe} ${BEFORE[down]}, sau mốc đó ${foe} mạnh hơn.` : end(-1) > 3 ? `${foe} có lợi thế ngay từ đầu: giữ máu, chấp nhận nhường lính.` : `Nhường ${foe} ${BEFORE[end(-1)]}, sau đó hai bên cân sức.`;
-  return up < down ? `Gây áp lực lên ${foe} ${BEFORE[down]}, sau đó tránh đấu tay đôi.` : `Nhường ${foe} ${BEFORE[up]}, sau đó chủ động giao tranh.`;
+  const parts = windows(marks);
+  if (!parts.length) return null;
+  const [a, b] = parts, press = a.side > 0, first = press ? `Gây áp lực lên ${foe}` : `Nhường ${foe}`;
+  if (parts.length === 1) {
+    if (!a.start && a.end === 3) return press ? `Có lợi thế trước ${foe} ngay từ đầu, gây áp lực liên tục.` : `${foe} có lợi thế ngay từ đầu: giữ máu, chấp nhận nhường lính.`;
+    return `${first} ${span(a)}${a.end < 3 ? ', sau đó hai bên cân sức' : ''}.`;
+  }
+  if (parts.every(w => w.side === a.side)) return `${first} ${stageSpan(marks, a.side)}.`;
+  if (parts.length === 2) {
+    const next = a.end + 1 === b.start && b.end === 3 ? press ? 'tránh đấu tay đôi' : 'chủ động giao tranh' : `${press ? 'lùi' : 'ép lại'} ${span(b)}`;
+    return `${first} ${span(a)}, sau đó ${next}.`;
+  }
+  const at = ['cấp 1–2', 'cấp 3–4', 'cấp 5', 'có trang bị đầu'];
+  return `Gặp ${foe}, ${marks.flatMap((x, i) => x ? [`${at[i]} ${x > 0 ? 'ép' : 'nhường'}`] : []).join(', ')}.`;
 }
 
 /** Trao đổi với đối thủ này bằng cách nào: tầm đánh trước, rồi tới kiểu trao đổi của hai bên, luôn gắn với chiêu cần chờ. */
