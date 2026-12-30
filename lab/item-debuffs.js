@@ -13,7 +13,7 @@ export function shieldRate(u, f, group) {
 /** Một lần tác động của món lên tướng địch. receivedAttack là đòn của tướng đó vào người mặc. */
 export function itemDebuff(core, u, name, e) {
   const i = u.parts.indexOf(name), f = u.fx[i];
-  if (!f || e?.target !== 'champion') return null;
+  if (!f || e?.target !== 'champion' || e.spellShieldBlocked) return null;
   const {grievous, antishield, physhit, magichit, tradehit, groupcut} = f.effects;
   if (grievous && u.kept('grievous', i)) {
     const applied = tradehit && e.source === 'receivedAttack' || outgoing(e) && (tradehit || physhit && e.type === 'p' || magichit && e.type === 'm');
@@ -30,6 +30,19 @@ export function itemDebuff(core, u, name, e) {
 export function itemProtection(core, u, e, values) {
   const elapsed = e?.elapsed ?? 0, {existing, fresh, heal} = values ?? {};
   if (e?.target !== 'champion' || ![elapsed, existing, fresh, heal].every(amount)) return null;
+  if (e.spellShieldBlocked === true) {
+    // Đòn bị chặn không làm mới lần kích trước của cùng Kiếm Ác Xà.
+    if (e.previousHitAgo != null && !amount(e.previousHitAgo)) return null;
+    let rate = 0;
+    if (fresh && e.previousHitAgo != null) {
+      const i = u.parts.findIndex(n => core.shop?.effects?.[n]?.blockedBySpellShield);
+      const span = u.fx[i]?.effects.antishield?.[0].for;
+      if (span && u.kept('antishield', i) && elapsed + e.previousHitAgo < mid(span)) {
+        rate = shieldRate(u, u.fx[i], false);
+      }
+    }
+    return {existing, fresh: fresh * (1 - rate / 100), heal};
+  }
   const dealt = e.source !== 'receivedAttack';
   if (dealt && !outgoing(e)) return null;
   let before = 0, after = 0, wounds = 0, cut = false;
@@ -42,10 +55,31 @@ export function itemProtection(core, u, e, values) {
     if (!effect) continue;
     if (effect.grievous && elapsed < effect.seconds) wounds = Math.max(wounds, effect.grievous);
     if (!effect.antishield || !(existing || fresh)) continue;
-    if (cut || existing && typeof e.alreadyAffected !== 'boolean') return null;
+    // previousHitAgo là lần kích trước của cùng nội tại trên chính đích này.
+    let affected = e.alreadyAffected;
+    if (e.previousHitAgo != null && core.shop?.effects?.[name]?.refreshes) {
+      if (!amount(e.previousHitAgo)) return null;
+      const prior = e.previousHitAgo < effect.seconds;
+      if (affected != null && affected !== prior) return null;
+      affected = prior;
+    }
+    if (cut || existing && typeof affected !== 'boolean') return null;
     cut = true;
-    if (effect.cutsExisting && !e.alreadyAffected) before = effect.antishield;
+    if (effect.cutsExisting && !affected) before = effect.antishield;
     if (elapsed < effect.seconds) after = effect.antishield;
   }
   return {existing: existing * (1 - before / 100), fresh: fresh * (1 - after / 100), heal: heal * (1 - wounds / 100)};
+}
+
+/** Một khiên hấp thụ được loại sát thương này. damage đã qua kháng, chưa trừ lá chắn.
+ * Tách phần bị phá với phần chính đòn trúng đã tiêu hao. Không suy thứ tự của Đinh Ba. */
+export function shieldImpact(core, u, name, e) {
+  const rule = core.shop?.effects?.[name];
+  if (!rule?.beforeDamage || !u.parts.includes(name) || !amount(e?.existing) || e.target !== rule.target || !outgoing(e)) return null;
+  if (e.spellShieldBlocked && rule.blockedBySpellShield) return {removed: 0, absorbed: 0, remaining: e.existing, through: 0};
+  if (!itemDebuff(core, u, name, e)?.antishield) return null;
+  const net = itemProtection(core, u, e, {existing: e.existing, fresh: 0, heal: 0});
+  if (!net) return null;
+  const absorbed = Math.min(net.existing, e.damage);
+  return {removed: e.existing - net.existing, absorbed, remaining: net.existing - absorbed, through: e.damage - absorbed};
 }

@@ -281,7 +281,7 @@
   "Divine Sunderer": {"structureRatio": 0.5, "damageFloorBaseAD": 1.25, "monsterCapBaseAD": 2.25, "healFloorBaseAD": [0.9,0.5], "healTarget": "champion"},
   "Essence Reaver": {"structureRatio": null, "critFlatCap": 80, "manaRestore": 0.5, "manaBasis": null},
   "Dusk and Dawn": {"structureRatio": 0.5, "onHitRepeat": 1, "delay": 0.2},
-  "Serpent's Fang": {"target": "champion", "cutsExisting": true, "refreshOrder": null},
+  "Serpent's Fang": {"target": "champion", "cutsExisting": true, "refreshOrder": null, "refreshes": true, "beforeDamage": true, "blockedBySpellShield": true},
   "Serylda's Grudge": {"on": ["ability","empowered"], "thresholdSample": null},
   "Stormsurge": {"target": "champion", "areaRadius": null}
  },

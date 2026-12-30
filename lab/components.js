@@ -17,6 +17,14 @@ function damage(core, f, level, type, when) {
   return level === 1 ? v[0] : level && level === core.levels?.gains?.length ? v[1] : null;
 }
 
+// Riot 7.2 ghi tổng 15 trong 3 giây và ghi thêm 45 cho quái. Mặc định cộng, không suy ra nhịp từ ảnh.
+export function ashTotal(r, monster) {
+  if (!r || !nonnegative(r.magicAt72)) return null;
+  if (!monster) return r.magicAt72;
+  if (!nonnegative(r.monsterMagicAt72) || ![true, false, null].includes(r.monsterReplacesBase)) return null;
+  return r.monsterMagicAt72 + (r.monsterReplacesBase ? 0 : r.magicAt72);
+}
+
 /** attack là đòn đã thực hiện, attackHit là đòn đã trúng. remaining là giây hồi còn lại trước sự kiện.
  *  Tách lần đánh giảm hồi và lần gây sát thương, chưa áp đặt thứ tự khi cả hai cùng xảy ra. */
 export function componentEvent(core, name, e) {
@@ -48,8 +56,16 @@ export function componentEvent(core, name, e) {
       return {remaining: Math.max(0, e.remaining - r.cooldownReductionPerAttack)};
     case 'damagingAbility':
     case 'empoweredAttack':
-      // Ảnh và Riot 7.2 ghi khác số. Giữ thời gian đốt, chưa biết tổng hay nhịp trên từng loại đích.
-      if (r?.trigger === e.kind && target(e.target) && positive(f.over) && !f.damage.length) return {magic: null, over: f.over};
+      if (r?.trigger === e.kind && positive(f.over) && !f.damage.length) {
+        const monster = ['monster', 'largeMonster', 'epic'].includes(e.target);
+        if (!monster && !target(e.target) || e.spellShieldBlocked) return null;
+        if (e.damage === undefined) return {magic: null, over: f.over};
+        const magic = ashTotal(r, monster);
+        if (!positive(e.damage) || magic == null) return null;
+        const result = {magic, over: f.over};
+        if (monster && r.monsterReplacesBase == null) result.assumedAdditional = true;
+        return result;
+      }
       if (!r?.on?.includes(e.kind) || e.target !== r.target || e.ready !== true) return null;
       break;
     case 'levelUp':

@@ -5,6 +5,7 @@ import {locksOf} from './fight.js';
 import {control, freedBy, residualAtUse, durationLeft, readyPurges, armorShield, purifySelf, immuneShare, afterCleanse, fixedControl} from './defense.js';
 import {hasteFor, sharedCarve} from './attack-items.js';
 import {energyProcs, dashEvent} from './mobility.js';
+import {ashTotal} from './components.js';
 import {itemProtection, shieldRate} from './item-debuffs.js';
 import {combatBonus, averageShred, targetedMagic} from './magic-items.js';
 import {fighterEffect} from './fighter-items.js';
@@ -253,6 +254,11 @@ function force(core, x, time = T) {
     if (f.effects.momentum && x.state?.momentum != null) times.o = x.momentum(f);
     // Một chiêu trúng nhiều lần chỉ kích một lần lên cùng tướng, không kích lên mục tiêu lớn.
     const rule = core.shop?.effects?.[x.parts[i]], single = rule?.perTargetPerUse;
+    // Tro Tàn lưu tổng, không nhân thêm thời lượng như Đuốc và Liandry.
+    if (rule?.trigger === 'damagingAbility' && rule.magicAt72 != null && f.over && x.kept('plain', i)) {
+      const total = ashTotal(rule, still);
+      if (total > 0 && directHits > 0) hurt({flat: total, part: 0}, sustained(directHits, f.over, time), 'm', {dot: true});
+    }
     if (single) {
       if (still) return;
       times.c = spellHits * single;
@@ -634,8 +640,12 @@ export function effort(core, u, team, front, focus = FOCUS) {
     const actualHeal = healed[i] + foes[i].received * OWN * dealt * (foes[i].u.force?.recover ?? 0);
     // shielded chỉ gồm khiên từ bộ chiêu. Khiên trang bị cần lượng đã quan sát trên đúng đích.
     const shield = u.state?.equipmentShield;
-    const net = shield && shield.id === foes[i].name && itemProtection(core, u, shield.hit, {existing: shield.existing, fresh: shield.fresh, heal: 0});
-    const extra = net ? net.existing + net.fresh : 0;
+    // Thiếu lịch sử hoặc nhiều nguồn chưa biết thứ tự thì vẫn giữ khiên quan sát được.
+    let extra = 0;
+    if (shield && shield.id === foes[i].name && [shield.existing, shield.fresh].every(n => Number.isFinite(n) && n >= 0)) {
+      const net = itemProtection(core, u, shield.hit, {existing: shield.existing, fresh: shield.fresh, heal: 0}) ?? shield;
+      extra = net.existing + net.fresh;
+    }
     pace += aim[i] / sum * dealt / T / (foes[i].u.hp + actualHeal * (1 - own.activeCut) + shielded[i] * (1 - own.leak) + extra);
   }
   return {pace, real};
