@@ -16,7 +16,9 @@ const FOES = {
   divers: five(['Camille', 'Irelia'], ["Kha'Zix", 'Rengar'], ['Zed', 'Fizz'], ['Samira', 'Lucian'], ['Pyke', 'Pantheon']),
   calm: five(['Teemo', 'Gnar'], ["Kha'Zix", 'Graves'], ['Lux', 'Ziggs'], ['Ezreal', 'Caitlyn'], ['Janna', 'Milio']),
   mixed: five(['Rumble', 'Kennen'], ["Kha'Zix", 'Rengar'], ['Syndra', 'Annie'], ['Ezreal', 'Lucian'], ['Zyra', 'Brand']),
-}, MATES = five(['Ornn', 'Malphite'], ['Vi', 'Lee Sin'], ['Orianna', 'Ahri'], ['Jinx', 'Caitlyn'], ['Lulu', 'Nami']);
+};
+// Ornn và Malphite có thể cùng nằm ở đội địch nên đường Baron cần người thứ ba.
+const MATES = five(['Ornn', 'Malphite', 'Garen'], ['Vi', 'Lee Sin'], ['Orianna', 'Ahri'], ['Jinx', 'Caitlyn'], ['Lulu', 'Nami']);
 export const KINDS = {
   tank: ['tank'], guard: ['tsup', 'tpeel'], fighter: ['fig', 'jug', 'due', 'critm'], marksman: ['crit', 'critaa', 'onh', 'sad'], lethal: ['ada', 'adsup', 'senna'], mage: ['mburst', 'mdps', 'apa', 'msup', 'mvlad'], apf: ['apf'], ench: ['ench'],
 };

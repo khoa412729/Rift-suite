@@ -2272,6 +2272,11 @@ const {gives, shared, attaches, gift, hosts, hosted} = $lab_aid;
 const AGAINST = {magic: ['mr', 'mshield', 'mdr'], physical: ['armor', 'drattack', 'drcrit', 'delay'], lock: ['ten', 'cleanse', 'guard'], heal: ['grievous'], tough: ['pen', 'mpen', 'giant', 'shred', 'mshred', 'share'], shield: ['antishield'], burst: ['stasis', 'revive', 'aegis', 'weakall']};
 const NOISE = 0.002;
 const HEAL = 0.02, TOWARD = {hits: ['hits'], spells: ['spells']};
+const effectsOf = (core, n) => once(core, `effects ${n}`, () => {
+const f = read(factsOf(core, n));
+if (f.damage.some(d => d.terms.some(t => t.unit === 'max' || t.unit === 'cur'))) f.has.add('share');
+return f.has;
+});
 const TWIN = {magic: 'physical', physical: 'magic', hits: 'spells', spells: 'hits'};
 const toward = (core, n) => { const f = read(core.items[n] ?? ''); return !f.has.has('ally') || !f.has.has('healout') ? null : f.effects.as ? 'hits' : (f.effects.ap ?? []).length > 1 ? 'spells' : null; };
 const plates = (core, n) => once(core, `plates ${n}`, () => { const f = read(core.items[n] ?? ''); return Math.max(most(f, 'armor'), most(f, 'mr')); });
@@ -2302,7 +2307,12 @@ const weigh = (have, name) => {
 const from = beside(have, name), gain = (a, b) => a.map((v, i) => v - b[i]), runs = gain(normal([...from, name], null), normal(from, null)), got = mean(gain(here([...from, name], null), here(from, null)));
 return {name, got, plates: plates(core, name), special: special(core, name), shift: got - mean(runs), runs};
 };
-const worth = (have, n, kind) => { const parts = [...beside(have, n), n], words = {...AGAINST, ...TOWARD}[kind]; return mean(here(parts, null)) - mean(here(parts, words)) - mean(normal(parts, null)) + mean(normal(parts, words)); };
+const worth = (have, n, kind) => {
+const words = AGAINST[kind] ?? TOWARD[kind];
+if (AGAINST[kind] && !words.some(w => effectsOf(core, n).has(w))) return 0;
+const parts = [...beside(have, n), n];
+return mean(here(parts, null)) - mean(here(parts, words)) - mean(normal(parts, null)) + mean(normal(parts, words));
+};
 const why = (have, name, least = 0.015, old = null) => {
 const [best] = Object.keys(aids ? {...AGAINST, ...TOWARD} : AGAINST).filter(kind => !['magic', 'physical'].includes(kind) || !plates(core, name) || plates(core, name) >= 25).map(kind => { const by = worth(have, name, kind); return {kind, by: by - (by > (TOWARD[kind] ? 0.006 : 0) && old && TWIN[kind] ? Math.min(0, worth(have, old, TWIN[kind])) : 0)}; }).sort((a, b) => b.by - a.by);
 return best.by < (best.kind === 'heal' && core.items[name] ? Math.max(least, HEAL) : best.kind === 'tough' || TOWARD[best.kind] ? Math.min(least, 0.007) : core.items[name] || lane !== 'support' ? least : Math.min(least, 0.012)) ? null : best;
@@ -2324,7 +2334,12 @@ const real = n => { const [lane] = Object.entries(seen).find(([, x]) => x === n)
 let who = blamed.filter(real);
 if (!who.length) who = rows.filter(x => x.lost > 0 && !blamed.includes(x.who)).map(x => x.who).filter(real).slice(0, 2);
 if (found.kind === 'tough') {
-const f = read(core.items[name] ?? ''), foes = now[0].team.foes, thick = n => { const u = foes.find(x => x.name === n)?.u; return !u ? 0 : ['pen', 'shred'].some(w => f.effects[w]) ? u.armor : ['mpen', 'mshred'].some(w => f.effects[w]) ? u.mr : u.hp; };
+const effects = effectsOf(core, name), via = ['pen', 'shred', 'mpen', 'mshred'].find(w => effects.has(w));
+if (via) found.via = via;
+const foes = now[0].team.foes, thick = n => {
+const u = foes.find(x => x.name === n)?.u;
+return !u ? 0 : !via ? u.hp : via === 'pen' || via === 'shred' ? u.armor : u.mr;
+};
 who.sort((a, b) => thick(b) - thick(a));
 }
 return who.length ? {...found, who} : null;
@@ -2353,7 +2368,11 @@ const guarded = (core, {me, lane, allies}, base) => lane === 'support' && !helpe
 function gearPlan(core, draft, base, {clash = () => false, keep = 3, limit = 3, sure = SURE} = {}) {
 const aids = known(core, draft.me) && helper(core, draft.me, base);
 if (!known(core, draft.me) || !Object.values({...draft.enemies, ...aids ? draft.allies : {}}).some(n => known(core, n))) return null;
-return once(core, `plan ${draft.me} ${draft.lane} ${sure} ${LANES.map(l => draft.enemies[l]).join()} ${aids ? `${LANES.map(l => draft.allies?.[l]).join()} ${attaches(core, draft.me) ? Object.values(draft.allies ?? {}).filter(n => draft.strong?.includes(n)).join() : ''}` : guarded(core, draft, base)} ${[base.items, base.boots, base.runes, base.spells].join()}`, () => choose(core, draft, base, clash, keep, limit, sure));
+const options = [...new Set([...base.items, ...base.pool ?? [], ...base.first ?? []])], conflicts = [];
+for (let i = 0; i < options.length; i++) for (let j = 0; j < i; j++) if (clash(options[i], options[j])) conflicts.push([i, j]);
+const mates = aids ? LANES.map(l => draft.allies?.[l]) : guarded(core, draft, base), strong = aids && attaches(core, draft.me) ? mates.filter(n => draft.strong?.includes(n)) : null;
+const key = JSON.stringify([draft.me, draft.lane, LANES.map(l => draft.enemies[l]), mates, strong, base.items, base.boots, base.runes, base.spells, base.pool, base.first, conflicts, keep, limit, sure]);
+return once(core, `plan ${key}`, () => choose(core, draft, base, clash, keep, limit, sure));
 }
 function choose(core, draft, base, clash, keep, limit, sure) {
 const wall = keep < 2, {weigh, worth, why, cause, front} = scale(core, draft, base), [opener] = base.items, out = {items: base.items.map((name, at) => ({name, at, cause: null})), boots: {name: base.boots, cause: null}, runes: [...base.runes], spells: [...base.spells], causes: {}, changes: 0};
@@ -2363,13 +2382,13 @@ const pick = (by, have, old, options, least) => {
 const was = by.weigh(have, old), [top] = options.filter(n => n !== old).map(n => by.weigh(have, n)).map(x => ({x, more: edge(x, was, least, by.wall)})).sort((a, b) => b.more - a.more), found = top?.more && by.cause(have, top.x.name, by.wall ? old : null);
 return found ? {name: top.x.name, cause: found} : null;
 }, better = (old, options, least = sure) => pick({weigh, cause, wall}, around(old), old, options, least);
-const start = base.first ? better(opener, base.first) : null;
+const start = base.first && limit > 0 ? better(opener, base.first) : null;
 if (start) {
 out.items[0] = {...start, at: 0}; out.changes++;
 const twin = out.items.findIndex((i, k) => k && (i.name === start.name || clash(i.name, start.name)));
 if (twin > 0) out.items[twin] = {name: opener, at: twin, cause: null};
 }
-const shoes = better(base.boots, BOOTS.filter(n => core.items[n]), SAFE);
+const shoes = out.changes < limit ? better(base.boots, BOOTS.filter(n => core.items[n]), SAFE) : null;
 if (shoes) { out.boots = shoes; out.changes++; }
 const shooter = guarded(core, draft, base), kept = shooter && usualOf(core, shooter, 'dragon'), aid = kept && scale(core, {me: shooter, lane: 'dragon', enemies: draft.enemies}, kept), forCarry = (old, options, least) => pick(aid, [...kept.runes, kept.boots, ...kept.items.slice(0, 3)], old, options, least);
 for (const [list, options] of [[out.spells, SPELLS(draft.lane)], [out.runes, RUNES]]) {
@@ -2402,7 +2421,10 @@ const [old, fresh] = a.cause ? [b, a] : [a, b];
 return fresh.shift > old.shift * CLEAR ? 0 : old === a ? -1 : 1;
 };
 const placed = out.items.slice(1).map(place), left = placed.map(i => ({...i, key: Math.min(i.key, ...placed.filter(x => first(i, x) < 0 && !i.cause).map(x => x.key))})).sort((a, b) => a.key - b.key || a.rank - b.rank || first(a, b) || a.at - b.at), order = [out.items[0]];
-while (left.length) { const k = order.length === 2 && order[1].at >= keep ? left.findIndex(i => i.at < keep) : 0; order.push(...left.splice(k, 1)); }
+while (left.length) {
+const k = order.length === 2 && order[1].at >= keep ? left.findIndex(i => i.at < keep) : 0;
+order.push(...left.splice(Math.max(0, k), 1));
+}
 out.items = order.map((i, k) => ({name: i.name, cause: i.cause ?? (k < i.at ? cause(have, i.name, twin(i.name)) : null)}));
 return out;
 }
@@ -2898,7 +2920,9 @@ magic: () => ['chống phép của', 'thêm kháng phép'], physical: () => ['th
 lock: name => name === 'Mercurial Scimitar' ? ['giải khống chế của', 'giải khống chế'] : ['giảm khống chế của', 'giảm khống chế'],
 shield: () => ['phá lá chắn của', 'phá lá chắn'], burst: name => name === 'Guardian Angel' ? ['hồi sinh khi bị', 'hồi sinh một lần'] : ['sống sót trước', 'sống sót khi bị dồn sát thương'],
 hits: () => ['tăng tốc độ đánh cho', 'tăng tốc độ đánh cho đội'], spells: () => ['tăng sức mạnh phép cho', 'tăng sức mạnh phép cho đội'],
-tough: (name, data) => data.items[name].group === 'armorPen' ? ['xuyên giáp của', 'xuyên giáp'] : ['hạ nhanh', 'hạ nhanh tướng nhiều máu'],
+pen: () => ['xuyên giáp của', 'xuyên giáp'], shred: () => ['giảm giáp của', 'giảm giáp'],
+mpen: () => ['xuyên kháng phép của', 'xuyên kháng phép'], mshred: () => ['giảm kháng phép của', 'giảm kháng phép'],
+tough: () => ['hạ nhanh', 'hạ nhanh tướng nhiều máu'],
 };
 const HAVE = {heal: () => 'giảm hồi máu', burst: () => 'ngưng đọng', lock: f => f.has.has('cleanse') ? 'giải khống chế' : 'lá chắn chặn một chiêu', magic: f => `${most(f, 'mr')} kháng phép`, physical: f => `${most(f, 'armor')} giáp`, tough: f => f.effects.mpen ? `${most(f, 'mpen')}% xuyên kháng phép` : `${most(f, 'pen')}% xuyên giáp`};
 function earlyPart(data, item, kind) {
@@ -2913,8 +2937,8 @@ const group = n => data.items[n].group, plan = data.core ? gearPlan(coreOf(data)
 if (!plan) return null;
 const note = ({name, cause}) => {
 if (!cause) return {name, note: null};
-const [full, short] = GEAR[cause.kind](name, data), text = [2, 1].map(k => `${full} ${cause.who.slice(0, k).join(', ')}`).find(s => wordCount(s) <= 6), first = !told.has(cause.kind) && text;
-told.add(cause.kind);
+const effect = cause.via ?? cause.kind, [full, short] = GEAR[effect](name), text = [2, 1].map(k => `${full} ${cause.who.slice(0, k).join(', ')}`).find(s => wordCount(s) <= 6), first = !told.has(effect) && text;
+told.add(effect);
 const early = earlyPart(data, name, cause.kind);
 return {name, note: first || short, ...early && {early}};
 };
@@ -5777,7 +5801,7 @@ if (out >= 0 && !(rest[out].name === first.name && at < 0)) { const [old] = rest
 }
 while (bought.length + rest.length > 6) rest.splice(Math.max(rest.findLastIndex(i => !i.note && !early(i) && i.name !== need), rest.length - 1 - (item(rest.at(-1).name).boots ? 1 : 0)) , 1);
 const mark = ({name}) => ({name, tag: item(name).boots ? 'Giày' : item(name).group === 'quest' ? 'Nhiệm vụ' : null}), items = [...bought.map(name => ({...mark({name}), owned: true})), ...rest.map(i => ({...mark(i), owned: false}))], next = rest.find(i => !quest(i)) ?? null, answer = need && rest.some(i => i.name === need) ? need : null, said = next && (next.name === answer ? fed.why : next.note ? `${next.note[0].toUpperCase()}${next.note.slice(1)}.` : null);
-const trades = next ? [] : [need && {item: need, when: fed.why}, ...b.swaps].filter((x, i, l) => x && !bought.includes(x.item) && l.findIndex(y => y && y.item === x.item) === i).map(x => ({item: x.item, out: bought[roomFor(data, bought.map(name => ({name, note: b.items.find(i => i.name === name)?.note ?? null})), x.item)], when: x.when})).filter(x => x.out).slice(0, 3);
+const trades = next ? [] : [need && {item: need, when: fed.why}, ...b.swaps].filter((x, i, l) => x && !bought.includes(x.item) && !(cured && cures(x.item)) && l.findIndex(y => y && y.item === x.item) === i).map(x => ({item: x.item, out: bought[roomFor(data, bought.map(name => ({name, note: b.items.find(i => i.name === name)?.note ?? null})), x.item)], when: x.when})).filter(x => x.out).slice(0, 3);
 const soon = !next ? null : next.early ?? (next.name === answer ? ['burst', 'lock', fed.kind].map(k => earlyPart(data, answer, k)).find(Boolean) : null);
 const shoes = bought.find(n => item(n).boots), grown = !next && data.core?.shop.grown[shoes], upgrade = grown ? {name: shoes, gold: goldOf(coreOf(data), grown.to) - goldOf(coreOf(data), shoes)} : null;
 return {items, answer, upgrade, next: next && {name: next.name, why: said, early: soon && {name: soon.name, text: soon.text}}, why: live.self === 'even' ? null : b.why, trades};

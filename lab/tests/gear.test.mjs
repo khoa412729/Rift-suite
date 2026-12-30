@@ -137,3 +137,21 @@ test('Món phòng thủ thuần trong bộ lõi của đấu sĩ gây sát thư�
   assert.ok(dark.includes('Force of Nature') && !dark.includes("Dead Man's Plate") && dark.includes("Sterak's Gage"), dark.join());
   assert.ok(steel.includes("Dead Man's Plate") && !steel.includes('Force of Nature'), steel.join());
 });
+
+test('chỉ giữ món mở đầu: không còn món lõi cần đưa lên thì tôn trọng thứ tự mua', () => {
+  // Các món sau không có hiệu ứng nào trong nhóm đổi thứ tự theo địch.
+  const items = ['Heartsteel', "Warmog's Armor", 'Titanic Hydra', 'Sundered Sky', 'Spear of Shojin'];
+  const p = gearPlan(core, {me: 'Ornn', lane: 'baron', enemies: TEAMS.magic}, {...core.builds.Ornn.baron, items, pool: []}, {keep: 1});
+  assert.ok(p.items.every(i => !i.cause));
+  assert.deepEqual(p.items.map(i => i.name), items);
+});
+
+test('cùng trận nhưng đổi danh sách hoặc số món được phép thay thì tính lại', () => {
+  const d = {me: 'Ezreal', lane: 'dragon', enemies: five('Dr. Mundo', 'Xin Zhao', 'Swain', 'Nilah', 'Sona')};
+  const base = core.builds.Ezreal.dragon, pool = ['Mortal Reminder', 'Chempunk Chainsword'];
+  const ask = (choices, limit = 3) => gearPlan(core, d, {...base, pool: choices}, {clash, limit});
+  const open = ask(pool);
+  assert.ok(open.items.some(i => pool.includes(i.name)), 'đội hình khiến một món trong danh sách được chọn');
+  for (const plan of [ask([]), ask(pool, 0)]) assert.ok(plan.items.every(i => base.items.includes(i.name)), plan.items.map(i => i.name).join());
+  assert.deepEqual(ask(pool), open);
+});
