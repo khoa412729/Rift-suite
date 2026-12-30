@@ -127,7 +127,9 @@ function goal(data, draft, r, said) {
   if (opener && wide.length > 2) add(1.8, `Giao tranh tại hang Rồng hoặc lối hẹp để chiêu của ${join(wide.slice(0, 3))} trúng cả nhóm.`);
   if (count(team, 'poke') > 2) add(1.7, 'Cấu rỉa quanh Rồng trước khi giành mục tiêu, tránh áp sát trước.');
   if (opener) {
-    const lead = opener === me ? 'Bạn là tướng mở giao tranh, chỉ vào khi đồng đội ở gần. ' : said.startsWith('Để ') ? '' : `Để ${opener} mở giao tranh rồi cả đội phối hợp. `;
+    // Câu giao tranh đã chỉ rõ ai mở và cần chờ đồng đội nào thì chỉ nhắc việc sau khi thắng.
+    const told = opener === me ? /^Mở giao tranh khi .+ ở gần/.test(said) : said.startsWith('Để ');
+    const lead = told ? '' : opener === me ? 'Bạn là tướng mở giao tranh, chỉ vào khi đồng đội ở gần. ' : `Để ${opener} mở giao tranh rồi cả đội phối hợp. `;
     add(1, `${lead}Sau khi thắng giao tranh, lấy ngay Rồng, Baron hoặc trụ.`);
   }
   return options.sort((a, b) => b.score - a.score)[0]?.text ?? null;

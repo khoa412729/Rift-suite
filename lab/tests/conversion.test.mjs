@@ -67,3 +67,31 @@ test('chiêu chặn đòn đánh của chính mình thì không thể đánh th�
   close(held.m, free.m);
   close(run('m100 over10 noaa').hits, 0);
 });
+
+test('loạt đạn thay đòn thường cũng kích hiệu ứng theo đòn với đúng tỉ lệ', () => {
+  // Dùng chiêu giả bắn 12 viên trong 4 giây. Trong 8 giây không thể có hơn hai loạt.
+  const shots = (ratio, parts = [], P = '') => {
+    const champ = {base: core.champions.Urgot.base, P, Q: '', W: 'p10*12 noaa onhitx' + ratio + ' over4 aimed cd2', E: '', R: ''};
+    const c = {...core, champions: {Urgot: champ}};
+    return strike(c, unit(c, 'Urgot', parts), dummy);
+  };
+  const empty = shots(70), many = shots(70, ['=a:m10']), less = shots(35, ['=a:m10']);
+  assert.ok(empty.p > 0 && empty.p <= 24 * 10);
+  close(many.p, empty.p);
+  close(less.p, empty.p);
+  close(many.m, empty.p * 0.7);
+  close(less.m, many.m / 2);
+  close(shots(70, ['=2:m10']).m, many.m / 2);
+  close(shots(70, ['=as100 crit100']).p, empty.p);
+  const withLegs = shots(70, [], '2:p100 legs6 legcd15');
+  close(withLegs.p - empty.p, 6 * 100);
+});
+
+test('chiêu 2 của Urgot vẫn kích hoạt nội tại khi không có đòn đánh thường', () => {
+  const u = core.champions.Urgot;
+  const p = P => {
+    const c = {...core, champions: {Urgot: {...u, P}}};
+    return strike(c, unit(c, 'Urgot', ['=haste60']), dummy).p;
+  };
+  assert.ok(p(u.P) > p(''));
+});

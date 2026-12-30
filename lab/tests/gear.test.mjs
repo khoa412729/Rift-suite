@@ -315,3 +315,36 @@ test('một người vẫn đủ nếu công dụng rõ và bản thân món tă
     assert.equal(gearPlan(core, d, base, {clash}).items.some(x => x.name === item), gain > 0.01);
   }
 });
+
+test('đổi loại giáp, hai món mất giá tương đương thì giữ lại món có sát thương', () => {
+  const me = 'Wukong', lane = 'baron', bare = "Dead Man's Plate", armed = 'Guardian Angel', need = 'Force of Nature';
+  const d = {me, lane, enemies: five('Malphite', 'Diana', 'Hwei', 'Jinx', 'Lulu')};
+  // Cùng ba món phòng thủ, đảo hai ô tùy chọn. Món có sức mạnh công kích mất giá hơn một chút
+  // so với thường lệ nhưng vẫn hữu ích hơn trong chính trận này.
+  for (const pair of [[armed, "Death's Dance"], ["Death's Dance", armed]]) {
+    const b = {...core.builds[me][lane], items: ['Trinity Force', "Sterak's Gage", bare, ...pair], pool: [need]};
+    const p = gearPlan(core, d, b, {clash}), names = p.items.map(i => i.name), by = scale(core, d, b);
+    const have = [...p.runes, p.boots.name, p.spells[1], names[0]], old = by.weigh(have, bare), keep = by.weigh(have, armed);
+    assert.ok(old.shift - keep.shift < 0.01 && keep.got > old.got);
+    assert.ok(names.includes(need) && names.includes(armed) && !names.includes(bare), names.join());
+  }
+});
+
+test('so riêng tác dụng phòng thủ của cả hai món, không lấy đội bù làm nguồn thật', () => {
+  const get = enemies => scale(core, {me: 'Master Yi', lane: 'jungle', enemies}, YI);
+  const have = [...YI.runes, YI.spells[1], YI.items[0]], shoes = "Mercury's Treads";
+  const magic = five('Gragas', 'Lillia', 'Brand', 'Seraphine', 'Morgana');
+  const crowd = five('Renekton', 'Amumu', 'Annie', 'Ashe', 'Leona');
+  const benefit = get(magic).steady(have, shoes, 'magic', YI.boots);
+  assert.ok(Number.isFinite(benefit) && benefit > 0);
+  assert.equal(get({mid: magic.mid}).steady(have, shoes, 'magic', YI.boots), Infinity);
+  for (const lane of LANES) {
+    // Không dùng người bù để thuyết phục đổi giày theo cách xét riêng phần phòng thủ.
+    assert.equal(get({...magic, [lane]: null}).steady(have, shoes, 'magic', YI.boots), Infinity);
+  }
+  assert.equal(get(magic).steady(have, shoes, 'magic', shoes), Infinity);
+  const after = [...have, shoes], by = get(crowd), cleanse = 'Mercurial Scimitar', resist = "Wit's End";
+  const more = by.steady(after, cleanse, 'lock', resist);
+  assert.ok(Number.isFinite(more) && more > 0);
+  assert.equal(by.steady(after, resist, 'lock', cleanse), Infinity);
+});

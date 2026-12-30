@@ -38,6 +38,15 @@ function force(core, x, time = T) {
   const speed = Math.min(core.map?.rules?.fight?.as ?? 3, x.as + x.ratio * kit.reduce((s, k) => s + k.as / 100 * k.share, 0));
   // Chỉ trừ thời gian không đánh được khi Core ghi rõ. Sát thương kéo dài tự nó không cản đánh.
   const busy = kit.reduce((s, k) => s + (k.f.has.has('noaa') ? k.f.over * k.casts : 0), 0);
+  // Khi chiêu thay đòn đánh bằng một loạt đạn, số đạn có ích cho nội tại. Hiệu ứng trang bị có thể yếu hơn.
+  let fired = 0, procs = 0;
+  if (busy) for (const k of kit) if (k.f.has.has('noaa') && k.f.over) {
+    if (busy > time) k.casts *= time / busy;
+    if (!k.f.effects.onhitx) continue;
+    const shots = Math.max(0, ...k.f.damage.map(d => d.times)) * k.casts * (still ? 1 : chance(k.f));
+    fired += shots;
+    procs += shots * most(k.f, 'onhitx') / 100;
+  }
   const swings = (rounds && passive.effects.reload ? rounds / ((rounds - 1) / speed + most(passive, 'reload')) : speed) * Math.max(0, time - busy) * (still ? 0.9 : x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0, held: 0};
   // Tách một công thức thành phần cố định và phần theo máu mục tiêu.
   const ultimate = pct('ampult'), wide = pct('ampwide'), boostHeal = 1 + x.sum('healout') / 100;
@@ -64,10 +73,15 @@ function force(core, x, time = T) {
     for (const d of f.damage) {
       const [when] = d.when, up = boost[key] ?? 1, {flat, part} = cut(d.terms), v = {flat: flat * up, part: part * up}, every = Number(when);
       if (when === 'a') hurt(v, d.times * swings * share, d.type, {swing: true, basic: true});
+      else if (every && f.has.has('legs') && most(f, 'legcd')) {
+        // Hướng bắn chưa biết. Giữ tần suất ước lượng trong Core, giới hạn bằng số lần tối đa mỗi chân có thể bắn.
+        const limit = most(f, 'legs') * Math.ceil(time / most(f, 'legcd'));
+        hurt(v, d.times * Math.min(limit, (swings + fired) / every) * share, d.type, {basic: true});
+      }
       else if (every) hurt(v, d.times * swings / every * share, d.type, {swing: true, basic: true});
       else if (when === 's') hurt(v, d.times * time * share * 0.8, d.type, {leech});
       else if (when === 'n') hurt(v, d.times * n, d.type, {basic: true, leech});
-      else if (key !== 'P') hurt(v, d.times * n * (still ? 1 : chance(f)), d.type, {leech});
+      else if (key !== 'P') hurt(v, d.times * n * (still ? 1 : chance(f)), d.type, {leech, basic: f.has.has('noaa') && f.has.has('onhitx')});
     }
     // Chỉ nhận phần tự tạo rõ ràng. Với lá chắn trao cho đồng đội, chưa biết có thể tự dùng hay không.
     const care = n * boostHeal * (key === 'R' ? 1 + ultimate / 100 : 1);
@@ -86,7 +100,11 @@ function force(core, x, time = T) {
     const last = f.has.has('finish') && f.damage.length ? 1.3 : 1, cd = f.cd ? mid(f.cd) : 60, times = {a: swings * echo, s: time * (x.near ? 0.7 : 0.3), o: Math.min(1 + Math.floor(time / cd), f.has.has('threeatk') ? swings / 3 : Infinity), b: Math.min(casts, time / 1.5), u: 0.7, c: Math.min(4, casts) * 0.6}, swing = when => when === 'a' || Number(when) > 0;
     for (const d of f.damage) {
       const terms = d.terms.filter(t => x.kept(t.unit === 'max' || t.unit === 'cur' ? 'share' : 'plain', i)), [when] = d.when, n = when ? times[when] ?? (Number(when) ? swings / Number(when) : 0) : 1;
-      if (d.type !== 'x' && d.type !== 'g' && terms.length) hurt({...cut(terms), flat: cut(terms).flat + most(f, 'soul') * SOULS}, d.times * n * last, d.type, {swing: swing(when), basic: swing(when)});
+      if (d.type === 'x' || d.type === 'g' || !terms.length) continue;
+      const v = cut(terms);
+      v.flat += most(f, 'soul') * SOULS;
+      hurt(v, d.times * n * last, d.type, {swing: swing(when), basic: swing(when)});
+      if (procs && swing(when)) hurt(v, d.times * procs * (when === 'a' ? echo : 1 / Number(when)) * last, d.type, {basic: true});
     }
     if (x.kept('heal', i)) for (const e of f.effects.heal ?? []) if (e.when.length && e.when[0] !== 'low') mend(cut(e.terms), times[e.when[0]] ?? 0, e.when[0] === 'a');
   });
@@ -219,6 +237,11 @@ function safety(core, u) {
   };
 }
 
+/** Kỳ vọng thời gian gỡ được nếu dùng đúng vào hiệu ứng nặng nhất đã trúng. */
+function longest(list, focus) {
+  return list.sort((a, b) => b - a).reduce((sum, w, i) => sum + w * focus * (1 - focus) ** i, 0);
+}
+
 /** Mình làm được bao nhiêu việc trước khi gục: `pace` là phần máu địch hạ được mỗi giây, `real` là số giây còn đánh được. */
 export function effort(core, u, team, front, focus = FOCUS) {
   // Hàm này chạy hàng chục nghìn lần mỗi trận nên cộng bằng vòng lặp, và phần chỉ phụ thuộc vào đội địch thì tính một lần (`frame`).
@@ -230,14 +253,17 @@ export function effort(core, u, team, front, focus = FOCUS) {
   }
   total ||= 1; magic /= total;
   // Địch chỉ dồn vào mình một phần chiêu, nhưng đã trúng một khống chế thì các chiêu sau dễ trúng hơn (`chain`).
-  // Giải khống chế gỡ phần có thể giải của chiêu nặng nhất đã trúng. Phần hất tung trùng thời gian vẫn còn.
-  let all = 0, loose = 0, worst = 0, k = 0;
+  // Kháng hiệu ứng làm đổi thứ tự nặng nhẹ. Chặn chiêu tránh cả hất tung, còn giải khống chế
+  // chỉ gỡ phần vượt quá thời gian hất tung. Xếp theo phần thực sự gỡ được trước khi tính xác suất.
+  const loose = own.cleanse ? [] : null, full = own.guard ? [] : null;
+  let all = 0;
   for (let i = 0; i < locks.length; i++) {
     const w = Math.max(firm[i], locks[i].w * own.stay);
-    all += w; worst += w * focus * (1 - focus) ** i;
-    if (w > firm[i]) loose += (w - firm[i]) * focus * (1 - focus) ** k++;
+    all += w;
+    if (full) full.push(w);
+    if (loose && w > firm[i]) loose.push(w - firm[i]);
   }
-  const chain = 1 - Math.min(0.6, all * (1 - focus) * 0.5 / length), stuck = Math.max(0, all * focus - (own.cleanse ? loose * 0.8 : 0) - (own.guard ? worst * 0.5 : 0)) / chain;
+  const chain = 1 - Math.min(0.6, all * (1 - focus) * 0.5 / length), stuck = Math.max(0, all * focus - (loose ? longest(loose, focus) * 0.8 : 0) - (full ? longest(full, focus) * 0.5 : 0)) / chain;
   // Kiệt Sức làm một tướng địch yếu đi trong vài giây: có ích khi người gây nhiều sát thương áp sát được, và địch càng nhiều người như thế thì càng dễ có lúc dùng.
   let top = 0;
   if (own.tame) for (let i = 0; i < count; i++) if (foes[i].dives) { const [o] = met[i]; top = Math.max(top, (o.p + o.m + o.t) / total); }

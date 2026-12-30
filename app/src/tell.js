@@ -96,7 +96,7 @@ const RIDE = {
   strong: p => `${p.host} đang mạnh nhất đội.`, attacks: p => `${p.host} tận dụng tốc độ đánh và lượng máu hồi tốt nhất đội.`, damage: p => `${p.host} tận dụng lá chắn và lượng máu hồi tốt nhất đội.`,
   safe: p => `${p.host} đứng xa, khó bị khống chế hơn ${p.than}.`, lasts: p => `${p.host} trụ lâu hơn ${p.than} trong giao tranh nên nhận được nhiều máu hồi hơn.`,
 };
-const hostLine = (host, grabs) => grabs.length ? `Bám ${host} ngay khi cả đội tập hợp, không cùng ${host} tách khỏi đội: ${join(grabs.slice(0, 2).map(x => x.who))} bắt được ${host} từ xa.` : `Địch khó bắt được ${host} từ xa: cùng ${host} đẩy đường trước khi Baron xuất hiện, quay về khi đội tập hợp.`;
+const hostLine = (host, grabs) => grabs.length ? `Bám ${host} ngay khi hội quân, đừng tách đội vì ${join(grabs.slice(0, 2).map(x => x.who))} bắt được ${host} từ xa.` : `Địch khó bắt được ${host} từ xa: cùng ${host} đẩy đường trước khi Baron xuất hiện, quay về khi đội tập hợp.`;
 /** Tướng bám vào đồng đội: bám ai, để dành chiêu cho lúc nào, người đó gục thì chuyển sang ai. Tướng khác, hoặc chưa có đồng đội nào, thì trả về null. */
 export function rideLines(data, draft) {
   const p = data.core ? ridePlan(coreOf(data), draft) : null;
@@ -104,7 +104,8 @@ export function rideLines(data, draft) {
   const {host, next, shield, ult, danger, follow} = p, two = p.rush.slice(0, 2), rush = two.join(' hoặc ');
   // Lá chắn dành cho tướng địch đang mạnh trước, nếu người đó đe dọa được người đang bám. Cách đối phó cụ thể do `faceLines` nói.
   const star = Object.values(draft.enemies).find(n => draft.strong?.includes(n) && facePlan(coreOf(data), draft, n)?.calm === false);
-  const first = star && !(p.when === 'dive' && two.includes(star)) ? p.when === 'dive' ? `Bám ${host}, dành ${shield} để đối phó ${star}, giữ ${ult} tới khi ${rush} áp sát.` : p.when === 'lock' && danger.who !== star ? `Bám ${host}, dành ${shield} cho ${star} trước, sau đó tới ${danger.key} của ${danger.who}.` : `Bám ${host}, dành ${shield} để đối phó ${star}.` : p.when === 'dive' ? `Bám ${host}, giữ ${shield} và ${ult} tới khi ${rush} áp sát.` : p.when === 'lock' ? `Bám ${host}, giữ ${shield} để tạo lá chắn khi ${danger.who} dùng ${danger.key}.`
+  const second = star && two.find(n => n !== star);
+  const first = star ? p.when === 'dive' ? `Bám ${host}, giữ ${shield} để đối phó ${star} trước, dùng ${ult} nếu ${second} áp sát.` : p.when === 'lock' && danger.who !== star ? `Bám ${host}, dành ${shield} cho ${star} trước, sau đó tới ${danger.key} của ${danger.who}.` : `Bám ${host}, dành ${shield} để đối phó ${star}.` : p.when === 'dive' ? `Bám ${host}, giữ ${shield} và ${ult} tới khi ${rush} áp sát.` : p.when === 'lock' ? `Bám ${host}, giữ ${shield} để tạo lá chắn khi ${danger.who} dùng ${danger.key}.`
     : p.why === 'attacks' ? `Bám ${host}, dùng ${shield} ngay khi ${host} bắt đầu đánh để tăng tốc độ đánh.` : `Bám ${host}, dùng ${shield} ngay khi ${host} bị tấn công để tạo lá chắn.`;
   return {
     host, next, hits: p.hits, shield, ult, poke: p.poke, why: next ? RIDE[p.why](p) : null, // Lá chắn chỉ dành được cho một, hai người: danh sách mục tiêu phải nêu đúng những người mà câu giao tranh nhắc tới.

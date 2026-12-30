@@ -6,7 +6,7 @@ import {draftOf, ENTRIES, gradeGear, KINDS, WANT} from '../gear.mjs';
  *  Ghi lại ngày 28/12/2026 khi đổi sang bảng tỉ lệ thắng ngày 27/12 và lấy trận bình thường từ 61 đội: `fig`, `critm`, `ench` thấp hơn mức cũ một tới ba câu. Lab cũ trên cùng bảng còn thấp hơn (1.327 câu so với 1.333), xem `docs/ROADMAP.md`. */
 const FLOOR = {
   fig: 172, mburst: 126, apa: 94, crit: 113, tsup: 75, tank: 122, mdps: 134, ench: 43, msup: 64, tpeel: 10, sad: 30,
-  apf: 90, due: 48, ada: 55, onh: 48, jug: 27, adsup: 14, senna: 7, critm: 44, critaa: 12, mvlad: 8,
+  apf: 90, due: 48, ada: 55, onh: 48, jug: 27, adsup: 14, senna: 7, critm: 47, critaa: 12, mvlad: 8,
 };
 
 test('bộ đề trang bị: 1.367 câu cho mọi tướng, không kiểu lên đồ nào kém đi', () => {

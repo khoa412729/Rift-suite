@@ -135,3 +135,21 @@ test('hất tung trùng thời gian với choáng chỉ tính một lần, giữ
   close(free(full, 'ten50 cleanse'), free(air));
   assert.ok(free(stun, 'ten50 cleanse') > free(air));
 });
+
+test('gỡ hoặc chặn khống chế theo phần thời gian thực sự tiết kiệm được', () => {
+  const me = 'Jinx', team = teamOf(core, me, {support: 'Nautilus'});
+  const mixed = {who: 'Nautilus', kind: 'stun', w: 2, airborne: 1.25};
+  const pure = {who: 'Leona', kind: 'stun', w: 2};
+  const free = (locks, effect) => {
+    const u = {...unit(core, me, ['=' + effect]), met: new Map()};
+    return effort(core, u, {...team, locks, frames: {}}, false).real;
+  };
+  // Hai choáng dài như nhau, một chiêu kèm hất tung. Đổi thứ tự ghi nhận không đổi chiêu nên gỡ.
+  const before = [mixed, pure], after = [pure, mixed];
+  close(free(before, 'ten30 cleanse'), free(after, 'ten30 cleanse'));
+  close(free(before, 'ten50 guard'), free(after, 'ten50 guard'));
+  // Khi hất tung phủ hết phần choáng, tăng 0,001 giây không được làm mất giá trị gỡ chiêu khác.
+  const covered = [{...mixed, airborne: 1.4}, pure], slight = [{...mixed, airborne: 1.399}, pure];
+  assert.ok(Math.abs(free(slight, 'ten30 cleanse') - free(covered, 'ten30 cleanse')) < 0.001);
+  assert.ok(free(covered, 'ten30 cleanse') > free(covered, 'ten30'));
+});
