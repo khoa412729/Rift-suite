@@ -26,6 +26,11 @@ export function firstLevels(core, name, {open, skill}) {
 }
 /** Con số lớn nhất của một hiệu ứng, bỏ qua phần tính theo chỉ số. */
 export const most = (f, word) => Math.max(0, ...(f.effects[word] ?? []).flatMap(e => e.terms.filter(t => !t.unit).map(t => mid(t.v))));
+/** Chiêu có thể vừa cho tốc đánh thường trực vừa cho thêm khi kích hoạt. */
+export const speedBonus = (f, share) => f.has.has('ally') ? 0 : (f.effects.as ?? []).reduce((s, e) =>
+  s + (e.when.includes('perm') ? 1 : share) * e.terms.reduce((v, t) => v + (t.unit ? 0 : mid(t.v)), 0), 0);
+/** Tỷ lệ đòn đánh có kèm sát thương này. Nội tại đã học vẫn tác dụng trong lúc chờ hồi chiêu. */
+export const perHit = (d, share) => (d.when.includes('perm') ? 1 : share) / (Number(d.when[0]) || 1);
 /** Mức giảm tốc đánh của một chiêu, tính theo ba giây: hết trước đó thì chỉ được một phần. */
 export const slowed = f => Math.max(0, ...(f.effects.weaken ?? []).map(e => mid(e.terms[0]?.v ?? [0, 0]) * (e.for ? Math.min(1, mid(e.for) / 3) : 1)));
 /** Dữ kiện của một trang bị, thành phần, bản nâng cấp, ngọc, phép hoặc bùa lợi theo tên. */
@@ -65,6 +70,17 @@ export function unit(core, name, parts, drop = null) {
   const up = word => 1 + sum(word, true) / 100, base = grown(b.ad), own = {hp: grown(b.hp), armor: grown(b.armor), mr: grown(b.mr)};
   // Jhin: tốc độ đánh không làm đòn đánh nhanh hơn.
   const slow = kitOf(core, name)[0].f.has.has('slowatk'), u = {name, parts, fx, drop, near, range: b.range[1], ratio: slow ? 0 : b.ratio, base, mana: b.pool ? grown(b.pool) + sum('mana') : 0, sum, kept, num};
+  // Xuyên theo phần trăm từ nội tại và từng trang bị nhân vào phần giáp hay kháng phép còn lại.
+  // Giữ trần xuyên 80% của mô hình. Không coi hiệu ứng cần kích hoạt là nội tại thường trực.
+  u.penLeft = word => {
+    const own = once(core, `pierce ${name} ${word}`, () => kitOf(core, name).flatMap(({f}) => (f.effects[word] ?? []).filter(e => e.when.length === 1 && e.when[0] === 'perm')));
+    let left = 1;
+    for (const e of own) left *= 1 - worth(u, e.terms, u) / 100;
+    for (let i = 0; i < fx.length; i++) if (kept(word, i)) for (const e of fx[i].effects[word] ?? []) {
+      if (!e.when.length) left *= 1 - worth(u, e.terms, u) / 100;
+    }
+    return Math.max(0.2, left);
+  };
   // Máu đổi từ năng lượng tính trước phần trăm máu và các tỉ lệ theo máu cộng thêm.
   const convert = (word, from) => {
     let extra = 0;
@@ -107,5 +123,32 @@ export function unit(core, name, parts, drop = null) {
   u.bmana = u.mana - (b.pool ? grown(b.pool) : 0);
   return u;
 }
+export const FIGHT = 8;
+/** Chiêu này được dùng mấy lần, và có tác dụng bao nhiêu phần thời gian trong một lượt giao tranh. Đánh mục tiêu lớn (`time` dài hơn) thì chiêu nào hồi xong cũng dùng lại ngay. */
+export function rhythm({key, f}, haste, time = FIGHT) {
+  if (key === 'P') return {casts: 1, share: 1};
+  const cd = Math.max(1.5, (f.cd ? mid(f.cd) : FIGHT) / (1 + haste / 100)), last = most(f, 'for');
+  if (time > FIGHT) return {casts: 1 + time / cd * (key === 'R' ? 0.5 : 0.8) + (f.charges - 1) * 0.5, share: Math.min(1, (last || cd * (key === 'R' ? 0.2 : 0.6)) * Math.ceil(time / cd) / time)};
+  return {casts: key === 'R' ? 1 : Math.min(4, 1 + FIGHT / cd * 0.7) + (f.charges - 1) * 0.5, share: key === 'R' ? 0.7 : last ? Math.min(1, last / cd) : 0.6};
+}
+
+/** Chỉ số khi giao tranh. Chỉ tính chiêu tự tăng sức mạnh có thời gian rõ ràng.
+ *  Dùng chỉ số trước khi bật chiêu, lấy phần thời gian có hiệu lực như khi tính tốc độ đánh. */
+export function activeStats(core, u, time = FIGHT) {
+  const spells = once(core, `power ${u.name}`, () => kitOf(core, u.name).filter(({key, f}) =>
+    key !== 'P' && (f.effects.adp || f.effects.ad || f.effects.ap) && f.effects.for && !f.has.has('ally') && !f.has.has('cond')));
+  if (!spells.length) return u;
+  let ad = 0, ap = 0;
+  for (const k of spells) {
+    const {casts, share} = rhythm(k, u.sum('haste'), time), up = Math.min(share, most(k.f, 'for') * casts / time);
+    const gain = word => (k.f.effects[word] ?? []).reduce((s, e) =>
+      s + (!e.when.length && !e.percent ? worth(u, e.terms, u) : 0), 0);
+    // Phần nhân tổng của trang bị đã có trong u.ad và u.ap. Chỉ nhân vào phần cộng mới.
+    ad += (u.ad * gain('adp') / 100 + gain('ad') * (1 + u.sum('adp') / 100)) * up;
+    ap += gain('ap') * (1 + u.sum('ap', true) / 100) * up;
+  }
+  return {...u, ad: u.ad + ad, bad: u.bad + ad, ap: u.ap + ap};
+}
+
 /** Giá trị của "60+80ad" khi `u` đánh vào `foe`. */
 export const worth = (u, terms, foe) => terms.reduce((s, t) => s + u.num(t) * (t.unit === '' ? 1 : ({ad: u.ad, bad: u.bad, ap: u.ap, max: foe.hp, cur: foe.hp * 0.6, miss: foe.hp * 0.4, own: u.hp, bhp: u.bhp, ar: u.armor, bar: u.bar, mr: u.mr, bmr: u.bmr, mana: u.mana, bmana: u.bmana, base: u.base}[t.unit]) / 100), 0);

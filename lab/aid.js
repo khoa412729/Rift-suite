@@ -30,6 +30,7 @@ export function gift(core, u, friend = false) {
   if (friend) for (const {f} of kitOf(core, u.name)) { more += most(f, 'friend'); sum.hit += total(f, 'friendhit') * UP; }
   u.fx.forEach((f, i) => {
     if (f.has.has('weakall') && u.kept('weakall', i)) words.add(`weakall${most(f, 'weakall')}`);
+    if (f.has.has('aura') && f.effects.mamp && u.kept('mamp', i)) words.add(`mamp${most(f, 'mamp')}`);
     if (!helps(f)) return;
     const on = w => u.kept(w, i);
     sum.heal += total(f, 'mend') * (f.cd && f.cd[0] < 20 ? 1.6 : 1) * (on('mend') ? 1 : 0);

@@ -1,6 +1,7 @@
 // node yi-lab/audit-core.mjs. Chỉ đọc, không cần mạng. Bản sao Git đủ lịch sử thì đối chiếu thêm với ảnh cũ và các sửa đổi của Riot.
 // Chỉ số khớp với nguồn là một phép so sánh dữ liệu, không phải điểm chính xác của lời khuyên hay kiểm chứng trong game.
 import {execFileSync, spawnSync} from 'node:child_process';
+import {readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {loadData} from '../app/build.mjs';
 import {baseOf, manaOf, read} from '../lab/read.js';
@@ -29,12 +30,24 @@ function repeatedScales() {
   return rows;
 }
 
+// JSON.parse chỉ giữ giá trị cuối khi hai khóa trùng nhau. Đếm khóa trên chuỗi gốc và trên cây đã đọc.
+// Quét từng chuỗi JSON hoàn chỉnh để không nhầm dấu hai chấm hay ngoặc kép trong lời hướng dẫn với tên khóa.
+export function hasDuplicateKeys(text) {
+  const count = x => !x || typeof x !== 'object' ? 0 : (Array.isArray(x) ? 0 : Object.keys(x).length) + Object.values(x).reduce((s, v) => s + count(v), 0);
+  const tree = JSON.parse(text);
+  let n = 0;
+  for (const m of text.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?/g)) if (m[1]) n++;
+  return n !== count(tree);
+}
+
 function coverage() {
+  const files = ['core', 'app/data'].flatMap(dir => readdirSync(new URL(`../${dir}/`, import.meta.url)).filter(s => s.endsWith('.json')).map(s => `${dir}/${s}`));
   const lanes = Object.entries(builds).flatMap(([n, ls]) => Object.keys(ls).map(l => [n, l]));
   const all = Object.values(builds).flatMap(Object.values).flatMap(b => b.alt ? [b, b.alt] : [b]);
   const inventory = new Set([...all.flatMap(b => [...b.items, ...(b.pool ?? [])]), ...Object.values(data.pools).flat()]);
   const outside = k => Object.keys(core[k]).filter(n => !all.some(b => b[k]?.includes(n)));
   return {
+    jsonFiles: files.length, filesWithDuplicateKeys: files.filter(file => hasDuplicateKeys(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'))),
     patch: data.patches[0].v, patchHistory: data.patches.map(p => p.v), champions: size(champions), mana: byName.filter(([, c]) => c.mana).length,
     tags: Object.values(data.champions).reduce((n, c) => n + c.tags.length, 0), rhythm: size(data.rhythm), duels: data.duels.length,
     active: abilities('QWER'), passive: abilities('P'), counters: data.counters.length, synergies: data.synergies.length,
@@ -176,7 +189,7 @@ function times(files) {
 // Cột chỉ số của ảnh 7.3h. So hai đầu của mỗi dãy, không suy ngược bậc giữa, dạng biến hình, điều kiện kích hoạt hay số lần trúng.
 // Khác số có thể do cập nhật sau ảnh, thời gian tích lượt khác hồi chiêu, làm tròn, cộng nhiều đòn hoặc lỗi OCR.
 function ranks() {
-  const grouped = {}, different = [], forms = {}, other = {};
+  const grouped = {}, different = [], forms = {}, other = {}, skipped = [];
   const duration = {'Mê Hoặc': 'charm', 'Hất Tung': 'knockup', 'Câm Lặng': 'silence', 'Hoảng Sợ': 'fear', 'Choáng': 'stun', 'Trói Chân': 'root', 'Mù': 'blind'};
   const skip = (why, key) => { why[key] = (why[key] ?? 0) + 1; };
   let total = 0, checked = 0;
@@ -188,22 +201,37 @@ function ranks() {
       const cols = line.replace(/"([\d.,%|]+)"/g, (_, v) => v.replaceAll(',', ':')).split(',');
       if (cols.length !== 13) throw new Error(`Không đọc được hàng ${cols[0]}`);
       const [id, , who, key, , label, family, values] = cols, name = ({'Ngộ Không': 'Wukong', "K'Sante": "K'Santé"})[who] ?? who;
-      if (!champions[name]?.[key]) { skip(forms, name); continue; }
+      if (!champions[name]?.[key]) { skip(forms, name); skipped.push(`${id} ${name} ${key} form`); continue; }
       // OCR ghi 1.200 sát thương (một nghìn hai trăm), 1,375 giây và đôi khi 3.5 giây.
       const numbers = values.split('|').map(v => Number(v.replace('%', '').replace(/^(\d+)\.(\d{3})$/, '$1$2').replace(':', '.')));
       if (!numbers.every(Number.isFinite)) throw new Error(`Không đọc được số ở ${id}`);
       const f = read(champions[name][key]), title = label.split('|').at(-1);
-      const group = family === 'duration' && title === 'Thời Gian Tích Trữ' ? 'recharge' : family;
+      const group = family !== 'duration' ? family : title === 'Thời Gian Tích Trữ' ? 'recharge' : title === 'Thời Gian' ? 'effect_duration' : family;
       const terms = rows => rows.flatMap(r => r.terms.map(t => t.v)), fx = (...words) => terms(words.flatMap(w => f.effects[w] ?? []));
       const kind = duration[title.replace(/^Thời Gian /, '')];
+      const effects = Object.values(f.effects).flat(), all = [...f.damage, ...effects];
+      const scales = (...units) => all.flatMap(row => row.terms.filter(t => units.includes(t.unit)).map(t => t.v));
+      const flat = (...words) => words.flatMap(w => (f.effects[w] ?? []).flatMap(e => e.terms.filter(t => !t.unit).map(t => t.v)));
+      // Cùng một hàng chống chịu phải khớp cả giáp và kháng phép, hoặc một từ chỉ cả hai.
+      const both = (a, b) => flat(a).filter(([x, y]) => flat(b).some(([i, j]) => i === x && j === y));
+      const resist = {
+        'Chống Chịu': [...flat('resist'), ...both('armor', 'mr')], 'Giảm Chống Chịu': both('shred', 'mshred'),
+        'Giảm Sát Thương': values.includes('%') ? flat('dr') : null, 'Giảm Sát Thương Phép': flat('mdr'),
+      };
       const pairs = {
-        cooldown: f.cd ? [f.cd] : [], resource_cost: fx('mp'), damage: terms(f.damage), healing: fx('heal', 'mend', 'leech', 'vamp', 'recover'),
+        cooldown: f.cd ? [f.cd] : [], resource_cost: fx('mp'), damage: terms(f.damage), healing: fx('heal', 'mend', 'leech', 'vamp', 'spellvamp', 'physvamp', 'recover'),
         recharge: f.charges > 1 && f.cd ? [f.cd] : [],
         duration: kind ? fx(kind) : title === 'Thời Gian Làm Chậm' ? (f.effects.slow ?? []).map(e => e.for).filter(Boolean) : null,
+        // "Thời Gian" không cho biết hiệu ứng nào. So các số giây trong chiêu và tách khỏi nhóm khống chế có nhãn rõ.
+        effect_duration: [...flat('for', 'invis', 'sight', 'sleep', 'polymorph', 'taunt', ...Object.values(duration)), ...effects.map(e => e.for).filter(Boolean)],
+        attack_damage: title.startsWith('Giảm') ? null : values.includes('%') ? [...flat('adp'), ...scales('ad', 'bad', 'base')] : flat('ad', 'adb'),
+        ability_power: values.includes('%') ? scales('ap') : flat('ap'),
+        health: values.includes('%') ? scales('max', 'own', 'bhp', 'cur', 'miss') : flat('hp', 'heal', 'mend'),
+        damage_reduction: resist[title],
         shield: fx('shield', 'mshield', 'aegis'), slow: fx('slow'), attack_speed: fx('as'), move_speed: fx('ms', 'msp'),
         armor: fx('armor', 'shred', 'pen', 'resist'), magic_resist: fx('mr', 'mshred', 'mpen', 'resist'),
       }[group];
-      if (!pairs) { skip(other, group); continue; }
+      if (!pairs) { skip(other, group); skipped.push(`${id} ${name} ${key} ${group}`); continue; }
       checked++;
       const g = grouped[group] ??= {rows: 0, sameNumbers: 0};
       g.rows++;
@@ -211,19 +239,21 @@ function ranks() {
       else different.push(`${id} ${name} ${key} ${group}`);
     }
   }
-  return {total, checked, skippedForms: forms, skippedByGroup: other, grouped, ...(details ? {different} : {})};
+  return {total, checked, skippedForms: forms, skippedByGroup: other, grouped, ...(details ? {different, skipped} : {})};
 }
 
-const report = coverage();
-if (spawnSync('git', ['cat-file', '-e', `${ref}^{commit}`], {cwd}).status === 0) {
-  const changes = json('core/patches/reported_changes.json').changes.filter(c => c.mode === 'standard_balance' && ['7.3h', '7.3i'].includes(c.patch));
-  const {stats, combat} = json('laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json');
-  const folders = Object.fromEntries(capture('10').folders.map(f => [f.name, f.files]));
-  report.archive = {
-    ref, baseStats: baseStats(stats, changes), ...speedAndRecipes(combat), shopStats: shopStats(changes, folders),
-    spellCooldowns: cooldowns(folders.Spells.map(f => f.sample), core.spells, data.spells),
-    runeCooldowns: cooldowns(folders.Runes.flatMap(f => f.sample.entities), core.runes, data.runes),
-    mapTimes: times(folders['Map Elements']), rankCandidates: ranks(),
-  };
-} else report.archive = 'Thiếu nhánh archive/before-strategist-only ở máy này, bỏ qua đối chiếu với bản cũ.';
-console.log(JSON.stringify(report, null, 2));
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const report = coverage();
+  if (spawnSync('git', ['cat-file', '-e', `${ref}^{commit}`], {cwd}).status === 0) {
+    const changes = json('core/patches/reported_changes.json').changes.filter(c => c.mode === 'standard_balance' && ['7.3h', '7.3i'].includes(c.patch));
+    const {stats, combat} = json('laboratory/core/Rift_Data_Pack_7_3g_v10_4_5_R2.json');
+    const folders = Object.fromEntries(capture('10').folders.map(f => [f.name, f.files]));
+    report.archive = {
+      ref, baseStats: baseStats(stats, changes), ...speedAndRecipes(combat), shopStats: shopStats(changes, folders),
+      spellCooldowns: cooldowns(folders.Spells.map(f => f.sample), core.spells, data.spells),
+      runeCooldowns: cooldowns(folders.Runes.flatMap(f => f.sample.entities), core.runes, data.runes),
+      mapTimes: times(folders['Map Elements']), rankCandidates: ranks(),
+    };
+  } else report.archive = 'Thiếu nhánh archive/before-strategist-only ở máy này, bỏ qua đối chiếu với bản cũ.';
+  console.log(JSON.stringify(report, null, 2));
+}
