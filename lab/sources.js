@@ -4,7 +4,8 @@ const parent = (core, name) => Object.entries({...core.shop?.grown, ...core.shop
 const find = (core, name) => record(core.items, name) ?? record(core.shop?.parts, name) ?? parent(core, name)?.[1].facts;
 const context = (core, name) => {
   const s = core.shop, from = parent(core, name)?.[0] ?? name;
-  return [find(core, name), find(core, from), s?.paths?.[name], s?.effects?.[name], s?.support?.start?.[from],
+  return [Object.keys(s?.groups ?? {}).filter(k => s.groups[k].includes(name)), s?.support?.start?.[from] && s.support.growth,
+    find(core, name), find(core, from), s?.paths?.[name], s?.effects?.[name], s?.support?.start?.[from],
     s?.grown?.[from], s?.tear?.gain?.[from], s?.tear?.gain?.[from] && s.tear.rule];
 };
 

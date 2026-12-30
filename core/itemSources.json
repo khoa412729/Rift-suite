@@ -51,7 +51,7 @@
   "Dead Man's Plate": {"image":["3/81"],"section":"7.3","stats":"armor gold hp msp momentum bonusMagicCap speedCap slow duration consumeAll"},
   "Death's Dance": {"image":["3/18"],"changes":["7.3a-deaths-dance-price"],"section":"7.3","stats":"ad armor haste","cross":"gold"},
   "Diadem of Songs": {"image":["3/45"],"changes":["7.3d-diadem-healshield","7.3a-diadem-harmony"],"stats":"hp mana manaregen","cross":"healout","derived":"gold"},
-  "Divine Sunderer": {"image":["3/17"],"changes":["7.3d-divine-price"],"stats":"ad haste hp spellblade cd hitwindow structureRatio damageFloorBaseAD monsterCapBaseAD healFloorBaseAD healTarget","cross":"gold","reference":"https://wiki.leagueoflegends.com/en-us/WR:Divine_Sunderer","effectsAt":"3.1","official":"damageFloorBaseAD monsterCapBaseAD healFloorBaseAD healTarget"},
+  "Divine Sunderer": {"image":["3/17"],"changes":["7.3d-divine-price"],"stats":"ad haste hp spellblade cd hitwindow structureRatio","cross":"gold","reference":"https://wiki.leagueoflegends.com/en-us/WR:Divine_Sunderer","effectsAt":"3.1","official":"damageFloorBaseAD monsterCapBaseAD healFloorBaseAD healTarget"},
   "Dusk and Dawn": {"image":["3/65"],"section":"7.3","stats":"ap as gold haste hp spellblade cd hitwindow structureRatio onHitRepeat delay","reference":"https://wiki.leagueoflegends.com/en-us/WR:Dusk_and_Dawn"},
   "Duskblade of Draktharr": {"image":["3/22"],"stats":"ad flatpen gold haste"},
   "Echoes of Helia": {"image":["3/91"],"section":"7.3","stats":"ap gold haste hp manaregen","effectsAt":"7.3","official":"siphon soulcap"},

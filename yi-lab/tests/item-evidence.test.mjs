@@ -22,3 +22,20 @@ test('gỡ một hệ số và hoán đổi nguồn phải được phát hiện
   assert.ok(broken.errors.some(e => e.startsWith('Heartsteel sai địa chỉ')));
   assert.ok(broken.errors.includes('Ardent Censer manaregen'));
 });
+
+test('kiểm riêng 27 thay đổi hiệu ứng, không coi việc tìm được tên món là đã khớp', {skip: !audit.available}, () => {
+  assert.equal(audit.effectChecks, 27);
+  assert.equal(audit.effects.length, 27);
+  assert.ok(audit.effects.every(x => x.match));
+  assert.equal(audit.effects.filter(x => x.unit === 'formula').length, 3);
+  const d = structuredClone(core);
+  const swap = (name, before, after) => { d.items[name] = d.items[name].replace(before, after); };
+  swap('Immortal Shieldbow','380~700/320~550','320~550/380~700');
+  swap("Luden's Echo",'9ap','9ad');
+  swap('Yun Tal Wildarrows','o:as35','a:as35');
+  swap('Radiant Virtue','12/6ownx6','12/6ownx3');
+  d.shop.support.growth.interval = 30;
+  const broken = auditItems(d, true);
+  assert.equal(broken.effects.filter(x => !x.match).length, 7);
+  assert.equal(broken.errors.filter(x => x.startsWith('Hiệu ứng')).length, 7);
+});
