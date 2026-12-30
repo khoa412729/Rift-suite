@@ -1,5 +1,5 @@
 // Đọc ký hiệu của Core thành dữ kiện Lab dùng được. Ký hiệu được mô tả trong core/README.md.
-const UNIT = 'bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base', NUM = '-?[\\d.]+(?:~[\\d.]+)?';
+const UNIT = 'bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base|(?:ad|bad|ap)(?:max|cur|miss|own)|(?:bar|bmr)max', NUM = '-?[\\d.]+(?:~[\\d.]+)?';
 const TERM = new RegExp(`^(L?)(${NUM})(?:/(${NUM}))?(${UNIT})?$`), DAMAGE = /^([pmtax])(L?-?[\d.].*?)(?:\*([\d.]+))?(\?)?$/, WORD = /^([A-Za-z]+?)(?:(L?-?\d(?:max|[^x%?])*?)(%?)(?:x([\d.~]+))?)?(\?)?$/;
 const WHEN = /^(?:[naso2-6ubck]|low|perm):/, REACH = [0, 300, 650, 900, 1300];
 
@@ -7,7 +7,14 @@ const WHEN = /^(?:[naso2-6ubck]|low|perm):/, REACH = [0, 300, 650, 900, 1300];
 export const span = s => { const [a, b] = s.split('~').map(Number); return [a, b ?? a]; };
 function termsOf(s) {
   const out = s.split('+').map(p => p.match(TERM));
-  return out.every(Boolean) ? out.map(([, l, v, far, unit]) => ({level: l === 'L', v: span(v), far: far ? span(far) : null, unit: unit ?? ''})) : null;
+  return out.every(Boolean) ? out.map(([, l, v, far, unit = '']) => {
+    // Giữ đơn vị máu để cả chiêu và trang bị vẫn nhận diện được sát thương theo máu.
+    // Trong “1.5apcur”, mỗi 100 sức mạnh phép thuật thêm 1,5 điểm phần trăm máu hiện tại.
+    const t = {level: l === 'L', v: span(v), far: far ? span(far) : null, unit};
+    const scaled = unit.match(/^(ad|bad|ap|bar|bmr)(max|cur|miss|own)$/);
+    if (scaled) { t.scale = scaled[1]; t.unit = scaled[2]; }
+    return t;
+  }) : null;
 }
 
 /** Một chiêu, trang bị, ngọc hay phép: sát thương, hiệu ứng, hồi chiêu, tầm. `unknown` là phần không đọc được. */

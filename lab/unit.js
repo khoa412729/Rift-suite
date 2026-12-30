@@ -107,5 +107,7 @@ export function unit(core, name, parts, drop = null) {
   u.bmana = u.mana - (b.pool ? grown(b.pool) : 0);
   return u;
 }
+/** Điểm phần trăm theo máu cho mỗi 100 điểm chỉ số của người dùng. */
+export const coefficient = (u, t) => t.scale ? u.num(t) * u[t.scale] / 100 : u.num(t);
 /** Giá trị của "60+80ad" khi `u` đánh vào `foe`. */
-export const worth = (u, terms, foe) => terms.reduce((s, t) => s + u.num(t) * (t.unit === '' ? 1 : ({ad: u.ad, bad: u.bad, ap: u.ap, max: foe.hp, cur: foe.hp * 0.6, miss: foe.hp * 0.4, own: u.hp, bhp: u.bhp, ar: u.armor, bar: u.bar, mr: u.mr, bmr: u.bmr, mana: u.mana, bmana: u.bmana, base: u.base}[t.unit]) / 100), 0);
+export const worth = (u, terms, foe) => terms.reduce((s, t) => s + coefficient(u, t) * (t.unit === '' ? 1 : ({ad: u.ad, bad: u.bad, ap: u.ap, max: foe.hp, cur: foe.hp * 0.6, miss: foe.hp * 0.4, own: u.hp, bhp: u.bhp, ar: u.armor, bar: u.bar, mr: u.mr, bmr: u.bmr, mana: u.mana, bmana: u.bmana, base: u.base}[t.unit]) / 100), 0);

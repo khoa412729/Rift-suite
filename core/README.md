@@ -25,6 +25,7 @@ Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`m
 | `L55~130` | theo cấp tướng, từ cấp 1 tới 15 |
 | `p` `m` `t` | sát thương vật lý, phép, chuẩn. `a` là theo loại thích ứng, `x` là chỉ số thích ứng |
 | `+60ad` | cộng 60% của chỉ số: `ad ap mana`, `bad bar bmr bhp bmana` là phần cộng thêm, `ar mr` là tổng, `own` là máu mình, `base` là sát thương gốc, `max cur miss` là máu tối đa, hiện tại, đã mất của mục tiêu |
+| `4cur+1.5apcur` | 4% máu hiện tại của mục tiêu, thêm 1,5 điểm phần trăm mỗi 100 sức mạnh phép thuật. Ghép `ad bad ap` với `max cur miss own`, hoặc `bar bmr` với `max`. Lab dùng 60% máu còn lại và 40% đã mất khi chưa biết tình trạng mục tiêu |
 | `x12 adaptap24` | chỉ số thích ứng cho 12 sức mạnh công kích hoặc 24 sức mạnh phép thuật |
 | `crit25 critdmg30` | 25% tỉ lệ chí mạng, cộng 30 điểm phần trăm sát thương khi chí mạng |
 | `antishield40/25+10bad` | giảm lá chắn 40% hoặc 25%, cộng 10 điểm phần trăm mỗi 100 sức mạnh công kích cộng thêm |

@@ -1,6 +1,6 @@
 // Một tướng làm được bao nhiêu việc trong giao tranh trước một đội địch: gây sát thương nhanh tới đâu, và còn đánh được bao lâu.
 // Lên đồ (gear.js) và chọn người để giúp (aid.js) đều so các trận bằng phép tính này.
-import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
+import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard, coefficient} from './unit.js';
 import {locksOf} from './fight.js';
 
 export const mean = l => l.reduce((a, b) => a + b, 0) / l.length;
@@ -54,7 +54,7 @@ function force(core, x, time = T) {
   let shield = 0, magic = 0;
   const boost = {Q: 1 + pct('ampabil') / 100 * 0.8, R: 1 + (wide && kit[4].f.has.has('group') ? wide : ultimate) / 100};
   boost.W = boost.E = boost.Q;
-  const cut = terms => ({flat: worth(x, terms.filter(t => !HP[t.unit]), x), part: terms.reduce((s, t) => s + (HP[t.unit] ? x.num(t) / 100 * HP[t.unit] : 0), 0)});
+  const cut = terms => ({flat: worth(x, terms.filter(t => !HP[t.unit]), x), part: terms.reduce((s, t) => s + (HP[t.unit] ? coefficient(x, t) / 100 * HP[t.unit] : 0), 0)});
   const hurt = ({flat, part}, n, type, {swing = false, basic = false, leech = 0} = {}) => {
     const k = type === 'a' ? x.phys ? 'p' : 'm' : type === 'x' ? 't' : type, id = `${k}${swing}${basic}`;
     if (!rows.has(id)) rows.set(id, {k, swing, basic, hits: 0, flat: 0, part: 0, leechFlat: 0, leechPart: 0});
