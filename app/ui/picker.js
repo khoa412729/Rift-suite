@@ -34,6 +34,8 @@ export function Picker({target: first, onClose}) {
   const plays = n => role === 'all' || playsRole(data, n, role), found = q.trim() ? search(data, q, 40) : all, names = found.filter(plays), yours = !q.trim() && cfg.first ? cfg.first.filter(plays) : [], rest = names.filter(n => !yours.includes(n));
   const choose = n => { if (n && n !== UNKNOWN && cfg.block(n)) return; const next = n && following(s, target); cfg.pick(n); if (!cfg.multi && !next) return onClose(); if (next) { setTarget(next); list.current.scrollTop = 0; } if (q) { setQ(''); box.current?.focus(); } };
   const walk = e => {
+    // Enter và phím mũi tên còn dành cho bộ gõ.
+    if (e.isComposing || e.keyCode === 229) return;
     const rows = [...list.current.querySelectorAll('button:not(:disabled)')], i = rows.indexOf(document.activeElement), cols = getComputedStyle(list.current.querySelector('.pick-grid') ?? list.current).gridTemplateColumns.split(' ').length || 1;
     const go = {ArrowDown: cols, ArrowUp: -cols, ArrowRight: 1, ArrowLeft: -1}[e.key];
     if (e.key === 'Enter' && document.activeElement === box.current) { const n = [...yours, ...rest].find(x => !cfg.block(x)); if (n && q.trim()) { e.preventDefault(); choose(n); } return; }

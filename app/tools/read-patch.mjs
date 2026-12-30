@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {loadData} from '../build.mjs';
-import {readPatch, older, hasFacts} from '../src/patch.js';
+import {readPatch, older, hasFacts, validDay} from '../src/patch.js';
 import {revised} from '../../lab/revise.js';
 
 const KEEP = 6;
@@ -18,7 +18,7 @@ export function htmlToText(html) {
 /** Đọc các trang từ bản cũ tới bản mới, vì số cũ ghi trong bản sau là số mới của bản trước. Bản mà Core đã có thì chỉ ghi lại hướng mạnh yếu. */
 export function fold(data, texts) {
   let {core, patches} = data;
-  const pages = texts.map(text => ({text, p: readPatch(data, text)})), bad = pages.findIndex(x => !x.p?.date);
+  const pages = texts.map(text => ({text, p: readPatch(data, text)})), bad = pages.findIndex(x => !validDay(x.p?.date));
   if (bad >= 0) throw new Error(`Không đọc được patch notes ở trang thứ ${bad + 1}`);
   const read = pages.sort((a, b) => older(a.p, b.p)).map(({text}) => {
     const p = readPatch({...data, core, patches}, text), row = l => l.map(({facts, ...x}) => x);

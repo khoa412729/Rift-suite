@@ -140,3 +140,8 @@ test('patch notes chỉnh một thành phần thì lời khuyên mua sớm theo 
   // Lưu rồi mở lại vẫn còn.
   assert.deepEqual(restoreUpdates(data, JSON.stringify({...noUpdates(), patches: [p]})).patches[0].parts, p.parts);
 });
+
+test('đưa vào dữ liệu gốc cũng phải loại ngày không có thật và bài khác trò chơi', () => {
+  assert.throws(() => fold(base, [NOTES.replace('2027-02-03', '2027-02-31')]), /Không đọc được/);
+  assert.throws(() => fold(base, [NOTES.replace('WILD RIFT', 'LEAGUE OF LEGENDS')]), /Không đọc được/);
+});

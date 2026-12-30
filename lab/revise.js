@@ -20,12 +20,24 @@ function side(s) {
     return {L: grows && n.length === 2 ? 'L' : '', v: [n[0], n.at(-1)], unit: unitOf(p.replace(m[0], ' ')), ranks: n.length, pct: m[0].includes('%') || /^\s*%/.test(p.slice(m.index + m[0].length))};
   }).filter(Boolean);
 }
+// Tốc độ và tầm có thể ghi 3,4 hoặc 340. Không ghép hai thang trong cùng một dòng.
+const scale = (key, x) => key === 'ms' && x < 10 || key === 'range' && x < 20 ? 100 : 1;
 /** Đọc một dòng "tên: số cũ → số mới". Không có đủ hai vế số thì trả null. */
 export function change(line) {
-  const [left, right] = line.split('→');
-  if (!right) return null;
+  const [left, right, extra] = line.split('→');
+  if (!right || extra !== undefined || /\d[.,]\d+[.,]\d|[.,][.,]\d|(?:^|[:+→])\s*[-−]\s*\d/.test(line)) return null;
   const s = fold(left).replace(/(\d),(\d)/g, '$1.$2'), at = s.lastIndexOf(':'), from = side(at < 0 ? s : s.slice(at + 1)), to = side(fold(right).replace(/(\d),(\d)/g, '$1.$2'));
-  return from.length && to.length ? {label: at < 0 ? '' : s.slice(0, at).trim(), from, to} : null;
+  const label = at < 0 ? '' : s.slice(0, at).trim(), named = unitOf(label), key = STAT.find(([re]) => re.test(label))?.[1];
+  // Core dùng giây và vàng nguyên. Không coi dấu tách hàng nghìn là dấu thập phân.
+  if (/\d\s*(?:ms\b|milli|mili giay)/.test(fold(line)) || /^(?:price|gia)\b|gia tien/.test(label) && /\d[.,]\d/.test(line)) return null;
+  // Hai vế khác đơn vị không phải phép thay số. Thí dụ đổi từ 30% sức mạnh phép thuật sang 50% sức mạnh công kích.
+  if (!from.length || from.length !== to.length || from.some((a, i) => {
+    const b = to[i];
+    const oldUnit = a.unit || (from.length === 1 && named), newUnit = b.unit || (to.length === 1 && named);
+    return oldUnit && newUnit && oldUnit !== newUnit || a.pct !== b.pct || ![...a.v, ...b.v].every(Number.isFinite)
+      || scale(key, a.v[0]) !== scale(key, b.v[0]);
+  })) return null;
+  return {label, from, to};
 }
 
 // Từng mục trong một dòng của Core, tách ra để thay số rồi ghép lại y như cũ.
@@ -88,10 +100,10 @@ const BASE = ['hp', 'ad', 'armor', 'mr', 'as', 'ms', 'range', 'ratio'], LEVELS =
 const STAT = [[/regen|hoi phuc|mana|nang luong/, null], [/health|\bmau\b/, 'hp'], [/magic resist|khang phep/, 'mr'], [/armor|\bgiap\b/, 'armor'], [/attack range|tam (danh|tan cong)/, 'range'], [/movement|di chuyen/, 'ms'], [/attack speed|toc do danh/, 'as'], [/attack damage|suc manh cong kich/, 'ad']];
 const tidy = x => Math.round(x * 1000) / 1000;
 /** Một dòng về chỉ số cơ bản: đổi số ở cấp 1 thì cả đường tăng dời theo, đổi mức tăng mỗi cấp thì chỉ số cấp 15 đổi. */
-function stat(base, {label, from: [a], to: [b]}) {
+function stat(base, {label, from, to}) {
   const key = STAT.find(([re]) => re.test(label))?.[1], at = BASE.indexOf(key), was = base.split(' ')[at];
-  if (!key || /\?/.test(was)) return null;
-  const v = span(was), k = key === 'ms' && a.v[0] < 10 || key === 'range' && a.v[0] < 20 ? 100 : 1, [x, y] = [a.v[0] * k, b.v[0] * k];
+  if (!key || /\?/.test(was) || from.length !== 1 || to.length !== 1 || from[0].ranks !== 1 || to[0].ranks !== 1) return null;
+  const v = span(was), k = scale(key, from[0].v[0]), [x, y] = [from[0].v[0] * k, to[0].v[0] * k];
   if (STEP.test(label)) {
     // Mức tăng tốc độ đánh là phần của hệ số tốc độ đánh. Dòng ghi mấy chữ số thì chỉ chính xác tới đó.
     const unit = key === 'as' ? Number(base.split(' ')[7]) * LEVELS : LEVELS, off = to => Math.abs(v[1] - v[0] - to * unit), slack = (key === 'as' ? 0.0051 : 0.051) * unit;
@@ -134,10 +146,14 @@ export function locate(entry, blocks) {
   return {facts, missed};
 }
 
-/** Một dữ kiện đọc lại từ chỗ lưu có dùng được không: đúng chỗ, và số mới là thứ Lab đọc được. */
+const SPAN = /^\d+(?:\.\d+)?(?:~\d+(?:\.\d+)?)?$/, shape = s => s.replace(/[\d.~]+(?!:)/g, '#');
+/** Dữ kiện đọc từ chỗ lưu chỉ được thay số. Giữ nguyên loại, điều kiện, đơn vị và các phần khác của ký hiệu. */
 export function sound(champion, f) {
   if (![f?.key, f?.was, f?.now].every(x => typeof x === 'string' && x.length < 80) || /\s|^$/.test(f.was) || /\s|^$/.test(f.now)) return false;
-  return champion && BASE.includes(f.key) ? /^[\d.]+(~[\d.]+)?$/.test(f.now) : (champion ? ['P', 'Q', 'W', 'E', 'R'].includes(f.key) : f.key === '') && !read(f.now).unknown.length;
+  if (champion && BASE.includes(f.key)) return SPAN.test(f.now) && (!['ms', 'ratio'].includes(f.key) || !f.now.includes('~'));
+  if (/^(?:gold|r)\d/.test(f.was) && !/^(?:gold|r)\d+$/.test(f.now)) return false;
+  return (champion ? ['P', 'Q', 'W', 'E', 'R'].includes(f.key) : f.key === '') && shape(f.was) === shape(f.now)
+    && (f.now.match(/[\d.~]+/g) ?? []).every(n => SPAN.test(n)) && !read(f.now).unknown.length;
 }
 
 /**

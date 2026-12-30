@@ -97,6 +97,11 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 | 216 chiều phối hợp, thứ hạng | 0,7290 | 0,7290 |
 
 `node lab/fit.mjs` đo chéo trên chênh lệch trực tiếp trước khi trừ mức thường của từng tướng. Thứ hạng 0,730 xuống 0,727, đúng chiều 0,757 xuống 0,751. Hai phép đo trả lời hai câu khác nhau. Kết quả có tăng có giảm, chưa đủ để kết luận thắng nhiều trận hơn.
+### Cập nhật và thao tác trên màn hình nhỏ
+
+- [#51](https://github.com/khoa412729/Rift-suite/pull/51) đã gộp ở `f368019`. Phát hiện dòng đổi hệ số phép sang công vẫn có thể thay số phép trong Core. Nay Lab giữ nguyên khi hai vế khác đơn vị hoặc có nhiều cách đọc. Không suy hướng tăng giảm từ riêng dòng lỗi. Bỏ ngày không có thật cả khi đưa vào dữ liệu gốc, chặn tiêu đề chỉ tên League of Legends mà thiếu tên Tốc Chiến, kiểm số và loại trùng phiên bản khi phục hồi. Tiêu đề chung không chứng minh trò chơi hay nguồn. Nên kiểm lại phần xem trước với thông báo của Riot.
+- Gõ tiếng Việt, Enter lúc còn ghép chữ từng chốt tướng. Ở 802×293 thanh dưới che nhiệm vụ của trận mẫu. Sau khi thu khoảng đệm, mép dưới nhiệm vụ ở 235 px, thanh điều hướng bắt đầu ở 250 px. Ở 320×568 nút Rồng nhỏ nhất tăng từ 34 lên 42 px.
+- Thử riêng phần sửa Strat bằng Chromium cắt mạng. Cả 7 khung từ 320×568 tới 1366×768 qua năm bước, ghi vắng mặt, tải lại, xuất rồi nhập tệp, hủy cập nhật, không thấy lỗi JavaScript hay gọi mạng tự động. Một lượt mỗi khung điện thoại chuẩn cho trung vị mở tệp 1.602 → 1.911 ms, Cấm 100 → 100, Chọn 669 → 514, Sẵn sàng 1.497 → 1.204, Trong trận 200 → 239. Máy chạy nhiều việc cùng lúc, không suy ra tốc độ trên máy thật. Thẻ nhiệm vụ mẫu có 34 cụm chữ, phần Ghi nhớ 124. Chưa đo người chơi hiểu và quyết định được gì trong 30–60 giây.
 
 ## Các chặng
 

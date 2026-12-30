@@ -287,3 +287,41 @@ test('tệp loại hết giày hoặc cả hai món nhiệm vụ không được
     assert.ok(issues.length);
   }
 });
+
+test('ngày sai không được tính như thiếu ngày và không thể áp dụng', () => {
+  for (const bad of ['2/29/2027', '31/13/2027', '2027-02-31T00:00:00Z', '2027-02-29']) {
+    assert.equal(readPaste(data, EN.replace(/20\d\d-\d\d-\d\dT[\d:.]+Z/, bad), '2027-05-01').kind, 'badDate', bad);
+  }
+});
+
+test('đơn vị thay đổi không tự xét mạnh yếu hoặc thay chỉ số trong Core', () => {
+  const p = readPatch(data, 'Wild Rift Patch Notes 9.5\nCHAMPIONS\nFIZZ\nDamage: 30% Ability Power → 50% Attack Damage');
+  assert.deepEqual(p.champions, [{name: 'Fizz', dir: 0}]);
+});
+
+test('bản lưu có dòng trùng chỉ dùng lần cuối và không cộng đôi tác động', () => {
+  const one = {name: 'Garen', dir: 1}, opposite = {...one, dir: -1};
+  const p = {v: '9.6a', date: '2027-02-03', champions: [opposite, one, one], items: []};
+  const u = restoreUpdates(data, {...noUpdates(), patches: [{...p, v: '9.6A', champions: [opposite]}, p, {...p, v: '9.6a??'}]});
+  assert.deepEqual(u.patches, [{...p, champions: [one]}]);
+  assert.deepEqual(patchEffect(applyUpdates(data, u), 'Garen', 'baron'), {dir: 1, v: '9.6a'});
+});
+
+test('không dùng nhầm bài cập nhật ghi rõ bản PC, vẫn đọc tên đầy đủ của Tốc Chiến', () => {
+  for (const title of ['League of Legends (PC) patch notes 9.1', 'League of Legends Patch 9.1 Notes', 'Liên Minh Huyền Thoại - Bản cập nhật 9.1', 'Liên Minh Huyền Thoại PC - Bản cập nhật 9.1']) {
+    const text = EN.replace(/^.*\n/, title + '\n');
+    assert.equal(readPatch(data, text), null);
+    assert.equal(readPaste(data, text).kind, 'pc');
+  }
+  assert.equal(readPaste(data, EN.replace('WILD RIFT', 'LEAGUE OF LEGENDS: WILD RIFT')).kind, 'patch');
+  assert.equal(readPaste(data, VI.replace('TỐC CHIẾN', 'LIÊN MINH HUYỀN THOẠI: TỐC CHIẾN')).kind, 'patch');
+});
+
+test('không tính hướng tăng giảm từ hai hệ đơn vị tầm, thời gian hay giá viết mơ hồ', () => {
+  for (const change of ['Base Attack Range: 5.45 → 575', 'Movement Speed: 340 → 3.45', 'Stun Duration: 1.5s → 1200ms', 'Ability Power ratio: 30% → 40% Attack Damage']) {
+    const p = readPatch(data, 'Wild Rift Patch Notes 9.5\nCHAMPIONS\nFIZZ\nBase Stats\n' + change);
+    assert.deepEqual(p.champions, [{name: 'Fizz', dir: 0}], change);
+  }
+  const p = readPatch(data, 'Wild Rift Patch Notes 9.5\nITEMS\nStormsurge\nBase Stats\nPrice: 2800 → 2,900');
+  assert.deepEqual(p.items, [{name: 'Stormsurge', dir: 0}]);
+});

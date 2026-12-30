@@ -156,6 +156,19 @@ for (const [w, h] of SIDEWAYS) {
   });
 }
 
+test('ở 320×568 mọi nút chọn Rồng đều đủ lớn để chạm', async () => {
+  const a = await open(320, 568, {state: YI('live')});
+  await a.page.waitForSelector('#next-dragon');
+  await a.fits('trong trận, màn hình hẹp');
+  await a.done();
+});
+
+test('ở 802×293 thẻ nhiệm vụ của Yi cùng lý do không bị thanh dưới che', async () => {
+  const a = await open(802, 293, {state: YI()});
+  assert.ok((await a.box('#strategic-verdict')).bottom <= await a.floor());
+  await a.done();
+});
+
 test('menu mở ở bước nào, cỡ màn nào cũng không bị thanh nào che; chạm ra ngoài hoặc bấm Esc thì đóng', async () => {
   for (const [w, h] of [[360, 616], [390, 844], [1280, 800]]) {
     const a = await open(w, h, {state: YI()});
@@ -490,6 +503,35 @@ test('dán bản cập nhật của Riot: đọc ra, sửa được, áp dụng 
   assert.doesNotMatch(await a.text('.update'), /9\.1/);
   await a.page.fill('#paste', 'hôm nay trời đẹp');
   assert.match(await a.text('.found'), /Không đọc được/);
+  await a.done();
+});
+
+test('ngày sai không được báo thành công, xóa món giữa lúc dán phải đọc lại bản cập nhật', async () => {
+  const a = await open(360, 616), p = a.page;
+  await a.menu('data');
+  await p.fill('#paste', '31/2/2027\n' + PATCH);
+  assert.match(await a.text('.found'), /Ngày.*không hợp lệ/);
+  assert.ok(!await a.has('#paste-apply'));
+  await p.fill('#paste', PATCH);
+  assert.equal(await p.locator('.found .changes select').count(), 3);
+  await p.click('.update button:has-text("Tướng và trang bị mới")');
+  await p.selectOption('#og-name', 'Trinity Force');
+  await p.click('#old-item button');
+  await p.waitForFunction(() => document.querySelectorAll('.found .changes select').length === 2);
+  await p.click('#paste-apply');
+  assert.match(await a.text('#own-changes'), /Bản 9\.1.*2 tướng, 0 trang bị/);
+  await a.done();
+});
+
+test('khi bộ gõ còn ghép chữ, Enter chưa chốt tướng', async () => {
+  const a = await open(390, 664), p = a.page;
+  await p.tap('#primary-pick');
+  await p.fill('#champion-search', 'Garen');
+  await p.dispatchEvent('#champion-search', 'keydown', {key: 'Enter', isComposing: true});
+  await a.still();
+  assert.ok(await a.has('#champion-search'));
+  await p.press('#champion-search', 'Enter');
+  assert.match(await a.text('#primary-pick'), /Garen/);
   await a.done();
 });
 

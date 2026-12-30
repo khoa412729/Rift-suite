@@ -23,15 +23,17 @@ function Shift({patch}) {
 function Found({x, onChange, onApply, onCancel}) {
   const {data} = useApp(), buttons = html`<div class="row"><${Btn} kind="gold" id="paste-apply" onClick=${onApply}>Áp dụng<//><${Btn} onClick=${onCancel}>Hủy<//></div>`;
   const unknown = l => l.length > 0 && html`<p class="note bad">Chưa có trong dữ liệu: ${l.join(', ')}. Thêm tướng hoặc trang bị rồi dán lại. Với mã chưa rõ, nhập riêng theo tên tướng.</p>`;
-  if (x.kind === 'empty') return html`<div class="found"><h4>Bản ${x.v} không thay đổi tướng hay trang bị</h4><p>Không cần cập nhật. Nếu bài viết có phần tướng hoặc trang bị, hãy sao chép lại toàn bộ trang rồi dán lại.</p></div>`;
+  if (x.kind === 'empty') return html`<div class="found"><h4>Chưa đọc được thay đổi ở bản ${x.v}</h4><p>Nếu bài viết có phần tướng hoặc trang bị, hãy sao chép toàn bộ trang rồi dán lại.</p></div>`;
+  if (x.kind === 'badDate') return html`<div class="found"><h4>Ngày của bản cập nhật không hợp lệ</h4><p>Kiểm tra ngày, tháng và năm rồi dán lại.</p></div>`;
+  if (x.kind === 'pc') return html`<div class="found"><h4>Đây là bản cập nhật trên máy tính</h4><p>Hãy dán bản cập nhật của Tốc Chiến.</p></div>`;
   if (x.kind === 'sparse') return html`<div class="found"><h4>Bảng chưa đủ tướng cho cả năm vị trí</h4><p>Hãy sao chép toàn bộ bảng hoặc nhập từng dòng theo mẫu “Baron,Garen,thắng,chọn,cấm” với ba tỉ lệ phần trăm.</p></div>`;
   if (x.kind === 'none') return html`<div class="found"><h4>Không đọc được nội dung này</h4><p>Hãy sao chép toàn bộ trang, từ tiêu đề tới hết phần trang bị.</p></div>`;
   if (x.kind === 'rates' && x.changed) return html`<div class="found"><h4>Cập nhật ${x.changed} dòng tỉ lệ thắng</h4><p>Các dòng khác giữ nguyên số liệu và ngày cũ.</p>${unknown(x.unknown)}${buttons}</div>`;
   if (x.kind === 'rates') return html`<div class="found"><h4>Bảng tỉ lệ thắng ngày ${date(x.meta.date)}</h4><p>${LANES.map(l => `${LANE_NAME[l]} ${Object.keys(x.meta.lanes[l]).length} tướng`).join(', ')}.</p>${unknown(x.unknown)}${buttons}</div>`;
   const {patch} = x, turn = (kind, i, dir) => onChange({...x, patch: {...patch, [kind]: patch[kind].map((c, k) => k === i ? {...c, dir} : c)}});
-  const rows = (kind, label) => patch[kind].length > 0 && html`<h3 class="label">${label}</h3><ul class="changes">${patch[kind].map((c, i) => html`<li key=${c.name}>${kind === 'items' ? html`<${Glyph} name=${c.name} size=${32} />` : html`<${Face} name=${c.name} size=${32} />`}<span>${kind === 'items' ? data.items[c.name].vn : c.name}${c.lanes && html`<small>chỉ khi đi rừng</small>`}</span><select value=${Math.sign(c.dir)} class=${c.dir > 0 ? 'ok' : c.dir < 0 ? 'bad' : ''} aria-label=${`${c.name} thay đổi`} onChange=${e => turn(kind, i, Number(e.target.value))}>${DIR.map(([d, t]) => html`<option key=${d} value=${d}>${t}</option>`)}</select></li>`)}</ul>`;
+  const rows = (kind, label) => patch[kind].length > 0 && html`<h3 class="label">${label}</h3><ul class="changes">${patch[kind].map((c, i) => html`<li key=${c.name}>${kind === 'items' ? html`<${Glyph} name=${c.name} size=${32} />` : html`<${Face} name=${c.name} size=${32} />`}<span>${kind === 'items' ? data.items[c.name]?.vn ?? c.name : c.name}${c.lanes && html`<small>chỉ khi đi rừng</small>`}</span><select value=${Math.sign(c.dir)} class=${c.dir > 0 ? 'ok' : c.dir < 0 ? 'bad' : ''} aria-label=${`${c.name} thay đổi`} onChange=${e => turn(kind, i, Number(e.target.value))}>${DIR.map(([d, t]) => html`<option key=${d} value=${d}>${t}</option>`)}</select></li>`)}</ul>`;
   return html`<div class="found"><h4>Bản ${patch.v}${patch.date ? `, ngày ${date(patch.date)}` : ''}</h4><p>Kiểm tra lại các thay đổi và chỉnh nếu chưa đúng.</p>${x.old && html`<p class="note bad">Bản này cũ hơn bảng tỉ lệ thắng hiện tại nên chỉ được ghi nhận, không ảnh hưởng tới gợi ý.</p>`}${rows('champions', 'Tướng')}${rows('items', 'Trang bị')}${patch.runes && html`<p>Ngọc bổ trợ: ${join(patch.runes.map(r => data.runes[r.name].vn))}.</p>`}${unknown(patch.unknown)}
-    ${patch.count?.read < patch.count?.all && html`<p class="note">Đọc được số liệu của ${patch.count.read} trên ${patch.count.all} thay đổi. Phần còn lại chỉ dùng để xét tướng mạnh lên hay yếu đi.</p>`}${!x.old && html`<${Shift} patch=${patch} />`}${buttons}</div>`;
+    ${patch.count?.read < patch.count?.all && html`<p class="note">Đọc được số liệu của ${patch.count.read} trên ${patch.count.all} thay đổi. Kiểm tra lại hướng tăng giảm của các thay đổi còn lại.</p>`}${!x.old && html`<${Shift} patch=${patch} />`}${buttons}</div>`;
 }
 const Choice = ({id, label, list}) => html`<label><span>${label}</span><select id=${id} name=${id}>${list.map(([v, t]) => html`<option key=${v} value=${v}>${t}</option>`)}</select></label>`;
 
@@ -44,6 +46,8 @@ export function UpdateBox() {
     const x = readPaste(data, text, new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
     setPaste(x.kind === 'patch' ? {...x, old: !hasFacts(x.patch) && !freshPatches({...data, patches: [x.patch]}).length} : x);
   };
+  // Người chơi vẫn có thể thêm, xóa tướng hay trang bị khi đang xem trước.
+  useEffect(() => { if (box.current?.value) read(box.current.value); }, [data]);
   const apply = () => {
     setUpdates(paste.kind === 'rates' ? {...updates, meta: paste.meta} : withPatch(updates, paste.patch)); say(paste.kind === 'rates' ? 'Đã thay bảng tỉ lệ thắng.' : paste.old ? `Đã ghi nhận bản ${paste.patch.v}.` : `Đã áp dụng bản ${paste.patch.v} vào gợi ý.`); clear();
   };
