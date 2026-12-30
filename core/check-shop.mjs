@@ -7,6 +7,7 @@ import {shopGroups} from '../lab/shop.js';
 const archive = '64d91ffc93911e1302332afd613bc03d19caf4e1', cwd = fileURLToPath(new URL('..', import.meta.url));
 const table = o => o != null && typeof o === 'object' && !Array.isArray(o);
 const gold = t => Number(/^gold(\d+)(?: |$)/.exec(t)?.[1]);
+const stat = (s, key) => typeof s === 'string' ? s.split(' ').filter(t => t.startsWith(key) && /^\d+$/.test(t.slice(key.length))).map(t => Number(t.slice(key.length))) : [];
 const positive = n => Number.isSafeInteger(n) && n > 0;
 const fraction = n => Number.isFinite(n) && n > 0 && n <= 1;
 const same = (a, b) => Array.isArray(a) && Array.isArray(b) && JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
@@ -65,6 +66,13 @@ export function validateShop({shop, items}) {
   for (const n of Object.keys(items)) if (typeof items[n] === 'string' && items[n].split(' ').includes('boots')) check(Object.hasOwn(grown, n), 'Thiếu giày bậc ba ' + n);
   for (const [n, r] of Object.entries(tear.gain)) {
     check(n === tear.rule.part || Object.hasOwn(grown, n), 'Gốc tích năng lượng ' + n);
+    const mana = stat(items[n] ?? parts[n], 'mana');
+    check(mana.length === 2 && positive(mana[0]) && mana[1] === tear.rule.cap, 'Trần tích năng lượng ' + n);
+    if (grown[n]) {
+      const after = stat(grown[n].facts, 'mana');
+      check(after.length === 1 && after[0] === mana[0] + mana[1], 'Năng lượng sau biến đổi ' + n);
+    }
+    if (r?.harmony) check(fraction(r.harmony.maxManaFraction), 'Đơn vị năng lượng ' + n);
     check(table(r) && positive(r.mana) && fraction(r.refund) && Array.isArray(r.on) && r.on.length, 'Kích hoạt ' + n);
     if (r?.limitConflict) {
       const {status, riot73, owner} = r.limitConflict;
@@ -81,7 +89,17 @@ export function validateShop({shop, items}) {
   for (const [g, list] of Object.entries(groups)) check(Array.isArray(list) && list.length > 1, 'Nhóm ' + g);
   try { for (const n of Object.keys(shopGroups(shop))) check(prices.has(n), 'Không có món ' + n); }
   catch (err) { errors.push(err.message); }
-  for (const n of Object.keys(shop.effects)) check(prices.has(n), 'Hiệu ứng không có món ' + n);
+  for (const [n, e] of Object.entries(shop.effects)) {
+    check(prices.has(n) && table(e), 'Hiệu ứng không có món ' + n);
+    if (e?.championDamageToMana != null) check(fraction(e.championDamageToMana) && fraction(e.spentManaToHealth) && positive(e.healthCap), 'Vĩnh Hằng ' + n);
+    if (!e?.growth) continue;
+    const g = e.growth;
+    check(positive(g.interval) && positive(g.cap), 'Nhịp tích ' + n);
+    for (const k of ['hp', 'mana', 'ap']) {
+      const v = stat(items[n], k);
+      check(positive(g[k]) && v.length === 2 && v[1] === g[k] * g.cap, 'Trần ' + k + ' của ' + n);
+    }
+  }
   return errors;
 }
 

@@ -78,6 +78,12 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Thử lại [7.3h](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/) ở EN và VI trên mốc cũ. Cả hai cùng thay nhánh cận chiến Gươm Vô Danh và hai chỉ số của Tro Tàn Định Mệnh. Giữ mốc dữ liệu 7.3i. Tách thao tác thuần số khỏi trường hợp thêm, xóa, làm lại, đổi đơn vị hoặc cơ chế chưa định danh được. Các trường hợp này phải đọc bài gốc và sửa Core thủ công.
 - Dùng `node app/tools/read-patch.mjs --dry-run URL` để xem danh sách bảng cần ghi. Khi ghi thật, nếu một bảng lỗi thì khôi phục các bảng vừa thay. Với bản lưu trên máy, xóa một bản có thể làm bản sau mất số cũ tương ứng. Ứng dụng thông báo phần chưa áp dụng và thử lại khi khôi phục bản trước.
 
+#### Trạng thái đã mua và các dạng nâng cấp
+
+- [CI sau gộp #68](https://github.com/khoa412729/Rift-suite/actions/runs/52781399320) đạt 4/4. [#69](https://github.com/khoa412729/Rift-suite/pull/69) gộp tại `c510b96`, [CI PR](https://github.com/khoa412729/Rift-suite/actions/runs/52782513386) đạt 4/4. Đã tái hiện và sửa cả hai lỗi review trên `072959b`. Xếp thứ tự trang trước khi so giá của từng bản và nhận đúng cả “sát thương đánh xa” lẫn “sát thương tầm xa”.
+- Khi có số cộng dồn, Lab tính từ 0 đến 700 cho Nước Mắt, tự đổi đúng bốn món ở trần, hoàn năng lượng theo hành động thực tế. Trượng Trường Sinh xét giây từ lúc mua, không lấy đồng hồ trận. Kiểm tra theo từng đòn của Muramana, từng nhịp hồi Vương Miện Khúc Ca và ngưỡng 35% máu của Quyền Trượng Đại Thiên Sứ. Khi thiếu trạng thái, phép so đồ trước trận vẫn là dự phóng. Không suy từ dự phóng rằng người chơi đã tích đủ.
+- Bản lưu có tên sau nâng vẫn chỉ chiếm một ô và còn giữ dấu đã nâng khi mở lại. Loại món sai nhóm trước khi đếm sáu ô, không gợi ý nâng lại giày đã nâng, không đổi món khi còn chờ nhiệm vụ. Đổi tướng cũng bỏ trạng thái đã nâng. Các ca mới tái hiện lỗi cũ trước khi sửa. Cụm kiểm cập nhật, trạng thái, cửa hàng và biến đổi đạt 104/104. Kiểm phần Trong trận đạt 36/36.
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.

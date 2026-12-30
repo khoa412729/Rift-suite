@@ -11,8 +11,26 @@ export function canBuy(items, lane, held, name) {
 }
 export function purchases(items, lane, list) {
   const held = [];
-  for (const n of list) if (canBuy(items, lane, held, n)) held.push(n);
+  for (const n of Array.isArray(list) ? list : []) if (canBuy(items, lane, held, n)) held.push(n);
   return held;
+}
+
+/** Người chơi đánh dấu ô đã mua. Tên dạng nâng cấp trong tệp cũng chỉ chiếm ô của món gốc.
+ * Giữ thông tin đã nâng nếu tệp ghi rõ. Tên do người chơi tự thêm được ưu tiên trước tên dạng. */
+export function recordedItems(data, lane, live) {
+  const {items} = data, grown = data.core?.shop?.grown ?? {}, marked = new Set();
+  const list = (Array.isArray(live?.bought) ? live.bought : []).map(n => {
+    if (typeof n !== 'string' || Object.hasOwn(items, n)) return n;
+    const base = Object.keys(grown).find(k => grown[k].to === n);
+    if (base) marked.add(base);
+    return base;
+  });
+  const bought = purchases(items, lane, list), upgraded = {};
+  for (const n of bought) {
+    const to = grown[n]?.to;
+    if (to && (marked.has(n) || live.upgraded?.[n] === to)) upgraded[n] = to;
+  }
+  return {bought, upgraded};
 }
 
 /** Không bỏ món cuối cùng của một loại bắt buộc, hoặc làm mọi bộ đồ thiếu ô. */

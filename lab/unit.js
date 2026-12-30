@@ -1,5 +1,6 @@
 // Một tướng với một bộ trang bị và ngọc: chỉ số ở giữa trận. Mọi phần của Lab tính từ đây.
 import {read, baseOf, manaOf} from './read.js';
+import {itemAt} from './growth.js';
 import {attackRangeAt, capSpeed} from './levels.js';
 
 const KEYS = ['Q', 'W', 'E', 'R'], GROWN = 0.66, KILLED = 0.4;
@@ -71,7 +72,10 @@ export function unit(core, name, parts, drop = null, state = null) {
     return attackRangeAt(core, name, 1 + Math.round(GROWN * (core.levels.gains.length - 1))) ?? b.range[1];
   });
   const grown = v => v[0] + (v[1] - v[0]) * GROWN, near = range <= 330, num = t => mid(near || !t.far ? t.v : t.far);
-  const fx = parts.map(p => partOf(core, p)), last = fx.length - 1, kept = (word, i) => !(drop && i === last && drop.includes(word));
+  // Không thay dữ liệu đã nhớ theo tên khi người chơi cho biết số tích hoặc thời gian mua.
+  const at = state && (state.charge != null || state.rodSeconds != null) ? parts.map(p => itemAt(core, p, state)) : null;
+  if (at) parts = parts.map((p, i) => at[i]?.name ?? p);
+  const fx = parts.map((p, i) => at?.[i] ? read(at[i].facts) : partOf(core, p)), last = fx.length - 1, kept = (word, i) => !(drop && i === last && drop.includes(word));
   const plain = new Map(), percents = new Map(), sum = (word, percent = false) => { const seen = percent ? percents : plain; let v = seen.get(word); if (v === undefined) seen.set(word, v = total(word, percent)); return v; };
   // Chỉ cộng chỉ số tạm thời khi có dữ kiện kích hoạt. Không đoán số cộng dồn từ số giây.
   const enabled = (f, e, word) => {

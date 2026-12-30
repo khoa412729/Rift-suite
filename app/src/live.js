@@ -6,6 +6,7 @@ import {makePlan, whenFed} from './play.js';
 import {fightLines} from './fight.js';
 import {coreOf, earlyPart, rideLines, SAVES} from './tell.js';
 import {upgradeOf} from '../../lab/shop.js';
+import {recordedItems} from './shop.js';
 import {heldLine, leaveLines, takeLines} from './now.js';
 import {targets} from './field.js';
 import {numbersPlan, dragonCall} from '../../lab/now.js';
@@ -84,7 +85,7 @@ function situation({a, b, reason, mode, who, lost, down, mate, foe, smite, need}
 
 /** Sáu trang bị lúc này: món đã mua giữ nguyên, phần còn lại theo việc bạn đang mạnh hay yếu và tướng địch đang mạnh. `answer`: món đáp ứng tướng đó. */
 function kitNow(data, draft, live, fed) {
-  const b = makeBuild(data, draft, live.self === 'even' ? 'match' : live.self), item = n => data.items[n], bought = [...new Set(live.bought)].filter(n => item(n) && !item(n).start).slice(0, 6), clash = (n, l) => l.some(x => x !== n && (item(x).boots && item(n).boots || item(x).group && item(x).group === item(n).group));
+  const b = makeBuild(data, draft, live.self === 'even' ? 'match' : live.self), item = n => data.items[n], {bought, upgraded} = recordedItems(data, draft.lane, live), clash = (n, l) => l.some(x => x !== n && (item(x).boots && item(n).boots || item(x).group && item(x).group === item(n).group));
   const quest = i => item(i.name).group === 'quest', first = b.items.find(i => !quest(i)), cures = n => item(n).gives.includes('antiheal'), cured = bought.some(cures);
   // Hai món giảm hồi máu không cộng dồn: đã mua một món thì món thứ hai không còn tác dụng đó.
   const useless = n => bought.includes(n) || clash(n, bought) || cured && cures(n), rest = b.items.filter(i => !useless(i.name));
@@ -113,11 +114,11 @@ function kitNow(data, draft, live, fed) {
     }
   }
   const mark = ({name}) => ({name, tag: item(name).boots ? 'Giày' : item(name).group === 'quest' ? 'Nhiệm vụ' : null}), items = [...bought.map(name => ({...mark({name}), owned: true})), ...rest.map(i => ({...mark(i), owned: false}))], next = rest.find(i => !quest(i)) ?? null, answer = need && rest.some(i => i.name === need) ? need : null, said = next && (next.name === answer ? fed.why : next.note ? `${next.note[0].toUpperCase()}${next.note.slice(1)}.` : null);
-  const trades = next ? [] : [need && {item: need, when: fed.why}, ...b.swaps].filter((x, i, l) => x && !bought.includes(x.item) && !(cured && cures(x.item)) && l.findIndex(y => y && y.item === x.item) === i).map(x => ({item: x.item, out: bought[roomFor(data, bought.map(name => ({name, note: b.items.find(i => i.name === name)?.note ?? null})), x.item)], when: x.when})).filter(x => x.out).slice(0, 3);
+  const trades = next || bought.length < 6 ? [] : [need && {item: need, when: fed.why}, ...b.swaps].filter((x, i, l) => x && !bought.includes(x.item) && !(cured && cures(x.item)) && l.findIndex(y => y && y.item === x.item) === i).map(x => ({item: x.item, out: bought[roomFor(data, bought.map(name => ({name, note: b.items.find(i => i.name === name)?.note ?? null})), x.item)], when: x.when})).filter(x => x.out).slice(0, 3);
   // Lý do mua là bảng số của tướng đang mạnh, nhưng thành phần có hiệu ứng dùng được ngay (ngưng đọng, giải khống chế) vẫn đáng mua sớm hơn thành phần chỉ thêm giáp.
   const soon = !next ? null : next.early ?? (next.name === answer ? ['burst', 'lock', fed.kind].map(k => earlyPart(data, answer, k)).find(Boolean) : null);
   // Đủ sáu món rồi thì vàng dư dành cho giày trước: rẻ hơn mọi lần đổi món.
-  const shoes = bought.find(n => item(n).boots), grown = !next && data.core?.shop.grown[shoes];
+  const shoes = bought.find(n => item(n).boots), grown = bought.length === 6 && !next && shoes && !upgraded[shoes] && data.core?.shop?.grown[shoes];
   const offer = grown && upgradeOf(coreOf(data), shoes);
   const upgrade = offer && !offer.automatic ? {name: shoes, gold: offer.fee} : null;
   const upgradeFrom = upgrade && Number.isFinite(grown.from) ? stamp(grown.from) : null;
