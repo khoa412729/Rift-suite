@@ -37,7 +37,8 @@ export function Kit({b}) {
 /** Bộ trang bị tự chỉnh, dùng cho mọi trận sau của tướng này ở vị trí này. */
 function OwnBuild({m, b}) {
   const {data, updates, setUpdates, say} = useApp(), key = `${m.me}|${m.draft.lane}`, base = data.builds[m.me][m.draft.lane], [items, setItems] = useState(() => b.items.filter(i => i.tag !== 'Giày').map(i => i.name)), [boots, setBoots] = useState(() => b.items.find(i => i.tag === 'Giày')?.name ?? base?.boots), vn = vnOf(data);
-  const all = Object.keys(data.items).filter(n => !data.items[n].start).sort((x, y) => vn(x).localeCompare(vn(y), 'vi')), opts = isBoots => all.filter(n => Boolean(data.items[n].boots) === isBoots).map(n => html`<option key=${n} value=${n}>${vn(n)}</option>`);
+  const all = Object.keys(data.items).filter(n => !data.items[n].start).sort((x, y) => vn(x).localeCompare(vn(y), 'vi'));
+  const opts = (isBoots, i) => all.filter(n => Boolean(data.items[n].boots) === isBoots && (data.items[n].group === 'quest') === (m.draft.lane === 'support' && i === 0)).map(n => html`<option key=${n} value=${n}>${vn(n)}</option>`);
   const save = () => {
     const groups = items.map(n => data.items[n].group).filter(Boolean);
     if (new Set(items).size < 5) return say('Có hai trang bị trùng nhau.');
@@ -45,7 +46,7 @@ function OwnBuild({m, b}) {
     setUpdates({...updates, builds: {...updates.builds, [key]: {items, boots}}}); say('Đã lưu trang bị.');
   };
   const reset = () => { const {[key]: _, ...builds} = updates.builds; setUpdates({...updates, builds}); say('Đã khôi phục mặc định.'); };
-  return html`<${Fold} label="Tự chỉnh bộ trang bị"><div class="own-build">${items.map((n, i) => html`<label key=${i}><span>Trang bị ${i + 1}</span><select value=${n} onChange=${e => setItems(items.map((x, k) => k === i ? e.target.value : x))}>${opts(false)}</select></label>`)}<label><span>Giày</span><select value=${boots} onChange=${e => setBoots(e.target.value)}>${opts(true)}</select></label></div><div class="row"><${Btn} kind="gold" onClick=${save}>Lưu cho các trận sau<//>${updates.builds[key] && html`<${Btn} onClick=${reset}>Khôi phục mặc định<//>`}</div><//>`;
+  return html`<${Fold} label="Tự chỉnh bộ trang bị"><div class="own-build">${items.map((n, i) => html`<label key=${i}><span>Trang bị ${i + 1}</span><select value=${n} onChange=${e => setItems(items.map((x, k) => k === i ? e.target.value : x))}>${opts(false, i)}</select></label>`)}<label><span>Giày</span><select value=${boots} onChange=${e => setBoots(e.target.value)}>${opts(true)}</select></label></div><div class="row"><${Btn} kind="gold" onClick=${save}>Lưu cho các trận sau<//>${updates.builds[key] && html`<${Btn} onClick=${reset}>Khôi phục mặc định<//>`}</div><//>`;
 }
 function Loadout({m}) {
   const {data} = useApp(), b = m.loadout, vn = vnOf(data);
@@ -57,7 +58,7 @@ function Loadout({m}) {
     <${Kit} b=${b} />
     ${b.swaps.length > 0 && html`<${Fold} label="Thay đổi khi cần" count=${b.swaps.length}><ul class="swaps">${b.swaps.map(x => html`<li key=${x.item}><${Glyph} name=${x.out} size=${34} /><${Icon} name="arrow-right" size=${15} /><${Glyph} name=${x.item} size=${34} /><span>${x.when}<small>${vn(x.item)} thay ${vn(x.out)}</small></span></li>`)}</ul><//>`}
     ${b.alt && html`<${Fold} label="Lối lên trang bị khác"><div id="other-build">${b.alt.why && html`<p>${b.alt.why}</p>`}<${Items} b=${{items: b.alt.items, swaps: []}} />${b.alt.rune !== b.runes[0] && html`<p class="note">Ngọc chính: ${vn(b.alt.rune)}.</p>`}</div><//>`}
-    ${data.builds[m.me]?.[m.draft.lane] && html`<${OwnBuild} key=${`${m.me}${b.own}`} m=${m} b=${b} />`}
+    ${data.builds[m.me]?.[m.draft.lane] && html`<${OwnBuild} key=${JSON.stringify([m.me, m.draft.lane, b.own, ...b.items.map(i => i.name)])} m=${m} b=${b} />`}
   <//>`;
 }
 

@@ -7,9 +7,9 @@ import {Pick} from './pick.js';
 import {Ready, Look} from './ready.js';
 import {Live} from './live.js';
 import {UpdateBox} from './update.js';
-import {KEY, read, readJson, write, works, oldPool} from './store.js';
-import {STAGES, ORDER, banNames, canEnter, draftDone, history as step, isEmpty, isStale, mineOf, newState, nextSlot, readState, reduce, setupReady, slotOf} from '../src/state.js';
-import {applyUpdates, restoreUpdates} from '../src/patch.js';
+import {KEY, readJson, write, oldPool} from './store.js';
+import {VERSION, STAGES, ORDER, banNames, canEnter, draftDone, history as step, isEmpty, isStale, mineOf, newState, nextSlot, readState, reduce, setupReady, slotOf} from '../src/state.js';
+import {applyUpdates, restoreUpdates, noUpdates} from '../src/patch.js';
 import {chores} from '../src/pick.js';
 
 const NAMES = {setup: 'Thiết lập', ban: 'Cấm', pick: 'Chọn', ready: 'Sẵn sàng', live: 'Trong trận'}, VIEW = {setup: Setup, ban: Ban, pick: Pick, ready: Ready, live: Live};
@@ -30,7 +30,7 @@ function Bar({s, act, extra}) {
   if (!main) return null;
   return html`<div class="bar"><div class="bar-in">${back && html`<button type="button" class="icon-btn" aria-label=${`Quay lại bước ${NAMES[back].toLowerCase()}`} onClick=${() => act({type: 'GOTO', stage: back})}><${Icon} name="arrow-left" size=${20} /></button>`}<p aria-live="polite">${main.text}</p><${Btn} kind=${peek ? 'peek cta' : 'gold cta'} id="stage-confirm" disabled=${!main.ok} onClick=${() => { if (peek && !own) return toEngine(); act(peek ? {type: 'GOTO', stage: 'ready'} : {type: 'CONFIRM', stage: s.stage}); if (smart) extra.analyse(); }}>${main.name}<//></div></div>`;
 }
-const MENU = [['new', 'rotate-ccw', 'Trận mới', 'Giữ vị trí và tướng thường dùng'], ['reset', 'undo-2', 'Đặt lại', 'Đưa mọi thứ về mặc định'], ['save', 'download', 'Lưu ra tệp', 'Trận này và dữ liệu đã chỉnh'], ['open', 'upload', 'Mở tệp đã lưu', 'Khôi phục từ tệp'], ['data', 'database', 'Cập nhật dữ liệu', 'Bản mới, tỉ lệ thắng, tướng mới']];
+const MENU = [['new', 'rotate-ccw', 'Trận mới', 'Giữ vị trí và tướng thường dùng'], ['reset', 'undo-2', 'Đặt lại', 'Xóa trận, vị trí và tướng thường dùng'], ['save', 'download', 'Lưu ra tệp', 'Trận này và dữ liệu đã chỉnh'], ['open', 'upload', 'Mở tệp đã lưu', 'Khôi phục từ tệp'], ['data', 'database', 'Cập nhật dữ liệu', 'Bản mới, tỉ lệ thắng, tướng mới']];
 function Menu({onAct}) {
   const [open, setOpen] = useState(false), box = useRef(null), btn = useRef(null);
   useEffect(() => { if (!open) return; const off = e => { if (e.type === 'keydown' ? e.key === 'Escape' : !box.current?.contains(e.target)) { setOpen(false); if (e.type === 'keydown') btn.current?.focus(); } }; document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); }; }, [open]);
@@ -54,10 +54,14 @@ function OpenBox({onLoad, onClose}) {
 }
 
 /** Trận lần trước để quá lâu thì mở trận mới, vẫn hoàn tác được. */
-function restore(data) {
-  const saved = readJson(KEY.match), {state} = readState(saved, data, {pool: oldPool(readJson(KEY.pool))?.filter(n => data.champions[n])}), blank = newState();
-  if (!state) return {now: blank, past: []};
-  return isStale(saved, Date.now()) && !isEmpty(state) ? {now: reduce(state, {type: 'NEW_MATCH'}), past: [state]} : {now: state, past: []};
+function restore(base) {
+  const raw = readJson(KEY.updates), saved = readJson(KEY.match);
+  // Mở tệp HTML cũ sau khi đã chơi trên bản mới. Giữ nguyên cả hai khóa vì trận và dữ liệu đi cùng nhau.
+  if (raw?.v > noUpdates().v || saved?.v > VERSION) return {now: newState(), updates: noUpdates(), past: [], newer: true};
+  const updates = restoreUpdates(base, raw), data = applyUpdates(base, updates);
+  const {state} = readState(saved, data, {pool: oldPool(readJson(KEY.pool))?.filter(n => data.champions[n])}), blank = newState();
+  if (!state) return {now: blank, updates, past: []};
+  return isStale(saved, Date.now()) && !isEmpty(state) ? {now: reduce(state, {type: 'NEW_MATCH'}), updates, past: [{now: state, updates}]} : {now: state, updates, past: []};
 }
 /** Ghi một mốc vào lịch sử trình duyệt để nút quay lại và vuốt quay lại đi đúng bước. Nơi mở tệp không cho ghi thì bỏ qua. */
 const mark = (way, state) => { try { history[way](state, ''); } catch { /* bỏ qua */ } };
@@ -66,16 +70,23 @@ const fromTop = () => { try { history.scrollRestoration = 'manual'; } catch { /*
 const marked = () => { try { return history.state; } catch { return null; } };
 
 export function Root({base, pictures, extra = null}) {
-  const [updates, putUpdates] = useState(() => restoreUpdates(base, read(KEY.updates))), data = useMemo(() => applyUpdates(base, updates), [base, updates]);
-  const [h, act] = useReducer(step, null, () => restore(data)), s = h.now, now = useRef(s), [layer, setLayer] = useState(null), [toast, setToast] = useState(null), main = useRef(null), seen = useRef(s.stage), popped = useRef(null), leaving = useRef(false), kept = useMemo(works, []);
+  const [h, dispatch] = useReducer(step, base, restore), {now: s, updates} = h, data = useMemo(() => applyUpdates(base, updates), [base, updates]);
+  const act = useCallback(a => dispatch({...a, items: data.items}), [data.items]);
+  const now = useRef(s), [layer, setLayer] = useState(null), [toast, setToast] = useState(null), main = useRef(null), seen = useRef(s.stage), popped = useRef(null), leaving = useRef(false);
+  const newer = useRef(h.newer).current;
+  const [matchSaved, setMatchSaved] = useState(true), [updatesSaved, setUpdatesSaved] = useState(true);
   now.current = s;
   const say = useCallback((text, undo = false) => setToast({text, undo}), []);
   const show = useCallback(x => { setLayer(x); mark(marked()?.layer ? 'replaceState' : 'pushState', {stage: now.current.stage, layer: true}); }, []);
   const close = useCallback(() => { setLayer(null); if (marked()?.layer) { leaving.current = true; mark('back'); } }, []);
   const pick = useCallback(target => show({kind: 'pick', target}), []);
-  const setUpdates = useCallback(next => { putUpdates(next); write(KEY.updates, next); act({type: 'DATA', data: applyUpdates(base, next)}); }, [base]);
+  const setUpdates = useCallback(next => {
+    const clean = restoreUpdates(base, next);
+    dispatch({type: 'DATA', updates: clean, data: applyUpdates(base, clean)});
+  }, [base]);
   // Ghi ngay trong lượt chạm, để đóng trang liền sau đó không mất lượt vừa ghi.
-  useLayoutEffect(() => { write(KEY.match, {...s, at: Date.now()}); }, [s]);
+  useLayoutEffect(() => { if (!newer) setUpdatesSaved(write(KEY.updates, updates)); }, [updates]);
+  useLayoutEffect(() => { if (!newer) setMatchSaved(write(KEY.match, {...s, at: Date.now()})); }, [s]);
   useEffect(() => {
     fromTop(); mark('replaceState', {stage: now.current.stage});
     const back = e => {
@@ -101,12 +112,13 @@ export function Root({base, pictures, extra = null}) {
     return () => stop(id);
   }, [data]);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), toast.undo ? 8000 : 4000); return () => clearTimeout(t); }, [toast]);
-  const restart = useCallback(kind => { act({type: kind === 'new' ? 'NEW_MATCH' : 'RESET'}); say(kind === 'new' ? 'Đã mở trận mới.' : 'Đã đưa mọi thứ về mặc định.', true); }, []);
+  const restart = useCallback(kind => { act({type: kind === 'new' ? 'NEW_MATCH' : 'RESET'}); say(kind === 'new' ? 'Đã mở trận mới.' : 'Đã đặt lại trận và tướng thường dùng.', true); }, []);
   const load = json => {
-    const ours = json?.app === 'rift-suite', next = ours ? restoreUpdates(base, JSON.stringify(json.updates)) : updates, r = readState(ours ? json.match : json, applyUpdates(base, next), {pool: ours ? oldPool(json.pool) : null});
+    if (json?.app && (json.app !== 'rift-suite' || ![1, 2].includes(json.v) || json.updates != null && json.updates.v !== noUpdates().v)) return 'Không nhận ra phiên bản tệp đã lưu.';
+    const issues = [], ours = json?.app === 'rift-suite', next = ours ? restoreUpdates(base, json.updates, issues) : updates, r = readState(ours ? json.match : json, applyUpdates(base, next), {pool: ours ? oldPool(json.pool) : null});
     if (!r.state) return r.issues[0];
-    if (ours) setUpdates(next);
-    close(); act({type: 'LOAD', state: r.state}); say(r.issues[0] ? `Đã mở tệp. ${r.issues[0]}` : 'Đã mở tệp.', true);
+    const issue = r.issues[0] ?? issues[0];
+    close(); act({type: 'LOAD', state: r.state, updates: next}); say(issue ? `Đã mở tệp. ${issue}` : 'Đã mở tệp.', true);
     return null;
   };
   const menu = id => id === 'new' || id === 'reset' ? restart(id) : show({kind: id});
@@ -114,7 +126,7 @@ export function Root({base, pictures, extra = null}) {
   return html`<${App.Provider} value=${ctx}><a class="skip" href="#main">Tới nội dung chính</a>
     <header class="top"><div class="top-in"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="#1C2632" stroke="#D9B66F" stroke-width="1.6" /><path d="M10.5 22.5h3.700v-2.200a5.600 5.600 0 1 1 3.600 0v2.200h3.700" fill="none" stroke="#D9B66F" stroke-width="2" stroke-linejoin="round" /></svg><h1>Rift Strat Ω<small>Trợ lý trước trận</small></h1></div>
       <button type="button" class="patch" id="patch" aria-label="Cập nhật dữ liệu" onClick=${() => show({kind: 'data'})}>Bản ${data.patches[0]?.v ?? '?'}</button><button type="button" class="icon-btn" id="undo" aria-label="Hoàn tác" disabled=${!h.past.length} onClick=${() => { setToast(null); act({type: 'UNDO'}); }}><${Icon} name="undo-2" size=${19} /></button><${Menu} onAct=${menu} /></div><${Stages} s=${s} act=${act} /></header>
-    <main id="main" ref=${main} tabindex="-1">${Top && html`<${Top} />`}<${View} key=${`${s.matchId}-${s.stage}`} />${!kept && html`<p class="note bad">Trình duyệt này không cho lưu. Trận sẽ mất khi đóng trang.</p>`}</main>
+    <main id="main" ref=${main} tabindex="-1">${newer && html`<p role="alert" class="note bad">Dữ liệu trên máy thuộc phiên bản mới hơn. Không ghi đè. Hãy lưu trận này ra tệp trước khi đóng.</p>`}${(!matchSaved || !updatesSaved) && html`<p role="alert" class="note bad">Trình duyệt này không cho lưu. Hãy lưu ra tệp trước khi đóng trang.</p>`}${Top && html`<${Top} />`}<${View} key=${`${s.matchId}-${s.stage}`} /></main>
     <${Bar} s=${s} act=${act} extra=${extra} />
     ${layer?.kind === 'pick' && html`<${Picker} key=${JSON.stringify(layer.target)} target=${layer.target} onClose=${close} />`}
     ${layer?.kind === 'look' && html`<${Dialog} title=${layer.name} onClose=${close}><${Look} name=${layer.name} /><//>`}

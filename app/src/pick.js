@@ -166,9 +166,12 @@ export function suggestBans(data, draft, limit = 3) {
   for (const [n, c] of Object.entries(data.champions)) {
     const lanes = LANES.filter(l => data.meta.lanes[l][n]);
     if (used.has(n) || !lanes.length) continue;
-    const main = lanesOf(data, n).find(l => data.meta.lanes[l][n]), [win, pick] = data.meta.lanes[main][n], ban = Math.max(...lanes.map(l => data.meta.lanes[l][n][2]));
+    // Tướng mới có số ở một đường khác với bộ trang bị đang có.
+    const main = lanesOf(data, n).find(l => data.meta.lanes[l][n]) ?? lanes.sort((a, b) => data.meta.lanes[b][n][1] - data.meta.lanes[a][n][1])[0];
+    const [win, pick] = data.meta.lanes[main][n], ban = Math.max(...lanes.map(l => data.meta.lanes[l][n][2]));
     // Bảng tỉ lệ thắng chưa có bản mới: tướng vừa được tăng một mức thì coi như thắng thêm khoảng một điểm phần trăm.
-    const gain = lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] + (patchEffect(data, n, l)?.dir ?? 0) - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
+    // Cấm 100% thì không có lượt ra sân để ước lượng phần thắng. Chỉ tính phần bị cấm.
+    const gain = ban === 100 ? 0 : lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] + (patchEffect(data, n, l)?.dir ?? 0) - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
     // Tướng khó chịu nhất thường chỉ thắng quanh 50% vì hay bị cấm và ai cũng biết đề phòng, nên tỉ lệ bị cấm được tính riêng.
     const reasons = [{score: Math.max(0, gain / 10 * (facing(main, draft.lane) ? 1.25 : 1)) + ban * (mains.length ? 0.05 : 0.08), text: sentence(firstWords(n, c.threat)), kind: 'meta'}];
     const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0), often = 1.6 * cap(total / 6, 1) / Math.sqrt(mains.length);
@@ -241,7 +244,8 @@ export function assignLanes(data, names, fixed = {}, lanes = LANES) {
   const rest = names.filter(n => !Object.values(kept).includes(n));
   const free = lanes.filter(l => !kept[l]);
   const share = (n, l) => {
-    const pick = k => data.meta.lanes[k][n]?.[1] ?? (data.builds[n]?.[k] ? 0.3 : 0.001);
+    // 0% có thể do làm tròn. Dùng cùng mốc với tướng thiếu số, tránh log(0) làm mất cả đội hình.
+    const pick = k => data.meta.lanes[k][n]?.[1] || (data.builds[n]?.[k] ? 0.3 : 0.001);
     return Math.log(pick(l) / LANES.reduce((s, k) => s + pick(k), 0));
   };
   let best = {score: -Infinity, lanes: {}};

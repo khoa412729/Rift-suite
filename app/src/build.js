@@ -1,13 +1,14 @@
 // Lên đồ, ngọc, phép cho trận này: lấy bộ gốc rồi để Lab đổi theo hai đội hình, món nào đổi cũng ghi vì sao.
 // Bộ lúc thắng thế, lúc thua thế và món đáp ứng một tướng vượt trội vẫn theo luật ở đây.
 import {damageOf, damageShare, lanesOf, facing, join, softTarget, carryOf, starOf} from './base.js';
+import {borrow, TANK, MELEE_AD} from './shop.js';
 import {mainLocks} from './lab.js';
 import {gearLines, sturdyItems, rideLines, easyTower} from './tell.js';
 import {fightLines} from './fight.js';
 
 const MAX_CHANGES = 3, MAX_TANK = 5, FIRST = ['Hollow Radiance'];
 const LANE_VN = {baron: 'Baron', jungle: 'rừng', mid: 'giữa', dragon: 'Rồng', support: 'hỗ trợ'};
-const TANK = ['tank', 'tsup', 'tpeel'], MELEE_AD = ['fig', 'jug', 'due'], MARKSMAN = ['crit', 'critaa', 'critm', 'onh', 'sad'];
+const MARKSMAN = ['crit', 'critaa', 'critm', 'onh', 'sad'];
 const MAGE = ['mburst', 'mdps', 'mvlad', 'apa', 'msup'], LETHAL = ['ada', 'adsup', 'senna'];
 
 export function readTeam(data, names) {
@@ -23,25 +24,11 @@ export function readTeam(data, names) {
   };
 }
 
-const STAND_IN = {ench: "Rabadon's Deathcap", msup: "Rabadon's Deathcap", tsup: 'Sunfire Aegis', tpeel: 'Sunfire Aegis', adsup: "Serylda's Grudge", senna: 'Infinity Edge'};
-
-/** Mượn bộ của đường khác: món nhiệm vụ chỉ đường hỗ trợ mới dùng được, nên bỏ ra hoặc thêm vào cho đúng. */
-function refit(data, {type, items}, lane) {
-  const quest = n => data.items[n].group === 'quest', main = items.filter(n => !quest(n)), group = n => data.items[n].group;
-  if (lane === 'support') return [TANK.includes(type) || MELEE_AD.includes(type) ? 'Bulwark of the Mountain' : 'Black Mist Scythe', ...main].filter(n => data.items[n]).slice(0, 5);
-  if (main.length > 4) return main;
-  // Món thay đã bị bỏ khỏi trò chơi thì lấy món mà tướng khác cùng kiểu lên đồ đang dùng.
-  const same = Object.values(data.builds).flatMap(l => Object.values(l)).filter(b => b.type === type).flatMap(b => b.items);
-  return [...main, [STAND_IN[type], ...same].find(n => data.items[n] && !quest(n) && !main.some(m => m === n || group(m) && group(m) === group(n)))];
-}
-
 function pickBase(data, draft) {
   const all = data.builds[draft.me], own = all[draft.lane];
   if (own) return {base: own, why: null};
-  const from = lanesOf(data, draft.me)[0], spells = [...all[from].spells];
-  if (draft.lane === 'jungle') spells[1] = 'Smite';
-  else if (spells[1] === 'Smite') spells[1] = 'Ignite';
-  return {base: {...all[from], alt: undefined, spells, items: refit(data, all[from], draft.lane)}, why: `Chưa có bộ riêng cho đường này, tạm dùng bộ của đường ${LANE_VN[from]}.`};
+  const from = lanesOf(data, draft.me)[0];
+  return {base: borrow(data, all[from], draft.lane), why: `Chưa có bộ riêng cho đường này, tạm dùng bộ của đường ${LANE_VN[from]}.`};
 }
 
 function variant(data, draft, base, foe) {

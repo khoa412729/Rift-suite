@@ -360,6 +360,19 @@ test('trong trận: đánh dấu món đã mua thì có món kế tiếp; đủ 
   await a.done();
 });
 
+test('đã mua giày hay món xuyên giáp thì không thể ghi thêm món cùng nhóm, ngoài hỗ trợ không có món nhiệm vụ', async () => {
+  const a = await open(393, 727, {state: YI('live')}), p = a.page;
+  await a.unfold();
+  const options = () => p.locator('#bought-other option').evaluateAll(list => list.map(o => o.value).filter(Boolean));
+  const choices = await options();
+  assert.ok(choices.every(n => data.items[n].group !== 'quest'));
+  await p.selectOption('#bought-other', choices.find(n => data.items[n].boots));
+  assert.ok((await options()).every(n => !data.items[n].boots));
+  await p.selectOption('#bought-other', (await options()).find(n => data.items[n].group === 'armorPen'));
+  assert.ok((await options()).every(n => data.items[n].group !== 'armorPen'));
+  await a.done();
+});
+
 test('trong trận: ghi ai vắng mặt thì biết nên giao tranh, lấy mục tiêu hay lùi; tải lại trang vẫn còn, trận mới thì xóa', async () => {
   const a = await open(393, 727, {state: YI('live')}), off = n => a.page.click(`#now-fight [data-mark="${n}"]`);
   assert.equal(await a.has('#verdict'), false);
@@ -538,6 +551,21 @@ test('dán bảng tỉ lệ thắng tự làm: thay số liệu đang dùng', as
   await a.done();
 });
 
+test('bảng thiếu đường không thể áp dụng, chỉnh một dòng ngoài đường quen vẫn cấm và tải lại được', async () => {
+  const a = await open(360, 616, {state: match(619, 'ban', {upTo: 0})}), p = a.page;
+  await a.menu('data');
+  await p.fill('#paste', JSON.stringify({data: {2: {1: [{hero_id: 10001, win_rate: 0.5, appear_rate: 0.05, forbid_rate: 0, dtstatdate: '20261230'}]}}}));
+  assert.match(await a.text('.found'), /chưa đủ tướng/);
+  assert.ok(!await a.has('#paste-apply'));
+  await p.fill('#paste', 'giữa,Bard,52,12,1');
+  await p.click('#paste-apply');
+  await a.shut();
+  await p.reload(); await p.waitForSelector('#ban-engine');
+  await a.menu('data');
+  assert.match(await a.text('.update'), /Đã thay 1 dòng bằng số liệu tự nhập/);
+  await a.done();
+});
+
 test('tướng mới, trang bị mới, trang bị bị bỏ, bộ tự chỉnh: dùng được ngay; tên lạ luôn là chữ; bỏ thì mọi thứ trở lại', async () => {
   const a = await open(390, 844, {state: match(0, 'pick', {upTo: 0})}), evil = '<img src=x onerror=alert(1)>', mine = slotOf(match(0, 'pick', {upTo: 0}));
   await a.menu('data');
@@ -568,6 +596,22 @@ test('tướng mới, trang bị mới, trang bị bị bỏ, bộ tự chỉnh:
   await b.shut();
   assert.doesNotMatch(await b.text('#adaptive-loadout'), /Kiếm Thử|Bộ tự chỉnh/);
   await b.done();
+});
+
+test('tướng và món tự thêm dùng làm mẫu lần nữa vẫn còn khi xóa mẫu trung gian và tải lại', async () => {
+  const changes = {v: 1, champions: {'Mẫu Một': {like: 'Garen', lanes: ['baron']}}, items: {'Món Một': {like: 'Eclipse'}}};
+  const a = await open(390, 664, {store: {'rift-suite-cap-nhat': JSON.stringify(changes)}}), p = a.page;
+  await a.menu('data');
+  await p.click('.update button:has-text("Tướng và trang bị mới")');
+  await p.fill('#nc-name', 'Mẫu Hai'); await p.selectOption('#nc-like', 'Mẫu Một'); await p.click('#new-champion button');
+  await p.fill('#ni-name', 'Món Hai'); await p.selectOption('#ni-like', 'Món Một'); await p.click('#new-item button');
+  for (const n of ['Mẫu Một', 'Món Một']) await p.click(`#own-changes li:has-text("${n}") button`);
+  await a.shut(); await p.reload(); await a.menu('data');
+  const text = await a.text('#own-changes');
+  assert.match(text, /Mẫu Hai: tính theo Garen/);
+  assert.match(text, /Món Hai/);
+  assert.doesNotMatch(text, /Mẫu Một|Món Một/);
+  await a.done();
 });
 
 test('xóa một tướng tự thêm đang nằm trong tướng thường dùng: các bước vẫn mở được, hoàn tác cũng không gọi tướng đó về', async () => {
@@ -623,6 +667,51 @@ test('lưu ra tệp rồi mở lại trên máy khác: đủ trận, tướng th
   const s = await b.slots();
   assert.deepEqual([s.B1, s.B2, s.R1], ['Garen', 'Thresh', 'Jinx']);
   await b.done();
+});
+
+test('hoàn tác nhập tệp khôi phục cả tướng tự thêm, kể cả khi bộ nhớ máy trả về trống lúc tải lại', async () => {
+  const updates = {v: 1, champions: {'Tướng Thử': {like: 'Garen', lanes: ['baron']}}};
+  const a = await open(390, 664, {state: {...match(283, 'setup'), championPool: ['Tướng Thử']}, store: {'rift-suite-cap-nhat': JSON.stringify(updates)}}), p = a.page;
+  assert.match(await a.text('#pool-chips'), /Tướng Thử/);
+  await p.evaluate(() => localStorage.clear()); await p.reload();
+  assert.match(await a.text('#pool-chips'), /Tướng Thử/);
+  await a.menu('open');
+  await p.fill('#import-text', '{"v":2}'); await p.click('#import-confirm');
+  assert.ok(await a.has('dialog[open] .bad'));
+  await p.fill('#import-text', JSON.stringify({app: 'rift-suite', v: 2, match: YI('pick'), updates: {v: 1}}));
+  await p.click('#import-confirm'); await p.waitForSelector('#toast-undo');
+  assert.equal((await a.slots()).B3, 'Master Yi');
+  await p.click('#toast-undo');
+  assert.match(await a.text('#pool-chips'), /Tướng Thử/);
+  await p.reload();
+  assert.match(await a.text('#pool-chips'), /Tướng Thử/);
+  await a.done();
+});
+
+test('mở bằng bản cũ không được ghi đè dữ liệu định dạng mới hơn hoặc nhận nhầm tệp như vậy', async () => {
+  const key = 'rift-suite-cap-nhat', raw = JSON.stringify({v: 99, items: {}}), a = await open(390, 664, {store: {[key]: raw}}), p = a.page;
+  await a.setup({role: 'jungle'});
+  assert.equal(await p.evaluate(k => localStorage.getItem(k), key), raw);
+  assert.match(await a.text('main'), /phiên bản mới hơn/);
+  await a.menu('open');
+  for (const next of [{match: YI(), updates: {v: 99}}, {match: {...YI(), v: 99}, updates: {v: 1}}]) {
+    await p.fill('#import-text', JSON.stringify({app: 'rift-suite', v: 2, ...next}));
+    await p.click('#import-confirm');
+    assert.ok(await a.has('dialog[open] .bad'));
+  }
+  await a.done();
+});
+
+test('hết chỗ lưu giữa trận thì phải báo và không lùi lượt khi tải lại cùng thẻ', async () => {
+  const a = await open(390, 664), p = a.page;
+  await a.setup({role: 'baron'});
+  await p.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('Hết chỗ', 'QuotaExceededError'); }; });
+  await p.click('[data-role=jungle]');
+  assert.match(await a.text('main'), /không cho lưu/);
+  await p.reload(); await p.waitForSelector('[data-role=jungle]');
+  assert.equal(await p.getAttribute('[data-role=jungle]', 'aria-pressed'), 'true');
+  assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('rift-suite-tran')).playerRole), 'jungle');
+  await a.done();
 });
 
 test('sao chép lời nhắc và cả kế hoạch để gửi đồng đội', async () => {

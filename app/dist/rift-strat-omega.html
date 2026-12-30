@@ -1690,6 +1690,51 @@ return out;
 
 return {lean, roles, joins};
 })();
+const $src_shop = (() => {
+const TANK = ['tank', 'tsup', 'tpeel'];
+const MELEE_AD = ['fig', 'jug', 'due'];
+
+function canBuy(items, lane, held, name) {
+const x = typeof name === 'string' && Object.hasOwn(items, name) && items[name];
+if (!x || x.start || x.group === 'quest' && lane !== 'support') return false;
+if (held.some(n => n === name || x.boots && items[n].boots || x.group && x.group === items[n].group)) return false;
+return Boolean(x.boots) || held.filter(n => !items[n].boots).length < 5;
+}
+function purchases(items, lane, list) {
+const held = [];
+for (const n of list) if (canBuy(items, lane, held, n)) held.push(n);
+return held;
+}
+
+function canRemove(data, gone) {
+const left = Object.keys(data.items).filter(n => !data.items[n].start && !gone.includes(n));
+const groups = new Set(left.filter(n => !data.items[n].boots && data.items[n].group !== 'quest').map(n => data.items[n].group ?? n));
+return groups.size >= 5 && left.some(n => data.items[n].boots) && left.some(n => data.items[n].group === 'quest');
+}
+
+const STAND_IN = {ench: "Rabadon's Deathcap", msup: "Rabadon's Deathcap", tsup: 'Sunfire Aegis', tpeel: 'Sunfire Aegis', adsup: "Serylda's Grudge", senna: 'Infinity Edge'};
+
+function refit(data, {type, items}, lane) {
+const quest = n => data.items[n].group === 'quest', main = items.filter(n => !quest(n));
+if (lane === 'support') {
+const first = TANK.includes(type) || MELEE_AD.includes(type) ? 'Bulwark of the Mountain' : 'Black Mist Scythe';
+return [data.items[first] ? first : Object.keys(data.items).find(quest), ...main].slice(0, 5);
+}
+if (main.length > 4) return main;
+const same = Object.values(data.builds).flatMap(l => Object.values(l)).filter(b => b.type === type).flatMap(b => b.items);
+const extra = [STAND_IN[type], ...same, ...Object.keys(data.items)].find(n => canBuy(data.items, lane, main, n) && !data.items[n].boots);
+return [...main, extra];
+}
+
+function borrow(data, b, lane) {
+const spells = [...b.spells];
+if (lane === 'jungle') spells[1] = 'Smite';
+else if (spells[1] === 'Smite') spells[1] = 'Ignite';
+return {...b, alt: undefined, spells, items: refit(data, b, lane)};
+}
+
+return {TANK, MELEE_AD, canBuy, purchases, canRemove, borrow};
+})();
 const $lab_revise = (() => {
 const {read, span} = $lab_read;
 
@@ -1829,6 +1874,7 @@ return {change, locate, sound, revised};
 })();
 const $src_patch = (() => {
 const {LANES, has, plain} = $src_base;
+const {borrow, purchases, canRemove} = $src_shop;
 const {change, locate, revised, sound} = $lab_revise;
 
 const DAY = 864e5;
@@ -1943,7 +1989,9 @@ return champions.length || items.length || runes.length || parts.length ? {v: v 
 
 const TIER = '2', LANE_ID = {1: 'mid', 2: 'baron', 3: 'dragon', 4: 'support', 5: 'jungle'};
 const LANE_WORD = {baron: 'baron', top: 'baron', jungle: 'jungle', rung: 'jungle', jg: 'jungle', mid: 'mid', giua: 'mid', dragon: 'dragon', rong: 'dragon', adc: 'dragon', bot: 'dragon', support: 'support', 'ho tro': 'support', sup: 'support'};
-const percent = s => Math.round(Number(s) * 1e4) / 100;
+const validDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+const percent = x => (typeof x === 'number' || typeof x === 'string' && /^\d+(?:\.\d+)?$/.test(x.trim())) && x >= 0 && x <= 1 ? Math.round(Number(x) * 1e4) / 100 : NaN;
+const enough = (data, lanes) => LANES.every((l, i) => Object.keys(lanes[l]).filter(n => lanes[l][n][1] > 0 && data.core?.champions[n] && data.builds[n]?.[l]).length > i + 1);
 
 function readRates(data, text, today = null) {
 const lanes = Object.fromEntries(LANES.map(l => [l, {}])), unknown = new Set();
@@ -1952,37 +2000,46 @@ try { json = JSON.parse(text); } catch { /* không phải JSON thì thử đọc
 if (json) {
 const rows = json?.data?.[TIER];
 if (!rows) return null;
-const lost = [...new Set(Object.keys(LANE_ID).flatMap(k => rows[k] ?? []).map(r => String(r.hero_id)).filter(id => !data.heroes[id]))];
-const fresh = (data.added ?? []).length === 1 && lost.length === 1 ? {[lost[0]]: data.added[0]} : {};
 let date = '';
-for (const [k, lane] of Object.entries(LANE_ID)) for (const r of [...rows[k] ?? []].sort((a, b) => b.appear_rate - a.appear_rate)) {
-const name = data.heroes[r.hero_id] ?? fresh[r.hero_id];
+for (const [k, lane] of Object.entries(LANE_ID)) {
+const entries = rows[k] ?? [];
+if (!Array.isArray(entries)) return null;
+for (const r of [...entries].sort((a, b) => b?.appear_rate - a?.appear_rate)) {
+if (!r || !['number', 'string'].includes(typeof r.hero_id) || !/^\d+$/.test(r.hero_id)) return null;
+const name = data.heroes[r.hero_id];
 if (!name || !data.champions[name]) { unknown.add(`mã ${r.hero_id}`); continue; }
-const row = [percent(r.win_rate), percent(r.appear_rate), percent(r.forbid_rate)];
-if (!row.every(Number.isFinite)) continue;
+const row = [percent(r.win_rate), percent(r.appear_rate), percent(r.forbid_rate)], day = String(r.dtstatdate).replace(/^(\d{4})(\d\d)(\d\d)$/, '$1-$2-$3');
+if (!row.every(Number.isFinite) || !validDay(day) || date && day !== date || lanes[lane][name]) return null;
+date = day;
 lanes[lane][name] = row;
-if (String(r.dtstatdate) > date) date = String(r.dtstatdate);
 }
-if (!LANES.some(l => Object.keys(lanes[l]).length)) return null;
-return {meta: {date: date.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3'), source: 'máy chủ Trung Quốc, số liệu của Tencent', tier: 'Cao Thủ trở lên', lanes, few: data.meta.few}, unknown: [...unknown]};
+}
+if (!date) return null;
+return {meta: {date, source: 'máy chủ Trung Quốc, số liệu của Tencent', tier: 'Cao Thủ trở lên', lanes, few: data.meta.few}, unknown: [...unknown]};
 }
 const names = new Map(Object.keys(data.champions).map(n => [plain(n), n]));
-let good = 0;
+const edited = {...data.meta.edited}, changed = new Set();
 for (const line of text.split(/\r?\n/)) {
 const cells = (line.includes(';') ? line.split(';') : line.includes('\t') ? line.split('\t') : line.split(',')).map(s => s.trim()), lane = LANE_WORD[plain(cells[0] ?? '').replace(/^duong /, '')];
-const row = cells.slice(2, 5).map(s => s === '' ? NaN : Number(s.replace('%', '').replace(',', '.')));
-if (!lane || row.length < 3 || !row.every(x => x >= 0 && x <= 100)) continue;
+if (!LANES.includes(lane)) continue;
+const row = cells.slice(2).map(s => /^\d+(?:[,.]\d+)?\s*%?$/.test(s) ? Number(s.replace('%', '').replace(',', '.')) : NaN);
+if (row.length !== 3 || !row.every(x => x >= 0 && x <= 100)) return null;
 const name = names.get(plain(cells[1]));
-if (name) { lanes[lane][name] = row; good++; } else unknown.add(cells[1]);
+if (!name) { unknown.add(cells[1]); continue; }
+const key = `${lane}|${name}`;
+if (changed.has(key)) return null;
+changed.add(key);
+edited[key] = today ?? data.meta.date;
+lanes[lane][name] = row;
 }
-if (!good) return null;
+if (!changed.size) return null;
 const merged = Object.fromEntries(LANES.map(l => [l, {...data.meta.lanes[l], ...lanes[l]}]));
-return {meta: {date: today ?? data.meta.date, source: 'bảng số liệu tự nhập', tier: data.meta.tier, lanes: merged, few: data.meta.few}, unknown: [...unknown]};
+return {meta: {...data.meta, lanes: merged, edited}, changed: changed.size, unknown: [...unknown]};
 }
 
 function readPaste(data, text, today) {
 const rates = readRates(data, text, today);
-if (rates) return {kind: 'rates', ...rates};
+if (rates) return enough(data, rates.meta.lanes) ? {kind: 'rates', ...rates} : {kind: 'sparse'};
 const patch = readPatch(data, text);
 if (!patch) { const v = titleOf(text)?.[2].toLowerCase(); return v ? {kind: 'empty', v} : {kind: 'none'}; }
 const known = data.patches ?? [], same = known.find(p => p.v === patch.v);
@@ -1994,6 +2051,8 @@ const withPatch = (u, {unknown, count, ...p}) => ({...u, patches: [...u.patches.
 const hasFacts = p => KINDS.some(k => p[k]?.some(x => x.facts));
 
 const noUpdates = () => ({v: 1, patches: [], champions: {}, items: {}, gone: [], builds: {}, meta: null});
+
+const usableName = s => typeof s === 'string' && plain(s) && s.length <= 30 && s !== '?' && !s.includes('|') && !(s in Object.prototype);
 
 function newcomer(data, name, {like, lanes}) {
 const from = data.champions[like], is = t => has(data, like, t);
@@ -2014,9 +2073,8 @@ champions[name] = newcomer(data, name, c);
 if (rhythm[c.like]) rhythm[name] = rhythm[c.like];
 const from = Object.values(data.builds[c.like]);
 builds[name] = Object.fromEntries(c.lanes.map(l => {
-const b = data.builds[c.like][l] ?? from[0], spells = [...b.spells];
-if (l === 'jungle') spells[1] = 'Smite'; else if (spells[1] === 'Smite') spells[1] = 'Ignite';
-return [l, {...b, alt: undefined, note: undefined, spells}];
+const b = data.builds[c.like][l] ?? borrow(data, from[0], l);
+return [l, {...b, alt: undefined, note: undefined}];
 }));
 }
 for (const [name, {like}] of Object.entries(u.items)) items[name] = {...data.items[like], vn: name, like};
@@ -2025,9 +2083,11 @@ const count = {all: {}};
 for (const ls of Object.values(data.builds)) for (const b of Object.values(ls)) for (const n of b.items) for (const t of [b.type, 'all']) (count[t] ??= {})[n] = (count[t][n] ?? 0) + 1;
 for (const n of u.gone) delete items[n];
 const rank = t => Object.keys(count[t]).filter(n => items[n] && items[n].group !== 'quest').sort((a, b) => count[t][b] - count[t][a]), tally = Object.fromEntries(Object.keys(count).map(t => [t, rank(t)]));
+const quest = Object.keys(items).find(n => items[n].group === 'quest');
+tally.all.push(...Object.keys(items).filter(n => !items[n].boots && !items[n].start && items[n].group !== 'quest' && !tally.all.includes(n)));
 const fix = (b, type) => {
 const list = [...b.items];
-list.forEach((n, i) => { if (!items[n]) list[i] = standIn(tally, items, type, list, i) ?? list[i]; });
+list.forEach((n, i) => { if (!items[n]) list[i] = data.items[n]?.group === 'quest' ? quest : standIn(tally, items, type, list, i); });
 return {...b, items: list, ...b.pool ? {pool: b.pool.filter(n => items[n])} : {}, ...b.boots && !items[b.boots] ? {boots: Object.keys(items).find(n => items[n].boots)} : {}};
 };
 for (const [n, ls] of Object.entries(builds)) {
@@ -2043,11 +2103,11 @@ const since = data.patches?.[0]?.v ?? '', sold = data.core && coreWith(data.core
 return {...data, champions, builds: added.length || u.gone.length || Object.keys(u.builds).length ? builds : data.builds, rhythm, items, patches, added, meta: u.meta ?? data.meta, since, mine: u.patches, ...core ? {core} : {}};
 }
 
-const freshPatches = data => (data.patches ?? []).filter(p => p.date && Date.parse(p.date) > Date.parse(data.meta.date) - 2 * DAY);
+const freshPatches = (data, date = data.meta.date) => (data.patches ?? []).filter(p => p.date && Date.parse(p.date) > Date.parse(date) - 2 * DAY);
 
 function patchEffect(data, name, lane) {
 let dir = 0, v = null;
-for (const p of freshPatches(data)) for (const c of p.champions) {
+for (const p of freshPatches(data, data.meta.edited?.[`${lane}|${name}`])) for (const c of p.champions) {
 if (c.name !== name || !c.dir || c.lanes && !c.lanes.includes(lane)) continue;
 dir += c.dir;
 v ??= p.v;
@@ -2055,34 +2115,44 @@ v ??= p.v;
 return dir ? {dir: Math.max(-2, Math.min(2, dir)), v} : null;
 }
 
-function restoreUpdates(data, text) {
-let raw;
-try { raw = JSON.parse(text); } catch { raw = null; }
+function restoreUpdates(data, text, issues = []) {
+let raw = text;
+if (typeof text === 'string') try { raw = JSON.parse(text); } catch { raw = null; }
 const out = noUpdates();
 if (raw?.v !== 1) return out;
 const list = x => Array.isArray(x) ? x : [], dict = x => x && typeof x === 'object' && !Array.isArray(x) ? Object.entries(x) : [], own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k);
-const name = s => typeof s === 'string' && s.trim() && s.length <= 30 && !['__proto__', 'constructor'].includes(s);
-for (const [n, c] of dict(raw.champions)) if (name(n) && !own(data.champions, n) && own(data.builds, c?.like) && list(c.lanes).some(l => LANES.includes(l))) out.champions[n] = {like: c.like, lanes: c.lanes.filter(l => LANES.includes(l))};
-for (const [n, i] of dict(raw.items)) if (name(n) && !own(data.items, n) && own(data.items, i?.like)) out.items[n] = {like: i.like};
+for (const [n, c] of dict(raw.champions)) if (usableName(n) && !own(data.champions, n) && own(data.builds, c?.like) && list(c.lanes).some(l => LANES.includes(l))) out.champions[n] = {like: c.like, lanes: c.lanes.filter(l => LANES.includes(l))};
+for (const [n, i] of dict(raw.items)) if (usableName(n) && !own(data.items, n) && own(data.items, i?.like) && !data.items[i.like].start) out.items[n] = {like: i.like};
 const champ = n => own(data.champions, n) || own(out.champions, n), thing = n => own(data.items, n) || own(out.items, n);
-out.gone = [...new Set(list(raw.gone))].filter(n => own(data.items, n));
+const gone = [...new Set(list(raw.gone))].filter(n => own(data.items, n) && !data.items[n].start);
+if (canRemove(data, gone)) out.gone = gone;
+else issues.push('Không thể loại các món này vì không còn đủ trang bị.');
 const facts = (l, champion) => { const good = list(l).filter(f => sound(champion, f)).map(({key, was, now}) => ({key, was, now})); return good.length ? {facts: good} : {}; };
 const rows = (l, ok, champion) => list(l).filter(x => ok(x?.name) && Number.isInteger(x.dir) && Math.abs(x.dir) <= 2).map(({name: n, dir, lanes, facts: f}) => ({name: n, dir, ...Array.isArray(lanes) && lanes.every(k => LANES.includes(k)) ? {lanes} : {}, ...facts(f, champion)}));
 const only = (kind, l, from) => { const good = list(l).filter(x => own(from ?? {}, x?.name)).map(x => ({name: x.name, ...facts(x.facts, false)})).filter(x => x.facts); return good.length ? {[kind]: good} : {}; };
-for (const p of list(raw.patches)) if (typeof p?.v === 'string' && p.v.length < 20 && (p.date === null || /^\d{4}-\d\d-\d\d$/.test(p.date))) out.patches.push({v: p.v, date: p.date, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false), ...only('runes', p.runes, data.runes), ...only('parts', p.parts, data.core?.shop.parts)});
+for (const p of list(raw.patches)) if (typeof p?.v === 'string' && p.v.length < 20 && (p.date === null || validDay(p.date))) out.patches.push({v: p.v, date: p.date, champions: rows(p.champions, champ, true), items: rows(p.items, thing, false), ...only('runes', p.runes, data.runes), ...only('parts', p.parts, data.core?.shop.parts)});
+const goods = {...data.items};
+for (const [n, i] of Object.entries(out.items)) goods[n] = data.items[i.like];
 for (const [k, b] of dict(raw.builds)) {
-const [n, l] = k.split('|');
-if (champ(n) && LANES.includes(l) && list(b?.items).length === 5 && b.items.every(thing) && thing(b.boots)) out.builds[k] = {items: b.items, boots: b.boots};
+const [n, l] = k.split('|'), parts = list(b?.items);
+if (k === `${n}|${l}` && champ(n) && LANES.includes(l) && parts.length === 5 && thing(b.boots) && goods[b.boots].boots
+&& purchases(goods, l, [...parts, b.boots]).length === 6 && (l !== 'support' || goods[parts[0]].group === 'quest')) out.builds[k] = {items: parts, boots: b.boots};
+else issues.push('Đã bỏ bộ trang bị không hợp lệ.');
 }
 const m = raw.meta;
-if (m && /^\d{4}-\d\d-\d\d$/.test(m.date) && typeof m.source === 'string' && typeof m.tier === 'string') {
+if (m && validDay(m.date) && typeof m.source === 'string' && typeof m.tier === 'string') {
 const lanes = Object.fromEntries(LANES.map(l => [l, Object.fromEntries(dict(m.lanes?.[l]).filter(([n, r]) => champ(n) && Array.isArray(r) && r.length === 3 && r.every(x => Number.isFinite(x) && x >= 0 && x <= 100)))]));
-if (LANES.every(l => Object.keys(lanes[l]).length)) out.meta = {date: m.date, source: m.source.slice(0, 80), tier: m.tier.slice(0, 40), lanes, few: data.meta.few};
+const edited = {};
+for (const l of LANES) for (const n of Object.keys(lanes[l])) {
+const k = `${l}|${n}`;
+if (validDay(m.edited?.[k])) edited[k] = m.edited[k];
+}
+if (enough(data, lanes)) out.meta = {date: m.date, source: m.source.slice(0, 80), tier: m.tier.slice(0, 40), lanes, few: data.meta.few, ...Object.keys(edited).length ? {edited} : {}};
 }
 return out;
 }
 
-return {older, readPatch, readRates, readPaste, withPatch, hasFacts, noUpdates, applyUpdates, freshPatches, patchEffect, restoreUpdates};
+return {older, readPatch, readRates, readPaste, withPatch, hasFacts, noUpdates, usableName, applyUpdates, freshPatches, patchEffect, restoreUpdates};
 })();
 const $src_speak = (() => {
 const ABILITY = {P: 'nội tại', Q: 'chiêu 1', W: 'chiêu 2', E: 'chiêu 3', R: 'chiêu cuối'};
@@ -3127,8 +3197,9 @@ const used = new Set([...taken(draft), ...mains]), out = [];
 for (const [n, c] of Object.entries(data.champions)) {
 const lanes = LANES.filter(l => data.meta.lanes[l][n]);
 if (used.has(n) || !lanes.length) continue;
-const main = lanesOf(data, n).find(l => data.meta.lanes[l][n]), [win, pick] = data.meta.lanes[main][n], ban = Math.max(...lanes.map(l => data.meta.lanes[l][n][2]));
-const gain = lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] + (patchEffect(data, n, l)?.dir ?? 0) - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
+const main = lanesOf(data, n).find(l => data.meta.lanes[l][n]) ?? lanes.sort((a, b) => data.meta.lanes[b][n][1] - data.meta.lanes[a][n][1])[0];
+const [win, pick] = data.meta.lanes[main][n], ban = Math.max(...lanes.map(l => data.meta.lanes[l][n][2]));
+const gain = ban === 100 ? 0 : lanes.reduce((s, l) => s + (data.meta.lanes[l][n][0] + (patchEffect(data, n, l)?.dir ?? 0) - 50) * data.meta.lanes[l][n][1], 0) / (1 - ban / 100);
 const reasons = [{score: Math.max(0, gain / 10 * (facing(main, draft.lane) ? 1.25 : 1)) + ban * (mains.length ? 0.05 : 0.08), text: sentence(firstWords(n, c.threat)), kind: 'meta'}];
 const total = lanes.reduce((s, l) => s + data.meta.lanes[l][n][1], 0), often = 1.6 * cap(total / 6, 1) / Math.sqrt(mains.length);
 for (const m of mains) {
@@ -3192,7 +3263,7 @@ const kept = Object.fromEntries(Object.entries(fixed).filter(([, n]) => names.in
 const rest = names.filter(n => !Object.values(kept).includes(n));
 const free = lanes.filter(l => !kept[l]);
 const share = (n, l) => {
-const pick = k => data.meta.lanes[k][n]?.[1] ?? (data.builds[n]?.[k] ? 0.3 : 0.001);
+const pick = k => data.meta.lanes[k][n]?.[1] || (data.builds[n]?.[k] ? 0.3 : 0.001);
 return Math.log(pick(l) / LANES.reduce((s, k) => s + pick(k), 0));
 };
 let best = {score: -Infinity, lanes: {}};
@@ -3208,6 +3279,7 @@ return {chores, versus, scorePick, strongAt, suggestPicks, suggestBans, suggestT
 })();
 const $src_state = (() => {
 const {LANES} = $src_base;
+const {purchases} = $src_shop;
 
 const VERSION = 4;
 const STAGES = ['setup', 'ban', 'pick', 'ready', 'live'];
@@ -3280,7 +3352,10 @@ const swapIn = (l, i, v) => l.map((x, k) => k === i ? v : x);
 
 function reduce(s, a) {
 const next = change(s, a);
-return a.type !== 'LOAD' && next.live.bought.length && mineOf(next) !== mineOf(s) ? {...next, live: {...next.live, bought: []}} : next;
+if (a.type === 'LOAD' || !next.live.bought.length) return next;
+if (mineOf(next) !== mineOf(s)) return {...next, live: {...next.live, bought: []}};
+if (a.items && next.playerRole !== s.playerRole) return {...next, live: {...next.live, bought: purchases(a.items, next.playerRole, next.live.bought)}};
+return next;
 }
 function change(s, a) {
 switch (a.type) {
@@ -3329,10 +3404,14 @@ default: return s;
 
 const PAST = 30, QUIET = ['GOTO', 'CONFIRM', 'OVERRIDE'];
 function history(h, a) {
-if (a.type === 'UNDO') return h.past.length ? {now: h.past.at(-1), past: h.past.slice(0, -1)} : h;
-if (a.type === 'DATA') { const fix = s => readState(s, a.data).state; return {now: fix(h.now), past: h.past.map(fix)}; }
+if (a.type === 'UNDO') return h.past.length ? {...h.past.at(-1), past: h.past.slice(0, -1)} : h;
+const updates = a.updates ?? h.updates;
+if (a.type === 'DATA') {
+const fix = s => readState(s, a.data).state;
+return {now: fix(h.now), updates, past: h.past.map(x => x.updates === h.updates ? {now: fix(x.now), updates} : x)};
+}
 const now = reduce(h.now, a);
-return now === h.now ? h : {now, past: QUIET.includes(a.type) ? h.past : [...h.past.slice(1 - PAST), h.now]};
+return now === h.now ? h : {now, updates, past: QUIET.includes(a.type) ? h.past : [...h.past.slice(1 - PAST), {now: h.now, updates: h.updates}]};
 }
 
 const list = x => Array.isArray(x) ? x : [];
@@ -3343,14 +3422,17 @@ const champion = list(raw[side])[i] ?? null;
 draft[`${mark}${i + 1}`] = {champion, role: LANES.find(l => champion && raw.fixed?.[side]?.[l] === champion) ?? null};
 }
 const picked = Object.values(draft).some(x => x.champion), begun = picked || list(raw.bans).length > 0;
-return {draftSide: first ? 'first' : 'second', pickOrder: (raw.slot ?? 0) + 1, playerRole: raw.lane, intendedPrimary: raw.plan ?? null, championPool: pool, allyBans: ours, enemyBans: foes, myBan: raw.myBan, draft, confirmed: {setup: begun, ban: picked}, stage: picked ? 'pick' : begun ? 'ban' : 'setup'};
+return {draftSide: first ? 'first' : 'second', pickOrder: Number.isInteger(raw.slot) ? raw.slot + 1 : 1, playerRole: raw.lane, intendedPrimary: raw.plan ?? null, championPool: pool, allyBans: ours, enemyBans: foes, myBan: raw.myBan, draft, confirmed: {setup: begun, ban: picked}, stage: picked ? 'pick' : begun ? 'ban' : 'setup'};
 }
 
 function readState(given, data, {pool = null} = {}) {
 if (!given || typeof given !== 'object' || Array.isArray(given)) return {state: null, issues: ['Nội dung này không phải một trận đã lưu.']};
+if (given.v > VERSION) return {state: null, issues: ['Trận này thuộc phiên bản mới hơn.']};
+const shape = given.v === 2 ? [given.allies, given.enemies, given.bans].some(Array.isArray)
+: Array.isArray(given.championPool) || Array.isArray(given.allyBans) || ORDER.some(id => given.draft?.[id]);
+if (!shape) return {state: null, issues: ['Không tìm thấy dữ liệu trận trong nội dung này.']};
 const raw = given.v === 2 ? fromV2(given, pool ?? []) : given;
-if (!raw.draft && !raw.championPool && !raw.allyBans) return {state: null, issues: ['Không tìm thấy dữ liệu trận trong nội dung này.']};
-const issues = [], known = n => typeof n === 'string' && Object.hasOwn(data.champions, n), o = raw.overrides ?? {}, short = n => String(n).slice(0, 24);
+const issues = [], known = n => typeof n === 'string' && Object.hasOwn(data.champions, n), o = raw.overrides ?? {}, short = n => typeof n === 'string' ? n.slice(0, 24) : 'sai kiểu dữ liệu';
 const s = newState({matchId: Number.isInteger(raw.matchId) && raw.matchId > 0 ? raw.matchId : 1});
 s.draftSide = ['first', 'second'].includes(raw.draftSide) ? raw.draftSide : null;
 s.sideGuessed = raw.sideGuessed === true && s.draftSide !== null;
@@ -3377,13 +3459,15 @@ for (const id of ORDER) {
 const row = raw.draft?.[id], name = row?.champion, role = LANES.includes(row?.role) ? row.role : null;
 if (name && (!known(name) || bans.includes(name) || used.has(name))) { issues.push(`Đã bỏ tướng không hợp lệ ở lượt ${id}: ${short(name)}.`); continue; }
 if (name) used.add(name);
-s.draft[id] = {champion: name ?? null, role: role && !roles[id[0]].has(role) ? role : null};
+s.draft[id] = {champion: name || null, role: role && !roles[id[0]].has(role) ? role : null};
 if (role) roles[id[0]].add(role);
 }
 s.confirmed = {setup: Boolean(raw.confirmed?.setup) && setupReady(s), ban: Boolean(raw.confirmed?.ban), pick: Boolean(raw.confirmed?.pick) && draftDone(s)};
 s.overrides = {scope: o.scope === 'full' ? 'full' : 'turn', poolAllRoles: Boolean(o.poolAllRoles), meta: METAS.includes(o.meta) ? o.meta : 1};
 s.stage = STAGES.includes(raw.stage) ? raw.stage : 'setup';
-s.live = {...raw.live, bought: list(raw.live?.bought).filter(n => typeof n === 'string' && Object.hasOwn(data.items, n) && !data.items[n].start)};
+const saved = list(raw.live?.bought), bought = mineOf(s) ? purchases(data.items, s.playerRole, saved) : [];
+if (bought.length !== saved.length) issues.push('Đã bỏ trang bị đã mua không hợp lệ.');
+s.live = {...raw.live, bought};
 return {state: settle(s), issues};
 }
 
@@ -4240,13 +4324,14 @@ return {VERB, catches, fightLines};
 })();
 const $src_build = (() => {
 const {damageOf, damageShare, lanesOf, facing, join, softTarget, carryOf, starOf} = $src_base;
+const {borrow, TANK, MELEE_AD} = $src_shop;
 const {mainLocks} = $src_lab;
 const {gearLines, sturdyItems, rideLines, easyTower} = $src_tell;
 const {fightLines} = $src_fight;
 
 const MAX_CHANGES = 3, MAX_TANK = 5, FIRST = ['Hollow Radiance'];
 const LANE_VN = {baron: 'Baron', jungle: 'rừng', mid: 'giữa', dragon: 'Rồng', support: 'hỗ trợ'};
-const TANK = ['tank', 'tsup', 'tpeel'], MELEE_AD = ['fig', 'jug', 'due'], MARKSMAN = ['crit', 'critaa', 'critm', 'onh', 'sad'];
+const MARKSMAN = ['crit', 'critaa', 'critm', 'onh', 'sad'];
 const MAGE = ['mburst', 'mdps', 'mvlad', 'apa', 'msup'], LETHAL = ['ada', 'adsup', 'senna'];
 
 function readTeam(data, names) {
@@ -4262,23 +4347,11 @@ tanky: front.length > 2 || front.length === 2 && known <= 3,
 };
 }
 
-const STAND_IN = {ench: "Rabadon's Deathcap", msup: "Rabadon's Deathcap", tsup: 'Sunfire Aegis', tpeel: 'Sunfire Aegis', adsup: "Serylda's Grudge", senna: 'Infinity Edge'};
-
-function refit(data, {type, items}, lane) {
-const quest = n => data.items[n].group === 'quest', main = items.filter(n => !quest(n)), group = n => data.items[n].group;
-if (lane === 'support') return [TANK.includes(type) || MELEE_AD.includes(type) ? 'Bulwark of the Mountain' : 'Black Mist Scythe', ...main].filter(n => data.items[n]).slice(0, 5);
-if (main.length > 4) return main;
-const same = Object.values(data.builds).flatMap(l => Object.values(l)).filter(b => b.type === type).flatMap(b => b.items);
-return [...main, [STAND_IN[type], ...same].find(n => data.items[n] && !quest(n) && !main.some(m => m === n || group(m) && group(m) === group(n)))];
-}
-
 function pickBase(data, draft) {
 const all = data.builds[draft.me], own = all[draft.lane];
 if (own) return {base: own, why: null};
-const from = lanesOf(data, draft.me)[0], spells = [...all[from].spells];
-if (draft.lane === 'jungle') spells[1] = 'Smite';
-else if (spells[1] === 'Smite') spells[1] = 'Ignite';
-return {base: {...all[from], alt: undefined, spells, items: refit(data, all[from], draft.lane)}, why: `Chưa có bộ riêng cho đường này, tạm dùng bộ của đường ${LANE_VN[from]}.`};
+const from = lanesOf(data, draft.me)[0];
+return {base: borrow(data, all[from], draft.lane), why: `Chưa có bộ riêng cho đường này, tạm dùng bộ của đường ${LANE_VN[from]}.`};
 }
 
 function variant(data, draft, base, foe) {
@@ -5502,7 +5575,8 @@ return html`<div class="kit-grid">
 }
 function OwnBuild({m, b}) {
 const {data, updates, setUpdates, say} = useApp(), key = `${m.me}|${m.draft.lane}`, base = data.builds[m.me][m.draft.lane], [items, setItems] = useState(() => b.items.filter(i => i.tag !== 'Giày').map(i => i.name)), [boots, setBoots] = useState(() => b.items.find(i => i.tag === 'Giày')?.name ?? base?.boots), vn = vnOf(data);
-const all = Object.keys(data.items).filter(n => !data.items[n].start).sort((x, y) => vn(x).localeCompare(vn(y), 'vi')), opts = isBoots => all.filter(n => Boolean(data.items[n].boots) === isBoots).map(n => html`<option key=${n} value=${n}>${vn(n)}</option>`);
+const all = Object.keys(data.items).filter(n => !data.items[n].start).sort((x, y) => vn(x).localeCompare(vn(y), 'vi'));
+const opts = (isBoots, i) => all.filter(n => Boolean(data.items[n].boots) === isBoots && (data.items[n].group === 'quest') === (m.draft.lane === 'support' && i === 0)).map(n => html`<option key=${n} value=${n}>${vn(n)}</option>`);
 const save = () => {
 const groups = items.map(n => data.items[n].group).filter(Boolean);
 if (new Set(items).size < 5) return say('Có hai trang bị trùng nhau.');
@@ -5510,7 +5584,7 @@ if (new Set(groups).size < groups.length) return say('Có hai trang bị cùng n
 setUpdates({...updates, builds: {...updates.builds, [key]: {items, boots}}}); say('Đã lưu trang bị.');
 };
 const reset = () => { const {[key]: _, ...builds} = updates.builds; setUpdates({...updates, builds}); say('Đã khôi phục mặc định.'); };
-return html`<${Fold} label="Tự chỉnh bộ trang bị"><div class="own-build">${items.map((n, i) => html`<label key=${i}><span>Trang bị ${i + 1}</span><select value=${n} onChange=${e => setItems(items.map((x, k) => k === i ? e.target.value : x))}>${opts(false)}</select></label>`)}<label><span>Giày</span><select value=${boots} onChange=${e => setBoots(e.target.value)}>${opts(true)}</select></label></div><div class="row"><${Btn} kind="gold" onClick=${save}>Lưu cho các trận sau<//>${updates.builds[key] && html`<${Btn} onClick=${reset}>Khôi phục mặc định<//>`}</div><//>`;
+return html`<${Fold} label="Tự chỉnh bộ trang bị"><div class="own-build">${items.map((n, i) => html`<label key=${i}><span>Trang bị ${i + 1}</span><select value=${n} onChange=${e => setItems(items.map((x, k) => k === i ? e.target.value : x))}>${opts(false, i)}</select></label>`)}<label><span>Giày</span><select value=${boots} onChange=${e => setBoots(e.target.value)}>${opts(true)}</select></label></div><div class="row"><${Btn} kind="gold" onClick=${save}>Lưu cho các trận sau<//>${updates.builds[key] && html`<${Btn} onClick=${reset}>Khôi phục mặc định<//>`}</div><//>`;
 }
 function Loadout({m}) {
 const {data} = useApp(), b = m.loadout, vn = vnOf(data);
@@ -5522,7 +5596,7 @@ ${b.why && html`<p class="note">${b.why}</p>`}
 <${Kit} b=${b} />
 ${b.swaps.length > 0 && html`<${Fold} label="Thay đổi khi cần" count=${b.swaps.length}><ul class="swaps">${b.swaps.map(x => html`<li key=${x.item}><${Glyph} name=${x.out} size=${34} /><${Icon} name="arrow-right" size=${15} /><${Glyph} name=${x.item} size=${34} /><span>${x.when}<small>${vn(x.item)} thay ${vn(x.out)}</small></span></li>`)}</ul><//>`}
 ${b.alt && html`<${Fold} label="Lối lên trang bị khác"><div id="other-build">${b.alt.why && html`<p>${b.alt.why}</p>`}<${Items} b=${{items: b.alt.items, swaps: []}} />${b.alt.rune !== b.runes[0] && html`<p class="note">Ngọc chính: ${vn(b.alt.rune)}.</p>`}</div><//>`}
-${data.builds[m.me]?.[m.draft.lane] && html`<${OwnBuild} key=${`${m.me}${b.own}`} m=${m} b=${b} />`}
+${data.builds[m.me]?.[m.draft.lane] && html`<${OwnBuild} key=${JSON.stringify([m.me, m.draft.lane, b.own, ...b.items.map(i => i.name)])} m=${m} b=${b} />`}
 <//>`;
 }
 
@@ -5738,6 +5812,7 @@ const $ui_live = (() => {
 const {html, Module, Icon, Face, Glyph, Btn, Fold, Empty, Segmented, useApp, useMemo, cx, vnOf} = $ui_kit;
 const {Jump, Notices, Rows} = $ui_ready;
 const {golds} = $src_base;
+const {canBuy} = $src_shop;
 const {runMatch} = $src_match;
 const {runLive} = $src_live;
 
@@ -5762,7 +5837,7 @@ ${m.us.length > 2 && m.them.length > 2 && html`<div class="ask" id="next-dragon"
 <//>`;
 }
 function NowBuy({x, live, set}) {
-const {data} = useApp(), vn = vnOf(data), {kit} = x, others = Object.keys(data.items).filter(n => !data.items[n].start && !kit.items.some(i => i.name === n)).sort((a, b) => vn(a).localeCompare(vn(b), 'vi')), tap = n => set({bought: live.bought.includes(n) ? live.bought.filter(y => y !== n) : [...live.bought, n]});
+const {data, s} = useApp(), vn = vnOf(data), {kit} = x, others = Object.keys(data.items).filter(n => canBuy(data.items, s.playerRole, live.bought, n) && !kit.items.some(i => i.name === n)).sort((a, b) => vn(a).localeCompare(vn(b), 'vi')), tap = n => set({bought: live.bought.includes(n) ? live.bought.filter(y => y !== n) : [...live.bought, n]});
 return html`<${Module} title="Mua tiếp" icon="shield" id="now-buy">
 <div aria-live="polite">${kit.next ? html`<div class="next-buy" id="next-buy" data-next=${kit.next.name}><${Glyph} name=${kit.next.name} size=${54} /><div><strong>${vn(kit.next.name)}</strong>${(kit.next.why || kit.why) && html`<p>${kit.next.why ?? kit.why}</p>`}</div></div>${kit.next.early && html`<p id="buy-early" class="buy-early"><${Glyph} name=${kit.next.early.name} size=${30} /><span>${kit.next.early.text}</span></p>`}`
 : html`<p id="kit-full">${`Đã đủ trang bị. ${kit.upgrade ? `Nâng cấp ${vn(kit.upgrade.name)} trước (${golds(kit.upgrade.gold)} vàng)${kit.trades.length ? ', sau đó có thể đổi:' : '.'}` : kit.trades.length ? 'Khi còn dư vàng, có thể đổi:' : 'Không cần đổi thêm.'}`}</p>${kit.trades.length > 0 && html`<ul class="swaps">${kit.trades.map(t => html`<li key=${t.item}><${Glyph} name=${t.out} size=${34} /><${Icon} name="arrow-right" size=${15} /><${Glyph} name=${t.item} size=${34} /><span>${t.when}<small>${vn(t.item)} thay ${vn(t.out)}</small></span></li>`)}</ul>`}`}</div>
@@ -5832,9 +5907,9 @@ return {adviceShift};
 const $ui_update = (() => {
 const {html, Face, Glyph, Btn, Fold, Segmented, date, useApp, useEffect, useMemo, useRef, useState, LANE_NAME} = $ui_kit;
 const {LANES, join} = $src_base;
-const {readPaste, freshPatches, applyUpdates, withPatch, hasFacts} = $src_patch;
+const {readPaste, freshPatches, applyUpdates, withPatch, hasFacts, usableName} = $src_patch;
+const {canRemove} = $src_shop;
 const {adviceShift} = $src_shift;
-const {search} = $src_search;
 const {roster} = $src_advise;
 
 const PAGE = {notes: 'https://wildrift.leagueoflegends.com/vi-vn/news/game-updates/', rates: 'https://mlol.qt.qq.com/go/lgame_battle_info/hero_rank_list_v2'}, DIR = [[1, 'Được tăng'], [0, 'Không đổi'], [-1, 'Bị giảm']];
@@ -5851,9 +5926,11 @@ return html`<div id="advice-shift" aria-live="polite"><h3 class="label">Lời kh
 
 function Found({x, onChange, onApply, onCancel}) {
 const {data} = useApp(), buttons = html`<div class="row"><${Btn} kind="gold" id="paste-apply" onClick=${onApply}>Áp dụng<//><${Btn} onClick=${onCancel}>Hủy<//></div>`;
-const unknown = l => l.length > 0 && html`<p class="note bad">Chưa có trong dữ liệu: ${l.join(', ')}. Thêm ở mục “Tướng và trang bị mới” bên dưới.</p>`;
+const unknown = l => l.length > 0 && html`<p class="note bad">Chưa có trong dữ liệu: ${l.join(', ')}. Thêm tướng hoặc trang bị rồi dán lại. Với mã chưa rõ, nhập riêng theo tên tướng.</p>`;
 if (x.kind === 'empty') return html`<div class="found"><h4>Bản ${x.v} không thay đổi tướng hay trang bị</h4><p>Không cần cập nhật. Nếu bài viết có phần tướng hoặc trang bị, hãy sao chép lại toàn bộ trang rồi dán lại.</p></div>`;
+if (x.kind === 'sparse') return html`<div class="found"><h4>Bảng chưa đủ tướng cho cả năm vị trí</h4><p>Hãy sao chép toàn bộ bảng hoặc nhập từng dòng theo mẫu “Baron,Garen,thắng,chọn,cấm” với ba tỉ lệ phần trăm.</p></div>`;
 if (x.kind === 'none') return html`<div class="found"><h4>Không đọc được nội dung này</h4><p>Hãy sao chép toàn bộ trang, từ tiêu đề tới hết phần trang bị.</p></div>`;
+if (x.kind === 'rates' && x.changed) return html`<div class="found"><h4>Cập nhật ${x.changed} dòng tỉ lệ thắng</h4><p>Các dòng khác giữ nguyên số liệu và ngày cũ.</p>${unknown(x.unknown)}${buttons}</div>`;
 if (x.kind === 'rates') return html`<div class="found"><h4>Bảng tỉ lệ thắng ngày ${date(x.meta.date)}</h4><p>${LANES.map(l => `${LANE_NAME[l]} ${Object.keys(x.meta.lanes[l]).length} tướng`).join(', ')}.</p>${unknown(x.unknown)}${buttons}</div>`;
 const {patch} = x, turn = (kind, i, dir) => onChange({...x, patch: {...patch, [kind]: patch[kind].map((c, k) => k === i ? {...c, dir} : c)}});
 const rows = (kind, label) => patch[kind].length > 0 && html`<h3 class="label">${label}</h3><ul class="changes">${patch[kind].map((c, i) => html`<li key=${c.name}>${kind === 'items' ? html`<${Glyph} name=${c.name} size=${32} />` : html`<${Face} name=${c.name} size=${32} />`}<span>${kind === 'items' ? data.items[c.name].vn : c.name}${c.lanes && html`<small>chỉ khi đi rừng</small>`}</span><select value=${Math.sign(c.dir)} class=${c.dir > 0 ? 'ok' : c.dir < 0 ? 'bad' : ''} aria-label=${`${c.name} thay đổi`} onChange=${e => turn(kind, i, Number(e.target.value))}>${DIR.map(([d, t]) => html`<option key=${d} value=${d}>${t}</option>`)}</select></li>`)}</ul>`;
@@ -5863,11 +5940,12 @@ ${patch.count?.read < patch.count?.all && html`<p class="note">Đọc được s
 const Choice = ({id, label, list}) => html`<label><span>${label}</span><select id=${id} name=${id}>${list.map(([v, t]) => html`<option key=${v} value=${v}>${t}</option>`)}</select></label>`;
 
 function UpdateBox() {
-const {data, updates, setUpdates, say, s, act} = useApp(), [paste, setPaste] = useState(null), box = useRef(null), names = useMemo(() => roster(data), [data]), goods = useMemo(() => Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), [data]);
-const fresh = freshPatches(data), latest = data.patches[0], clear = () => { setPaste(null); box.current.value = ''; };
+const {base, data, updates, setUpdates, say, s, act} = useApp(), [paste, setPaste] = useState(null), box = useRef(null), names = useMemo(() => roster(data), [data]), goods = useMemo(() => Object.entries(data.items).filter(([, x]) => !x.start).map(([n, x]) => [n, x.vn]).sort((a, b) => a[1].localeCompare(b[1], 'vi')), [data]);
+const edited = Object.values(data.meta.edited ?? {}).sort(), fresh = freshPatches(data), latest = data.patches[0], clear = () => { setPaste(null); box.current.value = ''; };
 const read = text => {
 if (!text.trim()) return setPaste(null);
-const x = readPaste(data, text, new Date().toLocaleDateString('en-CA'));
+const today = new Date();
+const x = readPaste(data, text, new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
 setPaste(x.kind === 'patch' ? {...x, old: !hasFacts(x.patch) && !freshPatches({...data, patches: [x.patch]}).length} : x);
 };
 const apply = () => {
@@ -5876,25 +5954,34 @@ setUpdates(paste.kind === 'rates' ? {...updates, meta: paste.meta} : withPatch(u
 const form = run => e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.currentTarget)); if (run(f)) e.currentTarget.reset(); };
 const addChampion = f => {
 const name = f['nc-name'].trim();
-if (!name || search(data, name, 200).some(n => n.toLowerCase() === name.toLowerCase())) { say(name ? 'Tướng này đã có trong dữ liệu.' : 'Chưa nhập tên tướng.'); return false; }
-setUpdates({...updates, champions: {...updates.champions, [name]: {like: f['nc-like'], lanes: [f['nc-lane']]}}}); say(`Đã thêm ${name}.`); return true;
+if (!usableName(name)) { say('Hãy nhập tên tướng hợp lệ.'); return false; }
+if (names.some(n => n.toLowerCase() === name.toLowerCase())) { say('Tướng này đã có trong dữ liệu.'); return false; }
+setUpdates({...updates, champions: {...updates.champions, [name]: {like: data.champions[f['nc-like']].like ?? f['nc-like'], lanes: [f['nc-lane']]}}}); say(`Đã thêm ${name}.`); return true;
 };
 const addItem = f => {
 const name = f['ni-name'].trim();
-if (!name || Object.entries(data.items).some(([n, i]) => [n, i.vn].some(x => x.toLowerCase() === name.toLowerCase()))) { say(name ? 'Trang bị này đã có trong dữ liệu.' : 'Chưa nhập tên trang bị.'); return false; }
-setUpdates({...updates, items: {...updates.items, [name]: {like: f['ni-like']}}}); say(`Đã thêm ${name}.`); return true;
+if (!usableName(name)) { say('Hãy nhập tên trang bị hợp lệ.'); return false; }
+if (Object.entries({...base.items, ...data.items}).some(([n, i]) => [n, i.vn].some(x => x.toLowerCase() === name.toLowerCase()))) { say('Trang bị này đã có trong dữ liệu.'); return false; }
+setUpdates({...updates, items: {...updates.items, [name]: {like: data.items[f['ni-like']].like ?? f['ni-like']}}}); say(`Đã thêm ${name}.`); return true;
 };
-const dropItem = f => { const n = f['og-name']; if (updates.items[n]) say('Trang bị này do bạn thêm, hãy xóa trong danh sách bên dưới.'); else { setUpdates({...updates, gone: [...updates.gone, n]}); say(`Đã loại ${data.items[n].vn} khỏi mọi bộ trang bị.`); } return false; };
+const dropItem = f => {
+const n = f['og-name'], gone = [...updates.gone, n];
+if (updates.items[n]) say('Trang bị này do bạn thêm, hãy xóa trong danh sách bên dưới.');
+else if (!canRemove(base, gone)) say('Cần giữ đủ năm món, một đôi giày và món nhiệm vụ cho hỗ trợ.');
+else { setUpdates({...updates, gone}); say(`Đã loại ${data.items[n].vn} khỏi mọi bộ trang bị.`); }
+return false;
+};
 const without = (kind, k) => { const {[k]: _, ...rest} = updates[kind]; return {...updates, [kind]: rest}; };
 const own = [
+...Object.keys(updates.builds).map(k => [k, `${k.split('|')[0]}, ${LANE_NAME[k.split('|')[1]]}: trang bị tự chỉnh`, () => without('builds', k)]),
 ...Object.entries(updates.champions).map(([n, c]) => [n, `${n}: tính theo ${c.like}, vị trí ${join(c.lanes.map(l => LANE_NAME[l]))}`, () => without('champions', n)]),
 ...Object.entries(updates.items).map(([n, c]) => [n, `${n}: tính theo ${data.items[c.like]?.vn ?? c.like}`, () => without('items', n)]),
-...updates.gone.map(n => [n, `${data.core.items[n]?.vn ?? n}: đã bị loại khỏi trò chơi`, () => ({...updates, gone: updates.gone.filter(x => x !== n)})]),
-...Object.keys(updates.builds).map(k => [k, `${k.split('|')[0]}, ${LANE_NAME[k.split('|')[1]]}: trang bị tự chỉnh`, () => without('builds', k)]),
+...updates.gone.map(n => [n, `${base.items[n].vn}: đã bị loại khỏi trò chơi`, () => ({...updates, gone: updates.gone.filter(x => x !== n)})]),
 ...updates.patches.map(p => [p.v, `Bản ${p.v}: ${p.champions.length} tướng, ${p.items.length} trang bị`, () => ({...updates, patches: updates.patches.filter(x => x.v !== p.v)})]),
-...updates.meta ? [['meta', `Tỉ lệ thắng ngày ${date(updates.meta.date)}, ${updates.meta.source}`, () => ({...updates, meta: null})]] : [],
+...updates.meta ? [['meta', edited.length ? `Bảng tỉ lệ thắng và ${edited.length} dòng tự nhập` : `Tỉ lệ thắng ngày ${date(updates.meta.date)}, ${updates.meta.source}`, () => ({...updates, meta: null})]] : [],
 ];
 return html`<div class="update"><p>${latest ? html`Bản mới nhất đã ghi nhận: <strong>${latest.v}</strong>${latest.date ? `, ${date(latest.date)}` : ''}.` : 'Chưa ghi nhận bản cập nhật nào.'} Tỉ lệ thắng: ${data.meta.source}, ${data.meta.tier}, tính tới ngày ${date(data.meta.date)}.</p>
+${edited.length > 0 && html`<p class="note">Đã thay ${edited.length} dòng bằng số liệu tự nhập, lần gần nhất ngày ${date(edited.at(-1))}.</p>`}
 ${fresh.length > 0 && html`<p class="note">Bản ${join(fresh.map(p => p.v))} chưa phản ánh đầy đủ trong tỉ lệ thắng, nên gợi ý được điều chỉnh theo các tướng được tăng hoặc bị giảm sức mạnh.</p>`}
 <h3 class="label">Dán bản cập nhật hoặc tỉ lệ thắng</h3>
 <p>Mở <${Out} to=${PAGE.notes}>trang cập nhật của Riot<//> hoặc <${Out} to=${PAGE.rates}>số liệu của Tencent<//>, sao chép toàn bộ trang rồi dán vào đây.</p>
@@ -5917,21 +6004,28 @@ const KEY = {match: 'rift-suite-tran', pool: 'rift-suite-tuong-tu', updates: 'ri
 const TAB = 'rift-suite ', top = () => { try { return window.self === window.top; } catch { return false; } };
 const copy = () => { try { return top() && window.name.startsWith(TAB) ? JSON.parse(window.name.slice(TAB.length)) : {}; } catch { return {}; } };
 const mirror = (key, v) => { try { if (!top()) return; const {[key]: _, ...rest} = copy(); window.name = TAB + JSON.stringify(v === null ? rest : {...rest, [key]: v}); } catch { /* không có bản sao thì vẫn còn bộ nhớ chính */ } };
+function save(key, raw) {
+let ok = true;
+try { localStorage.setItem(key, raw); } catch { ok = false; }
+mirror(key, ok ? raw : {pending: raw});
+return ok;
+}
 const read = key => {
 let v = null;
 try { v = localStorage.getItem(key); } catch { /* trình duyệt chặn lưu */ }
-if (v !== null) return v;
-v = copy()[key] ?? null;
-if (v !== null) try { localStorage.setItem(key, v); } catch { /* vẫn còn bản sao trong thẻ */ }
-return v;
+const last = copy()?.[key], pending = last?.pending;
+if (v !== null && typeof pending !== 'string') return v;
+const raw = pending ?? last;
+if (typeof raw !== 'string') return v;
+save(key, raw);
+return raw;
 };
 const readJson = key => { try { return JSON.parse(read(key)); } catch { return null; } };
-const write = (key, v) => { const raw = JSON.stringify(v); mirror(key, raw); try { localStorage.setItem(key, raw); return true; } catch { return false; } };
+const write = (key, v) => save(key, JSON.stringify(v));
 const drop = key => { mirror(key, null); try { localStorage.removeItem(key); } catch { /* không có gì để xóa */ } };
-const works = () => { try { localStorage.setItem('rift-suite-thu', '1'); localStorage.removeItem('rift-suite-thu'); return true; } catch { return false; } };
 const oldPool = raw => Array.isArray(raw) ? raw : raw && typeof raw === 'object' ? Object.keys(raw).sort((a, b) => raw[b] - raw[a]) : null;
 
-return {KEY, read, readJson, write, drop, works, oldPool};
+return {KEY, read, readJson, write, drop, oldPool};
 })();
 const $ui_shell = (() => {
 const {html, App, Icon, Btn, copy, cx, scrollBelowTop, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState} = $ui_kit;
@@ -5942,9 +6036,9 @@ const {Pick} = $ui_pick;
 const {Ready, Look} = $ui_ready;
 const {Live} = $ui_live;
 const {UpdateBox} = $ui_update;
-const {KEY, read, readJson, write, works, oldPool} = $ui_store;
-const {STAGES, ORDER, banNames, canEnter, draftDone, history: step, isEmpty, isStale, mineOf, newState, nextSlot, readState, reduce, setupReady, slotOf} = $src_state;
-const {applyUpdates, restoreUpdates} = $src_patch;
+const {KEY, readJson, write, oldPool} = $ui_store;
+const {VERSION, STAGES, ORDER, banNames, canEnter, draftDone, history: step, isEmpty, isStale, mineOf, newState, nextSlot, readState, reduce, setupReady, slotOf} = $src_state;
+const {applyUpdates, restoreUpdates, noUpdates} = $src_patch;
 const {chores} = $src_pick;
 
 const NAMES = {setup: 'Thiết lập', ban: 'Cấm', pick: 'Chọn', ready: 'Sẵn sàng', live: 'Trong trận'}, VIEW = {setup: Setup, ban: Ban, pick: Pick, ready: Ready, live: Live};
@@ -5963,7 +6057,7 @@ pick: {name: smart ? 'Phân tích bằng AI' : full ? 'Xem kế hoạch trận' 
 if (!main) return null;
 return html`<div class="bar"><div class="bar-in">${back && html`<button type="button" class="icon-btn" aria-label=${`Quay lại bước ${NAMES[back].toLowerCase()}`} onClick=${() => act({type: 'GOTO', stage: back})}><${Icon} name="arrow-left" size=${20} /></button>`}<p aria-live="polite">${main.text}</p><${Btn} kind=${peek ? 'peek cta' : 'gold cta'} id="stage-confirm" disabled=${!main.ok} onClick=${() => { if (peek && !own) return toEngine(); act(peek ? {type: 'GOTO', stage: 'ready'} : {type: 'CONFIRM', stage: s.stage}); if (smart) extra.analyse(); }}>${main.name}<//></div></div>`;
 }
-const MENU = [['new', 'rotate-ccw', 'Trận mới', 'Giữ vị trí và tướng thường dùng'], ['reset', 'undo-2', 'Đặt lại', 'Đưa mọi thứ về mặc định'], ['save', 'download', 'Lưu ra tệp', 'Trận này và dữ liệu đã chỉnh'], ['open', 'upload', 'Mở tệp đã lưu', 'Khôi phục từ tệp'], ['data', 'database', 'Cập nhật dữ liệu', 'Bản mới, tỉ lệ thắng, tướng mới']];
+const MENU = [['new', 'rotate-ccw', 'Trận mới', 'Giữ vị trí và tướng thường dùng'], ['reset', 'undo-2', 'Đặt lại', 'Xóa trận, vị trí và tướng thường dùng'], ['save', 'download', 'Lưu ra tệp', 'Trận này và dữ liệu đã chỉnh'], ['open', 'upload', 'Mở tệp đã lưu', 'Khôi phục từ tệp'], ['data', 'database', 'Cập nhật dữ liệu', 'Bản mới, tỉ lệ thắng, tướng mới']];
 function Menu({onAct}) {
 const [open, setOpen] = useState(false), box = useRef(null), btn = useRef(null);
 useEffect(() => { if (!open) return; const off = e => { if (e.type === 'keydown' ? e.key === 'Escape' : !box.current?.contains(e.target)) { setOpen(false); if (e.type === 'keydown') btn.current?.focus(); } }; document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); }; }, [open]);
@@ -5985,25 +6079,35 @@ const [text, setText] = useState(''), [err, setErr] = useState(''), file = useRe
 return html`<${Dialog} title="Mở tệp đã lưu" onClose=${onClose}><p class="note">Trận đang mở sẽ được thay thế, có thể hoàn tác.</p><input ref=${file} id="import-file" type="file" accept=".json,application/json" class="sr" tabindex="-1" aria-hidden="true" onChange=${async e => { const f = e.target.files[0]; if (f) load(await f.text()); e.target.value = ''; }} /><${Btn} kind="gold" icon="file-json" onClick=${() => file.current.click()}>Chọn tệp<//><textarea id="import-text" rows="5" value=${text} onInput=${e => setText(e.target.value)} placeholder="Hoặc dán nội dung đã sao chép" aria-label="Nội dung đã lưu" />${err && html`<p class="note bad" role="alert">${err}</p>`}<${Btn} icon="upload" id="import-confirm" disabled=${!text.trim()} onClick=${() => load(text)}>Mở nội dung đã dán<//><//>`;
 }
 
-function restore(data) {
-const saved = readJson(KEY.match), {state} = readState(saved, data, {pool: oldPool(readJson(KEY.pool))?.filter(n => data.champions[n])}), blank = newState();
-if (!state) return {now: blank, past: []};
-return isStale(saved, Date.now()) && !isEmpty(state) ? {now: reduce(state, {type: 'NEW_MATCH'}), past: [state]} : {now: state, past: []};
+function restore(base) {
+const raw = readJson(KEY.updates), saved = readJson(KEY.match);
+if (raw?.v > noUpdates().v || saved?.v > VERSION) return {now: newState(), updates: noUpdates(), past: [], newer: true};
+const updates = restoreUpdates(base, raw), data = applyUpdates(base, updates);
+const {state} = readState(saved, data, {pool: oldPool(readJson(KEY.pool))?.filter(n => data.champions[n])}), blank = newState();
+if (!state) return {now: blank, updates, past: []};
+return isStale(saved, Date.now()) && !isEmpty(state) ? {now: reduce(state, {type: 'NEW_MATCH'}), updates, past: [{now: state, updates}]} : {now: state, updates, past: []};
 }
 const mark = (way, state) => { try { history[way](state, ''); } catch { /* bỏ qua */ } };
 const fromTop = () => { try { history.scrollRestoration = 'manual'; } catch { /* bỏ qua */ } };
 const marked = () => { try { return history.state; } catch { return null; } };
 
 function Root({base, pictures, extra = null}) {
-const [updates, putUpdates] = useState(() => restoreUpdates(base, read(KEY.updates))), data = useMemo(() => applyUpdates(base, updates), [base, updates]);
-const [h, act] = useReducer(step, null, () => restore(data)), s = h.now, now = useRef(s), [layer, setLayer] = useState(null), [toast, setToast] = useState(null), main = useRef(null), seen = useRef(s.stage), popped = useRef(null), leaving = useRef(false), kept = useMemo(works, []);
+const [h, dispatch] = useReducer(step, base, restore), {now: s, updates} = h, data = useMemo(() => applyUpdates(base, updates), [base, updates]);
+const act = useCallback(a => dispatch({...a, items: data.items}), [data.items]);
+const now = useRef(s), [layer, setLayer] = useState(null), [toast, setToast] = useState(null), main = useRef(null), seen = useRef(s.stage), popped = useRef(null), leaving = useRef(false);
+const newer = useRef(h.newer).current;
+const [matchSaved, setMatchSaved] = useState(true), [updatesSaved, setUpdatesSaved] = useState(true);
 now.current = s;
 const say = useCallback((text, undo = false) => setToast({text, undo}), []);
 const show = useCallback(x => { setLayer(x); mark(marked()?.layer ? 'replaceState' : 'pushState', {stage: now.current.stage, layer: true}); }, []);
 const close = useCallback(() => { setLayer(null); if (marked()?.layer) { leaving.current = true; mark('back'); } }, []);
 const pick = useCallback(target => show({kind: 'pick', target}), []);
-const setUpdates = useCallback(next => { putUpdates(next); write(KEY.updates, next); act({type: 'DATA', data: applyUpdates(base, next)}); }, [base]);
-useLayoutEffect(() => { write(KEY.match, {...s, at: Date.now()}); }, [s]);
+const setUpdates = useCallback(next => {
+const clean = restoreUpdates(base, next);
+dispatch({type: 'DATA', updates: clean, data: applyUpdates(base, clean)});
+}, [base]);
+useLayoutEffect(() => { if (!newer) setUpdatesSaved(write(KEY.updates, updates)); }, [updates]);
+useLayoutEffect(() => { if (!newer) setMatchSaved(write(KEY.match, {...s, at: Date.now()})); }, [s]);
 useEffect(() => {
 fromTop(); mark('replaceState', {stage: now.current.stage});
 const back = e => {
@@ -6028,12 +6132,13 @@ let id = ask(work);
 return () => stop(id);
 }, [data]);
 useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), toast.undo ? 8000 : 4000); return () => clearTimeout(t); }, [toast]);
-const restart = useCallback(kind => { act({type: kind === 'new' ? 'NEW_MATCH' : 'RESET'}); say(kind === 'new' ? 'Đã mở trận mới.' : 'Đã đưa mọi thứ về mặc định.', true); }, []);
+const restart = useCallback(kind => { act({type: kind === 'new' ? 'NEW_MATCH' : 'RESET'}); say(kind === 'new' ? 'Đã mở trận mới.' : 'Đã đặt lại trận và tướng thường dùng.', true); }, []);
 const load = json => {
-const ours = json?.app === 'rift-suite', next = ours ? restoreUpdates(base, JSON.stringify(json.updates)) : updates, r = readState(ours ? json.match : json, applyUpdates(base, next), {pool: ours ? oldPool(json.pool) : null});
+if (json?.app && (json.app !== 'rift-suite' || ![1, 2].includes(json.v) || json.updates != null && json.updates.v !== noUpdates().v)) return 'Không nhận ra phiên bản tệp đã lưu.';
+const issues = [], ours = json?.app === 'rift-suite', next = ours ? restoreUpdates(base, json.updates, issues) : updates, r = readState(ours ? json.match : json, applyUpdates(base, next), {pool: ours ? oldPool(json.pool) : null});
 if (!r.state) return r.issues[0];
-if (ours) setUpdates(next);
-close(); act({type: 'LOAD', state: r.state}); say(r.issues[0] ? `Đã mở tệp. ${r.issues[0]}` : 'Đã mở tệp.', true);
+const issue = r.issues[0] ?? issues[0];
+close(); act({type: 'LOAD', state: r.state, updates: next}); say(issue ? `Đã mở tệp. ${issue}` : 'Đã mở tệp.', true);
 return null;
 };
 const menu = id => id === 'new' || id === 'reset' ? restart(id) : show({kind: id});
@@ -6041,7 +6146,7 @@ const ctx = useMemo(() => ({data, base, pictures, s, act, pick, show, close, say
 return html`<${App.Provider} value=${ctx}><a class="skip" href="#main">Tới nội dung chính</a>
 <header class="top"><div class="top-in"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="#1C2632" stroke="#D9B66F" stroke-width="1.6" /><path d="M10.5 22.5h3.700v-2.200a5.600 5.600 0 1 1 3.600 0v2.200h3.700" fill="none" stroke="#D9B66F" stroke-width="2" stroke-linejoin="round" /></svg><h1>Rift Strat Ω<small>Trợ lý trước trận</small></h1></div>
 <button type="button" class="patch" id="patch" aria-label="Cập nhật dữ liệu" onClick=${() => show({kind: 'data'})}>Bản ${data.patches[0]?.v ?? '?'}</button><button type="button" class="icon-btn" id="undo" aria-label="Hoàn tác" disabled=${!h.past.length} onClick=${() => { setToast(null); act({type: 'UNDO'}); }}><${Icon} name="undo-2" size=${19} /></button><${Menu} onAct=${menu} /></div><${Stages} s=${s} act=${act} /></header>
-<main id="main" ref=${main} tabindex="-1">${Top && html`<${Top} />`}<${View} key=${`${s.matchId}-${s.stage}`} />${!kept && html`<p class="note bad">Trình duyệt này không cho lưu. Trận sẽ mất khi đóng trang.</p>`}</main>
+<main id="main" ref=${main} tabindex="-1">${newer && html`<p role="alert" class="note bad">Dữ liệu trên máy thuộc phiên bản mới hơn. Không ghi đè. Hãy lưu trận này ra tệp trước khi đóng.</p>`}${(!matchSaved || !updatesSaved) && html`<p role="alert" class="note bad">Trình duyệt này không cho lưu. Hãy lưu ra tệp trước khi đóng trang.</p>`}${Top && html`<${Top} />`}<${View} key=${`${s.matchId}-${s.stage}`} /></main>
 <${Bar} s=${s} act=${act} extra=${extra} />
 ${layer?.kind === 'pick' && html`<${Picker} key=${JSON.stringify(layer.target)} target=${layer.target} onClose=${close} />`}
 ${layer?.kind === 'look' && html`<${Dialog} title=${layer.name} onClose=${close}><${Look} name=${layer.name} /><//>`}
