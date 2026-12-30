@@ -34,14 +34,14 @@ function force(core, x, time = T) {
   // Trang bị tăng dần tính ở mức đủ cộng dồn như các món cộng năng lượng. Sát thương chí mạng tính riêng, chỉ áp dụng khi chí mạng.
   // Cùng mức máu đã mất với các công thức theo máu. Chỉ tính khi biết mốc đạt tối đa.
   const missing = f => f.has.has('capmiss') ? Math.min(1, HP.miss * 100 / most(f, 'capmiss')) : 0;
-  const pct = w => x.sum(w) + x.sum(w, true), kit = kitOf(core, x.name).map(k => ({...k, ...rhythm(k, x.sum('haste'), time), vamp: most(k.f, 'vamp'), leech: most(k.f, 'leech') / 100, miss: k.f.has.has('asmiss') ? missing(k.f) * most(k.f, 'asmiss') : 0}));
+  const pct = w => x.sum(w) + x.sum(w, true), kit = kitOf(core, x.name).map(k => ({...k, ...rhythm(k, x.sum('haste'), time), leech: most(k.f, 'leech') / 100, miss: k.f.has.has('asmiss') ? missing(k.f) * most(k.f, 'asmiss') : 0}));
   const passive = kit[0].f, rounds = most(passive, 'lastcrit');
   const crit = rounds ? x.crit + (1 - x.crit) / rounds : x.crit;
   const big = ((core.map?.rules?.fight?.crit ?? 2) + x.sum('critdmg') / 100) * ((most(passive, 'critpower') || 100) / 100) - 1, echo = 1 + pct('onhit') / 100, amp = 1 + pct('amp') / 100 * 0.8;
   // Viên đầu bắn ngay. Khi hết đạn, thời gian nạp thay cho khoảng cách tới đòn kế.
   const speed = Math.min(core.map?.rules?.fight?.as ?? 3, x.as + x.ratio * kit.reduce((s, k) => s + (speedBonus(k.f, k.share) + k.miss * k.share) / 100, 0));
   // Chỉ trừ thời gian không đánh được khi Core ghi rõ. Sát thương kéo dài tự nó không cản đánh.
-  const busy = kit.reduce((s, k) => s + (k.f.has.has('noaa') ? k.f.over * k.casts : 0), 0);
+  const busy = kit.reduce((s, k) => s + (k.f.has.has('noaa') ? (most(k.f, 'windup') || k.f.over) * k.casts : 0), 0);
   // Khi chiêu thay đòn đánh bằng một loạt đạn, số đạn có ích cho nội tại. Hiệu ứng trang bị có thể yếu hơn.
   let fired = 0, procs = 0;
   if (busy) for (const k of kit) if (k.f.has.has('noaa') && k.f.over) {
@@ -51,50 +51,81 @@ function force(core, x, time = T) {
     fired += shots;
     procs += shots * most(k.f, 'onhitx') / 100;
   }
-  const swings = (rounds && passive.effects.reload ? rounds / ((rounds - 1) / speed + most(passive, 'reload')) : speed) * Math.max(0, time - busy) * (still ? 0.9 : x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0, held: 0};
+  const swings = (rounds && passive.effects.reload ? rounds / ((rounds - 1) / speed + most(passive, 'reload')) : speed) * Math.max(0, time - busy) * (still ? 0.9 : x.near ? 0.7 : 0.8), casts = kit.reduce((s, k) => s + (k.key === 'P' ? 0 : k.casts), 0), rows = new Map(), heals = {flat: 0, part: 0, swingFlat: 0, swingPart: 0, held: 0, heldPart: 0};
   // Tách một công thức thành phần cố định và phần theo máu mục tiêu.
   const ultimate = pct('ampult'), wide = pct('ampwide'), boostHeal = 1 + x.sum('healout') / 100;
   let shield = 0, magic = 0;
   const boost = {Q: 1 + pct('ampabil') / 100 * 0.8, R: 1 + (wide && kit.at(-1).f.has.has('group') ? wide : ultimate) / 100};
   boost.W = boost.E = boost.Q;
   const cut = terms => ({flat: worth(x, terms.filter(t => !HP[t.unit]), x), part: terms.reduce((s, t) => s + (HP[t.unit] ? coefficient(x, t) / 100 * HP[t.unit] : 0), 0)});
-  const hurt = ({flat, part}, n, type, {swing = false, basic = false, carried = 0, leech = 0} = {}) => {
-    const k = type === 'a' ? x.phys ? 'p' : 'm' : type === 'x' ? 't' : type, id = `${k}${swing}${basic}`;
+  // Mốc dưới và trần trên quái chỉ áp dụng cho chính lượt trúng đó. Giữ thành dòng riêng
+  // tới khi biết máu của mục tiêu. Không chặn cả sát thương của các chiêu cùng loại.
+  const hurt = ({flat, part, low = 0, cap = 0, feared = 0}, n, type, {swing = false, basic = false, carried = 0, leech = 0, dot = false} = {}) => {
+    const k = type === 'a' ? x.phys ? 'p' : 'm' : type === 'x' ? 't' : type, id = low || cap || feared ? rows.size : `${k}${swing}${basic}`;
     if (!rows.has(id)) rows.set(id, {k, swing, basic, hits: 0, flat: 0, part: 0, carriedFlat: 0, carriedPart: 0, leechFlat: 0, leechPart: 0});
     const r = rows.get(id);
     if (flat > 0 || part > 0) r.hits += n;
     if (carried) { r.carriedFlat += flat * carried * amp; r.carriedPart += part * carried * amp; }
+    if (!dot) leech += direct;
+    if (low) { r.low = low * n * amp; r.leech = leech; }
+    if (cap) r.cap = cap * n * amp;
+    if (feared) r.feared = feared;
     r.flat += flat * n * amp; r.part += part * n * amp; r.leechFlat += flat * n * amp * leech; r.leechPart += part * n * amp * leech;
   };
   const mend = ({flat, part}, n, swing) => { heals[swing ? 'swingFlat' : 'flat'] += flat * n; heals[swing ? 'swingPart' : 'part'] += part * n; };
-  hurt({flat: x.ad * (1 + crit * big), part: 0}, swings, 'p', {swing: true, basic: true});
   // Tướng hồi theo sát thương kỹ năng thì không tính đòn đánh cùng các hiệu ứng kèm đòn.
   // Phần thường trực của một chiêu không phụ thuộc thời gian bật chiêu.
+  const ult = kit.at(-1), up = Math.min(ult.share, most(ult.f, 'for') * ult.casts / time);
   const fromKit = word => kit.reduce((s, k) => {
-    for (const e of k.f.effects[word] ?? []) s += worth(x, e.terms, x) / 100 * (e.when.includes('perm') ? 1 : k.share);
+    const effects = k.f.effects[word];
+    if (!effects) return s;
+    // Mức khi dùng chiêu cuối thay cho nội tại thường trực trong lúc biến hình.
+    const altered = effects.some(e => e.when.includes('u'));
+    for (const e of effects) {
+      const fraction = e.when.includes('u') ? up : e.when.includes('perm') ? altered ? 1 - up : 1 : k.share;
+      s += worth(x, e.terms, x) / 100 * fraction;
+    }
     return s;
   }, 0);
-  const spells = fromKit('spellvamp');
-  let recover = 0;
+  // Với phần đã nêu riêng mức hồi cao hơn trong chiêu cuối, chưa nhân thêm một lần nữa.
+  const self = 1 + most(ult.f, 'selfamp') / 100 * up, direct = fromKit('directvamp') / self, spells = fromKit('spellvamp');
+  hurt({flat: x.ad * (1 + crit * big), part: 0}, swings, 'p', {swing: true, basic: true});
+  let recover = 0, during = 0;
   for (const {key, f, casts: n, share, leech} of kit) {
     // Hồi theo sát thương nhận vào cần biết đối thủ. Chỉ tính tỉ lệ ở đây, tới effort mới có lượng sát thương.
     if (f.has.has('recover')) {
       const land = chance(f);
       recover += most(f, 'recover') / 100 * Math.min(1, most(f, 'for') * n / time) * (f.has.has('halfmiss') ? (1 + land) / 2 : land);
     }
+    // Chỉ giảm sát thương khi đã áp chế được đối phương và trong đúng khoảng đó.
+    if (f.effects.drduring?.[0].for && f.effects.suppress) {
+      const e = f.effects.drduring[0];
+      during += most(f, 'drduring') / 100 * Math.min(1, Math.min(mid(e.for), most(f, 'suppress')) * n / time) * chance(f);
+    }
+    const up = (boost[key] ?? 1) * (still && f.effects.monsters ? most(f, 'monsters') / 100 : 1);
+    const low = f.effects.minhit && f.damage.length === 1 ? most(f, 'minhit') * up : 0;
+    const cap = still && f.effects.monstercap && f.damage.length === 1 ? most(f, 'monstercap') : 0;
     for (const d of f.damage) {
-      const [when] = d.when, up = boost[key] ?? 1, {flat, part} = cut(d.terms), v = {flat: flat * up, part: part * up}, every = Number(when);
+      const [when] = d.when, {flat, part} = cut(d.terms), every = Number(when);
+      const ceiling = still && part && f.effects.monsterhp ? flat * up + most(f, 'monsterhp') : cap;
+      const v = {flat: flat * up, part: part * up, low, cap: ceiling, feared: f.effects.feared ? most(f, 'feared') / 100 : 0};
       if (every && f.has.has('legs') && most(f, 'legcd')) {
         // Hướng bắn chưa biết. Giữ tần suất ước lượng trong Core, giới hạn bằng số lần tối đa mỗi chân có thể bắn.
         const limit = most(f, 'legs') * Math.ceil(time / most(f, 'legcd'));
         hurt(v, d.times * Math.min(limit, (swings + fired) / every) * share, d.type, {basic: true});
       }
       else if (when === 'a' || every) hurt(v, d.times * swings * perHit(d, share), d.type, {swing: true, basic: true});
-      else if (when === 's') hurt(v, d.times * time * share * 0.8, d.type, {leech: leech + spells});
+      else if (when === 's') hurt(v, d.times * time * share * 0.8, d.type, {leech: leech + spells, dot: true});
       else if (when === 'n') hurt(v, d.times * n, d.type, {basic: true, leech});
       else if (key !== 'P') {
         const basic = f.has.has('noaa') && f.has.has('onhitx');
-        hurt(v, d.times * n * (still ? 1 : chance(f)), d.type, {leech: basic ? leech : leech + spells, basic});
+        const landed = d.times * n * (still ? 1 : chance(f));
+        hurt(v, landed, d.type, {leech: basic ? leech : leech + spells, basic});
+        if (f.effects.rawleech) {
+          const raw = most(f, 'rawleech') / 100 * landed * amp;
+          mend(v, raw, false);
+          if (f.has.has('channel')) { heals.held += v.flat * raw; heals.heldPart += v.part * raw; }
+        }
       }
     }
     // Chỉ nhận phần tự tạo rõ ràng. Với lá chắn trao cho đồng đội, chưa biết có thể tự dùng hay không.
@@ -120,13 +151,13 @@ function force(core, x, time = T) {
       // Hiệu ứng sau khi dùng chiêu cần đánh trúng. Tách phần có thể mất vì trượt đòn
       // khỏi phần được hút máu, không cộng thêm sát thương. Tối đa một lần mỗi đòn đánh.
       const carried = when === 'b' ? d.times * Math.min(n, swings) * last : 0;
-      hurt(v, d.times * n * last, d.type, {swing: swing(when), basic: swing(when), carried});
+      hurt(v, d.times * n * last, d.type, {swing: swing(when), basic: swing(when), carried, dot: when === 's'});
       if (procs && swing(when)) hurt(v, d.times * procs * (when === 'a' ? echo : 1 / Number(when)) * last, d.type, {basic: true});
     }
     if (x.kept('heal', i)) for (const e of f.effects.heal ?? []) if (e.when.length && e.when[0] !== 'low') mend(cut(e.terms), times[e.when[0]] ?? 0, e.when[0] === 'a');
   });
   return {
-    rows: [...rows.values()], heals, shield, magic, recover, critical: x.ad * crit * (1 + big) * swings * amp, vamp: pct('vamp') / 100 + kit.reduce((s, k) => s + k.vamp / 100 * k.share, 0), steal: pct('lifesteal') / 100, physical: fromKit('physvamp') + kit.reduce((s, k) => s + (k.f.has.has('vampmiss') ? missing(k.f) * most(k.f, 'vampmiss') / 100 : 0), 0), giant: pct('giant') / 100, giantcap: x.sum('giantcap'),
+    rows: [...rows.values()], heals, shield, magic, recover, self, during, critical: x.ad * crit * (1 + big) * swings * amp, vamp: pct('vamp') / 100 + fromKit('vamp'), steal: pct('lifesteal') / 100, physical: fromKit('physvamp') + kit.reduce((s, k) => s + (k.f.has.has('vampmiss') ? missing(k.f) * most(k.f, 'vampmiss') / 100 : 0), 0), giant: pct('giant') / 100, giantcap: x.sum('giantcap'),
     armor: (1 - Math.min(0.5, pct('shred') / 100 * 0.8)) * x.penLeft('pen'), mr: (1 - Math.min(0.5, pct('mshred') / 100 * 0.8)) * x.penLeft('mpen'), flat: x.sum('flatpen'), mflat: x.sum('flatmpen'), magicAmp: magicExposure(x),
   };
 }
@@ -134,25 +165,30 @@ function force(core, x, time = T) {
 /** Sát thương `x` gây lên `y` trong một lượt giao tranh sau khi trừ giáp và kháng phép, và lượng máu `x` tự hồi được từ đó. */
 export function strike(core, x, y) {
   // Nội suy theo máu cộng thêm của tướng địch. Nếu chỉ có tổng máu của mục tiêu mẫu, không đoán phần cộng thêm.
-  const o = x.force ??= force(core, x), out = {p: 0, m: 0, t: 0, hits: 0, carried: 0, heal: 0, held: o.heals.held}, less = Math.max(0, 1 - y.sum('weaken') / 100), amp = 1 + (o.giantcap > 0 ? o.giant * Math.min(1, Math.max(0, y.bhp ?? 0) / o.giantcap) : 0);
+  const o = x.force ??= force(core, x), out = {p: 0, m: 0, t: 0, hits: 0, carried: 0, heal: 0, held: o.heals.held + o.heals.heldPart * y.hp}, less = Math.max(0, 1 - y.sum('weaken') / 100), amp = 1 + (o.giantcap > 0 ? o.giant * Math.min(1, Math.max(0, y.bhp ?? 0) / o.giantcap) : 0);
   const taken = {p: 100 / (100 + Math.max(0, y.armor * o.armor - o.flat)), m: o.magicAmp * 100 / (100 + Math.max(0, y.mr * o.mr - o.mflat)), t: 1}, block = 1 - y.sum('drattack') / 100, blockedCrit = o.critical * y.sum('drcrit') / 100;
   for (const r of o.rows) {
     // Chỉ phần vật lý của chính đòn chí mạng bị giảm, kể cả khi dòng này còn có sát thương kèm theo đòn đánh.
-    const blocked = r.k === 'p' && r.basic && r.swing ? blockedCrit : 0;
-    const by = taken[r.k] * amp * (r.basic ? block : 1) * (r.swing ? less : 1), v = (r.flat + r.part * y.hp - blocked) * by;
-    out[r.k] += v; out.heal += (r.leechFlat + r.leechPart * y.hp) * by;
+    const blocked = r.k === 'p' && r.basic && r.swing && !r.low ? blockedCrit : 0;
+    const raw = r.flat + r.part * y.hp, extra = r.low && raw < r.low ? r.low - raw : 0;
+    const by = taken[r.k] * amp * (r.feared && y.recentlyFeared ? r.feared : 1) * (r.basic ? block : 1) * (r.swing ? less : 1), v = (raw + extra - blocked) * by;
+    out[r.k] += v; out.heal += (r.leechFlat + r.leechPart * y.hp + (extra ? extra * r.leech : 0)) * by;
     if (r.basic) out.hits += v;
     if (r.carriedFlat || r.carriedPart) out.carried += (r.carriedFlat + r.carriedPart * y.hp) * by;
   }
   out.heal += o.heals.flat + o.heals.part * y.hp + (o.heals.swingFlat + o.heals.swingPart * y.hp) * less + (out.p + out.m + out.t) * o.vamp + out.hits * o.steal + out.p * o.physical;
+  out.heal *= o.self; out.held *= o.self;
   return out;
 }
 
-/** Sát thương mỗi giây `x` gây lên một mục tiêu lớn đứng yên (`armor`, `mr`) khi đánh liên tục. Sát thương theo máu bị game chặn trên quái, nên tính như trên một tướng. */
+/** Sát thương mỗi giây `x` gây lên một mục tiêu lớn đứng yên (`armor`, `mr`) khi đánh liên tục. Khi chưa có trần hoặc chưa biết máu thực, dùng máu mục tiêu mẫu như trước. */
 const LONG = 30, BODY = 3000;
-export function grind(core, x, {armor, mr}) {
+export function grind(core, x, {armor, mr, hp = BODY}) {
   const o = x.long ??= force(core, x, LONG), taken = {p: 100 / (100 + Math.max(0, armor * o.armor - o.flat)), m: 100 / (100 + Math.max(0, mr * o.mr - o.mflat)), t: 1};
-  return o.rows.reduce((s, r) => s + (r.flat + r.part * BODY) * taken[r.k], 0) / LONG;
+  return o.rows.reduce((s, r) => {
+    const amount = r.flat + r.part * (r.cap ? hp : BODY);
+    return s + Math.min(r.cap ?? Infinity, Math.max(r.low ?? 0, amount)) * taken[r.k];
+  }, 0) / LONG;
 }
 
 /** Có một trong những hiệu ứng này thì tướng đánh gần tới được tận nơi mục tiêu đang đứng. */
@@ -252,7 +288,7 @@ function safety(core, u) {
   return {
     stay: u.fx.reduce((s, f, i) => s * (1 - (u.kept('ten', i) ? (f.effects.ten ?? []).filter(e => !e.when.length).reduce((a, e) => a + u.num(e.terms[0]), 0) : 0) / 100), 1),
     cleanse: has('cleanse'), guard: has('guard'), stasis: has('stasis'), revive: has('revive'), gain, solid: u.hp + steady('block') + gain * (late('shield') + steady('heal') + OWN * spells.shield), magic: gain * (late('mshield') + OWN * spells.magic), aegis: gain * steady('aegis'),
-    cut, activeCut: cut ? wounds(u, core) / 100 : 0, leak: shieldCut(core, u) / 100, tame: u.sum('weakall') / 100 * 0.9, spread: 1 - u.sum('delay') / 100 * 0.6,
+    cut, activeCut: cut ? wounds(u, core) / 100 : 0, leak: shieldCut(core, u) / 100, tame: u.sum('weakall') / 100 * 0.9, spread: (1 - u.sum('delay') / 100 * 0.6) * (1 - spells.during),
   };
 }
 

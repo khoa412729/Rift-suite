@@ -7,9 +7,9 @@
 //    Không đổi trên mẫu này chưa chứng minh hiệu ứng bị bỏ qua ở mọi trận. Không đặt ngưỡng tỉ lệ đổi.
 import {loadData} from '../app/build.mjs';
 import {read} from '../lab/read.js';
-import {unit} from '../lab/unit.js';
+import {mid, unit} from '../lab/unit.js';
 import {amounts, role} from '../lab/role.js';
-import {teamOf, effort} from '../lab/score.js';
+import {teamOf, effort, grind, strike} from '../lab/score.js';
 import {gift} from '../lab/aid.js';
 import {gankPlan, lanePlan} from '../lab/lane.js';
 import {needsBlue} from '../lab/clear.js';
@@ -22,6 +22,10 @@ const data = loadData(), core = {...data.core, builds: data.builds, meta: data.m
 const opponents = {baron: ['Garen', 'Darius'], jungle: ['Vi', 'Lee Sin'], mid: ['Annie', 'Ahri'], dragon: ['Jinx', 'Ashe'], support: ['Nautilus', 'Leona']};
 const allies = {baron: 'Wukong', jungle: 'Yasuo', mid: 'Malphite', dragon: 'Lulu', support: 'Vayne'};
 const report = {roles: 0, controls: 0, increased: {}, failures: [], trials: {}, byEffect: {}, ...(details ? {rows: []} : {})};
+// Thử riêng một mục tiêu ít máu để chạm các mốc tối thiểu và một quái có chỉ số của Core để chạm các trần.
+const small = {hp: 500, armor: 50, mr: 50, sum: () => 0};
+const epic = read(core.map.epics['Baron Nashor'].facts);
+const baron = Object.fromEntries(['hp', 'armor', 'mr'].map(w => [w, mid(epic.effects[w][0].terms[0].v)]));
 const count = () => ({all: 0, amount: 0, weight: 0, choice: 0, unchanged: 0});
 const half = s => s.split('~').map(v => Number(v) / 2).join('~');
 
@@ -67,7 +71,7 @@ function view(c, name, lane, parts, team, enemies, mate) {
   const front = isFrontline(c, name, lane), fight = effort(c, u, team, front), {gain, loss} = meet(c, name, foe), combo = pair(c, name, mate);
   const first = list => list.reduce((best, x) => !best || x.w > best.w ? x : best, null);
   return {
-    amount: JSON.stringify([a, fight, gift(c, u), gift(c, u, true)], finite),
+    amount: JSON.stringify([a, fight, gift(c, u), gift(c, u, true), grind(c, u, baron), strike(c, u, small), strike(c, u, {...small, recentlyFeared: true})], finite),
     weight: JSON.stringify([role(c, name, lane), gain, loss, combo, threats], finite),
     choice: JSON.stringify([plan, front, leansOnAttacks(c, name), first(threats), first(gain), first(loss), first(combo)], (k, v) => k === 'w' ? undefined : finite(k, v)),
   };

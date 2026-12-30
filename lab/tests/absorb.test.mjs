@@ -36,3 +36,40 @@ test('hút máu vật lý tính cả đòn đánh và kỹ năng vật lý, khô
   close(normal.heal, normal.p * 0.15);
   close(extra.heal, normal.heal);
 });
+
+const solo = (name, spells, parts = [], y = dummy) => {
+  const c = {...core, champions: {[name]: {...core.champions[name], P: '', Q: '', W: '', E: '', R: '', ...spells}}};
+  return strike(c, unit(c, name, parts), y);
+};
+
+test('chiêu 2 Fiddlesticks hồi từ sát thương trước kháng phép và có thể bị ngắt khi đang vận', () => {
+  const {W} = core.champions.Fiddlesticks;
+  const channel = (mr, hp, ap) => solo('Fiddlesticks', {W}, ['=ap' + ap], {...dummy, mr, hp});
+  for (const hp of [1000, 3000, 6000]) for (const ap of [0, 300]) {
+    const soft = channel(0, hp, ap), hard = channel(100, hp, ap);
+    close(soft.m, hard.m * 2);
+    close(soft.heal, .475 * soft.m);
+    close(hard.heal, soft.heal);
+    close(hard.held, hard.heal);
+  }
+});
+
+test('tách thời gian vận chiêu cuối Fiddlesticks khỏi năm giây gây sát thương sau khi dịch chuyển', () => {
+  const {R} = core.champions.Fiddlesticks;
+  const usual = solo('Fiddlesticks', {}), ult = solo('Fiddlesticks', {R});
+  close(ult.p, usual.p * (8 - 1.5) / 8);
+  close(ult.m, solo('Fiddlesticks', {R: 'm30~70+10ap*20 r800'}).m);
+});
+
+test('chiêu 3 Aatrox hồi thường trực lên tướng, đổi mức khi bật chiêu cuối, không nhân hai lần', () => {
+  const {E, R} = core.champions.Aatrox;
+  const normal = solo('Aatrox', {E});
+  close(normal.heal, normal.p * .22);
+  const full = solo('Aatrox', {E, R});
+  close(full.heal, full.p * (.22 * .3 + .345 * .7));
+  const other = solo('Aatrox', {R}, ['=lifesteal10']);
+  close(other.heal, other.hits * .1 * (1 + .35 * .7));
+  const burn = solo('Aatrox', {E}, ['=s:m100']);
+  assert.ok(burn.m > 0);
+  close(burn.heal, normal.heal);
+});
