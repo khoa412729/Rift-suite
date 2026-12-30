@@ -86,3 +86,18 @@ test('thời gian đi cùng đúng hiệu ứng, không nhầm với câm lặng
   assert.deepEqual(ability('Sivir', 'R').effects.ms[0].for, [8, 12]);
   assert.deepEqual(ability("Vel'Koz", 'Q').effects.slow[0].for, [1, 2.5]);
 });
+
+test('chiêu 2 Fiddlesticks khóa đòn đánh khi vận, sát thương cuối đổi theo bậc', () => {
+  const f = ability('Fiddlesticks', 'W');
+  assert.ok(f.has.has('channel') && f.has.has('noaa'));
+  assert.equal(f.over, 2);
+  // Ảnh 7.3h hàng 0350 và 0352. Số trong thông báo 7.0d cũ hơn và khác ảnh.
+  assert.deepEqual(f.damage[0].terms[0].v, [60, 150]);
+  assert.deepEqual(f.damage[1].terms.map(t => [t.unit, ...t.v]), [['miss', 10, 14.5]]);
+});
+
+test('hàng 1043 của Olaf là tốc chạy, không dùng làm dãy hệ số công kích', () => {
+  assert.deepEqual(terms('Olaf', 'R', 'ad'), [['', 5, 25], ['bad', 20, 20]]);
+  assert.deepEqual(terms('Olaf', 'R', 'msp'), [['', 20, 70]]);
+  assert.deepEqual(ability('Olaf', 'R').effects.msp[0].for, [1, 1]);
+});

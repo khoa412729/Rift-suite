@@ -1,6 +1,6 @@
 // Số liệu của một tướng ở giữa trận: gây sát thương kiểu gì, bền tới đâu, khống chế và di chuyển bằng chiêu nào.
 // Mọi con số đều tính từ chiêu, chỉ số gốc và ba trang bị đầu của bộ thường dùng. Không có nhãn nào được gán tay ở đây.
-import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
+import {activeStats, once, known, kitOf, most, mid, perHit, speedBonus, unit, worth, usualOf, moved, yard} from './unit.js';
 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
 export const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
@@ -18,11 +18,11 @@ function dealt(u, kit) {
   const out = {p: 0, m: 0, t: 0, hits: 0, bolt: 0, channel: 0, far: 0, move: 0, share: 0, trueShare: 0};
   let hit = u.ad, speed = u.as;
   const rows = kit.map(({key, f}) => { const cool = coolOf(f, key); return {key, f, casts: key === 'R' ? 0.8 : key === 'P' ? Math.min(1, T / (f.cd ? mid(f.cd) : T)) : Math.min(4, 1 + Math.floor(T / Math.max(cool, 1)) * 0.7) + (f.charges - 1) * 0.5, up: key === 'P' ? 1 : key === 'R' ? 0.7 : Math.min(1, (most(f, 'for') || cool * 0.6) / cool)}; });
-  for (const {f, up} of rows) if (!f.has.has('ally')) speed += u.ratio * most(f, 'as') / 100 * up;
+  for (const {f, up} of rows) speed += u.ratio * speedBonus(f, up) / 100;
   for (const {key, f, casts, up} of rows) for (const d of f.damage) {
     const type = d.type === 'a' ? u.phys ? 'p' : 'm' : d.type, [when] = d.when, every = Number(when), onHit = when === 'a' || every > 0;
     if (!'pmt'.includes(type)) continue;
-    const v = worth(u, d.terms, DUMMY) * d.times * (when === 'a' ? up * T * 0.6 : every ? up / every * T * 0.6 : when === 's' ? up * T * 0.5 : casts);
+    const v = worth(u, d.terms, DUMMY) * d.times * (onHit ? perHit(d, up) * T * 0.6 : when === 's' ? up * T * 0.5 : casts);
     out[type] += v;
     if (d.terms.some(t => t.unit === 'max' || t.unit === 'cur')) {
       out.share += v;
@@ -50,7 +50,7 @@ export const measure = (now, name, lane) => { const core = moved(now, name, lane
   }).sort((a, b) => b.w - a.w).slice(0, 1)).sort((a, b) => b.w - a.w);
   const moves = own.filter(({f}) => MOVE.some(w => f.has.has(w))).map(({key, f}) => ({key, range: f.range ?? 450, free: !['aimed', 'needshit', 'unstoppable', 'back'].some(w => f.has.has(w)), firm: f.has.has('unstoppable')}));
   return {
-    name, kit, near, range: u.range, armor: u.armor, mr: u.mr, bulk: u.hp * (1 + (u.armor + u.mr) / 200), deal: dealt(u, kit), locks, moves,
+    name, kit, near, range: u.range, armor: u.armor, mr: u.mr, bulk: u.hp * (1 + (u.armor + u.mr) / 200), deal: dealt(activeStats(core, u), kit), locks, moves,
     gap: near ? Math.max(0, ...moves.map(m => m.range)) : 0, slow: Math.max(0, ...kit.map(k => most(k.f, 'slow'))), stays: !moves.some(m => m.free),
   };
 }); };

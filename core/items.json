@@ -1,5 +1,5 @@
 {
- "Abyssal Mask": "gold2400 hp350 mr45 haste10 aura mamp12",
+ "Abyssal Mask": "gold2400 hp350 mr45 haste10 aura mamp12 r650",
  "Amaranth's Twinguard": "gold3200 hp300 armor50 mr50 armor30% mr30% ten20 ramp5",
  "Archangel's Staff": "gold3000 ap60 haste25 mana500 ap1mana mana700 grow",
  "Ardent Censer": "gold2400 ap50 msp4 healout8 ally as25 a:m25",
@@ -56,7 +56,7 @@
  "Liandry's Torment": "gold3000 hp300 ap60 c:m6max amp4",
  "Lich Bane": "gold2800 ap100 msp6 haste10 b:m75base+50ap",
  "Locket of the Iron Solari": "gold2500 hp300 armor30 mr30 haste10 ally aegisL250~370 cd60",
- "Lord Dominik's Regard": "gold3300 ad35 crit25 pen35 giant12",
+ "Lord Dominik's Regard": "gold3300 ad35 crit25 pen35 giant12 giantcap1200",
  "Luden's Echo": "gold2800 ap100 haste10 mana500 o:m170+15ap cd9",
  "Malignance": "gold2700 ap90 haste15 mana500 u:m180+15ap",
  "Manamune": "gold2900 ad40 haste15 mana500 ad2mana mana700 grow",

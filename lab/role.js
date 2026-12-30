@@ -1,9 +1,9 @@
 // Một tướng ở một đường góp gì cho cả đội: bền tới đâu, gây sát thương kiểu gì, áp sát, mở giao tranh, bảo vệ đồng đội.
 // Mỗi điều là một mức từ 0 tới 1: phần tướng mà người này hơn, so trên mọi tướng ở mọi đường. Tính từ chiêu và bộ trang bị thường dùng
 // ở đúng đường đó, nên một tướng có thể đỡ đòn ở đường này mà không đỡ đòn ở đường khác. Không có nhãn nào được gán tay.
-import {once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
+import {activeStats, once, known, kitOf, most, mid, unit, worth, usualOf, moved, yard} from './unit.js';
 import {LOCK, measure} from './measure.js';
-import {strike} from './score.js';
+import {magicExposure, strike} from './score.js';
 
 const SOFT = {hp: 2700, armor: 75, mr: 50, sum: () => 0}, WALL = {hp: 5000, armor: 200, mr: 130, sum: () => 0}, STURDY = 6500, CARRY = 2700, FIGHT = 8;
 const some = (f, ...words) => words.some(w => f.has.has(w)), coolOf = (f, key) => f.cd ? mid(f.cd) : key === 'P' ? 6 : 10, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -30,8 +30,8 @@ function toughness(kit, u, near) {
 }
 /** Phần sát thương còn lại sau giáp và kháng phép của một mục tiêu mỏng, đã tính xuyên. */
 function through(u) {
-  const pct = w => u.sum(w) + u.sum(w, true), left = (v, shred, pen, flat) => 100 / (100 + Math.max(0, v * (1 - pct(shred) / 125) * (1 - Math.min(0.8, pct(pen) / 100)) - u.sum(flat)));
-  return {p: left(SOFT.armor, 'shred', 'pen', 'flatpen'), m: left(SOFT.mr, 'mshred', 'mpen', 'flatmpen'), t: 1};
+  const pct = w => u.sum(w) + u.sum(w, true), left = (v, shred, pen, flat) => 100 / (100 + Math.max(0, v * (1 - pct(shred) / 125) * u.penLeft(pen) - u.sum(flat)));
+  return {p: left(SOFT.armor, 'shred', 'pen', 'flatpen'), m: magicExposure(u) * left(SOFT.mr, 'mshred', 'mpen', 'flatmpen'), t: 1};
 }
 /** Sát thương của một lần dùng chiêu lên mục tiêu mỏng, chỉ tính ba giây đầu của chiêu kéo dài. */
 const cast = (u, cut, {f}) => f.damage.reduce((s, d) => {
@@ -50,10 +50,11 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
   // Kháng cần đánh trúng địch chỉ giúp sau khi đã áp sát, không giúp hứng đòn trên đường vào.
   const body = unit(core, name, b ? b.items : []), tough = toughness(kit, body, m.near);
   const before = kit.filter(({f}) => !some(f, 'needshit')), entry = before.length === kit.length ? tough : toughness(before, body, m.near);
-  const one = own.map(k => ({...k, v: cast(u, cut, k) * Math.min(2, k.f.charges), cool: coolOf(k.f, k.key)}));
+  const active = activeStats(core, u);
+  const one = own.map(k => ({...k, v: cast(active, cut, k) * Math.min(2, k.f.charges), cool: coolOf(k.f, k.key)}));
   // Loạt chiêu đầu: mỗi chiêu một lần, chiêu hồi nhanh được dùng lại.
   const rush = one.reduce((s, k) => s + k.v * (k.key !== 'R' && k.cool <= 4 ? 1.5 : 1) * (some(k.f, 'finish') ? 1.25 : 1) * (some(k.f, 'reset') && k.key !== 'R' ? 1.3 : 1), 0);
-  const lasting = one.filter(k => k.key !== 'R').reduce((s, k) => s + k.f.damage.filter(d => !['a', 'n'].includes(d.when[0]) && !Number(d.when[0])).reduce((x, d) => x + worth(u, d.terms, SOFT) * d.times * (d.when[0] === 's' ? Math.min(k.cool, 5) : 1), 0) / Math.max(1.5, k.cool / haste), 0);
+  const lasting = one.filter(k => k.key !== 'R').reduce((s, k) => s + k.f.damage.filter(d => !['a', 'n'].includes(d.when[0]) && !Number(d.when[0])).reduce((x, d) => x + worth(active, d.terms, SOFT) * d.times * (d.when[0] === 's' ? Math.min(k.cool, 5) : 1), 0) / Math.max(1.5, k.cool / haste), 0);
   // Chiêu đưa mình tới nơi mà không ai cản được thì chắc hơn chiêu lướt thường, kể cả khi khống chế nằm ở chiêu khác, như Volibear nhảy tới rồi mới làm choáng.
   const sure = f => some(f, 'unstoppable') ? 1.15 : 1, leaps = [{far: own.some(({f}) => most(f, 'ms') >= 40) ? 550 : 0, safe: 1}, ...kit.filter(({f}) => goes(f) && !some(f, 'ally') || some(f, 'unstoppable')).map(({f}) => ({far: Math.min(1100, f.range ?? 450), safe: sure(f)}))];
   const arrive = Math.max(0, ...own.filter(({key, f}) => (goes(f) || some(f, 'untouchable')) && !(key === 'R' && some(f, 'ally'))).map(({key, f}) => Math.min(1000, f.range ?? 450) * (key === 'R' ? 0.8 : 1) * (some(f, 'aimed', 'unstoppable', 'blink') ? 1.2 : 1)));
@@ -62,7 +63,7 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
   return {
     // Sát thương lên tướng đỡ đòn đã đủ giáp, và phần giữ được so với khi đánh mục tiêu mỏng: cao nhờ sát thương chuẩn, theo máu hoặc xuyên giáp.
     grind: (hard.p + hard.m + hard.t) * (m.near ? 0.85 : 1), pierce: (hard.p + hard.m + hard.t) / harm,
-    tough, entry, harm, magic: hit.m / harm, steady: (hit.hits / FIGHT + lasting * 0.55) * (m.near ? 0.85 : 1),
+    tough, entry, harm, attacks: hit.hits + hit.carried, magic: hit.m / harm, steady: (hit.hits / FIGHT + lasting * 0.55) * (m.near ? 0.85 : 1),
     burst: rush * (1 - Math.max(0, hit.hits / harm - 0.35) * 0.7) * (m.near && !m.moves.length ? 0.7 : 1) * (tough > 7500 ? 0.7 : 1),
     far: m.near ? 0 : one.filter(k => k.key !== 'R' && !goes(k.f) && (k.f.range ?? 0) >= 700).reduce((s, k) => s + k.v * Math.min(1, FIGHT / k.cool), 0) / 700 + Math.max(0, m.range - 600) / 200,
     reach: arrive * (m.near ? 1 : 0.55) * Math.sqrt(Math.min(1.6, harm / 3000)),
@@ -108,5 +109,9 @@ export const sides = (core, name, lane) => {
   return Boolean(r?.near) && r.open < 0.7 && r.wide < 0.5 && (part >= 0.65 || part >= 0.55 && m.deal.hits >= 1400);
 };
 
-/** Đòn đánh của tướng này có đáng để địch dành chiêu ngăn không: hơn nửa sát thương đến từ đòn đánh, và phần đó đủ lớn trong cả trận. */
-export const swings = (core, name) => { const {hits, all} = measure(core, name).deal; return hits / all > 0.55 && hits / all * role(core, name).harm > 0.185; };
+/** Hơn nửa sát thương trong bộ chiêu đến từ đòn đánh. Với trang bị thường dùng, ước tính đòn đánh
+ *  lấy được ít nhất nửa máu mục tiêu mỏng trong một giao tranh. Không phụ thuộc thứ hạng của tướng khác. */
+export const swings = (core, name) => {
+  const {hits, all} = measure(core, name).deal;
+  return hits / all > 0.55 && amounts(core, name).attacks >= SOFT.hp / 2;
+};

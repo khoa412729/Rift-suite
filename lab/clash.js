@@ -66,8 +66,14 @@ export function answerOf(core, me, foes, locks) {
   return out;
 }
 
-/** Đồng đội mỏng gây nhiều sát thương nhất: người đáng giữ. */
-const treasureOf = (core, mates) => mates.filter(([lane, n]) => isThin(core, n, lane)).map(([lane, who]) => ({who, w: role(core, who, lane).harm})).filter(x => x.w >= 0.4).sort((a, b) => b.w - a.w)[0]?.who ?? null;
+/** Khi địch tới được tuyến sau, ưu tiên nguồn sát thương chính đứng xa mà không tự thoát được.
+ *  Đồng đội đánh gần lao vào theo vẫn được tính riêng khi tìm người nối tiếp pha mở. */
+function treasureOf(core, mates, divers) {
+  const thin = mates.filter(([lane, n]) => isThin(core, n, lane)).map(([lane, who]) => ({who, r: role(core, who, lane)}))
+    .filter(({r}) => r.harm >= 0.4).sort((a, b) => b.r.harm - a.r.harm);
+  const trapped = divers.length ? thin.find(({who, r}) => !r.near && r.harm >= MAIN && !fleeOf(core, who)) : null;
+  return (trapped ?? thin[0])?.who ?? null;
+}
 /** Những tướng đánh gần tới được tuyến sau và gây đủ sát thương khi tới nơi, nguy hiểm nhất đứng trước. */
 export const diversOf = (core, foes) => foes.map(([lane, who]) => ({who, r: role(core, who, lane)})).filter(({r}) => r.near && r.reach >= 0.6 && r.harm >= 0.3).map(({who, r}) => ({who, w: r.harm * 0.6 + r.burst + r.reach * 0.5})).sort((a, b) => b.w - a.w);
 /** Chiêu bắt được người đứng ở tuyến sau: lướt tới, kéo đi, hoặc bắn từ xa. Bị kéo vào giữa đội địch là nặng nhất. */
@@ -97,11 +103,11 @@ function toolsOf(core, me) {
   const kit = own(kitOf(core, me)), find = ok => kit.find(k => ok(k.f, k.key))?.key ?? null, ally = f => has(f, 'ally');
   return {save: find(f => ally(f) && has(f, 'save')), back: kit.some(({f}) => ally(f) && has(f, 'revive')), guard: find(f => ally(f) && has(f, 'guard')), cleanse: find(f => ally(f) && has(f, 'cleanse')), wall: find(f => has(f, 'wall')), shield: find((f, k) => ally(f) && has(f, 'shield') && k !== 'R') ?? find(f => ally(f) && has(f, 'shield')), mend: find((f, k) => has(f, 'mend') && k !== 'R'), haste: find(f => ally(f) && has(f, 'as'))};
 }
-/** Giữ ai: người nhận sự giúp đỡ mà đội được lợi nhất. Tướng không trao được gì thì giữ người mỏng gây nhiều sát thương nhất. */
-function wardOf(core, me, lane, allies, enemies, mates, foes) {
+/** Giữ ai: người nhận sự giúp đỡ mà đội được lợi nhất. Khi không có chiêu trợ giúp, xét ai cần được giữ trước người lao vào. */
+function wardOf(core, me, lane, mates, foes, divers) {
   if (!mates.length) return null;
   const b = usualOf(core, me, lane), only = l => Object.fromEntries(l), top = gives(core, me) && foes.length > 2 ? hosts(core, unit(core, me, b ? [...b.runes, b.boots, ...b.items.slice(0, 3)] : []), only(mates), only(foes))[0]?.who : null;
-  return top ?? treasureOf(core, mates) ?? [...mates].sort((a, c) => role(core, c[1], c[0]).harm - role(core, a[1], a[0]).harm)[0][1];
+  return top ?? treasureOf(core, mates, divers) ?? [...mates].sort((a, c) => role(core, c[1], c[0]).harm - role(core, a[1], a[0]).harm)[0][1];
 }
 
 /** Tướng này có tự mở giao tranh được cho đội không: tới được đội hình địch và khống chế ngay khi tới. Tướng gây sát thương chính thì không nhận việc này, trừ khi chiêu mở giao tranh thuộc hàng mạnh nhất. */
@@ -129,11 +135,11 @@ function aimOf(core, me, lane, foes) {
 export function clashPlan(core, {me, lane, allies, enemies, strong = []}) {
   const [foes, mates] = [enemies, allies].map(side => Object.entries(side).filter(([, n]) => known(core, n)));
   if (!known(core, me) || !foes.length) return null;
-  // Sức đánh lâu trội hơn hẳn loạt chiêu đầu thì đánh tiếp có lợi hơn là hạ một người rồi rút.
-  const mine = role(core, me, lane), bursts = mine.burst >= 0.6 && mine.burst > mine.steady - 0.1, style = styleOf(core, me, lane), melee = ['melee', 'shield'].includes(style), pin = pinOf(core, me), go = goOf(core, me), bolts = !melee && (style === 'shoot' || pin?.bolt), up = swell(strong), aim = targetOf(core, me, foes, n => (bolts && kitOf(core, n).some(({f}) => has(f, 'wall')) ? 0.6 : 1) * up(n)), target = aim.who, tough = mine.tough >= STURDY;
+  // Khi sức đánh lâu nhỉnh hơn loạt chiêu đầu, chỉ tướng mỏng mới ưu tiên dồn chiêu rồi rút.
+  const mine = role(core, me, lane), bursts = mine.burst >= 0.6 && mine.burst > mine.steady - (isThin(core, me, lane) ? 0.1 : 0), style = styleOf(core, me, lane), melee = ['melee', 'shield'].includes(style), pin = pinOf(core, me), go = goOf(core, me), bolts = !melee && (style === 'shoot' || pin?.bolt), up = swell(strong), aim = targetOf(core, me, foes, n => (bolts && kitOf(core, n).some(({f}) => has(f, 'wall')) ? 0.6 : 1) * up(n)), target = aim.who, tough = mine.tough >= STURDY;
   const walls = foes.filter(([l, n]) => isFrontline(core, n, l)).map(([, n]) => n), stuns = foes.flatMap(([, n]) => trouble(core, me, n)), of = g => stuns.filter(x => x.group === g).sort((a, b) => b.w - a.w), locks = of('lock'), answers = answerOf(core, me, foes, locks);
   const divers = diversOf(core, foes).sort((a, b) => b.w * up(b.who) - a.w * up(a.who)), star = mates.find(([, n]) => strong.includes(n)), first = Math.max(0, ...mates.map(([l, n]) => role(core, n, l).open)), helper = mates.map(([l, who]) => ({who, w: role(core, who, l).guard})).filter(x => x.w >= GUARD).sort((a, b) => b.w - a.w)[0]?.who ?? null;
-  const helps = ['shield', 'guard'].includes(style), ward = star && (helps || isThin(core, star[1], star[0])) ? star[1] : helps ? wardOf(core, me, lane, allies, enemies, mates, foes) : treasureOf(core, mates), stops = pin && (HARD.includes(pin.kind) || pin.kind === 'push' || pin.kind === 'root');
+  const helps = ['shield', 'guard'].includes(style), ward = star && (helps || isThin(core, star[1], star[0])) ? star[1] : helps ? wardOf(core, me, lane, mates, foes, divers) : treasureOf(core, mates, divers), stops = pin && (HARD.includes(pin.kind) || pin.kind === 'push' || pin.kind === 'root');
   // Ở lại khi quá nửa đội địch tới được tuyến sau, hoặc có hai người như vậy mà đội chưa có ai chuyên bảo vệ. Người được giữ đang mạnh thì một người áp sát cũng đủ.
   const hold = Boolean(ward && stops && !pin.dash && mine.harm < 0.5 && (divers.length > 2 || divers.length > 1 && (!helper || helper === ward) || divers.length && star?.[1] === ward));
   const best = melee && mates.length > 1 && mine.open >= first && canOpen(core, me, lane);
