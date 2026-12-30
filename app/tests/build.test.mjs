@@ -245,3 +245,17 @@ test('mua sớm giảm hồi máu theo đúng cường độ của thành phần
   changed.core.items[item] = changed.core.items[item].replace('grievous50', 'grievous45');
   assert.match(earlyPart(changed, item, 'heal').text, /giảm 35% hồi máu, nâng cấp lên 45%\./);
 });
+
+test('đỡ đòn mượn bộ đi hỗ trợ giữ món nhiệm vụ ở đầu kể cả khi cần đổi giáp', () => {
+  const d = draft({lane: 'support', me: 'Rammus', allies: five(['Renekton', 'Vi', 'Orianna', 'Xayah']), enemies: five(['Vex', 'Ziggs', 'Syndra', 'Vladimir', 'Brand'])});
+  const base = makeBuild(data, d, 'base');
+  assert.equal(base.type, 'tank');
+  assert.equal(data.items[base.items[0].name].group, 'quest');
+  for (const mode of ['match', 'ahead', 'behind']) {
+    const b = makeBuild(data, d, mode), picked = names(b);
+    assert.equal(picked[0], base.items[0].name, mode);
+    assert.equal(picked.filter(n => data.items[n].group === 'quest').length, 1, mode);
+    assert.equal(new Set(picked).size, 6, mode);
+    assert.ok(!b.spells.includes('Smite'), mode);
+  }
+});

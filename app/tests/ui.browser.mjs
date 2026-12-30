@@ -386,6 +386,42 @@ test('đã mua giày hay món xuyên giáp thì không thể ghi thêm món cùn
   await a.done();
 });
 
+test('đổi sang hỗ trợ rồi bán món nhiệm vụ: vẫn ghi được món thay thế khi đã có giày và bốn món thường', async () => {
+  const held = ["Warmog's Armor", 'Thornmail', 'Heartsteel', 'Force of Nature', 'Plated Steelcaps'];
+  let state = reduce(YI('live'), {type: 'PICK', id: 'B3', name: 'Braum'});
+  state = reduce(state, {type: 'LIVE', change: {bought: held}});
+  const a = await open(360, 616, {state}), p = a.page;
+  const owned = () => p.locator('#now-buy [data-item][aria-pressed=true]').evaluateAll(l => l.map(x => x.dataset.item));
+  await p.click('#now-do [data-mark=Ahri]'); await p.click('#now-do [data-mark=Ezreal]');
+  assert.match(await a.text('#now-star'), /Ezreal đang mạnh/);
+  assert.doesNotMatch(await a.text('#now-star'), /Ahri đang mạnh/);
+  await a.stage('pick');
+  await p.selectOption('#role-B3', 'support');
+  await a.pick('R4', 'Tristana');
+  await a.stage('live');
+  assert.doesNotMatch(await a.text('#main'), /Ezreal/);
+  assert.equal(await p.locator('#now-do [data-mark][aria-pressed=true]').count(), 0);
+  assert.deepEqual(await owned(), held);
+  const quest = await p.getAttribute('#now-buy [data-item][aria-pressed=false]', 'data-item');
+  assert.equal(data.items[quest].group, 'quest');
+  await p.click(`#now-buy [data-item="${quest}"]`);
+  assert.deepEqual(await owned(), [...held, quest]);
+  await p.click(`#now-buy [data-item="${quest}"]`);
+  await a.unfold();
+  assert.ok(await a.has('#bought-other'), 'bán món nhiệm vụ vẫn còn một ô để ghi món đã mua khác');
+  assert.doesNotMatch(await a.text('#now-buy'), /Đã đủ trang bị/);
+  assert.match(await a.text('#now-buy'), /5\/6 món.*tự nâng cấp/);
+  await a.fits('còn ô sau khi bán món nhiệm vụ');
+  assert.ok(!await a.has('#next-buy'), 'nhiệm vụ tự nâng cấp, không cần mua lại');
+  await p.selectOption('#bought-other', 'Frozen Heart');
+  assert.deepEqual(await owned(), [...held, 'Frozen Heart']);
+  assert.match(await a.text('#now-buy'), /Đã đủ trang bị/);
+  assert.ok(!await a.has('#bought-other'), 'đã đủ sáu ô');
+  await p.reload(); await p.waitForSelector('#now-buy');
+  assert.deepEqual(await owned(), [...held, 'Frozen Heart']);
+  await a.done();
+});
+
 test('trong trận: ghi ai vắng mặt thì biết nên giao tranh, lấy mục tiêu hay lùi; tải lại trang vẫn còn, trận mới thì xóa', async () => {
   const a = await open(393, 727, {state: YI('live')}), off = n => a.page.click(`#now-fight [data-mark="${n}"]`);
   assert.equal(await a.has('#verdict'), false);

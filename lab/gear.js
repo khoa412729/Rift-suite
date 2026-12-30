@@ -3,7 +3,7 @@
 import {read} from './read.js';
 import {once, known, most, unit, usualOf, factsOf} from './unit.js';
 import {isFrontline} from './fight.js';
-import {mean, LANES, teamOf, usualTeams, fillTeam, effort, score} from './score.js';
+import {mean, LANES, fixedLock, teamOf, usualTeams, fillTeam, effort, score} from './score.js';
 import {role, sides, damageRank} from './role.js';
 import {edge as laneEdge} from './meet.js';
 import {gives, shared, attaches, gift, hosts, hosted, dived} from './aid.js';
@@ -29,7 +29,7 @@ const toward = (core, n) => { const f = read(core.items[n] ?? ''); return !f.has
 const plates = (core, n) => once(core, `plates ${n}`, () => { const f = read(core.items[n] ?? ''); return Math.max(most(f, 'armor'), most(f, 'mr')); });
 /** Giáp hoặc kháng phép đủ nhiều để tính là món trị loại sát thương đó, và món có kèm sát thương. */
 const covers = (core, n, kind) => once(core, `covers ${n} ${kind}`, () => most(read(core.items[n] ?? ''), kind === 'magic' ? 'mr' : 'armor') >= 25), armed = (core, n) => once(core, `armed ${n}`, () => { const {effects} = read(core.items[n] ?? ''); return Boolean(effects.ad || effects.ap); }), plain = kind => kind === 'magic' || kind === 'physical';
-const isBoots = (core, n) => core.items[n]?.includes('ms45') ?? false;
+const isBoots = (core, n) => effectsOf(core, n).has('boots');
 /** Món mua vì hiệu ứng nhắm vào địch, như giảm hồi máu hay xuyên giáp, không phải để chịu đòn. */
 const special = (core, n) => { const {has} = read(core.items[n] ?? ''); return [...AGAINST.heal, ...AGAINST.tough, ...AGAINST.shield].some(w => has.has(w)); };
 /** Hỏi vắng một người thì sao: mỗi chừng này đội lấy một, vì câu trả lời chỉ dùng để xếp thứ tự. */
@@ -161,23 +161,36 @@ export function scale(core, {me, lane, enemies, allies = {}, strong = [], bans =
       return top ? {...found, who: [top.who]} : null;
     }
     const part = list => mean(over(list, parts, null)) - mean(over(list, parts, words));
-    // Món thêm giáp chỉ do người gây sát thương vật lý, thêm kháng phép chỉ do người gây sát thương phép.
-    const deals = ([lane, who]) => { const {magic} = TWIN[found.kind] ? role(core, who, lane) : {magic: 0.5}; return found.kind === 'magic' ? magic > 0.4 : found.kind !== 'physical' || magic < 0.6; };
+    // Thay một người có thể đổi giá trị món gián tiếp. Chỉ nêu nguồn có cơ chế mà món thực sự khắc chế.
+    const foes = now[0].team.foes, effects = effectsOf(core, name);
+    const deals = ([lane, who]) => {
+      if (found.kind === 'magic') return role(core, who, lane).magic > 0.4;
+      if (found.kind === 'physical') return role(core, who, lane).magic < 0.6;
+      const f = foes.find(x => x.name === who);
+      if (!f) return false;
+      if (found.kind === 'burst' && effects.has('weakall')) return f.dives;
+      if (found.kind === 'heal') return f.heal > 0 || f.mend > 0 || f.u.force?.recover > 0;
+      if (found.kind === 'shield') return f.shield > 0 || f.aid > 0;
+      if (found.kind === 'lock') return f.locks.some(l => effects.has('guard') || l.w > fixedLock(l));
+      return true;
+    };
     const whole = part(now), rows = Object.entries(seen).filter(deals).flatMap(([lane, who]) => {
       const left = without(lane);
       return left.length ? [{who, lost: whole - part(left)}] : [];
     }).sort((a, b) => b.lost - a.lost);
+    // Thay ai cũng không làm hiệu ứng mất giá thì chưa có căn cứ nêu tên người đứng đầu.
+    if (!rows.length || rows[0].lost <= 0) return null;
     // Vắng người đó mà cả món lại đáng giá hơn thì nhóm hiệu ứng này không phải lý do mua. Đã biết món bị thay thì so với món đó.
-    const bare = old ? [...beside(have, name), old] : beside(have, name), sum = list => mean(over(list, parts, null)) - mean(over(list, bare, null)), full = sum(now), blamed = rows.filter((x, i) => !i || x.lost > rows[0].lost * 0.4).slice(0, 3).map(x => x.who);
+    const bare = old ? [...beside(have, name), old] : beside(have, name), sum = list => mean(over(list, parts, null)) - mean(over(list, bare, null)), full = sum(now), blamed = rows.filter(x => x.lost > rows[0].lost * 0.4).slice(0, 3).map(x => x.who);
     const real = n => { const [lane] = Object.entries(seen).find(([, x]) => x === n); return sum(without(lane)) < full + NOISE; };
     let who = blamed.filter(real);
     // Người góp nhiều nhất bị loại vì lẽ đó thì nêu những người còn lại cũng góp vào.
     if (!who.length) who = rows.filter(x => x.lost > 0 && !blamed.includes(x.who)).map(x => x.who).filter(real).slice(0, 2);
     // Xuyên giáp hay sát thương theo máu: trong những người làm món này đáng giá, nêu người dày nhất trước.
     if (found.kind === 'tough') {
-      const effects = effectsOf(core, name), via = ['pen', 'shred', 'mpen', 'mshred'].find(w => effects.has(w));
+      const via = ['pen', 'shred', 'mpen', 'mshred'].find(w => effects.has(w));
       if (via) found.via = via;
-      const foes = now[0].team.foes, thick = n => {
+      const thick = n => {
         const u = foes.find(x => x.name === n)?.u;
         return !u ? 0 : !via ? u.hp : via === 'pen' || via === 'shred' ? u.armor : u.mr;
       };
@@ -251,7 +264,8 @@ function choose(core, draft, base, clash, keep, limit, sure) {
     const was = by.weigh(have, old), [top] = options.filter(n => n !== old).map(n => by.weigh(have, n)).map(x => ({x, more: edge(x, was, least, by.wall) || (isBoots(core, x.name) ? protect(have, x, was, least) : 0)})).sort((a, b) => b.more - a.more), found = top?.more && by.cause(have, top.x.name, by.wall ? old : null);
     return found ? {name: top.x.name, cause: found} : null;
   }, better = (old, options, least = sure) => pick({weigh, cause, wall}, around(old), old, options, least);
-  const start = base.first && limit > 0 ? better(opener, base.first) : null;
+  // Hỗ trợ mượn bộ đỡ đòn vẫn cần món nhiệm vụ ở ô đầu khi đổi thế trận.
+  const start = draft.lane !== 'support' && base.first && limit > 0 ? better(opener, base.first) : null;
   if (start) {
     out.items[0] = {...start, at: 0}; out.changes++;
     // Món mở đầu mới không mua cùng được với một món phía sau thì món mở đầu cũ vào chỗ đó.

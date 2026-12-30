@@ -11,6 +11,7 @@ const T = 8, FOCUS = 0.28, BURN = 0.2, REFS = 61, SOULS = 5;
 // SOULS là số linh hồn của Thu Thập Hắc Ám ở giữa trận. Đây là số ước lượng, chưa có nguồn.
 /** Khống chế không rút ngắn hay giải được bằng kháng hiệu ứng. */
 const FIRM = ['knockup', 'suppress', 'push', 'pull'];
+export const fixedLock = l => FIRM.includes(l.kind) ? l.w : l.airborne ?? 0;
 
 const chance = f => f.has.has('aimed') || (f.range ?? 0) <= 300 ? 0.95 : f.has.has('shot') ? f.has.has('first') ? 0.6 : 0.7 : 0.75;
 /** Chiêu này được dùng mấy lần, và có tác dụng bao nhiêu phần thời gian trong một lượt giao tranh. Đánh mục tiêu lớn (`time` dài hơn) thì chiêu nào hồi xong cũng dùng lại ngay. */
@@ -285,7 +286,7 @@ function frame(team, close, focus) {
   if (seen[key]) return seen[key];
   const aim = team.foes.map(f => f.bulk ** (close ? -0.8 : -0.3));
   // Máu hồi trong lúc đứng vận sẽ mất khi bị khống chế: càng nhiều tướng địch có khống chế thì càng khó vận trọn vẹn.
-  return seen[key] = {aim, sum: aim.reduce((a, b) => a + b, 0), held: 1 - (1 - focus) ** new Set(team.locks.map(l => l.who)).size, firm: team.locks.map(l => FIRM.includes(l.kind) ? l.w : l.airborne ?? 0)};
+  return seen[key] = {aim, sum: aim.reduce((a, b) => a + b, 0), held: 1 - (1 - focus) ** new Set(team.locks.map(l => l.who)).size, firm: team.locks.map(fixedLock)};
 }
 /** Hai phần trên gộp theo thang log, để phần chênh của các món cộng được với nhau. Tướng đỡ đòn sống lâu quan trọng hơn gây sát thương. */
 export const score = ({pace, real}, front) => Math.log(pace) * (front ? 0.35 : 0.8) + Math.log(real);

@@ -126,6 +126,7 @@ test('cửa hàng: công thức nào cũng ghép từ món có thật, tổng gi
 
 test('cửa hàng: bảy đôi giày nâng được từ phút 10, bốn món tự biến đổi khi đủ năng lượng', () => {
   const boots = Object.keys(items).filter(n => app('items')[n].boots), rows = Object.entries(shop.grown);
+  assert.deepEqual(Object.keys(items).filter(n => read(items[n]).has.has('boots')).sort(), boots.sort());
   assert.deepEqual(rows.filter(([, g]) => g.from === 600).map(([n]) => n).sort(), boots.sort());
   assert.deepEqual(rows.filter(([, g]) => !g.from).map(([n]) => n).sort(), ["Archangel's Staff", 'Manamune', 'Whispering Circlet', "Winter's Approach"]);
   for (const [n, g] of rows) assert.ok(items[n] && g.to !== n && g.facts, n);
