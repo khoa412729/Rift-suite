@@ -1,6 +1,6 @@
 // Trạng thái phòng ngự và khống chế. Chặn chiêu trước khi trúng và gỡ sau đó là hai việc khác.
 import {read} from './read.js';
-import {mid, most, worth, once, kitOf} from './unit.js';
+import {mid, most, worth, once, kitOf, combatShare} from './unit.js';
 
 /** null nếu chưa biết. Không hứa giải được chỉ vì loại khống chế đó không có trong danh sách cấm. */
 export function control(core, method, kind) {
@@ -50,7 +50,10 @@ export function durationLeft(u) {
   let left = 1;
   u.fx.forEach((f, i) => {
     if (!u.kept('ten', i)) return;
-    for (const e of f.effects.ten ?? []) if (u.enabled(f, e, 'ten')) left *= 1 - u.num(e.terms[0]) / 100;
+    for (const e of f.effects.ten ?? []) {
+      const share = e.when[0] === 'full' && f.effects.combatstack ? combatShare(f, u.state) : Number(Boolean(u.enabled(f, e, 'ten')));
+      if (share) left *= 1 - share * u.num(e.terms[0]) / 100;
+    }
   });
   return left;
 }

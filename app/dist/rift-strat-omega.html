@@ -1617,6 +1617,7 @@ const end = potential / cycle;
 return end > cap ? cap * (1 - cap / (2 * end)) : end / 2;
 };
 const layers = (f, e, w) => {
+if (e.when[0] === 'full' && f.effects.combatstack) return combatShare(f, state);
 if (e.when[0] !== 'o') return null;
 const show = state?.afterTrigger;
 if (f.effects.alternate) {
@@ -1656,7 +1657,7 @@ if (f.effects.catcher) return ['slow', 'immobilize'].includes(kind) && elapsed >
 return state.controlEvent.ready !== false && ['received', 'immobilize'].includes(kind) && distance <= f.range && elapsed >= 0 && elapsed < mid(e.for);
 }
 if (e.when[0] === 'full') {
-if (f.effects.combatstack) return state.combatSeconds >= most(f, 'combatstack') * mid(f.effects.combatstack[0].for);
+if (f.effects.combatstack) return combatShare(f, state) === 1;
 return f.effects.spellstack && state.spellStacks >= most(f, 'spellstack');
 }
 if (e.when[0] === 'u' && f.effects.shareheal) return state.ultimateElapsed >= 0 && state.ultimateElapsed < mid(e.for);
@@ -1786,6 +1787,14 @@ const rate = (value, word) => value == null ? null : value * (1 + u.sum(word) / 
 return {hp5: rate(natural.hp5, 'hpregen'), mp5: rate(natural.mp5, 'manaregen')};
 }
 const FIGHT = 8;
+
+function combatShare(f, state) {
+const interval = f.effects.combatstack?.[0].for, limit = most(f, 'combatstack');
+if (!interval || !(mid(interval) > 0 && limit > 0)) return 0;
+const start = limit * mid(interval), seconds = state?.combatSeconds;
+if (seconds != null) return Number(Number.isFinite(seconds) && seconds >= start);
+return state?.afterTrigger ? Math.max(0, 1 - start / FIGHT) : 0;
+}
 function rhythm({key, f}, haste, time = FIGHT) {
 if (key === 'P') return {casts: 1, share: 1};
 const cd = Math.max(1.5, (f.cd ? mid(f.cd) : FIGHT) / (1 + haste / 100)), last = most(f, 'for');
@@ -1824,7 +1833,7 @@ const min = f.effects.minhit?.find(e => !e.when.length || sameTrigger(e, d));
 return Math.max(min ? worth(u, min.terms, u) : 0, worth(u, d.terms, foe)) * critScale(u, f);
 }
 
-return {mid, once, yard, known, kitOf, firstLevels, most, speedBonus, perHit, slowed, factsOf, usualOf, moved, from, unit, revival, equippedRegen, FIGHT, rhythm, activeStats, coefficient, worth, critScale, sameTrigger, damageValue};
+return {mid, once, yard, known, kitOf, firstLevels, most, speedBonus, perHit, slowed, factsOf, usualOf, moved, from, unit, revival, equippedRegen, FIGHT, combatShare, rhythm, activeStats, coefficient, worth, critScale, sameTrigger, damageValue};
 })();
 const $lab_fight = (() => {
 const {activeStats, once, known, kitOf, most, mid, perHit, speedBonus, slowed, unit, damageValue, usualOf, yard} = $lab_unit;
@@ -2109,7 +2118,7 @@ return {FACET_IDS, facets, meet, edge, against};
 })();
 const $lab_defense = (() => {
 const {read} = $lab_read;
-const {mid, most, worth, once, kitOf} = $lab_unit;
+const {mid, most, worth, once, kitOf, combatShare} = $lab_unit;
 
 function control(core, method, kind) {
 const rules = core.map?.rules?.control, own = rules?.[method];
@@ -2152,7 +2161,10 @@ function durationLeft(u) {
 let left = 1;
 u.fx.forEach((f, i) => {
 if (!u.kept('ten', i)) return;
-for (const e of f.effects.ten ?? []) if (u.enabled(f, e, 'ten')) left *= 1 - u.num(e.terms[0]) / 100;
+for (const e of f.effects.ten ?? []) {
+const share = e.when[0] === 'full' && f.effects.combatstack ? combatShare(f, u.state) : Number(Boolean(u.enabled(f, e, 'ten')));
+if (share) left *= 1 - share * u.num(e.terms[0]) / 100;
+}
 });
 return left;
 }

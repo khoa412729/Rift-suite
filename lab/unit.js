@@ -107,6 +107,7 @@ export function unit(core, name, parts, drop = null, state = null) {
   };
   // null nghĩa là hiệu ứng khác, 0 là có điều kiện nhưng chưa kích hoạt.
   const layers = (f, e, w) => {
+    if (e.when[0] === 'full' && f.effects.combatstack) return combatShare(f, state);
     if (e.when[0] !== 'o') return null;
     const show = state?.afterTrigger;
     if (f.effects.alternate) {
@@ -146,7 +147,7 @@ export function unit(core, name, parts, drop = null, state = null) {
       return state.controlEvent.ready !== false && ['received', 'immobilize'].includes(kind) && distance <= f.range && elapsed >= 0 && elapsed < mid(e.for);
     }
     if (e.when[0] === 'full') {
-      if (f.effects.combatstack) return state.combatSeconds >= most(f, 'combatstack') * mid(f.effects.combatstack[0].for);
+      if (f.effects.combatstack) return combatShare(f, state) === 1;
       return f.effects.spellstack && state.spellStacks >= most(f, 'spellstack');
     }
     if (e.when[0] === 'u' && f.effects.shareheal) return state.ultimateElapsed >= 0 && state.ultimateElapsed < mid(e.for);
@@ -290,6 +291,16 @@ export function equippedRegen(core, name, level, parts) {
   return {hp5: rate(natural.hp5, 'hpregen'), mp5: rate(natural.mp5, 'manaregen')};
 }
 export const FIGHT = 8;
+
+/** Phần lượt giao tranh có đủ tầng khi chưa có đồng hồ riêng của món.
+ * Có số giây thực thì xét đúng mốc kích hoạt, kể cả khi vừa bắt đầu giao tranh. */
+export function combatShare(f, state) {
+  const interval = f.effects.combatstack?.[0].for, limit = most(f, 'combatstack');
+  if (!interval || !(mid(interval) > 0 && limit > 0)) return 0;
+  const start = limit * mid(interval), seconds = state?.combatSeconds;
+  if (seconds != null) return Number(Number.isFinite(seconds) && seconds >= start);
+  return state?.afterTrigger ? Math.max(0, 1 - start / FIGHT) : 0;
+}
 /** Chiêu này được dùng mấy lần, và có tác dụng bao nhiêu phần thời gian trong một lượt giao tranh. Đánh mục tiêu lớn (`time` dài hơn) thì chiêu nào hồi xong cũng dùng lại ngay. */
 export function rhythm({key, f}, haste, time = FIGHT) {
   if (key === 'P') return {casts: 1, share: 1};

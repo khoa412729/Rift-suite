@@ -391,3 +391,21 @@ test('hồi phép tính bằng phần trăm giảm trực tiếp, tách điểm 
   }
   for (const n of ['Smite', 'Unknown', 'Flash ', 'toString']) assert.equal(summonerCooldown(core, build(['Crimson Lucidity']), n), null);
 });
+
+test('phép so đồ chỉ nhận hiệu lực Chiến Giáp trong phần lượt còn sau khi đủ tầng', () => {
+  const compare = (d, seconds) => {
+    const u = unit(d, 'Amumu', [twin, 'Thornmail'], null, {afterTrigger: true, combatSeconds: seconds});
+    u.met = new Map();
+    return {u, real: effort(d, u, teamOf(d, 'Amumu', {support: 'Leona', mid: 'Ahri'}), true).real};
+  };
+  const wait = compare(core, 4.999), ready = compare(core, 5), avg = compare(core);
+  for (const k of ['armor', 'mr']) close(avg.u[k], wait.u[k] + (ready.u[k] - wait.u[k]) * 3 / 8);
+  close(durationLeft(avg.u), 1 - 0.2 * 3 / 8);
+  close(durationLeft(wait.u), 1);
+  close(durationLeft(ready.u), 0.8);
+  assert.ok(wait.real < avg.real && avg.real < ready.real);
+  const late = {...core, items: {...core.items, [twin]: core.items[twin].replace('combatstack5x1', 'combatstack5x2')}};
+  close(compare(late).real, wait.real);
+  const off = {...core, items: {...core.items, [twin]: core.items[twin].split(' combatstack')[0]}};
+  close(compare(off).real, wait.real);
+});
