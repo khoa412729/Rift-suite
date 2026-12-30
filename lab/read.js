@@ -1,5 +1,6 @@
 // Đọc ký hiệu của Core thành dữ kiện Lab dùng được. Ký hiệu được mô tả trong core/README.md.
-const UNIT = 'bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base|crit|(?:ad|bad|ap)(?:max|cur|miss|own)|(?:bar|bmr)max', NUM = '-?[\\d.]+(?:~[\\d.]+)?';
+export const UNIT = 'bad|ad|ap|max|cur|miss|own|bhp|ar|bar|mr|bmr|mana|bmana|base|crit|(?:ad|bad|ap)(?:max|cur|miss|own)|(?:bar|bmr)max';
+const NUM = '-?[\\d.]+(?:~[\\d.]+)?';
 const TERM = new RegExp(`^(L?)(${NUM})(?:/(${NUM}))?(${UNIT})?$`), DAMAGE = /^([pmtax])(L?-?[\d.].*?)(?:\*([\d.]+))?(\?)?$/, WORD = /^([A-Za-z]+?)(?:(L?-?\d(?:max|[^x%?])*?)(%?)(?:x([\d.~]+))?)?(\?)?$/;
 const WHEN = /^(?:[naso2-6ubck]|low|perm|full):/, REACH = [0, 300, 650, 900, 1300];
 

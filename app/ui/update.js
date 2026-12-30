@@ -23,7 +23,11 @@ function Shift({patch}) {
 function Found({x, onChange, onApply, onCancel}) {
   const {data} = useApp(), buttons = html`<div class="row"><${Btn} kind="gold" id="paste-apply" onClick=${onApply}>Áp dụng<//><${Btn} onClick=${onCancel}>Hủy<//></div>`;
   const unknown = l => l.length > 0 && html`<p class="note bad">Chưa có trong dữ liệu: ${l.join(', ')}. Thêm tướng hoặc trang bị rồi dán lại. Với mã chưa rõ, nhập riêng theo tên tướng.</p>`;
-  if (x.kind === 'empty') return html`<div class="found"><h4>Chưa đọc được thay đổi ở bản ${x.v}</h4><p>Nếu bài viết có phần tướng hoặc trang bị, hãy sao chép toàn bộ trang rồi dán lại.</p></div>`;
+  if (x.kind === 'unverified') return html`<div class="found"><h4>Chưa xác định được bản cập nhật</h4><p>Dán một bài của Riot có tiêu đề Tốc Chiến và số bản.</p></div>`;
+  if (x.kind === 'oldPatch') return html`<div class="found"><h4>Bản ${x.patch.v} đã có hoặc cũ hơn dữ liệu gốc</h4><p>Giữ nguyên dữ liệu hiện tại.</p></div>`;
+  if (x.kind === 'duplicate') return html`<div class="found"><h4>Bản ${x.patch.v} đã lưu</h4><p>Muốn thay bản này, hãy xóa bản đã lưu rồi dán lại.</p></div>`;
+  const review = x.review?.map(s => html`<p class="note bad" key=${s}>${s}</p>`);
+  if (x.kind === 'empty') return html`<div class="found"><h4>Chưa đọc được thay đổi ở bản ${x.v}</h4><p>Nếu bài viết có phần tướng hoặc trang bị, hãy sao chép toàn bộ trang rồi dán lại.</p>${review}</div>`;
   if (x.kind === 'badDate') return html`<div class="found"><h4>Ngày của bản cập nhật không hợp lệ</h4><p>Kiểm tra ngày, tháng và năm rồi dán lại.</p></div>`;
   if (x.kind === 'pc') return html`<div class="found"><h4>Đây là bản cập nhật trên máy tính</h4><p>Hãy dán bản cập nhật của Tốc Chiến.</p></div>`;
   if (x.kind === 'sparse') return html`<div class="found"><h4>Bảng chưa đủ tướng cho cả năm vị trí</h4><p>Hãy sao chép toàn bộ bảng hoặc nhập từng dòng theo mẫu “Baron,Garen,thắng,chọn,cấm” với ba tỉ lệ phần trăm.</p></div>`;
@@ -32,7 +36,9 @@ function Found({x, onChange, onApply, onCancel}) {
   if (x.kind === 'rates') return html`<div class="found"><h4>Bảng tỉ lệ thắng ngày ${date(x.meta.date)}</h4><p>${LANES.map(l => `${LANE_NAME[l]} ${Object.keys(x.meta.lanes[l]).length} tướng`).join(', ')}.</p>${unknown(x.unknown)}${buttons}</div>`;
   const {patch} = x, turn = (kind, i, dir) => onChange({...x, patch: {...patch, [kind]: patch[kind].map((c, k) => k === i ? {...c, dir} : c)}});
   const rows = (kind, label) => patch[kind].length > 0 && html`<h3 class="label">${label}</h3><ul class="changes">${patch[kind].map((c, i) => html`<li key=${c.name}>${kind === 'items' ? html`<${Glyph} name=${c.name} size=${32} />` : html`<${Face} name=${c.name} size=${32} />`}<span>${kind === 'items' ? data.items[c.name]?.vn ?? c.name : c.name}${c.lanes && html`<small>chỉ khi đi rừng</small>`}</span><select value=${Math.sign(c.dir)} class=${c.dir > 0 ? 'ok' : c.dir < 0 ? 'bad' : ''} aria-label=${`${c.name} thay đổi`} onChange=${e => turn(kind, i, Number(e.target.value))}>${DIR.map(([d, t]) => html`<option key=${d} value=${d}>${t}</option>`)}</select></li>`)}</ul>`;
-  return html`<div class="found"><h4>Bản ${patch.v}${patch.date ? `, ngày ${date(patch.date)}` : ''}</h4><p>Kiểm tra lại các thay đổi và chỉnh nếu chưa đúng.</p>${x.old && html`<p class="note bad">Bản này cũ hơn bảng tỉ lệ thắng hiện tại nên chỉ được ghi nhận, không ảnh hưởng tới gợi ý.</p>`}${rows('champions', 'Tướng')}${rows('items', 'Trang bị')}${patch.runes && html`<p>Ngọc bổ trợ: ${join(patch.runes.map(r => data.runes[r.name].vn))}.</p>`}${unknown(patch.unknown)}
+  return html`<div class="found"><h4>Bản ${patch.v}${patch.date && !patch.dateEstimated ? `, ngày ${date(patch.date)}` : ''}</h4><p>Kiểm tra lại các thay đổi và chỉnh nếu chưa đúng.</p>${review}${x.old && html`<p class="note bad">Bản này cũ hơn bảng tỉ lệ thắng hiện tại nên chỉ được ghi nhận, không ảnh hưởng tới gợi ý.</p>`}${rows('champions', 'Tướng')}${rows('items', 'Trang bị')}${patch.runes && html`<p>Ngọc bổ trợ: ${join(patch.runes.map(r => data.runes[r.name].vn))}.</p>`}
+    ${patch.parts?.length > 0 && html`<p>Thành phần: ${join(patch.parts.map(r => data.parts[r.name]))}.</p>`}
+    ${patch.recipes && html`<p>Đổi công thức ghép: ${join(patch.recipes.map(r => data.items[r.name]?.vn ?? data.parts[r.name]))}.</p>`}${unknown(patch.unknown)}
     ${patch.count?.read < patch.count?.all && html`<p class="note">Đọc được số liệu của ${patch.count.read} trên ${patch.count.all} thay đổi. Kiểm tra lại hướng tăng giảm của các thay đổi còn lại.</p>`}${!x.old && html`<${Shift} patch=${patch} />`}${buttons}</div>`;
 }
 const Choice = ({id, label, list}) => html`<label><span>${label}</span><select id=${id} name=${id}>${list.map(([v, t]) => html`<option key=${v} value=${v}>${t}</option>`)}</select></label>`;
@@ -72,15 +78,18 @@ export function UpdateBox() {
     return false;
   };
   const without = (kind, k) => { const {[k]: _, ...rest} = updates[kind]; return {...updates, [kind]: rest}; };
+  const summary = p => [p.champions.length + ' tướng', p.items.length + ' trang bị',
+    ...[['runes', 'ngọc'], ['parts', 'thành phần'], ['recipes', 'công thức ghép']].filter(([k]) => p[k]?.length).map(([k, label]) => p[k].length + ' ' + label)].join(', ');
   const own = [
     ...Object.keys(updates.builds).map(k => [k, `${k.split('|')[0]}, ${LANE_NAME[k.split('|')[1]]}: trang bị tự chỉnh`, () => without('builds', k)]),
     ...Object.entries(updates.champions).map(([n, c]) => [n, `${n}: tính theo ${c.like}, vị trí ${join(c.lanes.map(l => LANE_NAME[l]))}`, () => without('champions', n)]),
     ...Object.entries(updates.items).map(([n, c]) => [n, `${n}: tính theo ${data.items[c.like]?.vn ?? c.like}`, () => without('items', n)]),
     ...updates.gone.map(n => [n, `${base.items[n].vn}: đã bị loại khỏi trò chơi`, () => ({...updates, gone: updates.gone.filter(x => x !== n)})]),
-    ...updates.patches.map(p => [p.v, `Bản ${p.v}: ${p.champions.length} tướng, ${p.items.length} trang bị`, () => ({...updates, patches: updates.patches.filter(x => x.v !== p.v)})]),
+    ...updates.patches.map(p => [p.v, `Bản ${p.v}: ${summary(p)}`, () => ({...updates, patches: updates.patches.filter(x => x.v !== p.v)})]),
     ...updates.meta ? [['meta', edited.length ? `Bảng tỉ lệ thắng và ${edited.length} dòng tự nhập` : `Tỉ lệ thắng ngày ${date(updates.meta.date)}, ${updates.meta.source}`, () => ({...updates, meta: null})]] : [],
   ];
-  return html`<div class="update"><p>${latest ? html`Bản mới nhất đã ghi nhận: <strong>${latest.v}</strong>${latest.date ? `, ${date(latest.date)}` : ''}.` : 'Chưa ghi nhận bản cập nhật nào.'} Tỉ lệ thắng: ${data.meta.source}, ${data.meta.tier}, tính tới ngày ${date(data.meta.date)}.</p>
+  return html`<div class="update"><p>${latest ? html`Bản mới nhất đã ghi nhận: <strong>${latest.v}</strong>${latest.date && !latest.dateEstimated ? `, ${date(latest.date)}` : ''}.` : 'Chưa ghi nhận bản cập nhật nào.'} Tỉ lệ thắng: ${data.meta.source}, ${data.meta.tier}, tính tới ngày ${date(data.meta.date)}.</p>
+    ${data.skipped?.length > 0 && html`<p class="note bad">Đã bỏ qua ${data.skipped.length} thay đổi không khớp với dữ liệu hiện tại. Kiểm tra thứ tự các bản đã lưu.</p>`}
     ${edited.length > 0 && html`<p class="note">Đã thay ${edited.length} dòng bằng số liệu tự nhập, lần gần nhất ngày ${date(edited.at(-1))}.</p>`}
     ${fresh.length > 0 && html`<p class="note">Bản ${join(fresh.map(p => p.v))} chưa phản ánh đầy đủ trong tỉ lệ thắng, nên gợi ý được điều chỉnh theo các tướng được tăng hoặc bị giảm sức mạnh.</p>`}
     <h3 class="label">Dán bản cập nhật hoặc tỉ lệ thắng</h3>
