@@ -21,6 +21,7 @@ test('Giáp Thiên Nhiên chỉ tăng thêm kháng phép và tốc chạy khi đ
   close(sample([force], {spellStacks: 6}).mr, full.mr);
   const f = read(core.items[force]);
   assert.deepEqual(f.effects.spellstack[0].for, [7, 7]);
+  assert.ok(f.effects.spellstack[0].guess, 'loại sát thương kích hoạt còn mâu thuẫn');
   assert.ok(!f.effects.ramp);
   const magic = u => strike(core, sample(['=a:m100']), u).m;
   assert.ok(magic(full) < magic(early));
@@ -38,7 +39,7 @@ test('Chùy Gai Malmortius chỉ cho hút máu sau khi sát thương phép làm 
   assert.deepEqual(f.cd, [70, 70]);
 });
 
-test('chỉ sát thương kỹ năng mới tích Giáp Thiên Nhiên, mỗi lần dùng tính một lần dù trúng nhiều lượt', () => {
+test('Giáp Thiên Nhiên, ước lượng đếm một lượt trúng kỹ năng mỗi lần dùng', () => {
   const data = loadData(), c = {...core, builds: data.builds, meta: data.meta};
   const enemy = f => ({...c, champions: {...c.champions, Annie: {...c.champions.Annie, P: '', Q: f, W: '', E: '', R: ''}}});
   const live = (Q, charged) => {

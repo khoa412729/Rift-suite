@@ -56,6 +56,14 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Tầm đánh theo cấp của Kayle, Tristana, theo Sương của Senna và trần tốc đánh của Zeri có phép thử riêng. Cấp đầu dọn rừng dùng đường tăng năng lượng suy dẫn, vẫn 7/51 cần Bùa Xanh trước. Số hồi máu theo cấp chưa dùng để dự đoán trực tiếp kết quả trụ đường.
 - Sau khớp trọng số, thứ hạng 0,6988, chiều 361/500 và 72/111, nhóm riêng 0,6493. Đối chứng cùng trọng số mới khi tắt dữ kiện cấp cho cùng tám lần đổi chiều, ba đúng thêm và năm sai thêm. Ở nhóm riêng chỉ Blitzcrank gặp Milio đổi chiều. Không chỉnh số hay ngưỡng để gỡ điểm. Giữ nguyên kết quả 1.339/1.367, chỉ đổi chỗ Cuồng Cung và Nỏ Thần Dominik trong bộ Zeri khi gặp nhiều khống chế.
 
+#### Trang bị và hiệu ứng khi giao tranh
+
+- [#66](https://github.com/khoa412729/Rift-suite/pull/66) gộp tại `fc950ff`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52774876369) đạt 4/4. Theo yêu cầu mới sẽ dừng sau khi khép nhóm trang bị. Các phần khác giữ ở mốc đã nghiệm thu.
+- Đối chiếu từng tình huống của #62, giữ nguyên PR nháp. Khi so đồ, Lab tách sát thương chuẩn, hồi từ đòn đánh, kỹ năng, vùng hiệu lực, hồi trước giảm trừ, trần lên quái và từng nguồn xuyên kháng. Đổi cách đọc máu cộng thêm của Nỏ Thần Dominik, hào quang Mặt Nạ Vực Thẳm, thời gian chờ hồi sinh của Giáp Thiên Thần, điều kiện Chùy Gai và số lớp Giáp Thiên Nhiên. Xem nguồn và giới hạn ở [Core](../core/README.md).
+- Thử bỏ nội tại Lillia thì Lab không thấy nguồn dồn sát thương đủ rõ cho Giáp Thiên Thần của Ezreal đường giữa. Khi tính lại phấn hoa duy trì, Lab chỉ ra Lillia. Trong tình huống đối chứng cả ba địch được thay rồi món vẫn có giá hơn, giữ lý do không gán tên. Giáp Thiên Nhiên còn mâu thuẫn về loại sát thương tích lớp. Nếu chỉ tính chiêu gây sát thương phép, Hecarim rừng và Jarvan IV Baron gặp đội đỡ đòn đều bỏ món trị tuyến trước để lấy kháng phép.
+- Trên bộ đề cố định được 1.339/1.367, giữ nguyên kết quả đúng hoặc sai ở từng câu so với #66. Có 244 bộ đổi đầu ra, 38 chỉ thay thứ tự. Hai vị trí của Olaf chỉ qua ở bản thử chưa giới hạn thời gian đánh tiếp sau khi hồi sinh. Không ghi nhận hai câu này. Không thay đáp án hoặc sàn trên main.
+- `node yi-lab/audit-effects.mjs --details` tách 4.939 lần đổi số, 3.519 lần gỡ hiệu ứng và 223 lần đổi thời lượng. Kiểm soát 207/207 cặp tướng và đường, phản ứng của HP, giáp, kháng phép cùng chiều. `fit` cho 0,730 và 0,760. `bench` cho 364/500 và 75/111, thứ hạng 0,7004 và 0,6514. Phép so hai đầu trên cùng 1.473 dãy còn 244 khác. Thay đổi cách tính hay điểm số đều chưa xác nhận được cơ chế trong game.
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.

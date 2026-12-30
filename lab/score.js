@@ -1,6 +1,6 @@
 // Một tướng làm được bao nhiêu việc trong giao tranh trước một đội địch: gây sát thương nhanh tới đâu, và còn đánh được bao lâu.
 // Lên đồ (gear.js) và chọn người để giúp (aid.js) đều so các trận bằng phép tính này.
-import {once, known, kitOf, most, mid, perHit, speedBonus, unit, worth, usualOf, moved, yard, rhythm, activeStats, FIGHT, coefficient, critScale, sameTrigger} from './unit.js';
+import {once, known, kitOf, most, mid, perHit, speedBonus, unit, worth, usualOf, moved, yard, rhythm, activeStats, FIGHT, coefficient, critScale, sameTrigger, revival} from './unit.js';
 import {locksOf} from './fight.js';
 
 export const mean = l => l.reduce((a, b) => a + b, 0) / l.length;
@@ -24,6 +24,14 @@ export function magicExposure(u) {
   let best = 0;
   for (let i = 0; i < u.fx.length; i++) if (u.fx[i].effects.mamp && u.kept('mamp', i)) best = Math.max(best, most(u.fx[i], 'mamp'));
   return 1 + best / 100 * 0.8;
+}
+
+/** Số lần tương đương cả đợt sát thương. Cùng giả định thời gian trúng rải độc lập như Vết Thương Sâu.
+ *  Khi chỉ có tỉ lệ trúng nhỏ hơn một, không làm tròn lên thành một lần. */
+export function sustained(hits, span, time) {
+  if (!(hits > 0 && span > 0 && time > 0)) return 0;
+  const portion = Math.min(1, span / time);
+  return Math.min(hits, (1 - (1 - portion) ** hits) * time / span);
 }
 
 /** Mọi thứ `x` gây ra trong một lượt giao tranh, trước khi biết đánh vào ai. Mỗi dòng của `rows` gom các sát thương cùng loại:
@@ -129,6 +137,11 @@ function force(core, x, time = T) {
       else if (when === 'a' && f.effects.next) hurt(v, d.times * empowered, d.type, {swing: true, basic: true, leech: most(f, 'hitvamp') / 100});
       else if (when === 'a' || every) hurt(v, d.times * swings * perHit(d, share), d.type, {swing: true, basic: true, leech});
       else if (when === 'b' && f.effects.skillmark) hurt(v, d.times * Math.min(spellHits, swings), d.type, {swing: true, basic: true, leech});
+      else if (when === 'c' && f.has.has('refreshdot')) {
+        const uses = sustained(spellHits, f.over, time);
+        hurt(v, d.times * uses, d.type, {dot: true});
+        for (const e of (still ? f.effects.largeheal : f.effects.heal) ?? []) heals.flat += worth(x, e.terms, x) * uses * boostHeal;
+      }
       else if (when === 's') hurt(v, d.times * time * share * 0.8, d.type, {leech: leech + spells, dot: true});
       else if (when === 'n') hurt(v, d.times * n, d.type, {basic: true, leech});
       else if (key !== 'P') {
@@ -309,7 +322,7 @@ function safety(core, u) {
   const spellGuard = added && !u.stacked && charged.effects.spellstack[0].for ? {mr: worth(u, added.terms, u) * (1 + u.sum('mr', true) / 100), count: most(charged, 'spellstack'), duration: mid(charged.effects.spellstack[0].for)} : null;
   return {
     spellGuard, stay: u.fx.reduce((s, f, i) => s * (1 - (u.kept('ten', i) ? (f.effects.ten ?? []).filter(e => !e.when.length).reduce((a, e) => a + u.num(e.terms[0]), 0) : 0) / 100), 1),
-    cleanse: has('cleanse'), guard: has('guard'), stasis: has('stasis'), revive: has('revive'), gain, solid: u.hp + steady('block') + gain * (late('shield') + steady('heal') + OWN * spells.shield), magic: gain * (late('mshield') + OWN * spells.magic), aegis: gain * steady('aegis'),
+    cleanse: has('cleanse'), guard: has('guard'), stasis: has('stasis'), revive: revival(u, {lethal: true, ready: true}), gain, solid: u.hp + steady('block') + gain * (late('shield') + steady('heal') + OWN * spells.shield), magic: gain * (late('mshield') + OWN * spells.magic), aegis: gain * steady('aegis'),
     cut, activeCut: cut ? wounds(u, core) / 100 : 0, leak: shieldCut(core, u) / 100, tame: u.sum('weakall') / 100 * 0.9, spread: (1 - u.sum('delay') / 100 * 0.6) * (1 - spells.during),
   };
 }
@@ -318,6 +331,10 @@ function safety(core, u) {
 function longest(list, focus) {
   return list.sort((a, b) => b - a).reduce((sum, w, i) => sum + w * focus * (1 - focus) ** i, 0);
 }
+
+/** Tình huống món đang sẵn sàng. Trận phải kéo dài qua cả thời điểm gục và thời gian nằm chờ.
+ *  Chưa có chuỗi đòn sau hồi sinh nên giữ tốc độ mất máu của lần đầu. */
+export const afterRevival = (revive, live, length, rate) => revive && rate > 0 ? Math.max(0, Math.min(length - live - revive.delay, revive.hp / rate)) : 0;
 
 /** Mình làm được bao nhiêu việc trước khi gục: `pace` là phần máu địch hạ được mỗi giây, `real` là số giây còn đánh được. */
 export function effort(core, u, team, front, focus = FOCUS) {
@@ -357,7 +374,8 @@ export function effort(core, u, team, front, focus = FOCUS) {
   const tame = own.tame * top * (0.5 + rush), rate = total * focus / T * own.spread * (1 - tame);
   heal += rate * T * (u.force?.recover ?? 0);
   const pool = own.solid + own.magic * Math.min(1, magic * 1.2) + own.aegis * (0.3 + 1.4 * rush) + Math.min(heal * own.gain, u.hp * 0.8);
-  const live = pool / rate, up = length * (1 - Math.exp(-live / (length * 0.65))) + (own.stasis ? u.near ? 1 : 0.4 + 2.4 * rush : 0) + (own.revive ? 1.2 : 0), act = up - stuck - (u.near ? 1 : 0.3), real = act > 1 ? act : Math.exp(act - 1);
+  // Mốc 1,2 giây cũ là ước lượng trần thời gian đánh thêm khi chưa biết đội còn ở vị trí hồi sinh hay không.
+  const live = pool / rate, up = length * (1 - Math.exp(-live / (length * 0.65))) + (own.stasis ? u.near ? 1 : 0.4 + 2.4 * rush : 0) + Math.min(1.2, afterRevival(own.revive, live, length, rate)), act = up - stuck - (u.near ? 1 : 0.3), real = act > 1 ? act : Math.exp(act - 1);
   let pace = 0;
   for (let i = 0; i < count; i++) {
     const d = met[i][1], dealt = d.p + d.m + d.t;

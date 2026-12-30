@@ -144,6 +144,13 @@ export function unit(core, name, parts, drop = null, state = null) {
   u.bmana = u.mana - (b.pool ? grown(b.pool) : 0);
   return u;
 }
+/** Một lần hồi sinh từ trang bị. Máu cơ bản ở cấp hiện tại, khác máu tối đa. */
+export function revival(u, {lethal, ready}) {
+  if (!lethal || !ready) return null;
+  const f = u.fx.find((f, i) => f.has.has('revive') && f.has.has('lethal') && u.kept('revive', i));
+  if (!f?.cd || !f.effects.backhp || !f.effects.backmana || !f.effects.down) return null;
+  return {hp: (u.hp - u.bhp) * most(f, 'backhp') / 100, mana: u.mana * most(f, 'backmana') / 100, delay: most(f, 'down'), cd: mid(f.cd)};
+}
 export const FIGHT = 8;
 /** Chiêu này được dùng mấy lần, và có tác dụng bao nhiêu phần thời gian trong một lượt giao tranh. Đánh mục tiêu lớn (`time` dài hơn) thì chiêu nào hồi xong cũng dùng lại ngay. */
 export function rhythm({key, f}, haste, time = FIGHT) {
