@@ -28,6 +28,11 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 **Quyết định của chủ dự án sau [#80](https://github.com/khoa412729/Rift-suite/pull/80).** Tạm dừng trang bị tại `95fe22e` ([CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52873935674) đạt 4/4). Sau khi Riot phát hành bản 8.0 của Tốc Chiến, xử lý chung [các tồn đọng trang bị đã ghi trong Core](../core/README.md#giới-hạn-dữ-liệu-trang-bị-trước-80) với thay đổi của bản mới. Đo lại độ bao phủ, kiểm các cơ chế còn ước lượng và tương tác nhiều món. Giữ mốc 1.367/1.367 theo hướng thực tế và 1.365/1.367 theo cách chấm cũ để đối chiếu.
 
+**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
+- Xem lại bộ đồ gốc, giày, ngọc, phép, bộ khi thắng thế, khi thua thế và bộ thứ hai theo 8.0.
+- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan cần viết đề mới.
+- Chấm lại cả đề trước trận và trong trận, vì câu mua món tiếp theo cũng đổi theo.
+
 ### Kiểm định Core từ #63 (30/12/2026, giờ Việt Nam)
 
 - Mốc đầu `837ffbb`, [CI](https://github.com/khoa412729/Rift-suite/actions/runs/52762324752) đạt bốn nhóm. Đo lại 1.339/1.367 câu trang bị. Đối chiếu `64d91ff` có 254 hàng khác hai đầu, 23 hàng đổi dạng, 147 hàng chưa ghép. Giữ #62 ở bản nháp, chặng 8 tạm dừng.
@@ -628,7 +633,7 @@ Trước khi làm tiếp từng tướng, 576 chiêu và 144 nội tại trong C
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.
 
-**Akshan xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan lại, làm sau bản 8.0 vì bản đó có thể đổi nhiều món. Tướng kế tiếp là Alistar, chỉ bắt đầu khi chủ dự án bảo.
+**Akshan xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan lại, làm sau bản 8.0 vì bản đó có thể đổi nhiều món. Khi đó các tướng đã làm trước cũng được làm lại trang bị, xem [Đang ở đâu](#đang-ở-đâu). Tướng kế tiếp là Alistar, chỉ bắt đầu khi chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
