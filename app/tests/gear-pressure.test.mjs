@@ -18,7 +18,7 @@ test('đội nhiều máu và kháng cao cần xuyên trước lúc địch hoà
   for (const me of ['Camille','Olaf','Sett']) {
     const b = makeBuild(data,make(me,'baron',heavy));
     assert.ok(items(b).includes('Black Cleaver'),me);
-    assert.ok(b.items.find(x => x.name === 'Black Cleaver').note);
+    assert.match(b.items.find(x => x.name === 'Black Cleaver').note,/giảm giáp/i);
     assert.ok(!items(makeBuild(data,make(me,'baron',light))).includes('Black Cleaver'),me);
   }
 });
@@ -41,4 +41,15 @@ test('nhánh chống áp sát và sát thương hỗn hợp giữ ô đầu, đ�
     assert.equal(makeBuild(data,make(me,lane,foes.slice(0,1))).useAlt,false);
     assert.equal(makeBuild(data,make(me,lane,heavy)).useAlt,false);
   }
+});
+
+test('chỉ đổi hai ô cuối của địch cũng đổi dự báo kháng, giữ nguyên đội tham chiếu', async () => {
+  const {coreOf} = await import('../src/tell.js');
+  const {resistancePressure} = await import('../../lab/gear-pressure.js');
+  const core = coreOf(data), d = make('Ekko','mid',heavy);
+  const builds = structuredClone(core.builds);
+  for (const n of heavy) for (const b of Object.values(builds[n])) b.items.splice(3,2,'Ruby Crystal','Amplifying Tome');
+  assert.equal(resistancePressure(core,d).key,'mr');
+  assert.equal(resistancePressure({...core,builds,yard:core},d),null);
+  assert.equal(resistancePressure(core,make('Ekko','mid',heavy.slice(0,4))),null);
 });

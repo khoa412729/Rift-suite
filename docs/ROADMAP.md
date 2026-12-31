@@ -151,6 +151,14 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 | 25 | 1273 | Yasuo Baron · hỗn hợp | Chỉ Vũ Điệu Tử Thần có giáp hoặc kháng phép. Chùy Gai cùng nhóm với Nỏ Tử Thủ, thay ô đầu thì đạt. |
 | 26 | 1280 | Yasuo giữa · hỗn hợp | Chỉ Vũ Điệu Tử Thần có giáp hoặc kháng phép. Chùy Gai cùng nhóm với Nỏ Tử Thủ, thay ô đầu thì đạt. |
 
+#### Xử lý 26 câu và các cơ chế trang bị còn lệch
+
+- Nền [#76](https://github.com/khoa412729/Rift-suite/pull/76) tại `095b3c7`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52864283753) đạt 4/4. Phạm vi dừng ở trang bị. Giữ nguyên đề 1.367 câu trên 207 cặp và nâng sáu ngưỡng theo kiểu lên đồ. Đối chiếu bằng `node yi-lab/review-gear.mjs --details --compare <bản JSON #76>`.
+- STT 1–4, 7, 10, 16, 18–24 trong bảng trên gồm 14 câu gặp nhiều đỡ đòn. Lab ước lượng phần sát thương bị chặn bởi kháng dương ở ba và năm món. Khi biết đủ năm địch, cả máu và sức cản loại sát thương chính đều vượt trung bình hai độ lệch chuẩn của đội tham chiếu và có nhiều mục tiêu bền, giữ một ô xuyên kháng phép hoặc giảm giáp theo danh sách được phép. Giữ các món lõi, có thể đổi thứ tự. Đây là dự báo theo bộ thường dùng, không có thông tin mua thực tế.
+- STT 6, 8, 9, 11 dùng hướng Kennen có ngưng đọng khi gặp áp sát thiên vật lý. STT 25–26 dùng hướng Yasuo có kháng phép và tốc đánh khi nhiều nguồn sát thương cả hai loại. Hai hướng giữ luật loại trừ, không mua đồng thời hai món cùng nhóm.
+- Đề gốc tăng từ 1.341 lên 1.361, không mất câu đúng. Sáu câu còn trượt đề gốc gồm Kayn gặp đỡ đòn, Malphite gặp phép, vật lý, đội ít thiên lệch hoặc hỗn hợp và Miss Fortune gặp đội ít thiên lệch. Ba câu dùng nhóm của hướng mặc định, hai câu so với bộ mặc định và một câu thiếu tiêu chí. `selected` chấm riêng theo bộ thực tế, gồm cả câu áp sát chỉ xuất hiện ở hướng phụ. Hai tiêu chí bổ sung yêu cầu pháp sư có ngưng đọng và xuyên kháng phép theo phần trăm từ món sức mạnh phép thuật, đấu sĩ có món công vật lý giảm lá chắn. Đã kiểm loại từng hiệu ứng. Đây là kiểm tra tính nhất quán trên các tình huống đã biết, không đo độ tối ưu trong trận thật.
+- Cây ghép lưu cả căn cứ ảnh và ba quyết định theo Riot cho Seeker's Armguard, Yun Tal Wildarrows và Immortal Shieldbow. Phí ghép lần lượt 100, 100 và 900 vàng. Đã chỉnh Gươm Suy Vong, Luden, Vòng Thì Thầm, Giày Đỏ, Giáp Thiên Nhiên. Tách thứ tự chí mạng, đòn lặp, thời gian đốt, phá khiên, nhịp Búa Tiến Công và giảm giáp Rìu Đen theo mục tiêu. Chi tiết nguồn và giả định trong `core/README.md`. Không tự cấp trạng thái đã kích hoạt của đồng đội khi thiếu sự kiện.
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.

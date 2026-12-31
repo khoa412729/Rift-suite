@@ -6,6 +6,8 @@ import {loadData} from '../app/build.mjs';
 import {makeBuild} from '../app/src/build.js';
 import {canBuy} from '../app/src/shop.js';
 import {coreOf} from '../app/src/tell.js';
+import {read} from '../lab/read.js';
+import {most} from '../lab/unit.js';
 import {scale} from '../lab/gear.js';
 import {draftOf, ENTRIES, gradeGear, kindOf, WANT} from './gear.mjs';
 
@@ -35,6 +37,20 @@ export function checkBranch(data, {me, lane, team, o}, useAlt) {
   if (b.type !== o.type) throw new Error('Sai hướng trang bị ' + me + ' ' + lane);
   const rule = WANT[team][kindOf(o.type)];
   return rule ? Boolean(rule(o, shape(data, b))) : null;
+}
+
+// Chấm riêng đúng hướng sản phẩm chọn. Không thay đổi đề hoặc mốc so lịch sử.
+export function selectedPass(data,row,useAlt) {
+  const result = checkBranch(data,row,useAlt);
+  if (result !== null || !useAlt) return result;
+  const kind = kindOf(row.o.type), core = coreOf(data);
+  const has = (...stats) => row.o.items.some(n => {
+    const f = read(core.items[n] ?? '');
+    return stats.every(k => most(f,k) > 0);
+  });
+  if (row.team === 'mixed' && kind === 'mage') return has('stasis') && has('ap','mpen');
+  if (row.team === 'shields' && kind === 'fighter') return has('ad','antishield');
+  return null;
 }
 
 // Mỗi dòng thay đúng một món ở cùng vị trí. Gợi ý có điều kiện không cộng điểm cho bộ chính.
@@ -218,7 +234,15 @@ export function reviewGear(entries = ENTRIES, details = false, before = null) {
     misses.push({number: misses.length + 1, question: i + 1, id: key(row), actual, alternatives: checkSwaps(data, row, plan.swaps, useAlt), ...test, ...details && {useAlt, when: useAlt ? base.alt.when : null, base: shape(data, base), chosen: shape(data, b),
       pool: pool(data, b), o, swaps: plan.swaps.map(x => x.item), probe: scoreProbe(data, draft, plan, b, test, o)}});
   }
-  return {pairs: entries.length, total: rows.length, correct: rows.length - misses.length, groups, evidence, coverage, branch,
+  const selected = {total:0, correct:0, failed:[], unrated:[]};
+  const record = (id,pass) => {
+    selected.total++;
+    if (pass) selected.correct++;
+    else selected[pass === null ? 'unrated' : 'failed'].push(id);
+  };
+  rows.forEach((row,i) => record(key(row),selectedPass(data,row,plans[i].useAlt)));
+  for (const extra of branch.extra) record(extra.id,extra.pass);
+  return {selected, pairs: entries.length, total: rows.length, correct: rows.length - misses.length, groups, evidence, coverage, branch,
     scope: 'shown gồm món đầu trận và sáu ô theo trận. graded chỉ gồm các món và giày đưa vào đề. never xét cả bộ thắng, thua và các món thay thế ở những trận này. outside xét riêng bộ theo trận, mốc gốc, hướng khác, danh sách mua thêm và thay thế.',
     ...before && {diff: compareGear(before.cases ?? before, rows)},
     ...details && {misses, items, cases: rows, caution: 'Điểm đo lại trên cùng mốc chỉ giúp đối chiếu. Chưa thể kết luận vì sao từng ứng viên bị loại, dữ kiện nào sai hay món nào tốt nhất trong trận thật.'}};

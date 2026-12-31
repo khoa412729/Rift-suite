@@ -34,7 +34,8 @@ const thresholds = (core,me) => once(core,'gear pressure ' + me,() => {
     const values = refs.map(row => mean(row.map(x => x[key]))), average = mean(values);
     return average + 2 * Math.sqrt(mean(values.map(x => (x-average)**2)));
   };
-  return {hp:limit('hp'),armor:limit('armor'),mr:limit('mr')};
+  const lanes = key => LANES.map((_,i) => mean(refs.map(row => row[i][key])));
+  return {usual:{mr:lanes('mr'),armor:lanes('armor')},hp:limit('hp'),armor:limit('armor'),mr:limit('mr')};
 });
 
 // Chỉ dành ô xuyên kháng khi cả máu lẫn lượng kháng cản loại sát thương chính
@@ -47,7 +48,8 @@ export function resistancePressure(core,{me,lane,enemies}) {
   if (!cut || mean(rows.map(x => x.hp)) <= cut.hp) return null;
   const magic = role(core,me,lane).magic, key = magic >= 0.6 ? 'mr' : magic <= 0.4 ? 'armor' : null;
   if (!key || mean(rows.map(x => x[key])) <= cut[key]) return null;
-  const high = rows.filter(x => x[key] > cut[key]).sort((a,b) => b[key] - a[key]);
+  const high = rows.filter((x,i) => x[key] > Math.max(cut[key],cut.usual[key][i])).sort((a,b) => b[key] - a[key]);
   if (high.length < 2) return null;
-  return {key,who:high.slice(0,2).map(x => x.name)};
+  const excess = mean(rows.map((x,i) => x[key]-cut.usual[key][i]));
+  return {key,by:excess / mean(rows.map(x => x.hp+x[key])),who:high.slice(0,2).map(x => x.name)};
 }

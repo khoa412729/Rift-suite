@@ -136,3 +136,15 @@ test('không bỏ qua tình huống chỉ có tiêu chí ở hướng phụ và 
     assert.equal(r.ok,false);
   }
 });
+
+test('đề bổ sung đòi đúng hiệu ứng của hướng đang mua, thiếu một hiệu ứng phải rớt', async () => {
+  const {selectedPass} = await import('../review-gear.mjs');
+  for (const [me,lane,team,items] of [
+    ['Malphite','baron','mixed',["Zhonya's Hourglass",'Void Staff']],
+    ['Kayn','jungle','shields',["Serpent's Fang"]],
+  ]) {
+    const check = list => selectedPass(data,sample(me,lane,team,true,{items:list}),true);
+    assert.equal(check(items),true);
+    for (const n of items) assert.equal(check(items.filter(x => x !== n)),false);
+  }
+});

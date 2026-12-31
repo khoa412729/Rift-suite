@@ -299,17 +299,27 @@ function choose(core, draft, base, clash, keep, limit, sure) {
   let priority;
   if (pressure) {
     const stat = pressure.key === 'mr' ? 'mpen' : 'shred';
-    const power = n => most(read(core.items[n] ?? ''),stat);
+    // Tính riêng phần kháng bỏ qua, kể cả trần xuyên và số cộng dồn khi đã kích hoạt.
+    const pen = stat === 'mpen' ? 'mpen' : 'pen';
+    const power = n => {
+      if (!most(read(core.items[n] ?? ''),stat)) return 0;
+      const other = around(n);
+      const left = items => {
+        const u = unit(core,draft.me,items,null,{afterTrigger:true});
+        return u.penLeft(pen) * (stat === 'shred' ? 1 - u.sum('shred') / 100 : 1);
+      };
+      return Math.max(0,left(other) - left([...other,n]));
+    };
     const owned = out.items.map(i => i.name);
-    const reason = {kind:'tough',who:pressure.who};
+    const reason = n => ({kind:'tough',via:stat,who:pressure.who,by:pressure.by * power(n)});
     const current = owned.find(n => power(n));
-    if (current) priority = {name:current,cause:reason};
+    if (current) priority = {name:current,cause:reason(current)};
     else if (out.changes < limit && !owned.some(n => effectsOf(core,n).has(pressure.key === 'mr' ? 'mshred' : 'pen'))) {
       const name = (base.pool ?? []).filter(n => power(n) && !owned.some(k => clash(k,n))).sort((a,b) => power(b)-power(a))[0];
       const free = out.items.filter(i => i.at >= keep && !i.cause);
       if (name && free.length) {
         const old = free.sort((a,b) => weigh(around(),a.name).shift - weigh(around(),b.name).shift)[0];
-        priority = {name,cause:reason,at:old.at};
+        priority = {name,cause:reason(name),at:old.at};
         out.items[old.at] = priority;
         out.changes++;
       }
@@ -386,7 +396,7 @@ function choose(core, draft, base, clash, keep, limit, sure) {
     const k = order.length === 2 && order[1].at >= keep ? left.findIndex(i => i.at < keep) : 0;
     order.push(...left.splice(Math.max(0, k), 1));
   }
-  out.items = order.map((i, k) => ({name: i.name, cause: i.cause ?? (k < i.at ? i.name === priority?.name ? priority.cause : cause(have, i.name, twin(i.name)) : null)}));
+  out.items = order.map((i, k) => ({name: i.name, cause: i.cause ?? (k < i.at ? (i.name === priority?.name ? priority.cause : cause(have, i.name, twin(i.name))) : null)}));
   return out;
 }
 
