@@ -167,6 +167,11 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Câu 514 giữ Kayn đỏ trước Ornn, Sion, Galio, Cho'Gath và Braum. Rìu Đen hỗ trợ cả Jinx và dạng đỏ có hồi phục khi đánh kéo dài. Câu 656 giữ Miss Fortune sát lực vì Ornn và Vi tạo thời gian cho chiêu cuối trước đội ít giáp, Kiếm Ác Xà đối phó lá chắn Lux và Janna. Kiểm tra ngược khi bỏ các điều kiện trên.
 - Giữ nguyên đề gốc và nâng ngưỡng đỡ đòn từ 122 lên 126. Hai câu Kayn và Miss Fortune vẫn bị chấm theo hướng mặc định. Trường hợp áp sát của Malphite từng là câu phụ riêng cho pháp sư. Giữ kiểm thử câu này với Amumu để bảo đảm vẫn chấm khi vào đúng hướng.
 
+#### Chấm hướng thực tế trong đề chính
+
+- [#79](https://github.com/khoa412729/Rift-suite/pull/79) tại `82ebc1a` đạt 1.365/1.367 theo cách cũ. Từ đây giữ danh sách câu và nhóm thống kê theo kiểu mặc định, chọn tiêu chí theo hướng mua và so với bộ chưa điều chỉnh của chính hướng đó. Nếu nhóm mới thiếu tiêu chí, vẫn phải vượt điều kiện gốc. Giữ `legacyOk` và `legacyCorrect` để theo dõi cách cũ. Đối chiếu riêng các thay đổi hướng trong `branch` vẫn dùng mốc cũ.
+- Câu 514 chấm Kayn đỏ theo đấu sĩ và kiểm giảm hoặc xuyên giáp sớm. Câu 656 so Miss Fortune với bộ sát lực, kiểm giảm khiên sớm trước Lux và Janna. Kiểm thử âm buộc trượt nếu bỏ các món trị giáp và máu của đấu sĩ hoặc thay hai món của bộ sát lực. Các kiểm thử riêng giữ điều kiện chọn hướng. Không đổi bộ đề xuất của sản phẩm trong lần sửa cách chấm này.
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.

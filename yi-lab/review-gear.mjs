@@ -61,7 +61,7 @@ export function checkSwaps(data, row, swaps, useAlt = false) {
     const i = o.items.indexOf(out);
     const held = [...quest, o.boots, ...o.items.filter((_, k) => k !== i)];
     const legal = i >= 0 && item !== out && canBuy(data.items, lane, held, item) && mainItem(data, item);
-    const pass = legal && Boolean(WANT[team][kind]({...o, items: o.items.with(i, item)}, shape(data,b)));
+    const pass = legal && Boolean(WANT[team][row.ruleKind ?? kind]({...o, items: o.items.with(i, item)}, shape(data,row.ruleKind ? chosen(b,useAlt) : b)));
     return {item, out, when, at: i < 0 ? null : i + 1, legal, pass};
   });
 }
@@ -97,10 +97,10 @@ function changes(data, {lane, o}, b, pass) {
 /** Một câu chưa đạt. Các phép thử chỉ thay đầu vào của hàm chấm, không ghi đè điểm. */
 export function diagnose(data, row, useAlt) {
   const {me, lane, kind, team, o} = row, base = data.builds[me][lane], b = chosen(base, useAlt);
-  const wanted = WANT[team][kind], baseline = shape(data, base), ref = shape(data, b);
+  const wanted = WANT[team][row.ruleKind ?? kind], ref = shape(data,b), baseline = row.ruleKind ? ref : shape(data,base);
   const pass = items => Boolean(wanted({...o, items}, baseline));
   if (row.ok || pass(o.items)) throw new Error('Cần một câu chưa đạt ở đúng bộ mốc ' + key(row));
-  if (useAlt) {
+  if (useAlt && !row.ruleKind) {
     const other = WANT[team][kindOf(o.type)];
     if (!other) return {reason: 'unrated'};
     if (wanted(o, ref)) return {reason: 'reference'};
@@ -225,7 +225,7 @@ export function reviewGear(entries = ENTRIES, details = false, before = null, pr
   }
   for (const [i, row] of rows.entries()) {
     const actual = checkBranch(data, row, plans[i].useAlt);
-    if (actual === row.ok) branch.same++;
+    if (actual === row.legacyOk) branch.same++;
     else branch[actual === null ? 'unrated' : actual ? 'gained' : 'lost'].push(key(row));
     if (row.ok) continue;
     const {me, lane, o} = row, plan = plans[i], {draft, useAlt} = plan;
@@ -243,7 +243,7 @@ export function reviewGear(entries = ENTRIES, details = false, before = null, pr
   };
   rows.forEach((row,i) => record(key(row),selectedPass(data,row,plans[i].useAlt)));
   for (const extra of branch.extra) record(extra.id,extra.pass);
-  return {selected, pairs: entries.length, total: rows.length, correct: rows.length - misses.length, groups, evidence, coverage, branch,
+  return {legacyCorrect:rows.filter(r => r.legacyOk).length, selected, pairs: entries.length, total: rows.length, correct: rows.length - misses.length, groups, evidence, coverage, branch,
     scope: 'shown gồm món đầu trận và sáu ô theo trận. graded chỉ gồm các món và giày đưa vào đề. never xét cả bộ thắng, thua và các món thay thế ở những trận này. outside xét riêng bộ theo trận, mốc gốc, hướng khác, danh sách mua thêm và thay thế.',
     ...before && {diff: compareGear(before.cases ?? before, rows)},
     ...details && {misses, items, cases: rows, caution: 'Điểm đo lại trên cùng mốc chỉ giúp đối chiếu. Chưa thể kết luận vì sao từng ứng viên bị loại, dữ kiện nào sai hay món nào tốt nhất trong trận thật.'}};
