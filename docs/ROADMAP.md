@@ -26,6 +26,8 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 ## Đang ở đâu
 
+**Quyết định của chủ dự án sau [#80](https://github.com/khoa412729/Rift-suite/pull/80).** Tạm dừng trang bị tại `95fe22e` ([CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52873935674) đạt 4/4). Sau khi Riot phát hành bản 8.0 của Tốc Chiến, xử lý chung [các tồn đọng trang bị đã ghi trong Core](../core/README.md#giới-hạn-dữ-liệu-trang-bị-trước-80) với thay đổi của bản mới. Đo lại độ bao phủ, kiểm các cơ chế còn ước lượng và tương tác nhiều món. Giữ mốc 1.367/1.367 theo hướng thực tế và 1.365/1.367 theo cách chấm cũ để đối chiếu.
+
 ### Kiểm định Core từ #63 (30/12/2026, giờ Việt Nam)
 
 - Mốc đầu `837ffbb`, [CI](https://github.com/khoa412729/Rift-suite/actions/runs/52762324752) đạt bốn nhóm. Đo lại 1.339/1.367 câu trang bị. Đối chiếu `64d91ff` có 254 hàng khác hai đầu, 23 hàng đổi dạng, 147 hàng chưa ghép. Giữ #62 ở bản nháp, chặng 8 tạm dừng.

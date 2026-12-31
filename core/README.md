@@ -266,6 +266,31 @@ Mỗi nguồn còn dùng được có một lượt, kể cả khi ký hiệu `c
 
 ## Nguồn trang bị và trạng thái khi đánh
 
+### Giới hạn dữ liệu trang bị trước 8.0
+
+Theo [quyết định trong lộ trình](../docs/ROADMAP.md#đang-ở-đâu), gộp các điểm dưới đây để xử lý sau khi Riot phát hành bản 8.0 của Tốc Chiến. Các số sau là mốc tại `95fe22e` (#80), không phải dữ liệu của bản 8.0.
+
+**Độ bao phủ.** `node yi-lab/review-gear.mjs --details` đạt 1.367/1.367 câu trên 207 cặp tướng–đường. Trong 118 món thuộc danh mục chính, 99 xuất hiện trong bộ theo trận. Trong 19 món còn lại, 16 món dưới đây cũng không xuất hiện ở bộ thắng thế, thua thế hay phương án thay thế trong các tình huống đã thử (`coverage.never`).
+
+- Bloodletter's Curse, Dusk and Dawn, Echoes of Helia, Fiendhunter Bolts.
+- Galeforce, Gargoyle Stoneplate, Goredrinker, Hexoptics C44.
+- Malignance, Mantle of the Twelfth Hour, Mejai's Soulstealer, Overlord's Bloodmail.
+- Shurelya's Battlesong, Statikk Shiv, Whispering Circlet, Winter's Approach.
+
+Việc một món vắng mặt trong bộ đề chưa đủ để kết luận Lab bỏ qua món đó. Khi đối chiếu lại, tách trường hợp thiếu tình huống phù hợp, thiếu ứng viên trong danh sách mua, thiếu dữ kiện Core và có dữ kiện nhưng Lab chưa dùng đúng. Kiểm bằng tình huống độc lập, thay từng điều kiện và so cả khi có và khi thiếu món. Không ép món xuất hiện để tăng độ bao phủ.
+
+**Cơ chế còn thiếu căn cứ hoặc đang ước lượng**
+
+- Tích Điện cần phân biệt tốc độ tích gốc, thứ tự tiêu, số dư và tương tác nhiều món. Chí mạng và hiệu ứng trên đòn còn phụ thuộc thứ tự khi nhiều nguồn cùng kích hoạt.
+- Khiên và hỗ trợ còn thiếu thứ tự áp dụng nhiều nguồn phá khiên, chuỗi kích hoạt giữa các món trao hiệu ứng và giá trị Chuộc Tội từng cấp.
+- Serylda còn thiếu thời điểm lấy mẫu máu. Búa Tiến Công còn thiếu quy tắc chuyển số tích khi đổi mục tiêu. Rìu Đen còn thiếu cách gộp hai mức tốc độ di chuyển.
+- Với quái, tách nhịp đốt khỏi tổng sát thương của Tro Tàn Định Mệnh, kiểm cách cộng phần riêng trên quái và các trần sát thương theo mục tiêu lớn.
+
+Đối chiếu thay đổi chính thức của Riot theo phiên bản trước khi áp dụng lại các giả định cũ. Giữ riêng bằng chứng cho từng hiệu ứng và kiểm tương tác nhiều món ngoài bộ đề hiện có.
+
+### Căn cứ theo từng trường
+
+
 Mỗi tên trong `itemSources.items` dẫn tới một hay nhiều ghi chép của chủ dự án. `3/9` nghĩa là phần tử số 9 đếm từ 0 trong danh sách do `image.3` chỉ ra ở đúng bản lưu. Ngày nhập ảnh không cho biết phiên bản trong ảnh. `capturePatch` chưa biết và `inGameVerified` là false. `changes` dẫn đến từng thay đổi đã ghi trong `reported_changes.json`, không đại diện cho toàn bộ lịch sử Riot. `section` và `effectsAt` chỉ bản cập nhật cần đọc theo tên tiếng Anh của món.
 
 `node yi-lab/audit-items.mjs --details` đọc các nguồn trong Git nếu có bản lưu, chuẩn hóa đơn vị rồi so từng giá và chỉ số. `equipmentSource(core, tên, trường)` trong Lab phân biệt có nguồn, khớp hai nguồn, theo Riot, suy từ dữ kiện khác, mâu thuẫn, chưa biết và không áp dụng. Không truyền trường chỉ tra địa chỉ. Cùng món có thể có giá rõ và hiệu ứng chưa rõ. Khi cập nhật cục bộ, trường bị ảnh hưởng không được thừa hưởng nhãn cũ. Các nguồn không chứa ảnh hay nội dung trang web trong bản HTML.
