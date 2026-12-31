@@ -42,6 +42,16 @@ const veilOf = (core, who) => basic(kitOf(core, who)).filter(({f}) => !has(f, 'a
 /** Chiêu cuối vừa lướt tới vừa mạnh hơn khi mục tiêu còn ít máu: có nó thì hạ được người không có chiêu thoát. */
 const killOf = (core, who) => { const {f} = kitOf(core, who).at(-1); return has(f, 'dash', 'blink') && has(f, 'finish') && !has(f, 'ally') ? 'R' : null; };
 
+/** Chiêu của chính mình chặn được một khống chế, không tính chiêu dùng cho đồng đội. */
+const guardOf = (core, me) => basic(kitOf(core, me)).find(({f}) => has(f, 'guard') && !has(f, 'ally') && most(f, 'dr') < 80)?.key ?? null;
+/** Nội tại cho lướt ngay sau mỗi chiêu. `spend`: chiêu tung ra để lấy lượt lướt mà vẫn giữ được chiêu chính và chiêu chặn khống chế; `drag`: chiêu đó còn làm chậm mạnh. */
+export const flowOf = (core, me) => once(core, `flow ${me}`, () => {
+  const [passive] = kitOf(core, me), main = mainOf(core, me)?.key, ward = guardOf(core, me);
+  if (!has(passive.f, 'aftercast') || !has(passive.f, 'dash', 'blink')) return null;
+  const rows = basic(kitOf(core, me)).sort((a, b) => (a.key === main) - (b.key === main) + 2 * ((a.key === ward) - (b.key === ward)) || coolOf(a.f) - coolOf(b.f)), [x] = rows;
+  return {spend: x.key, drag: most(x.f, 'slow') >= 60};
+});
+
 /** Không có cách nào rời chỗ bằng chiêu thường, kể cả lướt qua lính hay qua tướng khác. */
 export const stillOf = (core, who) => !slipOf(core, who) && !leaves(kitOf(core, who));
 
@@ -56,7 +66,7 @@ function plateOf(kit) {
   return null;
 }
 /** Chiêu thường của `foe` đáng tránh nhất với `me`. `dodge`: không nhắm thẳng nên né được bằng cách di chuyển; `swing`: đi kèm đòn đánh kế tiếp, lùi ra khỏi tầm đánh là thoát; `veil`: chiêu phải chọn mục tiêu, và chiêu của mình làm địch không chọn được; `stops`: dừng ở mục tiêu trúng đầu tiên nên lính chắn được. */
-const PULLED = 2.5, AFTER = 0.5;
+const PULLED = 2.5, AFTER = 0.5, FELT = 0.3;
 function sharpOf(core, me, foe) {
   const hush = leansOnAttacks(core, me) ? 0.35 : 0.9, free = basic(kitOf(core, me)).some(({f}) => has(f, 'noslow')) ? 0.4 : 1, rows = trouble(core, me, foe).filter(x => x.group === 'lock' && x.key !== 'R' && x.key !== 'P').map(({key, kind, w}) => ({key, kind, w}));
   for (const {key, f} of basic(kitOf(core, foe))) {
@@ -70,7 +80,7 @@ function sharpOf(core, me, foe) {
   return rows.filter(x => coolOf(of(x.key)) >= BRIEF).map(x => ({...x, w: x.w * (x.kind === 'pull' ? PULLED : pulls && swings(x.key) ? AFTER : 1), dodge: !has(of(x.key), 'aimed'), swing: swings(x.key), veil: has(of(x.key), 'aimed') || swings(x.key) ? veil : null, stops: has(of(x.key), 'first')})).sort((a, b) => b.w - a.w);
 }
 
-/** Kèo giữa `me` và `foe`: `block` là chiêu chặn được khống chế của mình (`wall`: chỉ chặn đạn bay tới), `slip` là chiêu giúp địch ra khỏi chiêu chính của mình, `hop` là chiêu lướt qua lính, `gone` là chiêu biến mất trong chốc lát, `net` là chiêu chặn mình lướt (P là nội tại), `kill` là chiêu cuối hạ được địch mỏng không có chiêu thoát, `first` là nội tại chặn khống chế đầu tiên. `tied`: chiêu lướt của mình phải móc vào địa hình nên không kịp dùng để né; `poke`: đánh xa, chiêu chính dùng để cấu rỉa nên không phải đợi địch hết chiêu thoát; `dive`: chiêu lướt của mình cũng gây sát thương nên áp sát được khi địch hết đường thoát. Không có trong Core thì trả về null. */
+/** Kèo giữa `me` và `foe`: `block` là chiêu chặn được khống chế của mình (`wall`: chỉ chặn đạn bay tới), `slip` là chiêu giúp địch ra khỏi chiêu chính của mình, `hop` là chiêu lướt qua lính, `gone` là chiêu biến mất trong chốc lát, `net` là chiêu chặn mình lướt (P là nội tại), `kill` là chiêu cuối hạ được địch mỏng không có chiêu thoát, `first` là nội tại chặn khống chế đầu tiên. `tied`: chiêu lướt của mình phải móc vào địa hình nên không kịp dùng để né; `poke`: đánh xa, chiêu chính dùng để cấu rỉa nên không phải đợi địch hết chiêu thoát; `dive`: chiêu lướt của mình cũng gây sát thương nên áp sát được khi địch hết đường thoát; `flow`: lướt nhờ nội tại sau mỗi chiêu, khi đó `jab` là chiêu bay thẳng gây nhiều sát thương nhất của địch, lướt sang bên là né được; `parry`: chiêu của mình chặn khống chế nào của địch. Không có trong Core thì trả về null. */
 export function lanePlan(core, me, foe, lane) {
   if (!known(core, me) || !known(core, foe)) return null;
   const main = keyOf(core, me, lane), theirs = kitOf(core, foe), slip = slipOf(core, foe), step = slipOf(core, me), [passive] = theirs, ranged = n => unit(core, n, []).range >= FAR, far = ranged(foe) && !ranged(me);
@@ -79,12 +89,14 @@ export function lanePlan(core, me, foe, lane) {
   const wall = !guard && main && has(kitOf(core, me).find(k => k.key === main.key).f, 'bolt') ? basic(theirs).find(({f}) => has(f, 'wall', 'reflect'))?.key ?? null : null, block = guard ?? wall;
   // Lướt bằng cách chọn mục tiêu và hồi nhanh: còn lính đứng gần là còn chỗ để lướt đi.
   const hop = !slip && basic(theirs).find(({f}) => has(f, 'dash') && has(f, 'aimed') && (has(f, 'reset') || coolOf(f) <= 7))?.key || null;
+  const flow = flowOf(core, me), sharp = sharpOf(core, me, foe), ward = guardOf(core, me), lock = ward ? sharp.find(x => LOCK[x.kind] && x.w >= FELT) : null;
+  const jab = flow ? basic(theirs).filter(({f}) => has(f, 'shot') && f.damage.length && coolOf(f) >= BRIEF).map(k => ({key: k.key, w: punch(unit(core, foe, []), k)})).sort((a, b) => b.w - a.w)[0]?.key ?? null : null;
   const plate = role(core, me, lane).magic < 0.3 ? plateOf(theirs) : null, leap = step && !step.fast ? kitOf(core, me).find(k => k.key === step.key).f : null;
   return {
     main, hop: main?.loose ? hop : null, gone: main?.loose && !slip ? basic(theirs).find(({f}) => has(f, 'untouchable') && has(f, 'aimed'))?.key ?? null : null, step: step && !step.fast ? step.key : null, tied: Boolean(leap && has(leap, 'anchor')), poke: Boolean(main && ranged(me) && !main.lock && !main.then && main.key !== step?.key), dive: leap && has(leap, 'dash') && leap.damage.length ? step.key : null, near: !ranged(foe), block, wall: Boolean(wall), slip: main?.loose && slip ? slip.key : null, run: Boolean(slip?.fast), hide: Boolean(slip?.hide), still: stillOf(core, foe), later: stillOf(core, foe) && exits(theirs.at(-1).f), far,
-    net: step && !step.fast && has(kitOf(core, me).find(k => k.key === step.key).f, 'dash') ? [...basic(theirs), passive].find(({f}) => has(f, 'ground'))?.key ?? null : null, kill: stillOf(core, foe) && !exits(theirs.at(-1).f) && isThin(core, foe, lane) ? killOf(core, me) : null,
+    flow, jab, parry: lock ? {key: ward, vs: lock.key, kind: lock.kind} : null, net: flow || step && !step.fast && has(kitOf(core, me).find(k => k.key === step.key).f, 'dash') ? [...basic(theirs), passive].find(({f}) => has(f, 'ground'))?.key ?? null : null, kill: stillOf(core, foe) && !exits(theirs.at(-1).f) && isThin(core, foe, lane) ? killOf(core, me) : null,
     plate: plate?.key ?? null, plateHit: plate?.hit ?? false,
-    first: main?.lock && has(passive.f, 'guard', 'immune') ? HARD.includes(main.lock) || main.lock === 'push' ? main.lock : null : null, sharp: sharpOf(core, me, foe),
+    first: main?.lock && has(passive.f, 'guard', 'immune') ? HARD.includes(main.lock) || main.lock === 'push' ? main.lock : null : null, sharp,
   };
 }
 

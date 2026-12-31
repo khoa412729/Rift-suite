@@ -188,3 +188,19 @@ test('không ai khác mở giao tranh được thì hỗ trợ đỡ đòn nhậ
   const {support: me, ...allies} = side(us);
   assert.equal(clashPlan(core, {lane: 'support', me, allies, enemies: side(them), weak: true}).job, 'guard');
 });
+
+test('chiêu cuối đi xuyên tuyến trước và bắt người xa nhất: nêu ai đứng chắn không cản được, chiêu nào nối tiếp; cấm lướt vẫn cản được lượt lướt của nội tại', () => {
+  const at = {me: 'Ambessa', lane: 'baron', allies: {jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}}, enemies = {baron: 'Garen', jungle: 'Lee Sin', mid: 'Annie', dragon: 'Ashe', support: 'Soraka'};
+  assert.deepEqual(clashPlan(core, {...at, enemies}).pierce, {key: 'R', over: 'Garen', then: 'Q'});
+  assert.equal(clashPlan(core, {...at, enemies: {baron: 'Teemo', jungle: 'Nidalee', mid: 'Ziggs', dragon: 'Ashe', support: 'Janna'}}).pierce.over, null);
+  assert.ok(clashPlan(core, {...at, enemies: {...enemies, jungle: 'Poppy'}}).spoil.some(x => x.who === 'Poppy' && x.kind === 'ground'));
+  assert.equal(clashPlan(core, {...at, me: 'Aatrox', enemies}).pierce, null);
+});
+test('một tướng địch đang mạnh thì chiêu tự chặn khống chế dành cho người đó trước', () => {
+  const at = {me: 'Ambessa', lane: 'baron', allies: {jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Malphite', jungle: 'Rammus', mid: 'Lissandra', dragon: 'Ashe', support: 'Leona'}};
+  assert.equal(clashPlan(core, {...at, strong: ['Rammus']}).answers.find(a => a.kind === 'guard').to[0].who, 'Rammus');
+});
+test('đang yếu thì không tướng đánh gần nào là người mở giao tranh', () => {
+  const at = {lane: 'baron', allies: {jungle: 'Kindred', mid: 'Galio', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon: 'Jhin', support: 'Nami'}};
+  for (const me of ['Ambessa', 'Aatrox', 'Malphite', 'Ornn', 'Alistar']) assert.notEqual(clashPlan(core, {...at, me, weak: true}).job, 'open', me);
+});

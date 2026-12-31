@@ -69,7 +69,7 @@ export const joinText = {
   magic: () => ['need', 'Đội thiếu sát thương phép.'], physical: () => ['need', 'Đội thiếu sát thương vật lý.'], surplus: x => ['minus', `Đội đã thiên về sát thương ${x.type === 'physical' ? 'vật lý' : 'phép'}, địch dễ chống đỡ.`],
   steady: () => ['need', 'Đội thiếu sát thương liên tục để hạ tướng đỡ đòn.'], frail: () => ['minus', 'Đội đã nhiều tướng mỏng, kém cơ động.'], lock: () => ['need', 'Đội thiếu khống chế.'],
   melt: x => ['plus', `Hạ được tướng đỡ đòn: ${join(x.who.slice(0, 3))}.`], blunt: () => ['minus', 'Địch nhiều tướng đỡ đòn, khó hạ gục.'],
-  kite: () => ['answer', 'Giữ được khoảng cách với đội hình đánh gần.'], brittle: () => ['minus', 'Phải áp sát nhiều tướng bền.'], weak: () => ['answer', 'Địch ít sát thương, dễ áp sát từ sớm.'], sturdy: () => ['answer', 'Đủ bền trước đội hình dồn sát thương.'],
+  kite: () => ['answer', 'Giữ được khoảng cách với đội hình đánh gần.'], brittle: () => ['minus', 'Phải áp sát nhiều tướng bền.'], weak: () => ['answer', 'Địch ít sát thương, ít rủi ro khi áp sát.'], sturdy: () => ['answer', 'Đủ bền trước đội hình dồn sát thương.'],
   escape: () => ['answer', 'Tự thoát thân được khi địch áp sát.'], 'open field': () => ['answer', 'Chưa thấy tướng đỡ đòn bên địch cản đường.'], onetype: x => ['answer', `Địch thiên hẳn về sát thương ${x.type === 'physical' ? 'vật lý, ưu tiên giáp' : 'phép, ưu tiên kháng phép'}.`],
 };
 

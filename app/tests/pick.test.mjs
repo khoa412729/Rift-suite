@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
+import {data, LANES, draft, randomDraft, stateOf, wordCount} from './load.mjs';
+import {evaluate, explain, view} from '../src/advise.js';
 import {coreOf} from '../src/tell.js';
 import {measure} from '../../lab/measure.js';
 import {role} from '../../lab/role.js';
@@ -264,4 +265,13 @@ test('không vừa khen vừa chê sát thương của một tướng lên cùng
 test('đấu sĩ đánh gần không được khen là ngăn địch áp sát hay bảo vệ đồng đội', () => {
   const d = draft({lane: 'baron', allies: {jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Tryndamere', jungle: "Kha'Zix", mid: 'Zed', dragon: 'Draven', support: 'Pyke'}}), shown = scorePick(data, d, 'Aatrox').reasons.filter(r => !r.vague).map(r => r.text).join(' ');
   assert.doesNotMatch(shown, /ngăn được|Bảo vệ được/);
+});
+test('lý do chọn không vừa khen dễ áp sát vừa chê khó áp sát: đội địch ít sát thương nhưng nhiều khống chế', () => {
+  let hard = 0;
+  for (const me of ['Ambessa', 'Aatrox', 'Camille', 'Irelia', 'Riven']) for (const enemies of [{baron: 'Poppy', jungle: 'Rammus', mid: 'Lissandra', dragon: 'Ashe', support: 'Leona'}, {baron: 'Ornn', jungle: 'Sion', mid: 'Galio', dragon: "Cho'Gath", support: 'Braum'}]) {
+    const base = stateOf({me: null, lane: 'baron', allies: {jungle: 'Amumu', mid: 'Ziggs', dragon: 'Ashe', support: 'Janna'}, enemies, bans: []}), {good, bad} = explain(data, evaluate(data, view(data, base, 'full'), me));
+    if (!bad.some(r => /^Khó áp sát/.test(r.text))) continue;
+    hard++; assert.ok(!good.some(r => /dễ áp sát/.test(r.text)), [me, ...good, ...bad].map(r => r.text ?? r).join(' ‖ '));
+  }
+  assert.ok(hard > 3, `${hard}`);
 });
