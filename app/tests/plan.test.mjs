@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, LANES, draft, randomDraft, wordCount} from './load.mjs';
+import {data, LANES, draft, randomDraft, stateOf, wordCount} from './load.mjs';
 import {makePlan, planText} from '../src/play.js';
 import {lanesOf} from '../src/base.js';
 import {formation, targets} from '../src/field.js';
 import {fightLines} from '../src/fight.js';
+import {enemyCard, runMatch} from '../src/match.js';
+import {runLive} from '../src/live.js';
+import {leaveLines} from '../src/now.js';
 import {coreOf} from '../src/tell.js';
 import {isThin} from '../../lab/fight.js';
 
@@ -202,4 +205,59 @@ test('không gọi ai là mạnh ở đầu trận khi người đó yếu hơn 
     for (const e of plan.lanes) if (e.marks.slice(0, 3).filter(x => x < 0).length > 1) for (const n of e.us) assert.ok(!said.split(' và ').includes(n === d.me ? 'Bạn' : n), `#${i} ${d.me}: "${plan.win}" nhưng ${n} yếu hơn ${e.them}`);
   }
   assert.ok(seen > 20, `${seen}`);
+});
+
+// Tướng mở giao tranh gần như không gây sát thương: chiêu nào hứa cho ai thì thẻ từng tướng địch phải nói đúng như vậy.
+const HERD = (dragon, support, more = {}) => ({baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon, support, ...more});
+const cow = (enemies, lane = 'support', allies = {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}) => { const {[lane]: _, ...rest} = allies; return runMatch(data, stateOf(draft({lane, me: 'Alistar', allies: rest, enemies}))); };
+test('thẻ từng tướng địch không hứa lại chiêu khống chế đã dành cho người khác trong giao tranh', () => {
+  const m = cow(HERD("Kai'Sa", 'Katarina')), card = n => enemyCard(data, m, n).lines.map(l => l.text).join(' ');
+  assert.match(card('Lee Sin'), /Khi Lee Sin áp sát Jinx, dùng chiêu 2 đẩy Lee Sin ra xa/); assert.doesNotMatch(card('Lee Sin'), /chiêu 1/);
+  assert.match(card('Katarina'), /ngắt chiêu cuối của Katarina/); assert.doesNotMatch(card('Katarina'), /chiêu 2/);
+  const fight = m.phases.find(p => p.id === 'late').lines.map(l => l.text);
+  assert.ok(fight.some(l => /giữ chiêu 1 để ngắt chiêu cuối của Katarina/.test(l)), fight.join(' | ')); assert.ok(!fight.some(l => /chiêu 1 để hất tung/.test(l)), fight.join(' | '));
+  assert.match(m.plan.job, /Katarina/, 'người áp sát nguy hiểm nhất trong câu giao tranh cũng là người nhận khống chế ở phần nhiệm vụ');
+  const s = cow(HERD('Samira', 'Soraka')), sam = enemyCard(data, s, 'Samira').lines.map(l => l.text).join(' ');
+  assert.match(sam, /Giữ chiêu 2 để ngắt chiêu cuối của Samira/); assert.doesNotMatch(sam, /chiêu 2 áp sát/);
+});
+test('cú húc đẩy mục tiêu ra xa thì luôn được nhắc cùng chiêu nối, kể cả khi đi đường một mình', () => {
+  for (const [lane, foe] of [['baron', 'Garen'], ['baron', 'Darius'], ['baron', 'Fiora'], ['mid', 'Ahri'], ['mid', 'Zed']]) {
+    const m = cow(HERD("Kai'Sa", 'Nami', {[lane]: foe}), lane), early = m.phases.find(p => p.id === 'early').lines.map(l => l.text).join(' ');
+    assert.doesNotMatch(early, /dùng chiêu 2\./, `${lane} ${foe}: ${early}`);
+  }
+});
+test('việc là đứng cạnh đồng đội thì không có câu phối hợp nào chờ bạn áp sát', () => {
+  const m = cow(HERD("Kai'Sa", 'Nami')); assert.match(m.plan.task.title, /Bảo vệ Jinx/);
+  assert.ok(!m.endings.win.some(x => /bạn áp sát/.test(x.text)), JSON.stringify(m.endings.win));
+});
+test('mở giao tranh bằng cú húc: câu nào cũng kèm chiêu nối, và chiêu nối không bị giao thêm việc giữ chân', () => {
+  let open = 0;
+  for (const follow of ['Yone', 'Tryndamere', 'Jax', 'Akali', 'Wukong']) for (const [dragon, support] of [['Xayah', 'Braum'], ['Miss Fortune', 'Lux'], ["Kai'Sa", 'Leona'], ['Ezreal', 'Braum'], ['Vayne', 'Poppy']]) {
+    const m = cow({baron: 'Garen', jungle: 'Amumu', mid: 'Galio', dragon, support}, 'support', {baron: follow, jungle: 'Kindred', mid: 'Ziggs', dragon: 'Jinx'}), l = m.phases.find(p => p.id === 'late').lines.map(x => x.text);
+    if (m.plan.kind !== 'open') continue;
+    open++;
+    for (const t of l) if (/dùng chiêu 2 áp sát/.test(t)) assert.match(t, /nối chiêu 1/, t);
+    assert.ok(!l.some(t => /^Bạn giữ chân địch bằng chiêu 1/.test(t)), l.join(' | '));
+  }
+  assert.ok(open > 5, String(open));
+});
+test('không hỗ trợ nào được dặn tự dọn lính: lính là của người đi cùng đường', () => {
+  let said = 0;
+  for (const me of ['Lulu', 'Leona', 'Brand', 'Alistar', 'Yuumi', 'Senna', 'Thresh']) for (const [dragon, support] of [['Draven', 'Leona'], ['Draven', 'Pyke'], ['Lucian', 'Nautilus'], ['Ashe', 'Leona'], ['Caitlyn', 'Lux']]) {
+    if (support === me) continue;
+    const early = makePlan(data, draft({lane: 'support', me, allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx'}, enemies: HERD(dragon, support)})).phases.find(p => p.id === 'early').lines;
+    assert.ok(!early.some(l => /^Dọn lính/.test(l)), `${me}: ${early.join(' | ')}`); said += early.some(l => /Để Jinx dọn lính/.test(l));
+  }
+  assert.ok(said > 3, String(said));
+});
+test('hai chiêu đã dành cho người áp sát thì thẻ và tab Trong trận chỉ cho bắt người khác khi kẻ áp sát không ở gần', () => {
+  const m = cow({baron: 'Garen', jungle: 'Lee Sin', mid: 'Annie', dragon: 'Ashe', support: 'Soraka'}), LIVE = {team: 'even', self: 'even', foe: null, ally: null, away: [], bought: []};
+  for (const n of ['Ashe', 'Soraka']) { const l = enemyCard(data, m, n).lines.map(x => x.text).find(t => t.includes(`bắt ${n}`) || t.includes(`Bắt ${n}`)); assert.match(l, /khi .*Lee Sin không ở gần/, l); }
+  for (const live of [{self: 'ahead'}, {foe: 'Ashe'}]) for (const {text} of runLive(data, m, {...LIVE, ...live}).advice) if (/chiêu 2 áp sát/.test(text)) assert.match(text, /Lee Sin không ở gần/, text);
+});
+test('câu rút lui của mọi tướng trọn chữ, kể cả khi chiêu giữ lại là chiêu tự giải khống chế', () => {
+  for (const me of Object.keys(data.champions)) for (const l of [['Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Nami'], ['Shen', 'Warwick', 'Lux', 'Jhin', 'Leona'], ['Malphite', 'Rammus', 'Kennen', 'Varus', 'Seraphine']]) {
+    const out = leaveLines(data, draft({lane: 'support', me, allies: {dragon: me === 'Jinx' ? 'Ezreal' : 'Jinx', mid: me === 'Orianna' ? 'Syndra' : 'Orianna'}, enemies: five(l)}));
+    for (const t of [out?.title, ...out?.lines ?? []].filter(Boolean)) assert.doesNotMatch(t, /undefined|null/, `${me}: ${t}`);
+  }
 });

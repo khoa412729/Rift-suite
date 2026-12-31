@@ -1,9 +1,11 @@
 // Viết kết luận của lab/lane.js thành câu đi đường: lúc nào dùng chiêu chính, chiêu nào của đối thủ phải né hoặc phải chờ.
 import {brief, coreOf, own} from './tell.js';
 import {VERB} from './fight.js';
-import {lanePlan, roamPlan} from '../../lab/lane.js';
+import {botPlan, chainOf, lanePlan, roamPlan} from '../../lab/lane.js';
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
+/** Câu bảo mình dùng một chiêu. */
+const MINE = /(?:^|[:,] |rồi mới |sau đó |ra )dùng [QWER](?![\p{L}'])/iu;
 const HURT = {silence: 'câm lặng', slow: 'làm chậm mạnh'}, WORTH = 0.3;
 /** Hai chiêu cùng ô thì phải nói rõ chiêu nào của mình. */
 const mine = (key, theirs) => key === theirs ? `${key} của bạn` : key;
@@ -20,7 +22,7 @@ export function laneReason(data, me, lane, foe, you = me) {
 export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', live = false} = {}) {
   const p = own(data, me) ? lanePlan(coreOf(data), me, foe, lane) : null;
   if (!p?.main) return null;
-  const {main: {key: tool, lock, then, stops}, step, block, wall, slip, hop, gone, net, run, hide, later, far, first, plate, sharp, kill, tied, poke, dive} = p, still = p.still && !(live && later), none = `${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát`, wild = live || lane === 'jungle', told = k => new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(heard), out = [];
+  const {main: {key: tool, lock, then, stops}, step, block, wall, slip, hop, gone, net, run, hide, later, far, first, plate, sharp, kill, tied, poke, dive} = p, still = p.still && !(live && later), none = `${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát`, wild = live || lane === 'jungle', chain = chainOf(coreOf(data), me), told = k => new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(heard), out = [];
   // Chiêu lướt của mình đã có việc trong câu trước, hoặc bị địch chặn, thì không dặn dùng nó để né.
   // Đối thủ có chiêu cuối để thoát: trước trận nói rõ là lúc chưa có chiêu cuối, trong trận thì coi như có chiêu thoát.
   const stuck = `: ${none.replace('Trước', 'trước')}`;
@@ -45,12 +47,36 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
   if (then && still && !block && out.length === 1 && !/không có chiêu thoát|bước ra/.test(out[0]) && !told(tool)) out.push(`${none}: dùng ${tool} khi ${stops ? 'không có lính chắn giữa' : `${foe} đứng yên`}, trúng thì dồn mọi chiêu còn lại.`);
   // Cấu rỉa từ xa thì không phải đợi thời điểm, nên người không có đường thoát luôn được nhắc.
   if (poke && still && !wild && !block && out.length < 2 && !/không có chiêu thoát/.test(out[0] ?? '') && !told(tool)) out.push(`${none}: dùng ${tool} mỗi khi ${foe} tiến lên ăn lính${losing ? ' rồi lùi lại' : ''}.`);
-  return out.slice(0, 2);
+  // Người gần như không gây sát thương: áp sát chỉ có ích khi nối được khống chế.
+  if (chain && !wild && !out.some(l => MINE.test(l))) out.splice(1, 1, `Dùng ${chain.go} áp sát ${foe}, nối ${chain.then} ngay khi ${foe} tiến lên ăn lính.`);
+  // Chiêu áp sát đẩy mục tiêu ra xa thì không bao giờ nhắc một mình.
+  return out.slice(0, 2).map(l => chain?.shove && l.endsWith(`dùng ${chain.go}.`) ? brief(l.replace(/\.$/, ` áp sát, nối ${chain.then} ngay.`), l) : l);
 }
 
+/** Đường hai người của tướng mở giao tranh: địch lao vào đồng đội mà đội không mạnh hơn thì giữ chiêu để đẩy ra, còn lại thì nói bắt ai, lúc nào. Mỗi chiêu chỉ giao một việc. */
+function openerLines(data, draft, {even, heard}) {
+  const p = botPlan(coreOf(data), draft);
+  if (!p) return null;
+  const {go, then, kind, shove, prey, mate, still, slips, guard, stop, rush} = p, who = mate ?? 'đồng đội', slip = slips.find(x => x.who === prey), told = x => heard.includes(`${x.key} của ${x.who}`) || heard.includes(`${x.who} dùng ${x.key}`), into = of => `dùng ${mine(go, of)} áp sát ${prey}, nối ${mine(then, of)} ngay`;
+  if (rush && even) {
+    const seen = rush.pull ? `${rush.who} kéo được ${who} bằng ${rush.key}` : `${rush.who} dùng ${rush.key} lao vào ${who}`, [key, act] = shove ? [go, `đẩy ${rush.who} ra xa`] : [then, `${VERB[kind]} ${rush.who}`];
+    return [`Khi ${seen}, ${`dùng ${mine(key, rush.key)} ${act}`} ngay.`, brief(`Chưa mở giao tranh khi ${rush.who} còn ${rush.key}: ${who} cần ${mine(key, rush.key)} để thoát.`)];
+  }
+  const block = stop && !told(stop) ? stop.kind === 'ground' ? `Chờ ${stop.who} dùng ${stop.key} rồi mới dùng ${mine(go, stop.key)} áp sát ${prey}: chiêu này chặn mọi chiêu lướt ở gần.` : brief(`Chờ ${stop.who} dùng ${stop.key} rồi mới ${into(stop.key)}: chiêu này ${VERB[stop.kind]} được bạn giữa đường.`, `Chờ ${stop.who} dùng ${stop.key} rồi mới ${into(stop.key)}.`)
+    : null, veil = guard && !told(guard) ? brief(`Chờ ${guard.who} dùng ${guard.key} rồi mới ${into(guard.key)}: chiêu này chặn khống chế.`, `Chờ ${guard.who} dùng ${guard.key} rồi mới ${into(guard.key)}.`) : null;
+  const flee = slip && brief(`Chờ ${prey} dùng ${slip.key} rồi mới ${into(slip.key)}: ${prey} không còn chiêu để thoát khi hết khống chế.`, `Chờ ${prey} dùng ${slip.key} rồi mới ${into(slip.key)}.`), free = still && brief(`${prey} không có chiêu thoát: ${into()} khi ${prey} tiến lên.`);
+  // Câu thứ hai không dạy lại cách nối chiêu: nó nói vì sao nhắm người này, hoặc lúc nào mới bắt được người kia.
+  const other = slips.find(x => x.who !== prey), why = still ? `Nhắm ${prey} trước: tướng này không có chiêu thoát.` : slip && `Chỉ bắt ${prey} khi ${prey} đã dùng ${slip.key}: còn chiêu này thì ${prey} thoát ngay khi hết khống chế.`;
+  const lead = veil ?? block ?? flee ?? free, first = lead ? [lead, other ? `Chỉ bắt ${other.who} khi ${other.who} đã dùng ${other.key}.` : lead === veil || lead === block ? why : null].filter(Boolean) : [];
+  if (!first.length) first.push(`${into()[0].toUpperCase()}${into().slice(1)} khi ${prey} tiến lên trước lính.`);
+  return first.length < 2 && shove ? [...first, `Dùng ${go} mà không nối ${then} thì ${prey} bị đẩy ra xa ${who}: chỉ làm vậy để giữ khoảng cách.`] : first;
+}
 /** Đường hai người: người có chiêu nguy hiểm nhất được nói trước, sau đó tới người còn lại nếu có điều khác đáng nói. */
-export function duoLines(data, {me, lane}, across, {losing = false, heard = ''} = {}) {
+export function duoLines(data, draft, across, {losing = false, even = losing, heard = ''} = {}) {
+  const {me, lane} = draft;
   if (!own(data, me)) return null;
+  const open = openerLines(data, draft, {even, heard});
+  if (open) return open;
   const heat = n => { const p = lanePlan(coreOf(data), me, n, lane); return (p?.sharp[0]?.w ?? 0) + (p?.still ? 0.2 : 0); }, out = [];
   for (const n of [...across].sort((a, b) => heat(b) - heat(a))) { const l = laneLines(data, {me, lane}, n, {losing, heard: [heard, ...out].join(' ').trim()}); if (l?.length) out.push(l[0]); }
   return out.length ? out : null;

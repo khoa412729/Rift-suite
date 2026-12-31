@@ -28,9 +28,9 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 **Quyết định của chủ dự án sau [#80](https://github.com/khoa412729/Rift-suite/pull/80).** Tạm dừng trang bị tại `95fe22e` ([CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52873935674) đạt 4/4). Sau khi Riot phát hành bản 8.0 của Tốc Chiến, xử lý chung [các tồn đọng trang bị đã ghi trong Core](../core/README.md#giới-hạn-dữ-liệu-trang-bị-trước-80) với thay đổi của bản mới. Đo lại độ bao phủ, kiểm các cơ chế còn ước lượng và tương tác nhiều món. Giữ mốc 1.367/1.367 theo hướng thực tế và 1.365/1.367 theo cách chấm cũ để đối chiếu.
 
-**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
+**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan và Alistar còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
 - Xem lại bộ đồ gốc, giày, ngọc, phép, bộ khi thắng thế, khi thua thế và bộ thứ hai theo 8.0.
-- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan cần viết đề mới.
+- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan và Alistar cần viết đề mới.
 - Chấm lại cả đề trước trận và trong trận, vì câu mua món tiếp theo cũng đổi theo.
 
 ### Kiểm định Core từ #63 (30/12/2026, giờ Việt Nam)
@@ -121,7 +121,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Chủ dự án yêu cầu xử lý hết PR còn sót. [#74](https://github.com/khoa412729/Rift-suite/pull/74) khép nhóm trang bị. [#62](https://github.com/khoa412729/Rift-suite/pull/62) đóng, không gộp: so từng mục với `011ee97` thì 10/13 dữ kiện trùng, 3 dữ kiện còn lại (Ambessa, Fiddlesticks, Vayne) đã có bản đầy đủ hơn, các tệp kiểm thử đều có mặt hoặc rộng hơn.
 - Phần duy nhất của #62 chưa có là đọc dòng hút máu trong ghi chú bản vá. Đã đưa vào `lab/revise.js`: phân biệt hút máu từ kỹ năng, hút máu vật lý và hút máu toàn phần, không đổi nhầm khi hai loại trùng số. Dòng chỉ ghi "hồi máu" nay cũng đổi được phần hồi theo sát thương của Camille, Fiddlesticks, Lee Sin.
 - Chủ dự án bỏ yêu cầu kiểm chứng trong game. Các câu yêu cầu thử, quay hay đo trong trận đã gỡ khỏi tài liệu này và `core/README.md`, chỗ nguồn còn mâu thuẫn ghi là giả định.
-- Akshan ở chặng 8 làm xong cùng ngày, trừ trang bị.
+- Akshan và Alistar ở chặng 8 làm xong cùng ngày, trừ trang bị.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -633,7 +633,7 @@ Trước khi làm tiếp từng tướng, 576 chiêu và 144 nội tại trong C
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.
 
-**Akshan xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan lại, làm sau bản 8.0 vì bản đó có thể đổi nhiều món. Khi đó các tướng đã làm trước cũng được làm lại trang bị, xem [Đang ở đâu](#đang-ở-đâu). Tướng kế tiếp là Alistar, chỉ bắt đầu khi chủ dự án bảo.
+**Akshan và Alistar xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của hai tướng này lại, làm sau bản 8.0 vì bản đó có thể đổi nhiều món. Khi đó các tướng đã làm trước cũng được làm lại trang bị, xem [Đang ở đâu](#đang-ở-đâu). Tướng kế tiếp là Ambessa, chỉ bắt đầu khi chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -648,6 +648,7 @@ Cách làm cho mỗi tướng:
 | Ahri (giữa) | 40/40 | 25/25 | Đề riêng, lần chấm đầu: 13/24 và 3/7 |
 | Akali (giữa) | 41/41 | 25/25 | Đề riêng, lần chấm đầu: 16/25 và 4/7 |
 | Akshan (giữa) | 46/46 | 27/27 | Đề riêng, lần chấm đầu: 16/27 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Alistar (hỗ trợ) | 38/38 | 26/26 | Đề riêng, lần chấm đầu: 10/26 và 5/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -698,6 +699,17 @@ Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Y
 - Việc của bạn và câu cuối trận của xạ thủ đổi theo hai đội; trước đây mỗi câu giống hệt nhau ở mọi trận. Khi đang mạnh, xạ thủ đã làm xong được nêu bắt ai, bằng chiêu nào và giữ chiêu nào để thoát.
 
 Ba chỗ trong đề và luật được sửa vì ra đề sai. Đề Akshan 37 đòi nhắc hồi sinh lúc kém người, trái luật kém người thì chỉ dặn cách rút (Codex phát hiện khi soát #82). Đề Akshan 16 đòi tên người phải hạ nằm ở nhiệm vụ, trong khi Lee Sin của đội đó áp sát được tuyến sau nên nhiệm vụ đúng là giữ khoảng cách. Luật chung cấm câu "ngừng đánh thường" với tướng dựa vào chiêu nay không áp cho người gây sát thương đều từ xa: hơn nửa sát thương của Akshan đến từ đòn đánh, nên chiêu né đòn đánh của Nilah vẫn phải nhắc.
+
+**Alistar đã làm đổi những gì cho cả suite** (Alistar là tướng hỗ trợ đỡ đòn đầu tiên được làm trọn; phần nào ghi "đã làm trọn" thì chỉ áp cho tướng có trong `DONE`):
+- Hai chiêu đi liền nhau: Lab nhận ra người đánh gần có chiêu áp sát rồi khống chế tại chỗ (`chainOf` trong `lab/lane.js`), và chiêu áp sát nào còn đẩy mục tiêu ra xa. Chiêu đẩy đi luôn được nhắc cùng chiêu nối.
+- Đường hai người của tướng mở giao tranh đã làm trọn (`botPlan`): bắt ai, chờ chiêu thoát nào, ai chặn được cú áp sát hay che khống chế cho mục tiêu, và khi nào phải giữ chiêu để đẩy Leona, Nautilus hay Pyke khỏi xạ thủ. Người đang bám trên đồng đội như Yuumi không được chọn làm mục tiêu.
+- Giao tranh của mọi tướng bảo vệ: hai chiêu khống chế chia cho hai người áp sát, chiêu cuối phải đứng vận của địch (Samira, Katarina) được dành sẵn một chiêu để ngắt. Phần nhiệm vụ, câu giao tranh, bảng mục tiêu và thẻ từng tướng địch cùng theo một cách chia.
+- Chiêu tự giải khống chế (Alistar): nêu dành cho chiêu nào của ai. Hất tung, đẩy và kéo không được tính vì lúc đó không dùng chiêu được.
+- Cuối trận của người bảo vệ và người mở giao tranh đổi theo hai đội; trước đây câu này giống nhau ở mọi trận.
+- Hỗ trợ không còn được dặn tự dọn lính. Hỗ trợ đỡ đòn đang yếu thì đứng cạnh người cần giữ, không mở giao tranh.
+- Đã được giao đứng cạnh đồng đội thì không còn câu phối hợp nào chờ bạn áp sát, như câu quả cầu của Orianna.
+
+Một đề được sửa vì ra đề sai. Đề Alistar 11 đòi mọi câu nhắc chiêu 1 và chiêu 2 phải khác nhau khi đổi đối thủ, trong khi câu phối hợp với Jinx nói về đồng đội: hai trận trong đề vẫn là Jinx nên câu đó giống nhau là đúng.
 
 ## Luật giữ hướng
 

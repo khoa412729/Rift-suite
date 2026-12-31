@@ -192,7 +192,57 @@ const AKSHAN_LIVE = [
   {id: 'Akshan 38', group: 'Akshan, trong trận', say: 'Zed mạnh, Jinx vắng mặt: kém người thì rút, không bảo dồn hạ ai', d: shan('Zed'), live: {self: 'ahead', foe: 'Zed', away: ['Jinx']}, want: o => !/hồi sinh|dồn hạ|[Bb]ắt Zed/.test(`${o.now} ${o.fight}`)},
 ];
 
+// Alistar: hỗ trợ đánh gần, gần như không gây sát thương. W nhắm thẳng, húc tới rồi đẩy mục tiêu ra xa; Q hất tung mọi người đứng quanh mình. W nối Q ngay thì mục tiêu bị hất tung tại chỗ, W một mình thì đẩy mục tiêu về phía địch.
+// Vì vậy mỗi trận chỉ có hai cách dùng: W nối Q để mở giao tranh, hoặc giữ Q và W để đẩy kẻ áp sát khỏi xạ thủ. E phải đánh trúng nhiều lần mới làm choáng. R giải khống chế và giảm 55–75% sát thương trong 7 giây.
+// Trang bị để tới sau bản 8.0 (chủ dự án, 31/12/2026) nên bộ này không hỏi về trang bị.
+const cow = (dragon, support, foes, mates) => clash('Alistar', 'support', {dragon, support, ...foes}, mates), herd = (t, mates) => clash('Alistar', 'support', t, mates);
+/** Đội không có ai khác mở giao tranh được: việc đó là của Alistar. */
+const LONE = {baron: 'Teemo', jungle: 'Kindred', mid: 'Ziggs', dragon: 'Jinx'}, COMBO = /(?<![\p{L}'])W(?![\p{L}'])[^.]*(?<![\p{L}'])Q(?![\p{L}'])/u;
+/** Một câu có nhắc chiêu của mình (Q hoặc W) và tên `who`. */
+const using = (text, who, keys = ['Q', 'W']) => text.split(/(?<=\.) /).some(l => l.includes(who) && keys.some(k => key(k).test(l.replace(new RegExp(`(?<![\\p{L}'])[QWER](?![\\p{L}']) của ${who}|${who}(?: đã| vừa)? (?:dùng|còn) [QWER](?![\\p{L}'])`, 'gu'), ''))));
+const ALISTAR = [
+  {id: 'Alistar 1', group: 'Alistar, đi đường', say: 'Xạ thủ địch không có chiêu thoát: nói rõ húc ai bằng W nối Q', each: [cow('Ashe', 'Lulu'), cow('Jhin', 'Soraka'), cow('Varus', 'Nami')], want: o => o.early.split(/(?<=\.) /).some(l => COMBO.test(l) && /Ashe|Jhin|Varus|Lulu|Soraka|Nami/.test(l))},
+  {id: 'Alistar 2', group: 'Alistar, đi đường', say: 'Ezreal, Lucian, Tristana: chờ chiêu lướt rồi mới vào, vì hết hất tung là họ thoát ngay', each: [cow('Ezreal', 'Karma'), cow('Lucian', 'Nami'), cow('Tristana', 'Lulu')], want: o => names(o.early, 'Ezreal', 'E') || names(o.early, 'Lucian', 'E') || names(o.early, 'Tristana', 'W')},
+  {id: 'Alistar 3', group: 'Alistar, đi đường', say: 'Janna: Q hất tung chặn được cú húc, phải chờ Q', d: cow('Ashe', 'Janna'), want: o => names(o.early, 'Janna', 'Q')},
+  {id: 'Alistar 4', group: 'Alistar, đi đường', say: 'Morgana: E chặn khống chế cho xạ thủ, phải chờ E', d: cow('Jhin', 'Morgana'), want: o => names(o.early, 'Morgana', 'E')},
+  {id: 'Alistar 5', group: 'Alistar, đi đường', say: 'Poppy: W chặn chiêu lướt nên chặn cú húc', d: cow('Jhin', 'Poppy'), want: o => names(o.early, 'Poppy', 'W')},
+  {id: 'Alistar 6', group: 'Alistar, đi đường', say: 'Sivir: E chặn một chiêu, phải chờ E hoặc húc người còn lại', d: cow('Sivir', 'Lulu'), want: o => names(o.early, 'Sivir', 'E')},
+  {id: 'Alistar 7', group: 'Alistar, đi đường', say: 'Leona, Nautilus, Pyke lao vào Jinx: nói dùng Q hoặc W đẩy họ ra', each: [['Leona', cow('Draven', 'Leona')], ['Nautilus', cow('Lucian', 'Nautilus')], ['Pyke', cow('Draven', 'Pyke')]].map(x => x[1]), want: o => ['Leona', 'Nautilus', 'Pyke'].some(n => using(o.early, n))},
+  {id: 'Alistar 8', group: 'Alistar, đi đường', say: 'Samira: Q hoặc W ngắt chiêu cuối', d: cow('Samira', 'Lulu'), want: o => using(o.brief, 'Samira') && /ngắt/.test(o.brief)},
+  {id: 'Alistar 9', group: 'Alistar, đi đường', say: 'Không bảo dọn lính bằng chiêu: Alistar là hỗ trợ, lính là của Jinx', each: [cow('Ashe', 'Leona'), cow('Draven', 'Pyke'), cow('Ashe', 'Janna')], want: o => !/(^|\. )Dọn lính/.test(o.early)},
+  {id: 'Alistar 10', group: 'Alistar, đi đường', say: 'Không lặp câu chung "W nối Q khi xạ thủ địch tiến lên ăn lính" ở hai cặp khác nhau', d: cow('Ashe', 'Lulu'), other: cow('Ezreal', 'Karma'), want: (o, p) => !(/khi xạ thủ địch tiến lên ăn lính/.test(o.early) || /khi xạ thủ địch tiến lên ăn lính/.test(p.early))},
+  // Đề sửa một lần: bản đầu tính cả câu phối hợp với Jinx (Q rồi bẫy E). Câu đó nói về đồng đội, hai trận này vẫn là Jinx nên giống nhau là đúng.
+  {id: 'Alistar 11', group: 'Alistar, đi đường', say: 'Cặp đối thủ khác thì câu nói về Q và W của mình khác', d: cow('Ashe', 'Lulu'), other: cow('Draven', 'Leona'), want: (o, p) => { const l = x => x.early.split(/(?<=\.) /).filter(t => (key('W').test(t) || key('Q').test(t)) && !/^Bạn .*Jinx .*nối tiếp/.test(t)); return l(o).length > 0 && l(p).length > 0 && !l(o).some(t => l(p).includes(t)); }},
+  {id: 'Alistar 12', group: 'Alistar, đường và rừng', say: 'Rừng nhà tới gank: nói thứ tự khống chế của hai người', d: cow('Ashe', 'Lulu'), want: o => o.brief.split(/(?<=\.) /).some(l => /gank/.test(l) && /Vi/.test(l) && (key('Q').test(l) || key('W').test(l)))},
+
+  {id: 'Alistar 13', group: 'Alistar, nhiệm vụ', say: 'Không ai khác mở giao tranh được: việc của bạn là mở giao tranh', d: herd(STILL, LONE), want: o => /[Mm]ở giao tranh/.test(o.title)},
+  {id: 'Alistar 14', group: 'Alistar, nhiệm vụ', say: 'Đội đã có Ornn mở giao tranh, địch có ba người lao vào: ở lại giữ Jinx', d: herd(TEAMS.physical), want: o => /Jinx/.test(o.title)},
+  {id: 'Alistar 15', group: 'Alistar, nhiệm vụ', say: 'Không giao việc kết liễu hay gây sát thương', each: [herd({}), herd(TEAMS.tanks), herd(STILL), herd(STILL, LONE)], want: o => !/Kết liễu|Dồn sát thương|Hạ tướng/.test(o.title)},
+
+  {id: 'Alistar 16', group: 'Alistar, giao tranh', say: 'Mở giao tranh: W nối Q lên người không có chiêu thoát', d: herd(STILL, LONE), want: o => o.fight.split(/(?<=\.) /).some(l => COMBO.test(l) && /Annie|Ashe|Soraka/.test(l))},
+  {id: 'Alistar 17', group: 'Alistar, giao tranh', say: 'Giữ Jinx: chia Q và W cho hai kẻ áp sát, không chỉ nhắc Q', d: herd(TEAMS.physical), want: o => key('Q').test(o.fight) && key('W').test(o.fight) && /Zed|Kha'Zix|Pyke/.test(o.fight)},
+  {id: 'Alistar 18', group: 'Alistar, giao tranh', say: 'W một mình đẩy mục tiêu ra xa đồng đội: phải dặn nối Q ngay khi mở giao tranh', d: herd(STILL, LONE), want: o => /nối[^.]*Q|Q[^.]*(?:ngay|liền)/.test(o.fight)},
+  {id: 'Alistar 19', group: 'Alistar, giao tranh', say: 'Địch nhiều khống chế: giữ R để giải khống chế, nêu chiêu nào của ai', d: herd(TEAMS.control), want: o => o.brief.split(/(?<=\.) /).some(l => key('R').test(l) && /giải/.test(l) && LOCKS.some(([who, k]) => names(l, who, k)))},
+  {id: 'Alistar 20', group: 'Alistar, giao tranh', say: 'Katarina, Samira, Fiddlesticks: giữ Q hoặc W để ngắt chiêu cuối', each: [herd({mid: 'Katarina'}), herd({dragon: 'Samira'}), herd({jungle: 'Fiddlesticks'})], want: o => o.brief.split(/(?<=\.) /).some(l => /ngắt/.test(l) && (key('Q').test(l) || key('W').test(l)) && /Katarina|Samira|Fiddlesticks/.test(l))},
+  {id: 'Alistar 21', group: 'Alistar, giao tranh', say: 'Poppy và Janna: chiêu chặn được cú húc phải được nhắc khi mở giao tranh', d: herd({...STILL, support: 'Janna'}, LONE), other: herd({...STILL, jungle: 'Poppy'}, LONE), want: (o, p) => names(o.brief, 'Janna', 'QR') && names(p.brief, 'Poppy', 'W')},
+  {id: 'Alistar 22', group: 'Alistar, giao tranh', say: 'Yasuo cùng đội: hất tung thì Yasuo dùng R nối tiếp', d: herd({}, {mid: 'Yasuo'}), want: o => /Yasuo/.test(o.brief) && /hất tung/.test(o.brief)},
+  {id: 'Alistar 23', group: 'Alistar, giao tranh', say: 'Được giao ở lại giữ Jinx thì không câu nào nói bạn áp sát địch', d: herd(TEAMS.physical), want: o => !/khi bạn áp sát/.test(o.fight)},
+  {id: 'Alistar 24', group: 'Alistar, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: herd(TEAMS.physical), other: herd(STILL, LONE), want: (o, p) => o.frame !== p.frame && o.title !== p.title},
+  {id: 'Alistar 25', group: 'Alistar, giao tranh', say: 'Câu cuối trận không phải một câu dùng cho mọi đội hình', d: herd(TEAMS.physical), other: herd(TEAMS.kiting), want: (o, p) => !(/Luôn ở cạnh chủ lực/.test(o.brief) && /Luôn ở cạnh chủ lực/.test(p.brief))},
+  {id: 'Alistar 26', group: 'Alistar, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [herd({}), herd(TEAMS.tanks), herd(STILL, LONE)], want: o => !/Alistar/.test(o.brief.replace(/Alistar, hỗ trợ/, ''))},
+];
+const ALISTAR_LIVE = [
+  {id: 'Alistar 30', group: 'Alistar, trong trận', say: 'Zed mạnh: dùng Q hoặc W đẩy Zed khỏi Jinx, không bảo tránh đấu tay đôi', d: herd({mid: 'Zed'}), live: {foe: 'Zed'}, want: o => using(`${o.now} ${o.fight}`, 'Zed') && !/đấu tay đôi/.test(o.now)},
+  {id: 'Alistar 31', group: 'Alistar, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: herd(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(o.now, 'Malphite', 'R')},
+  {id: 'Alistar 32', group: 'Alistar, trong trận', say: 'Katarina mạnh: giữ Q hoặc W để ngắt chiêu cuối', d: herd({mid: 'Katarina'}), live: {foe: 'Katarina'}, want: o => using(`${o.now} ${o.fight}`, 'Katarina') && /ngắt/.test(`${o.now} ${o.fight}`)},
+  {id: 'Alistar 33', group: 'Alistar, trong trận', say: 'Xạ thủ Ashe mạnh: nói cách bắt Ashe bằng W nối Q cùng đồng đội', d: herd(STILL), live: {foe: 'Ashe'}, want: o => using(o.now, 'Ashe')},
+  {id: 'Alistar 34', group: 'Alistar, trong trận', say: 'Đang yếu: không tự mở giao tranh, đứng cạnh ai', d: herd(STILL, LONE), live: {self: 'behind'}, want: o => /Jinx/.test(o.now + o.fight) && !/Mở giao tranh khi/.test(o.fight)},
+  {id: 'Alistar 35', group: 'Alistar, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình, có nhắc chiêu', d: herd({}), live: {self: 'ahead'}, want: o => ['Q', 'W', 'R'].some(k => key(k).test(o.now))},
+  {id: 'Alistar 36', group: 'Alistar, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: herd(TEAMS.tanks), other: herd(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  {id: 'Alistar 37', group: 'Alistar, trong trận', say: 'Kém hai người: chỉ có cách rút, dùng Q hoặc W chặn kẻ đuổi theo, không mở giao tranh', d: herd({}), live: {away: ['Ornn', 'Vi']}, want: o => (key('Q').test(o.fight) || key('W').test(o.fight)) && !/[Mm]ở giao tranh/.test(o.fight)},
+];
+
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

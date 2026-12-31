@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {gankPlan, lanePlan, mainOf, slipOf, roamPlan} from '../lane.js';
+import {botPlan, chainOf, gankPlan, lanePlan, mainOf, slipOf, roamPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -143,4 +143,29 @@ test('tàng hình để đi lại: đảo tới đường có người không c�
   assert.equal(roam('Ahri', {dragon: 'Ashe'}), null, 'không có chiêu tàng hình để đi lại');
   assert.equal(roam('Akshan', {}), null);
   assert.equal(roamPlan(core, {me: 'Akshan', lane: 'dragon', allies: {}, enemies: {baron: 'Garen'}}), null, 'chỉ đường giữa mới tới được cả hai bên');
+});
+
+const bot = (me, us, them) => botPlan(core, {me, lane: 'support', allies: {dragon: us}, enemies: {dragon: them[0], support: them[1]}});
+test('người đánh gần có chiêu lướt tới và chiêu khống chế tại chỗ: hai chiêu đó đi liền nhau, biết chiêu lướt có đẩy mục tiêu đi hay không', () => {
+  assert.deepEqual(chainOf(core, 'Alistar'), {go: 'W', then: 'Q', kind: 'knockup', shove: true});
+  assert.deepEqual(chainOf(core, 'Leona'), {go: 'E', then: 'Q', kind: 'stun', shove: false});
+  for (const n of ['Jinx', 'Lulu', 'Garen']) assert.equal(chainOf(core, n), null, n);
+});
+test('đường hai người của tướng mở giao tranh: nhắm người không có chiêu thoát, nói rõ chiêu nào cản được mình', () => {
+  const a = bot('Alistar', 'Jinx', ['Ashe', 'Soraka']);
+  assert.equal(a.prey, 'Ashe'); assert.equal(a.still, true); assert.equal(a.guard, null); assert.equal(a.stop, null); assert.equal(a.rush, null);
+  assert.equal(bot('Alistar', 'Jinx', ['Ezreal', 'Karma']).slips.find(x => x.who === 'Ezreal').key, 'E');
+  assert.deepEqual(bot('Alistar', 'Jinx', ['Jhin', 'Morgana']).guard, {who: 'Morgana', key: 'E'});
+  assert.deepEqual(bot('Alistar', 'Jinx', ['Ashe', 'Janna']).stop, {who: 'Janna', key: 'Q', kind: 'knockup'});
+  assert.deepEqual(bot('Alistar', 'Jinx', ['Ashe', 'Lulu']).stop, {who: 'Lulu', key: 'W', kind: 'polymorph'});
+  assert.deepEqual(bot('Alistar', 'Jinx', ['Jhin', 'Poppy']).stop, {who: 'Poppy', key: 'W', kind: 'ground'});
+});
+test('đường hai người: địch có người lao vào hay kéo xạ thủ thì chỉ ra người đó và chiêu nào', () => {
+  assert.deepEqual(bot('Alistar', 'Jinx', ['Draven', 'Leona']).rush, {who: 'Leona', key: 'E', pull: false});
+  assert.deepEqual(bot('Alistar', 'Jinx', ['Lucian', 'Nautilus']).rush, {who: 'Nautilus', key: 'Q', pull: true});
+  assert.equal(bot('Alistar', 'Jinx', ['Draven', 'Blitzcrank']).rush.pull, true);
+  assert.equal(bot('Lulu', 'Jinx', ['Draven', 'Leona']), null, 'không có cặp chiêu này thì không kết luận');
+});
+test('tướng đang bám trên người đồng đội thì không chọn làm mục tiêu để áp sát', () => {
+  assert.equal(bot('Alistar', 'Jinx', ['Zeri', 'Yuumi']).prey, 'Zeri');
 });

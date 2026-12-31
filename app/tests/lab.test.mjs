@@ -174,8 +174,10 @@ test('gợi ý chọn và phần đối thủ nói rõ chiêu nào', () => {
   const p = makePlan(data, draft({lane: 'support', me: 'Alistar', allies: {dragon: 'Sivir'}, enemies: {mid: 'Katarina', dragon: 'Ashe', support: 'Blitzcrank'}}));
   const row = n => p.threats.find(t => t.name === n);
   assert.match(row('Katarina').tip, /Q.*ngắt R/);
-  assert.ok(p.threats.filter(t => t.tip).length >= 2 && p.threats.every(t => t.text), JSON.stringify(p.threats.map(t => t.tip)));
-  const slots = p.threats.map(t => t.tip?.match(/^(?:Giữ|Dùng) ([QWER]) /)?.[1]).filter(Boolean);
+  // Alistar đã làm trọn: câu người chơi thấy là câu tính từ bộ chiêu (`met`), không phải câu viết chung.
+  const tips = p.threats.map(t => t.met?.[0] ?? t.tip);
+  assert.ok(tips.filter(Boolean).length >= 2 && p.threats.every(t => t.text), JSON.stringify(tips));
+  const slots = tips.map(t => t?.match(/^(?:Giữ|Dùng) ([QWER]) /)?.[1]).filter(Boolean);
   assert.equal(new Set(slots).size, slots.length, 'mỗi chiêu của mình chỉ dặn dành cho một địch');
 });
 
