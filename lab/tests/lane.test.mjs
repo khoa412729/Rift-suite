@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, mainOf, slipOf, roamPlan, flowOf, raidPlan, stillOf} from '../lane.js';
+import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, mainOf, slipOf, roamPlan, flowOf, raidPlan, stillOf, streamOf} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -232,4 +232,20 @@ test('chiêu cuối bắn từ xa ở đường mình và sang đường khác: 
   const far = d => (({to, prey}) => [to, prey])(bowPlan(core, d));
   assert.deepEqual(far(DUO('Jhin', 'Soraka')), ['mid', 'Orianna']); assert.deepEqual(far(DUO('Jhin', 'Soraka', {}, {baron: 'Nasus', mid: 'Zed'})), ['baron', 'Nasus']);
   assert.equal(bowPlan(core, {...DUO('Jhin', 'Soraka'), me: 'Jinx'}), null);
+});
+test('chiêu chính phải đứng vận: ai có, chiêu nào giữ mục tiêu trong tầm', () => {
+  assert.deepEqual(streamOf(core, 'Aurelion Sol', 'mid'), {key: 'Q', lure: 'E', kind: 'pull'}); assert.deepEqual(streamOf(core, 'Fiddlesticks', 'jungle'), {key: 'W', lure: 'Q', kind: 'fear'});
+  for (const [n, l] of [['Sion', 'baron'], ['Ahri', 'mid'], ['Annie', 'mid']]) assert.equal(streamOf(core, n, l), null, n);
+});
+test('đứng vận chiêu trước một đối thủ: chiêu nào ngắt được, và họ áp sát bằng gì', () => {
+  const at = foe => vs('Aurelion Sol', foe, 'mid').stream, cut = foe => at(foe).cut?.key ?? null;
+  assert.deepEqual(['Ahri', 'Syndra', 'Veigar', 'Kassadin', 'Orianna', 'Zed'].map(cut), ['E', 'E', 'E', 'Q', 'R', null]);
+  assert.equal(cut('Lissandra'), 'R', 'chỉ có chiêu cuối ngắt được'); assert.equal(cut('Norra'), 'W', 'đẩy sang cõi khác cũng ngắt được'); assert.equal(cut('Lux'), null, 'trói chân không ngắt chiêu đang vận');
+  assert.equal(at('Mel').out, null, 'không trúng chiêu trong chốc lát rồi đứng nguyên chỗ cũ thì chưa thoát'); assert.equal(at('Vladimir').out, 'W'); assert.equal(at('Ezreal').out, 'E');
+  assert.equal(at('Fizz').comes, 'Q'); assert.equal(at('Orianna').comes, null); assert.equal(vs('Ahri', 'Zed', 'mid').stream, null);
+});
+
+test('chiêu áp sát của đối thủ: chiêu kéo từ xa không được tính là lao tới', () => {
+  const comes = foe => vs('Aurelion Sol', foe, 'mid').stream.comes;
+  assert.deepEqual(['Aatrox', 'Blitzcrank', 'Renekton', 'Akali', 'Zed', 'Braum', 'Talon'].map(comes), ['E', null, 'E', 'E', 'W', null, 'Q']);
 });

@@ -55,3 +55,8 @@ test('khống chế tích sẵn trước tướng địch đang mạnh: lúc nà
   const plan = (enemies, foe) => openPlan(core, draft('Annie', {...SOFT, mid: 'Orianna', ...enemies}), foe);
   assert.equal(plan({jungle: 'Olaf'}, 'Olaf').bar.key, 'R'); assert.deepEqual([plan({mid: 'Katarina'}, 'Katarina').halt.by, plan({mid: 'Katarina'}, 'Katarina').halt.kind], ['R', 'knockup']);
 });
+test('phải đứng vận chiêu chính và có chiêu giữ mục tiêu: lúc nào khống chế không có tác dụng, giữ chiêu cuối để ngắt ai', () => {
+  const plan = (enemies, foe) => openPlan(core, draft('Aurelion Sol', {...SOFT, mid: 'Orianna', ...enemies}), foe);
+  const o = plan({jungle: 'Olaf'}, 'Olaf'); assert.deepEqual([o.pin.key, o.bar.key, o.halt], ['E', 'R', null]);
+  const k = plan({mid: 'Katarina'}, 'Katarina'); assert.deepEqual([k.halt.by, k.halt.key, k.halt.bow], ['R', 'R', true]); assert.equal(plan({}, 'Orianna').bar, null);
+});

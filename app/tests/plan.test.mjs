@@ -305,3 +305,21 @@ test('chiêu cuối đã được giao việc thì câu giao việc luôn có m�
   assert.match(m.phases.find(p => p.id === 'late').lines.map(l => l.text).join('\n'), job);
   assert.match(live.clash.lines.join('\n'), job);
 });
+
+test('phải đứng vận chiêu chính: chiêu cuối chỉ có một việc, đồng đội khống chế cả nhóm là lúc vận chiêu, chiêu lướt để thoát', () => {
+  const at = (foes, support = 'Lulu') => plan('mid', 'Aurelion Sol', ['Ornn', 'Vi', null, 'Jinx', support], foes), of = (p, id) => p.phases.find(x => x.id === id).lines.join(' '), all = p => lines(p).concat(p.worry ? [p.worry.fix] : []).join(' ');
+  const group = at(['Smolder', 'Olaf', 'Viktor', 'Draven', 'Jarvan IV']); assert.match(of(group, 'fight'), /Dùng R khi cả \S+ và \S+ đều trong tầm/); assert.doesNotMatch(all(group), /bạn nối R|giữ R để tự vệ/); assert.match(of(group, 'fight'), /uy trì Q ngay khi Ornn khống chế cả nhóm bằng R/);
+  const stop = at(["Kha'Zix", 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']); assert.match(of(stop, 'fight'), /Giữ R để ngắt R của Katarina/); assert.match(stop.worry.fix, /giữ W để thoát/); assert.doesNotMatch(all(stop), /giữ [ER] để tự vệ/);
+});
+
+test('chiêu cuối có việc thì phần giao tranh luôn nói việc đó, kể cả khi còn nhiều lời dặn khác', () => {
+  for (const [me, lane] of [['Ashe', 'dragon'], ['Aurelion Sol', 'mid']]) {
+    let jobs = 0;
+    for (let i = 40; i < 90; i++) {
+      const d = randomDraft(i, {full: true}), {[lane]: _, ...allies} = {...d.allies, [d.lane]: d.me}, f = fightLines(data, {...d, lane, me, allies});
+      if (new Set([me, ...Object.values(allies), ...Object.values(d.enemies)]).size < 10 || !f?.once) continue;
+      jobs++; assert.ok(f.lines.some(l => /(?<!\p{L})R(?! của (?!bạn))/u.test(l)), `${me}, trận ${i}: ${f.lines.join(' ‖ ')}`);
+    }
+    assert.ok(jobs > 20, `${me}: ${jobs}`);
+  }
+});

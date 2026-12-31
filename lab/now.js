@@ -49,10 +49,10 @@ export function facePlan(core, draft, foe) {
   return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe)};
 }
 
-/** Người mở giao tranh, hoặc người có khống chế tích sẵn, trước một tướng địch: giữ lượt sau để ngắt chiêu của người này (`halt`) hay chiêu nào của người này làm khống chế mất tác dụng (`bar`). Không thuộc hai loại này thì trả về null. */
+/** Người mở giao tranh, người có khống chế tích sẵn, hoặc người phải giữ mục tiêu lại để đứng vận chiêu, trước một tướng địch: giữ lượt sau để ngắt chiêu của người này (`halt`) hay chiêu nào của người này làm khống chế mất tác dụng (`bar`). Không thuộc các loại này thì trả về null. */
 export function openPlan(core, draft, foe) {
   const p = known(core, draft.me) && known(core, foe) ? clashPlan(core, draft) : null;
-  return p?.pin && (p.job === 'open' && p.style !== 'shield' || p.load) ? {pin: p.pin, halt: p.halt?.who === foe ? p.halt : null, bar: p.spoil.find(x => x.who === foe && x.kind === 'immune') ?? null} : null;
+  return p?.pin && (p.job === 'open' && p.style !== 'shield' || p.load || p.stream?.lure) ? {pin: p.pin, halt: p.halt?.who === foe ? p.halt : null, bar: p.spoil.find(x => x.who === foe && x.kind === 'immune') ?? null} : null;
 }
 
 /** Hai chiêu khống chế của hỗ trợ đỡ đòn đang dành cho ai, trừ `foe`: người áp sát và người có chiêu phải ngắt, hoặc mục tiêu khi được giao mở giao tranh. */
