@@ -642,7 +642,7 @@ Cách làm cho mỗi tướng:
 | Aatrox (Baron, rừng) | 39/39 | 25/25 | Đề riêng, lần chấm đầu: 6/23 và 4/7 |
 | Ahri (giữa) | 40/40 | 25/25 | Đề riêng, lần chấm đầu: 13/24 và 3/7 |
 | Akali (giữa) | 41/41 | 25/25 | Đề riêng, lần chấm đầu: 16/25 và 4/7 |
-| Akshan (giữa) | 46/46 | 26/26 | Đề riêng, lần chấm đầu: 16/27 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Akshan (giữa) | 46/46 | 27/27 | Đề riêng, lần chấm đầu: 16/27 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -688,11 +688,11 @@ Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Y
 - Đi đường: người đánh xa không còn được dặn dùng chiêu thoát duy nhất để cấu rỉa; Corki và Vladimir cũng theo luật này. Gặp người đánh xa thì chờ họ hết chiêu lướt rồi mới áp sát, gặp người đánh gần thì chỉ tiến lên trao đổi.
 - Chiêu phải móc vào địa hình (chiêu 3 của Akshan và Camille, từ `anchor` trong Core) không còn được dặn dùng để né.
 - Đảo đường: tướng đi đường giữa có chiêu tàng hình để đi lại được chỉ rõ nên sang đường nào, vì ai, đồng đội nào khống chế trước (`roamPlan` trong `lab/lane.js`).
-- Hồi sinh đồng đội: Lab chỉ ra ai dễ hạ gục ai nhất, rồi dặn hạ đúng kẻ đó để đồng đội hồi sinh. Khi đội kém đúng một người, tab Trong trận cũng nhắc.
+- Hồi sinh đồng đội: Lab chỉ ra ai dễ hạ gục ai nhất, rồi dặn hạ đúng kẻ đó để đồng đội hồi sinh. Tab Trong trận nhắc điều này khi đủ người giao tranh; kém người thì chỉ dặn cách rút.
 - Giao tranh của mọi tướng gây sát thương đều từ xa: nêu chiêu chặn được cú lướt để thoát (Poppy, Vex, Taliyah), và nêu ai có thể chắn chiêu cuối khóa mục tiêu từ rất xa (Akshan, Caitlyn). Bạn đang yếu thì câu đầu luôn là đi sau đồng đội.
 - Việc của bạn và câu cuối trận của xạ thủ đổi theo hai đội; trước đây mỗi câu giống hệt nhau ở mọi trận. Khi đang mạnh, xạ thủ đã làm xong được nêu bắt ai, bằng chiêu nào và giữ chiêu nào để thoát.
 
-Hai chỗ trong đề và luật được sửa vì ra đề sai. Đề Akshan 16 đòi tên người phải hạ nằm ở nhiệm vụ, trong khi Lee Sin của đội đó áp sát được tuyến sau nên nhiệm vụ đúng là giữ khoảng cách. Luật chung cấm câu "ngừng đánh thường" với tướng dựa vào chiêu nay không áp cho người gây sát thương đều từ xa: hơn nửa sát thương của Akshan đến từ đòn đánh, nên chiêu né đòn đánh của Nilah vẫn phải nhắc.
+Ba chỗ trong đề và luật được sửa vì ra đề sai. Đề Akshan 37 đòi nhắc hồi sinh lúc kém người, trái luật kém người thì chỉ dặn cách rút (Codex phát hiện khi soát #82). Đề Akshan 16 đòi tên người phải hạ nằm ở nhiệm vụ, trong khi Lee Sin của đội đó áp sát được tuyến sau nên nhiệm vụ đúng là giữ khoảng cách. Luật chung cấm câu "ngừng đánh thường" với tướng dựa vào chiêu nay không áp cho người gây sát thương đều từ xa: hơn nửa sát thương của Akshan đến từ đòn đánh, nên chiêu né đòn đánh của Nilah vẫn phải nhắc.
 
 ## Luật giữ hướng
 

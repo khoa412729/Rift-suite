@@ -134,7 +134,7 @@ function aimOf(core, me, lane, foes) {
 /** Chiêu hồi sinh đồng đội khi hạ được kẻ vừa hạ gục họ. */
 export const avenges = (core, me) => known(core, me) ? own(kitOf(core, me)).find(({f}) => has(f, 'avenge'))?.key ?? null : null;
 /** Tướng địch dễ hạ gục người đứng sau nhất: người áp sát được tuyến sau đứng trước, không có thì người dồn sát thương mạnh nhất, tính cả việc tự tới được nơi hay không. */
-export function killerOf(core, foes, up = () => 1) {
+function killerOf(core, foes, up = () => 1) {
   const [diver] = diversOf(core, foes).sort((a, b) => b.w * up(b.who) - a.w * up(a.who));
   return diver?.who ?? foes.map(([l, n]) => ({n, r: role(core, n, l)})).map(({n, r}) => ({n, w: (r.burst + r.harm * 0.6) * (0.5 + r.reach) * up(n)})).sort((a, b) => b.w - a.w)[0]?.n ?? null;
 }

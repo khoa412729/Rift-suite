@@ -187,7 +187,9 @@ const AKSHAN_LIVE = [
   {id: 'Akshan 34', group: 'Akshan, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh', d: shan('Zed'), live: {self: 'behind'}, want: o => /Zed/.test(o.now)},
   {id: 'Akshan 35', group: 'Akshan, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình', d: shan('Annie'), live: {self: 'ahead'}, want: o => ['Q', 'E', 'R'].some(k => key(k).test(o.now))},
   {id: 'Akshan 36', group: 'Akshan, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: hook(TEAMS.tanks), other: hook(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
-  {id: 'Akshan 37', group: 'Akshan, trong trận', say: 'Zed mạnh, Jinx vừa gục: hạ Zed thì Jinx hồi sinh', d: shan('Zed'), live: {foe: 'Zed', away: ['Jinx']}, want: o => revives(`${o.now} ${o.fight}`, /Zed/, /Jinx/)},
+  // Ban đầu đòi nhắc hồi sinh khi Jinx vắng mặt. Sửa: kém người thì chỉ dặn cách rút, không giao mục tiêu để hạ; lời nhắc này thuộc về lúc đủ người giao tranh.
+  {id: 'Akshan 37', group: 'Akshan, trong trận', say: 'Zed mạnh, đủ người: Zed hạ Jinx thì hạ Zed để Jinx hồi sinh', d: shan('Zed'), live: {foe: 'Zed'}, want: o => revives(`${o.now} ${o.fight}`, /Zed/, /Jinx/)},
+  {id: 'Akshan 38', group: 'Akshan, trong trận', say: 'Zed mạnh, Jinx vắng mặt: kém người thì rút, không bảo dồn hạ ai', d: shan('Zed'), live: {self: 'ahead', foe: 'Zed', away: ['Jinx']}, want: o => !/hồi sinh|dồn hạ|[Bb]ắt Zed/.test(`${o.now} ${o.fight}`)},
 ];
 
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */

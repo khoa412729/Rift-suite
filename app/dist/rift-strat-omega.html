@@ -4099,7 +4099,7 @@ away: melee ? null : fleeOf(core, me), snare: melee ? null : snareOf(core, me, f
 };
 }
 
-return {pinOf, airOf, goOf, fleeOf, spoilOf, answerOf, diversOf, catchOf, styleOf, canOpen, leadOf, avenges, killerOf, clashPlan};
+return {pinOf, airOf, goOf, fleeOf, spoilOf, answerOf, diversOf, catchOf, styleOf, canOpen, leadOf, avenges, clashPlan};
 })();
 const $src_shop = (() => {
 const TANK = ['tank', 'tsup', 'tpeel'];
@@ -5496,8 +5496,8 @@ return {baronOf, groundOf, dragonOf, SLOW_BARON, baronLosses, firstObjectives, r
 const $lab_now = (() => {
 const {baronLosses} = $lab_epic;
 const {known, kitOf, most} = $lab_unit;
-const {HARD, offers, strikeOf, swell, trouble} = $lab_fight;
-const {answerOf, avenges, catchOf, clashPlan, diversOf, fleeOf, killerOf, leadOf, pinOf} = $lab_clash;
+const {HARD, offers, strikeOf, trouble} = $lab_fight;
+const {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, pinOf} = $lab_clash;
 const {mainOf} = $lab_lane;
 const {attaches, leaveOf, ridePlan} = $lab_aid;
 const {role} = $lab_role;
@@ -5516,8 +5516,7 @@ return p?.host ? {host: p.host, shield: p.shield, slow} : {alone: true};
 const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, draft, star) : null, [usual = null] = catchOf(core, foes.flatMap(([, n]) => trouble(core, me, n)).filter(x => x.group === 'lock')), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab]).find(a => a.kind !== 'dodge') ?? null : null;
 const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), run = away && flee !== answer?.key ? {key: flee, fast: false} : (key => key && {key, fast: true})(rushOf(core, me, [answer?.key])), pin = pinOf(core, me);
 const stop = pin && !pin.dash && !pin.ally && (HARD.includes(pin.kind) || ['root', 'push'].includes(pin.kind)) && ![answer?.key, run?.key].includes(pin.key) ? pin : null, {slow} = offers(core, me);
-const lost = Object.values(draft.lost ?? {}), back = avenges(core, me) && lost.length === 1 && foes.length === mates.length + 2 ? {who: killerOf(core, foes, swell(draft.strong ?? [])), mate: lost[0]} : null;
-return {avenge: back, grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
+return {grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
 }
 
 const endsOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return key === 'R' && f.has.has('aimed') && !f.has.has('channel') && !f.has.has('untouchable') && (f.has.has('finish') || f.has.has('reset') || f.damage.some(d => d.terms.some(t => t.unit === 'miss'))) ? key : null; };
@@ -7122,6 +7121,7 @@ first = brief(`${act}: ${reason}.`, `${act}.`); bare = `${act}.`; task = focus; 
 const shields = x => x.kind === 'wall' && pin && !shoot && thin && x.who !== t;
 const caught = !(shoot && !divers.length && !weak) && catcher && !heard(catcher) && [1 + Math.min(1, catcher.w * 0.4), evade(catcher, wall)];
 const more = rank([
+live && !weak && p.avenge && [1.7, avengeLine(p.avenge)],
 p.known > 2 && !p.front && [2, TROUBLE.front], p.last && !heard(p.last) && [1.8, `Khi ${p.last.who} dùng ${p.last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`], caught,
 p.snare && !heard(p.snare) && [1.65, SPOIL.ground(p.snare, null, away)], p.snipe && thin && !weak && [1.4, snipeLine(p.snipe, t)],
 ...p.spoil.filter(x => x !== cleared && SPOIL[x.kind] && x.kind !== 'ground' && (!heard(x) || shields(x)) && (x.kind === 'wall' ? shoot || pin : pin && !shoot || x.who === divers[0]?.who)).slice(0, 1).map(x => [x.w, heard(x) ? `${x.key} của ${x.who} chắn được cho cả ${t}: chờ chiêu này hết rồi mới dùng ${pin.key}.` : SPOIL[x.kind](x, x.kind === 'wall' && shoot ? null : pin?.key)]),
@@ -7133,8 +7133,9 @@ p.curb && !heard(p.curb) && [1.25, curbLine(p.curb)], shoot && (divers.length ||
 return {lines: [first, ...more], bare, task, lasts: shoot ? shootLater(p, catcher, home) : laterLine(p), ...shoot && {deed: `Gây sát thương đều từ ${helper ? `cạnh ${helper}` : sturdy ? `sau ${sturdy}` : 'xa'}, ${divers.length ? `sống sót khi ${who} áp sát` : thin ? `hạ ${t} khi ${t} vào tầm` : 'hạ tướng đứng gần nhất trước'}.`}, kind: shoot ? 'carry' : 'cast', guard: {act: guardKey ? `Giữ ${pin.key} chờ sẵn` : 'Đề phòng', who: [], rush: p.divers.map(x => x.who), why: null}};
 }
 const snipeLine = ({key, by}, t) => brief(`Dùng ${key} kết liễu ${t} khi ${t} thấp máu, ${by ? `chọn góc không bị ${by} chắn` : 'chọn góc không có ai chắn'}: chiêu này trúng người đầu tiên.`, `Dùng ${key} kết liễu ${t} khi ${t} thấp máu${by ? `, tránh để ${by} chắn` : ''}.`);
+const avengeLine = ({who, mate}) => `${who} vừa hạ gục ${mate} thì dồn hạ ${who} ngay để ${mate} hồi sinh.`;
 function shootLater({target: t, thin, divers, avenge}, catcher, home) {
-if (avenge) return brief(`Thời gian chờ hồi sinh lúc này rất dài: ${avenge.who} vừa hạ gục ${avenge.mate} thì dồn hạ ${avenge.who} ngay để ${avenge.mate} hồi sinh.`, `${avenge.who} vừa hạ gục ${avenge.mate} thì dồn hạ ${avenge.who} ngay để ${avenge.mate} hồi sinh.`);
+if (avenge) return brief(`Thời gian chờ hồi sinh lúc này rất dài: ${avenge.who} vừa hạ gục ${avenge.mate} thì dồn hạ ${avenge.who} ngay để ${avenge.mate} hồi sinh.`, avengeLine(avenge));
 if (divers.length) return laterLine({target: t, thin, divers});
 if (catcher) return `Không đi trước đội khi ${catcher.who} còn ${catcher.key}: bị bắt lúc này rất dễ dẫn tới thua trận.`;
 return thin ? `Ép trụ từ sau ${home ?? 'đồng đội'}, hạ ${t} khi ${t} tiến lên giữ trụ.` : `Hạ tướng đỡ đòn cần nhiều thời gian: đánh liên tục từ sau ${home ?? 'đồng đội'}, không tiến lên trước.`;
@@ -7934,10 +7935,9 @@ const p = inCore(data, draft.me) ? leavePlan(coreOf(data), draft) : null;
 if (!p) return null;
 if (p.alone) return {title: 'Ở lại căn cứ', lines: ['Không còn ai để bám: ở lại căn cứ, bám ngay người đầu tiên trở lại.']};
 if (p.host) return {title: `Giúp ${p.host} rút lui`, lines: [`Bám ${p.host}, dùng ${p.shield} để chặn sát thương trong lúc ${p.host} rút về trụ.`, p.slow && `Địch đuổi theo thì dùng ${p.slow} để làm chậm cả nhóm, không dùng để mở giao tranh.`].filter(Boolean)};
-const {avenge: v, grab: g, answer: a, run, stop, slow} = p;
+const {grab: g, answer: a, run, stop, slow} = p;
 return {title: 'Rút về trụ', lines: [
 g && (a ? a.kind === 'immune' ? `Giữ ${a.key} để không bị ${g.key} của ${g.who} khống chế trong lúc rút.` : `Giữ ${a.key} để ${ANSWER[a.kind]} ${g.key} của ${g.who} trong lúc rút.` : `Rút trước khi ${g.who} vào tầm: ${g.key} của ${g.who} ${catches(g.kind, 'người đang rút')}.`),
-v && brief(`${v.who} vừa hạ gục ${v.mate} mà đuổi theo quá sâu thì dồn hạ ${v.who}: ${v.mate} hồi sinh, đội đủ người trở lại.`, `${v.who} vừa hạ gục ${v.mate} mà đuổi quá sâu thì dồn hạ ${v.who} để ${v.mate} hồi sinh.`),
 run && (run.fast ? `Dùng ${run.key} để tăng tốc và rút về trụ.` : `Dành ${run.key} để thoát thân, không dùng để lao vào địch.`),
 stop ? `Dùng ${stop.key} ${VERB[stop.kind]} người đuổi theo gần nhất.` : slow && `Dùng ${slow} làm chậm người đuổi theo gần nhất.`,
 ].filter(Boolean).slice(0, 3)};
@@ -8836,7 +8836,7 @@ const spare = (scene, covered) => scene && {...scene, lines: scene.lines.filter(
 function runLive(data, m, live) {
 const {draft} = m, core = data.core && coreOf(data), power = live.ally && core ? role(core, live.ally, Object.keys(draft.allies).find(l => draft.allies[l] === live.ally))?.harm : 0, strong = [live.foe, power >= CARRIES && live.ally].filter(Boolean), at = {...draft, strong}, plan = strong.length ? makePlan(data, at) : m.plan, advice = [], add = (tag, about, lines) => lines.filter(Boolean).map(s => toYou(draft.me, s)).forEach((text, i) => { if (!advice.some(x => x.text === text)) advice.push({tag: i ? null : tag, about, text}); });
 const numbers = numbersPlan(core, at, live.away), {mode, prize, smite} = numbers, verdict = m.them.length ? situation(numbers) : null;
-const solo = numbers.reason === 'solo', here = side => Object.fromEntries(Object.entries(draft[side]).filter(([, n]) => !live.away.includes(n))), now = {...at, allies: here('allies'), enemies: here('enemies'), lost: Object.fromEntries(Object.entries(draft.allies).filter(([, n]) => live.away.includes(n))), live: true, leave: mode === 'leave' || mode === 'wait', weak: live.self === 'behind'}, foes = Object.keys(now.enemies).length;
+const solo = numbers.reason === 'solo', here = side => Object.fromEntries(Object.entries(draft[side]).filter(([, n]) => !live.away.includes(n))), now = {...at, allies: here('allies'), enemies: here('enemies'), live: true, leave: mode === 'leave' || mode === 'wait', weak: live.self === 'behind'}, foes = Object.keys(now.enemies).length;
 const moment = live.away.length ? makePlan(data, now) : plan;
 const fed = live.foe && !live.away.includes(live.foe) && !solo && mode !== 'take' ? whenFed(data, now, moment, live.foe, m.loadout?.spells) : null;
 const counter = live.foe && live.away.length ? answerTo(data, at, live.foe) : fed;

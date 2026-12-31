@@ -78,7 +78,9 @@ function farLines(p, heard, live, weak) {
   // Phần đi đường đã dặn chờ tường chắn đạn của đối thủ; trong giao tranh tường đó còn che cho mục tiêu của mình.
   const shields = x => x.kind === 'wall' && pin && !shoot && thin && x.who !== t;
   const caught = !(shoot && !divers.length && !weak) && catcher && !heard(catcher) && [1 + Math.min(1, catcher.w * 0.4), evade(catcher, wall)];
+  // Trước trận câu này nằm ở phần cuối trận; trong trận thì phần đó không hiện.
   const more = rank([
+    live && !weak && p.avenge && [1.7, avengeLine(p.avenge)],
     p.known > 2 && !p.front && [2, TROUBLE.front], p.last && !heard(p.last) && [1.8, `Khi ${p.last.who} dùng ${p.last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`], caught,
     p.snare && !heard(p.snare) && [1.65, SPOIL.ground(p.snare, null, away)], p.snipe && thin && !weak && [1.4, snipeLine(p.snipe, t)],
     ...p.spoil.filter(x => x !== cleared && SPOIL[x.kind] && x.kind !== 'ground' && (!heard(x) || shields(x)) && (x.kind === 'wall' ? shoot || pin : pin && !shoot || x.who === divers[0]?.who)).slice(0, 1).map(x => [x.w, heard(x) ? `${x.key} của ${x.who} chắn được cho cả ${t}: chờ chiêu này hết rồi mới dùng ${pin.key}.` : SPOIL[x.kind](x, x.kind === 'wall' && shoot ? null : pin?.key)]),
@@ -91,9 +93,10 @@ function farLines(p, heard, live, weak) {
 }
 /** Chiêu cuối khóa mục tiêu từ rất xa: kết liễu ai, và ai đứng giữa thì hỏng. */
 const snipeLine = ({key, by}, t) => brief(`Dùng ${key} kết liễu ${t} khi ${t} thấp máu, ${by ? `chọn góc không bị ${by} chắn` : 'chọn góc không có ai chắn'}: chiêu này trúng người đầu tiên.`, `Dùng ${key} kết liễu ${t} khi ${t} thấp máu${by ? `, tránh để ${by} chắn` : ''}.`);
+const avengeLine = ({who, mate}) => `${who} vừa hạ gục ${mate} thì dồn hạ ${who} ngay để ${mate} hồi sinh.`;
 /** Cuối trận của người gây sát thương đều từ xa: hồi sinh được đồng đội thì đó là việc đáng giá nhất, sau đó là ai bắt được mình. */
 function shootLater({target: t, thin, divers, avenge}, catcher, home) {
-  if (avenge) return brief(`Thời gian chờ hồi sinh lúc này rất dài: ${avenge.who} vừa hạ gục ${avenge.mate} thì dồn hạ ${avenge.who} ngay để ${avenge.mate} hồi sinh.`, `${avenge.who} vừa hạ gục ${avenge.mate} thì dồn hạ ${avenge.who} ngay để ${avenge.mate} hồi sinh.`);
+  if (avenge) return brief(`Thời gian chờ hồi sinh lúc này rất dài: ${avenge.who} vừa hạ gục ${avenge.mate} thì dồn hạ ${avenge.who} ngay để ${avenge.mate} hồi sinh.`, avengeLine(avenge));
   if (divers.length) return laterLine({target: t, thin, divers});
   if (catcher) return `Không đi trước đội khi ${catcher.who} còn ${catcher.key}: bị bắt lúc này rất dễ dẫn tới thua trận.`;
   return thin ? `Ép trụ từ sau ${home ?? 'đồng đội'}, hạ ${t} khi ${t} tiến lên giữ trụ.` : `Hạ tướng đỡ đòn cần nhiều thời gian: đánh liên tục từ sau ${home ?? 'đồng đội'}, không tiến lên trước.`;

@@ -13,10 +13,9 @@ export function leaveLines(data, draft) {
   if (!p) return null;
   if (p.alone) return {title: 'Ở lại căn cứ', lines: ['Không còn ai để bám: ở lại căn cứ, bám ngay người đầu tiên trở lại.']};
   if (p.host) return {title: `Giúp ${p.host} rút lui`, lines: [`Bám ${p.host}, dùng ${p.shield} để chặn sát thương trong lúc ${p.host} rút về trụ.`, p.slow && `Địch đuổi theo thì dùng ${p.slow} để làm chậm cả nhóm, không dùng để mở giao tranh.`].filter(Boolean)};
-  const {avenge: v, grab: g, answer: a, run, stop, slow} = p;
+  const {grab: g, answer: a, run, stop, slow} = p;
   return {title: 'Rút về trụ', lines: [
     g && (a ? a.kind === 'immune' ? `Giữ ${a.key} để không bị ${g.key} của ${g.who} khống chế trong lúc rút.` : `Giữ ${a.key} để ${ANSWER[a.kind]} ${g.key} của ${g.who} trong lúc rút.` : `Rút trước khi ${g.who} vào tầm: ${g.key} của ${g.who} ${catches(g.kind, 'người đang rút')}.`),
-    v && brief(`${v.who} vừa hạ gục ${v.mate} mà đuổi theo quá sâu thì dồn hạ ${v.who}: ${v.mate} hồi sinh, đội đủ người trở lại.`, `${v.who} vừa hạ gục ${v.mate} mà đuổi quá sâu thì dồn hạ ${v.who} để ${v.mate} hồi sinh.`),
     run && (run.fast ? `Dùng ${run.key} để tăng tốc và rút về trụ.` : `Dành ${run.key} để thoát thân, không dùng để lao vào địch.`),
     stop ? `Dùng ${stop.key} ${VERB[stop.kind]} người đuổi theo gần nhất.` : slow && `Dùng ${slow} làm chậm người đuổi theo gần nhất.`,
   ].filter(Boolean).slice(0, 3)};
