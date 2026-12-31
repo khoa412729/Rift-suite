@@ -49,7 +49,21 @@ export const ENTRIES = Object.entries(data.builds).flatMap(([me, by]) => Object.
 
 /** Chấm `build(draft)`, mặc định là bộ trang bị app đang khuyên. */
 export function gradeGear(build = d => makeBuild(data, d), entries = ENTRIES) {
-  return entries.flatMap(e => { const base = shape(makeBuild(data, {me: e.me, lane: e.lane, allies: {}, enemies: {}}, 'base')); return Object.keys(WANT).filter(team => WANT[team][e.kind]).map(team => { const o = shape(build(draftOf(e.me, e.lane, team))); return {...e, team, o, ok: Boolean(WANT[team][e.kind](o, base))}; }); });
+  return entries.flatMap(e => {
+    const empty = {me:e.me, lane:e.lane, allies:{}, enemies:{}};
+    const base = shape(makeBuild(data,empty,'base'));
+    // Giữ danh sách câu và nhóm thống kê theo bộ gốc. Chấm theo hướng đã chọn,
+    // dùng bộ chưa điều chỉnh của hướng đó để đo số lần thay món.
+    return Object.keys(WANT).filter(team => WANT[team][e.kind]).map(team => {
+      const plan = build(draftOf(e.me,e.lane,team)), o = shape(plan);
+      const ref = plan.useAlt ? shape(makeBuild(data,empty,'alt')) : base;
+      if (ref.type !== o.type) throw new Error('Sai hướng trang bị ' + e.me + ' ' + e.lane);
+      const ruleKind = WANT[team][kindOf(ref.type)] ? kindOf(ref.type) : e.kind;
+      const legacyOk = Boolean(WANT[team][e.kind](o,base));
+      const ok = Boolean(WANT[team][ruleKind](o,ref));
+      return {...e,team,o,ruleKind,legacyOk,ok};
+    });
+  });
 }
 export function table(rows, by = 'kind') {
   const teams = Object.keys(WANT), cell = l => l.length ? `${l.filter(x => x.ok).length}/${l.length}` : '';
