@@ -108,6 +108,9 @@ function farLines(p, heard, live, weak) {
     p.curb && !heard(p.curb) && [1.25, curbLine(p.curb)], shoot && (divers.length || catcher) && [thin ? 0.9 : 1.35, thin ? p.divers.some(d => d.who === t) ? `Khi ${t} đã lao vào và dùng hết chiêu, dồn sát thương vào ${t}.` : `Đánh tướng đứng gần nhất, chuyển sang ${t} khi ${t} vào tầm.` : 'Địch không có mục tiêu mỏng: đánh tướng đứng gần nhất, không tiến sâu.'],
     !shoot && p.opener && !weak && [1, `Để ${p.opener.who} mở giao tranh bằng ${p.opener.key}, sau đó bạn mới dồn chiêu.`], p.saver && (p.saver.who !== helper || !watch || !divers.length) && [0.95, SAVES[p.saver.kind](p.saver)],
   ]);
+  // Màn hình chỉ hiện ba câu đầu: chiêu cuối đã được giao việc thì câu giao việc phải nằm trong đó.
+  const duty = p.volley ? volleyLine(p.volley, t) : stop ? HOLDS.bow(stop) : null, place = more.indexOf(duty);
+  if (place > 1) more.splice(1, 0, ...more.splice(place, 1));
   return {lines: [first, ...more], spent: p.volley?.key ?? stop?.by ?? null, bare, task, lasts: shoot ? shootLater(p, catcher, home) : laterLine(p), ...shoot && {deed: `Gây sát thương đều từ ${helper ? `cạnh ${helper}` : sturdy ? `sau ${sturdy}` : 'xa'}, ${divers.length ? `sống sót khi ${who} áp sát` : thin ? `hạ ${t} khi ${t} vào tầm` : 'hạ tướng đứng gần nhất trước'}.`}, kind: shoot ? 'carry' : 'cast', guard: {act: guardKey ? `Giữ ${pin.key} chờ sẵn` : 'Đề phòng', who: [], rush: p.divers.map(x => x.who), why: null}};
 }
 /** Chiêu cuối khống chế bắn từ rất xa để mở giao tranh: nhắm ai, chờ chiêu nào, ai đứng chắn được. */

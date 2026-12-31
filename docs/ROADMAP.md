@@ -757,6 +757,7 @@ Một đề được sửa vì ra đề sai. Đề Annie 24 đòi câu phối h�
 - Đường Rồng: hai đối thủ cùng không có chiêu thoát thì gộp thành một câu, và hỗ trợ địch không còn bị gọi là "tiến lên ăn lính". Người còn chiêu thoát vẫn được nhắc chờ chiêu đó dù đã có câu về người đi cùng.
 - Chiêu soi từ xa (`scoutOf`): dặn soi lối nào trước mục tiêu đầu tiên và để tìm ai.
 - Chiêu phản đạn của Mel nay được tính là chiêu làm hỏng khống chế là đạn bay.
+- Chiêu cuối đã được giao việc thì câu giao việc luôn nằm trong ba câu giao tranh được hiện, dù có lời cảnh báo quan trọng hơn (Codex tìm ra ở đội không có người đỡ đòn gặp Skarner và Miss Fortune).
 - Đường Rồng, mọi tướng: câu dặn đẩy lính rồi tới hang nay nêu tên hỗ trợ đi cùng, câu cắm mắt nêu tên người đi rừng của địch, vì hai câu cũ giống nhau ở hơn sáu phần mười số trận.
 
 Các chỗ sửa trong bộ đề: đề 13 đặt Orianna ở cả hai đội, là trận không thể có, nay đội địch dùng Veigar (cả các đề khác cùng đội hình này). Đề 16 và 28 cũng để một tướng ở cả hai đội, nay thay bằng Jhin và Veigar. Đề 17 đạt nhầm vì đọc chiêu cuối của Soraka thành của mình, nay loại chiêu cuối của người khác ra. Đề 21 trượt vì bộ chấm coi dấu chấm trong "Dr. Mundo" là hết câu. Đề 9 trượt vì câu về chiêu của Lulu bị đọc thành chiêu của mình.

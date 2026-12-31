@@ -297,3 +297,11 @@ test('chiêu cuối khống chế bắn từ xa: mỗi trận một việc, khô
 test('đường Rồng: người có chiêu thoát vẫn được nhắc chờ chiêu đó, kể cả khi đã nói về người đi cùng', () => {
   assert.match(plan('dragon', 'Ashe', ['Ornn', 'Vi', 'Orianna', null, 'Lulu'], ['Garen', 'Lee Sin', 'Ahri', 'Tristana', 'Soraka']).phases.find(x => x.id === 'early').lines.join(' '), /Tristana dùng W/);
 });
+
+test('chiêu cuối đã được giao việc thì câu giao việc luôn có mặt trong phần giao tranh, trước trận và trong trận', () => {
+  // Thiếu người đỡ đòn, Skarner bắt được từ xa: hai lời cảnh báo này quan trọng hơn nhưng không được đẩy mất việc của chiêu cuối.
+  const enemies = {baron: "Cho'Gath", jungle: 'Skarner', mid: 'Gragas', dragon: 'Miss Fortune', support: 'Zilean'}, m = runMatch(data, stateOf(draft({lane: 'dragon', me: 'Ashe', allies: {baron: 'Teemo', jungle: 'Diana', mid: 'Annie', support: 'Karma'}, enemies})));
+  const job = /Giữ chiêu cuối để ngắt chiêu cuối của Miss Fortune/, live = runLive(data, m, {team: 'even', self: 'even', foe: null, ally: null, away: [], bought: []});
+  assert.match(m.phases.find(p => p.id === 'late').lines.map(l => l.text).join('\n'), job);
+  assert.match(live.clash.lines.join('\n'), job);
+});
