@@ -1,5 +1,6 @@
 // Đấu một với một ở đường hoặc trong rừng: chiêu chính của mình là gì, địch làm chiêu đó trượt hay mất tác dụng bằng chiêu nào,
 // chiêu nào của địch đáng tránh nhất và mình né được không. Trả về kết luận kèm nguyên nhân, không viết câu.
+import {attaches} from './aid.js';
 import {once, known, kitOf, most, mid, unit, damageValue, usualOf} from './unit.js';
 import {role} from './role.js';
 import {HARD, LOCK, isThin, lands, lasts, leansOnAttacks, trouble} from './fight.js';
@@ -85,6 +86,30 @@ export function lanePlan(core, me, foe, lane) {
     plate: plate?.key ?? null, plateHit: plate?.hit ?? false,
     first: main?.lock && has(passive.f, 'guard', 'immune') ? HARD.includes(main.lock) || main.lock === 'push' ? main.lock : null : null, sharp: sharpOf(core, me, foe),
   };
+}
+
+/** Bộ chiêu mở giao tranh của người đánh gần: `go` nhắm thẳng hoặc bắn trúng rồi lướt tới, `then` khống chế ngay tại chỗ (`kind`). `shove`: `go` còn đẩy mục tiêu ra xa nên phải nối `then` liền. */
+export const chainOf = (core, me) => once(core, `chain ${me}`, () => {
+  const kit = basic(kitOf(core, me)), kind = f => HARD.filter(k => has(f, k)).sort((a, b) => LOCK[b] * lasts(f, b) - LOCK[a] * lasts(f, a))[0];
+  const go = unit(core, me, []).range < FAR && kit.find(({f}) => has(f, 'dash') && has(f, 'aimed', 'needshit') && !has(f, 'ally', 'back', 'needsAir', 'reset'));
+  const [then] = go ? kit.filter(({key, f}) => key !== go.key && kind(f) && !has(f, 'cond', 'proc', 'needsAir', 'channel', 'dash')).sort((a, b) => lasts(b.f, kind(b.f)) - lasts(a.f, kind(a.f))) : [];
+  return then ? {go: go.key, then: then.key, kind: kind(then.f), shove: has(go.f, 'push')} : null;
+});
+/** Chiêu thường địch dùng để lao vào hoặc kéo người bên mình ngay từ đầu trận. */
+const rushOf = (core, who) => { const x = basic(kitOf(core, who)).find(({f}) => has(f, 'pull') && has(f, 'shot') || has(f, 'dash') && !has(f, 'ally', 'back') && (has(f, 'aimed', 'needshit') || HARD.some(k => has(f, k)))); return x ? {who, key: x.key, pull: has(x.f, 'pull')} : null; };
+const STOP = 0.6;
+/** Đường hai người của tướng mở giao tranh gần như không gây sát thương: nhắm ai (`prey`), ai chặn được khống chế cho mục tiêu (`guard`), ai chặn được mình giữa đường (`stop`), ai lao vào đồng đội (`rush`). `slips`: chiêu thoát của từng đối thủ. */
+export function botPlan(core, {me, lane, allies, enemies}) {
+  const chain = known(core, me) && ['dragon', 'support'].includes(lane) && role(core, me, lane).harm < 0.3 ? chainOf(core, me) : null, foes = ['dragon', 'support'].map(l => [l, enemies[l]]).filter(([, n]) => n && known(core, n) && !attaches(core, n));
+  if (!chain || !foes.length) return null;
+  const find = (n, ok) => basic(kitOf(core, n)).find(({f}) => ok(f))?.key, veil = f => has(f, 'guard', 'immune') && most(f, 'dr') < 80, slips = foes.flatMap(([, who]) => { const x = slipOf(core, who); return x ? [{who, key: x.key}] : []; });
+  const shield = foes.map(([, who]) => ({who, key: find(who, f => veil(f) && has(f, 'ally'))})).find(x => x.key) ?? null, own = n => { const key = find(n, f => veil(f) && !has(f, 'ally')); return key ? {who: n, key} : null; };
+  const prey = foes.map(([l, n]) => ({n, w: (slips.some(x => x.who === n) ? 0 : 1) + (isThin(core, n, l) ? 0.6 : 0) + role(core, n, l).harm - (own(n) ? 0.3 : 0)})).sort((a, b) => b.w - a.w)[0].n;
+  const ground = foes.map(([, who]) => ({who, key: find(who, f => has(f, 'ground')), kind: 'ground'})).find(x => x.key), block = foes.flatMap(([, n]) => trouble(core, me, n)).filter(x => {
+    const f = x.group === 'lock' && !['P', 'R'].includes(x.key) && kitOf(core, x.who).find(k => k.key === x.key).f;
+    return f && HARD.includes(x.kind) && x.w >= STOP && !has(f, 'hit', 'cond', 'pull');
+  }).sort((a, b) => b.w - a.w)[0], rush = foes.map(([, n]) => rushOf(core, n)).filter(Boolean).sort((a, b) => b.pull - a.pull)[0] ?? null;
+  return {...chain, prey, mate: allies[lane === 'support' ? 'dragon' : 'support'] ?? null, still: stillOf(core, prey), slips, guard: shield ?? own(prey), stop: ground ?? (block ? {who: block.who, key: block.key, kind: block.kind} : null), rush};
 }
 
 /** Chiêu thường bắt được một mục tiêu đang chạy: nhắm thẳng hay kèm lướt thì chắc, phải bắn trúng thì bớt đi, chỉ làm chậm thì yếu nhất. */

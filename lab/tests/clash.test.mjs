@@ -168,3 +168,23 @@ test('chiêu cuối khóa mục tiêu từ rất xa mà người đứng giữa 
   assert.equal(plan('dragon', put('dragon', 'Caitlyn'), FOES).snipe.key, 'R');
   assert.equal(plan('dragon', US, FOES).snipe, null, 'chiêu cuối của Jinx không khóa mục tiêu');
 });
+
+test('hỗ trợ đỡ đòn: có chiêu khống chế thứ hai, chiêu tự giải khống chế và chiêu ngắt được đòn vận sức của địch', () => {
+  const p = plan('support', put('support', 'Alistar'), ['Camille', "Kha'Zix", 'Zed', 'Samira', 'Pyke']);
+  assert.equal(p.job, 'guard'); assert.equal(p.pin.key, 'Q'); assert.deepEqual(p.spare, {key: 'W', kind: 'push'});
+  assert.notEqual(p.divers[0].who, 'Samira'); assert.deepEqual(p.halt, {who: 'Samira', key: 'R', by: 'W'}, 'Q đã dành cho người áp sát');
+  assert.deepEqual(plan('support', put('support', 'Alistar'), ['Garen', 'Amumu', 'Ahri', 'Samira', 'Soraka']).halt?.by, 'Q', 'không ai khác áp sát thì dùng chiêu chắc nhất');
+  assert.equal(plan('support', put('support', 'Alistar'), ['Sion', 'Lee Sin', 'Lux', 'Ashe', 'Soraka']).halt, null, 'cả hai chiêu đã dành cho Lee Sin, không hứa thêm cho Q của Sion');
+  assert.equal(plan('support', put('support', 'Alistar'), FOES).halt, null);
+});
+test('tự giải khống chế: không kể hất tung, đẩy hay kéo vì đang ở trên không thì không giải được', () => {
+  const p = plan('support', put('support', 'Alistar'), ['Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona']), a = p.answers.find(x => x.kind === 'cleanse');
+  assert.equal(a.key, 'R'); assert.ok(a.to.length); assert.ok(a.to.every(x => !['knockup', 'push', 'pull'].includes(x.kind)), JSON.stringify(a.to));
+  assert.equal(plan('baron', put('baron', 'Garen'), ['Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona']).answers.some(x => x.kind === 'cleanse'), false, 'chỉ xóa làm chậm');
+});
+test('không ai khác mở giao tranh được thì hỗ trợ đỡ đòn nhận việc đó, trừ khi đang yếu', () => {
+  const us = ['Teemo', 'Kindred', 'Ziggs', 'Jinx', 'Alistar'], them = ['Garen', 'Lee Sin', 'Annie', 'Ashe', 'Soraka'], p = plan('support', us, them);
+  assert.equal(p.job, 'open'); assert.equal(p.go.shove, true);
+  const {support: me, ...allies} = side(us);
+  assert.equal(clashPlan(core, {lane: 'support', me, allies, enemies: side(them), weak: true}).job, 'guard');
+});

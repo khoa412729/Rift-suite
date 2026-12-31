@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {pressPlan} from '../now.js';
+import {pressPlan, shieldPlan} from '../now.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta};
 const US = {baron: 'Ornn', jungle: 'Vi', dragon: 'Jinx', support: 'Lulu'}, SOFT = {baron: 'Garen', jungle: 'Lee Sin', mid: 'Annie', dragon: 'Ashe', support: 'Soraka'}, WALL = {baron: 'Dr. Mundo', jungle: 'Sion', mid: 'Galio', dragon: "Cho'Gath", support: 'Braum'};
@@ -14,4 +14,18 @@ test('đang mạnh với tướng gây sát thương đều từ xa: bắt ai, b
   assert.equal(pressPlan(core, draft('Akshan', WALL)).thin, false);
   assert.equal(pressPlan(core, draft('Akshan', SOFT, {strong: [p.target]})).fed, true);
   assert.ok(pressPlan(core, draft('Ahri', SOFT)).cast, 'dồn chiêu từ xa vẫn theo cách cũ');
+});
+test('hỗ trợ đỡ đòn đang mạnh trước đội toàn tướng chống chịu cao: không có ai để bắt, có người cần giữ', () => {
+  const at = {me: 'Alistar', lane: 'support', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx'}}, p = pressPlan(core, {...at, enemies: WALL});
+  assert.equal(p.aid, true); assert.equal(p.wall, true); assert.equal(p.behind, null); assert.equal(p.ward, 'Jinx');
+  assert.equal(pressPlan(core, {...at, enemies: SOFT}).wall, false);
+});
+test('hỗ trợ đỡ đòn: hai chiêu khống chế chia cho từng người áp sát, không hứa một chiêu cho hai người', () => {
+  const at = {me: 'Alistar', lane: 'support', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx'}}, use = (enemies, foe) => { const {use, taken} = shieldPlan(core, {...at, enemies}, foe); return {use, taken}; };
+  const two = {baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon: "Kai'Sa", support: 'Katarina'}, one = {...two, support: 'Nami'}, halt = {...one, support: 'Samira'};
+  assert.deepEqual(use(one, 'Lee Sin'), {use: ['Q', 'W'], taken: []});
+  assert.deepEqual(use(two, 'Katarina').use, ['Q']); assert.deepEqual(use(two, 'Lee Sin').use, ['W']);
+  assert.deepEqual(use(halt, 'Lee Sin').use, ['Q'], 'W dành để ngắt chiêu cuối của Samira');
+  const three = use({baron: 'Camille', jungle: 'Lee Sin', mid: 'Katarina', dragon: 'Ashe', support: 'Soraka'}, 'Lee Sin');
+  assert.ok(three.use.length ? !three.taken.length : three.taken.length === 2, JSON.stringify(three));
 });
