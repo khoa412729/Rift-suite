@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {gankPlan, lanePlan, mainOf, slipOf} from '../lane.js';
+import {gankPlan, lanePlan, mainOf, slipOf, roamPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -117,4 +117,30 @@ test('chỉ có giáp thường trực thì không dặn chờ hết giáp sau k
   const c = core.champions.Malphite;
   const x = {...core, champions: {...core.champions, Malphite: {...c, W: c.W.replace('perm:', '')}}};
   assert.equal(lanePlan(x, 'Aatrox', 'Malphite', 'baron').plateHit, false);
+});
+
+test('người đánh xa giữ chiêu thoát duy nhất để thoát: còn chiêu gây sát thương khác thì cấu rỉa bằng chiêu đó', () => {
+  assert.deepEqual([vs('Akshan', 'Annie', 'mid').main.key, vs('Vladimir', 'Annie', 'mid').main.key], ['Q', 'Q']);
+  assert.notEqual(vs('Corki', 'Ashe', 'dragon').main.key, 'W', 'W của Corki là chiêu lướt duy nhất');
+  assert.equal(vs('Aatrox', 'Garen').main.key, 'Q');
+  const p = vs('Akshan', 'Zed', 'mid');
+  assert.deepEqual([p.poke, p.slip, p.step, p.dive], [true, 'W', 'E', 'E'], 'E của Akshan vừa lướt vừa bắn');
+  assert.equal(vs('Ahri', 'Zed', 'mid').poke, false, 'chiêu mở đầu của Ahri phải trúng mới dồn được chiêu');
+  assert.equal(vs('Aatrox', 'Garen').poke, false, 'đánh gần thì không cấu rỉa');
+});
+
+test('chiêu lướt phải móc vào địa hình thì không kịp dùng để né', () => {
+  assert.deepEqual([vs('Akshan', 'Lux', 'mid').tied, vs('Camille', 'Garen').tied, vs('Ahri', 'Lux', 'mid').tied], [true, true, false]);
+  assert.equal(vs('Akshan', 'Vex', 'mid').net, 'P', 'vẫn bị nội tại của Vex chặn');
+});
+
+test('tàng hình để đi lại: đảo tới đường có người không có chiêu thoát, kèm đồng đội khống chế được trước', () => {
+  const roam = (me, them, us = {}) => roamPlan(core, {me, lane: 'mid', allies: {baron: 'Ornn', dragon: 'Jinx', support: 'Lulu', ...us}, enemies: them});
+  const low = roam('Akshan', {baron: 'Camille', dragon: 'Ashe', support: 'Soraka'}), top = roam('Akshan', {baron: 'Garen', dragon: 'Ezreal', support: 'Yuumi'});
+  assert.deepEqual([low.key, low.to, low.still, top.to, top.foe], ['W', 'dragon', true, 'baron', 'Garen']);
+  assert.ok(['Ashe', 'Soraka'].includes(low.foe));
+  assert.equal(top.mate, 'Ornn');
+  assert.equal(roam('Ahri', {dragon: 'Ashe'}), null, 'không có chiêu tàng hình để đi lại');
+  assert.equal(roam('Akshan', {}), null);
+  assert.equal(roamPlan(core, {me: 'Akshan', lane: 'dragon', allies: {}, enemies: {baron: 'Garen'}}), null, 'chỉ đường giữa mới tới được cả hai bên');
 });

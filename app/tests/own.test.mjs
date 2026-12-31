@@ -10,6 +10,7 @@ import {runLive} from '../src/live.js';
 import {leansOnAttacks} from '../../lab/fight.js';
 import {attaches, leaveOf} from '../../lab/aid.js';
 import {role} from '../../lab/role.js';
+import {styleOf} from '../../lab/clash.js';
 import {unit} from '../../lab/unit.js';
 
 /** Những chiêu của `foe` được nhắc trong một đoạn chữ. */
@@ -29,6 +30,8 @@ const shown = m => [
 
 for (const me of DONE) {
   const all = matches(me, 90), core = coreOf(data), rides = attaches(core, me), melee = unit(core, me, []).range < 380;
+  // Người gây sát thương đều từ xa có hơn nửa sát thương từ đòn đánh, nên lời dặn ngừng đánh thường vẫn đúng với họ.
+  const hits = Object.keys(data.builds[me]).some(l => LANES.includes(l) && styleOf(core, me, l) === 'shoot') || leansOnAttacks(core, me);
   test(`${me}: việc của bạn trong trận không phải một câu dùng cho mọi trận`, () => {
     const jobs = new Map();
     for (const m of all) { const j = m.plan.job; jobs.set(j, (jobs.get(j) ?? 0) + 1); }
@@ -97,7 +100,7 @@ for (const me of DONE) {
           const foe = title.split(': ')[1], old = keysIn(said.join(' '), foe);
           assert.ok(!said.includes(text) && !keysIn(text, foe).some(k => old.includes(k)), `${m.them.map(x => x.name)}: ${text} ‖ ${said.filter(l => l.includes(foe)).join(' ‖ ')}`);
         }
-        if (!leansOnAttacks(coreOf(data), me)) assert.doesNotMatch(text, /[Nn]gừng đánh/, text);
+        if (!hits) assert.doesNotMatch(text, /[Nn]gừng đánh/, text);
       }
     }
   });
@@ -106,7 +109,7 @@ for (const me of DONE) {
     for (const m of all) for (const {name} of m.them) {
       const {lines} = enemyCard(data, m, name), of = t => [...t.matchAll(/(chiêu \d|chiêu cuối|[Nn]ội tại) của (?!bạn)/g)].map(x => x[1]);
       if (m.plan.threats.find(t => t.name === name).met?.length) { seen++; assert.equal(lines[0].tag, 'Cách đối phó'); }
-      if (!leansOnAttacks(coreOf(data), me)) for (const l of lines) assert.doesNotMatch(l.text, /[Nn]gừng đánh/, `${name}: ${l.text}`);
+      if (!hits) for (const l of lines) assert.doesNotMatch(l.text, /[Nn]gừng đánh/, `${name}: ${l.text}`);
       const waits = lines.slice(0, 3).filter(l => /^Chờ|^Chỉ giao tranh khi|^Dùng .+ để né/.test(l.text)).flatMap(l => of(l.text).slice(0, 1));
       assert.equal(new Set(waits).size, waits.length, `${name}: ${lines.map(l => l.text).join(' ‖ ')}`);
     }

@@ -1,8 +1,8 @@
 // Lúc trận đang diễn ra: kém người thì rút bằng gì, tướng địch đang mạnh thì giữ chiêu nào cho người đó. Trả về kết luận kèm nguyên nhân, không viết câu.
 import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
-import {HARD, offers, strikeOf, trouble} from './fight.js';
-import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, pinOf} from './clash.js';
+import {HARD, offers, strikeOf, swell, trouble} from './fight.js';
+import {answerOf, avenges, catchOf, clashPlan, diversOf, fleeOf, killerOf, leadOf, pinOf} from './clash.js';
 import {mainOf} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
@@ -13,6 +13,7 @@ const FAST = 20;
 export const rushOf = (core, me, but = []) => own(kitOf(core, me)).filter(({key, f}) => !but.includes(key) && !f.has.has('ally') && most(f, 'ms') >= FAST).sort((a, b) => most(b.f, 'ms') - most(a.f, 'ms'))[0]?.key ?? null;
 
 /** Rút khi kém người: chiêu nào của địch dễ bắt được mình nhất (`grab`), mình hóa giải bằng gì (`answer`), chạy bằng gì (`run`), giữ chân kẻ đuổi theo bằng gì (`stop`).
+ *  `avenge`: kém đúng một người mà mình hồi sinh được người đó khi hạ kẻ đã hạ gục họ. `draft.lost` là những đồng đội vắng mặt, theo đường.
  *  Tướng bám vào đồng đội thì giúp người được bám rút (`host`), còn lại một mình thì `alone`. */
 export function leavePlan(core, draft) {
   const {me, allies, enemies} = draft, foes = here(core, enemies), mates = here(core, allies);
@@ -26,7 +27,8 @@ export function leavePlan(core, draft) {
   // Chiêu cuối và chiêu lướt phải trúng địch là để lao vào, không phải để chạy.
   const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), run = away && flee !== answer?.key ? {key: flee, fast: false} : (key => key && {key, fast: true})(rushOf(core, me, [answer?.key])), pin = pinOf(core, me);
   const stop = pin && !pin.dash && !pin.ally && (HARD.includes(pin.kind) || ['root', 'push'].includes(pin.kind)) && ![answer?.key, run?.key].includes(pin.key) ? pin : null, {slow} = offers(core, me);
-  return {grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
+  const lost = Object.values(draft.lost ?? {}), back = avenges(core, me) && lost.length === 1 && foes.length === mates.length + 2 ? {who: killerOf(core, foes, swell(draft.strong ?? [])), mate: lost[0]} : null;
+  return {avenge: back, grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
 }
 
 /** Chiêu cuối kết liễu người còn ít máu và nhắm thẳng nên không né được. */
@@ -60,6 +62,8 @@ export function pressPlan(core, draft) {
   const p = clashPlan(core, draft), fed = n => Boolean(draft.strong?.includes(n)), main = p && mainOf(core, draft.me, draft.lane);
   // Dồn chiêu từ xa: bắt người mỏng bằng chiêu khống chế; không có ai mỏng thì dọn đường bằng chiêu chính.
   if (main && p.style === 'cast') return {cast: true, target: p.target, thin: p.thin, tool: main.key, pin: p.pin, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
+  // Gây sát thương đều từ xa: vẫn giữ chiêu thoát khi đi bắt người.
+  if (main && p.style === 'shoot') return {shoot: true, target: p.target, thin: p.thin, tool: main.key, away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
   if (!main || !p.melee) return null;
   const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin = p.pin && p.pin.key !== go?.key ? p.pin : null;
   return {target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
