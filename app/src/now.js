@@ -42,7 +42,7 @@ function shieldLines({ward, pin, spare, use, taken, held, open, chain, halt, div
     mine.includes(pin.key) ? `Khi ${foe} áp sát ${who}, dùng ${pin.key} ${VERB[pin.kind]}${push && !last ? ` rồi dùng ${spare.key} ${push}` : ''}.` : push && !last ? `Khi ${foe} áp sát ${who}, dùng ${spare.key} ${push}.`
       : taken.length > 0 && !halt && `${keys} đã dành cho ${join(taken)}: ${who} phải tự giữ khoảng cách với ${foe}.`,
     lock && (free && !busy ? `Giữ ${free} để giải ${lock.key} của ${foe}.` : lock.key === 'R' ? `Chỉ giao tranh khi ${foe} đã dùng R.` : !thin && `Chỉ giao tranh khi ${foe} đã dùng ${lock.key}: chiêu này ${catches(lock.kind, 'bạn')}.`),
-    thin && !dives && !halt && (held.length ? brief(`Chỉ bắt ${foe} khi ${flee ? `${foe} đã dùng ${flee} và ` : ''}${away(held, open)}: ${how}.`, `Chỉ bắt ${foe} khi ${away(held, open)}: ${how}.`) : `Bắt ${foe} cùng đồng đội${flee ? ` khi ${foe} đã dùng ${flee}` : ''}: ${how}.`),
+    thin && !dives && !halt && (held.length ? brief(`Chỉ bắt ${foe} cùng đồng đội khi ${flee ? `${foe} đã dùng ${flee} và ` : ''}${away(held, open)}: ${how}.`, `Chỉ bắt ${foe} cùng đồng đội khi ${away(held, open)}: ${how}.`, `Bắt ${foe} cùng đồng đội khi ${away(held, open)}: ${how}.`) : `Bắt ${foe} cùng đồng đội${flee ? ` khi ${foe} đã dùng ${flee}` : ''}: ${how}.`),
     !thin && !dives && !lock && (other ? `${foe} khó đe dọa ${who}: dành ${keys} cho ${other}.` : `${foe} khó đe dọa ${who}: không dùng ${keys} lên ${foe}.`),
   ].filter(Boolean).slice(0, 2);
 }
