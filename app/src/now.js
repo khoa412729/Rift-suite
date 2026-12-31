@@ -86,10 +86,11 @@ export function faceLines(data, draft, foe, spells = [], lead = '', busy = false
 /** Mục tiêu cũng đang mạnh thì đi bắt cùng đồng đội. */
 const hunt = (t, fed) => `${fed ? 'Cùng đồng đội bắt' : 'Bắt'} ${t}`;
 /** Đang mạnh với bộ chiêu dồn sát thương từ xa. */
-function castLine({target: t, thin, tool, pin, flee, sturdy, fed}, trail) {
+function castLine({target: t, thin, tool, pin, flee, sturdy, renew, second, fed}, trail) {
   const how = pin ? `${pin.load ? 'tích sẵn nội tại, ' : ''}dùng ${pin.key} ${VERB[pin.kind]} rồi dồn chiêu` : 'dồn chiêu ngay khi vào tầm';
   if (!thin) return trail ? `Dọn lính dưới trụ bằng ${tool}, dồn chiêu vào ${t} khi ${t} tiến quá sâu.` : `Vây trụ cùng đội, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính${sturdy ? `, không đứng trước ${sturdy}` : ''}.`;
   const start = trail ? `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu` : `${fed ? hunt(t, fed) : `Chủ động bắt ${t}`}${flee ? ` khi ${t} đã dùng ${flee}` : ''}`;
+  if (renew && second) return brief(`${start}: ${how}, hạ gục xong ${renew} hồi lại ngay, dùng ${renew} chuyển sang ${second}.`, `${start}, hạ gục xong ${renew} hồi lại ngay, dùng ${renew} chuyển sang ${second}.`);
   return brief(`${start}: ${how}, sau đó lấy trụ hoặc Rồng.`, `${start}: ${how}.`);
 }
 /** Đang mạnh với bộ chiêu gây sát thương đều từ xa: vẫn phải giữ chiêu thoát. */

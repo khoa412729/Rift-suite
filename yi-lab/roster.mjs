@@ -437,7 +437,7 @@ const ASHE_LIVE = [
 ];
 
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], Aurora: ['mid'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
 // Aurelion Sol phun Q liên tục hơn ba giây: bị khống chế là mất chiêu, dừng ở người đầu tiên nên lính cũng chắn. W bay xa, vừa để thoát vừa để giữ Q không hết giờ. E hút địch vào giữa, R choáng cả nhóm. Bụi Sao tích suốt trận nên đầu trận yếu, càng về cuối càng mạnh. Trang bị để tới sau bản 8.0.
 const star = (foe, mates) => clash('Aurelion Sol', 'mid', {mid: foe}, mates), sky = (t, mates) => clash('Aurelion Sol', 'mid', t, mates);
@@ -481,4 +481,46 @@ const SOL_LIVE = [
   {id: 'Aurelion Sol 46', group: 'Aurelion Sol, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: sky(TEAMS.tanks), other: sky(STAND), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
   {id: 'Aurelion Sol 47', group: 'Aurelion Sol, trong trận', say: 'Kém hai người: bay ra bằng W, không mở giao tranh', d: sky({}), live: {away: ['Ornn', 'Jinx']}, want: o => key('W').test(o.fight) && !/[Mm]ở giao tranh/.test(o.fight)},
 ];
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+// Aurora không có khống chế cứng: E làm chậm mạnh rồi nhảy lùi, W lướt và tàng hình một nhịp, hạ gục xong thì hồi lại ngay. Q có hai lượt, lượt hai kéo lời nguyền về và mạnh hơn khi mục tiêu mất máu; đủ ba đòn thì nội tại kích hoạt. R nhảy vào tạo vùng, trong vùng được tàng hình và nhảy giữa hai rìa. Trang bị để tới sau bản 8.0.
+const hare = (foe, mates) => clash('Aurora', 'mid', {mid: foe}, mates), veil = (t, mates) => clash('Aurora', 'mid', t, mates);
+/** Câu giao cho mình một khống chế mà Aurora không có, hay bảo mình ngắt chiêu của địch. */
+const GRABS = /bạn (?:khống chế|làm choáng|hất tung|trói)|[Gg]iữ [QWER] để ngắt|[Dd]ùng [QWER] (?:làm choáng|hất tung|trói|để khống chế)/u;
+const AURORA = [
+  {id: 'Aurora 1', group: 'Aurora, đi đường', say: 'Đối thủ không có chiêu lướt thì không dặn chờ chiêu lướt', each: ['Veigar', 'Lux', 'Orianna', 'Syndra'].map(n => hare(n)), want: o => !DASH.test(o.early)},
+  {id: 'Aurora 2', group: 'Aurora, đi đường', say: 'Zed, Fizz, Akali lao tới: dùng E làm chậm rồi nhảy lùi, nêu tên', each: ['Zed', 'Fizz', 'Akali'].map(n => hare(n)), want: o => says(o.early, key('E'), /Zed|Fizz|Akali/)},
+  {id: 'Aurora 3', group: 'Aurora, đi đường', say: 'Khống chế bay tới hay đặt vùng của đối thủ né được bằng W hoặc E: nói né chiêu nào', each: [['Ahri', 'E'], ['Veigar', 'E'], ['Lux', 'Q'], ['Morgana', 'Q']].map(([n]) => hare(n)), want: o => [['Ahri', 'E'], ['Veigar', 'E'], ['Lux', 'Q'], ['Morgana', 'Q']].some(([n, k]) => names(o.early, n, k))},
+  {id: 'Aurora 4', group: 'Aurora, đi đường', say: 'Q có hai lượt: nói lượt hai dùng lúc nào', each: ['Veigar', 'Orianna', 'Lux'].map(n => hare(n)), want: o => says(o.brief, key('Q'), /lượt (?:hai|sau|thứ hai)|lần (?:hai|thứ hai)/)},
+  {id: 'Aurora 5', group: 'Aurora, đi đường', say: 'Q, một đòn nữa rồi lượt hai của Q là đủ ba đòn cho nội tại: nói thứ tự này với người không có chiêu thoát. Đòn ở giữa là E, hoặc đánh thường khi E đã dùng để né', each: ['Veigar', 'Orianna', 'Lux'].map(n => hare(n)), want: o => says(o.early, key('Q'), /(?<![\p{L}'])E(?![\p{L}'])|đánh thường/u, /lượt hai/, /[Nn]ội tại/)},
+  {id: 'Aurora 6', group: 'Aurora, đi đường', say: 'Yasuo dựng tường chắn Q, Mel phản Q: chờ W của họ', each: [hare('Yasuo'), hare('Mel')], want: o => names(o.early, 'Yasuo', 'W') || names(o.early, 'Mel', 'W')},
+  {id: 'Aurora 7', group: 'Aurora, đi đường', say: 'Vex: nội tại chặn chiêu lướt, W và E đều dính', d: hare('Vex'), want: o => says(o.early, /Vex/, /[Nn]ội tại/)},
+  {id: 'Aurora 8', group: 'Aurora, đi đường', say: 'Câu nói về chiêu của mình không giống nhau ở mọi đối thủ', d: hare('Orianna'), other: hare('Zed'), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+  {id: 'Aurora 9', group: 'Aurora, đường và rừng', say: 'Rừng nhà tới gank: để đồng đội khống chế trước, Aurora không có khống chế để mở đầu', each: [hare('Orianna'), hare('Veigar')], want: o => says(o.brief, /gank/, /Vi/, /Vi (?:dùng|khống chế)[^.]*trước/) && !/bạn dùng [QWER] trước/.test(o.brief)},
+
+  {id: 'Aurora 10', group: 'Aurora, nhiệm vụ', say: 'Năm tướng đỡ đòn: không giao việc hạ tuyến sau', d: veil(TEAMS.tanks), want: o => !/Kết liễu/.test(o.title)},
+  {id: 'Aurora 11', group: 'Aurora, nhiệm vụ', say: 'Không giao việc khống chế hay ngắt chiêu: Aurora chỉ làm chậm', each: [hare('Katarina'), veil({dragon: 'Miss Fortune'}), veil(STAND), veil(RAID), veil(TEAMS.control)], want: o => !GRABS.test(o.brief)},
+
+  {id: 'Aurora 12', group: 'Aurora, giao tranh', say: 'Tuyến sau không có chiêu thoát: nói vào bằng chiêu nào, nhắm ai', d: veil(STAND), want: o => says(o.fight, /[Dd]ùng [QWER](?![\p{L}'])(?! của (?!bạn))/u, /Orianna|Ashe|Soraka/)},
+  {id: 'Aurora 13', group: 'Aurora, giao tranh', say: 'Vùng R trúng cả nhóm: nói nên trúng thêm ai ngoài mục tiêu', d: veil(STAND), want: o => o.fight.split(/(?<=\.) /).some(l => /[Dd]ùng R(?![\p{L}'])(?! của (?!bạn))/u.test(l) && ['Orianna', 'Ashe', 'Soraka', 'Garen', 'Lee Sin'].filter(n => l.includes(n)).length > 1)},
+  {id: 'Aurora 14', group: 'Aurora, giao tranh', say: 'Hạ gục xong W hồi lại ngay: nói chuyển sang ai hoặc rút ra', each: [veil(STAND), veil(TEAMS.kiting)], want: o => says(o.brief, key('W'), /hạ gục|kết liễu/i, /hồi|dùng lại|lần nữa/)},
+  {id: 'Aurora 15', group: 'Aurora, giao tranh', say: 'Địch nhiều người lao vào: giữ E hoặc W cho người áp sát, nêu tên', d: veil(RAID), want: o => says(o.fight, /(?<![\p{L}'])[WE](?![\p{L}'])/u, /Camille|Kha'Zix|Zed|Samira|Pyke/)},
+  {id: 'Aurora 16', group: 'Aurora, giao tranh', say: 'Một chiêu một việc: đã giữ W để thoát thì không bảo dùng W để vào', each: [veil(RAID), veil({}), veil(STAND)], want: o => !(/[Gg]iữ W để (?:thoát|né)/.test(o.fight) && /dùng W (?:áp sát|lao vào|tiếp cận|tới gần)/.test(o.fight))},
+  {id: 'Aurora 17', group: 'Aurora, giao tranh', say: 'Địch nhiều khống chế: nêu chiêu phải chờ địch dùng trước rồi mới vào', d: veil(TEAMS.control), want: o => LOCKS.some(([n, k]) => names(o.fight, n, k))},
+  {id: 'Aurora 18', group: 'Aurora, giao tranh', say: 'Poppy chặn mọi chiêu lướt: W, E và R đều hỏng, phải chờ W của Poppy', d: veil({baron: 'Poppy'}), want: o => names(o.fight, 'Poppy', 'W')},
+  {id: 'Aurora 19', group: 'Aurora, giao tranh', say: 'Mục tiêu có chiêu thoát thì chờ chiêu đó trước khi dồn chiêu', each: [veil({mid: 'Ezreal', dragon: "Kai'Sa"}), veil({dragon: 'Ezreal'})], want: o => names(o.fight, 'Ezreal', 'E') || names(o.fight, "Kai'Sa", 'ER') || names(o.fight, 'Ahri', 'R')},
+  {id: 'Aurora 20', group: 'Aurora, giao tranh', say: 'Olaf và Morgana chống khống chế: Aurora không có khống chế nên không cần dặn', each: [veil({jungle: 'Olaf'}), veil({support: 'Morgana'})], want: o => !/miễn khống chế|chặn khống chế/.test(o.fight)},
+  {id: 'Aurora 21', group: 'Aurora, giao tranh', say: 'Ornn, Vi cùng đội: để họ khống chế trước rồi mới dồn chiêu', d: veil(STAND), want: o => says(o.brief, /Ornn|Vi(?!\p{L})/u, /(?<![\p{L}'])[QER](?![\p{L}'])|dồn (?:chiêu|sát thương)/u)},
+  {id: 'Aurora 22', group: 'Aurora, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: veil(TEAMS.control), other: veil(STAND), want: (o, p) => o.frame !== p.frame},
+  {id: 'Aurora 23', group: 'Aurora, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [veil({}), veil(TEAMS.tanks), hare('Zed')], want: o => !/Aurora/.test(o.brief.replace(/Aurora, đường /, ''))},
+  {id: 'Aurora 24', group: 'Aurora ở đội địch', say: 'Gặp Aurora: nhắc W, E hoặc R của Aurora', each: [mid('Aurora'), kali('Aurora'), bear('Aurora'), star('Aurora')], want: o => names(o.brief, 'Aurora', 'WER')},
+];
+const AURORA_LIVE = [
+  {id: 'Aurora 40', group: 'Aurora, trong trận', say: 'Zed mạnh: giữ E hoặc W cho Zed', d: hare('Zed'), live: {foe: 'Zed'}, want: o => says(`${o.now} ${o.fight}`, /Zed/, /(?<![\p{L}'])[WE](?![\p{L}'])/u)},
+  {id: 'Aurora 41', group: 'Aurora, trong trận', say: 'Ashe mạnh và không có chiêu thoát: nói cách bắt Ashe', d: veil(STAND), live: {foe: 'Ashe'}, want: o => says(`${o.now} ${o.fight}`, /Ashe/, /(?<![\p{L}'])[QWER](?![\p{L}'])/u)},
+  {id: 'Aurora 42', group: 'Aurora, trong trận', say: 'Vex mạnh: nhắc nội tại chặn chiêu lướt', d: hare('Vex'), live: {foe: 'Vex'}, want: o => says(o.now, /Vex/, /[Nn]ội tại/)},
+  {id: 'Aurora 43', group: 'Aurora, trong trận', say: 'Katarina mạnh: không bảo mình ngắt chiêu cuối', d: hare('Katarina'), live: {foe: 'Katarina'}, want: o => /Katarina/.test(o.now) && !GRABS.test(`${o.now} ${o.fight}`)},
+  {id: 'Aurora 44', group: 'Aurora, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh', d: hare('Zed'), live: {self: 'behind'}, want: o => /Zed/.test(o.now)},
+  {id: 'Aurora 45', group: 'Aurora, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình', d: hare('Orianna'), live: {self: 'ahead'}, want: o => ['Q', 'W', 'E', 'R'].some(k => key(k).test(o.now))},
+  {id: 'Aurora 46', group: 'Aurora, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: veil(TEAMS.tanks), other: veil(STAND), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  {id: 'Aurora 47', group: 'Aurora, trong trận', say: 'Kém hai người: thoát bằng W hoặc E, không mở giao tranh', d: veil({}), live: {away: ['Ornn', 'Jinx']}, want: o => /(?<![\p{L}'])[WE](?![\p{L}'])/u.test(o.fight) && !/[Mm]ở giao tranh/.test(o.fight)},
+];
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...AURORA, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...AURORA_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

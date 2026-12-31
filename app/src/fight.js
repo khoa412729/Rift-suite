@@ -62,10 +62,11 @@ const reachable = l => `${names(l.slice(0, 3))} ${l.length > 1 ? 'đều ' : ''}
 const rank = l => l.filter(Boolean).sort((x, y) => y[0] - x[0]).map(x => x[1]);
 
 /** Cuối trận, bộ chiêu dồn sát thương từ xa: sợ ai bắt trước, không có ai thì hạ xong một người làm gì tiếp. */
-function laterLine({target: t, thin, second, divers, sturdy}) {
-  if (divers.length) return `Không đi trước đội khi chưa rõ vị trí ${names(divers.slice(0, 2))}: ${divers.length > 1 ? 'hai tướng này' : 'tướng này'} áp sát bạn rất nhanh.`;
+function laterLine({target: t, thin, second, divers, sturdy, renew}) {
+  if (divers.length > 1 || divers.length && !(renew && thin)) return `Không đi trước đội khi chưa rõ vị trí ${names(divers.slice(0, 2))}: ${divers.length > 1 ? 'hai tướng này' : 'tướng này'} áp sát bạn rất nhanh.`;
   const home = `lùi về phía ${sturdy ?? 'đồng đội'} chờ hồi chiêu`;
   if (!thin) return `Hạ tướng đỡ đòn cần nhiều lượt chiêu: hết chiêu thì ${home} rồi dồn tiếp.`;
+  if (renew) return renewLine({renew, target: t, second});
   return second ? brief(`Hạ gục ${t} xong thì chuyển sang ${second}, hết chiêu thì ${home}.`, `Hạ gục ${t} xong thì chuyển sang ${second}.`) : `Hạ gục ${t} xong thì ${home}, địch không còn mục tiêu mỏng nào khác.`;
 }
 /** Đứng xa gây sát thương đều (`shoot`) hoặc dồn chiêu (`cast`): ai tới được mình, giữ chiêu nào, đánh ai. */
@@ -75,7 +76,7 @@ function farLines(p, heard, live, weak) {
   const stop = p.halt?.bow ? p.halt : null, freed = p.volley || stop, guardKey = pin && !freed && (!away || !['root', 'pull'].includes(pin.soft)) ? pin : null, blocked = p.snare && divers.some(d => d.who === p.snare.who), hold = p.load ? `giữ sẵn nội tại để ${VERB[p.load.kind]} ${who} bằng ${p.load.sure} khi áp sát` : guardKey ? `giữ ${pin.key} để ${VERB[pin.soft]} ${who} khi áp sát` : away && !blocked ? `giữ ${away} để thoát khi ${who} áp sát` : freed ? `lùi lại ngay khi ${who} áp sát` : home ? `lùi về phía ${home} khi ${who} áp sát` : `lùi lại ngay khi ${who} áp sát`;
   const watch = shoot || p.crowd && !away, wall = sturdy && !divers.some(d => d.who === sturdy) ? sturdy : null;
   // Lá chắn chặn khống chế của địch cũng làm hỏng chiêu cuối diện rộng: hai lời dặn gộp thành một câu.
-  const bomb = p.bomb && {...p.bomb, veil: !p.bomb.dive && p.spoil.find(x => x.kind === 'shield' && !heard(x)) || null};
+  const bomb = p.bomb && {...p.bomb, veil: !p.bomb.dive && !p.bomb.zone && p.spoil.find(x => x.kind === 'shield' && !heard(x)) || null};
   let first, bare, task, cleared = null;
   const focus = {title: thin ? `${burst ? 'Kết liễu' : 'Dồn chiêu vào'} ${t}` : 'Dồn chiêu vào tướng đứng gần nhất', why: thin ? `${upper(reason)}.` : 'Địch không có mục tiêu mỏng.'};
   if (divers.length && watch) {
@@ -105,12 +106,12 @@ function farLines(p, heard, live, weak) {
   const more = rank([
     live && !weak && p.avenge && [1.7, avengeLine(p.avenge)],
     p.known > 2 && !p.front && [2, TROUBLE.front], p.last && !heard(p.last) && [1.8, `Khi ${p.last.who} dùng ${p.last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`], caught,
-    p.halt?.by === 'R' && !heard(p.halt) && [1.85, stop ? HOLDS.bow(stop) : HOLDS.recast(p.halt)], p.volley && [1.9, volleyLine(p.volley, t)], p.bomb && !weak && [p.bomb.dive ? 1.75 : 1.38, bombLine(bomb)], p.stream?.cut && !heard(p.stream.cut) && [1.7, cutLine(p.stream)], p.chill.length > 0 && !weak && [1.55, chillLine(p.chill)], p.load && thin && !weak && !(divers.length && watch) && (p.load.flash ? [1.62, `Dùng Tốc Biến tới gần rồi ${pin.key} ngay khi ${t}${p.ring ? ` và ${p.ring.who}` : ''} đứng gần nhau: ${STORED[pin.kind]} trúng cả nhóm.`] : p.ring && [1.35, `Dùng ${pin.key} khi cả ${t} và ${p.ring.who} đều trong tầm: ${STORED[pin.kind]} trúng cả nhóm.`]),
+    p.halt?.by === 'R' && !heard(p.halt) && [1.85, stop ? HOLDS.bow(stop) : HOLDS.recast(p.halt)], p.volley && [1.9, volleyLine(p.volley, t)], p.bomb && !weak && [p.bomb.dive ? 1.75 : p.bomb.zone ? 1.6 : 1.38, bombLine(bomb)], p.stream?.cut && !heard(p.stream.cut) && [1.7, cutLine(p.stream)], p.chill.length > 0 && !weak && [1.55, chillLine(p.chill)], p.load && thin && !weak && !(divers.length && watch) && (p.load.flash ? [1.62, `Dùng Tốc Biến tới gần rồi ${pin.key} ngay khi ${t}${p.ring ? ` và ${p.ring.who}` : ''} đứng gần nhau: ${STORED[pin.kind]} trúng cả nhóm.`] : p.ring && [1.35, `Dùng ${pin.key} khi cả ${t} và ${p.ring.who} đều trong tầm: ${STORED[pin.kind]} trúng cả nhóm.`]),
     p.snare && !heard(p.snare) && [1.65, SPOIL.ground(p.snare, null, away)], p.snipe && thin && !weak && [1.4, snipeLine(p.snipe, t)],
     ...p.spoil.filter(x => x !== cleared && x !== bomb?.veil && SPOIL[x.kind] && x.kind !== 'ground' && (!heard(x) || shields(x)) && (x.kind === 'wall' ? shoot || pin : pin && (!shoot || p.bow) || x.who === divers[0]?.who)).slice(0, 1).map(x => [x.w, heard(x) ? `${x.key} của ${x.who} chắn được cho cả ${t}: chờ chiêu này hết rồi mới dùng ${pin.key}.` : SPOIL[x.kind](x, x.kind === 'wall' && shoot ? null : pin?.key)]),
     ...p.deny.filter(x => x.w > 1 && !heard(x) && (shoot || x.kind === 'guard')).slice(0, 1).map(x => [1.5, HALT[x.kind](x)]), p.rescue && !heard(p.rescue) && thin && [1.4, TROUBLE.save({...p.rescue, to: t})],
     divers.length && !watch && [p.divers.length > 2 ? 1.9 : 1.3, `${upper(weak && pin && pin.kind !== 'pull' && !shoot ? `giữ ${pin.key} để ${VERB[pin.soft]} ${who} khi áp sát` : away && away !== pin?.key ? `giữ ${away} để thoát khi ${who} áp sát` : home ? `lùi về phía ${home} khi ${who} áp sát` : `giữ khoảng cách với ${who}`)}.`],
-    p.curb && !heard(p.curb) && [1.25, curbLine(p.curb)], shoot && (divers.length || catcher) && [thin ? 0.9 : 1.35, thin ? p.divers.some(d => d.who === t) ? `Khi ${t} đã lao vào và dùng hết chiêu, dồn sát thương vào ${t}.` : `Đánh tướng đứng gần nhất, chuyển sang ${t} khi ${t} vào tầm.` : 'Địch không có mục tiêu mỏng: đánh tướng đứng gần nhất, không tiến sâu.'],
+    p.renew && p.renew !== away && thin && !shoot && !weak && (live || p.divers.length > 1) && [1.36, renewLine(p)], p.curb && !heard(p.curb) && [1.25, curbLine(p.curb)], shoot && (divers.length || catcher) && [thin ? 0.9 : 1.35, thin ? p.divers.some(d => d.who === t) ? `Khi ${t} đã lao vào và dùng hết chiêu, dồn sát thương vào ${t}.` : `Đánh tướng đứng gần nhất, chuyển sang ${t} khi ${t} vào tầm.` : 'Địch không có mục tiêu mỏng: đánh tướng đứng gần nhất, không tiến sâu.'],
     !shoot && p.opener && !weak && [1, `Để ${p.opener.who} mở giao tranh bằng ${p.opener.key}, sau đó bạn mới dồn chiêu.`], p.saver && (p.saver.who !== helper || !watch || !divers.length) && [0.95, SAVES[p.saver.kind](p.saver)],
   ]);
   // Màn hình chỉ hiện ba câu đầu: chiêu cuối đã được giao việc thì câu giao việc phải nằm trong đó.
@@ -122,12 +123,14 @@ function farLines(p, heard, live, weak) {
 }
 /** Chiêu cuối khống chế bắn từ rất xa để mở giao tranh: nhắm ai, chờ chiêu nào, ai đứng chắn được. */
 const volleyLine = ({key, kind, flee, by}, t) => { const shot = flee ? `Khi ${t} đã dùng ${flee}, bắn ${flee === key ? `${key} của bạn` : key} từ xa ${VERB[kind]} ${t}` : `Bắn ${key} từ xa ${VERB[kind]} ${t} để mở giao tranh`; return brief(`${shot}${by ? `, chọn góc không bị ${by} chắn` : ''}.`, `${shot}.`); };
-const bombLine = ({key, kind, dive, on: [a, b], veil}) => veil ? brief(`Chờ ${veil.who} dùng ${veil.key} rồi mới dùng ${key === veil.key ? `${key} của bạn` : key} ${VERB[kind]} cả ${a} và ${b}: lá chắn đó chặn khống chế.`, `Chờ ${veil.who} dùng ${veil.key} rồi mới dùng ${key === veil.key ? `${key} của bạn` : key} ${VERB[kind]} cả ${a} và ${b}.`) : dive ? `Dùng ${key} khi ${a} và ${b} cùng áp sát: chiêu này ${VERB[kind]} cả hai.` : `Dùng ${key} khi cả ${a} và ${b} đều trong tầm: chiêu này ${VERB[kind]} cả nhóm.`;
+const bombLine = ({key, kind, zone, dive, on: [a, b], veil}) => zone ? dive ? `Dùng ${key} khi ${a} và ${b} cùng áp sát, sau đó nhảy giữa hai rìa để né: trong vùng, bạn được tàng hình.` : `Dùng ${key} khi cả ${a} và ${b} đều trong tầm, sau đó giao tranh trong vùng và nhảy giữa hai rìa để né.` : veil ? brief(`Chờ ${veil.who} dùng ${veil.key} rồi mới dùng ${key === veil.key ? `${key} của bạn` : key} ${VERB[kind]} cả ${a} và ${b}: lá chắn đó chặn khống chế.`, `Chờ ${veil.who} dùng ${veil.key} rồi mới dùng ${key === veil.key ? `${key} của bạn` : key} ${VERB[kind]} cả ${a} và ${b}.`) : dive ? `Dùng ${key} khi ${a} và ${b} cùng áp sát: chiêu này ${VERB[kind]} cả hai.` : `Dùng ${key} khi cả ${a} và ${b} đều trong tầm: chiêu này ${VERB[kind]} cả nhóm.`;
 const cutLine = ({key, cut}) => `Chờ ${cut.who} dùng ${cut.key} rồi mới duy trì ${key === cut.key ? `${key} của bạn` : key}: chiêu này ngắt được ${key === cut.key ? `${key} của bạn` : key}.`;
 const chillLine = l => `Vừa lùi vừa bắn khi ${l.slice(0, 2).join(' hoặc ')} tiến tới: đòn đánh làm chậm, ${l.length > 1 ? 'hai tướng này' : 'tướng này'} không có chiêu lướt.`;
 /** Chiêu cuối khóa mục tiêu từ rất xa: kết liễu ai, và ai đứng giữa thì hỏng. */
 const snipeLine = ({key, by}, t) => brief(`Dùng ${key} kết liễu ${t} khi ${t} thấp máu, ${by ? `chọn góc không bị ${by} chắn` : 'chọn góc không có ai chắn'}: chiêu này trúng người đầu tiên.`, `Dùng ${key} kết liễu ${t} khi ${t} thấp máu${by ? `, tránh để ${by} chắn` : ''}.`);
 const avengeLine = ({who, mate}) => `${who} vừa hạ gục ${mate} thì dồn hạ ${who} ngay để ${mate} hồi sinh.`;
+/** Hạ gục xong thì chiêu lướt hồi lại: đi tiếp hay rút ra đều được. */
+const renewLine = ({renew, target: t, second}) => `Hạ gục ${t} xong, ${renew} hồi lại ngay: dùng ${renew} ${second ? `chuyển sang ${second} hoặc ` : 'để '}rút ra.`;
 /** Cuối trận của người gây sát thương đều từ xa: hồi sinh được đồng đội thì đó là việc đáng giá nhất, sau đó là ai bắt được mình. */
 function shootLater({target: t, thin, divers, avenge}, catcher, home) {
   if (avenge) return brief(`Thời gian chờ hồi sinh lúc này rất dài: ${avenge.who} vừa hạ gục ${avenge.mate} thì dồn hạ ${avenge.who} ngay để ${avenge.mate} hồi sinh.`, avengeLine(avenge));
@@ -244,6 +247,8 @@ function closeLines(p, heard, front, me, weak) {
 function clashLines(data, draft, covered) {
   const p = data.core && !rideLines(data, draft) ? clashPlan(coreOf(data), draft) : null;
   if (!p) return null;
+  // Câu dặn lúc bạn đang mạnh đã nói chiêu lướt hồi lại thì không nhắc lần nữa.
+  if (/hồi lại ngay/.test([covered].flat().join(' '))) p.renew = null;
   const heard = heardIn(covered), front = p.front || Object.values(draft.allies).some(n => data.champions[n].tags.includes('front')), o = ['shoot', 'cast'].includes(p.job) ? farLines(p, heard, draft.live, draft.weak) : p.job === 'guard' ? guardLines(p, heard, draft.me) : closeLines(p, heard, front, draft.me, draft.weak);
   const {near, thin} = p;
   return {near, walls: p.walls, soft: thin, thin: thin && !near, target: near ? p.walls[0] ?? p.target : p.target, why: near ? null : because(p.why) || null, job: p.job, opener: p.opener?.who ?? null, ward: null, guard: null, ...o, lines: o.lines.slice(0, 3)};
