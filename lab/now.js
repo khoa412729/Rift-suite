@@ -49,15 +49,20 @@ export function facePlan(core, draft, foe) {
   return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe)};
 }
 
+/** Hai chiêu khống chế của hỗ trợ đỡ đòn đang dành cho ai, trừ `foe`: người áp sát và người có chiêu phải ngắt, hoặc mục tiêu khi được giao mở giao tranh. */
+function heldBy(p, foe) {
+  const spare = p.spare?.key ?? null, [a, b] = p.divers.map(x => x.who), by = k => p.halt && p.halt.by === k ? p.halt.who : null, split = b && spare && !p.tools?.save;
+  return p.job === 'open' ? [p.target].filter(n => n !== foe) : [...new Set([a ?? by(p.pin?.key), spare && (by(spare) ?? (split ? b : a))])].filter(n => n && n !== foe);
+}
 /** Hỗ trợ đỡ đòn trước một tướng địch: ngắt chiêu nào, đẩy ra khỏi ai, bắt bằng gì, hay để dành chiêu cho người khác (`other`).
- *  `use`: chiêu khống chế dành cho chính tướng này khi áp sát, `taken`: những người đã nhận các chiêu đó. Mỗi chiêu chỉ hứa cho một người. Không phải kiểu tướng này thì trả về null. */
+ *  `use`: chiêu khống chế dành cho chính tướng này khi áp sát, `taken`: những người đã nhận các chiêu đó khi tướng này cũng áp sát, `held`: ai đang giữ hai chiêu, để biết lúc nào được dùng chúng đi bắt tướng này. Mỗi chiêu chỉ hứa cho một người. Không phải kiểu tướng này thì trả về null. */
 export function shieldPlan(core, draft, foe) {
   const {me, enemies} = draft, foes = here(core, enemies), row = foes.find(([, n]) => n === foe), p = row && known(core, me) ? clashPlan(core, draft) : null;
   if (p?.style !== 'shield' || !p.pin) return null;
   const all = trouble(core, me, foe), lock = all.find(x => x.group === 'lock' && x.w >= FELT) ?? null, free = lock ? answerOf(core, me, foes, [lock]).find(a => a.kind === 'cleanse')?.key ?? null : null;
-  const at = p.divers.findIndex(x => x.who === foe), spare = p.spare?.key ?? null, held = p.halt && p.halt.by === spare ? p.halt.who : null, split = p.divers.length > 1 && spare && !p.tools?.save;
-  const use = at === 0 ? [p.pin.key, !split && !held && spare].filter(Boolean) : at === 1 && split && !held ? [spare] : [], taken = at < 0 || use.length ? [] : [...new Set([p.divers[0].who, held ?? (split ? p.divers[1].who : null)])].filter(n => n && n !== foe);
-  return {use, taken, ward: p.ward, pin: p.pin, spare: p.spare, chain: chainOf(core, me), halt: p.halt?.who === foe ? p.halt : null, dives: diversOf(core, [row]).length > 0, last: all.find(x => x.kind === 'undying') ?? null, lock, free, thin: isThin(core, foe, row[0]), flee: fleeOf(core, foe), other: p.divers.map(x => x.who).find(n => n !== foe) ?? null};
+  const at = p.divers.findIndex(x => x.who === foe), spare = p.spare?.key ?? null, other = p.halt && p.halt.by === spare ? p.halt.who : null, split = p.divers.length > 1 && spare && !p.tools?.save;
+  const use = at === 0 ? [p.pin.key, !split && !other && spare].filter(Boolean) : at === 1 && split && !other ? [spare] : [], taken = at < 0 || use.length ? [] : [...new Set([p.divers[0].who, other ?? (split ? p.divers[1].who : null)])].filter(n => n && n !== foe);
+  return {use, taken, held: heldBy(p, foe), open: p.job === 'open', ward: p.ward, pin: p.pin, spare: p.spare, chain: chainOf(core, me), halt: p.halt?.who === foe ? p.halt : null, dives: diversOf(core, [row]).length > 0, last: all.find(x => x.kind === 'undying') ?? null, lock, free, thin: isThin(core, foe, row[0]), flee: fleeOf(core, foe), other: p.divers.map(x => x.who).find(n => n !== foe) ?? null};
 }
 
 /** Chiêu cuối còn tác dụng một lúc và được làm mới khi hạ gục: hạ được người đầu tiên thì đánh tiếp. */
@@ -75,7 +80,7 @@ export function pressPlan(core, draft) {
   if (main && p.style === 'shoot') return {shoot: true, target: p.target, thin: p.thin, tool: main.key, away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
   if (!main || !p.melee) return null;
   const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin = p.pin && p.pin.key !== go?.key ? p.pin : null;
-  return {aid: p.style === 'shield', ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
+  return {aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
 }
 
 /** Người vắng mặt vẫn ảnh hưởng đến mua đồ, nhưng không tham gia giao tranh hiện tại.

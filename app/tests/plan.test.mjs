@@ -6,6 +6,8 @@ import {lanesOf} from '../src/base.js';
 import {formation, targets} from '../src/field.js';
 import {fightLines} from '../src/fight.js';
 import {enemyCard, runMatch} from '../src/match.js';
+import {runLive} from '../src/live.js';
+import {leaveLines} from '../src/now.js';
 import {coreOf} from '../src/tell.js';
 import {isThin} from '../../lab/fight.js';
 
@@ -247,4 +249,15 @@ test('không hỗ trợ nào được dặn tự dọn lính: lính là của ng
     assert.ok(!early.some(l => /^Dọn lính/.test(l)), `${me}: ${early.join(' | ')}`); said += early.some(l => /Để Jinx dọn lính/.test(l));
   }
   assert.ok(said > 3, String(said));
+});
+test('hai chiêu đã dành cho người áp sát thì thẻ và tab Trong trận chỉ cho bắt người khác khi kẻ áp sát không ở gần', () => {
+  const m = cow({baron: 'Garen', jungle: 'Lee Sin', mid: 'Annie', dragon: 'Ashe', support: 'Soraka'}), LIVE = {team: 'even', self: 'even', foe: null, ally: null, away: [], bought: []};
+  for (const n of ['Ashe', 'Soraka']) { const l = enemyCard(data, m, n).lines.map(x => x.text).find(t => t.includes(`bắt ${n}`) || t.includes(`Bắt ${n}`)); assert.match(l, /khi .*Lee Sin không ở gần/, l); }
+  for (const live of [{self: 'ahead'}, {foe: 'Ashe'}]) for (const {text} of runLive(data, m, {...LIVE, ...live}).advice) if (/chiêu 2 áp sát/.test(text)) assert.match(text, /Lee Sin không ở gần/, text);
+});
+test('câu rút lui của mọi tướng trọn chữ, kể cả khi chiêu giữ lại là chiêu tự giải khống chế', () => {
+  for (const me of Object.keys(data.champions)) for (const l of [['Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Nami'], ['Shen', 'Warwick', 'Lux', 'Jhin', 'Leona'], ['Malphite', 'Rammus', 'Kennen', 'Varus', 'Seraphine']]) {
+    const out = leaveLines(data, draft({lane: 'support', me, allies: {dragon: me === 'Jinx' ? 'Ezreal' : 'Jinx', mid: me === 'Orianna' ? 'Syndra' : 'Orianna'}, enemies: five(l)}));
+    for (const t of [out?.title, ...out?.lines ?? []].filter(Boolean)) assert.doesNotMatch(t, /undefined|null/, `${me}: ${t}`);
+  }
 });

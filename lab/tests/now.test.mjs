@@ -29,3 +29,9 @@ test('hỗ trợ đỡ đòn: hai chiêu khống chế chia cho từng người 
   const three = use({baron: 'Camille', jungle: 'Lee Sin', mid: 'Katarina', dragon: 'Ashe', support: 'Soraka'}, 'Lee Sin');
   assert.ok(three.use.length ? !three.taken.length : three.taken.length === 2, JSON.stringify(three));
 });
+test('hỗ trợ đỡ đòn: người khác đang giữ hai chiêu khống chế thì nêu tên họ, chỉ bắt mục tiêu mỏng khi họ không ở gần', () => {
+  const at = {me: 'Alistar', lane: 'support', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx'}}, enemies = {baron: 'Garen', jungle: 'Lee Sin', mid: 'Annie', dragon: 'Ashe', support: 'Soraka'};
+  assert.deepEqual(shieldPlan(core, {...at, enemies}, 'Soraka').held, ['Lee Sin']); assert.deepEqual(shieldPlan(core, {...at, enemies}, 'Lee Sin').held, []);
+  assert.deepEqual(shieldPlan(core, {...at, enemies: {...enemies, jungle: 'Amumu', dragon: 'Samira'}}, 'Soraka').held, ['Samira'], 'chiêu để dành ngắt cũng tính');
+  assert.ok(pressPlan(core, {...at, enemies}).held.includes('Lee Sin'));
+});
