@@ -267,7 +267,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   // Lab đã chỉ ra ai mở giao tranh thì bảng phân công ghi đúng người đó; được dặn ở lại hoặc vào sau thì không phải mình.
   if (kind === 'open') roles.engage = me;
   else if (lab?.opener) roles.engage = lab.opener;
-  else if (lab?.job && roles.engage === me) roles.engage = rolesOf(data, team.filter(n => n !== me), lanes, lead).engage ?? (['guard', 'stay'].includes(lab.job) ? null : me);
+  else if (lab?.job && roles.engage === me) roles.engage = rolesOf(data, team.filter(n => n !== me), lanes, lead).engage ?? (draft.weak || ['guard', 'stay'].includes(lab.job) ? null : me);
   const job = kind !== 'split' && lab?.deed ? lab.deed : {
     open: `Mở giao tranh khi đồng đội ở gần, ưu tiên ${prey}.`, hold: `Đứng trước đỡ đòn cho ${carry}${diver ? `, chặn ${diver}` : ''}.`, carry: 'Gây sát thương chính. Sống sót tới cuối giao tranh quan trọng hơn hạ gục nhanh.',
     burst: thin ? `Kết liễu ${prey}, hạ gục một mục tiêu rồi rút lui.` : lab?.soft ? `Giao tranh cùng đội, hạ ${prey} trước rồi mới tới tuyến sau.` : `Địch không có mục tiêu mỏng: giao tranh cùng đội, dồn sát thương vào ${prey}.`, peel: ride ? `Giữ ${carry} sống sót tới cuối giao tranh.` : `Bảo vệ ${carry}${diver ? `, giữ ${locks ? 'khống chế' : 'chiêu'} cho ${diver}` : ''}.`,

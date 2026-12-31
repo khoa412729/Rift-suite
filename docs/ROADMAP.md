@@ -718,7 +718,7 @@ Một đề được sửa vì ra đề sai. Đề Alistar 11 đòi mọi câu n
 - Chiêu tự chặn khống chế: dặn dùng đúng lúc chiêu nào của ai sắp trúng. Trước trận, chiêu này chỉ dành cho đối thủ cùng đường và một người trong giao tranh; trong trận chỉ còn một người, ưu tiên tướng địch đang mạnh.
 - Chiêu cuối đi xuyên tuyến trước: câu giao tranh nói cách nhắm, đi xuyên qua ai và nối chiêu nào.
 - Rút lui, mọi tướng: chiêu khống chế đưa mình tới phía địch không còn được dặn dùng để giữ chân người đuổi theo. Trước đây Ambessa được dặn dùng chiêu cuối lúc đang chạy.
-- Bạn đang yếu, mọi tướng đánh gần: không còn được giao mở giao tranh. Luật này trước đây chỉ áp cho hỗ trợ đỡ đòn.
+- Bạn đang yếu, mọi tướng đánh gần: không còn được giao mở giao tranh. Luật này trước đây chỉ áp cho hỗ trợ đỡ đòn. Tiêu đề, bảng mục tiêu và câu tranh mục tiêu lớn trong tab Trong trận tính lại theo trạng thái này nên cùng nói một việc (Codex phát hiện khi soát #85).
 - Lý do chọn, mọi tướng: không còn vừa khen dễ áp sát vừa chê khó áp sát cùng một đội địch.
 - Bạn là người mở giao tranh khi địch lấy mục tiêu lớn: câu dặn nêu tên người đi rừng địch phải buộc rời hang, thay cho câu giống nhau ở mọi trận.
 

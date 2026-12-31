@@ -392,3 +392,15 @@ test('hỗ trợ đã mua năm món thường: giữ nguyên món đã mua và d
     assert.ok(data.items[kit.next?.name]?.boots);
   }
 });
+
+test('bạn đang yếu: tiêu đề, câu giao tranh và câu tranh mục tiêu cùng một việc, không phần nào bảo bạn mở giao tranh', () => {
+  const allies = [null, 'Kindred', 'Galio', 'Jinx', 'Lulu'], foes = ['Garen', 'Lee Sin', 'Ahri', 'Jhin', 'Nami']; let opens = 0;
+  for (const me of ['Ambessa', 'Aatrox', 'Malphite', 'Ornn', 'Camille', 'Sion']) {
+    const m = play('baron', me, allies, foes); if (/^Mở giao tranh/.test(m.plan.task.title)) opens++;
+    for (const team of ['even', 'behind', 'ahead']) {
+      const r = now(m, {self: 'behind', team}), said = [r.clash.title, ...r.clash.lines, ...r.advice.map(x => x.text)].join(' | ');
+      assert.doesNotMatch(said, /(?:^|\| )Mở giao tranh|máu rồi mở giao tranh/, `${me} ${team}: ${said}`);
+    }
+  }
+  assert.ok(opens > 2, `${opens}`);
+});
