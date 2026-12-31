@@ -5,7 +5,7 @@ import {nextBuys, answerTo} from './build.js';
 import {handle, how, wave, stages, stageText, stageSpan, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt, lags} from './lab.js';
 import {WHERE, junglePath, jungleTalk, mapPlan, firstMinute} from './map.js';
 import {readTeam, peakOf, powerOf, rolesOf, gapsOf, ableToOpen} from './team.js';
-import {combos} from './why.js';
+import {bond, combos} from './why.js';
 import {laneLine, pairLines, jungleReason, supportLine, untilOver, rideLines, rideLane, kitOffers, coreOf, splits, done} from './tell.js';
 import {diversOf} from '../../lab/clash.js';
 import {facePlan} from '../../lab/now.js';
@@ -158,7 +158,7 @@ function threatsTo(data, draft, kept = {}, lead = '') {
   const {me, lane} = draft, allies = Object.values(draft.allies), has = (n, t) => data.champions[n].tags.includes(t), soft = isSquishyCarry(data, me), team = done(data, me);
   // Một chiêu chỉ dành được cho một người: đối thủ cùng đường giữ đúng lời khuyên ở đầu trận, sau đó tới người nguy hiểm nhất; người sau thì nói chiêu khác.
   const {foe: first, said} = rival(data, draft), used = [...said.own ?? []], wards = rideLines(data, draft)?.guard.who ?? [];
-  let held = false;
+  let held = false, fled = false;
   return Object.entries(draft.enemies).map(([l, name]) => {
     const lost = versus(data, me, lane, {[l]: name}).filter(x => x.score < 0).reduce((s, x) => s - x.score, 0);
     const heat = lost + (has(name, 'dive') && soft ? 1 : 0) + (has(name, 'burst') ? 0.4 : 0) + (has(name, 'dps') ? 0.4 : 0) + (has(name, 'cc') && has(name, 'engage') ? 0.4 : 0) + (facing(l, lane) ? 0.6 : 0) + (draft.strong?.includes(name) ? 4 : 0) + (wards.includes(name) ? 3 : 0);
@@ -167,8 +167,8 @@ function threatsTo(data, draft, kept = {}, lead = '') {
     const taken = Object.keys(kept).filter(k => !kept[k].includes(t.name)), {tip, warn, own, plain} = !team && t.name === first && !said.own?.some(k => taken.includes(k)) ? said : handle(data, me, allies, t.name, {soft, team, spent: [...used, ...taken]});
     if (own) used.push(...own);
     // Tướng đã làm trọn thì cách đối phó tính từ chiêu của hai bên, không dùng câu viết chung cho mọi người. Chiêu né chỉ giữ được cho một người.
-    const met = team ? faceLines(data, draft, t.name, [], lead, held)?.filter(l => draft.strong?.includes(t.name) || !/đấu tay đôi/.test(l)) ?? null : null;
-    held ||= Boolean(met?.some(l => /^Giữ [QWER] để né/.test(l)));
+    const met = team ? faceLines(data, draft, t.name, [], lead, held, fled)?.filter(l => draft.strong?.includes(t.name) || !/đấu tay đôi/.test(l)) ?? null : null;
+    held ||= Boolean(met?.some(l => /^Giữ [QWER] để né/.test(l))); fled ||= Boolean(met?.some(l => /^Giữ [QWER](?: của bạn)? tới khi .+ áp sát/.test(l)));
     return {...t, tip: plain ? null : tip, plain: plain ? tip : null, warn, met};
   });
 }
@@ -280,12 +280,12 @@ export function makePlan(data, draft, {red = null} = {}) {
   const across = LANES.filter(l => facing(l, draft.lane)).map(l => draft.enemies[l]).filter(Boolean);
   // Câu phối hợp không nhắc lại chiêu của đồng đội mà phần giao tranh vừa nói, và không giao việc khác cho chiêu đã dặn giữ lại.
   const saved = (lab ?? ride)?.lines.join(' ') ?? '', held = [...lab?.keys ?? [], ...[...saved.matchAll(/(?<!\p{L})giữ (?:([QWER]) và )?([QWER]) để/giu)].flatMap(x => [x[1], x[2]]).filter(Boolean)], keysOf = t => [...t.matchAll(/(?<![\p{L}'])[QWER](?![\p{L}'])/gu)].map(x => x[0]);
-  const pair = Object.values(draft.allies).flatMap(n => combos(data, me, n, me)).sort((a, b) => b.w - a.w).find(x => !start.includes(x.text) && !(['guard', 'stay'].includes(lab?.job) && /bạn áp sát/.test(x.text)) && !(lab && /^Bạn ngăn địch áp sát/.test(x.text)) && !(/^Bạn giữ chân/.test(x.text) && keysOf(x.text).some(k => saved.includes(`nối ${k} ngay`))) && !(x.text.startsWith('Bạn ') && keysOf(x.text).some(k => held.includes(k))) && !Object.values(draft.allies).some(n => x.text.startsWith(`${n} `) && keysOf(x.text).some(k => saved.includes(`${k} của ${n}`) || saved.includes(`${n} mở giao tranh bằng ${k}`))))?.text ?? null;
+  const pair = (x => x ? bond(x, me, lab ?? {}) : null)(Object.values(draft.allies).flatMap(n => combos(data, me, n, me)).sort((a, b) => b.w - a.w).find(x => !start.includes(x.text) && bond(x, me, lab ?? {}) && !(['guard', 'stay'].includes(lab?.job) && /bạn áp sát/.test(x.text)) && !(lab && /^Bạn ngăn địch áp sát/.test(x.text)) && !(/^Bạn giữ chân/.test(x.text) && keysOf(x.text).some(k => saved.includes(`nối ${k} ngay`))) && !(x.text.startsWith('Bạn ') && keysOf(x.text).some(k => held.includes(k))) && !Object.values(draft.allies).some(n => x.text.startsWith(`${n} `) && keysOf(x.text).some(k => saved.includes(`${k} của ${n}`) || saved.includes(`${n} mở giao tranh bằng ${k}`)))));
   const power = powerOf(data, team), foe = powerOf(data, enemies);
 
   const mid = [style ? flank(style.goal) : 'Có mặt trước khi Rồng xuất hiện, không tới sau địch.'];
   // Mình không có khống chế, hoặc khống chế đã dành cho mục tiêu của mình, thì việc đó là của đồng đội.
-  const busy = /(?<!\p{L})giữ [QWER] tới khi/iu.test(`${base.fight} ${lab?.lines[0] ?? ''}`);
+  const busy = lab?.stream || /(?<!\p{L})giữ [QWER] tới khi/iu.test(`${base.fight} ${lab?.lines[0] ?? ''}`);
   if (theirs) mid.push(locks && !busy ? theirs.beat : theirs.beat.replace(/(giữ|dành) khống chế cho kẻ/, 'để đồng đội khống chế kẻ'));
   const late = [ride ? RIDE.late(ride, draft.allies.dragon) : lab?.lasts ? lab.lasts : kind === 'burst' && !thin ? `${lab?.soft ? '' : 'Địch không có mục tiêu mỏng: '}${lab?.soft ? 'Đi' : 'đi'} cùng đội, dồn sát thương vào tướng gần nhất, giữ một chiêu để tự vệ.` : kind === 'carry' && !team.some(n => has(n, 'front')) ? LATE.carry.replace('đi sau tướng đỡ đòn', 'giữ khoảng cách xa hơn') : LATE[kind]];
   // Cách đối phó đội dị đã nói rõ nên đánh sớm hay muộn thì không thêm một câu khác về cùng việc đó.
@@ -299,7 +299,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   const [weak, strong] = selfLines(data, draft), [usualWeak, usualStrong] = ride ? RIDE.states(ride, threats.filter(t => facePlan(coreOf(data), draft, t.name)?.kills).map(t => t.name), leaveOf(coreOf(data), draft.me, enemies), prey) : kind === 'carry' && LANELESS[draft.lane] ? [LANELESS[draft.lane], STATES.carry[1]] : STATES[kind], mine = edges.find(l => l.lane === (draft.lane === 'support' ? 'dragon' : draft.lane)), beat = mine ? {marks: mine.marks, text: stageText(mine.marks, join(mine.them))} : null;
   return {
     ...base, bare: lab?.bare ?? base.fight, also: (lab ?? ride)?.lines[1] ?? null, ward: ride?.host ?? null, poke: ride?.poke ?? null, keep: lab?.ward ?? null, near: lab?.near ?? false, walls: lab?.walls ?? [], guard: ride?.guard ?? lab?.guard ?? null, locks, task: taskOf(data, {draft, kind, prey, thin, lab, ride, threats, carry, edges}), kind, win: style?.win ?? 'Giành lợi thế ở đường rồi chuyển thành lợi thế tại Rồng.', job, dont: (style?.shape ? style.avoid : gaps[0]?.text) ?? style?.avoid ?? 'Tránh đổi mạng khi chưa rõ vị trí rừng địch.',
-    style: style?.plan ?? null, theirs, roles, gaps, phases, path, map, power: foe && team.length > 1 ? {us: power, them: foe, text: word} : null, threats, lanes: edges, beat, own: ownLine(data, draft, r.self), prey: enemies.length ? prey : null, thin, preyWhy: lab?.why ? `${upper(lab.why)}.` : null, states: {behind: weak ?? usualWeak, ahead: strong ?? usualStrong}, worry, pair, buys: {behind: nextBuys(data, draft, 'behind'), ahead: nextBuys(data, draft, 'ahead')},
+    style: style?.plan ?? null, theirs, roles, gaps, phases, path, map, power: foe && team.length > 1 ? {us: power, them: foe, text: word} : null, threats, lanes: edges, beat, own: ownLine(data, draft, r.self), prey: enemies.length ? prey : null, thin, preyWhy: lab?.why ? `${upper(lab.why)}.` : null, states: {behind: weak ?? usualWeak, ahead: strong ?? usualStrong}, worry, pair, once: lab?.once ?? null, stream: lab?.stream ?? null, buys: {behind: nextBuys(data, draft, 'behind'), ahead: nextBuys(data, draft, 'ahead')},
   };
 }
 

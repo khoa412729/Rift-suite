@@ -437,6 +437,48 @@ const ASHE_LIVE = [
 ];
 
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+// Aurelion Sol phun Q liên tục hơn ba giây: bị khống chế là mất chiêu, dừng ở người đầu tiên nên lính cũng chắn. W bay xa, vừa để thoát vừa để giữ Q không hết giờ. E hút địch vào giữa, R choáng cả nhóm. Bụi Sao tích suốt trận nên đầu trận yếu, càng về cuối càng mạnh. Trang bị để tới sau bản 8.0.
+const star = (foe, mates) => clash('Aurelion Sol', 'mid', {mid: foe}, mates), sky = (t, mates) => clash('Aurelion Sol', 'mid', t, mates);
+/** Câu bảo mình lao vào hay áp sát bằng W: W là đường thoát duy nhất. Câu kể Zed áp sát bằng W của Zed thì không tính. */
+const FLIES = /(?:^|[.,:;] |rồi |sau đó )dùng W(?: của bạn)?(?: để)? (?:áp sát|lao vào|tới gần|mở giao tranh)/iu;
+const SOL = [
+  {id: 'Aurelion Sol 1', group: 'Aurelion Sol, đi đường', say: 'Đối thủ không có chiêu lướt thì không dặn chờ chiêu lướt', each: ['Veigar', 'Lux', 'Orianna', 'Syndra'].map(n => star(n)), want: o => !DASH.test(o.early)},
+  {id: 'Aurelion Sol 2', group: 'Aurelion Sol, đi đường', say: 'Q phải phun liên tục: nói chiêu nào của đối thủ ngắt được Q', each: [['Ahri', 'E'], ['Syndra', 'E'], ['Veigar', 'E'], ['Kassadin', 'Q']].map(([n]) => star(n)), want: o => [['Ahri', 'E'], ['Syndra', 'E'], ['Veigar', 'E'], ['Kassadin', 'Q']].some(([n, k]) => o.early.split(/(?<=\.) /).some(l => names(l, n, k) && /ngắt/.test(l)))},
+  {id: 'Aurelion Sol 3', group: 'Aurelion Sol, đi đường', say: 'Zed, Fizz, Akali lao tới được: giữ W để bay ra, nêu tên', each: ['Zed', 'Fizz', 'Akali'].map(n => star(n)), want: o => says(o.early, key('W'), /Zed|Fizz|Akali/) || dodges(o.early, 'Zed', 'W') || dodges(o.early, 'Fizz', 'W') || dodges(o.early, 'Akali', 'W')},
+  {id: 'Aurelion Sol 4', group: 'Aurelion Sol, đi đường', say: 'Đầu trận yếu hơn: nói giữ lính gần trụ hoặc tránh trao đổi, không giục giao tranh', each: ['Zed', 'Pantheon', 'Talon'].map(n => star(n)), want: o => /gần trụ|lùi|tránh|ăn lính|an toàn/i.test(o.early) && !/giao tranh ngay|[Cc]hủ động giao tranh/.test(o.early)},
+  {id: 'Aurelion Sol 5', group: 'Aurelion Sol, đi đường', say: 'Đối thủ không có chiêu thoát: nói phun Q lúc nào', each: ['Veigar', 'Orianna', 'Lux'].map(n => star(n)), want: o => says(o.early, key('Q'), /Veigar|Orianna|Lux/)},
+  {id: 'Aurelion Sol 6', group: 'Aurelion Sol, đi đường', say: 'Yasuo và Mel: W của họ không chặn được Q hay E, đừng bảo chờ', each: [star('Yasuo'), star('Mel')], want: o => !/W của (Yasuo|Mel)[^.]*chặn|(Yasuo|Mel) (đã )?dùng W[^.]*(rồi mới|chặn)/.test(o.brief)},
+  {id: 'Aurelion Sol 7', group: 'Aurelion Sol, đi đường', say: 'E hút địch vào giữa rồi mới phun Q thì Q trúng lâu hơn: nói thứ tự này với người không có chiêu thoát', each: ['Veigar', 'Orianna', 'Lux'].map(n => star(n)), want: o => says(o.brief, key('E'), key('Q'), /trước|rồi|sau đó/)},
+  {id: 'Aurelion Sol 8', group: 'Aurelion Sol, đi đường', say: 'Câu nói về chiêu của mình không giống nhau ở mọi đối thủ', d: star('Orianna'), other: star('Zed'), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+  {id: 'Aurelion Sol 9', group: 'Aurelion Sol, đi đường', say: 'Mạnh dần suốt trận: nói tích Bụi Sao hoặc kéo dài tới cuối trận', each: [star('Orianna'), star('Zed')], want: o => /Bụi Sao|cuối trận|kéo dài/.test(o.brief)},
+  {id: 'Aurelion Sol 10', group: 'Aurelion Sol, đường và rừng', say: 'Rừng nhà tới gank: nói ai khống chế trước, Aurelion Sol góp chiêu nào', d: star('Orianna'), want: o => says(o.brief, /gank/, /Vi/) && says(o.brief, /Vi/, /(?<![\p{L}'])[QER](?![\p{L}'])/u)},
+
+  {id: 'Aurelion Sol 11', group: 'Aurelion Sol, nhiệm vụ', say: 'Năm tướng đỡ đòn: không giao việc hạ tuyến sau', d: sky(TEAMS.tanks), want: o => !/Kết liễu/.test(o.title)},
+  {id: 'Aurelion Sol 12', group: 'Aurelion Sol, nhiệm vụ', say: 'Không bao giờ bảo dùng W để lao vào địch', each: [sky({}), sky(STAND), sky(RAID), sky(TEAMS.kiting), star('Zed')], want: o => !FLIES.test(o.brief)},
+
+  {id: 'Aurelion Sol 13', group: 'Aurelion Sol, giao tranh', say: 'Địch nhiều người lao vào: giữ một chiêu để thoát hoặc để làm choáng, nêu tên người áp sát', d: sky(RAID), want: o => says(o.fight, /(?<![\p{L}'])[WR](?![\p{L}'])/u, /Camille|Kha'Zix|Zed|Samira|Pyke/)},
+  {id: 'Aurelion Sol 14', group: 'Aurelion Sol, giao tranh', say: 'Một chiêu một việc: đã giữ R cho người áp sát thì không bảo bắn R vào tuyến sau', d: sky(RAID), want: o => !(says(o.fight, /[Gg]iữ R/) && /(Dùng|dùng) R (làm choáng|lên)(?![^.]*áp sát)/.test(o.fight.replace(/[Gg]iữ R[^.]*\./, '')))},
+  {id: 'Aurelion Sol 15', group: 'Aurelion Sol, giao tranh', say: 'Tuyến sau không có chiêu thoát: E hút lại rồi phun Q, nói nhắm ai', d: sky(STAND), want: o => says(o.fight, key('E'), key('Q'), /Orianna|Ashe|Soraka/)},
+  {id: 'Aurelion Sol 16', group: 'Aurelion Sol, giao tranh', say: 'R làm choáng cả nhóm: nói nên trúng thêm ai ngoài mục tiêu', d: sky(STAND), want: o => o.fight.split(/(?<=\.) /).some(l => key('R').test(l) && ['Orianna', 'Ashe', 'Soraka', 'Garen', 'Lee Sin'].filter(n => l.includes(n)).length > 1)},
+  {id: 'Aurelion Sol 17', group: 'Aurelion Sol, giao tranh', say: 'Q phun lâu nên bị khống chế là mất: nêu chiêu phải chờ địch dùng trước', d: sky(TEAMS.control), want: o => says(o.fight, key('Q'), /ngắt|đã dùng/)},
+  {id: 'Aurelion Sol 18', group: 'Aurelion Sol, giao tranh', say: 'Katarina, Miss Fortune: giữ R để ngắt chiêu cuối', each: [star('Katarina'), sky({dragon: 'Miss Fortune'})], want: o => says(o.brief, /ngắt/, key('R'), /Katarina|Miss Fortune/)},
+  {id: 'Aurelion Sol 19', group: 'Aurelion Sol, giao tranh', say: 'Morgana: khiên E chặn cả choáng lẫn hút, phải chờ E', d: sky({support: 'Morgana'}), want: o => names(o.fight, 'Morgana', 'E')},
+  {id: 'Aurelion Sol 20', group: 'Aurelion Sol, giao tranh', say: 'Olaf: R miễn khống chế, không trông vào R để giữ Olaf', d: sky({jungle: 'Olaf'}), want: o => names(o.brief, 'Olaf', 'R')},
+  {id: 'Aurelion Sol 21', group: 'Aurelion Sol, giao tranh', say: 'Ornn, Vi cùng đội: để họ khống chế trước rồi mới phun Q', d: sky(STAND), want: o => says(o.brief, /Ornn|Vi(?!\p{L})/u, /(?<![\p{L}'])[QE](?![\p{L}'])|dồn (chiêu|sát thương)/u)},
+  {id: 'Aurelion Sol 22', group: 'Aurelion Sol, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: sky(TEAMS.control), other: sky(STAND), want: (o, p) => o.frame !== p.frame},
+  {id: 'Aurelion Sol 23', group: 'Aurelion Sol, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [sky({}), sky(TEAMS.tanks), star('Zed')], want: o => !/Aurelion/.test(o.brief.replace(/Aurelion Sol, đường /, ''))},
+  {id: 'Aurelion Sol 24', group: 'Aurelion Sol ở đội địch', say: 'Gặp Aurelion Sol: nhắc ngắt Q, né R hoặc buộc dùng W trước', each: [mid('Aurelion Sol'), kali('Aurelion Sol'), bear('Aurelion Sol')], want: o => names(o.brief, 'Aurelion Sol', 'QWER')},
+];
+const SOL_LIVE = [
+  {id: 'Aurelion Sol 40', group: 'Aurelion Sol, trong trận', say: 'Zed mạnh: giữ W hoặc R cho Zed', d: star('Zed'), live: {foe: 'Zed'}, want: o => says(`${o.now} ${o.fight}`, /Zed/, /(?<![\p{L}'])[WR](?![\p{L}'])/u)},
+  {id: 'Aurelion Sol 41', group: 'Aurelion Sol, trong trận', say: 'Ashe mạnh và không có chiêu thoát: nói cách bắt Ashe', d: sky(STAND), live: {foe: 'Ashe'}, want: o => says(`${o.now} ${o.fight}`, /Ashe/, /(?<![\p{L}'])[QER](?![\p{L}'])/u)},
+  {id: 'Aurelion Sol 42', group: 'Aurelion Sol, trong trận', say: 'Katarina mạnh: giữ R để ngắt chiêu cuối', d: star('Katarina'), live: {foe: 'Katarina'}, want: o => says(`${o.now} ${o.fight}`, /Katarina/, /ngắt/)},
+  {id: 'Aurelion Sol 43', group: 'Aurelion Sol, trong trận', say: 'Olaf mạnh: nhắc chiêu cuối miễn khống chế', d: sky({jungle: 'Olaf'}), live: {foe: 'Olaf'}, want: o => names(o.now, 'Olaf', 'R')},
+  {id: 'Aurelion Sol 44', group: 'Aurelion Sol, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh', d: star('Zed'), live: {self: 'behind'}, want: o => /Zed/.test(o.now)},
+  {id: 'Aurelion Sol 45', group: 'Aurelion Sol, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình', d: star('Orianna'), live: {self: 'ahead'}, want: o => ['Q', 'W', 'E', 'R'].some(k => key(k).test(o.now))},
+  {id: 'Aurelion Sol 46', group: 'Aurelion Sol, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: sky(TEAMS.tanks), other: sky(STAND), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  {id: 'Aurelion Sol 47', group: 'Aurelion Sol, trong trận', say: 'Kém hai người: bay ra bằng W, không mở giao tranh', d: sky({}), live: {away: ['Ornn', 'Jinx']}, want: o => key('W').test(o.fight) && !/[Mm]ở giao tranh/.test(o.fight)},
+];
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

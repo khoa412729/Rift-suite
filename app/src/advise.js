@@ -157,7 +157,7 @@ export function pairs(data, names, first = null) {
   for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
     const [a, b] = [names[i], names[j]], bonus = first && [a, b].includes(first) ? 1 : 0, row = data.synergies.find(x => x.a === a && x.b === b || x.a === b && x.b === a);
     if (row) out.push({who: [row.a, row.b], w: row.power + bonus, text: `${upper(row.why)}.`});
-    else { const [x] = combos(data, a, b); if (x) out.push({who: x.who, w: x.w * 0.9 + bonus, text: x.text}); }
+    else { const [x] = combos(data, a, b); if (x) out.push({id: x.id, by: x.by, who: x.who, w: x.w * 0.9 + bonus, text: x.text}); }
   }
   return out.sort((a, b) => b.w - a.w);
 }

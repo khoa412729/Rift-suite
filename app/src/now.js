@@ -53,12 +53,12 @@ const guards = (core, draft, foe) => !draft.live && draft.enemies[draft.lane] ==
 function openerFace(core, draft, foe) {
   const p = openPlan(core, draft, foe);
   if (!p) return [];
-  return [p.halt && (p.halt.by === 'R' ? HOLDS.recast(p.halt) : HOLDS.halt(p.halt)), p.bar && SPOIL.immune(p.bar, p.pin.load ? STORED[p.pin.kind] : p.pin.key)].filter(Boolean);
+  return [p.halt && (p.halt.bow ? HOLDS.bow(p.halt) : p.halt.by === 'R' ? HOLDS.recast(p.halt) : HOLDS.halt(p.halt)), p.bar && SPOIL.immune(p.bar, p.pin.load ? STORED[p.pin.kind] : p.pin.key)].filter(Boolean);
 }
 /** Rời người đang bám để đánh một đòn: tướng địch này cho phép lúc nào. */
 const outLine = (p, foe) => p.kills ? `Không rời ${p.host} khi ${foe} ở gần: ${foe} hạ gục bạn rất nhanh.` : p.leave ? `Chỉ rời ${p.host} khi ${foe} đã dùng ${p.leave.key}.` : `${foe} khó bắt được bạn: có thể rời ${p.host} đánh một đòn khi chỉ có ${foe} ở gần.`;
-/** Đối phó một tướng địch, tính từ bộ chiêu. Tướng chưa dùng cách chơi do Lab tính thì trả về null. `spells`: hai phép đang mang; `lead`: câu đầu của phần giao tranh, đã dặn chờ chiêu nào thì không dặn né chiêu đó; `busy`: chiêu né đã dành cho tướng khác. */
-export function faceLines(data, draft, foe, spells = [], lead = '', busy = false) {
+/** Đối phó một tướng địch, tính từ bộ chiêu. Tướng chưa dùng cách chơi do Lab tính thì trả về null. `spells`: hai phép đang mang; `lead`: câu đầu của phần giao tranh, đã dặn chờ chiêu nào thì không dặn né chiêu đó; `busy`: chiêu né đã dành cho tướng khác; `fled`: chiêu lùi khi bị áp sát đã dành cho tướng khác. */
+export function faceLines(data, draft, foe, spells = [], lead = '', busy = false, fled = false) {
   const core = data.core && coreOf(data), ready = isReady(data, draft.me), p = core ? facePlan(core, draft, foe) : null;
   if (!p || !p.host && !ready) return null;
   if (p.host) {
@@ -74,7 +74,7 @@ export function faceLines(data, draft, foe, spells = [], lead = '', busy = false
   const {deny, last, evade, faint, flee, lock, ends} = p;
   // Chiêu cuối của người này đáng chờ nhất; sau đó là chiêu nào làm hỏng chiêu chính của mình, chiêu nào né được.
   if (own(data, draft.me) && !draft.leave) {
-    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, met = laneLines(data, draft, foe, {live: true, heard: wait ?? '', busy: !guards(core, draft, foe)}) ?? [];
+    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, met = laneLines(data, draft, foe, {live: true, heard: wait ?? '', busy: !guards(core, draft, foe), fled}) ?? [];
     return [...openerFace(core, draft, foe), last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, p.rival && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
   }
   // Phần giao tranh đã dặn chờ chiêu này thì chiêu né phải còn để vào ngay sau đó.
