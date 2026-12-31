@@ -28,9 +28,9 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 **Quyết định của chủ dự án sau [#80](https://github.com/khoa412729/Rift-suite/pull/80).** Tạm dừng trang bị tại `95fe22e` ([CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52873935674) đạt 4/4). Sau khi Riot phát hành bản 8.0 của Tốc Chiến, xử lý chung [các tồn đọng trang bị đã ghi trong Core](../core/README.md#giới-hạn-dữ-liệu-trang-bị-trước-80) với thay đổi của bản mới. Đo lại độ bao phủ, kiểm các cơ chế còn ước lượng và tương tác nhiều món. Giữ mốc 1.367/1.367 theo hướng thực tế và 1.365/1.367 theo cách chấm cũ để đối chiếu.
 
-**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa, Amumu, Annie và Ashe còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
+**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa, Amumu, Annie, Ashe và Aurelion Sol còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
 - Xem lại bộ đồ gốc, giày, ngọc, phép, bộ khi thắng thế, khi thua thế và bộ thứ hai theo 8.0.
-- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa, Amumu, Annie và Ashe cần viết đề mới.
+- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa, Amumu, Annie, Ashe và Aurelion Sol cần viết đề mới.
 - Chấm lại cả đề trước trận và trong trận, vì câu mua món tiếp theo cũng đổi theo.
 
 ### Kiểm định Core từ #63 (30/12/2026, giờ Việt Nam)
@@ -121,7 +121,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Chủ dự án yêu cầu xử lý hết PR còn sót. [#74](https://github.com/khoa412729/Rift-suite/pull/74) khép nhóm trang bị. [#62](https://github.com/khoa412729/Rift-suite/pull/62) đóng, không gộp: so từng mục với `011ee97` thì 10/13 dữ kiện trùng, 3 dữ kiện còn lại (Ambessa, Fiddlesticks, Vayne) đã có bản đầy đủ hơn, các tệp kiểm thử đều có mặt hoặc rộng hơn.
 - Phần duy nhất của #62 chưa có là đọc dòng hút máu trong ghi chú bản vá. Đã đưa vào `lab/revise.js`: phân biệt hút máu từ kỹ năng, hút máu vật lý và hút máu toàn phần, không đổi nhầm khi hai loại trùng số. Dòng chỉ ghi "hồi máu" nay cũng đổi được phần hồi theo sát thương của Camille, Fiddlesticks, Lee Sin.
 - Chủ dự án bỏ yêu cầu kiểm chứng trong game. Các câu yêu cầu thử, quay hay đo trong trận đã gỡ khỏi tài liệu này và `core/README.md`, chỗ nguồn còn mâu thuẫn ghi là giả định.
-- Akshan, Alistar, Ambessa, Amumu, Annie và Ashe ở chặng 8 làm xong cùng ngày, trừ trang bị.
+- Akshan, Alistar, Ambessa, Amumu, Annie, Ashe và Aurelion Sol ở chặng 8 làm xong cùng ngày, trừ trang bị.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -633,7 +633,7 @@ Trước khi làm tiếp từng tướng, 576 chiêu và 144 nội tại trong C
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.
 
-**Akshan, Alistar, Ambessa, Amumu, Annie và Ashe xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan và Alistar lại, các tướng sau làm theo cùng cách: chờ bản 8.0 vì bản đó có thể đổi nhiều món. Khi đó các tướng đã làm trước cũng được làm lại trang bị, xem [Đang ở đâu](#đang-ở-đâu). Cùng ngày, chủ dự án bảo làm tiếp hết các tướng bắt đầu bằng chữ A: sau Ashe còn Aurelion Sol và Aurora, mỗi lúc một tướng. Từ chữ B trở đi thì chờ chủ dự án bảo.
+**Akshan, Alistar, Ambessa, Amumu, Annie, Ashe và Aurelion Sol xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan và Alistar lại, các tướng sau làm theo cùng cách: chờ bản 8.0 vì bản đó có thể đổi nhiều món. Khi đó các tướng đã làm trước cũng được làm lại trang bị, xem [Đang ở đâu](#đang-ở-đâu). Cùng ngày, chủ dự án bảo làm tiếp hết các tướng bắt đầu bằng chữ A: sau Aurelion Sol còn Aurora, mỗi lúc một tướng. Từ chữ B trở đi thì chờ chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -653,6 +653,7 @@ Cách làm cho mỗi tướng:
 | Amumu (rừng) | 45/45 | 26/26 | Đề riêng, lần chấm đầu: 14/27 và 7/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Annie (giữa) | 43/43 | 26/26 | Đề riêng, lần chấm đầu: 13/27 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Ashe (Rồng) | 41/41 | 27/27 | Đề riêng, lần chấm đầu: 15/28 và 8/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Aurelion Sol (giữa) | 40/40 | 26/26 | Đề riêng, lần chấm đầu: 17/24 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -760,6 +761,18 @@ Một đề được sửa vì ra đề sai. Đề Annie 24 đòi câu phối h�
 - Đường Rồng, mọi tướng: câu dặn đẩy lính rồi tới hang nay nêu tên hỗ trợ đi cùng, câu cắm mắt nêu tên người đi rừng của địch, vì hai câu cũ giống nhau ở hơn sáu phần mười số trận.
 
 Các chỗ sửa trong bộ đề: đề 13 đặt Orianna ở cả hai đội, là trận không thể có, nay đội địch dùng Veigar (cả các đề khác cùng đội hình này). Đề 16 và 28 cũng để một tướng ở cả hai đội, nay thay bằng Jhin và Veigar. Đề 17 đạt nhầm vì đọc chiêu cuối của Soraka thành của mình, nay loại chiêu cuối của người khác ra. Đề 21 trượt vì bộ chấm coi dấu chấm trong "Dr. Mundo" là hết câu. Đề 9 trượt vì câu về chiêu của Lulu bị đọc thành chiêu của mình.
+
+**Aurelion Sol đã làm đổi những gì cho cả suite:**
+
+- Chiêu chính phải đứng vận (`streamOf`, hiện có Aurelion Sol và Fiddlesticks): Lab nói chiêu nào của đối thủ ngắt được nó (`cutOf`, chiêu thường trước, không có mới tới chiêu cuối; trói chân không ngắt được), chiêu nào của mình giữ mục tiêu lại trong tầm, và đối thủ rời tầm bằng gì. Không trúng chiêu trong chốc lát mà vẫn đứng nguyên chỗ, như chiêu 2 của Mel, thì chưa tính là rời tầm.
+- Đối thủ áp sát bằng một chiêu thì chiêu lướt dài để lùi được giữ cho đúng chiêu đó, không bao giờ dùng để lao vào.
+- Giao tranh: chờ chiêu ngắt đáng ngại nhất của cả đội địch rồi mới đứng vận. Đồng đội khống chế cả nhóm là lúc vận chiêu an toàn nhất, nên câu phối hợp nói đúng điều đó thay vì bảo nối chiêu cuối.
+- Chiêu cuối khống chế cả nhóm từ xa mà không phải khống chế chính (`bombJob`, cả Seraphine và Zyra khi làm tới): mỗi trận một việc, là ngắt chiêu cuối phải đứng vận, chặn hai người cùng áp sát, hoặc trúng mục tiêu cùng một người mỏng nữa.
+- Mọi tướng: chiêu cuối đã có việc riêng thì câu phối hợp, mục cách thắng và lời nhắc cuối không giao thêm việc nối theo đồng đội (`bond` trong `why.js`). Phần rủi ro khi đó dặn giữ chiêu lướt để thoát, nếu có, thay vì giữ khống chế.
+- Mục cách thắng của người phải đứng vận chiêu chính nay nói đứng cạnh ai, tránh ai hay hạ ai, thay cho một câu giống nhau ở mọi trận.
+- Trong trận, người phải giữ mục tiêu để đứng vận chiêu cũng được nhắc lúc nào khống chế không có tác dụng (Olaf). Đang yếu thì không dặn kéo người áp sát về phía mình.
+
+Một đề được sửa vì chấm nhầm: đề 12 đọc "Zed dùng W áp sát" thành bảo mình lao vào, nay chỉ tính câu bảo mình dùng chiêu 2. Ngoài bộ đề, câu viết sẵn cho cặp Aurelion Sol và Ahri nay nói vì sao phải đứng sau lính: chiêu 3 của Ahri ngắt được chiêu 1.
 
 ## Luật giữ hướng
 

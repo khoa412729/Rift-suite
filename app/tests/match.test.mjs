@@ -157,3 +157,7 @@ test('chọn để xem một tướng đánh xa không khiến họ biết áp s
   const focus = M.field(data, m, 'Ziggs');
   assert.ok(!focus.links.some(l => l.from === 'Ziggs' && l.text.includes('áp sát')));
 });
+test('chiêu cuối đã có việc riêng thì cách thắng cũng không giao thêm việc nối theo đồng đội', () => {
+  const m = M.runMatch(data, stateOf({me: 'Aurelion Sol', lane: 'mid', allies: {baron: 'Maokai', jungle: 'Kindred', dragon: 'Varus', support: 'Seraphine'}, enemies: {baron: 'Smolder', jungle: 'Olaf', mid: 'Viktor', dragon: 'Draven', support: 'Jarvan IV'}})), said = [...m.endings.win.map(l => l.text), ...m.team.pairs.map(p => p.text), m.reminder].join(' ');
+  assert.doesNotMatch(said, /(?:bạn|Aurelion Sol) nối (?:R|chiêu cuối)/, said); assert.match(said, /uy trì (?:Q|chiêu 1) ngay khi (?:Maokai|Seraphine)/, said);
+});

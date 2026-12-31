@@ -297,3 +297,8 @@ test('chiêu cuối khống chế bắn từ xa: mỗi trận một việc, khô
 test('đường Rồng: người có chiêu thoát vẫn được nhắc chờ chiêu đó, kể cả khi đã nói về người đi cùng', () => {
   assert.match(plan('dragon', 'Ashe', ['Ornn', 'Vi', 'Orianna', null, 'Lulu'], ['Garen', 'Lee Sin', 'Ahri', 'Tristana', 'Soraka']).phases.find(x => x.id === 'early').lines.join(' '), /Tristana dùng W/);
 });
+test('phải đứng vận chiêu chính: chiêu cuối chỉ có một việc, đồng đội khống chế cả nhóm là lúc vận chiêu, chiêu lướt để thoát', () => {
+  const at = (foes, support = 'Lulu') => plan('mid', 'Aurelion Sol', ['Ornn', 'Vi', null, 'Jinx', support], foes), of = (p, id) => p.phases.find(x => x.id === id).lines.join(' '), all = p => lines(p).concat(p.worry ? [p.worry.fix] : []).join(' ');
+  const group = at(['Smolder', 'Olaf', 'Viktor', 'Draven', 'Jarvan IV']); assert.match(of(group, 'fight'), /Dùng R khi cả \S+ và \S+ đều trong tầm/); assert.doesNotMatch(all(group), /bạn nối R|giữ R để tự vệ/); assert.match(of(group, 'fight'), /uy trì Q ngay khi Ornn khống chế cả nhóm bằng R/);
+  const stop = at(["Kha'Zix", 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']); assert.match(of(stop, 'fight'), /Giữ R để ngắt R của Katarina/); assert.match(stop.worry.fix, /giữ W để thoát/); assert.doesNotMatch(all(stop), /giữ [ER] để tự vệ/);
+});

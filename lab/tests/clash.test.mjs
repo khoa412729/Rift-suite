@@ -256,3 +256,12 @@ test('ngắt bằng đạn bay: người bị ngắt có chiêu chắn đạn th
   const at = foes => plan('dragon', put('dragon', 'Ashe'), foes).halt;
   assert.deepEqual([at(['Garen', 'Lee Sin', 'Ahri', 'Samira', 'Nami']).who, at(['Garen', 'Lee Sin', 'Ahri', 'Samira', 'Nami']).wall], ['Samira', 'W']); assert.equal(at(['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']).wall, null);
 });
+
+test('đứng vận chiêu chính trong giao tranh: chờ ai dùng chiêu ngắt trước, và chiêu cuối khống chế cả nhóm có một việc', () => {
+  const at = foes => plan('mid', put('mid', 'Aurelion Sol'), foes), still = ['Garen', 'Lee Sin', 'Orianna', 'Ashe', 'Soraka'];
+  const p = at(still); assert.deepEqual([p.stream.key, p.stream.lure], ['Q', 'E']); assert.equal(p.halt, null); assert.equal(p.bomb.on.length, 2); assert.ok(p.bomb.on.includes(p.target)); assert.equal(p.bomb.dive, false);
+  const c = at(['Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona']).stream.cut; assert.ok(['Malphite', 'Rammus', 'Lissandra', 'Ashe', 'Leona'].includes(c.who)); assert.ok(c.kind !== 'root');
+  const d = at(DIVE); assert.equal(d.bomb.dive, true); assert.ok(d.bomb.on.every(n => d.divers.some(x => x.who === n)));
+  const k = at(['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']); assert.deepEqual([k.halt.who, k.halt.by, k.bomb], ['Katarina', 'R', null]);
+  assert.equal(plan('mid', put('mid', 'Ahri'), still).stream, null); assert.equal(plan('mid', put('mid', 'Ahri'), still).bomb, null);
+});

@@ -53,7 +53,7 @@ const guards = (core, draft, foe) => !draft.live && draft.enemies[draft.lane] ==
 function openerFace(core, draft, foe) {
   const p = openPlan(core, draft, foe);
   if (!p) return [];
-  return [p.halt && (p.halt.by === 'R' ? HOLDS.recast(p.halt) : HOLDS.halt(p.halt)), p.bar && SPOIL.immune(p.bar, p.pin.load ? STORED[p.pin.kind] : p.pin.key)].filter(Boolean);
+  return [p.halt && (p.halt.bow ? HOLDS.bow(p.halt) : p.halt.by === 'R' ? HOLDS.recast(p.halt) : HOLDS.halt(p.halt)), p.bar && SPOIL.immune(p.bar, p.pin.load ? STORED[p.pin.kind] : p.pin.key)].filter(Boolean);
 }
 /** Rời người đang bám để đánh một đòn: tướng địch này cho phép lúc nào. */
 const outLine = (p, foe) => p.kills ? `Không rời ${p.host} khi ${foe} ở gần: ${foe} hạ gục bạn rất nhanh.` : p.leave ? `Chỉ rời ${p.host} khi ${foe} đã dùng ${p.leave.key}.` : `${foe} khó bắt được bạn: có thể rời ${p.host} đánh một đòn khi chỉ có ${foe} ở gần.`;

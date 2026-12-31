@@ -86,4 +86,10 @@ const WITH = {
   peel: ({by, how}, a, b) => how === 'wall' ? `${a} dùng ${by} chắn đạn cho ${b}.` : how ? `${a} bảo vệ ${b} bằng ${by}.` : `${a} ngăn địch áp sát ${b}.`, hold: ({by, how}, a, b) => `${a} giữ chân địch bằng ${by} để ${b} ${how === 'reach' ? 'áp sát' : 'dồn sát thương'}.`,
 };
 /** Những cách phối hợp của hai tướng, tốt nhất đứng trước. `you`: tướng của người chơi, được gọi là "bạn". */
-export const combos = (data, a, b, you = null) => data.core ? pair(coreOf(data), a, b).map(x => ({id: x.id, w: x.w, who: x.who, text: upper(WITH[x.id](x, ...x.who.map(n => n === you ? 'bạn' : n)))})) : [];
+export const combos = (data, a, b, you = null) => data.core ? pair(coreOf(data), a, b).map(x => ({id: x.id, w: x.w, who: x.who, by: x.by, text: upper(WITH[x.id](x, ...x.who.map(n => n === you ? 'bạn' : n)))})) : [];
+/** Câu phối hợp có mình (`me`), khi đã biết việc của từng chiêu trong giao tranh: chiêu có việc riêng (`once`) thì không nối theo đồng đội nữa, trả về null; người phải đứng vận chiêu (`stream`) thì tận dụng lúc đồng đội khống chế cả nhóm. */
+export function bond({id, who, by, text}, me, {once = null, stream = null} = {}) {
+  if (stream && id === 'follow' && who[1] === me) return `Duy trì ${stream} ngay khi ${who[0]} khống chế cả nhóm bằng ${by}: lúc đó địch khó ngắt được chiêu.`;
+  const word = w => new RegExp(`(?<![\\p{L}'])${w}(?![\\p{L}'])`, 'u'), mine = text.split(', ').filter(s => /bạn/i.test(s) || word(me).test(s)).join(' ');
+  return who.includes(me) && once && word(once).test(mine) ? null : text;
+}
