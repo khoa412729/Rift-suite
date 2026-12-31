@@ -265,6 +265,7 @@
  "firstc": "dừng ở tướng đầu tiên trúng phải: chỉ tướng khác chắn được, lính thì không",
  "nocd": "không hồi theo thời gian: dùng được khi đủ nộ, đủ cộng dồn hoặc nhặt được",
  "terrain": "trúng địa hình cũng lướt tới được",
+ "anchor": "phải móc vào địa hình ở gần mới dùng được, nên không kịp dùng để né",
  "back": "tự trở về chỗ cũ ngay sau đó",
  "boost": "đủ số lần đánh hoặc dùng chiêu (số đi kèm), hoặc đủ nộ, thì chiêu thường kế tiếp mạnh lên",
  "hpfromap": "máu cộng thêm bằng bấy nhiêu phần trăm sức mạnh phép thuật",

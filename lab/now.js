@@ -60,6 +60,8 @@ export function pressPlan(core, draft) {
   const p = clashPlan(core, draft), fed = n => Boolean(draft.strong?.includes(n)), main = p && mainOf(core, draft.me, draft.lane);
   // Dồn chiêu từ xa: bắt người mỏng bằng chiêu khống chế; không có ai mỏng thì dọn đường bằng chiêu chính.
   if (main && p.style === 'cast') return {cast: true, target: p.target, thin: p.thin, tool: main.key, pin: p.pin, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
+  // Gây sát thương đều từ xa: vẫn giữ chiêu thoát khi đi bắt người.
+  if (main && p.style === 'shoot') return {shoot: true, target: p.target, thin: p.thin, tool: main.key, away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
   if (!main || !p.melee) return null;
   const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin = p.pin && p.pin.key !== go?.key ? p.pin : null;
   return {target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};

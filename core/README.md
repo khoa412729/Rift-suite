@@ -56,6 +56,7 @@ Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`m
 | `first` / `firstc` | dừng ở đơn vị đầu tiên, lính chắn được / chỉ dừng ở tướng đầu tiên. Không ghi là xuyên qua |
 | `bolt` | đạn bay: tường gió của Yasuo, khiên của Braum, vòng kiếm của Samira chặn được. Tia sáng, sóng trên mặt đất và cú lao bằng thân mình thì không |
 | `needshit` / `terrain` | phải trúng địch mới lướt tới hoặc nhận hiệu ứng / trúng địa hình cũng lướt tới được |
+| `anchor` | phải móc vào địa hình ở gần mới dùng được, nên không kịp dùng để né |
 | `perm:armor25~40%` | phần giáp do nội tại của chiêu, vẫn có khi chưa bật chiêu |
 | `truehalf` | một phần sát thương thành chuẩn; không nguồn nào ghi tỉ lệ nên Lab tính một nửa |
 | `?` ở cuối | phỏng đoán, chưa có nguồn |

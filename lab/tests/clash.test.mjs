@@ -143,3 +143,28 @@ test('khi bật chiêu tăng sức tấn công lâu dài vẫn phân biệt đư
   assert.equal(p.lasts, true);
   assert.equal(p.burst, false);
 });
+
+test('hạ kẻ vừa hạ gục đồng đội thì đồng đội hồi sinh: chỉ ra ai dễ hạ gục ai nhất trong trận này', () => {
+  const of = (them, us = US) => plan('mid', put('mid', 'Akshan', us), them).avenge;
+  assert.deepEqual(of(['Garen', 'Lee Sin', 'Zed', "Kai'Sa", 'Nami']), {key: 'W', who: 'Zed', mate: 'Jinx'});
+  assert.equal(of(['Garen', "Kha'Zix", 'Annie', 'Ashe', 'Soraka']).who, "Kha'Zix");
+  assert.ok(['Fiora', 'Rengar'].includes(of(['Fiora', 'Rengar', 'Annie', 'Ashe', 'Soraka']).who), 'Annie dồn sát thương mạnh hơn nhưng không tự tới được chỗ Jinx');
+  assert.equal(of(['Ornn', 'Rammus', 'Annie', 'Braum', 'Soraka']).who, 'Annie', 'không ai tới được thì là người dồn sát thương mạnh nhất');
+  assert.equal(plan('mid', put('mid', 'Ahri'), FOES).avenge, null);
+  assert.equal(clashPlan(core, {me: 'Akshan', lane: 'mid', allies: {}, enemies: side(FOES)}).avenge, null, 'chưa có đồng đội thì chưa nói');
+});
+
+test('người đứng xa: chiêu nào của địch chặn mất chiêu lướt để thoát', () => {
+  const of = (me, them) => plan('mid', put('mid', me), them).snare;
+  assert.deepEqual(of('Akshan', ['Garen', 'Poppy', 'Ahri', 'Ashe', 'Nami']), {who: 'Poppy', key: 'W'});
+  assert.deepEqual(of('Akshan', ['Garen', 'Lee Sin', 'Vex', 'Ashe', 'Nami']), {who: 'Vex', key: 'P'});
+  assert.equal(of('Akshan', FOES), null);
+  assert.equal(of('Lux', ['Garen', 'Poppy', 'Ahri', 'Ashe', 'Nami']), null, 'Lux không có chiêu lướt để bị chặn');
+});
+
+test('chiêu cuối khóa mục tiêu từ rất xa mà người đứng giữa chắn được: kết liễu ai, ai chắn', () => {
+  const p = plan('mid', put('mid', 'Akshan'), ['Garen', 'Lee Sin', 'Annie', 'Ashe', 'Soraka']).snipe;
+  assert.deepEqual([p.key, p.by], ['R', 'Garen']);
+  assert.equal(plan('dragon', put('dragon', 'Caitlyn'), FOES).snipe.key, 'R');
+  assert.equal(plan('dragon', US, FOES).snipe, null, 'chiêu cuối của Jinx không khóa mục tiêu');
+});

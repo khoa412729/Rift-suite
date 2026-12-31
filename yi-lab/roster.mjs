@@ -138,7 +138,61 @@ const AKALI_LIVE = [
   {id: 'Akali 36', group: 'Akali, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: fist(TEAMS.tanks), other: fist(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
 ];
 
+// Akshan: đánh xa, không có khống chế nào. Q là boomerang bay đi rồi bay về, trúng cả hai lượt mới đủ sát thương; R khóa một tướng rồi bắn năm phát, ai đứng giữa cũng chắn được. Cả hai là đạn bay nên tường gió và khiên chắn đạn làm mất tác dụng.
+// E móc vào địa hình rồi đu, vừa bắn vừa đổi chỗ: vừa là chiêu thoát vừa là chiêu áp sát, bị khống chế hay bị cấm lướt là rơi. W tàng hình để đảo đường, không giúp né chiêu nào.
+// Nội tại của W: góp sức hạ kẻ vừa giết đồng đội thì đồng đội đó hồi sinh. Trang bị của Akshan để tới sau bản 8.0 (chủ dự án, 31/12/2026) nên bộ này không hỏi về trang bị.
+const shan = (foe, mates) => clash('Akshan', 'mid', {mid: foe}, mates), hook = (t, mates) => clash('Akshan', 'mid', t, mates), RAID = five('Camille', "Kha'Zix", 'Zed', 'Samira', 'Pyke'), LOCKS = [['Malphite', 'R'], ['Rammus', 'EQ'], ['Lissandra', 'WR'], ['Ashe', 'R'], ['Leona', 'EQR']];
+/** Câu nói rằng hạ `killer` thì đồng đội `mate` hồi sinh. */
+const revives = (text, killer, mate) => text.split(/(?<=\.) /).some(l => /hồi sinh/.test(l) && killer.test(l) && mate.test(l));
+const AKSHAN = [
+  {id: 'Akshan 1', group: 'Akshan, đi đường', say: 'Đối thủ không có chiêu lướt thì không dặn chờ chiêu lướt', each: MAGES.map(n => shan(n)), want: o => !DASH.test(o.early)},
+  {id: 'Akshan 2', group: 'Akshan, đi đường', say: 'Yasuo: tường gió W chặn boomerang Q', d: shan('Yasuo'), want: o => names(o.early, 'Yasuo', 'W')},
+  {id: 'Akshan 3', group: 'Akshan, đi đường', say: 'Mel: W phản lại đạn bay tới, phải chờ W', d: shan('Mel'), want: o => names(o.early, 'Mel', 'W')},
+  {id: 'Akshan 4', group: 'Akshan, đi đường', say: 'Vex: đu tới gần là bị nội tại làm hoảng sợ, phải nhắc nội tại của Vex', d: shan('Vex'), want: o => /[Nn]ội tại của Vex|Vex[^.]*nội tại/.test(o.early)},
+  {id: 'Akshan 5', group: 'Akshan, đi đường', say: 'Lissandra: W giữ chân và R làm choáng đều chặn được người đu tới', d: shan('Lissandra'), want: o => names(o.early, 'Lissandra', 'WR')},
+  {id: 'Akshan 6', group: 'Akshan, đi đường', say: 'Syndra: E đẩy ra và làm choáng', d: shan('Syndra'), want: o => names(o.early, 'Syndra', 'E')},
+  {id: 'Akshan 7', group: 'Akshan, đi đường', say: 'Twisted Fate: nhắc lá bài W; W của mình không né được chiêu này', d: shan('Twisted Fate'), want: o => names(o.early, 'Twisted Fate', 'W') && !dodges(o.early, 'Twisted Fate', 'W')},
+  {id: 'Akshan 8', group: 'Akshan, đi đường', say: 'Zed và Fizz: nhắc đúng chiêu áp sát của từng người', each: [shan('Zed'), shan('Fizz')], want: o => names(o.early, 'Zed', 'W') || names(o.early, 'Fizz', 'E')},
+  {id: 'Akshan 9', group: 'Akshan, đi đường', say: 'Galio: khiêu khích W hoặc cú lao E', d: shan('Galio'), want: o => names(o.early, 'Galio', 'WE')},
+  {id: 'Akshan 10', group: 'Akshan, đi đường', say: 'Kassadin chỉ có chiêu dịch chuyển từ cấp 5: nói rõ phải ép trước mốc đó', d: shan('Kassadin'), want: o => /cấp 5/.test(o.early)},
+  {id: 'Akshan 11', group: 'Akshan, đi đường', say: 'Annie và Orianna không có chiêu thoát: nói ra và nói dùng chiêu nào', each: ['Annie', 'Orianna'].map(n => shan(n)), want: o => /không có chiêu/.test(o.early) && key('Q').test(o.early)},
+  {id: 'Akshan 12', group: 'Akshan, đi đường', say: 'Câu nói về chiêu của mình không giống nhau ở mọi đối thủ', d: shan('Annie'), other: shan('Zed'), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+  {id: 'Akshan 13', group: 'Akshan, đi đường', say: 'Không lặp câu chung của tướng ở hai đối thủ khác nhau', d: shan('Annie'), other: shan('Yasuo'), want: (o, p) => !(/Bắn hai phát để nhận lá chắn/.test(o.early) && /Bắn hai phát để nhận lá chắn/.test(p.early))},
+  {id: 'Akshan 28', group: 'Akshan, đi đường', say: 'Cấu rỉa bằng Q; E là chiêu thoát duy nhất, hồi 12–18 giây, nên không dùng để cấu rỉa', each: ['Annie', 'Orianna', 'Kayle', 'Zed', 'Lux'].map(n => shan(n)), want: o => key('Q').test(o.early) && !/dùng E (?:mỗi khi|khi [^,.]* (?:tiến lên|đứng lại))/i.test(o.early)},
+  {id: 'Akshan 29', group: 'Akshan, đi đường', say: 'W tàng hình để đảo đường: nói rõ đảo đường nào, vì ai; đội địch khác thì đường khác', d: hook(five('Camille', 'Lee Sin', 'Annie', 'Ashe', 'Soraka')), other: hook(five('Garen', 'Lee Sin', 'Annie', 'Ezreal', 'Yuumi')), want: (o, p) => /W[^.]*đường Rồng[^.]*(?:Ashe|Soraka)/.test(o.early) && /W[^.]*đường Baron[^.]*Garen/.test(p.early)},
+  {id: 'Akshan 14', group: 'Akshan, đường và rừng', say: 'Rừng nhà tới gank: Vi khống chế trước, không nói Akshan có khống chế', d: shan('Annie'), want: o => /gank/.test(o.brief) && names(o.brief, 'Vi', 'QR') && !/khống chế của bạn|[Bb]ạn (?:có|còn|dùng|giữ) khống chế/.test(o.brief)},
+  {id: 'Akshan 15', group: 'Akshan, đi đường', say: 'Lời khuyên về Zed không bảo mua Đồng Hồ Cát, món dành cho pháp sư', d: shan('Zed'), want: o => !/Đồng Hồ Cát/.test(o.brief)},
+
+  // Ban đầu đòi tên người đó nằm ở nhiệm vụ. Sửa: Lee Sin trong đội này áp sát được tuyến sau, nên nhiệm vụ của xạ thủ là giữ khoảng cách; hạ ai thì phần giao tranh nói.
+  {id: 'Akshan 16', group: 'Akshan, nhiệm vụ', say: 'Địch có người mỏng, không có chiêu thoát: nói phải hạ ai và dùng chiêu nào', d: hook(STILL), want: o => /Annie|Ashe|Soraka/.test(o.fight) && ['Q', 'E', 'R'].some(k => key(k).test(o.fight))},
+  {id: 'Akshan 17', group: 'Akshan, nhiệm vụ', say: 'Năm tướng đỡ đòn: không giao việc hạ tuyến sau', d: hook(TEAMS.tanks), want: o => !/Kết liễu/.test(o.title)},
+
+  {id: 'Akshan 18', group: 'Akshan, giao tranh', say: 'Samira hoặc Braum: chiêu chặn đạn làm mất Q và R', d: hook(TEAMS.healing), other: hook(TEAMS.tanks), want: (o, p) => names(o.brief, 'Samira', 'W') && names(p.brief, 'Braum', 'E')},
+  {id: 'Akshan 19', group: 'Akshan, giao tranh', say: 'Địch nhiều người lao vào: giữ E để thoát', d: hook(RAID), want: o => /(?<![\p{L}'])E(?![\p{L}'])[^.]*(?:thoát|né|rút)/u.test(o.fight)},
+  {id: 'Akshan 20', group: 'Akshan, giao tranh', say: 'Địch nhiều khống chế: nêu một chiêu khống chế phải chờ', d: hook(TEAMS.control), want: o => LOCKS.some(([who, k]) => names(o.fight, who, k))},
+  {id: 'Akshan 21', group: 'Akshan, giao tranh', say: 'Poppy: W cấm lướt nên cũng cắt chiêu đu dây, phải được nhắc', d: hook({jungle: 'Poppy'}), want: o => names(o.brief, 'Poppy', 'W')},
+  {id: 'Akshan 22', group: 'Akshan, giao tranh', say: 'Zilean: R cứu người sắp bị kết liễu, phải được nhắc', d: hook({support: 'Zilean'}), want: o => names(o.brief, 'Zilean', 'R')},
+  {id: 'Akshan 23', group: 'Akshan, giao tranh', say: 'Zed dễ hạ Jinx nhất: nói hạ Zed thì Jinx hồi sinh', d: hook(TEAMS.physical), want: o => revives(o.brief, /Zed|Kha'Zix|Pyke/, /Jinx|Lulu/)},
+  {id: 'Akshan 24', group: 'Akshan, giao tranh', say: 'Đội địch khác thì người phải hạ để hồi sinh đồng đội cũng khác', d: hook({mid: 'Zed'}), other: hook(five('Fiora', 'Rengar', 'Annie', 'Ashe', 'Soraka')), want: (o, p) => revives(o.brief, /Zed|Lee Sin/, /Jinx|Lulu/) && revives(p.brief, /Rengar|Fiora/, /Jinx|Lulu/)},
+  {id: 'Akshan 39', group: 'Akshan, giao tranh', say: 'R bắn từ rất xa nhưng ai đứng giữa cũng chắn được: nói kết liễu ai và ai có thể chắn', d: hook(STILL), want: o => /(?<![\p{L}'])R(?![\p{L}'])[^.]*(?:Annie|Ashe|Soraka)|(?:Annie|Ashe|Soraka)[^.]*(?<![\p{L}'])R(?![\p{L}'])/u.test(o.fight) && /Garen[^.]*chắn|chắn[^.]*Garen/.test(o.fight)},
+  {id: 'Akshan 25', group: 'Akshan, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: hook(TEAMS.control), other: hook(STILL), want: (o, p) => o.frame !== p.frame},
+  {id: 'Akshan 26', group: 'Akshan, giao tranh', say: 'Việc cuối trận không phải một câu dùng cho mọi đội hình', d: hook(TEAMS.control), other: hook(TEAMS.open), want: (o, p) => !(/đi sau tướng đỡ đòn, không tự đi cắm mắt/.test(o.brief) && /đi sau tướng đỡ đòn, không tự đi cắm mắt/.test(p.brief))},
+  {id: 'Akshan 27', group: 'Akshan, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [hook({mid: 'Annie'}), hook({...TEAMS.tanks}), shan('Zed')], want: o => !/Akshan/.test(o.brief.replace(/Akshan, đường /, ''))},
+];
+const AKSHAN_LIVE = [
+  {id: 'Akshan 30', group: 'Akshan, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: hook(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(o.now, 'Malphite', 'R')},
+  {id: 'Akshan 31', group: 'Akshan, trong trận', say: 'Yasuo mạnh: nhắc tường gió W', d: shan('Yasuo'), live: {foe: 'Yasuo'}, want: o => names(o.now, 'Yasuo', 'W')},
+  {id: 'Akshan 32', group: 'Akshan, trong trận', say: 'Vex mạnh: nhắc nội tại của Vex', d: shan('Vex'), live: {foe: 'Vex'}, want: o => /[Nn]ội tại của Vex|Vex[^.]*nội tại/.test(o.now)},
+  {id: 'Akshan 33', group: 'Akshan, trong trận', say: 'Zed mạnh: nhắc W hoặc chiêu cuối của Zed', d: shan('Zed'), live: {foe: 'Zed'}, want: o => names(o.now, 'Zed', 'WR')},
+  {id: 'Akshan 34', group: 'Akshan, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh', d: shan('Zed'), live: {self: 'behind'}, want: o => /Zed/.test(o.now)},
+  {id: 'Akshan 35', group: 'Akshan, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình', d: shan('Annie'), live: {self: 'ahead'}, want: o => ['Q', 'E', 'R'].some(k => key(k).test(o.now))},
+  {id: 'Akshan 36', group: 'Akshan, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: hook(TEAMS.tanks), other: hook(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  // Ban đầu đòi nhắc hồi sinh khi Jinx vắng mặt. Sửa: kém người thì chỉ dặn cách rút, không giao mục tiêu để hạ; lời nhắc này thuộc về lúc đủ người giao tranh.
+  {id: 'Akshan 37', group: 'Akshan, trong trận', say: 'Zed mạnh, đủ người: Zed hạ Jinx thì hạ Zed để Jinx hồi sinh', d: shan('Zed'), live: {foe: 'Zed'}, want: o => revives(`${o.now} ${o.fight}`, /Zed/, /Jinx/)},
+  {id: 'Akshan 38', group: 'Akshan, trong trận', say: 'Zed mạnh, Jinx vắng mặt: kém người thì rút, không bảo dồn hạ ai', d: shan('Zed'), live: {self: 'ahead', foe: 'Zed', away: ['Jinx']}, want: o => !/hồi sinh|dồn hạ|[Bb]ắt Zed/.test(`${o.now} ${o.fight}`)},
+];
+
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

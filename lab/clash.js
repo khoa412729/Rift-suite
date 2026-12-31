@@ -131,6 +131,28 @@ function aimOf(core, me, lane, foes) {
   return {key: main.key, stuck: foes.filter(([, n]) => stillOf(core, n) && !fleeOf(core, n)).sort((a, b) => near(b) - near(a)).map(([, n]) => n)};
 }
 
+/** Chiêu hồi sinh đồng đội khi hạ được kẻ vừa hạ gục họ. */
+export const avenges = (core, me) => known(core, me) ? own(kitOf(core, me)).find(({f}) => has(f, 'avenge'))?.key ?? null : null;
+/** Tướng địch dễ hạ gục người đứng sau nhất: người áp sát được tuyến sau đứng trước, không có thì người dồn sát thương mạnh nhất, tính cả việc tự tới được nơi hay không. */
+function killerOf(core, foes, up = () => 1) {
+  const [diver] = diversOf(core, foes).sort((a, b) => b.w * up(b.who) - a.w * up(a.who));
+  return diver?.who ?? foes.map(([l, n]) => ({n, r: role(core, n, l)})).map(({n, r}) => ({n, w: (r.burst + r.harm * 0.6) * (0.5 + r.reach) * up(n)})).sort((a, b) => b.w - a.w)[0]?.n ?? null;
+}
+/** Ai dễ bị hạ gục nhất, bởi ai: hạ kẻ đó thì đồng đội hồi sinh. */
+function avengeOf(core, me, mates, foes, divers, up) {
+  const key = avenges(core, me), mate = key ? treasureOf(core, mates, divers) : null, who = mate && killerOf(core, foes, up);
+  return who ? {key, who, mate} : null;
+}
+/** Chiêu chặn được cú lướt để thoát của người đứng xa. */
+const snareOf = (core, me, foes, away) => { const f = away && kitOf(core, me).find(k => k.key === away).f; return f && has(f, 'dash') ? foes.flatMap(([, who]) => kitOf(core, who).filter(k => has(k.f, 'ground')).map(({key}) => ({who, key})))[0] ?? null : null; };
+/** Chiêu cuối khóa một người từ rất xa nhưng ai đứng giữa cũng chắn được (`by`: tướng địch dễ chắn nhất). */
+const SNIPE = 1500;
+function snipeOf(core, me, foes, target) {
+  const {key, f} = kitOf(core, me).at(-1);
+  if (key !== 'R' || !has(f, 'aimed') || !has(f, 'first', 'firstc') || !(f.range >= SNIPE)) return null;
+  return {key, by: foes.filter(([l, n]) => n !== target && isFrontline(core, n, l)).sort((a, b) => role(core, b[1], b[0]).tough - role(core, a[1], a[0]).tough)[0]?.[1] ?? null};
+}
+
 /** Việc của `me` trong giao tranh này. `strong`: những người đang mạnh hơn hẳn phần còn lại, chỉ biết khi trận đã bắt đầu. Chưa biết địch, hoặc tướng không có trong Core, thì trả về null. */
 export function clashPlan(core, {me, lane, allies, enemies, strong = []}) {
   const [foes, mates] = [enemies, allies].map(side => Object.entries(side).filter(([, n]) => known(core, n)));
@@ -158,6 +180,6 @@ export function clashPlan(core, {me, lane, allies, enemies, strong = []}) {
     // Hạ gục mục tiêu đầu xong thì còn ai mỏng để chuyển sang.
     second: (style === 'cast' || melee && bursts) && aim.thin && foes.length > 1 ? (x => x.thin ? x.who : null)(targetOf(core, me, foes.filter(([, n]) => n !== target), up)) : null, air: airOf(core, me, mates), shot: aimOf(core, me, lane, foes),
     // Chiêu tự thoát thân của người đứng xa.
-    away: melee ? null : fleeOf(core, me), tools: helps ? toolsOf(core, me) : null, hits: ward ? leansOnAttacks(core, ward) : false, heavy: locks.find(x => x.w >= HEAVY) ?? null,
+    away: melee ? null : fleeOf(core, me), snare: melee ? null : snareOf(core, me, foes, fleeOf(core, me)), snipe: melee ? null : snipeOf(core, me, foes, target), avenge: avengeOf(core, me, mates, foes, divers, up), tools: helps ? toolsOf(core, me) : null, hits: ward ? leansOnAttacks(core, ward) : false, heavy: locks.find(x => x.w >= HEAVY) ?? null,
   };
 }

@@ -116,7 +116,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Chủ dự án yêu cầu xử lý hết PR còn sót. [#74](https://github.com/khoa412729/Rift-suite/pull/74) khép nhóm trang bị. [#62](https://github.com/khoa412729/Rift-suite/pull/62) đóng, không gộp: so từng mục với `011ee97` thì 10/13 dữ kiện trùng, 3 dữ kiện còn lại (Ambessa, Fiddlesticks, Vayne) đã có bản đầy đủ hơn, các tệp kiểm thử đều có mặt hoặc rộng hơn.
 - Phần duy nhất của #62 chưa có là đọc dòng hút máu trong ghi chú bản vá. Đã đưa vào `lab/revise.js`: phân biệt hút máu từ kỹ năng, hút máu vật lý và hút máu toàn phần, không đổi nhầm khi hai loại trùng số. Dòng chỉ ghi "hồi máu" nay cũng đổi được phần hồi theo sát thương của Camille, Fiddlesticks, Lee Sin.
 - Chủ dự án bỏ yêu cầu kiểm chứng trong game. Các câu yêu cầu thử, quay hay đo trong trận đã gỡ khỏi tài liệu này và `core/README.md`, chỗ nguồn còn mâu thuẫn ghi là giả định.
-- Bước kế tiếp là Akshan ở chặng 8, bắt đầu khi chủ dự án bảo.
+- Akshan ở chặng 8 làm xong cùng ngày, trừ trang bị.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -628,7 +628,7 @@ Trước khi làm tiếp từng tướng, 576 chiêu và 144 nội tại trong C
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.
 
-**Tạm dừng sau Akali** theo lời chủ dự án (27/12/2026). Tướng kế tiếp là Akshan, chỉ bắt đầu khi chủ dự án bảo.
+**Akshan xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan lại, làm sau bản 8.0 vì bản đó có thể đổi nhiều món. Tướng kế tiếp là Alistar, chỉ bắt đầu khi chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -642,6 +642,7 @@ Cách làm cho mỗi tướng:
 | Aatrox (Baron, rừng) | 39/39 | 25/25 | Đề riêng, lần chấm đầu: 6/23 và 4/7 |
 | Ahri (giữa) | 40/40 | 25/25 | Đề riêng, lần chấm đầu: 13/24 và 3/7 |
 | Akali (giữa) | 41/41 | 25/25 | Đề riêng, lần chấm đầu: 16/25 và 4/7 |
+| Akshan (giữa) | 46/46 | 27/27 | Đề riêng, lần chấm đầu: 16/27 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -682,6 +683,16 @@ Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Y
 - Lý do chọn: chỉ tướng đỡ đòn mới được khen "giáp cao, chịu được"; tướng khác có giáp gốc cao thì ghi "khá cao trước".
 - Xưng hô: đã chọn xong thì mọi câu, kể cả phần điều kiện thắng và lời nhắc cuối, gọi người chơi là "bạn" và viết hoa ở đầu câu.
 - Lối chơi: tướng đánh gần có sức đánh lâu trội hơn hẳn loạt chiêu đầu (Sylas) thì được dặn ở lại giao tranh; tướng có chiêu mở giao tranh thuộc hàng mạnh nhất (Lillia) vẫn nhận việc mở dù gây nhiều sát thương.
+
+**Akshan đã làm đổi những gì cho cả suite** (Akshan là xạ thủ đầu tiên được làm trọn):
+- Đi đường: người đánh xa không còn được dặn dùng chiêu thoát duy nhất để cấu rỉa; Corki và Vladimir cũng theo luật này. Gặp người đánh xa thì chờ họ hết chiêu lướt rồi mới áp sát, gặp người đánh gần thì chỉ tiến lên trao đổi.
+- Chiêu phải móc vào địa hình (chiêu 3 của Akshan và Camille, từ `anchor` trong Core) không còn được dặn dùng để né.
+- Đảo đường: tướng đi đường giữa có chiêu tàng hình để đi lại được chỉ rõ nên sang đường nào, vì ai, đồng đội nào khống chế trước (`roamPlan` trong `lab/lane.js`).
+- Hồi sinh đồng đội: Lab chỉ ra ai dễ hạ gục ai nhất, rồi dặn hạ đúng kẻ đó để đồng đội hồi sinh. Tab Trong trận nhắc điều này khi đủ người giao tranh; kém người thì chỉ dặn cách rút.
+- Giao tranh của mọi tướng gây sát thương đều từ xa: nêu chiêu chặn được cú lướt để thoát (Poppy, Vex, Taliyah), và nêu ai có thể chắn chiêu cuối khóa mục tiêu từ rất xa (Akshan, Caitlyn). Bạn đang yếu thì câu đầu luôn là đi sau đồng đội.
+- Việc của bạn và câu cuối trận của xạ thủ đổi theo hai đội; trước đây mỗi câu giống hệt nhau ở mọi trận. Khi đang mạnh, xạ thủ đã làm xong được nêu bắt ai, bằng chiêu nào và giữ chiêu nào để thoát.
+
+Ba chỗ trong đề và luật được sửa vì ra đề sai. Đề Akshan 37 đòi nhắc hồi sinh lúc kém người, trái luật kém người thì chỉ dặn cách rút (Codex phát hiện khi soát #82). Đề Akshan 16 đòi tên người phải hạ nằm ở nhiệm vụ, trong khi Lee Sin của đội đó áp sát được tuyến sau nên nhiệm vụ đúng là giữ khoảng cách. Luật chung cấm câu "ngừng đánh thường" với tướng dựa vào chiêu nay không áp cho người gây sát thương đều từ xa: hơn nửa sát thương của Akshan đến từ đòn đánh, nên chiêu né đòn đánh của Nilah vẫn phải nhắc.
 
 ## Luật giữ hướng
 
