@@ -40,7 +40,9 @@ function variant(data, draft, base, foe) {
   const mates = Object.values(draft.allies), has = (n, t) => data.champions[n].tags.includes(t);
   return {
     noAllyFront: () => mates.length > 2 && !mates.some(n => has(n, 'front')),
-    allyFront: () => mates.length > 2 && mates.some(n => has(n, 'front')) && foe.known > 2 && foe.front.length < 2,
+    // Đấu sĩ có thể lao vào trước nhưng chưa chắc lên đồ để chịu đòn thay cả đội.
+    allyFront: () => mates.length > 2 && foe.known > 2 && foe.front.length < 2 &&
+      Object.entries(draft.allies).some(([lane,n]) => has(n,'front') && TANK.includes(data.builds[n]?.[lane]?.type)),
     enemyFront: () => foe.front.length > 1,
     enemySquishy: () => foe.known > 2 && foe.front.length < 2 && mates.some(n => has(n, 'engage') && has(n, 'cc')),
   }[alt.when]();

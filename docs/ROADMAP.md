@@ -160,6 +160,13 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Cây ghép lưu cả căn cứ ảnh và ba quyết định theo Riot cho Seeker's Armguard, Yun Tal Wildarrows và Immortal Shieldbow. Phí ghép lần lượt 100, 100 và 900 vàng. Đã chỉnh Gươm Suy Vong, Luden, Vòng Thì Thầm, Giày Đỏ, Giáp Thiên Nhiên. Tách thứ tự chí mạng, đòn lặp, thời gian đốt, phá khiên, nhịp Búa Tiến Công và giảm giáp Rìu Đen theo mục tiêu. Chi tiết nguồn và giả định trong `core/README.md`. Không tự cấp trạng thái đã kích hoạt của đồng đội khi thiếu sự kiện.
 - [Lượt CI đầu #78](https://github.com/khoa412729/Rift-suite/actions/runs/52866685134) bắt được hai hồi quy. Khi Jinx có Yun Tal, phép bảo vệ của Alistar đổi ở sát ngưỡng nếu chỉ tính ba món. Lab so cùng đối thủ ở ba và năm món, yêu cầu cùng nguyên nhân và có người gây áp lực chung ở cả hai mốc. Rút ngắn lời giải thích cho hai hướng mới, giữ giới hạn 140 chữ.
 
+#### Kiểm tra hướng mua của sáu câu sau #78
+
+- Nền [#78](https://github.com/khoa412729/Rift-suite/pull/78) tại `1dcddc1`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52869435165) đạt 4/4. Kiểm tra lựa chọn hướng trước khi chấm các món trong hướng đó.
+- Câu 605, 606, 609, 610 đều có Vi rừng, Orianna, Jinx, Lulu. Vi lao vào bắt người, bộ đấu sĩ không đảm nhận chắc chắn vai trò đỡ đòn chính. Malphite giữ hướng chống chịu để tuyến sau có người che chắn. Ưu tiên kháng phép trước đội phép, giáp trước đội vật lý và cả hai loại kháng khi gặp hỗn hợp. Đội ít áp lực vẫn có Kha'Zix đe dọa Jinx. Chỉ tự đổi sang phép khi đã có đồng minh tuyến trước với bộ đỡ đòn ở đúng đường và đối phương đủ mỏng. Đây là dự báo theo bộ thường dùng. Chủ động chọn hướng phép vẫn được. Kiểm đối chứng bằng cách thay riêng Vi bằng Amumu.
+- Câu 514 giữ Kayn đỏ trước Ornn, Sion, Galio, Cho'Gath và Braum. Rìu Đen hỗ trợ cả Jinx và dạng đỏ có hồi phục khi đánh kéo dài. Câu 656 giữ Miss Fortune sát lực vì Ornn và Vi tạo thời gian cho chiêu cuối trước đội ít giáp, Kiếm Ác Xà đối phó lá chắn Lux và Janna. Kiểm tra ngược khi bỏ các điều kiện trên.
+- Giữ nguyên đề gốc và nâng ngưỡng đỡ đòn từ 122 lên 126. Hai câu Kayn và Miss Fortune vẫn bị chấm theo hướng mặc định. Trường hợp áp sát của Malphite từng là câu phụ riêng cho pháp sư. Giữ kiểm thử câu này với Amumu để bảo đảm vẫn chấm khi vào đúng hướng.
+
 ### Mốc trước khi kiểm định Core
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.
