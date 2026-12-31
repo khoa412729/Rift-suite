@@ -404,3 +404,8 @@ test('bạn đang yếu: tiêu đề, câu giao tranh và câu tranh mục tiêu
   }
   assert.ok(opens > 2, `${opens}`);
 });
+test('khống chế tích sẵn: đối thủ thoát được bằng chiêu cuối thì trong trận không nói là không có chiêu thoát', () => {
+  const m = play('mid', 'Annie', ['Ornn', 'Vi', null, 'Jinx', 'Lulu'], ['Garen', 'Lee Sin', 'Orianna', 'Kai\'Sa', 'Nami']), at = foe => texts(now(play('mid', 'Annie', ['Ornn', 'Vi', null, 'Jinx', 'Lulu'], ['Garen', 'Lee Sin', foe, 'Kai\'Sa', 'Nami']), {foe})).join(' ');
+  for (const foe of ['Ahri', 'Kassadin']) { assert.doesNotMatch(at(foe), new RegExp(`${foe} không có chiêu thoát`), foe); assert.match(at(foe), new RegExp(`trước khi ${foe} kịp dùng chiêu cuối`), foe); }
+  assert.match(texts(now(m, {foe: 'Orianna'})).join(' '), /Orianna không có chiêu thoát/);
+});
