@@ -62,8 +62,9 @@ const flying = (data, n) => (has(data, n, 'dashes') || kit(data, n).some(([s, f]
 /** Những khống chế gỡ được. Hất tung thì chỉ tự gỡ được cho mình. */
 const FREED = ['stun', 'root', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'suppress'];
 /** Mỗi luật: `by` là chiêu của mình, `vs` là chiêu của họ mà nó xử lý được; `w` là trọng số khi tính gợi ý. */
+// Chiêu thường của địch thì ngắt bằng chiêu thường, giữ chiêu cuối cho việc lớn hơn.
 const RULES = [
-  {id: 'stop', w: 0.5, by: (d, a) => top([...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))], 1), vs: (d, b) => slots(d, b, ['channel'])},
+  {id: 'stop', w: 0.5, by: (d, a, b) => { const rows = [...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))], cheap = slots(d, b, ['channel']).includes('R') ? [] : rows.filter(([s, f]) => s !== 'R' && !f.has('cond')); return top(cheap.length ? cheap : rows, 1); }, vs: (d, b) => slots(d, b, ['channel'])},
   {id: 'guard', w: 0.6, by: (d, a) => slots(d, a, ['guard']), vs: (d, b) => top(locksOf(d, b))},
   {id: 'ground', w: 0.7, by: (d, a) => slots(d, a, ['ground'], ['cond']), vs: (d, b) => slots(d, b, ['dash'], ['unstoppable', 'untouchable']).filter(s => s !== 'P').slice(0, 2)},
   {id: 'deny', w: 0.8, by: (d, a) => slots(d, a, DENY), vs: () => [], ok: (d, a, b) => hitter(d, b)},
@@ -86,7 +87,7 @@ export function answers(data, a, b) {
   const out = [];
   for (const r of RULES) {
     if (r.ok && !r.ok(data, a, b)) continue;
-    const by = r.by(data, a), vs = by.length ? r.vs(data, b, a) : [];
+    const by = r.by(data, a, b), vs = by.length ? r.vs(data, b, a) : [];
     if (!by.length || LINKED.has(r.id) && !vs.length) continue;
     const how = r.id === 'deny' ? DENY.find(x => slots(data, a, [x]).length) : null;
     out.push({id: r.id, by: r.id === 'deny' ? slots(data, a, [how]) : by, vs, how, w: how === 'weaken' && !has(data, a, 'stopsAttacks') ? 0.5 : r.w, self: !slots(data, a, ['ally']).some(s => by.includes(s)), helps: slots(data, a, ['ally']).some(s => by.includes(s)) || ['stop', 'ground', 'wall', 'hold', 'see'].includes(r.id) || how === 'blind'});
@@ -193,6 +194,11 @@ export function stages(data, us, foes, lane) {
   if (Math.abs(sooner) >= 1.5) marks[1] = Math.sign(sooner);
   // Một mốc cân sức nằm giữa hai mốc cùng bên thì coi như cùng bên, tránh vẽ ra nhịp lên xuống không có thật.
   return marks.map((x, i) => !x && marks[i - 1] && marks[i - 1] === marks[i + 1] ? marks[i - 1] : x);
+}
+/** Khắc chế (`power`) về lâu dài nhưng ở cấp 3–4 tính cả khắc chế vẫn yếu hơn: tới mốc nào mới không còn thua kém. Đầu trận không yếu hơn thì trả về null. */
+export function lags(data, me, foe, power) {
+  const [us, them] = [me, foe].map(n => rhythm(data, n).pace), weak = i => us[i] - them[i] + LEAN[power] < 0;
+  return !weak(1) ? null : !weak(2) ? 'cấp 5' : !weak(3) ? 'khi có trang bị đầu' : 'cuối trận';
 }
 /** Bên nào có lợi thế ở đường: chênh ít nhất hai mốc, hoặc một mốc khi đã có khắc chế. */
 export const edgeOf = (marks, countered) => { const s = marks.reduce((x, y) => x + y, 0); return Math.abs(s) >= (countered ? 1 : 2) ? Math.sign(s) : 0; };

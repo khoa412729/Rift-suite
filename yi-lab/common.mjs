@@ -21,7 +21,8 @@ export function awayCases(me) {
   const usual = Object.keys(data.builds[me]), out = [], add = (id, say, rest) => out.push({id: `${me} L${id}`, group: `${me}, đi lệch vị trí`, say, ...rest});
   for (const lane of Object.keys(LANES).filter(l => !usual.includes(l))) {
     const d = game(me, lane), bot = ['dragon', 'support'].includes(lane);
-    if (lane === 'jungle') { add(lane, 'đi rừng: có lộ trình, không nhắc chuyện ăn lính', {d, want: o => /rừng/.test(o.early) && !/ăn lính|đợt lính|đẩy lính/.test(o.early)}); continue; }
+    // Ban đầu chỉ dò chữ "rừng". Sửa: lộ trình nêu bùa bắt đầu và đường nên gank là đủ, câu dặn cách gank nay thay câu nhắc người đi rừng địch.
+    if (lane === 'jungle') { add(lane, 'đi rừng: có lộ trình, không nhắc chuyện ăn lính', {d, want: o => /rừng|Bùa [^.]*gank/.test(o.early) && !/ăn lính|đợt lính|đẩy lính/.test(o.early)}); continue; }
     add(lane, `${LANES[lane]}: phần đi đường nhắc ít nhất một chiêu của mình`, {d, want: o => mine(o.early, d).length > 0});
     const other = game(me, lane, bot ? {dragon: 'Ashe', support: 'Soraka'} : {[lane]: lane === 'mid' ? 'Annie' : 'Darius'});
     add(`${lane} khác`, `${LANES[lane]}: đối thủ khác thì câu đầu khác`, {d, other, want: (o, p) => o.early.split(/(?<=\.) /)[0] !== p.early.split(/(?<=\.) /)[0]});

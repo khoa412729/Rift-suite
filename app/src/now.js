@@ -1,10 +1,10 @@
 // Viết kết luận của lab/now.js thành câu cho tab "Trong trận": rút khi kém người, lấy mục tiêu khi hơn hẳn người, đối phó tướng địch đang mạnh.
 import {join} from './base.js';
 import {coreOf, rideLines, isReady, own, brief, fightLines as chase, heardIn, LANE} from './tell.js';
-import {VERB, catches} from './fight.js';
+import {HOLDS, SPOIL, VERB, catches} from './fight.js';
 import {laneLines} from './lane.js';
 import {clashPlan} from '../../lab/clash.js';
-import {leavePlan, facePlan, shieldPlan, chains, helpOf, pressPlan} from '../../lab/now.js';
+import {leavePlan, facePlan, openPlan, shieldPlan, chains, helpOf, pressPlan} from '../../lab/now.js';
 
 const inCore = (data, me) => Boolean(data.core?.champions[me]);
 const ANSWER = {gone: 'né', guard: 'chặn', cleanse: 'giải'};
@@ -49,6 +49,12 @@ function shieldLines({ward, pin, spare, use, taken, held, open, chain, halt, div
 }
 /** Chiêu chặn khống chế chỉ dành được cho một người trong giao tranh; trước trận thì thêm đối thủ cùng đường, vì hai bên còn gặp riêng nhau. */
 const guards = (core, draft, foe) => !draft.live && draft.enemies[draft.lane] === foe || clashPlan(core, draft)?.answers.find(a => a.kind === 'guard')?.to[0].who === foe;
+/** Mình là người mở giao tranh: giữ chiêu nào để ngắt chiêu của tướng địch này, hay lúc nào khống chế không có tác dụng lên người này. */
+function openerFace(core, draft, foe) {
+  const p = openPlan(core, draft, foe);
+  if (!p) return [];
+  return [p.halt && HOLDS.halt(p.halt), p.bar && SPOIL.immune(p.bar, p.pin.key)].filter(Boolean);
+}
 /** Rời người đang bám để đánh một đòn: tướng địch này cho phép lúc nào. */
 const outLine = (p, foe) => p.kills ? `Không rời ${p.host} khi ${foe} ở gần: ${foe} hạ gục bạn rất nhanh.` : p.leave ? `Chỉ rời ${p.host} khi ${foe} đã dùng ${p.leave.key}.` : `${foe} khó bắt được bạn: có thể rời ${p.host} đánh một đòn khi chỉ có ${foe} ở gần.`;
 /** Đối phó một tướng địch, tính từ bộ chiêu. Tướng chưa dùng cách chơi do Lab tính thì trả về null. `spells`: hai phép đang mang; `lead`: câu đầu của phần giao tranh, đã dặn chờ chiêu nào thì không dặn né chiêu đó; `busy`: chiêu né đã dành cho tướng khác. */
@@ -69,7 +75,7 @@ export function faceLines(data, draft, foe, spells = [], lead = '', busy = false
   // Chiêu cuối của người này đáng chờ nhất; sau đó là chiêu nào làm hỏng chiêu chính của mình, chiêu nào né được.
   if (own(data, draft.me) && !draft.leave) {
     const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, met = laneLines(data, draft, foe, {live: true, heard: wait ?? '', busy: !guards(core, draft, foe)}) ?? [];
-    return [last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, p.rival && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
+    return [...openerFace(core, draft, foe), last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, p.rival && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
   }
   // Phần giao tranh đã dặn chờ chiêu này thì chiêu né phải còn để vào ngay sau đó.
   const waited = lock && !draft.leave && (busy || lock.kind && heardIn(lead)(lock));

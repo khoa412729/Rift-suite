@@ -8,6 +8,7 @@ import {needsBlue} from '../../lab/clear.js';
 import {gankPlan} from '../../lab/lane.js';
 import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats} from '../../lab/epic.js';
 import {kitOffers} from './tell.js';
+import {raidLine} from './lane.js';
 
 export const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
 const MAX = 25;
@@ -82,8 +83,8 @@ function gankCall(data, {me, lane, enemies}, mate, said) {
 export function jungleTalk(data, draft, path, edges, red, said = '') {
   const {me, allies, enemies} = draft, foe = enemies.jungle, mate = allies.jungle;
   if (path) {
-    const m = duelOf(data, draft, edges);
-    return [path.text, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? invade(data, draft, path, edges, red) : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
+    const m = duelOf(data, draft, edges), raid = raidLine(data, draft, path.gank);
+    return [path.text, raid, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? invade(data, draft, path, edges, red) : raid ? null : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
   }
   const able = kitOffers(data, me), wait = foe && {gank: `${foe} thường gank từ cấp 3: ${rides(data, me) ? `cùng ${draft.allies.dragon ?? 'đồng đội'} ` : ''}cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`}[rhythm(data, foe).clear];
   const call = mate && (gankCall(data, draft, mate, said) ?? (!able || able.move ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : `Phối hợp ngay khi ${mate} tới gank.`));
