@@ -285,3 +285,15 @@ test('sống nhờ lượt lướt sau mỗi chiêu thì chiêu cấm lướt lu
   const said = phase(wolf({baron: 'Gnar', jungle: 'Poppy', dragon: 'Vayne', support: 'Morgana'}), 'late').join(' | ');
   assert.match(said, /Poppy đã dùng chiêu 2: chiêu này chặn mọi lượt lướt/); assert.match(said, /lá chắn từ chiêu 3 của Morgana/);
 });
+
+test('chiêu cuối khống chế bắn từ xa: mỗi trận một việc, không câu nào giao thêm việc khác', () => {
+  const at = (foes, support = 'Lulu') => plan('dragon', 'Ashe', ['Ornn', 'Vi', 'Orianna', null, support], foes), of = (p, id) => p.phases.find(x => x.id === id).lines.join(' '), all = p => lines(p).concat(p.worry ? [p.worry.fix] : []).join(' ');
+  const open = at(['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Braum']); assert.match(of(open, 'fight'), /bắn R từ xa/); assert.doesNotMatch(all(open), /giữ R để tự vệ/);
+  const stop = at(['Garen', 'Lee Sin', 'Ahri', 'Samira', 'Nami']); assert.match(of(stop, 'fight'), /Giữ R để ngắt R của Samira, chỉ bắn khi Samira đã dùng W/); assert.doesNotMatch(all(stop), /giữ R để tự vệ/);
+  // Câu dạy riêng đã giao việc cho chiêu cuối ở đường thì không giao thêm.
+  const taught = of(at(['Garen', 'Lee Sin', 'Ahri', 'Lucian', 'Soraka']), 'early'); assert.equal(taught.match(/(?<!\p{L})R(?!\p{L})/gu).length, 1, taught); assert.match(taught, /R khi Lucian đã dùng E/);
+  assert.match(of(at(['Garen', 'Lee Sin', 'Mel', "Kai'Sa", 'Nami']), 'fight'), /Mel còn W: chiêu này phản/);
+});
+test('đường Rồng: người có chiêu thoát vẫn được nhắc chờ chiêu đó, kể cả khi đã nói về người đi cùng', () => {
+  assert.match(plan('dragon', 'Ashe', ['Ornn', 'Vi', 'Orianna', null, 'Lulu'], ['Garen', 'Lee Sin', 'Ahri', 'Tristana', 'Soraka']).phases.find(x => x.id === 'early').lines.join(' '), /Tristana dùng W/);
+});

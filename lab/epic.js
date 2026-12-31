@@ -92,3 +92,6 @@ export function riverThreats(core, foes) {
     sneak: list.filter(n => check(n, ({f}) => f.has.has('sneak'))),
   };
 }
+
+/** Chiêu soi được một chỗ ở rất xa, dùng được bất cứ lúc nào. */
+export const scoutOf = (core, me) => known(core, me) ? kitOf(core, me).find(({key, f}) => key !== 'P' && key !== 'R' && f.has.has('sight') && !f.has.has('cond') && !(f.range && f.range < 2000))?.key ?? null : null;

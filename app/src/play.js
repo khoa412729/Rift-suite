@@ -13,7 +13,7 @@ import {leaveOf} from '../../lab/aid.js';
 import {role} from '../../lab/role.js';
 import {fightLines} from './fight.js';
 import {faceLines, selfLines, unbuy} from './now.js';
-import {duoLines, laneLines, roamLine} from './lane.js';
+import {bowLine, duoLines, laneLines, roamLine} from './lane.js';
 
 const MAX_WORDS = 25;
 const words = s => s.split(/\s+/).length;
@@ -69,7 +69,7 @@ function opening(data, draft, r) {
   if (plan) return [taught, ...plan, roamLine(data, draft), plan.length > 1 && marks.every(x => !x) || /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? '') ? null : wave(data, us, across, marks, lane)].filter(Boolean).slice(0, 3);
   const lack = lane === 'support' ? supportLine(data, me, mate, across) : null, duo = !bot ? null : duoLines(data, draft, across, {losing: marks[0] + marks[1] < 0, even: marks[0] + marks[1] <= 0, heard: taught ?? ''}) ?? pairLines(data, me, across);
   // Tướng đã làm trọn: phần mở đầu nói dùng chiêu nào của mình trước ai, sau khi nói rõ mình thiếu gì cho đồng đội.
-  if (duo) return [taught, lack, ...(lack || taught ? [duo.find(l => MINE.test(l)) ?? duo[0]] : duo.slice(0, 2)), wave(data, us, across, marks, lane, {calm: true, hands: lane === 'support' ? mate ?? 'đồng đội' : null}), pairing].filter(Boolean).slice(0, 4);
+  if (duo) return [taught, lack, ...(lack || taught ? [duo.find(l => MINE.test(l)) ?? duo[0]] : duo.slice(0, 2)), bowLine(data, draft, taught ?? ''), wave(data, us, across, marks, lane, {calm: true, hands: lane === 'support' ? mate ?? 'đồng đội' : null}), pairing].filter(Boolean).slice(0, 4);
   const blocked = across.find(n => jungleReason(data, me, n)), extra = bot && !lack && blocked && !usual.includes(blocked + ' đã') ? laneLine(data, me, blocked) : null, first = taught ?? lack ?? (bot ? null : laneLine(data, me, across[0], usual)) ?? usual;
   // Tướng bám được vào đồng đội: lúc nào rời ra quan trọng hơn mọi câu khác về đường này.
   const ride = rideLane(data, draft, mate, across, marks);
@@ -264,7 +264,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   const style = readTeam(data, team, enemies, lead, {...seat, losing: behind(-1)}), theirs = readTeam(data, enemies, team, null, {...seat, losing: behind(1), facing: style?.way}), gaps = gapsOf(data, team, enemies, seat);
   const flank = flanker(data, draft);
   if (theirs) theirs.beat = flank(theirs.beat);
-  const path = junglePath(data, draft, red, edges), worry = adapt(data, draft), start = opening(data, draft, r), lab = fightLines(data, draft, [worry?.problem, ...draft.lane === 'jungle' ? start : start.slice(0, 1)].join(' ')), prey = lab?.target ?? preyOf(data, draft), usual = kindOf(data, draft, roles), kind = !lab?.kind || usual === 'split' || lab.kind === 'carry' && usual === 'poke' ? usual : lab.kind === 'cast' ? ['poke', 'carry'].includes(usual) ? usual : 'burst' : lab.kind, threats = threatsTo(data, draft, {...reserved(start, enemies), ...reserved((lab ?? ride)?.lines, enemies)}, lab?.lines[0]);
+  const path = junglePath(data, draft, red, edges), risk = adapt(data, draft), start = opening(data, draft, r), lab = fightLines(data, draft, [risk?.problem, ...draft.lane === 'jungle' ? start : start.slice(0, 1)].join(' ')), worry = lab?.spent ? adapt(data, draft, lab.spent) : risk, prey = lab?.target ?? preyOf(data, draft), usual = kindOf(data, draft, roles), kind = !lab?.kind || usual === 'split' || lab.kind === 'carry' && usual === 'poke' ? usual : lab.kind === 'cast' ? ['poke', 'carry'].includes(usual) ? usual : 'burst' : lab.kind, threats = threatsTo(data, draft, {...reserved(start, enemies), ...reserved((lab ?? ride)?.lines, enemies)}, lab?.lines[0]);
   const locks = kitOffers(data, me)?.lock ?? has(me, 'cc'), carry = lab?.ward ? lab.ward : !ride && roles.carry && roles.carry !== me ? roles.carry : allyCarry(data, draft) ?? 'xạ thủ của đội', diver = lab?.guard?.rush?.[0] ?? enemies.find(n => has(n, 'dive')), thin = lab ? lab.thin : !enemies.length || isSquishyCarry(data, prey);
   // Lab đã chỉ ra ai mở giao tranh thì bảng phân công ghi đúng người đó; được dặn ở lại hoặc vào sau thì không phải mình.
   if (kind === 'open') roles.engage = me;

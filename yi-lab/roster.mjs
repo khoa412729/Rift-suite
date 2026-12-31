@@ -55,7 +55,7 @@ const AATROX_LIVE = [
 // R lướt ba lượt, vừa để áp sát vừa để thoát. Mọi sát thương đều đi qua chiêu, không chiêu nào tính theo máu của địch.
 const mid = (foe, mates) => clash('Ahri', 'mid', {mid: foe}, mates), fox = (t, mates) => clash('Ahri', 'mid', t, mates), DASH = /chiêu lướt/, MAGES = ['Veigar', 'Annie', 'Lux', 'Orianna'];
 /** Những câu nói về chiêu của mình mà không nêu tên ai: câu như vậy không được giống nhau ở mọi đối thủ. */
-const plain = o => o.early.split(/(?<=\.) /).filter(l => /(?<![\p{L}'])[QWER](?![\p{L}'])/u.test(l) && !/\p{Lu}[\p{Ll}']+/u.test(l.replace(/^\p{L}+/u, '')));
+const plain = o => o.early.split(/(?<=\.) /).filter(l => !/^(?!Bạn )\p{Lu}[\p{L}']+ (?:dùng|giữ) /u.test(l) && /(?<![\p{L}'])[QWER](?![\p{L}'])/u.test(l) && !/\p{Lu}[\p{Ll}']+/u.test(l.replace(/^\p{L}+/u, '')));
 const AHRI = [
   {id: 'Ahri 1', group: 'Ahri, đi đường', say: 'Đối thủ không có chiêu lướt thì không dặn chờ chiêu lướt', each: MAGES.map(n => mid(n)), want: o => !DASH.test(o.early)},
   {id: 'Ahri 2', group: 'Ahri, đi đường', say: 'Veigar: nhắc lồng E và cách dùng E của mình', d: mid('Veigar'), want: o => names(o.early, 'Veigar', 'E')},
@@ -295,7 +295,8 @@ const AMBESSA_LIVE = [
 // Amumu: Q là dải băng bay thẳng, dừng ở đơn vị đầu tiên trúng phải, trúng mới kéo mình tới; có hai lượt nên lượt sau bắt lại được người vừa lướt đi. R choáng mọi người quanh mình, không phải hất tung.
 // Nội tại làm mục tiêu mình đánh thường chịu thêm sát thương từ chiêu phép của đồng đội. Đầu trận dọn rừng tốt nhưng đấu tay đôi kém. Trang bị để tới sau bản 8.0.
 const wrap = (foes, mates) => clash('Amumu', 'jungle', foes, mates), SLIPPERY = five('Riven', 'Lee Sin', 'Ahri', 'Ezreal', 'Rakan'), SECOND = /lượt (?:Q )?(?:thứ hai|còn lại|sau)/;
-const says = (text, ...tests) => text.split(/(?<=\.) /).some(l => tests.every(t => t.test(l)));
+/** Dấu chấm trong "Dr. Mundo" không phải hết câu. */
+const says = (text, ...tests) => text.split(/(?<=(?<!Dr)\.) /).some(l => tests.every(t => t.test(l)));
 const AMUMU = [
   {id: 'Amumu 1', group: 'Amumu, đi rừng', say: 'Gank người không có chiêu thoát: nói dùng Q lên ai', each: [wrap({dragon: 'Ashe'}), wrap(STILL), wrap(TEAMS.control)], want: o => says(o.early, /gank/, key('Q'), /Ashe|Annie|Soraka/)},
   {id: 'Amumu 2', group: 'Amumu, đi rừng', say: 'Đường nào cũng có chiêu thoát: giữ lượt Q thứ hai tới khi đối thủ dùng chiêu đó', d: wrap(SLIPPERY), want: o => says(o.early, SECOND, /Riven|Ahri|Ezreal|Rakan/)},
@@ -388,7 +389,54 @@ const ANNIE_LIVE = [
   {id: 'Annie 47', group: 'Annie, trong trận', say: 'Kém hai người: E tăng tốc để rút, choáng người đuổi sát', d: tibbers({}), live: {away: ['Ornn', 'Jinx']}, want: o => key('E').test(o.fight) && /[Nn]ội tại|choáng/.test(o.fight) && !/[Mm]ở giao tranh/.test(o.fight)},
 ];
 
+// Ashe: xạ thủ không có chiêu cơ động. Mọi đòn đánh làm chậm, W là loạt tên cấu rỉa từ xa, E soi được bất cứ chỗ nào trên bản đồ, R bay khắp bản đồ và làm choáng tướng đầu tiên trúng phải.
+// W và R là đạn bay: Yasuo, Samira, Braum, Mel chặn được; lính chặn W nhưng không chặn R. Tướng địch đứng giữa thì hứng R thay.
+const bow = (t, mates) => clash('Ashe', 'dragon', t, mates), duo = (dragon, support, mates) => bow({dragon, support}, mates), FIRM = five('Garen', 'Lee Sin', 'Veigar', 'Jhin', 'Soraka');
+const ASHE = [
+  {id: 'Ashe 1', group: 'Ashe, đi đường', say: 'Leona, Nautilus, Alistar lao tới được: nhắc đúng chiêu áp sát', each: [['Leona', 'E'], ['Nautilus', 'Q'], ['Alistar', 'W']].map(([n]) => duo('Jhin', n)), want: o => names(o.early, 'Leona', 'E') || names(o.early, 'Nautilus', 'QR') || names(o.early, 'Alistar', 'WQ')},
+  {id: 'Ashe 2', group: 'Ashe, đi đường', say: 'Blitzcrank và Thresh: đứng sau lính để không trúng chiêu kéo', each: ['Blitzcrank', 'Thresh'].map(n => duo('Jhin', n)), want: o => says(o.early, /sau lính/, /Q của (Blitzcrank|Thresh)/)},
+  {id: 'Ashe 3', group: 'Ashe, đi đường', say: 'Đối thủ không có chiêu thoát: cấu rỉa bằng W, nêu tên người nên nhắm', each: [duo('Jhin', 'Soraka'), duo('Jinx', 'Lulu', {support: 'Nami'})], want: o => says(o.early, key('W'), /Jhin|Soraka|Jinx|Lulu/)},
+  {id: 'Ashe 4', group: 'Ashe, đi đường', say: 'Samira, Braum: chiêu chặn đạn làm mất W và R, phải chờ', each: [duo('Samira', 'Nami'), duo('Jhin', 'Braum')], want: o => names(o.early, 'Samira', 'W') || names(o.early, 'Braum', 'E')},
+  {id: 'Ashe 5', group: 'Ashe, đi đường', say: 'Morgana và Sivir: khiên E chặn R, phải chờ E', each: [duo('Jhin', 'Morgana'), duo('Sivir', 'Nami')], want: o => names(o.brief, 'Morgana', 'E') || names(o.brief, 'Sivir', 'E')},
+  {id: 'Ashe 6', group: 'Ashe, đi đường', say: 'Ezreal, Tristana, Lucian có chiêu cơ động: chờ chiêu đó rồi mới bắn R', each: ['Ezreal', 'Tristana', 'Lucian'].map(n => duo(n, 'Soraka')), want: o => /(Ezreal|Lucian)[^.]*(?<![\p{L}'])E(?![\p{L}'])|Tristana[^.]*(?<![\p{L}'])W(?![\p{L}'])|[EW] của (Ezreal|Tristana|Lucian)/u.test(o.early)},
+  {id: 'Ashe 7', group: 'Ashe, đi đường', say: 'Cấp 5 có R: đối thủ không có chiêu thoát thì đây là mốc bắt người', d: duo('Jhin', 'Soraka'), want: o => says(o.early, /cấp 5/, key('R'))},
+  {id: 'Ashe 8', group: 'Ashe, đi đường', say: 'Leona cùng đội: nói ai khống chế trước, ai nối theo', d: duo('Jhin', 'Soraka', {support: 'Leona'}), want: o => says(o.brief, /Leona/, /choáng|khống chế|nối|giữ chân/, /(?<![\p{L}'])[WER](?![\p{L}'])/u)},
+  {id: 'Ashe 9', group: 'Ashe, đi đường', say: 'Câu nói về chiêu của mình không giống nhau ở mọi đối thủ', d: duo('Jhin', 'Soraka'), other: duo('Samira', 'Leona'), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+  {id: 'Ashe 10', group: 'Ashe, đi đường', say: 'Không có chiêu cơ động: không bảo dùng chiêu nào của mình để thoát hay lướt', each: [duo('Jhin', 'Leona'), duo('Samira', 'Nautilus'), bow(RAID)], want: o => !/(dùng|giữ) [QWE] (để )?(thoát|né|lướt|rút)/i.test(o.brief)},
+  {id: 'Ashe 11', group: 'Ashe, đường và rừng', say: 'Rừng nhà tới gank: nói ai khống chế trước, Ashe góp chiêu nào', d: duo('Jhin', 'Soraka'), want: o => says(o.brief, /gank/, /Vi/) && says(o.brief, /Vi/, /(?<![\p{L}'])[WR](?![\p{L}'])/u)},
+  {id: 'Ashe 12', group: 'Ashe, đường và rừng', say: 'E soi được từ xa: nói soi chỗ nào trước mục tiêu lớn', each: [bow({}), bow(FIRM)], want: o => says(o.brief, key('E'), /soi/, /Rồng|Baron|bụi|hang/)},
+  {id: 'Ashe 13', group: 'Ashe, đường và rừng', say: 'R bay khắp bản đồ: nói giúp được đường nào và nhắm ai; người nên nhắm khác thì câu khác', d: bow(FIRM), other: bow({baron: 'Nasus', jungle: 'Lee Sin', mid: 'Zed', dragon: 'Jhin', support: 'Soraka'}), want: (o, p) => says(o.brief, key('R'), /đường giữa/, /Veigar/) && says(p.brief, key('R'), /đường Baron/, /Nasus/)},
+
+  {id: 'Ashe 14', group: 'Ashe, nhiệm vụ', say: 'Năm tướng đỡ đòn: không giao việc hạ tuyến sau', d: bow(TEAMS.tanks), want: o => !/Kết liễu/.test(o.title)},
+  {id: 'Ashe 15', group: 'Ashe, nhiệm vụ', say: 'Địch nhiều người lao vào: nhiệm vụ là giữ khoảng cách', d: bow(RAID), want: o => /[Gg]iữ khoảng cách|[Đđ]ứng (gần|cạnh|sau)/.test(o.title)},
+  {id: 'Ashe 16', group: 'Ashe, nhiệm vụ', say: 'Không bao giờ bảo Ashe áp sát', each: [bow({}), bow(FIRM), bow(TEAMS.tanks), bow({...TEAMS.kiting, dragon: 'Jhin'})], want: o => !/[Bb]ạn áp sát|^Áp sát|[Ll]ao vào (Jhin|Orianna|Soraka)/.test(`${o.title} ${o.fight}`)},
+
+  {id: 'Ashe 17', group: 'Ashe, giao tranh', say: 'Tuyến sau không có chiêu thoát: bắn R từ xa để mở giao tranh, nói nhắm ai', d: bow(FIRM), want: o => says(o.fight.replace(/R của \p{Lu}[\p{L}' .]*/gu, ''), key('R'), /Veigar|Jhin|Soraka/)},
+  {id: 'Ashe 18', group: 'Ashe, giao tranh', say: 'R dừng ở tướng đầu tiên: nói ai có thể đứng chắn', d: bow(FIRM), want: o => says(o.fight, key('R'), /Garen|Lee Sin/, /chắn|đứng giữa|phía trước/)},
+  {id: 'Ashe 19', group: 'Ashe, giao tranh', say: 'Địch nhiều người lao vào: giữ R để làm choáng người áp sát, nêu tên', d: bow(RAID), want: o => says(o.fight, key('R'), /choáng/, /Camille|Kha'Zix|Zed/)},
+  {id: 'Ashe 20', group: 'Ashe, giao tranh', say: 'Một chiêu một việc: đã giữ R cho người áp sát thì không bảo mở giao tranh bằng R', d: bow(RAID), want: o => !/(mở giao tranh|bắn trước)[^.]*(?<![\p{L}'])R(?![\p{L}'])/u.test(o.fight.replace(/(Ornn|Vi)[^.]*mở giao tranh[^.]*/g, ''))},
+  {id: 'Ashe 21', group: 'Ashe, giao tranh', say: 'Địch đánh gần không có chiêu lướt: đòn đánh làm chậm đủ để vừa lùi vừa bắn', d: bow(five('Nasus', 'Dr. Mundo', 'Galio', "Kog'Maw", 'Braum')), want: o => says(o.brief, /chậm/, /Nasus|Dr\. Mundo/)},
+  {id: 'Ashe 22', group: 'Ashe, giao tranh', say: 'Người áp sát có chiêu lướt: làm chậm không đủ, không bảo chỉ cần vừa lùi vừa bắn', d: bow(RAID), other: bow(five('Nasus', 'Dr. Mundo', 'Galio', "Kog'Maw", 'Braum')), want: (o, p) => o.frame !== p.frame},
+  {id: 'Ashe 23', group: 'Ashe, giao tranh', say: 'Samira, Braum, Yasuo, Mel: chiêu chặn đạn cản R', each: [{dragon: 'Samira'}, {support: 'Braum'}, {mid: 'Yasuo'}, {mid: 'Mel'}].map(f => bow(f)), want: o => names(o.brief, 'Samira', 'W') || names(o.brief, 'Braum', 'E') || names(o.brief, 'Yasuo', 'W') || names(o.brief, 'Mel', 'W')},
+  {id: 'Ashe 24', group: 'Ashe, giao tranh', say: 'Olaf: R miễn khống chế, không trông vào R để giữ Olaf', d: bow({jungle: 'Olaf'}), want: o => names(o.brief, 'Olaf', 'R')},
+  {id: 'Ashe 25', group: 'Ashe, giao tranh', say: 'Katarina, Miss Fortune: giữ R để ngắt chiêu cuối', each: [bow({mid: 'Katarina'}), duo('Miss Fortune', 'Soraka')], want: o => says(o.brief, /ngắt/, key('R'), /Katarina|Miss Fortune/)},
+  {id: 'Ashe 26', group: 'Ashe, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: bow(TEAMS.kiting.dragon === 'Ashe' ? {...TEAMS.kiting, dragon: 'Ezreal'} : TEAMS.kiting), other: bow(RAID), want: (o, p) => o.frame !== p.frame},
+  {id: 'Ashe 27', group: 'Ashe, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [bow({}), bow(TEAMS.tanks), duo('Samira', 'Leona')], want: o => !/Ashe/.test(o.brief.replace(/Ashe, đường /, ''))},
+  {id: 'Ashe 28', group: 'Ashe ở đội địch', say: 'Gặp Ashe: nhắc mũi tên R', each: [hook({dragon: 'Ashe'}), fist({dragon: 'Ashe'}), fox({mid: 'Veigar', dragon: 'Ashe'})], want: o => names(o.brief, 'Ashe', 'R')},
+];
+const ASHE_LIVE = [
+  {id: 'Ashe 40', group: 'Ashe, trong trận', say: 'Zed mạnh: giữ R cho Zed', d: bow({mid: 'Zed'}), live: {foe: 'Zed'}, want: o => says(`${o.now} ${o.fight}`, /Zed/, key('R'), /choáng|giữ/i)},
+  {id: 'Ashe 41', group: 'Ashe, trong trận', say: 'Jhin mạnh và không có chiêu thoát: nói cách bắt Jhin bằng R', d: bow(FIRM), live: {foe: 'Jhin'}, want: o => says(`${o.now} ${o.fight}`, /Jhin/, key('R'))},
+  {id: 'Ashe 42', group: 'Ashe, trong trận', say: 'Katarina mạnh: giữ R để ngắt chiêu cuối', d: bow({mid: 'Katarina'}), live: {foe: 'Katarina'}, want: o => says(`${o.now} ${o.fight}`, /Katarina/, /ngắt/)},
+  {id: 'Ashe 43', group: 'Ashe, trong trận', say: 'Olaf mạnh: nhắc chiêu cuối miễn khống chế', d: bow({jungle: 'Olaf'}), live: {foe: 'Olaf'}, want: o => names(`${o.now} ${o.fight}`, 'Olaf', 'R')},
+  {id: 'Ashe 44', group: 'Ashe, trong trận', say: 'Samira mạnh: W của Samira chặn R', d: duo('Samira', 'Nami'), live: {foe: 'Samira'}, want: o => names(`${o.now} ${o.fight}`, 'Samira', 'W')},
+  {id: 'Ashe 45', group: 'Ashe, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh', d: duo('Samira', 'Leona'), live: {self: 'behind'}, want: o => /Samira|Leona/.test(o.now)},
+  {id: 'Ashe 46', group: 'Ashe, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình', d: bow(FIRM), live: {self: 'ahead'}, want: o => ['Q', 'W', 'E', 'R'].some(k => key(k).test(o.now))},
+  {id: 'Ashe 47', group: 'Ashe, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: bow(TEAMS.tanks), other: bow(FIRM), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  {id: 'Ashe 48', group: 'Ashe, trong trận', say: 'Kém hai người: làm chậm hoặc làm choáng người đuổi sát rồi rút', d: bow({}), live: {away: ['Ornn', 'Vi']}, want: o => /(?<![\p{L}'])[WR](?![\p{L}'])/u.test(o.fight) && !/[Mm]ở giao tranh/.test(o.fight)},
+];
+
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
