@@ -204,6 +204,6 @@ export function mapPlan(data, draft, {edges, path, roles, peak, poking, red, nea
   const said = {crab: [crab(data, draft, path, edges)], first: pick ? [pick.text, ride && side === 'dragon' ? `Đẩy lính cùng ${draft.allies.dragon ?? ride} ở phút ${prepareMinute(data)} rồi tới hang trước địch.` : firstJob(data, draft, side, edges)] : [], baron: baronTalk(data, draft), elder: [elder]};
   return {
     side, times: timesOf(data).map(t => ({...t, lines: (said[t.id] ?? []).filter(Boolean)})).filter(t => t.lines.length), target: targetTalk(data, draft, target, path), wards: wards(data, draft, {side, target: target?.lane ?? null, path, ride: ride && (draft.allies.dragon ?? ride)}),
-    steal: roles.engage ? `Chờ quái còn khoảng nửa máu rồi ${roles.engage === me ? '' : `để ${roles.engage} `}mở giao tranh.` : poking ? near ? 'Chờ ngoài hang, chỉ vào khi địch đã mất nhiều máu.' : 'Cấu rỉa từ bên ngoài, không vào hang.' : `${lane === 'jungle' ? 'Tranh cướp bằng Trừng Phạt' : 'Bảo vệ tướng đi rừng để tranh cướp'}, rút lui nếu kém quân số.`,
+    steal: roles.engage ? `Chờ quái còn khoảng nửa máu rồi ${roles.engage === me ? '' : `để ${roles.engage} `}mở giao tranh${roles.engage === me && draft.enemies.jungle ? `, buộc ${draft.enemies.jungle} rời hang` : ''}.` : poking ? near ? 'Chờ ngoài hang, chỉ vào khi địch đã mất nhiều máu.' : 'Cấu rỉa từ bên ngoài, không vào hang.' : `${lane === 'jungle' ? 'Tranh cướp bằng Trừng Phạt' : 'Bảo vệ tướng đi rừng để tranh cướp'}, rút lui nếu kém quân số.`,
   };
 }

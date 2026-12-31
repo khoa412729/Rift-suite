@@ -55,6 +55,8 @@ Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`m
 | `aimed` / `shot` | chọn thẳng mục tiêu / phải nhắm hướng nên né được. Chiêu tỏa quanh mình thì không ghi cả hai |
 | `first` / `firstc` | dừng ở đơn vị đầu tiên, lính chắn được / chỉ dừng ở tướng đầu tiên. Không ghi là xuyên qua |
 | `bolt` | đạn bay: tường gió của Yasuo, khiên của Braum, vòng kiếm của Samira chặn được. Tia sáng, sóng trên mặt đất và cú lao bằng thân mình thì không |
+| `aftercast` | lướt bằng nội tại, chỉ có ngay sau khi tung một chiêu khác (Ambessa) |
+| `farthest` | đi xuyên qua người đứng trước, trúng tướng địch xa nhất trên đường chiêu (chiêu cuối Ambessa) |
 | `needshit` / `terrain` | phải trúng địch mới lướt tới hoặc nhận hiệu ứng / trúng địa hình cũng lướt tới được |
 | `anchor` | phải móc vào địa hình ở gần mới dùng được, nên không kịp dùng để né |
 | `perm:armor25~40%` | phần giáp do nội tại của chiêu, vẫn có khi chưa bật chiêu |

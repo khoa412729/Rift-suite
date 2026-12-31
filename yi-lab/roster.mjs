@@ -242,7 +242,57 @@ const ALISTAR_LIVE = [
   {id: 'Alistar 37', group: 'Alistar, trong trận', say: 'Kém hai người: chỉ có cách rút, dùng Q hoặc W chặn kẻ đuổi theo, không mở giao tranh', d: herd({}), live: {away: ['Ornn', 'Vi']}, want: o => (key('Q').test(o.fight) || key('W').test(o.fight)) && !/[Mm]ở giao tranh/.test(o.fight)},
 ];
 
+// Ambessa: không có chiêu lướt riêng. Nội tại cho lướt ngắn ngay sau khi tung bất kỳ chiêu nào, nên muốn né hay muốn thoát thì phải còn một chiêu để tung; ai cấm lướt thì cản được cả bộ chiêu.
+// Q là nguồn sát thương chính. W chặn mọi khống chế nhưng chỉ trong nửa giây, chặn trúng thì nổ mạnh hơn, nên phải dùng đúng lúc địch ra chiêu. E làm chậm mạnh quanh mình. Chiêu thường không có khống chế nào.
+// R nhắm theo đường thẳng, đi xuyên qua người đứng trước và bắt tướng xa nhất; trong lúc bắt thì không bị cản. Trang bị để tới sau bản 8.0 (chủ dự án, 31/12/2026) nên bộ này không hỏi về trang bị.
+const hound = (foe, mates) => clash('Ambessa', 'baron', {baron: foe}, mates), prowl = (foes, mates) => clash('Ambessa', 'jungle', foes, mates), pack = (t, mates) => clash('Ambessa', 'baron', t, mates);
+/** Dùng W của mình để chặn chiêu `keys` của `who`. */
+const blocks = (text, who, keys) => new RegExp(`(?<!\\p{L})W(?!\\p{L})[^.]*(?:chặn [^.]*[${keys}] của ${who}|[${keys}] của ${who}[^.]*chặn)|${who}[^.]*(?<!\\p{L})[${keys}](?!\\p{L})[^.]*(?<!\\p{L})W(?!\\p{L})[^.]*chặn`, 'u').test(text);
+const AMBESSA = [
+  {id: 'Ambessa 1', group: 'Ambessa, đi đường', say: 'Poppy: W cấm lướt, phải chờ W rồi mới áp sát', d: hound('Poppy'), want: o => names(o.early, 'Poppy', 'W') && /lướt/.test(o.early)},
+  {id: 'Ambessa 2', group: 'Ambessa, đi đường', say: 'Sett: dùng W chặn cú kéo choáng E', d: hound('Sett'), want: o => blocks(o.early, 'Sett', 'E')},
+  {id: 'Ambessa 3', group: 'Ambessa, đi đường', say: 'Renekton: choáng W nhắm thẳng nên không né được, dùng W của mình để chặn', d: hound('Renekton'), want: o => blocks(o.early, 'Renekton', 'W')},
+  {id: 'Ambessa 4', group: 'Ambessa, đi đường', say: 'Volibear: dùng W chặn cú choáng Q', d: hound('Volibear'), want: o => blocks(o.early, 'Volibear', 'Q')},
+  {id: 'Ambessa 5', group: 'Ambessa, đi đường', say: 'Garen: Q câm lặng làm mất cả chiêu lẫn lượt lướt, phải nhắc Q', d: hound('Garen'), want: o => names(o.early, 'Garen', 'Q')},
+  {id: 'Ambessa 6', group: 'Ambessa, đi đường', say: 'Jax: nhắc cú choáng E', d: hound('Jax'), want: o => names(o.early, 'Jax', 'E')},
+  {id: 'Ambessa 7', group: 'Ambessa, đi đường', say: 'Fiora: W đỡ được cả lượt chiêu, phải chờ W', d: hound('Fiora'), want: o => names(o.early, 'Fiora', 'W')},
+  {id: 'Ambessa 8', group: 'Ambessa, đi đường', say: 'Darius: nhắc cú kéo E hoặc vòng chém Q', d: hound('Darius'), want: o => names(o.early, 'Darius', 'EQ')},
+  {id: 'Ambessa 9', group: 'Ambessa, đi đường', say: 'Teemo: sát thương đến từ chiêu nên gây mù không phải điều cần chờ', d: hound('Teemo'), want: o => /Teemo/.test(o.early) && !/Q của Teemo|Teemo (?:đã )?dùng Q/.test(o.early)},
+  {id: 'Ambessa 10', group: 'Ambessa, đi đường', say: 'Dr. Mundo, Olaf, Kennen: chiêu bay thẳng thì tung một chiêu rồi lướt sang bên để né', each: ['Dr. Mundo', 'Olaf', 'Kennen'].map(n => hound(n)), want: o => /lướt[^.]*né|né[^.]*lướt/.test(o.early) && ['Dr. Mundo', 'Olaf', 'Kennen'].some(n => names(o.early, n, 'Q'))},
+  {id: 'Ambessa 11', group: 'Ambessa, đi đường', say: 'Câu nói về chiêu của mình không giống nhau ở mọi đối thủ', d: hound('Garen'), other: hound('Fiora'), want: (o, p) => !plain(o).some(l => plain(p).includes(l)) && !/Mỗi chiêu đi kèm một lần lướt/.test(o.early)},
+  {id: 'Ambessa 12', group: 'Ambessa, đi đường', say: 'Đối thủ không có chiêu lướt thì không dặn chờ người đó lướt', each: ['Garen', 'Nasus', 'Sett'].map(n => hound(n)), want: o => !/(Garen|Nasus|Sett) [^.,]*lướt/.test(o.early)},
+  {id: 'Ambessa 13', group: 'Ambessa, đường và rừng', say: 'Rừng nhà tới gank: Vi khống chế trước, mình nối tiếp; chiêu thường của mình không khống chế được ai', d: hound('Garen'), want: o => /gank/.test(o.brief) && names(o.brief, 'Vi', 'QR') && !/[Bb]ạn (?:có|còn) khống chế/.test(o.brief)},
+  {id: 'Ambessa 14', group: 'Ambessa, đi rừng', say: 'Rammus: dùng W chặn khiêu khích E', d: prowl({jungle: 'Rammus'}), want: o => blocks(o.brief, 'Rammus', 'E')},
+  {id: 'Ambessa 15', group: 'Ambessa, đi rừng', say: 'Amumu: Q là dây quấn bay thẳng làm choáng, phải nhắc Q', d: prowl({jungle: 'Amumu'}), want: o => names(o.early, 'Amumu', 'Q')},
+  {id: 'Ambessa 16', group: 'Ambessa, đi rừng', say: 'Fiddlesticks: chiêu thường không ngắt được W, chỉ R ngắt được', d: prowl({jungle: 'Fiddlesticks'}), want: o => !/[QWE] (?:để |của bạn )?ngắt/.test(o.brief) && !/giữ khống chế để ngắt/i.test(o.brief)},
+  {id: 'Ambessa 17', group: 'Ambessa, đi rừng', say: 'Hai người đi rừng khác nhau thì câu dặn khác nhau', d: prowl({jungle: 'Rammus'}), other: prowl({jungle: "Kha'Zix"}), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+
+  {id: 'Ambessa 18', group: 'Ambessa, nhiệm vụ', say: 'Tuyến sau mỏng và không có chiêu thoát: hạ người ở tuyến sau, vào bằng R', d: pack(STILL), want: o => /Annie|Ashe|Soraka/.test(o.title) && key('R').test(o.fight)},
+  {id: 'Ambessa 19', group: 'Ambessa, nhiệm vụ', say: 'Năm tướng đỡ đòn: không giao việc hạ mục tiêu mỏng ở tuyến sau', d: pack(TEAMS.tanks), want: o => !/Kết liễu/.test(o.title) && !/mục tiêu mỏng/i.test(o.fight)},
+
+  {id: 'Ambessa 20', group: 'Ambessa, giao tranh', say: 'R bắt tướng xa nhất trên đường thẳng: nói cách nhắm để trúng đúng người', each: [pack({}), pack(STILL), pack(TEAMS.kiting)], want: o => /xa nhất/.test(o.fight)},
+  {id: 'Ambessa 21', group: 'Ambessa, giao tranh', say: 'Câu giao tranh phải nói tới Q, nguồn sát thương chính', each: [pack({}), pack(STILL), pack(TEAMS.kiting)], want: o => key('Q').test(o.fight)},
+  {id: 'Ambessa 22', group: 'Ambessa, giao tranh', say: 'Địch nhiều khống chế: nêu W dành để chặn chiêu nào của ai', d: pack(TEAMS.control), want: o => LOCKS.some(([who, k]) => blocks(o.fight, who, k))},
+  {id: 'Ambessa 23', group: 'Ambessa, giao tranh', say: 'Poppy: W cấm lướt, phải được nhắc', d: pack({jungle: 'Poppy'}), want: o => names(o.fight, 'Poppy', 'W')},
+  {id: 'Ambessa 24', group: 'Ambessa, giao tranh', say: 'Morgana: E che khống chế nên R mất tác dụng, phải được nhắc', d: pack({support: 'Morgana'}), want: o => names(o.brief, 'Morgana', 'E')},
+  {id: 'Ambessa 25', group: 'Ambessa, giao tranh', say: 'Zilean: R cứu người sắp bị kết liễu, phải được nhắc', d: pack({support: 'Zilean'}), want: o => names(o.brief, 'Zilean', 'R')},
+  {id: 'Ambessa 26', group: 'Ambessa, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: pack(TEAMS.control), other: pack(STILL), want: (o, p) => o.frame !== p.frame},
+  {id: 'Ambessa 27', group: 'Ambessa, giao tranh', say: 'Đồng đội là Lulu: không nhắc tăng tốc độ đánh, vì sát thương đến từ chiêu', d: pack({}), want: o => !/tốc độ đánh/.test(o.brief)},
+  {id: 'Ambessa 28', group: 'Ambessa, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [pack({}), pack(TEAMS.tanks), prowl({})], want: o => !/Ambessa/.test(o.brief.replace(/Ambessa, (đường|đi) /, ''))},
+  {id: 'Ambessa 29', group: 'Ambessa ở đội địch', say: 'Gặp Ambessa: lướt được sau mỗi chiêu nên không nói là không có chiêu thoát, và phải nhắc W chặn khống chế', d: top('Ambessa'), want: o => !/Ambessa không có chiêu/.test(o.brief) && names(o.early, 'Ambessa', 'W')},
+];
+const AMBESSA_LIVE = [
+  {id: 'Ambessa 40', group: 'Ambessa, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: pack(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(o.now, 'Malphite', 'R')},
+  {id: 'Ambessa 41', group: 'Ambessa, trong trận', say: 'Rammus mạnh: W chặn khiêu khích E', d: pack(TEAMS.control), live: {foe: 'Rammus'}, want: o => blocks(o.now, 'Rammus', 'E')},
+  {id: 'Ambessa 42', group: 'Ambessa, trong trận', say: 'Poppy mạnh: chờ W cấm lướt', d: hound('Poppy'), live: {foe: 'Poppy'}, want: o => names(o.now, 'Poppy', 'W')},
+  {id: 'Ambessa 43', group: 'Ambessa, trong trận', say: "Kai'Sa mạnh: nhắc đúng chiêu của Kai'Sa", d: pack({}), live: {foe: "Kai'Sa"}, want: o => names(o.now, "Kai'Sa", 'ER')},
+  {id: 'Ambessa 44', group: 'Ambessa, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh và người khống chế giúp mình', d: pack({}), live: {self: 'behind'}, want: o => /Garen/.test(o.now) && /Vi|Orianna|Lulu/.test(o.now)},
+  {id: 'Ambessa 45', group: 'Ambessa, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình, có nhắc chiêu', d: pack({}), live: {self: 'ahead'}, want: o => ['Q', 'W', 'E', 'R'].some(k => key(k).test(o.now))},
+  {id: 'Ambessa 46', group: 'Ambessa, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: pack(TEAMS.tanks), other: pack(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  {id: 'Ambessa 47', group: 'Ambessa, trong trận', say: 'Kém hai người: tung chiêu để lướt đi, không mở giao tranh', d: pack({}), live: {away: ['Vi', 'Orianna']}, want: o => /lướt/.test(o.fight) && ['Q', 'E'].some(k => key(k).test(o.fight)) && !/[Mm]ở giao tranh/.test(o.fight)},
+];
+
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {botPlan, chainOf, gankPlan, lanePlan, mainOf, slipOf, roamPlan} from '../lane.js';
+import {botPlan, chainOf, gankPlan, lanePlan, mainOf, slipOf, roamPlan, flowOf, stillOf} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -168,4 +168,16 @@ test('đường hai người: địch có người lao vào hay kéo xạ thủ 
 });
 test('tướng đang bám trên người đồng đội thì không chọn làm mục tiêu để áp sát', () => {
   assert.equal(bot('Alistar', 'Jinx', ['Zeri', 'Yuumi']).prey, 'Zeri');
+});
+
+test('lướt nhờ nội tại sau mỗi chiêu: né bằng chiêu ít cần nhất, bị chiêu cấm lướt cản, và không ai gọi tướng này là hết đường thoát', () => {
+  assert.equal(flowOf(core, 'Ambessa').spend, 'E'); for (const n of ['Riven', 'Kalista', 'Rengar', 'Garen']) assert.equal(flowOf(core, n), null, n);
+  assert.equal(lanePlan(core, 'Ambessa', 'Poppy', 'baron').net, 'W'); assert.equal(lanePlan(core, 'Ambessa', 'Garen', 'baron').net, null);
+  assert.equal(lanePlan(core, 'Ambessa', 'Dr. Mundo', 'baron').jab, 'Q'); assert.equal(lanePlan(core, 'Riven', 'Dr. Mundo', 'baron').jab, null);
+  assert.equal(stillOf(core, 'Ambessa'), false);
+});
+test('chiêu tự chặn khống chế của mình dùng đúng lúc đối thủ khống chế, không dùng cho làm chậm hay câm lặng', () => {
+  const parry = foe => lanePlan(core, 'Ambessa', foe, 'baron').parry;
+  assert.deepEqual([parry('Sett'), parry('Renekton'), parry('Volibear')].map(x => [x.key, x.vs]), [['W', 'E'], ['W', 'W'], ['W', 'Q']]);
+  assert.equal(parry('Garen'), null); assert.equal(parry('Dr. Mundo'), null); assert.equal(lanePlan(core, 'Aatrox', 'Sett', 'baron').parry, null);
 });

@@ -261,3 +261,27 @@ test('câu rút lui của mọi tướng trọn chữ, kể cả khi chiêu gi�
     for (const t of [out?.title, ...out?.lines ?? []].filter(Boolean)) assert.doesNotMatch(t, /undefined|null/, `${me}: ${t}`);
   }
 });
+
+// Tướng lướt nhờ nội tại sau mỗi chiêu, có chiêu chặn khống chế và chiêu cuối đi xuyên tuyến trước (Ambessa).
+const wolf = (enemies, lane = 'baron') => { const {[lane]: _, ...rest} = {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}; return runMatch(data, stateOf(draft({lane, me: 'Ambessa', allies: rest, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon: "Kai'Sa", support: 'Nami', ...enemies}}))); };
+const phase = (m, id) => m.phases.find(p => p.id === id).lines.map(l => l.text);
+test('khống chế của đối thủ cùng đường thì dùng chiêu chặn đúng lúc, chiêu bay thẳng thì lướt sang bên, chiêu cấm lướt thì phải chờ', () => {
+  assert.ok(phase(wolf({baron: 'Sett'}), 'early').some(l => /^Dùng chiêu 2 khi chiêu 3 của Sett sắp trúng bạn để chặn hiệu ứng làm choáng/.test(l)));
+  assert.ok(phase(wolf({baron: 'Dr. Mundo'}), 'early').some(l => /^Dùng chiêu 3 rồi lướt sang bên để né chiêu 1 của Dr\. Mundo/.test(l)));
+  assert.ok(phase(wolf({baron: 'Poppy'}), 'early').some(l => /Poppy đã dùng chiêu 2: chiêu này chặn mọi lượt lướt/.test(l)));
+});
+test('chiêu chặn khống chế chỉ hứa cho đối thủ cùng đường và một người trong giao tranh', () => {
+  for (const enemies of [{}, {baron: 'Sett'}, {baron: 'Malphite', jungle: 'Rammus', mid: 'Lissandra', support: 'Leona'}, {jungle: 'Amumu', support: 'Thresh'}]) {
+    const m = wolf(enemies), rival = m.draft.enemies.baron, kept = phase(m, 'late').join(' ').match(/Giữ chiêu 2 để chặn (?:chiêu \S+|nội tại) của (.+?), không/)?.[1];
+    for (const {name} of m.them) if (![rival, kept].includes(name)) assert.doesNotMatch(enemyCard(data, m, name).lines.map(l => l.text).join(' '), /Dùng chiêu 2.*chặn/, name);
+  }
+});
+test('chiêu cuối trúng người xa nhất: nói cách nhắm, đi xuyên qua ai và nối chiêu nào', () => {
+  const said = phase(wolf({mid: 'Annie', dragon: 'Ashe', support: 'Soraka'}), 'late').join(' | ');
+  assert.match(said, /xa nhất trên đường chiêu/); assert.match(said, /xuyên qua Garen/); assert.match(said, /nối chiêu 1/);
+  const open = phase(wolf({baron: 'Teemo', jungle: 'Nidalee', mid: 'Ziggs', dragon: 'Ashe', support: 'Janna'}), 'late').join(' | '); assert.match(open, /xa nhất/); assert.doesNotMatch(open, /xuyên qua (?!mọi người)/);
+});
+test('sống nhờ lượt lướt sau mỗi chiêu thì chiêu cấm lướt luôn được nhắc, kể cả khi địch còn lá chắn chặn khống chế', () => {
+  const said = phase(wolf({baron: 'Gnar', jungle: 'Poppy', dragon: 'Vayne', support: 'Morgana'}), 'late').join(' | ');
+  assert.match(said, /Poppy đã dùng chiêu 2: chiêu này chặn mọi lượt lướt/); assert.match(said, /lá chắn từ chiêu 3 của Morgana/);
+});

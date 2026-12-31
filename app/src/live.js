@@ -134,7 +134,8 @@ export function runLive(data, m, live) {
   const numbers = numbersPlan(core, at, live.away), {mode, prize, smite} = numbers, verdict = m.them.length ? situation(numbers) : null;
   const solo = numbers.reason === 'solo', here = side => Object.fromEntries(Object.entries(draft[side]).filter(([, n]) => !live.away.includes(n))), now = {...at, allies: here('allies'), enemies: here('enemies'), live: true, leave: mode === 'leave' || mode === 'wait', weak: live.self === 'behind'}, foes = Object.keys(now.enemies).length;
   // Người vắng mặt chỉ ảnh hưởng đến món mua cho cả trận. Lời dặn dùng chiêu chỉ xét người đang có mặt.
-  const moment = live.away.length ? makePlan(data, now) : plan;
+  // Bạn đang yếu thì việc của bạn đổi, nên tiêu đề, mục tiêu và câu tranh mục tiêu cũng phải tính lại theo.
+  const moment = live.away.length || now.weak ? makePlan(data, now) : plan;
   const fed = live.foe && !live.away.includes(live.foe) && !solo && mode !== 'take' ? whenFed(data, now, moment, live.foe, m.loadout?.spells) : null;
   const counter = live.foe && live.away.length ? answerTo(data, at, live.foe) : fed;
   const gone = live.ally && live.away.includes(live.ally), rides = Boolean(rideLines(data, at));
