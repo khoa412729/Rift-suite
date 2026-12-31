@@ -1,7 +1,7 @@
 // Viết kết luận của lab/now.js thành câu cho tab "Trong trận": rút khi kém người, lấy mục tiêu khi hơn hẳn người, đối phó tướng địch đang mạnh.
 import {join} from './base.js';
 import {coreOf, rideLines, isReady, own, brief, fightLines as chase, heardIn, LANE} from './tell.js';
-import {HOLDS, SPOIL, VERB, catches} from './fight.js';
+import {HOLDS, SPOIL, STORED, VERB, catches} from './fight.js';
 import {laneLines} from './lane.js';
 import {clashPlan} from '../../lab/clash.js';
 import {leavePlan, facePlan, openPlan, shieldPlan, chains, helpOf, pressPlan} from '../../lab/now.js';
@@ -20,7 +20,7 @@ export function leaveLines(data, draft) {
   return {title: 'Rút về trụ', lines: [
     g && (a ? a.kind === 'immune' ? `Giữ ${a.key} để không bị ${g.key} của ${g.who} khống chế trong lúc rút.` : `Giữ ${a.key} để ${ANSWER[a.kind]} ${g.key} của ${g.who} trong lúc rút.` : `Rút trước khi ${g.who} vào tầm: ${g.key} của ${g.who} ${catches(g.kind, 'người đang rút')}.`),
     run && (run.flow ? `Dùng ${run.key} vào người đuổi theo rồi lướt về phía trụ${run.drag ? ': chiêu này làm chậm mạnh' : ''}.` : run.fast ? `Dùng ${run.key} để tăng tốc và rút về trụ.` : `Dành ${run.key} để thoát thân, không dùng để lao vào địch.`),
-    stop ? `Dùng ${stop.key} ${VERB[stop.kind]} người đuổi theo gần nhất.` : slow && `Dùng ${slow} làm chậm người đuổi theo gần nhất.`,
+    stop ? stop.load ? `Giữ sẵn nội tại để ${VERB[stop.kind]} người đuổi theo gần nhất bằng ${stop.key}.` : `Dùng ${stop.key} ${VERB[stop.kind]} người đuổi theo gần nhất.` : slow && `Dùng ${slow} làm chậm người đuổi theo gần nhất.`,
   ].filter(Boolean).slice(0, 3)};
 }
 
@@ -53,7 +53,7 @@ const guards = (core, draft, foe) => !draft.live && draft.enemies[draft.lane] ==
 function openerFace(core, draft, foe) {
   const p = openPlan(core, draft, foe);
   if (!p) return [];
-  return [p.halt && HOLDS.halt(p.halt), p.bar && SPOIL.immune(p.bar, p.pin.key)].filter(Boolean);
+  return [p.halt && (p.halt.by === 'R' ? HOLDS.recast(p.halt) : HOLDS.halt(p.halt)), p.bar && SPOIL.immune(p.bar, p.pin.load ? STORED[p.pin.kind] : p.pin.key)].filter(Boolean);
 }
 /** Rời người đang bám để đánh một đòn: tướng địch này cho phép lúc nào. */
 const outLine = (p, foe) => p.kills ? `Không rời ${p.host} khi ${foe} ở gần: ${foe} hạ gục bạn rất nhanh.` : p.leave ? `Chỉ rời ${p.host} khi ${foe} đã dùng ${p.leave.key}.` : `${foe} khó bắt được bạn: có thể rời ${p.host} đánh một đòn khi chỉ có ${foe} ở gần.`;
@@ -87,9 +87,10 @@ export function faceLines(data, draft, foe, spells = [], lead = '', busy = false
 const hunt = (t, fed) => `${fed ? 'Cùng đồng đội bắt' : 'Bắt'} ${t}`;
 /** Đang mạnh với bộ chiêu dồn sát thương từ xa. */
 function castLine({target: t, thin, tool, pin, flee, sturdy, fed}, trail) {
-  const how = pin ? `dùng ${pin.key} ${VERB[pin.kind]} rồi dồn chiêu` : 'dồn chiêu ngay khi vào tầm';
+  const how = pin ? `${pin.load ? 'tích sẵn nội tại, ' : ''}dùng ${pin.key} ${VERB[pin.kind]} rồi dồn chiêu` : 'dồn chiêu ngay khi vào tầm';
   if (!thin) return trail ? `Dọn lính dưới trụ bằng ${tool}, dồn chiêu vào ${t} khi ${t} tiến quá sâu.` : `Vây trụ cùng đội, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính${sturdy ? `, không đứng trước ${sturdy}` : ''}.`;
-  return trail ? `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${how}, sau đó lấy trụ hoặc Rồng.` : `${fed ? hunt(t, fed) : `Chủ động bắt ${t}`}${flee ? ` khi ${t} đã dùng ${flee}` : ''}: ${how}, sau đó lấy trụ hoặc Rồng.`;
+  const start = trail ? `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu` : `${fed ? hunt(t, fed) : `Chủ động bắt ${t}`}${flee ? ` khi ${t} đã dùng ${flee}` : ''}`;
+  return brief(`${start}: ${how}, sau đó lấy trụ hoặc Rồng.`, `${start}: ${how}.`);
 }
 /** Đang mạnh với bộ chiêu gây sát thương đều từ xa: vẫn phải giữ chiêu thoát. */
 function shootLine({target: t, thin, tool, away, flee, sturdy, fed}, trail) {

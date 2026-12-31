@@ -21,12 +21,12 @@ function oneWay(core, a, b) {
     const up = lifts('knockup'), air = up ?? lifts('push');
     if (air) add('air', up ? 3 : 2.4, air.key, needs.key, up ? 'knockup' : 'push');
   }
-  // Khống chế cả nhóm, đồng đội nối một chiêu cuối diện rộng. Đẩy lùi thì địch tản ra nên không tính.
-  const crowd = locks.filter(l => l.group && l.kind !== 'push' && LOCK[l.kind] >= 0.5).sort((m, n) => (n.key === 'R') - (m.key === 'R') || n.w - m.w)[0], ball = its('ball');
+  // Khống chế cả nhóm, đồng đội nối một chiêu cuối diện rộng. Đẩy lùi thì địch tản ra nên không tính. Chiêu cuối là bẫy phải đặt sẵn (`set`) thì không nối tiếp được.
+  const crowd = locks.filter(l => l.group && l.kind !== 'push' && LOCK[l.kind] >= 0.5).sort((m, n) => (n.key === 'R') - (m.key === 'R') || n.w - m.w)[0], ball = its('ball'), set = has(ult, 'trap') && !has(ult, 'dash');
   const cage = has(ka[4].f, 'trap') && has(ka[4].f, 'dash') && has(ka[4].f, 'group');
   if (ball && comes) add('ball', 3 * comes, dash.key, ball.key);
-  else if (!has(ult, 'needsAir') && crowd && has(ult, 'group') && ult.damage.length) add('follow', 2.6 * ramp(q.flood, 0.5, 0.85) * (crowd.key === 'R' ? 1 : 0.8) * ramp(p.open, 0.35, 0.7), crowd.key, 'R');
-  else if (!has(ult, 'needsAir') && cage && has(ult, 'group') && ult.damage.length) add('follow', 2.4 * ramp(q.flood, 0.5, 0.85), 'R', 'R', 'cage');
+  else if (!has(ult, 'needsAir') && !set && crowd && has(ult, 'group') && ult.damage.length) add('follow', 2.6 * ramp(q.flood, 0.5, 0.85) * (crowd.key === 'R' ? 1 : 0.8) * ramp(p.open, 0.35, 0.7), crowd.key, 'R');
+  else if (!has(ult, 'needsAir') && !set && cage && has(ult, 'group') && ult.damage.length) add('follow', 2.4 * ramp(q.flood, 0.5, 0.85), 'R', 'R', 'cage');
   const escort = its('escort', 'ally') ?? (has(ult, 'ally') && has(ult, 'knockup') && !has(ult, 'save') ? kb[4] : null);
   if (escort && comes) add('escort', 2 * comes, dash.key, escort.key, has(escort.f, 'save') ? 'save' : 'join');
   // Giữ chân trước để chiêu giữ chân khó trúng của đồng đội chắc chắn trúng.

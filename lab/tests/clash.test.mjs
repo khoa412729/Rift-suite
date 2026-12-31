@@ -223,3 +223,13 @@ test('chiêu khống chế có hai lượt: người mở giao tranh còn lượ
   assert.deepEqual(plan('jungle', WRAP, ['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Soraka']).halt, {who: 'Katarina', key: 'R', by: 'Q'});
   assert.equal(plan('baron', put('baron', 'Malphite'), ['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Soraka']).halt, null);
 });
+test('khống chế tích sẵn trong giao tranh: chiêu cuối mang theo cho cả nhóm, có người lao vào thì để dành cho người đó, ngắt được chiêu phải đứng vận', () => {
+  const us = {baron: 'Ornn', jungle: 'Vi', dragon: 'Jinx', support: 'Lulu'}, plan = enemies => clashPlan(core, {me: 'Annie', lane: 'mid', allies: us, enemies});
+  const soft = plan({baron: 'Garen', jungle: 'Lee Sin', mid: 'Orianna', dragon: 'Ashe', support: 'Soraka'});
+  assert.deepEqual([soft.pin.key, soft.pin.kind, soft.load.sure, soft.load.ult], ['R', 'stun', 'Q', 'R']); assert.equal(soft.ring.key, 'R'); assert.notEqual(soft.ring.who, soft.target); assert.ok(['Orianna', 'Ashe', 'Soraka'].includes(soft.ring.who), soft.ring.who);
+  assert.equal(soft.load.flash, true, 'không có chiêu lướt, mang Tốc Biến, mục tiêu không có chiêu thoát');
+  assert.equal(plan({baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon: 'Ezreal', support: 'Rakan'}).load.flash, false, 'mục tiêu nào cũng còn chiêu thoát');
+  const kat = plan({baron: 'Garen', jungle: 'Lee Sin', mid: 'Katarina', dragon: 'Ashe', support: 'Soraka'}); assert.deepEqual([kat.halt.who, kat.halt.key], ['Katarina', 'R']);
+  assert.equal(plan({baron: 'Garen', jungle: 'Lee Sin', mid: 'Yasuo', dragon: 'Ashe', support: 'Soraka'}).spoil.some(x => x.kind === 'wall'), false, 'tường gió không cản được R');
+  assert.equal(clashPlan(core, {me: 'Ahri', lane: 'mid', allies: us, enemies: {mid: 'Annie'}}).load, null);
+});

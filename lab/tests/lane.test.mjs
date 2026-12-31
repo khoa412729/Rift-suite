@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {botPlan, chainOf, gankPlan, lanePlan, mainOf, slipOf, roamPlan, flowOf, raidPlan, stillOf} from '../lane.js';
+import {botPlan, chainOf, gankPlan, lanePlan, loadOf, mainOf, slipOf, roamPlan, flowOf, raidPlan, stillOf} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -196,4 +196,21 @@ test('người đi rừng tới gank: bắt ai, bằng chiêu nào, chờ chiêu
   assert.deepEqual(raid('Amumu', 'dragon', {dragon: 'Ashe', support: 'Lulu'}, {dragon: 'Jinx', support: 'Leona'}).lead, {who: 'Leona', key: 'E'}); assert.equal(free.lead?.who, 'Lulu');
   assert.equal(raid('Amumu', 'mid', {mid: 'Annie'}, {mid: 'Orianna'}).lead, null);
   assert.equal(raid('Master Yi', 'dragon', {dragon: 'Ashe', support: 'Lulu'}), null); assert.equal(raid('Amumu', 'mid', {}), null);
+});
+test('nội tại tích sẵn khống chế: chiêu thường nào chắc trúng, chiêu nào tường chắn đạn không cản, chiêu cuối có mang theo được không', () => {
+  const annie = loadOf(core, 'Annie'); assert.deepEqual([annie.kind, annie.sure, annie.open, annie.ult], ['stun', 'Q', 'W', 'R']);
+  const vex = loadOf(core, 'Vex'); assert.equal(vex.kind, 'fear'); assert.equal(vex.ult, null, 'chỉ chiêu thường của Vex mang theo được'); assert.deepEqual([vex.sure, vex.far], ['W', 'Q'], 'W quanh mình để tự vệ, Q bay xa để tấn công');
+  for (const n of ['Kennen', 'Sona', 'Braum', 'Fiddlesticks', 'Ahri']) assert.equal(loadOf(core, n), null, n);
+});
+test('đi đường với khống chế tích sẵn: ai chặn được, ai né được, ai tự lao tới', () => {
+  const at = foe => lanePlan(core, 'Annie', foe, 'mid');
+  assert.deepEqual([at('Orianna').main.key, at('Orianna').main.lock, at('Orianna').still], ['Q', 'stun', true]);
+  assert.equal(at('Morgana').block, 'E'); assert.equal(at('Morgana').wall, false);
+  assert.deepEqual([at('Yasuo').block, at('Yasuo').wall, at('Yasuo').load.open], ['W', true, 'W']);
+  assert.equal(at('Fizz').gone, 'E'); assert.equal(at('Vladimir').gone, 'W'); assert.equal(at('Orianna').gone, null);
+  assert.equal(at('Zed').load.comes, 'W'); assert.equal(at('Akali').load.comes, 'E'); assert.equal(at('Fizz').load.comes, 'Q'); assert.equal(at('Lux').load.comes, null, 'đánh xa, không lao tới');
+  assert.equal(lanePlan(core, 'Ahri', 'Zed', 'mid').load, null);
+});
+test('gank cùng người có khống chế tích sẵn: người đó khống chế trước vì chiêu chắc trúng', () => {
+  const p = gankPlan(core, 'Annie', 'Vi', 'Orianna'); assert.deepEqual([p.lead, p.mine.key, p.mine.kind, p.mine.load], ['me', 'Q', 'stun', true]);
 });

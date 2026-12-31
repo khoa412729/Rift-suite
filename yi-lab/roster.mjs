@@ -340,7 +340,55 @@ const AMUMU_LIVE = [
   {id: 'Amumu 47', group: 'Amumu, trong trận', say: 'Kém hai người: Q đưa mình về phía địch nên không dùng để chạy, R choáng người đuổi sát', d: wrap({}), live: {away: ['Ornn', 'Orianna']}, want: o => key('R').test(o.fight) && !/(Dùng|dùng) Q/.test(o.fight.replace(/[^. ]+ dùng Q/g, '')) && !/[Mm]ở giao tranh/.test(o.fight)},
 ];
 
+// Annie: nội tại tích đủ bốn lần dùng chiêu thì chiêu gây sát thương kế tiếp làm choáng; tích được từ trước, cả bằng E, nên là khống chế chắc chắn khi đã sẵn sàng. Q chọn thẳng mục tiêu nhưng là đạn bay, W là vùng lửa trước mặt nên tường chắn đạn không cản được, R rơi xuống cả nhóm.
+// Annie không có chiêu thoát và tầm chiêu ngắn hơn nhiều pháp sư: ai tới gần thì dành choáng cho người đó. E là lá chắn kèm tăng tốc. Trang bị để tới sau bản 8.0.
+const bear = (foe, mates) => clash('Annie', 'mid', {mid: foe}, mates), tibbers = (t, mates) => clash('Annie', 'mid', t, mates), STAND = five('Garen', 'Lee Sin', 'Orianna', 'Ashe', 'Soraka'), STORED = /[Nn]ội tại/;
+/** Câu nói `who` chặn được W hay R của mình, hoặc bảo giữ hai chiêu đó lại vì tường chắn đạn: tường này chỉ cản Q. */
+const wrongWall = (text, who) => text.split(/(?<=\.) /).some(l => l.includes(who) && /(chặn|chắn)(?: được)? [WR](?![\p{L}'])|[Gg]iữ [WR] lại/u.test(l));
+const ANNIE = [
+  {id: 'Annie 1', group: 'Annie, đi đường', say: 'Đối thủ không có chiêu lướt thì không dặn chờ chiêu lướt', each: ['Veigar', 'Lux', 'Orianna', 'Syndra'].map(n => bear(n)), want: o => !DASH.test(o.early)},
+  {id: 'Annie 2', group: 'Annie, đi đường', say: 'Đối thủ không có chiêu thoát: nói tích sẵn nội tại rồi làm choáng bằng chiêu nào', each: ['Orianna', 'Veigar', 'Lux'].map(n => bear(n)), want: (o) => says(o.early, STORED, /choáng/, /(?<![\p{L}'])[QW](?![\p{L}'])/u)},
+  {id: 'Annie 3', group: 'Annie, đi đường', say: 'Yasuo và Mel: W của họ cản Q, còn W của mình thì không', each: [bear('Yasuo'), bear('Mel')], want: o => says(o.early, /W của (Yasuo|Mel)|(Yasuo|Mel)[^.]* W/, key('Q')) && !wrongWall(o.early, 'Yasuo') && !wrongWall(o.early, 'Mel')},
+  {id: 'Annie 4', group: 'Annie, đi đường', say: 'Fizz: chờ E của Fizz rồi mới dùng choáng', d: bear('Fizz'), want: o => names(o.early, 'Fizz', 'E')},
+  {id: 'Annie 5', group: 'Annie, đi đường', say: 'Vladimir: chờ W, lúc này không trúng chiêu nào', d: bear('Vladimir'), want: o => names(o.early, 'Vladimir', 'W')},
+  {id: 'Annie 6', group: 'Annie, đi đường', say: 'Morgana: khiên E chặn choáng', d: bear('Morgana'), want: o => names(o.early, 'Morgana', 'E')},
+  {id: 'Annie 7', group: 'Annie, đi đường', say: 'Zed, Akali, Fizz lao tới được: giữ sẵn nội tại để làm choáng khi họ áp sát', each: [bear('Zed'), bear('Akali'), bear('Fizz')], want: o => says(o.early, STORED, /Zed|Akali|Fizz/)},
+  {id: 'Annie 8', group: 'Annie, đi đường', say: 'Katarina: giữ choáng để ngắt chiêu cuối', d: bear('Katarina'), want: o => says(o.brief, /Katarina/, /ngắt/, /[Nn]ội tại|choáng|(?<![\p{L}'])R(?![\p{L}'])/u)},
+  {id: 'Annie 9', group: 'Annie, đi đường', say: 'Syndra, Veigar, Lux có tầm chiêu xa hơn: nói giữ máu hoặc né chiêu nào trước khi tới gần', each: ['Syndra', 'Veigar', 'Lux'].map(n => bear(n)), want: o => /tầm|cấu rỉa|xa hơn|né /.test(o.early)},
+  {id: 'Annie 10', group: 'Annie, đi đường', say: 'Cấp 5 có R: người mỏng không có chiêu thoát thì đây là mốc dồn hết chiêu', d: bear('Orianna'), want: o => says(o.early, /cấp 5/, key('R'))},
+  {id: 'Annie 11', group: 'Annie, đi đường', say: 'Trước cấp 5 chưa có R: không dặn giữ R để tự vệ ở đường khi còn choáng của nội tại', each: [bear('Zed'), bear('Akali')], want: o => !/Giữ R để ngăn/.test(o.early)},
+  {id: 'Annie 12', group: 'Annie, đi đường', say: 'Câu nói về chiêu của mình không giống nhau ở mọi đối thủ', d: bear('Orianna'), other: bear('Zed'), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+  {id: 'Annie 13', group: 'Annie, đi đường', say: 'Câu chung về nội tại không lặp lại ở hai đối thủ khác nhau', d: bear('Orianna'), other: bear('Yasuo'), want: (o, p) => !(/Tích đủ nội tại rồi mới trao đổi chiêu/.test(o.early) && /Tích đủ nội tại rồi mới trao đổi chiêu/.test(p.early))},
+  {id: 'Annie 14', group: 'Annie, đường và rừng', say: 'Rừng nhà tới gank: choáng của nội tại chắc trúng nên được nhắc cùng Vi', d: bear('Orianna'), want: o => says(o.brief, /gank/, /Vi/, /[Nn]ội tại|choáng/)},
+
+  {id: 'Annie 15', group: 'Annie, nhiệm vụ', say: 'Tuyến sau mỏng, không có chiêu thoát: giao việc hạ người đó, dùng R kèm choáng đã tích sẵn', d: tibbers(STAND), want: o => /Orianna|Ashe|Soraka/.test(o.title) && says(o.fight, key('R'), STORED)},
+  {id: 'Annie 16', group: 'Annie, nhiệm vụ', say: 'Năm tướng đỡ đòn: không giao việc hạ tuyến sau', d: tibbers(TEAMS.tanks), want: o => !/Kết liễu/.test(o.title)},
+
+  {id: 'Annie 17', group: 'Annie, giao tranh', say: 'R kèm nội tại làm choáng cả nhóm: nói nên trúng thêm ai ngoài mục tiêu', d: tibbers(STAND), want: o => o.fight.split(/(?<=\.) /).some(l => key('R').test(l) && ['Orianna', 'Ashe', 'Soraka', 'Garen', 'Lee Sin'].filter(n => l.includes(n)).length > 1)},
+  {id: 'Annie 18', group: 'Annie, giao tranh', say: 'Tích sẵn nội tại trước giao tranh là việc quyết định: mọi trận đều nhắc', each: [tibbers({}), tibbers(STAND), tibbers(TEAMS.kiting), tibbers(TEAMS.control)], want: o => STORED.test(o.fight)},
+  {id: 'Annie 19', group: 'Annie, giao tranh', say: 'Samira, Braum, Yasuo: chiêu chắn đạn chỉ cản Q, không nói cản W hay R', each: [['Samira', {dragon: 'Samira'}], ['Braum', {support: 'Braum'}], ['Yasuo', {mid: 'Yasuo'}]].map(([, f]) => tibbers(f)), want: o => !['Samira', 'Braum', 'Yasuo'].some(n => wrongWall(o.brief, n))},
+  {id: 'Annie 20', group: 'Annie, giao tranh', say: 'Morgana: E che khống chế, phải chờ E', d: tibbers({support: 'Morgana'}), want: o => names(o.fight, 'Morgana', 'E')},
+  {id: 'Annie 21', group: 'Annie, giao tranh', say: 'Olaf: R miễn khống chế, không trông vào choáng để giữ Olaf', d: tibbers({jungle: 'Olaf'}), want: o => names(o.brief, 'Olaf', 'R')},
+  {id: 'Annie 22', group: 'Annie, giao tranh', say: 'Địch nhiều người lao vào: giữ choáng cho người áp sát, nêu tên', d: tibbers(RAID), want: o => says(o.fight, /[Nn]ội tại|choáng/, /Camille|Kha'Zix|Zed|Samira|Pyke/)},
+  {id: 'Annie 23', group: 'Annie, giao tranh', say: 'Tầm chiêu ngắn và không có chiêu lướt: địch đứng gần nhau và không có chiêu thoát thì dùng Tốc Biến rồi R', d: tibbers(STAND), want: o => says(o.brief, /Tốc Biến/, key('R'))},
+  // Ban đầu để Ornn trong đội. Sửa: có Ornn thì R của Ornn khống chế cả nhóm chắc hơn và chính bạn nối theo, nên câu phối hợp nói việc đó là đúng.
+  {id: 'Annie 24', group: 'Annie, giao tranh', say: 'Miss Fortune cùng đội, không ai khác khống chế được cả nhóm: bạn làm choáng để Miss Fortune dùng R', d: tibbers(STAND, {baron: 'Teemo', jungle: 'Kindred', dragon: 'Miss Fortune'}), want: o => says(o.brief, /Miss Fortune/, key('R'))},
+  {id: 'Annie 25', group: 'Annie, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: tibbers(TEAMS.control), other: tibbers(STAND), want: (o, p) => o.frame !== p.frame},
+  {id: 'Annie 26', group: 'Annie, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [tibbers({}), tibbers(TEAMS.tanks), bear('Zed')], want: o => !/Annie/.test(o.brief.replace(/Annie, đường /, ''))},
+  {id: 'Annie 27', group: 'Annie ở đội địch', say: 'Gặp Annie: nhắc choáng của nội tại hoặc chiêu cuối', each: [mid('Annie'), kali('Annie'), shan('Annie')], want: o => /[Nn]ội tại của Annie|Annie[^.]*nội tại/.test(o.brief) || names(o.brief, 'Annie', 'R')},
+];
+const ANNIE_LIVE = [
+  {id: 'Annie 40', group: 'Annie, trong trận', say: 'Zed mạnh: giữ choáng cho Zed', d: bear('Zed'), live: {foe: 'Zed'}, want: o => says(`${o.now} ${o.fight}`, /Zed/, /[Nn]ội tại|choáng/)},
+  {id: 'Annie 41', group: 'Annie, trong trận', say: 'Ashe mạnh và không có chiêu thoát: nói cách bắt Ashe bằng choáng hoặc R', d: tibbers(STAND), live: {foe: 'Ashe'}, want: o => says(`${o.now} ${o.fight}`, /Ashe/, /[Nn]ội tại|choáng|(?<![\p{L}'])R(?![\p{L}'])/u)},
+  {id: 'Annie 42', group: 'Annie, trong trận', say: 'Katarina mạnh: giữ choáng để ngắt chiêu cuối', d: bear('Katarina'), live: {foe: 'Katarina'}, want: o => says(`${o.now} ${o.fight}`, /Katarina/, /ngắt/)},
+  {id: 'Annie 43', group: 'Annie, trong trận', say: 'Olaf mạnh: nhắc chiêu cuối miễn khống chế', d: tibbers({jungle: 'Olaf'}), live: {foe: 'Olaf'}, want: o => names(o.now, 'Olaf', 'R')},
+  {id: 'Annie 44', group: 'Annie, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh', d: bear('Zed'), live: {self: 'behind'}, want: o => /Zed/.test(o.now)},
+  {id: 'Annie 45', group: 'Annie, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình', d: bear('Orianna'), live: {self: 'ahead'}, want: o => STORED.test(o.now) || ['Q', 'W', 'R'].some(k => key(k).test(o.now))},
+  {id: 'Annie 46', group: 'Annie, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: tibbers(TEAMS.tanks), other: tibbers(STAND), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  {id: 'Annie 47', group: 'Annie, trong trận', say: 'Kém hai người: E tăng tốc để rút, choáng người đuổi sát', d: tibbers({}), live: {away: ['Ornn', 'Jinx']}, want: o => key('E').test(o.fight) && /[Nn]ội tại|choáng/.test(o.fight) && !/[Mm]ở giao tranh/.test(o.fight)},
+];
+
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

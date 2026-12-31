@@ -2,15 +2,15 @@
 import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
 import {HARD, isThin, offers, strikeOf, trouble} from './fight.js';
-import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, pinOf} from './clash.js';
+import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, pinOf} from './clash.js';
 import {chainOf, flowOf, mainOf} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
 
 const own = kit => kit.filter(k => k.key !== 'P'), here = (core, side) => Object.entries(side).filter(([, n]) => known(core, n));
-/** Chiêu tăng tốc cho chính mình, nhanh nhất đứng trước. */
+/** Chiêu tăng tốc cho chính mình, nhanh nhất đứng trước. Chiêu dùng được cho đồng đội thì cũng dùng được cho mình. */
 const FAST = 20;
-export const rushOf = (core, me, but = []) => own(kitOf(core, me)).filter(({key, f}) => !but.includes(key) && !f.has.has('ally') && most(f, 'ms') >= FAST).sort((a, b) => most(b.f, 'ms') - most(a.f, 'ms'))[0]?.key ?? null;
+export const rushOf = (core, me, but = []) => own(kitOf(core, me)).filter(({key, f}) => !but.includes(key) && most(f, 'ms') >= FAST).sort((a, b) => most(b.f, 'ms') - most(a.f, 'ms'))[0]?.key ?? null;
 
 /** Rút khi kém người: chiêu nào của địch dễ bắt được mình nhất (`grab`), mình hóa giải bằng gì (`answer`), chạy bằng gì (`run`), giữ chân kẻ đuổi theo bằng gì (`stop`).
  *  Tướng bám vào đồng đội thì giúp người được bám rút (`host`), còn lại một mình thì `alone`. */
@@ -24,7 +24,7 @@ export function leavePlan(core, draft) {
   // Tướng địch đang mạnh đuổi theo là nguy hiểm nhất nên chiêu giữ lại dành cho người đó trước.
   const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, draft, star) : null, [usual = null] = catchOf(core, foes.flatMap(([, n]) => trouble(core, me, n)).filter(x => x.group === 'lock')), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab]).find(a => a.kind !== 'dodge') ?? null : null;
   // Chiêu cuối và chiêu lướt phải trúng địch là để lao vào, không phải để chạy.
-  const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), flow = flowOf(core, me), run = away && flee !== answer?.key ? {key: flee, fast: false} : flow && flow.spend !== answer?.key ? {key: flow.spend, fast: false, flow: true, drag: flow.drag} : (key => key && {key, fast: true})(rushOf(core, me, [answer?.key])), pin = pinOf(core, me);
+  const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), flow = flowOf(core, me), run = away && flee !== answer?.key ? {key: flee, fast: false} : flow && flow.spend !== answer?.key ? {key: flow.spend, fast: false, flow: true, drag: flow.drag} : (key => key && {key, fast: true})(rushOf(core, me, [answer?.key])), pin = loadPin(core, me, false) ?? pinOf(core, me);
   const stop = pin && !pin.dash && !pin.ally && (HARD.includes(pin.kind) || ['root', 'push'].includes(pin.kind)) && ![answer?.key, run?.key].includes(pin.key) ? pin : null, {slow} = offers(core, me);
   return {grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
 }
@@ -49,10 +49,10 @@ export function facePlan(core, draft, foe) {
   return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe)};
 }
 
-/** Người mở giao tranh trước một tướng địch: giữ lượt sau để ngắt chiêu của người này (`halt`) hay chiêu nào của người này làm khống chế mất tác dụng (`bar`). Không phải người mở giao tranh thì trả về null. */
+/** Người mở giao tranh, hoặc người có khống chế tích sẵn, trước một tướng địch: giữ lượt sau để ngắt chiêu của người này (`halt`) hay chiêu nào của người này làm khống chế mất tác dụng (`bar`). Không thuộc hai loại này thì trả về null. */
 export function openPlan(core, draft, foe) {
   const p = known(core, draft.me) && known(core, foe) ? clashPlan(core, draft) : null;
-  return p?.job === 'open' && p.style !== 'shield' && p.pin ? {pin: p.pin, halt: p.halt?.who === foe ? p.halt : null, bar: p.spoil.find(x => x.who === foe && x.kind === 'immune') ?? null} : null;
+  return p?.pin && (p.job === 'open' && p.style !== 'shield' || p.load) ? {pin: p.pin, halt: p.halt?.who === foe ? p.halt : null, bar: p.spoil.find(x => x.who === foe && x.kind === 'immune') ?? null} : null;
 }
 
 /** Hai chiêu khống chế của hỗ trợ đỡ đòn đang dành cho ai, trừ `foe`: người áp sát và người có chiêu phải ngắt, hoặc mục tiêu khi được giao mở giao tranh. */

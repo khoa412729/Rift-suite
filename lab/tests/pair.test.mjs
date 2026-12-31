@@ -105,3 +105,7 @@ test('chiêu cuối bắt buộc mục tiêu đang bay không nối được ch�
   assert.equal(pair(core, 'Amumu', 'Yasuo').some(x => x.id === 'air'), false);
   has('Amumu', 'Ziggs', 'follow', 'R', 'R');
 });
+test('chiêu cuối là bẫy đặt sẵn thì không phải chiêu nối tiếp khống chế cả nhóm', () => {
+  for (const [a, b] of [['Amumu', 'Teemo'], ['Annie', 'Teemo'], ['Amumu', 'Thresh']]) assert.equal(pair(core, a, b).some(x => x.id === 'follow' && x.who[1] === b), false, `${a} và ${b}`);
+  has('Annie', 'Miss Fortune', 'follow', 'R', 'R');
+});
