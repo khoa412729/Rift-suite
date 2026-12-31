@@ -120,7 +120,7 @@ export function lanePlan(core, me, foe, lane) {
   const load = loadOf(core, me), stream = streamOf(core, me, lane), comes = (load || stream) && !ranged(foe) ? rushOf(core, foe)?.key ?? (slip && !slip.fast && !slip.hide ? slip.key : basic(theirs).find(({f}) => has(f, 'blink', 'dash') && !has(f, 'ally', 'back'))?.key) ?? null : null;
   const plate = role(core, me, lane).magic < 0.3 ? plateOf(theirs) : null, leap = step && !step.fast ? kitOf(core, me).find(k => k.key === step.key).f : null;
   return {
-    main, stream: stream && {...stream, comes, cut: cutOf(core, foe), out: slip && !lingers(theirs.find(k => k.key === slip.key).f) ? slip.key : null}, charge: chase && {key: chase.go, then: chase.then, kind: chase.kind}, again: Boolean(main) && twiceOf(core, me) === main.key, hop: main?.loose ? hop : null, load: load && {...load, comes, slip: slip && !slip.fast ? slip.key : null}, gone: load ? basic(theirs).find(({f}) => has(f, 'untouchable') && !has(f, 'ally'))?.key ?? null : main?.loose && !slip ? basic(theirs).find(({f}) => has(f, 'untouchable') && has(f, 'aimed'))?.key ?? null : null, step: step && !step.fast ? step.key : null, tied: Boolean(leap && has(leap, 'anchor')), poke: Boolean(main && ranged(me) && !main.lock && !main.then && main.key !== step?.key), dive: leap && has(leap, 'dash') && leap.damage.length ? step.key : null, near: !ranged(foe), block, wall: Boolean(wall), slip: main?.loose && slip ? slip.key : null, run: Boolean(slip?.fast), hide: Boolean(slip?.hide), still: stillOf(core, foe), later: stillOf(core, foe) && exits(theirs.at(-1).f), far,
+    main, stream: stream && {...stream, comes, cut: cutOf(core, foe), out: slip && !lingers(theirs.find(k => k.key === slip.key).f) ? slip.key : null}, charge: chase && {key: chase.go, then: chase.then, kind: chase.kind}, again: Boolean(main) && twiceOf(core, me) === main.key, hop: main?.loose ? hop : null, load: load && {...load, comes, slip: slip && !slip.fast ? slip.key : null}, gone: load ? basic(theirs).find(({f}) => has(f, 'untouchable') && !has(f, 'ally'))?.key ?? null : main?.loose && !slip ? basic(theirs).find(({f}) => has(f, 'untouchable') && has(f, 'aimed'))?.key ?? null : null, step: step && !step.fast ? step.key : null, tied: Boolean(leap && has(leap, 'anchor')), poke: Boolean(main && ranged(me) && !main.lock && !main.then && main.key !== step?.key), dive: leap && has(leap, 'dash') && !has(leap, 'recoil') && leap.damage.length ? step.key : null, near: !ranged(foe), kick: ranged(me) && !ranged(foe) ? kickOf(core, me, foe) : null, trio: trioOf(core, me, lane), block, wall: Boolean(wall), slip: main?.loose && slip ? slip.key : null, run: Boolean(slip?.fast), hide: Boolean(slip?.hide), still: stillOf(core, foe), later: stillOf(core, foe) && exits(theirs.at(-1).f), far,
     flow, jab, parry: lock ? {key: ward, vs: lock.key, kind: lock.kind} : null, net: flow || step && !step.fast && has(kitOf(core, me).find(k => k.key === step.key).f, 'dash') ? [...basic(theirs), passive].find(({f}) => has(f, 'ground'))?.key ?? null : null, kill: stillOf(core, foe) && !exits(theirs.at(-1).f) && isThin(core, foe, lane) ? killOf(core, me) : null,
     plate: plate?.key ?? null, plateHit: plate?.hit ?? false,
     first: main?.lock && has(passive.f, 'guard', 'immune') ? HARD.includes(main.lock) || main.lock === 'push' ? main.lock : null : null, sharp,
@@ -134,6 +134,17 @@ export const chainOf = (core, me) => once(core, `chain ${me}`, () => {
   const [then] = go ? kit.filter(({key, f}) => key !== go.key && kind(f) && !has(f, 'cond', 'proc', 'needsAir', 'channel', 'dash')).sort((a, b) => lasts(b.f, kind(b.f)) - lasts(a.f, kind(a.f))) : [];
   return then ? {go: go.key, then: then.key, kind: kind(then.f), shove: has(go.f, 'push')} : null;
 });
+/** Chiêu thường làm chậm mạnh rồi đưa mình lùi lại: giữ cho lúc đối thủ dùng `vs` để lao tới. Chiêu nhảy tường hay tới chỗ đồng đội thì không tính. */
+const HEAVY = 50;
+const kickOf = (core, me, foe) => {
+  const key = basic(kitOf(core, me)).find(({f}) => has(f, 'recoil') && most(f, 'slow') >= HEAVY)?.key, slip = key && slipOf(core, foe), vs = key && (rushOf(core, foe)?.key ?? (slip && !slip.fast && !slip.hide && !has(kitOf(core, foe).find(k => k.key === slip.key).f, 'ally', 'wallwalk') ? slip.key : null));
+  return vs ? {key, vs} : null;
+};
+/** Nội tại kích hoạt khi đủ ba đòn, chiêu nào cũng được tính, mà chiêu chính có hai lượt: `link` là chiêu chen vào giữa cho đủ. */
+const trioOf = (core, me, lane) => {
+  const [passive] = kitOf(core, me), main = mainOf(core, me, lane), kit = basic(kitOf(core, me));
+  return main && has(passive.f, 'anyhit') && has(kit.find(k => k.key === main.key).f, 'recall') ? {key: main.key, link: kit.find(({key, f}) => key !== main.key && f.damage.length)?.key ?? null} : null;
+};
 /** Chiêu thường địch dùng để lao vào hoặc kéo người bên mình ngay từ đầu trận. */
 const rushOf = (core, who) => { const x = basic(kitOf(core, who)).find(({f}) => has(f, 'pull') && has(f, 'shot') || has(f, 'dash') && !has(f, 'ally', 'back') && (has(f, 'aimed', 'needshit') || HARD.some(k => has(f, k)))); return x ? {who, key: x.key, pull: has(x.f, 'pull')} : null; };
 const STOP = 0.6;
@@ -154,7 +165,7 @@ export function botPlan(core, {me, lane, allies, enemies}) {
 /** Chiêu thường bắt được một mục tiêu đang chạy: nhắm thẳng hay kèm lướt thì chắc, phải bắn trúng thì bớt đi, chỉ làm chậm thì yếu nhất. */
 const holdOf = (core, who) => basic(kitOf(core, who)).filter(({f}) => !has(f, 'needsAir', 'proc', 'channel')).map(({key, f}) => {
   // Làm chậm chưa tới một giây thì người đi rừng chưa kịp nối tiếp.
-  const kind = Object.keys(LOCK).filter(k => has(f, k)).sort((a, b) => LOCK[b] - LOCK[a])[0] ?? null, long = (f.effects.slow ?? []).some(e => !e.for || mid(e.for) >= 1), sure = (has(f, 'aimed') ? 1 : has(f, 'dash') ? 0.9 : has(f, 'shot', 'trap') ? 0.6 : 0.7) * (has(f, 'cond') ? 0.4 : 1);
+  const kind = Object.keys(LOCK).filter(k => has(f, k)).sort((a, b) => LOCK[b] - LOCK[a])[0] ?? null, long = (f.effects.slow ?? []).some(e => !e.for || mid(e.for) >= 1), sure = (has(f, 'aimed') ? 1 : has(f, 'dash') && !has(f, 'recoil') ? 0.9 : has(f, 'shot', 'trap') ? 0.6 : 0.7) * (has(f, 'cond') ? 0.4 : 1);
   return {key, kind, w: kind ? LOCK[kind] * Math.min(1.5, lasts(f, kind)) * sure : has(f, 'ally') || !long ? 0 : most(f, 'slow') / 100 * sure * 0.6};
 }).filter(x => x.w >= 0.1).sort((a, b) => b.w - a.w)[0] ?? null;
 /** Khống chế để gank: có loại tích sẵn ở nội tại thì đó là loại chắc nhất. */

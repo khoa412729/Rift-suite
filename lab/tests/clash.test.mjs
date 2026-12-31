@@ -265,3 +265,9 @@ test('đứng vận chiêu chính trong giao tranh: chờ ai dùng chiêu ngắt
   const k = at(['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']); assert.deepEqual([k.halt.who, k.halt.by, k.bomb], ['Katarina', 'R', null]);
   assert.equal(plan('mid', put('mid', 'Ahri'), still).stream, null); assert.equal(plan('mid', put('mid', 'Ahri'), still).bomb, null);
 });
+test('chiêu lướt hồi lại khi hạ gục, chiêu cuối tạo vùng để giao tranh', () => {
+  const at = foes => plan('mid', put('mid', 'Aurora'), foes), p = at(['Garen', 'Lee Sin', 'Orianna', 'Ashe', 'Soraka']);
+  assert.equal(p.renew, 'W'); assert.deepEqual([p.bomb.key, p.bomb.kind, p.bomb.zone, p.bomb.dive], ['R', null, true, false]); assert.ok(p.bomb.on.includes(p.target) && p.bomb.on.length === 2);
+  const d = at(DIVE).bomb; assert.deepEqual([d.zone, d.dive], [true, true]);
+  assert.equal(plan('mid', put('mid', 'Ahri'), ['Garen', 'Lee Sin', 'Orianna', 'Ashe', 'Soraka']).renew, null); assert.equal(goOf(core, 'Caitlyn'), null, 'bật lùi không phải áp sát');
+});

@@ -244,3 +244,11 @@ test('đứng vận chiêu trước một đối thủ: chiêu nào ngắt đư�
   assert.equal(at('Mel').out, null, 'không trúng chiêu trong chốc lát rồi đứng nguyên chỗ cũ thì chưa thoát'); assert.equal(at('Vladimir').out, 'W'); assert.equal(at('Ezreal').out, 'E');
   assert.equal(at('Fizz').comes, 'Q'); assert.equal(at('Orianna').comes, null); assert.equal(vs('Ahri', 'Zed', 'mid').stream, null);
 });
+test('chiêu lướt lùi: dùng để giữ khoảng cách, không bao giờ để áp sát', () => {
+  assert.equal(vs('Aurora', 'Akshan', 'mid').dive, null); assert.deepEqual(['Zed', 'Akali', 'Talon', 'Diana', 'Lee Sin', 'Braum', 'Kassadin'].map(n => { const {kick} = vs('Aurora', n, 'mid'); return kick && `${kick.key}${kick.vs}`; }), ['EW', 'EE', 'EQ', 'EE', 'EQ', null, null], 'chờ đúng chiêu lao tới, không phải chiêu nhảy tường hay chiêu tới chỗ đồng đội');
+  assert.equal(vs('Aurora', 'Orianna', 'mid').kick, null, 'đối thủ đánh xa không áp sát'); assert.equal(vs('Ahri', 'Zed', 'mid').kick, null, 'chiêu lướt không làm chậm và đi hướng nào cũng được');
+  assert.equal(gankPlan(core, 'Aurora', 'Vi', 'Orianna').lead, 'mate', 'nhảy lùi thì không chắc trúng như lướt tới, để đồng đội khống chế trước');
+});
+test('nội tại đủ ba đòn, chiêu chính có hai lượt: nối bằng chiêu nào', () => {
+  assert.deepEqual(vs('Aurora', 'Orianna', 'mid').trio, {key: 'Q', link: 'E'}); for (const n of ['Ahri', 'Diana', 'Annie']) assert.equal(vs(n, 'Orianna', 'mid').trio, null, n);
+});
