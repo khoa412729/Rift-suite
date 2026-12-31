@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {botPlan, chainOf, gankPlan, lanePlan, loadOf, mainOf, slipOf, roamPlan, flowOf, raidPlan, stillOf} from '../lane.js';
+import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, mainOf, slipOf, roamPlan, flowOf, raidPlan, stillOf} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -213,4 +213,23 @@ test('đi đường với khống chế tích sẵn: ai chặn được, ai né 
 });
 test('gank cùng người có khống chế tích sẵn: người đó khống chế trước vì chiêu chắc trúng', () => {
   const p = gankPlan(core, 'Annie', 'Vi', 'Orianna'); assert.deepEqual([p.lead, p.mine.key, p.mine.kind, p.mine.load], ['me', 'Q', 'stun', true]);
+});
+
+const DUO = (dragon, support, mates = {}, foes = {}) => ({me: 'Ashe', lane: 'dragon', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Syndra', support: 'Lulu', ...mates}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Orianna', dragon, support, ...foes}});
+test('chiêu cuối khống chế bắn từ rất xa: ai có, dừng ở ai, tới được khắp bản đồ hay không', () => {
+  assert.deepEqual(bowOf(core, 'Ashe'), {key: 'R', kind: 'stun', stops: true, bolt: true, world: true});
+  assert.equal(bowOf(core, 'Nami').world, false);
+  for (const n of ['Varus', 'Jinx', 'Ornn', 'Leona', 'Annie', 'Caitlyn']) assert.equal(bowOf(core, n), null, n);
+});
+test('người đánh xa gặp tướng áp sát rồi khống chế ngay: chiêu phải giữ khoảng cách là chiêu áp sát', () => {
+  assert.deepEqual(vs('Ashe', 'Leona', 'dragon').charge, {key: 'E', then: 'Q', kind: 'stun'}); assert.deepEqual(vs('Ashe', 'Alistar', 'dragon').charge, {key: 'W', then: 'Q', kind: 'knockup'});
+  assert.equal(vs('Ashe', 'Soraka', 'dragon').charge, null); assert.equal(vs('Garen', 'Leona').charge, null, 'người đánh gần thì không');
+});
+test('chiêu cuối bắn từ xa ở đường mình và sang đường khác: nhắm ai, chờ gì, ai nối tiếp', () => {
+  const p = bowPlan(core, DUO('Jhin', 'Soraka'), 'dragon'); assert.deepEqual([p.key, p.kind, p.still, p.stop], ['R', 'stun', true, null]); assert.ok(['Jhin', 'Soraka'].includes(p.prey));
+  assert.equal(bowPlan(core, DUO('Jhin', 'Morgana'), 'dragon').stop.who, 'Morgana'); assert.equal(bowPlan(core, DUO('Jhin', 'Braum'), 'dragon').stop.who, 'Braum');
+  // Sang đường khác: người không có chiêu thoát đứng trước, ở đó phải có đồng đội.
+  const far = d => (({to, prey}) => [to, prey])(bowPlan(core, d));
+  assert.deepEqual(far(DUO('Jhin', 'Soraka')), ['mid', 'Orianna']); assert.deepEqual(far(DUO('Jhin', 'Soraka', {}, {baron: 'Nasus', mid: 'Zed'})), ['baron', 'Nasus']);
+  assert.equal(bowPlan(core, {...DUO('Jhin', 'Soraka'), me: 'Jinx'}), null);
 });

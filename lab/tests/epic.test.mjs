@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {baronOf, dragonOf, groundOf} from '../epic.js';
+import {baronOf, dragonOf, groundOf, scoutOf} from '../epic.js';
 import {grind} from '../score.js';
 import {unit, usualOf} from '../unit.js';
 
@@ -103,4 +103,8 @@ test('khi trao Lư Hương, người trao cũng nhận hiệu ứng, không tự
   const part = book => baronOf(book,{support:'Lulu',dragon:'Jinx'}).top.find(x => x.who === 'Lulu').part;
   assert.equal(baronOf(c,{support:'Lulu'}).par,baronOf(core,{support:'Lulu'}).par);
   assert.ok(part(core) > part(c));
+});
+test('chiêu soi được từ rất xa: có thể dùng bất cứ lúc nào thì mới tính', () => {
+  assert.equal(scoutOf(core, 'Ashe'), 'E');
+  for (const n of ['Kalista', "Rek'Sai", 'Twisted Fate', 'Jinx']) assert.equal(scoutOf(core, n), null, n);
 });

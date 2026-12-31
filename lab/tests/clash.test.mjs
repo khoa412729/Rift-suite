@@ -233,3 +233,26 @@ test('khống chế tích sẵn trong giao tranh: chiêu cuối mang theo cho c�
   assert.equal(plan({baron: 'Garen', jungle: 'Lee Sin', mid: 'Yasuo', dragon: 'Ashe', support: 'Soraka'}).spoil.some(x => x.kind === 'wall'), false, 'tường gió không cản được R');
   assert.equal(clashPlan(core, {me: 'Ahri', lane: 'mid', allies: us, enemies: {mid: 'Annie'}}).load, null);
 });
+
+test('chiêu cuối khống chế từ rất xa chỉ có một việc: ngắt, giữ cho người áp sát, hoặc mở giao tranh', () => {
+  const at = (foes, us = US) => plan('dragon', put('dragon', 'Ashe', us), foes), soft = ['Garen', 'Lee Sin', 'Veigar', 'Jhin', 'Soraka'];
+  const open = at(soft); assert.equal(open.volley.key, 'R'); assert.equal(open.volley.by, 'Garen'); assert.equal(open.halt, null);
+  assert.equal(at(DIVE).volley, null, 'nhiều người áp sát thì giữ lại'); assert.equal(at(soft, ['Ornn', 'Vi', 'Ahri', 'Jinx', 'Pyke']).volley, null, 'không ai bảo vệ mình thì giữ lại');
+  const cat = at(['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']); assert.deepEqual([cat.halt.who, cat.halt.key, cat.halt.by, cat.volley], ['Katarina', 'R', 'R', null]);
+  assert.equal(at(['Garen', 'Lee Sin', 'Veigar', 'Miss Fortune', 'Soraka']).halt.who, 'Miss Fortune');
+  assert.equal(at(['Dr. Mundo', 'Sion', 'Galio', "Cho'Gath", 'Braum']).volley, null, 'địch không có mục tiêu mỏng');
+  assert.equal(plan('dragon', put('dragon', 'Jinx'), soft).volley, null, 'chiêu cuối không khống chế');
+});
+test('đòn đánh nào cũng làm chậm: vừa lùi vừa bắn được trước ai', () => {
+  const at = foes => plan('dragon', put('dragon', 'Ashe'), foes).chill;
+  assert.deepEqual(at(['Nasus', 'Dr. Mundo', 'Galio', "Kog'Maw", 'Braum']).slice(0, 2).sort(), ['Dr. Mundo', 'Nasus']); assert.deepEqual(at(DIVE), []);
+  assert.deepEqual(at(['Garen', 'Olaf', 'Ahri', 'Jhin', 'Soraka']), [], 'chiêu của họ xóa hoặc miễn làm chậm, hoặc tăng tốc chạy tới');
+  assert.deepEqual(plan('dragon', put('dragon', 'Jinx'), ['Nasus', 'Dr. Mundo', 'Galio', "Kog'Maw", 'Braum']).chill, []);
+});
+test('chiêu phản đạn bay tới cũng làm hỏng khống chế là đạn bay', () => {
+  const p = plan('dragon', put('dragon', 'Ashe'), ['Garen', 'Lee Sin', 'Mel', "Kai'Sa", 'Nami']); assert.ok(p.spoil.some(x => x.who === 'Mel' && x.key === 'W' && x.kind === 'mirror'));
+});
+test('ngắt bằng đạn bay: người bị ngắt có chiêu chắn đạn thì phải chờ chiêu đó', () => {
+  const at = foes => plan('dragon', put('dragon', 'Ashe'), foes).halt;
+  assert.deepEqual([at(['Garen', 'Lee Sin', 'Ahri', 'Samira', 'Nami']).who, at(['Garen', 'Lee Sin', 'Ahri', 'Samira', 'Nami']).wall], ['Samira', 'W']); assert.equal(at(['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']).wall, null);
+});

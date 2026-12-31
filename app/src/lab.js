@@ -308,12 +308,12 @@ export function offLane(data, me, lane) {
   return far ? 'Giữ khoảng cách, cấu rỉa khi đối thủ ăn lính và không đẩy quá sông.' : tempo(data, me) > 0 ? 'Trao đổi sớm trước khi đối thủ có trang bị, lùi lại khi thiếu chiêu.' : 'Ăn lính an toàn, chờ đủ trang bị đầu tiên rồi mới trao đổi.';
 }
 
-/** Lựa chọn này hỏng ở đâu trong trận này và xoay xở thế nào. Không có gì đáng lo thì trả về null. */
-export function adapt(data, draft) {
+/** `spent`: chiêu khống chế đã có việc khác trong giao tranh nên không dặn giữ lại. Lựa chọn này hỏng ở đâu trong trận này và xoay xở thế nào. Không có gì đáng lo thì trả về null. */
+export function adapt(data, draft, spent = null) {
   const {me, lane} = draft, foes = Object.values(draft.enemies), allies = Object.values(draft.allies), is = (n, t) => has(data, n, t), out = [];
   if (foes.length < 3 || !me) return null;
   const by = f => foes.filter(f), hitters = by(n => is(n, 'attacks')), dealt = t => by(n => data.champions[n].dmg === t && damageShare(data, n) > 0.2), ap = dealt('ap'), ad = dealt('ad');
-  const [deny] = slots(data, me, DENY), cc = top(locksOf(data, me), 1)[0], killer = by(n => is(n, 'dive') && is(n, 'burst'))[0] ?? by(n => is(n, 'dive'))[0], add = (w, problem, fix) => out.push({w, problem, fix});
+  const [deny] = slots(data, me, DENY), cc = top(locksOf(data, me).filter(([s]) => s !== spent), 1)[0], killer = by(n => is(n, 'dive') && is(n, 'burst'))[0] ?? by(n => is(n, 'dive'))[0], add = (w, problem, fix) => out.push({w, problem, fix});
   if (deny && is(me, 'front') && hitters.length < 2 && ap.length > 2) {
     const next = killer ? is(me, 'engage') ? `, mở giao tranh xong thì quay lại chặn ${killer}` : cc ? `, dành ${cc} cho ${killer}` : '' : cc ? `, đóng góp bằng ${cc} thay vì đứng đỡ đòn đánh` : '';
     add(2 + ap.length / 2, `Địch chủ yếu gây sát thương phép nên ${slots(data, me, ['thorns']).length ? 'khả năng phản đòn của ' : ''}${label(deny)} ít tác dụng.`, `Ưu tiên kháng phép${next}.`);
