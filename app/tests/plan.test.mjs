@@ -311,9 +311,8 @@ test('phải đứng vận chiêu chính: chiêu cuối chỉ có một việc, 
   const group = at(['Smolder', 'Olaf', 'Viktor', 'Draven', 'Jarvan IV']); assert.match(of(group, 'fight'), /Dùng R khi cả \S+ và \S+ đều trong tầm/); assert.doesNotMatch(all(group), /bạn nối R|giữ R để tự vệ/); assert.match(of(group, 'fight'), /uy trì Q ngay khi Ornn khống chế cả nhóm bằng R/);
   const stop = at(["Kha'Zix", 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']); assert.match(of(stop, 'fight'), /Giữ R để ngắt R của Katarina/); assert.match(stop.worry.fix, /giữ W để thoát/); assert.doesNotMatch(all(stop), /giữ [ER] để tự vệ/);
 });
-
 test('chiêu cuối có việc thì phần giao tranh luôn nói việc đó, kể cả khi còn nhiều lời dặn khác', () => {
-  for (const [me, lane] of [['Ashe', 'dragon'], ['Aurelion Sol', 'mid']]) {
+  for (const [me, lane] of [['Ashe', 'dragon'], ['Aurelion Sol', 'mid'], ['Aurora', 'mid']]) {
     let jobs = 0;
     for (let i = 40; i < 90; i++) {
       const d = randomDraft(i, {full: true}), {[lane]: _, ...allies} = {...d.allies, [d.lane]: d.me}, f = fightLines(data, {...d, lane, me, allies});
@@ -322,4 +321,14 @@ test('chiêu cuối có việc thì phần giao tranh luôn nói việc đó, k�
     }
     assert.ok(jobs > 20, `${me}: ${jobs}`);
   }
+});
+
+test('Aurora: lùi khi bị áp sát, đủ ba đòn cho nội tại, hạ gục thì W hồi lại, R tạo vùng giao tranh', () => {
+  const at = foes => plan('mid', 'Aurora', ['Ornn', 'Vi', null, 'Jinx', 'Lulu'], foes), of = (p, id) => p.phases.find(x => x.id === id).lines.join(' '), all = p => lines(p).concat(p.worry ? [p.worry.fix] : []).join(' '), lane = foe => of(at(['Garen', 'Lee Sin', foe, 'Ashe', 'Soraka']), 'early');
+  assert.match(lane('Zed'), /Giữ E tới khi Zed dùng W áp sát: chiêu này làm chậm rồi đưa bạn lùi lại/); assert.match(lane('Akali'), /Giữ E của bạn tới khi Akali dùng E áp sát/); assert.match(lane('Talon'), /Giữ E tới khi Talon dùng Q áp sát/); assert.match(lane('Diana'), /Giữ E của bạn tới khi Diana dùng E áp sát/);
+  for (const n of ['Zed', 'Akali', 'Talon', 'Diana', 'Galio', 'Ekko', 'Sylas', 'Yone', 'Fizz']) assert.ok(at(['Garen', 'Lee Sin', n, 'Ashe', 'Soraka']).phases.find(x => x.id === 'early').lines.filter(l => /(?:Giữ|[Dd]ùng) E(?: của bạn)? (?:tới khi|để)/.test(l)).length < 2, `${n}: chiêu 3 chỉ có một việc`);
+  assert.match(lane('Orianna'), /dùng Q, E rồi lượt hai của Q, đủ ba đòn để kích hoạt nội tại/); assert.match(lane('Veigar'), /Q trúng Veigar thì đánh thường rồi dùng lượt hai của Q: đủ ba đòn để kích hoạt nội tại/);
+  for (const n of ['Akshan', 'Ezreal', 'Vladimir']) assert.doesNotMatch(lane(n), /dùng [WE](?: của bạn)? áp sát/, n);
+  const still = at(['Garen', 'Lee Sin', 'Orianna', 'Ashe', 'Soraka']); assert.match(of(still, 'fight'), /Dùng R khi cả \S+ và \S+ đều trong tầm, sau đó giao tranh trong vùng/); assert.match(all(still), /Hạ gục \S+ xong, W hồi lại ngay: dùng W/); assert.doesNotMatch(all(still), /bạn nối R/);
+  assert.match(of(at(['Camille', "Kha'Zix", 'Zed', 'Samira', 'Pyke']), 'fight'), /Dùng R khi .+ cùng áp sát/);
 });
