@@ -240,7 +240,7 @@ test('chiêu chính phải đứng vận: ai có, chiêu nào giữ mục tiêu 
 test('đứng vận chiêu trước một đối thủ: chiêu nào ngắt được, và họ áp sát bằng gì', () => {
   const at = foe => vs('Aurelion Sol', foe, 'mid').stream, cut = foe => at(foe).cut?.key ?? null;
   assert.deepEqual(['Ahri', 'Syndra', 'Veigar', 'Kassadin', 'Orianna', 'Zed'].map(cut), ['E', 'E', 'E', 'Q', 'R', null]);
-  assert.equal(cut('Lissandra'), 'R', 'chỉ có chiêu cuối ngắt được'); assert.equal(cut('Lux'), null, 'trói chân không ngắt chiêu đang vận');
+  assert.equal(cut('Lissandra'), 'R', 'chỉ có chiêu cuối ngắt được'); assert.equal(cut('Norra'), 'W', 'đẩy sang cõi khác cũng ngắt được'); assert.equal(cut('Lux'), null, 'trói chân không ngắt chiêu đang vận');
   assert.equal(at('Mel').out, null, 'không trúng chiêu trong chốc lát rồi đứng nguyên chỗ cũ thì chưa thoát'); assert.equal(at('Vladimir').out, 'W'); assert.equal(at('Ezreal').out, 'E');
   assert.equal(at('Fizz').comes, 'Q'); assert.equal(at('Orianna').comes, null); assert.equal(vs('Ahri', 'Zed', 'mid').stream, null);
 });

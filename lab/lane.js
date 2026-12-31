@@ -104,7 +104,7 @@ export const streamOf = (core, me, lane) => once(core, `stream ${me} ${lane}`, (
   const [x] = basic(kitOf(core, me)).filter(({key, f}) => key !== m.key && !has(f, 'dash', 'blink', 'ally')).flatMap(({key, f}) => { const kind = Object.keys(LOCK).filter(k => has(f, k)).sort((a, b) => LOCK[b] - LOCK[a])[0]; return kind ? [{key, kind, w: LOCK[kind] * lands(f)}] : []; }).sort((a, b) => b.w - a.w);
   return {key: m.key, lure: x?.key ?? null, kind: x?.kind ?? null};
 });
-const CUTS = [...HARD, 'push', 'pull', 'silence'];
+const CUTS = [...HARD, 'banish', 'stasis', 'push', 'pull', 'silence'];
 /** Chiêu nào của tướng này ngắt được một chiêu đang vận: chiêu thường trước, không có mới tới chiêu cuối. Trói chân không ngắt được. */
 export const cutOf = (core, foe) => once(core, `cut ${foe}`, () => kitOf(core, foe).filter(({key, f}) => key !== 'P' && !has(f, 'needsAir') && CUTS.some(k => has(f, k)) && !(has(f, 'silence') && has(f, 'self'))).map(({key, f}) => ({key, kind: CUTS.find(k => has(f, k)), w: lands(f) * Math.min(1.2, 14 / coolOf(f)) * (has(f, 'cond') ? 0.5 : 1) - (key === 'R' ? 9 : 0)})).sort((a, b) => b.w - a.w)[0] ?? null);
 export function lanePlan(core, me, foe, lane) {
