@@ -6,6 +6,8 @@ import {clashPlan} from '../../lab/clash.js';
 
 /** Khống chế làm gì với mục tiêu. */
 export const VERB = {suppress: 'áp chế', stun: 'làm choáng', knockup: 'hất tung', charm: 'mê hoặc', fear: 'làm hoảng sợ', taunt: 'khiêu khích', sleep: 'ru ngủ', polymorph: 'biến hình', stasis: 'làm ngưng đọng', banish: 'tách khỏi giao tranh', push: 'đẩy lùi', pull: 'kéo', root: 'giữ chân'};
+/** Khống chế tích sẵn ở nội tại, gọi tên để giữ hay để chờ. */
+export const STORED = {stun: 'choáng của nội tại', fear: 'hoảng sợ của nội tại'};
 /** Khống chế này làm được gì với `whom`: "làm choáng được bạn". */
 export const catches = (kind, whom) => kind === 'banish' ? `tách được ${whom} khỏi giao tranh` : `${VERB[kind]} được ${whom}`;
 /** Vì sao khống chế hay cú lướt của mình hỏng, và lúc nào dùng được. */
@@ -39,7 +41,7 @@ const upper = s => s[0].toUpperCase() + s.slice(1), names = l => join(l.map(x =>
 const TRAIT = {
   Aatrox: ({shot: {stuck: [a, b]}}) => a ? `Dùng rìa ngoài của Q lên ${b ? `${a} và ${b}: hai tướng này` : `${a}: tướng này`} không có chiêu thoát.` : 'Tướng địch nào cũng có chiêu thoát: chỉ dùng Q khi địch đã lướt hoặc đang bị giữ chân.',
   Darius: () => 'Đánh đủ năm cộng dồn chảy máu lên một mục tiêu rồi mới dùng R.', Fiora: () => 'Đánh đủ bốn điểm yếu trong R để hồi máu cho cả đội.', Gnar: () => 'Chờ hóa khổng lồ rồi mới dùng R.', Samira: () => 'Đạt hạng S trước khi vào sâu, sau đó dùng R.',
-  Viego: () => 'Nhập xác mục tiêu đầu tiên bị hạ gục để hồi máu và vào tiếp.', Urgot: () => 'Dùng R khi mục tiêu còn dưới một phần tư máu.', Heimerdinger: () => 'Đặt tháp trước khi giao tranh bắt đầu, không đuổi theo ra ngoài tầm tháp.', Annie: () => 'Tích sẵn choáng của nội tại trước khi vào tầm địch.',
+  Viego: () => 'Nhập xác mục tiêu đầu tiên bị hạ gục để hồi máu và vào tiếp.', Urgot: () => 'Dùng R khi mục tiêu còn dưới một phần tư máu.', Heimerdinger: () => 'Đặt tháp trước khi giao tranh bắt đầu, không đuổi theo ra ngoài tầm tháp.',
 };
 /** Khống chế phải ghép từ hai chiêu mới có. */
 const CHAIN = {'Jarvan IV': (t, flee) => `dùng E rồi Q để áp sát và hất tung ${t}${flee ? ` khi ${t} đã dùng ${flee}` : ''}`};
@@ -47,6 +49,7 @@ const CHAIN = {'Jarvan IV': (t, flee) => `dùng E rồi Q để áp sát và h�
 const SECOND = key => `lượt ${key} thứ hai`;
 export const HOLDS = {
   halt: ({by, key, who}) => `Giữ ${SECOND(by)} để ngắt ${key} của ${who}.`,
+  recast: ({key, who, kind}) => `Giữ lượt R thứ hai để ngắt ${key} của ${who}: lượt này ${VERB[kind]}, không cần nội tại.`,
   again: (go, pin, t, flee) => `Khi ${t} dùng ${flee} để thoát, dùng ${SECOND(go.key)} bắt lại${pin && pin.key !== go.key ? ` rồi ${VERB[pin.kind]} ngay` : ''}.`,
 };
 const TROUBLE = {save: x => `Để lại một chiêu để kết liễu ${x.to}: ${x.key} của ${x.who} giữ mạng cho đồng đội.`, front: 'Đội không có tướng đỡ đòn: giữ khoảng cách tối đa, lùi lại khi địch tiến lên.'};
@@ -67,7 +70,7 @@ function laterLine({target: t, thin, second, divers, sturdy}) {
 function farLines(p, heard, live, weak) {
   // Người bắt được mình bằng một chiêu từ xa thì phải tránh chiêu đó, giữ khống chế chờ họ là đã muộn.
   const {target: t, thin, why, pin, away, sturdy, helper, grabs, burst} = p, divers = p.divers.filter(d => !grabs.some(g => g.who === d.who && g.w >= 1.5)), shoot = p.job === 'shoot', anchor = helper ? `đứng gần ${helper}` : sturdy ? `đứng sau ${sturdy}` : null, home = helper ?? sturdy, who = either(divers), [catcher] = grabs.filter(x => !divers.some(d => d.who === x.who)), reason = because(why);
-  const guardKey = pin && (!away || !['root', 'pull'].includes(pin.soft)) ? pin : null, blocked = p.snare && divers.some(d => d.who === p.snare.who), hold = guardKey ? `giữ ${pin.key} để ${VERB[pin.soft]} ${who} khi áp sát` : away && !blocked ? `giữ ${away} để thoát khi ${who} áp sát` : home ? `lùi về phía ${home} khi ${who} áp sát` : `lùi lại ngay khi ${who} áp sát`;
+  const guardKey = pin && (!away || !['root', 'pull'].includes(pin.soft)) ? pin : null, blocked = p.snare && divers.some(d => d.who === p.snare.who), hold = p.load ? `giữ sẵn nội tại để ${VERB[p.load.kind]} ${who} bằng ${p.load.sure} khi áp sát` : guardKey ? `giữ ${pin.key} để ${VERB[pin.soft]} ${who} khi áp sát` : away && !blocked ? `giữ ${away} để thoát khi ${who} áp sát` : home ? `lùi về phía ${home} khi ${who} áp sát` : `lùi lại ngay khi ${who} áp sát`;
   const watch = shoot || p.crowd && !away, wall = sturdy && !divers.some(d => d.who === sturdy) ? sturdy : null;
   let first, bare, task, cleared = null;
   const focus = {title: thin ? `${burst ? 'Kết liễu' : 'Dồn chiêu vào'} ${t}` : 'Dồn chiêu vào tướng đứng gần nhất', why: thin ? `${upper(reason)}.` : 'Địch không có mục tiêu mỏng.'};
@@ -84,8 +87,9 @@ function farLines(p, heard, live, weak) {
   } else if (thin) {
     // Tab Trong trận: chiêu thoát của mục tiêu đã dặn ở khối tướng địch đang mạnh thì không gọi tên chiêu lần nữa.
     // Mục tiêu không có chiêu thoát nhưng có chiêu chặn khống chế: chờ đúng chiêu đó.
-    const told = live && p.flee && heard({who: t, key: p.flee}), block = !p.flee && pin ? p.spoil.find(x => x.kind === 'guard' && x.who === t && !heard(x)) : null, flee = told ? null : p.flee ?? block?.key, act = !pin ? flee ? `Dồn chiêu vào ${t} khi ${t} đã dùng ${flee}` : `Dồn chiêu vào ${t} ngay khi ${t} vào tầm` : flee ? `Giữ ${pin.key} tới khi ${t} đã dùng ${flee}, sau đó ${VERB[pin.kind]} ${t} và dồn chiêu` : told ? `Khi ${t} hết chiêu thoát, dùng ${pin.key} ${VERB[pin.kind]} rồi dồn chiêu` : `Dùng ${pin.key} ${VERB[pin.kind]} ${t} rồi dồn chiêu`;
+    const told = live && p.flee && heard({who: t, key: p.flee}), block = !p.flee && pin ? p.spoil.find(x => x.kind === 'guard' && x.who === t && !heard(x)) : null, flee = told ? null : p.flee ?? block?.key, act = p.load ? flee ? `Tích sẵn nội tại, khi ${t} đã dùng ${flee} thì ${VERB[pin.kind]} bằng ${pin.key} rồi dồn chiêu` : `Tích sẵn nội tại, dùng ${pin.key} ${VERB[pin.kind]} ${t} rồi dồn chiêu` : !pin ? flee ? `Dồn chiêu vào ${t} khi ${t} đã dùng ${flee}` : `Dồn chiêu vào ${t} ngay khi ${t} vào tầm` : flee ? `Giữ ${pin.key} tới khi ${t} đã dùng ${flee}, sau đó ${VERB[pin.kind]} ${t} và dồn chiêu` : told ? `Khi ${t} hết chiêu thoát, dùng ${pin.key} ${VERB[pin.kind]} rồi dồn chiêu` : `Dùng ${pin.key} ${VERB[pin.kind]} ${t} rồi dồn chiêu`;
     first = brief(`${act}: ${reason}.`, `${act}.`); bare = `${act}.`; task = focus; cleared = block;
+  } else if (p.load) { first = `Địch không có mục tiêu mỏng: tích sẵn nội tại, ${VERB[pin.kind]} tướng đứng gần nhất rồi dồn chiêu.`; bare = `Tích sẵn nội tại, ${VERB[pin.kind]} tướng đứng gần nhất rồi dồn chiêu.`; task = focus;
   } else { first = 'Địch không có mục tiêu mỏng: dồn chiêu vào tướng đứng gần nhất, không dùng lên người đứng sau.'; bare = 'Dồn chiêu vào tướng đứng gần nhất.'; task = focus; }
   // Phần đi đường đã dặn chờ tường chắn đạn của đối thủ; trong giao tranh tường đó còn che cho mục tiêu của mình.
   const shields = x => x.kind === 'wall' && pin && !shoot && thin && x.who !== t;
@@ -94,6 +98,7 @@ function farLines(p, heard, live, weak) {
   const more = rank([
     live && !weak && p.avenge && [1.7, avengeLine(p.avenge)],
     p.known > 2 && !p.front && [2, TROUBLE.front], p.last && !heard(p.last) && [1.8, `Khi ${p.last.who} dùng ${p.last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`], caught,
+    p.halt?.by === 'R' && !heard(p.halt) && [1.85, HOLDS.recast(p.halt)], p.load && thin && !weak && !(divers.length && watch) && (p.load.flash ? [1.62, `Dùng Tốc Biến tới gần rồi ${pin.key} ngay khi ${t}${p.ring ? ` và ${p.ring.who}` : ''} đứng gần nhau: ${STORED[pin.kind]} trúng cả nhóm.`] : p.ring && [1.35, `Dùng ${pin.key} khi cả ${t} và ${p.ring.who} đều trong tầm: ${STORED[pin.kind]} trúng cả nhóm.`]),
     p.snare && !heard(p.snare) && [1.65, SPOIL.ground(p.snare, null, away)], p.snipe && thin && !weak && [1.4, snipeLine(p.snipe, t)],
     ...p.spoil.filter(x => x !== cleared && SPOIL[x.kind] && x.kind !== 'ground' && (!heard(x) || shields(x)) && (x.kind === 'wall' ? shoot || pin : pin && !shoot || x.who === divers[0]?.who)).slice(0, 1).map(x => [x.w, heard(x) ? `${x.key} của ${x.who} chắn được cho cả ${t}: chờ chiêu này hết rồi mới dùng ${pin.key}.` : SPOIL[x.kind](x, x.kind === 'wall' && shoot ? null : pin?.key)]),
     ...p.deny.filter(x => x.w > 1 && !heard(x) && (shoot || x.kind === 'guard')).slice(0, 1).map(x => [1.5, HALT[x.kind](x)]), p.rescue && !heard(p.rescue) && thin && [1.4, TROUBLE.save({...p.rescue, to: t})],

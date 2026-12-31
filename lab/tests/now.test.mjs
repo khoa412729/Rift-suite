@@ -46,3 +46,12 @@ test('người mở giao tranh trước tướng địch đang mạnh: giữ lư
   assert.equal(plan({jungle: 'Olaf'}, 'Olaf').bar.key, 'R'); assert.equal(plan({}, 'Annie').bar, null);
   assert.equal(openPlan(core, draft('Ahri', SOFT), 'Annie'), null, 'không phải người mở giao tranh');
 });
+test('rút khi kém người: chiêu tăng tốc dùng được cho đồng đội thì cũng dùng cho chính mình, khống chế tích sẵn dành cho người đuổi theo', () => {
+  const at = me => leavePlan(core, {me, lane: 'mid', allies: {}, enemies: SOFT});
+  assert.deepEqual([at('Annie').run, at('Annie').stop.key, at('Annie').stop.kind, Boolean(at('Annie').stop.load)], [{key: 'E', fast: true}, 'Q', 'stun', true]);
+  assert.equal(at('Karma').run.key, 'E');
+});
+test('khống chế tích sẵn trước tướng địch đang mạnh: lúc nào không có tác dụng, giữ lượt nào để ngắt', () => {
+  const plan = (enemies, foe) => openPlan(core, draft('Annie', {...SOFT, mid: 'Orianna', ...enemies}), foe);
+  assert.equal(plan({jungle: 'Olaf'}, 'Olaf').bar.key, 'R'); assert.deepEqual([plan({mid: 'Katarina'}, 'Katarina').halt.by, plan({mid: 'Katarina'}, 'Katarina').halt.kind], ['R', 'knockup']);
+});

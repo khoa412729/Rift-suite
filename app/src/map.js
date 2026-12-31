@@ -1,19 +1,19 @@
 // Bản đồ theo thời gian: đi rừng từ đâu, phút nào làm gì, chọn phía nào khi hai mục tiêu cùng xuất hiện, rừng địch dễ tới đâu, cắm mắt chỗ nào.
 // Mốc thời gian lấy từ core/map.json. Chưa biết đủ tướng để kết luận thì bỏ mốc đó, không nói câu chung chung.
-import {BOT, LANE_VN, has, join, wordCount, isSquishyCarry} from './base.js';
+import {BOT, LANE_VN, has, join, isSquishyCarry} from './base.js';
 import {makeBuild} from './build.js';
 import {rhythm} from './lab.js';
 import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
 import {gankPlan} from '../../lab/lane.js';
 import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats} from '../../lab/epic.js';
-import {kitOffers} from './tell.js';
+import {brief, kitOffers} from './tell.js';
 import {raidLine} from './lane.js';
+import {STORED, VERB} from './fight.js';
 
 export const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
-const MAX = 25;
 const at = lane => BOT.includes(lane) ? BOT : [lane];
-const across = side => side === 'dragon' ? 'baron' : 'dragon', short = l => l.find(s => wordCount(s) <= MAX) ?? l.at(-1);
+const across = side => side === 'dragon' ? 'baron' : 'dragon', short = l => brief(...l);
 const on = (team, lane) => at(lane).map(l => team[l]).filter(Boolean);
 
 /** Một đường dễ bị gank tới đâu: người ở đó khó thoát, người phối hợp có khống chế. */
@@ -76,7 +76,9 @@ function gankCall(data, {me, lane, enemies}, mate, said) {
   const foe = at(lane).map(l => enemies[l]).find(Boolean) ?? null, p = data.core ? gankPlan(coreOf(data), me, mate, foe) : null;
   if (!p?.lead) return null;
   const {mine, theirs, lead, slip, still, later} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : later ? `Gọi ${mate} gank trước khi ${foe} có R` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
-  return `${when}: ${lead === 'mate' ? `${mate} dùng ${theirs.key} trước, bạn ${mine ? `dùng ${mine.key} nối tiếp` : 'dồn sát thương ngay sau đó'}` : `bạn dùng ${mine.key} trước, ${mate} ${theirs ? `dùng ${theirs.key} nối tiếp` : 'dồn sát thương ngay sau đó'}`}.`;
+  if (lead === 'mate') return `${when}: ${mate} dùng ${theirs.key} trước, bạn ${mine ? mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${mine.key} nối tiếp` : 'dồn sát thương ngay sau đó'}.`;
+  const acts = mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [`dùng ${mine.key}`], ends = [theirs ? `dùng ${theirs.key} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
+  return short(ends.flatMap(end => acts.map(act => `${when}: bạn ${act} trước, ${mate} ${end}.`)));
 }
 
 /** Hai câu về rừng ở đầu trận. Người đi rừng: đi đâu, đối đầu hay tránh rừng địch. Người đi đường: rừng địch gank lúc nào. */

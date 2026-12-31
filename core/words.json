@@ -112,6 +112,8 @@
  "lifefactor": "phần trăm hiệu lực hút máu đòn đánh áp dụng cho chiêu này",
  "lifesteal": "hút máu từ đòn đánh thường",
  "link": "nối với mục tiêu, có tác dụng khi giữ được khoảng cách",
+ "loaded": "tích sẵn được từ trước, chiêu thường gây sát thương kế tiếp mang theo hiệu ứng này",
+ "loadult": "chiêu cuối cũng mang theo được hiệu ứng tích sẵn",
  "lock": "nhốt mục tiêu trong một vùng",
  "lostheal": "hồi lại phần máu vừa mất khi khuất tầm nhìn",
  "low": "chỉ tính khi còn ít máu",
