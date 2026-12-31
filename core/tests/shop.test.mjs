@@ -19,14 +19,14 @@ test('110 công thức món hoàn chỉnh và giày, 41 công thức thành ph�
   assert.deepEqual([fee('Eclipse'), fee("Caulfield's Warhammer"), fee('Fated Ashes'), fee('Stormsurge'), fee('Trinity Force')], [500, 200, 300, 850, 333]);
 });
 
-test('ảnh và tài liệu Tốc Chiến mới hơn chỉ ra ba công thức khác gói 7.3g', () => {
+test('lấy công thức Riot trước ảnh chưa biết phiên bản, giữ bằng chứng và trừ theo giá sau 7.3b', () => {
   const three = ["Seeker's Armguard", 'Yun Tal Wildarrows', 'Immortal Shieldbow'];
   assert.deepEqual(three.map(n => [...shop.paths[n]].sort()), [
-    ['Amplifying Tome', 'Cloth Armor'], ['B. F. Sword', 'Kircheis Shard'], ["Brawler's Gloves", 'Long Sword', 'Noonquiver']
+    ['Blasting Wand', 'Cloth Armor'], ['Kircheis Shard', 'Noonquiver', 'Pickaxe'], ['Noonquiver', 'Pickaxe']
   ]);
-  assert.deepEqual(three.map(fee), [400, 700, 700]);
+  assert.deepEqual(three.map(fee), [100, 100, 900]);
   assert.deepEqual(Object.keys(shop.disputed).sort(), three.sort());
-  assert.ok(three.every(n => shop.disputed[n].status === 'conflict'));
+  assert.ok(three.every(n => shop.disputed[n].status === 'official'));
 });
 
 test('phân biệt thiếu nhánh, mồ côi, vòng ghép, tên trùng, phí âm, sai đơn vị, phép biến đổi và số lần kích hoạt', () => {
@@ -37,6 +37,9 @@ test('phân biệt thiếu nhánh, mồ côi, vòng ghép, tên trùng, phí âm
     assert.ok(validateShop(c).length, change.toString());
   };
   corrupt(s => delete s.paths['Noonquiver']);
+  corrupt(s => { s.paths["Seeker's Armguard"] = ['Amplifying Tome', 'Cloth Armor']; });
+  corrupt(s => { s.disputed['Yun Tal Wildarrows'].client = ['Noonquiver', 'Pickaxe', 'Kircheis Shard']; });
+  corrupt(s => { s.tear.gain['Whispering Circlet'].maxTriggers = 4; });
   corrupt(s => { s.paths['Pickaxe'] = ['Not in shop']; });
   corrupt(s => { s.paths['Pickaxe'] = ['Blasting Wand']; s.paths['Blasting Wand'] = ['Pickaxe']; });
   corrupt(s => { s.paths['Pickaxe'] = ['Long Sword', 'Long Sword']; });
@@ -91,7 +94,8 @@ test('nếu có bản lưu thì đối chiếu đủ công thức, số lượng
   assert.equal(result.archive.prices, 172);
   assert.deepEqual(result.archive.feesChanged['Blackfire Torch'], [700, 800]);
   assert.deepEqual(result.archive.feesChanged["Liandry's Torment"], [800, 900]);
-  assert.deepEqual(result.archive.conflicts.sort(), ['Immortal Shieldbow', "Seeker's Armguard", 'Yun Tal Wildarrows']);
+  assert.deepEqual(result.archive.conflicts, []);
+  assert.deepEqual(result.archive.overriddenIcons.sort(), ['Immortal Shieldbow', "Seeker's Armguard", 'Yun Tal Wildarrows']);
   assert.deepEqual(result.archive.superseded.sort(), ['Fated Ashes', 'Stormsurge']);
   assert.deepEqual(result.archive.errors, []);
 });

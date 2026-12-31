@@ -1,5 +1,7 @@
 // Các ngưỡng trong Core dùng điểm phần trăm. Thời gian là giây tính từ sự kiện.
 // Không biết đã trúng, đủ tầng, sẵn sàng hay ở trong vùng bao lâu thì chưa cấp hiệu ứng.
+import {ashTotal} from './components.js';
+
 const number = (f, w) => f.effects[w]?.[0].terms[0]?.v[0] ?? 0;
 const duration = (f, w) => f.effects[w]?.[0].for?.[0] ?? 0;
 const count = n => Number.isSafeInteger(n) && n >= 0;
@@ -71,7 +73,7 @@ export function magicEvent(core, u, name, e) {
     const delta = e.source === 'kill' ? u.num(f.effects.killstack[0].terms[0]) : e.source === 'assist' ? val('assiststack') : -val('loststack');
     return {stacks: Math.max(0, Math.min(val('glory'), e.stacks + delta))};
   }
-  if (!damaging(e)) return null;
+  if (e.spellShieldBlocked || !damaging(e)) return null;
   if (f.effects.cosmic) return cosmic(rule, e) ? {ms: val('ms'), seconds: span('ms')} : null;
   // Chỉ các công thức phẳng, theo sức mạnh phép thuật và máu tối đa của đích.
   const magic = (terms = f.damage[0].terms) => terms.reduce((s, t) =>
@@ -102,12 +104,8 @@ export function magicEvent(core, u, name, e) {
   }
   if (f.effects.echo) {
     if (e.ready !== true) return null;
-    // Ghi số đích hụt được quan sát, không suy ngược từ số địch đứng gần khi hai nguồn chưa khớp.
-    if (e.missing != null) {
-      const conflict = core.itemSources?.items[name]?.conflict?.secondaryTargets;
-      const limit = rule.secondaryTargets ?? Math.max(...Object.values(conflict ?? {}));
-      if (!count(e.missing) || e.missing > limit) return null;
-    }
+    // Trần số đích do Riot công bố không cho biết có bao nhiêu đích thực sự trúng.
+    if (e.missing != null && (!count(e.missing) || !count(rule.secondaryTargets) || e.missing > rule.secondaryTargets)) return null;
     const extraEach = magic(f.effects.echoextra[0].terms);
     return {magic: magic(), extraEach, extra: e.missing == null ? null : extraEach * e.missing, cooldown: f.cd[0]};
   }
@@ -154,4 +152,39 @@ export function targetedMagic(core, u, index, time) {
   }
   if (event.area || !seconds(e.elapsed) || e.elapsed < event.delay || e.elapsed >= event.delay + time) return null;
   return {id, magic: event.magic, hp: e.hp};
+}
+
+/** Khoảng thời gian đốt cùng một đích, trước kháng. Giả định làm mới, không cộng trùng,
+ * chỉ số người gây và máu tối đa của đích không đổi. Không suy số lần kích nội tại khác. */
+export function burnWindow(core, u, name, target, hits, end) {
+  const f = u.fx[u.parts.indexOf(name)], r = core.shop?.effects?.[name];
+  const monster = ['monster', 'largeMonster', 'epic'].includes(target?.target);
+  if (!f?.over || !r || !seconds(end) || !Array.isArray(hits) || !monster && !['champion', 'minion'].includes(target?.target)) return null;
+  const ashes = r.trigger === 'damagingAbility' && r.magicAt72 != null;
+  if (!ashes && !f.effects.torment && !f.effects.blackfire || f.effects.torment && !alive(target)) return null;
+  let magic = 0, covered = 0, previous = 0, until = 0;
+  for (const h of hits) {
+    if (!seconds(h?.time) || h.time < previous || !seconds(h.damage) || typeof h.source !== 'string') return null;
+    previous = h.time;
+    if (h.time >= end || !h.damage || h.spellShieldBlocked) continue;
+    let rate;
+    if (ashes) {
+      if (h.source !== 'ability') continue;
+      const total = ashTotal(r, monster);
+      if (total == null) return null;
+      rate = total / f.over;
+    } else {
+      if (!r.on?.includes(h.source)) continue;
+      const effect = magicEvent(core, u, name, {...h, target: target.target, hp: target.hp});
+      if (!effect) return null;
+      rate = effect.magicPerSecond;
+    }
+    const stop = Math.min(end, h.time + f.over), added = stop - Math.max(until, h.time);
+    magic += rate * added;
+    covered += added;
+    until = stop;
+  }
+  const result = {magic, covered};
+  if (ashes && monster && covered && r.monsterReplacesBase == null) result.assumedAdditional = true;
+  return result;
 }

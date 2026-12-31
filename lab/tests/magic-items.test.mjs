@@ -18,7 +18,7 @@ test('mỗi cơ chế có bằng chứng riêng, phần chưa chốt giữ nguy�
     [focus, 'revealarea'], [drive, 'cosmic'], [surge, 'stormdelay'], [curse, 'shredcap'], [book, 'glory'], [orb, 'orb']]) {
     assert.equal(equipmentSource(core, name, field).status, 'official', name);
   }
-  assert.equal(equipmentSource(core, echo, 'secondaryTargets').status, 'conflict');
+  assert.equal(equipmentSource(core, echo, 'secondaryTargets').status, 'official');
   for (const [name, field] of [[focus, 'inclusive'], [orb, 'critOverlap'], [fog, 'radius'], [curse, 'refresh']]) {
     assert.equal(equipmentSource(core, name, field).status, 'unknown');
   }
@@ -58,9 +58,11 @@ test('giao tranh tướng tăng theo giây tròn, chỉ hút máu từ đủ t�
   assert.deepEqual(combatBonus(equip(mask), 8), {amp: 4.5, vamp: 0});
 });
 
-test('Luden tách mỗi đích phụ thiếu, không tự chọn 4 hay 5 đích', () => {
+test('Luden tách từng đích phụ thiếu trong năm đích theo 7.3', () => {
   const able = {...hit, ready: true};
   assert.deepEqual(event(echo, able), {magic: 89, extraEach: 23.9, extra: null, cooldown: 9});
+  assert.equal(core.shop.effects[echo].secondaryTargets, 5);
+  close(event(echo, {...able, missing: 5}).extra, 119.5);
   close(event(echo, {...able, source: 'empowered', missing: 4}).extra, 95.6);
   assert.equal(event(echo, {...able, missing: 0}).extra, 0);
   assert.equal(event(echo, {...able, missing: -1}), null);

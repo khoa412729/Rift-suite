@@ -1,5 +1,6 @@
 // Lên đồ: trong trận này mỗi trang bị đáng giá hơn hay kém bình thường bao nhiêu, và do ai.
 // Không hỏi "món nào mạnh nhất" vì phép tính chưa đủ tin cho câu đó. Bộ thường dùng là mốc, Lab chỉ tính phần chênh so với trận bình thường.
+import {resistancePressure} from './gear-pressure.js';
 import {read} from './read.js';
 import {once, known, most, unit, usualOf, factsOf} from './unit.js';
 import {isFrontline} from './fight.js';
@@ -288,13 +289,61 @@ function choose(core, draft, base, clash, keep, limit, sure) {
   const shoes = out.changes < limit ? better(base.boots, BOOTS.filter(n => core.items[n]), SAFE) : null;
   if (shoes) { out.boots = shoes; out.changes++; }
   // Phép của hỗ trợ dùng để giữ mạng cho xạ thủ, nên tính theo xạ thủ. Người giúp được đồng đội thì phép tính ở trên đã gồm việc đó.
-  const shooter = guarded(core, draft, base), kept = shooter && usualOf(core, shooter, 'dragon'), aid = kept && scale(core, {...draft, me: shooter, lane: 'dragon', allies: {...draft.allies, dragon: null, support: draft.me}}, kept), forCarry = (old, options, least) => pick(aid, [...kept.runes, kept.boots, ...kept.items.slice(0, 3)], old, options, least);
+  const shooter = guarded(core, draft, base), kept = shooter && usualOf(core, shooter, 'dragon'), aid = kept && scale(core, {...draft, me: shooter, lane: 'dragon', allies: {...draft.allies, dragon: null, support: draft.me}}, kept);
+  // Phép bảo vệ xạ thủ dùng suốt trận. Ghép đúng cùng đối thủ ở hai mốc
+  // rồi mới đo độ lệch, tránh quyết định chỉ theo món thứ ba của xạ thủ.
+  const forCarry = (old, options, least) => {
+    const stages = [3,5].map(k => [...kept.runes, kept.boots, ...kept.items.slice(0,k)]);
+    const weighBoth = (_, name) => {
+      const [a,b] = stages.map(h => aid.weigh(h,name));
+      return {...a, got:(a.got+b.got)/2, shift:(a.shift+b.shift)/2,
+        runs:a.runs.map((v,i) => (v+b.runs[i])/2)};
+    };
+    const whyBoth = (_, name) => {
+      const [a,b] = stages.map(h => aid.cause(h,name));
+      if (!a || a.kind !== b?.kind) return null;
+      const who = a.who.filter(n => b.who.includes(n));
+      return who.length ? {...a,who,by:(a.by+b.by)/2} : null;
+    };
+    return pick({weigh:weighBoth,cause:whyBoth},stages[0],old,options,least);
+  };
   for (const [list, options] of [[out.spells, SPELLS(draft.lane)], [out.runes, RUNES]]) {
     const at = list.findIndex(n => options.includes(n)), won = at >= 0 && (aid && list === out.spells ? forCarry : better)(list[at], options === RUNES ? ['Perseverance'] : options, list === out.spells && draft.lane === 'support' ? 1 : KEEP);
     if (won) { list[at] = won.name; out.causes[won.name] = won.cause; }
   }
+  // Giữ một ô xuyên kháng khi cả hai mốc mua đồ cho thấy địch đặc biệt bền.
+  const pressure = keep >= 3 && limit > 0 && resistancePressure(core,draft);
+  let priority;
+  if (pressure) {
+    const stat = pressure.key === 'mr' ? 'mpen' : 'shred';
+    // Tính riêng phần kháng bỏ qua, kể cả trần xuyên và số cộng dồn khi đã kích hoạt.
+    const pen = stat === 'mpen' ? 'mpen' : 'pen';
+    const power = n => {
+      if (!most(read(core.items[n] ?? ''),stat)) return 0;
+      const other = around(n);
+      const left = items => {
+        const u = unit(core,draft.me,items,null,{afterTrigger:true});
+        return u.penLeft(pen) * (stat === 'shred' ? 1 - u.sum('shred') / 100 : 1);
+      };
+      return Math.max(0,left(other) - left([...other,n]));
+    };
+    const owned = out.items.map(i => i.name);
+    const reason = n => ({kind:'tough',via:stat,who:pressure.who,by:pressure.by * power(n)});
+    const current = owned.find(n => power(n));
+    if (current) priority = {name:current,cause:reason(current)};
+    else if (out.changes < limit && !owned.some(n => effectsOf(core,n).has(pressure.key === 'mr' ? 'mshred' : 'pen'))) {
+      const name = (base.pool ?? []).filter(n => power(n) && !owned.some(k => clash(k,n))).sort((a,b) => power(b)-power(a))[0];
+      const free = out.items.filter(i => i.at >= keep && !i.cause);
+      if (name && free.length) {
+        const old = free.sort((a,b) => weigh(around(),a.name).shift - weigh(around(),b.name).shift)[0];
+        priority = {name,cause:reason(name),at:old.at};
+        out.items[old.at] = priority;
+        out.changes++;
+      }
+    }
+  }
   for (; out.changes < limit; out.changes++) {
-    const have = around(), owned = out.items.map(i => i.name), late = out.items.filter(i => i.at && !i.cause).map(i => ({...weigh(have, i.name), at: i.at}));
+    const have = around(), owned = out.items.map(i => i.name), late = out.items.filter(i => i.at && !i.cause && i.name !== priority?.name).map(i => ({...weigh(have, i.name), at: i.at}));
     // Xếp theo phần tăng giá trị giải thích được bằng đội hình địch, không theo tổng: phần còn lại là sai số của phép tính.
     // Trừ tướng đỡ đòn, món thứ hai cùng một lý do kém cần thiết hơn món đầu.
     const checks = new Map(), compare = (x, o) => {
@@ -352,13 +401,19 @@ function choose(core, draft, base, clash, keep, limit, sure) {
     if (attack.length && attack.every(x => Math.min(i.shift - x.shift, i.by - x.by) > SLOT / 2)) i.rank = -1;
   }
   left.sort((a, b) => a.key - b.key || a.rank - b.rank || first(a, b) || a.at - b.at);
+  const advance = left.findIndex(i => i.name === priority?.name);
+  if (advance >= 2) {
+    const [next] = left.splice(advance,1);
+    if (next.at >= keep && left[0].at >= keep) left.unshift(...left.splice(left.findIndex(i => i.at < keep),1));
+    left.splice(1,0,next);
+  }
   const order = [out.items[0]];
   // Khi chỉ giữ món mở đầu thì không còn món lõi nào cần chen lên. splice(-1, 1) sẽ lấy nhầm món cuối.
   while (left.length) {
     const k = order.length === 2 && order[1].at >= keep ? left.findIndex(i => i.at < keep) : 0;
     order.push(...left.splice(Math.max(0, k), 1));
   }
-  out.items = order.map((i, k) => ({name: i.name, cause: i.cause ?? (k < i.at ? cause(have, i.name, twin(i.name)) : null)}));
+  out.items = order.map((i, k) => ({name: i.name, cause: i.cause ?? (k < i.at ? (i.name === priority?.name ? priority.cause : cause(have, i.name, twin(i.name))) : null)}));
   return out;
 }
 

@@ -21,7 +21,7 @@ test('Giáp Thiên Nhiên chỉ tăng thêm kháng phép và tốc chạy khi đ
   close(sample([force], {spellStacks: 6}).mr, full.mr);
   const f = read(core.items[force]);
   assert.deepEqual(f.effects.spellstack[0].for, [7, 7]);
-  assert.ok(f.effects.spellstack[0].guess, 'loại sát thương kích hoạt còn mâu thuẫn');
+  assert.ok(!f.effects.spellstack[0].guess);
   assert.ok(!f.effects.ramp);
   const magic = u => strike(core, sample(['=a:m100']), u).m;
   assert.ok(magic(full) < magic(early));
@@ -39,14 +39,19 @@ test('Chùy Gai Malmortius chỉ cho hút máu sau khi sát thương phép làm 
   assert.deepEqual(f.cd, [70, 70]);
 });
 
-test('Giáp Thiên Nhiên, ước lượng đếm một lượt trúng kỹ năng mỗi lần dùng', () => {
+test('Giáp Thiên Nhiên chỉ tích từ sát thương phép kể cả trên đòn, không đếm dồn từng thành phần chiêu', () => {
   const data = loadData(), c = {...core, builds: data.builds, meta: data.meta};
-  const enemy = f => ({...c, champions: {...c.champions, Annie: {...c.champions.Annie, P: '', Q: f, W: '', E: '', R: ''}}});
-  const live = (Q, charged) => {
-    const game = enemy(Q), u = unit(game, 'Jinx', ['=' + core.items[force].replace('full:mr70', 'full:mr' + charged)]);
+  const enemy = (f, W) => ({...c, champions: {...c.champions, Annie: {...c.champions.Annie, P: '', Q: f, W, E: '', R: ''}}});
+  const live = (Q, charged, W = '') => {
+    const game = enemy(Q, W), u = unit(game, 'Jinx', ['=' + core.items[force].replace('full:mr70', 'full:mr' + charged)]);
     return effort(game, {...u, met: new Map()}, teamOf(game, 'Jinx', {mid: 'Annie'}), false, 1).real;
   };
-  for (const q of ['a:m100', 'm50*10 cd30']) close(live(q, 70), live(q, 0));
+  for (const q of ['p100 cd1', 't100 cd1', 'm50*10 cd30', 'a:m100']) close(live(q, 70), live(q, 0));
+  // Một chiêu hồi nhanh trong mô hình vẫn chỉ có tối đa bốn lượt và có thể trượt.
+  // Giữ một chiêu phép cố định để chỉ thay loại sát thương của chiêu còn lại.
+  close(live('p100 cd1', 70, 'm100 cd1'), live('p100 cd1', 0, 'm100 cd1'));
+  assert.ok(live('m100 cd1', 70, 'm100 cd1') > live('m100 cd1', 0, 'm100 cd1'));
+  assert.ok(live('a:perm:m100', 70) > live('a:perm:m100', 0));
   const against = charged => {
     const enemies = {baron: 'Rumble', jungle: 'Amumu', mid: 'Syndra', dragon: 'Ziggs', support: 'Zyra'};
     const u = unit(c, 'Jinx', ['=' + core.items[force].replace('full:mr70', 'full:mr' + charged)]);

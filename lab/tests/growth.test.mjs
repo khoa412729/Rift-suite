@@ -61,7 +61,7 @@ test('hoàn năng lượng theo chi phí gốc kể cả khi hết lượt tích
     assert.deepEqual(spend(to), {name: to, charge: 700, refund, net: 100 - refund});
     assert.equal(upgradeOf(core, n, {charge: 700}).fee, 0);
   }
-  assert.deepEqual(spend('Whispering Circlet', 699, 2), {name: null, charge: null, refund: 25, net: 75});
+  assert.deepEqual(spend('Whispering Circlet', 699, 2), {name: 'Whispering Circlet', charge: 699, refund: 25, net: 75});
   assert.deepEqual(manaEvent(shop, 'Manamune', {event: 'attack', charge: 14, triggers: 1}), {name: 'Manamune', charge: 28, refund: 0, net: 0});
   assert.deepEqual(manaEvent(shop, 'Manamune', {event: 'spend', charge: 1, triggers: 0, spent: 0}), {name: 'Manamune', charge: 1, refund: 0, net: 0});
   assert.equal(manaEvent(shop, 'Manamune', {event: 'spend', charge: 1, triggers: 0, spent: -10}), null);

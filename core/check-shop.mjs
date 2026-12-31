@@ -27,6 +27,10 @@ export function validateShop({shop, items}) {
     prices.set(n, gold(t));
   };
   for (const group of [items, parts]) for (const [n, t] of Object.entries(group)) record(n, t);
+  for (const [n, r] of Object.entries(shop.disputed)) {
+    check(r?.status === 'official' && /^\d+\.\d+[a-z]?$/.test(r.published) && same(r.previous, paths[n]) &&
+      Array.isArray(r.client) && r.client.length && r.client.every(x => prices.has(x)) && !same(r.previous, r.client), 'Căn cứ ghép ' + n);
+  }
   const rewards = new Set(), start = Object.keys(support.start);
   for (const [n, q] of Object.entries(support.start)) {
     check(Object.hasOwn(items, n) && Object.hasOwn(items, q?.to) && !rewards.has(q?.to), 'Đổi nhiệm vụ ' + n);
@@ -74,9 +78,10 @@ export function validateShop({shop, items}) {
     }
     if (r?.harmony) check(fraction(r.harmony.maxManaFraction), 'Đơn vị năng lượng ' + n);
     check(table(r) && positive(r.mana) && fraction(r.refund) && Array.isArray(r.on) && r.on.length, 'Kích hoạt ' + n);
+    if (r?.maxTriggers != null) check(positive(r.maxTriggers) && r.maxTriggers <= tear.rule.maxTriggers, 'Giới hạn lượt ' + n);
     if (r?.limitConflict) {
       const {status, riot73, owner} = r.limitConflict;
-      check(status === 'conflict' && positive(riot73) && positive(owner) && riot73 !== owner && Math.max(riot73, owner) === tear.rule.maxTriggers, 'Mốc mâu thuẫn ' + n);
+      check(status === 'official' && positive(riot73) && positive(owner) && riot73 !== owner && r.maxTriggers === riot73, 'Mốc Riot ' + n);
     }
   }
   const {tribute, growth, quest} = support;
@@ -117,7 +122,7 @@ export function auditShop(core) {
   const raw = {...items, ...parts, ...Object.fromEntries(Object.values(grown).map(g => [g.to, g.facts]))};
   const names = new Map(Object.keys(raw).map(n => [norm(n), n]));
   const byId = id => names.get(norm(id ?? '')), fees = n => gold(raw[n]) - paths[n].reduce((s, p) => s + gold(raw[p]), 0);
-  const a = report.archive = {ref: archive, recipes: 0, iconRecipes: 0, outside: [], conflicts: [], superseded: [], ownerPrices: 0, prices: 0, feesChanged: {}, errors: []};
+  const a = report.archive = {ref: archive, recipes: 0, iconRecipes: 0, outside: [], conflicts: [], overriddenIcons: [], superseded: [], ownerPrices: 0, prices: 0, feesChanged: {}, errors: []};
   if (report.errors.length) return report;
   const price = (n, old) => {
     if (!n || !old) return;
@@ -133,7 +138,7 @@ export function auditShop(core) {
     a.recipes++;
     if (!same(paths[n], prev.parts)) {
       a.conflicts.push(n);
-      if (!same(disputed[n]?.previous, prev.parts)) a.errors.push('Chưa giải thích ' + n);
+      a.errors.push('Khác bản lưu ' + n);
     }
     const fee = fees(n);
     if (prev.combine !== fee) a.feesChanged[n] = [prev.combine, fee];
@@ -145,7 +150,11 @@ export function auditShop(core) {
     if (r.price_gold != null) { seen.add(n); price(n, r.price_gold); }
     if (!r.recipe?.components_icon_candidates?.length) continue;
     const list = r.recipe.component_identity_candidates.map(x => byId(x.entity_id_candidate));
-    if (!same(paths[n], list)) a.errors.push('Biểu tượng ' + n);
+    if (!same(paths[n], list)) {
+      const record = disputed[n];
+      if (record?.status === 'official' && same(record.client, list) && same(record.previous, paths[n])) a.overriddenIcons.push(n);
+      else a.errors.push('Biểu tượng ' + n);
+    }
     a.iconRecipes++;
   }
   for (const {sample} of capture('10').folders.find(r => r.name === 'Items').files) {
@@ -156,6 +165,7 @@ export function auditShop(core) {
     seen.add(n);
     price(n, original);
   }
+  for (const name of Object.keys(disputed)) if (!a.overriddenIcons.includes(name)) a.errors.push('Thiếu đối chiếu ảnh ' + name);
   a.ownerPrices = seen.size;
   for (const n of [...Object.keys(items), ...Object.keys(parts)]) {
     if (!seen.has(n) && !Object.values(support.start).some(q => q.to === n)) a.errors.push('Giá không có ảnh ' + n);

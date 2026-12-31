@@ -9,7 +9,7 @@ const monster = target => target === 'monster' || target === 'epic';
 
 export function chargeAttack(core, name, e) {
   const f = read(factsOf(core, name));
-  if (!f.effects.shave || !amount(e?.cooldown) || typeof e.critical !== 'boolean') return null;
+  if (!f.effects.shave || (e?.kind !== undefined && e.kind !== 'attack') || !amount(e?.cooldown) || typeof e.critical !== 'boolean') return null;
   const cut = most(f, e.critical ? 'critshave' : 'shave');
   return {cooldown: Math.max(0, e.cooldown - cut)};
 }
@@ -25,9 +25,10 @@ export function hitEffect(core, u, name, e) {
     if (f.effects.siege) {
       // after đếm riêng các đòn hợp lệ, không đoán cách chuyển bộ đếm giữa hai đích.
       const structure = ['turret', 'structure'].includes(e.target);
-      if (!ready(e.after) || !(structure || e.target === 'champion' || e.target === 'epic')) return null;
+      const every = Number(d.when[0]);
+      if (!ready(every) || !ready(e.after) || !(structure || e.target === 'champion' || e.target === 'epic')) return null;
       const terms = structure ? f.effects.siege[0].terms : d.terms;
-      return {physical: e.after % Number(d.when[0]) ? 0 : worth(u, terms, e) * rate};
+      return {physical: e.after % every ? 0 : worth(u, terms, e) * rate};
     }
     if (!['champion', 'minion', 'monster', 'epic'].includes(e.target) && !(e.target === 'turret' && f.effects.turret)) return null;
     if (e.sinceLast == null ? e.ready !== true : e.ready === false || !amount(e.sinceLast) || e.sinceLast < mid(f.cd)) return null;
@@ -45,7 +46,9 @@ export function hitEffect(core, u, name, e) {
     return {physical, slow};
   }
   if (f.effects.rage) {
-    const extraOnHit = !count(u.state?.rage) || !ready(e.after) ? null
+    // Lần lặp vẫn có sát thương trên đòn nhưng không tự sinh lần lặp kế tiếp.
+    if (e.kind !== undefined && !['attack', 'onHit'].includes(e.kind)) return null;
+    const extraOnHit = e.kind === 'onHit' ? 0 : !count(u.state?.rage) || !ready(e.after) ? null
       : u.state.rage >= most(f, 'rage') && e.after % most(f, 'repeatattack') === 0 ? most(f, 'onhit') : 0;
     return {magic: worth(u, d.terms, e), extraOnHit};
   }

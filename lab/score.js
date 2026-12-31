@@ -3,8 +3,9 @@
 import {once, known, kitOf, most, mid, perHit, speedBonus, unit, worth, usualOf, moved, yard, rhythm, activeStats, FIGHT, coefficient, critScale, sameTrigger, revival} from './unit.js';
 import {locksOf} from './fight.js';
 import {control, freedBy, residualAtUse, durationLeft, readyPurges, armorShield, purifySelf, immuneShare, afterCleanse, fixedControl} from './defense.js';
-import {hasteFor} from './attack-items.js';
+import {hasteFor, sharedCarve} from './attack-items.js';
 import {energyProcs, dashEvent} from './mobility.js';
+import {ashTotal} from './components.js';
 import {itemProtection, shieldRate} from './item-debuffs.js';
 import {combatBonus, averageShred, targetedMagic} from './magic-items.js';
 import {fighterEffect} from './fighter-items.js';
@@ -111,7 +112,7 @@ function force(core, x, time = T) {
   }, 0);
   // Với phần đã nêu riêng mức hồi cao hơn trong chiêu cuối, chưa nhân thêm một lần nữa.
   const self = 1 + most(ult.f, 'selfamp') / 100 * up, direct = fromKit('directvamp') / self, spells = fromKit('spellvamp');
-  let recover = 0, during = 0, hitvamp = 0, directHits = 0, enhanced = 0, magicHits = 0;
+  let recover = 0, during = 0, hitvamp = 0, directHits = 0, enhanced = 0, magicHits = 0, enchanted = 0;
   hurt({flat: basic, part: 0}, swings, 'p', {swing: true, basic: true, attack: true});
   // Một chiêu có hai phần sát thương vẫn chỉ để lại một dấu mỗi lần trúng.
   const spellHits = kit.reduce((s, k) =>
@@ -181,7 +182,7 @@ function force(core, x, time = T) {
     if (spell) directHits += n * (still ? 1 : chance(f));
     if (next) enhanced += empowered || n;
     if (magicSpell) magicHits += n * (still ? 1 : chance(f));
-    if (magicNext) magicHits += Math.min(swings, empowered || n);
+    if (magicNext) enchanted += Math.min(swings, empowered || n);
     // Chỉ nhận phần tự tạo rõ ràng. Với lá chắn trao cho đồng đội, chưa biết có thể tự dùng hay không.
     const care = n * boostHeal * (key === 'R' ? 1 + ultimate / 100 : 1);
     if (!f.has.has('ally')) {
@@ -206,6 +207,7 @@ function force(core, x, time = T) {
     const start = Math.max(0, most(f, 'rage') - (x.state?.rage ?? 0));
     repeated += most(f, 'onhit') * Math.max(0, swings - start) / most(f, 'repeatattack');
   });
+  magicHits += enchanted;
   const eligible = directHits + Math.min(swings, enhanced);
   let curse = 0, orb = null, marks = null;
   x.fx.forEach((f, i) => {
@@ -233,7 +235,7 @@ function force(core, x, time = T) {
       }
       return;
     }
-    // Luden chưa chốt số đích phụ. Chỉ tính phần chính khi có đòn đủ điều kiện.
+    // Luden chỉ tính phần chính khi chưa biết số đích thực sự trúng.
     if (f.effects.echo) times.o = x.state?.echoReady === false ? 0 : Math.min(eligible, Math.ceil(time / cd));
     const burn = f.effects.blackfire || f.effects.torment;
     if (burn) times.c = sustained(f.effects.blackfire ? directHits : eligible, f.over, time);
@@ -252,6 +254,11 @@ function force(core, x, time = T) {
     if (f.effects.momentum && x.state?.momentum != null) times.o = x.momentum(f);
     // Một chiêu trúng nhiều lần chỉ kích một lần lên cùng tướng, không kích lên mục tiêu lớn.
     const rule = core.shop?.effects?.[x.parts[i]], single = rule?.perTargetPerUse;
+    // Tro Tàn lưu tổng, không nhân thêm thời lượng như Đuốc và Liandry.
+    if (rule?.trigger === 'damagingAbility' && rule.magicAt72 != null && f.over && x.kept('plain', i)) {
+      const total = ashTotal(rule, still);
+      if (total > 0 && directHits > 0) hurt({flat: total, part: 0}, sustained(directHits, f.over, time), 'm', {dot: true});
+    }
     if (single) {
       if (still) return;
       times.c = spellHits * single;
@@ -269,6 +276,7 @@ function force(core, x, time = T) {
       const formula = still && f.effects.monsterburn ? f.effects.monsterburn[0].terms : d.terms;
       const terms = formula.filter(t => x.kept(t.unit === 'max' || t.unit === 'cur' ? 'share' : 'plain', i)), [when] = d.when, n = when ? times[when] ?? (Number(when) ? swings / Number(when) : 0) : 1;
       if (d.type === 'x' || d.type === 'g' || !terms.length) continue;
+      if (f.effects.siege && !(Number.isSafeInteger(Number(when)) && Number(when) > 0)) continue;
       const v = cut(terms);
       if (when === 'b' && rule?.damageFloorBaseAD) {
         v.low = rule.damageFloorBaseAD * x.base;
@@ -307,9 +315,14 @@ function force(core, x, time = T) {
       } else mend(cut(e.terms), times[e.when[0]] ?? 0, e.when[0] === 'a');
     }
   });
+  // Giáp Thiên Nhiên tích cả sát thương phép trên đòn đánh. Mỗi chiêu và đòn đánh
+  // tính tối đa một lần, không suy thêm tầng từ nhiều nguồn phép trên cùng đòn.
+  let magicAttacks = 0;
+  for (const row of rows.values()) if (row.k === 'm' && row.swing && !row.ability) magicAttacks += row.hits;
+  const magicContacts = magicHits - enchanted + Math.min(swings, Math.max(enchanted, magicAttacks));
   return {
     // Chỉ phần vật lý của đòn đánh cơ bản có thể là đòn chí mạng.
-    spellHits, curse, orb, marks, amp, critleech: most(passive, 'critleech') / 100, hitvamp, basic: basic * swings * amp, pure,
+    spellHits, magicContacts, curse, orb, marks, amp, critleech: most(passive, 'critleech') / 100, hitvamp, basic: basic * swings * amp, pure,
     rows: [...rows.values()], heals, shield, magic, recover, self, during, critical: critical * amp, vamp: (pct('vamp') + rampVamp) / 100 + fromKit('vamp') + fromKit('zonevamp'), steal: pct('lifesteal') / 100, physical: fromKit('physvamp') + kit.reduce((s, k) => s + (k.f.has.has('vampmiss') ? missing(k.f) * most(k.f, 'vampmiss') / 100 : 0), 0), giant: pct('giant') / 100, giantcap: x.sum('giantcap'),
     armor: (1 - Math.min(0.5, (still ? 0 : pct('shred') / 100 * (x.state?.carve ? 1 : 0.8)))) * x.penLeft('pen'), mr: (1 - Math.min(0.5, pct('mshred') / 100 * 0.8)) * x.penLeft('mpen'), flat: x.sum('flatpen'), mflat: x.sum('flatmpen'), magicAmp: magicExposure(x),
   };
@@ -319,7 +332,13 @@ function force(core, x, time = T) {
 export function strike(core, x, y) {
   // Nội suy theo máu cộng thêm của tướng địch. Nếu chỉ có tổng máu của mục tiêu mẫu, không đoán phần cộng thêm.
   const o = x.force ??= force(core, x), out = {p: 0, m: 0, t: 0, hits: 0, carried: 0, heal: 0, held: o.heals.held + o.heals.heldPart * y.hp}, less = Math.max(0, 1 - y.sum('weaken') / 100), amp = 1 + (o.giantcap > 0 ? o.giant * Math.min(1, Math.max(0, y.bhp ?? 0) / o.giantcap) : 0);
-  const taken = {p: 100 / (100 + Math.max(0, y.armor * o.armor - o.flat)), m: o.magicAmp * 100 / (100 + Math.max(0, y.mr * o.mr - o.mflat)), t: 1}, block = 1 - y.sum('drattack') / 100, blockedCrit = o.critical * y.sum('drcrit') / 100;
+  // force được dùng lại giữa nhiều đích. Không mang các tầng của tướng A sang tướng B.
+  const carved = x.state?.carve?.targetId, targetId = y.targetId ?? y.name;
+  const onTarget = y.carve ? sharedCarve(y.carve, targetId) : null;
+  // Lấy mức đã ghi trên đích thay cho dự phóng. Không trừ thêm lần nữa cho người cầm.
+  const armor = onTarget != null ? (1 - onTarget) * x.penLeft('pen')
+    : carved === undefined || carved === targetId ? o.armor : x.penLeft('pen');
+  const taken = {p: 100 / (100 + Math.max(0, y.armor * armor - o.flat)), m: o.magicAmp * 100 / (100 + Math.max(0, y.mr * o.mr - o.mflat)), t: 1}, block = 1 - y.sum('drattack') / 100, blockedCrit = o.critical * y.sum('drcrit') / 100;
   // Các dòng kỹ năng tách riêng để không nhân nhầm lần nổ của trang bị khác.
   const spellMr = o.curse ? o.magicAmp * 100 / (100 + Math.max(0, y.mr * (1 - o.curse) * o.mr - o.mflat)) : taken.m;
   let marked = 1;
@@ -550,10 +569,10 @@ export const afterRevival = (revive, live, length, rate) => revive && rate > 0 ?
 export function effort(core, u, team, front, focus = FOCUS) {
   // Hàm này chạy hàng chục nghìn lần mỗi trận nên cộng bằng vòng lặp, và phần chỉ phụ thuộc vào đội địch thì tính một lần (`frame`).
   const {foes, healed, shielded, locks, length, rush} = team, own = u.safety ??= safety(core, u), {aim, sum, held, firm} = frame(core, team, u.near && !front, focus), count = foes.length, met = new Array(count);
-  // Ước lượng thời gian tích đủ từ số chiêu gây sát thương trúng mình, cùng mức tập trung với sát thương.
+  // Ước lượng thời gian tích đủ từ những lần chịu sát thương phép, cùng mức tập trung với sát thương.
   // Mỗi lần tung chiêu tính một lần. Ảnh chưa cho biết một chiêu nhiều lượt có tích nhiều lần hay không.
   const guard = own.spellGuard;
-  const wait = guard ? T * guard.count / (foes.reduce((s, f) => s + f.u.force.spellHits, 0) * focus) : T;
+  const wait = guard ? T * guard.count / (foes.reduce((s, f) => s + f.u.force.magicContacts, 0) * focus) : T;
   const active = guard && wait <= guard.duration ? Math.max(0, 1 - wait / T) : 0;
   let total = 0, magic = 0, physical = 0, heal = 0;
   for (let i = 0; i < count; i++) {
@@ -621,8 +640,12 @@ export function effort(core, u, team, front, focus = FOCUS) {
     const actualHeal = healed[i] + foes[i].received * OWN * dealt * (foes[i].u.force?.recover ?? 0);
     // shielded chỉ gồm khiên từ bộ chiêu. Khiên trang bị cần lượng đã quan sát trên đúng đích.
     const shield = u.state?.equipmentShield;
-    const net = shield && shield.id === foes[i].name && itemProtection(core, u, shield.hit, {existing: shield.existing, fresh: shield.fresh, heal: 0});
-    const extra = net ? net.existing + net.fresh : 0;
+    // Thiếu lịch sử hoặc nhiều nguồn chưa biết thứ tự thì vẫn giữ khiên quan sát được.
+    let extra = 0;
+    if (shield && shield.id === foes[i].name && [shield.existing, shield.fresh].every(n => Number.isFinite(n) && n >= 0)) {
+      const net = itemProtection(core, u, shield.hit, {existing: shield.existing, fresh: shield.fresh, heal: 0}) ?? shield;
+      extra = net.existing + net.fresh;
+    }
     pace += aim[i] / sum * dealt / T / (foes[i].u.hp + actualHeal * (1 - own.activeCut) + shielded[i] * (1 - own.leak) + extra);
   }
   return {pace, real};

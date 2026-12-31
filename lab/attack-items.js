@@ -46,10 +46,28 @@ export function nextFocus(u, s, e) {
   return gain(f, 'focus', 'focuscap', s);
 }
 
+const identified = id => Number.isSafeInteger(id) || typeof id === 'string' && id.length > 0;
 export function nextCarve(u, s, e) {
   const f = active(u, 'carve');
   if (!f || !observed(s) || !e) return null;
-  return e.type === 'p' && e.target === 'champion' ? gain(f, 'shred', 'carve', s) : s;
+  if (e.type !== 'p' || e.target !== 'champion') return s;
+  // Mỗi s là lịch sử của một đích. Không lấy lịch sử A để suy số tầng B đang có.
+  if (s.targetId !== undefined && e.targetId !== s.targetId) return null;
+  const next = gain(f, 'shred', 'carve', s);
+  if (e.targetId === undefined) return next;
+  const id = e.targetId;
+  if (!identified(id)) return null;
+  return {...next, targetId: id};
+}
+
+// Một bản ghi đặt trên chính mục tiêu. Tướng đồng minh đọc cùng mức giảm giáp,
+// mỗi người vẫn có xuyên giáp riêng. Không suy số tầng từ bộ đồ của đồng đội.
+export function sharedCarve(s, id) {
+  if (!identified(id) || s?.targetId !== id || !Array.isArray(s.source?.fx) ||
+      typeof s.source.kept !== 'function' || !observed(s)) return null;
+  const f = active(s.source, 'carve');
+  if (!f?.effects.shred?.[0].for) return null;
+  return fighterStacks(f, 'shred', 'carve', s) * value(f, 'shred') / 100;
 }
 
 /** physical là hiệu ứng tốc chạy đang còn, toward là đang đi về phía chính địch này. Chưa biết cách gộp. */
