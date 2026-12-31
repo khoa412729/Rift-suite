@@ -28,9 +28,9 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 **Quyết định của chủ dự án sau [#80](https://github.com/khoa412729/Rift-suite/pull/80).** Tạm dừng trang bị tại `95fe22e` ([CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52873935674) đạt 4/4). Sau khi Riot phát hành bản 8.0 của Tốc Chiến, xử lý chung [các tồn đọng trang bị đã ghi trong Core](../core/README.md#giới-hạn-dữ-liệu-trang-bị-trước-80) với thay đổi của bản mới. Đo lại độ bao phủ, kiểm các cơ chế còn ước lượng và tương tác nhiều món. Giữ mốc 1.367/1.367 theo hướng thực tế và 1.365/1.367 theo cách chấm cũ để đối chiếu.
 
-**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar và Ambessa còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
+**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa và Amumu còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
 - Xem lại bộ đồ gốc, giày, ngọc, phép, bộ khi thắng thế, khi thua thế và bộ thứ hai theo 8.0.
-- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar và Ambessa cần viết đề mới.
+- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa và Amumu cần viết đề mới.
 - Chấm lại cả đề trước trận và trong trận, vì câu mua món tiếp theo cũng đổi theo.
 
 ### Kiểm định Core từ #63 (30/12/2026, giờ Việt Nam)
@@ -121,7 +121,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Chủ dự án yêu cầu xử lý hết PR còn sót. [#74](https://github.com/khoa412729/Rift-suite/pull/74) khép nhóm trang bị. [#62](https://github.com/khoa412729/Rift-suite/pull/62) đóng, không gộp: so từng mục với `011ee97` thì 10/13 dữ kiện trùng, 3 dữ kiện còn lại (Ambessa, Fiddlesticks, Vayne) đã có bản đầy đủ hơn, các tệp kiểm thử đều có mặt hoặc rộng hơn.
 - Phần duy nhất của #62 chưa có là đọc dòng hút máu trong ghi chú bản vá. Đã đưa vào `lab/revise.js`: phân biệt hút máu từ kỹ năng, hút máu vật lý và hút máu toàn phần, không đổi nhầm khi hai loại trùng số. Dòng chỉ ghi "hồi máu" nay cũng đổi được phần hồi theo sát thương của Camille, Fiddlesticks, Lee Sin.
 - Chủ dự án bỏ yêu cầu kiểm chứng trong game. Các câu yêu cầu thử, quay hay đo trong trận đã gỡ khỏi tài liệu này và `core/README.md`, chỗ nguồn còn mâu thuẫn ghi là giả định.
-- Akshan, Alistar và Ambessa ở chặng 8 làm xong cùng ngày, trừ trang bị.
+- Akshan, Alistar, Ambessa và Amumu ở chặng 8 làm xong cùng ngày, trừ trang bị.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -633,7 +633,7 @@ Trước khi làm tiếp từng tướng, 576 chiêu và 144 nội tại trong C
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.
 
-**Akshan, Alistar và Ambessa xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan và Alistar lại, Ambessa làm theo cùng cách: chờ bản 8.0 vì bản đó có thể đổi nhiều món. Khi đó các tướng đã làm trước cũng được làm lại trang bị, xem [Đang ở đâu](#đang-ở-đâu). Tướng kế tiếp là Amumu, chỉ bắt đầu khi chủ dự án bảo.
+**Akshan, Alistar, Ambessa và Amumu xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan và Alistar lại, các tướng sau làm theo cùng cách: chờ bản 8.0 vì bản đó có thể đổi nhiều món. Khi đó các tướng đã làm trước cũng được làm lại trang bị, xem [Đang ở đâu](#đang-ở-đâu). Cùng ngày, chủ dự án bảo làm tiếp hết các tướng bắt đầu bằng chữ A: sau Amumu còn Annie, Ashe, Aurelion Sol và Aurora, mỗi lúc một tướng. Từ chữ B trở đi thì chờ chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -650,6 +650,7 @@ Cách làm cho mỗi tướng:
 | Akshan (giữa) | 46/46 | 27/27 | Đề riêng, lần chấm đầu: 16/27 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Alistar (hỗ trợ) | 38/38 | 26/26 | Đề riêng, lần chấm đầu: 10/26 và 5/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Ambessa (Baron, rừng) | 45/45 | 26/26 | Đề riêng, lần chấm đầu: 20/29 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Amumu (rừng) | 45/45 | 26/26 | Đề riêng, lần chấm đầu: 14/27 và 7/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -723,6 +724,18 @@ Một đề được sửa vì ra đề sai. Đề Alistar 11 đòi mọi câu n
 - Bạn là người mở giao tranh khi địch lấy mục tiêu lớn: câu dặn nêu tên người đi rừng địch phải buộc rời hang, thay cho câu giống nhau ở mọi trận.
 
 Hai chỗ trong bộ chấm được sửa vì đọc sai chữ, yêu cầu của đề giữ nguyên. Đề Ambessa 9 cấm dặn chờ chiêu 1 của Teemo, nhưng cách tìm chữ lại bắt cả câu nhắc chiêu 1 của Ambessa. Đề về chiêu chặn khống chế nay nhận cả câu nêu chiêu của địch trước chữ "chặn".
+
+**Amumu đã làm đổi những gì cho cả suite:**
+- Chiêu khống chế có hai lượt dùng (`twiceOf` trong `lab/lane.js`): Lab giao cho lượt thứ hai đúng một việc, ngắt một chiêu phải đứng vận hoặc bắt lại người vừa lướt đi. Janna cũng có cơ chế này; bẫy và chiêu phải đủ điều kiện mới khống chế thì không tính.
+- Người đi rừng tới gank (`raidPlan`, `raidLine`): nói dùng chiêu nào lên ai, chờ chiêu gì của ai (khiên, tường chắn đạn, cấm lướt, chiêu thoát), hoặc để đồng đội có khống chế chắc trúng dùng trước. Câu này thay cho câu viết sẵn của tướng và câu "Theo dõi … ở phía đối diện". Trong các tướng đã làm, hiện chỉ Amumu có khống chế cứng dùng để gank.
+- Khắc chế về lâu dài nhưng đầu trận yếu hơn hẳn, mọi tướng đi rừng (`lags`): không còn được khuyên chủ động giao tranh từ đầu, câu nói rõ tới mốc nào mới đánh tay đôi. Trước đây Amumu được khuyên chủ động đánh Lee Sin ngay từ cấp 1.
+- Mở giao tranh, mọi tướng: câu "Đồng đội đều đánh từ xa, không ai theo kịp" chỉ còn khi cả đội thật sự đánh xa, đồng đội đỡ đòn đánh gần cũng được tính là người theo cùng. Chiêu cuối cần điều kiện mới khống chế (Morgana) không còn bị coi là chiêu chặn được mình giữa đường.
+- Người mở giao tranh có chiêu cuối khống chế cả nhóm: câu giao tranh nêu thêm một người nên trúng cùng lúc. Nội tại làm mục tiêu chịu thêm sát thương phép thì nhắc đánh thường trước khi đồng đội dồn chiêu, chỉ khi đội có nguồn sát thương phép.
+- Ngắt chiêu, mọi tướng: chiêu thường phải đứng vận thì dặn ngắt bằng chiêu thường trước, giữ chiêu cuối cho việc lớn hơn.
+- Core: tầm chiêu cuối của Jhin ghi lại là rất xa, nên không ai còn được dặn ngắt chiêu này bằng chiêu khống chế tầm gần.
+- Trong trận, người mở giao tranh gặp tướng địch đang mạnh: câu "Nên làm" nói giữ chiêu nào để ngắt, hoặc lúc nào khống chế không có tác dụng (Olaf).
+
+Năm đề được sửa vì ra đề sai. Đề chung cho tướng đi rừng lệch vị trí chỉ dò chữ "rừng", nay nhận lộ trình nêu bùa bắt đầu và đường nên gank. Đề Amumu 16 và 17 đòi chiêu của Poppy, Yasuo, Samira hay Braum phải nằm ở phần giao tranh, trong khi màn hình nói mỗi điều một lần và có trận đã nói ở phần gank hoặc phần rủi ro. Đề 24 đặt trước đội địch có hai điều phải nói trước, nay đặt trước đội địch không có chiêu thoát. Đề 41 đòi câu bắt Ashe nằm ở "Nên làm", trong khi khối giao tranh ngay dưới đã nói.
 
 ## Luật giữ hướng
 

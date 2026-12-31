@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, draft, wordCount, randomDraft, seen} from './load.mjs';
-import {answers, duel, adapt, tipFor, handle, traits} from '../src/lab.js';
+import {answers, duel, adapt, tipFor, handle, traits, lags} from '../src/lab.js';
 import {combos} from '../src/why.js';
 import {suggestPicks, scorePick} from '../src/pick.js';
 import {makePlan, planText} from '../src/play.js';
@@ -270,4 +270,14 @@ test('Lab: tướng nào sống nhờ đòn đánh thì hỏi Core, không chỉ
 
 test('Lab: tướng bay hoặc lăn được thì không bị ghi là thiếu cơ động', () => {
   for (const [n, k] of [['Smolder', 'E'], ['Teemo', 'W'], ['Sylas', 'W'], ['Ziggs', 'W'], ['Zoe', 'R']]) assert.match(traits(data, n)[1], new RegExp(k), n);
+});
+
+test('khắc chế về lâu dài mà đầu trận còn yếu hơn thì nói rõ tới mốc nào mới đánh tay đôi', () => {
+  assert.equal(lags(data, 'Amumu', 'Lee Sin', 4), 'cấp 5'); assert.equal(lags(data, 'Lee Sin', 'Amumu', 4), null); assert.equal(lags(data, 'Rammus', 'Master Yi', 4), null);
+  const jungle = (me, foe) => makePlan(data, draft({lane: 'jungle', me, allies: {}, enemies: {jungle: foe}})).phases.find(p => p.id === 'early').lines.join(' ');
+  assert.match(jungle('Amumu', 'Xin Zhao'), /^Trước cấp 5 không đấu tay đôi với Xin Zhao/); assert.match(jungle('Rammus', 'Master Yi'), /Chủ động giao tranh với Master Yi/);
+});
+test('chiêu thường phải đứng vận thì ngắt bằng chiêu thường, chiêu cuối của địch thì được dùng chiêu cuối', () => {
+  const by = foe => answers(data, 'Amumu', foe).find(x => x.id === 'stop').by;
+  assert.deepEqual(by('Fiddlesticks'), ['Q']); assert.deepEqual(by('Katarina'), ['R']);
 });

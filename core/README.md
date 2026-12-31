@@ -77,6 +77,7 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
   - Cách đo: dựng góc máy từ bảy vòng tầm của Veigar, lấy chiêu 1 bằng 900 làm thước, rồi khớp vòng tầm trong từng ảnh. Số đo lệch dưới 3 đơn vị so với bội số của 25 gần nhất; chiêu nào có hai ảnh thì hai ảnh ra cùng một số.
   - Tầm tính tới tâm chiêu, không cộng bán kính vùng ảnh hưởng. Chiêu 1 của Aatrox ghi tầm của lần bấm đầu; lần hai là 525, lần ba đặt vùng đánh cách mình 200.
   - Chiêu 2 của Nunu & Willump không có tầm cố định: vòng trên màn hình chỉ để chọn hướng, cầu tuyết lăn khoảng 12 giây. Core giữ mức `@4`.
+  - Chiêu cuối của Jhin ghi 3500: bảng tầm của League of Legends Wiki và RiftPatchNotes cùng nêu số này nhưng là số của bản máy tính, còn ghi chép cũ của bản này chỉ nói “cực xa”. Điều cần biết là chiêu bắn từ ngoài tầm mọi chiêu khống chế thường.
   - Chiêu cuối của Volibear không cản được trong lúc nhảy (`unstoppable`), theo ảnh cùng ngày.
 - Hệ số tốc độ đánh của Rek'Sai và Sylas chưa có trang nào ghi thẳng, nên tính ngược từ tốc độ đánh cấp 1, cấp 15 và mức tăng 2% mỗi cấp: 0,625 và 0,645. Mức tăng của Rek'Sai lấy từ thông báo 7.3h của Riot, của Sylas từ Wild Rift Core.
 - Cách hoạt động của từng chiêu: ảnh chụp trong game do chủ dự án cung cấp ở bản 7.3h, cập nhật theo thông báo 7.3i của Riot.

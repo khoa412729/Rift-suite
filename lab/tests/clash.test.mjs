@@ -204,3 +204,22 @@ test('đang yếu thì không tướng đánh gần nào là người mở giao 
   const at = {lane: 'baron', allies: {jungle: 'Kindred', mid: 'Galio', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon: 'Jhin', support: 'Nami'}};
   for (const me of ['Ambessa', 'Aatrox', 'Malphite', 'Ornn', 'Alistar']) assert.notEqual(clashPlan(core, {...at, me, weak: true}).job, 'open', me);
 });
+
+const WRAP = put('jungle', 'Amumu'), BACK = ['Garen', 'Lee Sin', 'Annie', 'Ashe', 'Soraka'];
+test('có đồng đội đánh gần thì có người theo; chỉ khi cả đội đánh xa mới là không ai theo kịp', () => {
+  assert.equal(plan('jungle', WRAP, FOES).follow, 'Ornn');
+  assert.equal(plan('jungle', ['Teemo', 'Amumu', 'Ziggs', 'Ashe', 'Janna'], FOES).follow, null);
+});
+test('chiêu chặn được cú lao tới: chiêu phải đủ điều kiện mới khống chế thì không tính', () => {
+  assert.notEqual(plan('jungle', WRAP, ['Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Morgana']).cut?.who, 'Morgana');
+  assert.equal(plan('jungle', WRAP, ['Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Janna']).cut.who, 'Janna');
+});
+test('chiêu cuối khống chế cả nhóm quanh mình: nêu thêm người nên trúng', () => {
+  const p = plan('jungle', WRAP, BACK); assert.equal(p.ring.key, 'R'); assert.ok(['Annie', 'Ashe', 'Soraka'].includes(p.ring.who) && p.ring.who !== p.target);
+  assert.equal(plan('baron', put('baron', 'Aatrox'), BACK).ring, null);
+});
+test('chiêu khống chế có hai lượt: người mở giao tranh còn lượt sau để bắt lại hoặc để ngắt chiêu cuối', () => {
+  assert.equal(plan('jungle', WRAP, BACK).go.again, true); assert.equal(plan('baron', put('baron', 'Malphite'), BACK).go.again, undefined);
+  assert.deepEqual(plan('jungle', WRAP, ['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Soraka']).halt, {who: 'Katarina', key: 'R', by: 'Q'});
+  assert.equal(plan('baron', put('baron', 'Malphite'), ['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Soraka']).halt, null);
+});

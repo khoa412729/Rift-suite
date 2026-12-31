@@ -292,7 +292,55 @@ const AMBESSA_LIVE = [
   {id: 'Ambessa 47', group: 'Ambessa, trong trận', say: 'Kém hai người: tung chiêu để lướt đi, không mở giao tranh', d: pack({}), live: {away: ['Vi', 'Orianna']}, want: o => /lướt/.test(o.fight) && ['Q', 'E'].some(k => key(k).test(o.fight)) && !/[Mm]ở giao tranh/.test(o.fight)},
 ];
 
+// Amumu: Q là dải băng bay thẳng, dừng ở đơn vị đầu tiên trúng phải, trúng mới kéo mình tới; có hai lượt nên lượt sau bắt lại được người vừa lướt đi. R choáng mọi người quanh mình, không phải hất tung.
+// Nội tại làm mục tiêu mình đánh thường chịu thêm sát thương từ chiêu phép của đồng đội. Đầu trận dọn rừng tốt nhưng đấu tay đôi kém. Trang bị để tới sau bản 8.0.
+const wrap = (foes, mates) => clash('Amumu', 'jungle', foes, mates), SLIPPERY = five('Riven', 'Lee Sin', 'Ahri', 'Ezreal', 'Rakan'), SECOND = /lượt (?:Q )?(?:thứ hai|còn lại|sau)/;
+const says = (text, ...tests) => text.split(/(?<=\.) /).some(l => tests.every(t => t.test(l)));
+const AMUMU = [
+  {id: 'Amumu 1', group: 'Amumu, đi rừng', say: 'Gank người không có chiêu thoát: nói dùng Q lên ai', each: [wrap({dragon: 'Ashe'}), wrap(STILL), wrap(TEAMS.control)], want: o => says(o.early, /gank/, key('Q'), /Ashe|Annie|Soraka/)},
+  {id: 'Amumu 2', group: 'Amumu, đi rừng', say: 'Đường nào cũng có chiêu thoát: giữ lượt Q thứ hai tới khi đối thủ dùng chiêu đó', d: wrap(SLIPPERY), want: o => says(o.early, SECOND, /Riven|Ahri|Ezreal|Rakan/)},
+  {id: 'Amumu 3', group: 'Amumu, đi rừng', say: 'Câu "Dọn rừng đều, giữ hai lượt Q để gank" không lặp lại ở mọi trận', d: wrap({}), other: wrap({jungle: 'Olaf'}), want: (o, p) => !(/giữ hai lượt Q để gank/.test(o.early) || /giữ hai lượt Q để gank/.test(p.early))},
+  {id: 'Amumu 4', group: 'Amumu, đi rừng', say: 'Lee Sin và Xin Zhao mạnh hơn hẳn ở đầu trận: không bảo chủ động đánh nhau trong rừng', each: [wrap({}), wrap({jungle: 'Xin Zhao'})], want: o => !/Chủ động giao tranh với (Lee Sin|Xin Zhao)/.test(o.early)},
+  {id: 'Amumu 5', group: 'Amumu, đi rừng', say: "Kha'Zix, Nidalee, Olaf: tránh đối đầu trong rừng", each: ["Kha'Zix", 'Nidalee', 'Olaf'].map(n => wrap({jungle: n})), want: o => /[Tt]ránh đối đầu/.test(o.early) && !/xâm nhập rừng địch/.test(o.early)},
+  {id: 'Amumu 6', group: 'Amumu, đi rừng', say: 'Fiddlesticks: Q ngắt được W', d: wrap({jungle: 'Fiddlesticks'}), want: o => says(o.brief, key('Q'), /Fiddlesticks/, /ngắt/)},
+  {id: 'Amumu 7', group: 'Amumu, đi rừng', say: 'Morgana ở đường định gank: E che khống chế, phải được nhắc', d: wrap({dragon: 'Jhin', support: 'Morgana', mid: 'Ahri', baron: 'Riven'}), want: o => names(o.early, 'Morgana', 'E')},
+  {id: 'Amumu 8', group: 'Amumu, đi rừng', say: 'Hai người đi rừng khác nhau thì câu dặn khác nhau', d: wrap({jungle: 'Rammus'}), other: wrap({jungle: "Kha'Zix"}), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+
+  {id: 'Amumu 9', group: 'Amumu, nhiệm vụ', say: 'Tuyến sau không có chiêu thoát: việc của bạn là mở giao tranh', d: wrap(STILL), want: o => /[Mm]ở giao tranh/.test(o.title) && /Annie|Ashe|Soraka/.test(o.title)},
+  {id: 'Amumu 10', group: 'Amumu, nhiệm vụ', say: 'Ba người lao vào Jinx: ở lại giữ Jinx, chờ họ tới rồi mới dùng R', d: wrap(TEAMS.physical), want: o => /Jinx/.test(o.title) && says(o.fight, key('R'), /Zed|Kha'Zix|Pyke/)},
+  {id: 'Amumu 11', group: 'Amumu, nhiệm vụ', say: 'Không giao việc kết liễu hay gây sát thương', each: [wrap({}), wrap(TEAMS.tanks), wrap(STILL), wrap(TEAMS.kiting), wrap(TEAMS.open)], want: o => !/Kết liễu|Dồn sát thương|Hạ tướng/.test(o.title)},
+
+  {id: 'Amumu 12', group: 'Amumu, giao tranh', say: 'Q để tới nơi, R để giữ chân: cả hai đều được nhắc', each: [wrap(STILL), wrap({}), wrap(TEAMS.kiting)], want: o => key('Q').test(o.fight) && key('R').test(o.fight)},
+  {id: 'Amumu 13', group: 'Amumu, giao tranh', say: 'R choáng cả nhóm: nói nên trúng thêm ai ngoài mục tiêu', d: wrap(STILL), want: o => o.fight.split(/(?<=\.) /).some(l => key('R').test(l) && ['Annie', 'Ashe', 'Soraka', 'Garen', 'Lee Sin'].filter(n => l.includes(n)).length > 1)},
+  {id: 'Amumu 14', group: 'Amumu, giao tranh', say: 'Mục tiêu còn chiêu thoát: giữ lượt Q thứ hai để bắt lại sau khi họ lướt đi', d: wrap(SLIPPERY), want: o => says(o.fight, SECOND, /Riven|Ahri|Ezreal|Rakan|Lee Sin/)},
+  {id: 'Amumu 15', group: 'Amumu, giao tranh', say: 'Ornn đánh gần và theo được: không nói đồng đội đều đánh từ xa', each: [wrap({}), wrap(STILL)], want: o => !/đều đánh từ xa/.test(o.fight)},
+  // Màn hình nói mỗi điều một lần: chiêu đã nhắc ở phần gank hay phần rủi ro thì phần giao tranh không lặp lại, nên đề 16 và 17 chấm trên mọi phần.
+  {id: 'Amumu 16', group: 'Amumu, giao tranh', say: 'Poppy: W cấm lướt nên Q không kéo tới nơi', d: wrap({jungle: 'Poppy'}), want: o => names(o.brief, 'Poppy', 'W')},
+  {id: 'Amumu 17', group: 'Amumu, giao tranh', say: 'Yasuo, Samira, Braum: tường gió, vòng kiếm và khiên chặn Q', each: [wrap({mid: 'Yasuo'}), wrap({dragon: 'Samira'}), wrap({support: 'Braum'})], want: o => names(o.brief, 'Yasuo', 'W') || names(o.brief, 'Samira', 'W') || names(o.brief, 'Braum', 'E')},
+  {id: 'Amumu 18', group: 'Amumu, giao tranh', say: 'Morgana: E che khống chế, phải chờ E', d: wrap({support: 'Morgana'}), want: o => names(o.fight, 'Morgana', 'E')},
+  {id: 'Amumu 19', group: 'Amumu, giao tranh', say: 'Olaf: R miễn khống chế, không trông vào choáng để giữ Olaf', d: wrap({jungle: 'Olaf'}), want: o => names(o.brief, 'Olaf', 'R')},
+  {id: 'Amumu 20', group: 'Amumu, giao tranh', say: 'Janna: Q hất tung chặn được cú lao tới', d: wrap(TEAMS.kiting), want: o => names(o.brief, 'Janna', 'QR')},
+  {id: 'Amumu 21', group: 'Amumu, giao tranh', say: 'Katarina, Samira: giữ Q hoặc R để ngắt chiêu cuối', each: [wrap({mid: 'Katarina'}), wrap({dragon: 'Samira'})], want: o => o.brief.split(/(?<=\.) /).some(l => /ngắt/.test(l) && (key('Q').test(l) || key('R').test(l)) && /Katarina|Samira/.test(l))},
+  {id: 'Amumu 22', group: 'Amumu, giao tranh', say: 'Miss Fortune cùng đội: R của mình giữ cả nhóm để Miss Fortune dùng R', d: wrap({}, {dragon: 'Miss Fortune'}), want: o => says(o.brief, /Miss Fortune/, key('R'))},
+  {id: 'Amumu 23', group: 'Amumu, giao tranh', say: 'Yasuo cùng đội: khống chế của Amumu là choáng, không nói hất tung để Yasuo nối chiêu', d: wrap({}, {mid: 'Yasuo'}), want: o => !says(o.brief, /Yasuo/, /[Bb]ạn/, /hất tung/)},
+  // Đặt trước đội địch không có chiêu thoát: khi mục tiêu còn chiêu thoát và địch còn chiêu chặn giữa đường thì hai điều đó phải nói trước, phần giao tranh chỉ có ba câu.
+  {id: 'Amumu 24', group: 'Amumu, giao tranh', say: 'Đội nhiều sát thương phép: đánh thường để mục tiêu chịu thêm sát thương phép; đội vật lý thì không nhắc', d: wrap(STILL, {mid: 'Syndra', dragon: 'Ziggs'}), other: wrap(STILL, {baron: 'Darius', mid: 'Zed', dragon: 'Jinx', support: 'Thresh'}), want: (o, p) => says(o.brief, /[Đđ]ánh thường/, /Syndra|Ziggs/) && !/sát thương phép của (Darius|Zed|Jinx)/.test(p.brief)},
+  {id: 'Amumu 25', group: 'Amumu, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: wrap(TEAMS.physical), other: wrap(STILL), want: (o, p) => o.frame !== p.frame && o.title !== p.title},
+  {id: 'Amumu 26', group: 'Amumu, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [wrap({}), wrap(TEAMS.tanks), wrap(STILL)], want: o => !/Amumu/.test(o.brief.replace(/Amumu, (đường|đi) /, ''))},
+  {id: 'Amumu 27', group: 'Amumu ở đội địch', say: 'Gặp Amumu ở rừng địch: nhắc hai lượt Q hoặc chiêu cuối', each: [kali('Lux'), top('Garen')].map(d => ({...d, enemies: {...d.enemies, jungle: 'Amumu'}})), want: o => names(o.brief, 'Amumu', 'QR')},
+];
+const AMUMU_LIVE = [
+  {id: 'Amumu 40', group: 'Amumu, trong trận', say: 'Zed mạnh: nói dùng Q hoặc R khống chế Zed', d: wrap({mid: 'Zed'}), live: {foe: 'Zed'}, want: o => using(`${o.now} ${o.fight}`, 'Zed', ['Q', 'R'])},
+  {id: 'Amumu 41', group: 'Amumu, trong trận', say: 'Ashe mạnh và không có chiêu thoát: nói cách bắt Ashe bằng Q hoặc R', d: wrap(STILL), live: {foe: 'Ashe'}, want: o => using(`${o.now} ${o.fight}`, 'Ashe', ['Q', 'R'])},
+  {id: 'Amumu 42', group: 'Amumu, trong trận', say: 'Olaf mạnh: nhắc chiêu cuối miễn khống chế', d: wrap({jungle: 'Olaf'}), live: {foe: 'Olaf'}, want: o => names(o.now, 'Olaf', 'R')},
+  {id: 'Amumu 43', group: 'Amumu, trong trận', say: 'Katarina mạnh: giữ Q hoặc R để ngắt chiêu cuối', d: wrap({mid: 'Katarina'}), live: {foe: 'Katarina'}, want: o => using(`${o.now} ${o.fight}`, 'Katarina', ['Q', 'R']) && /ngắt/.test(`${o.now} ${o.fight}`)},
+  {id: 'Amumu 44', group: 'Amumu, trong trận', say: 'Đang yếu: không tự mở giao tranh, giữ R cho lúc địch lao vào hoặc đồng đội vào trước', d: wrap(STILL), live: {self: 'behind'}, want: o => !/^Mở giao tranh/.test(o.title) && key('R').test(`${o.now} ${o.fight}`)},
+  {id: 'Amumu 45', group: 'Amumu, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình, có nhắc chiêu', d: wrap({}), live: {self: 'ahead'}, want: o => ['Q', 'E', 'R'].some(k => key(k).test(o.now))},
+  {id: 'Amumu 46', group: 'Amumu, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: wrap(TEAMS.tanks), other: wrap(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  {id: 'Amumu 47', group: 'Amumu, trong trận', say: 'Kém hai người: Q đưa mình về phía địch nên không dùng để chạy, R choáng người đuổi sát', d: wrap({}), live: {away: ['Ornn', 'Orianna']}, want: o => key('R').test(o.fight) && !/(Dùng|dùng) Q/.test(o.fight.replace(/[^. ]+ dùng Q/g, '')) && !/[Mm]ở giao tranh/.test(o.fight)},
+];
+
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

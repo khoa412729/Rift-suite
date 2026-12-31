@@ -2,7 +2,7 @@
 import {LANES, BOT, LANE_VN, damageOf, isSquishyCarry, join, facing, softTarget, carryOf, starOf, toYou} from './base.js';
 import {versus} from './pick.js';
 import {nextBuys, answerTo} from './build.js';
-import {handle, how, wave, stages, stageText, stageSpan, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt} from './lab.js';
+import {handle, how, wave, stages, stageText, stageSpan, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt, lags} from './lab.js';
 import {WHERE, junglePath, jungleTalk, mapPlan, firstMinute} from './map.js';
 import {readTeam, peakOf, powerOf, rolesOf, gapsOf, ableToOpen} from './team.js';
 import {combos} from './why.js';
@@ -41,6 +41,8 @@ function rival(data, draft) {
   return {across, taught, edge, foe, said: foe ? handle(data, me, Object.values(draft.allies), foe, {alone: !bot && lane !== 'jungle'}) : {}};
 }
 
+/** Khắc chế được người đi rừng này về sau nhưng đầu trận còn yếu hơn hẳn: nói rõ tới mốc nào mới đánh tay đôi. */
+const early = (data, me, {vs, power}, why = '') => { const at = lags(data, me, vs, power); return at && `Trước ${at} không đấu tay đôi với ${vs}, về sau bạn có lợi thế${why}.`; };
 /** Câu bảo mình dùng một chiêu, khác với câu chỉ kể chiêu của địch. */
 const MINE = /(?:^|[:,] |rồi mới |sau đó )dùng [QWER](?![\p{L}'])/iu;
 /** Đầu trận: trao đổi với đúng đối thủ ra sao, xử lý đợt lính thế nào, chiêu nào khắc chiêu nào, rồi mới tới cách dùng bộ chiêu. */
@@ -51,8 +53,8 @@ function opening(data, draft, r) {
     const foe = draft.enemies.jungle, reason = foe ? jungleReason(data, me, foe) : null;
     // Lab đã so hai bộ chiêu thì nói đúng chiêu cần chờ hoặc cần né khi gặp nhau, thay cho lời nhắc chung.
     const cut = tip?.includes(' ngắt ') && said.own?.some(k => k.length < 2) ? tip : null, met = foe ? laneLines(data, draft, foe, {heard: taught ?? cut ?? ''}) : null;
-    if (met && edge) return [edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng: ${edge.why}.` : `Chủ động giao tranh với ${edge.vs} trong rừng: ${edge.why}.`, taught ?? met[0]].filter(Boolean);
-    if (edge) return [reason && edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng: ${reason}.` : fit(edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng.` : `Chủ động giao tranh với ${edge.vs} trong rừng, bạn có lợi thế.`, own), taught ?? tip].filter(Boolean);
+    if (met && edge) return [edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng: ${edge.why}.` : early(data, me, edge, `: ${edge.why}`) ?? `Chủ động giao tranh với ${edge.vs} trong rừng: ${edge.why}.`, taught ?? met[0]].filter(Boolean);
+    if (edge) return [reason && edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng: ${reason}.` : fit(edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng.` : early(data, me, edge) ?? `Chủ động giao tranh với ${edge.vs} trong rừng, bạn có lợi thế.`, own), taught ?? tip].filter(Boolean);
     const best = Object.keys(WHERE).map(l => {
       const at = l === 'dragon' ? BOT : [l];
       return {l, prey: at.map(k => draft.enemies[k]).find(n => has(n, 'immobile') && isSquishyCarry(data, n)), help: at.map(k => draft.allies[k]).find(n => has(n, 'cc'))};

@@ -1,7 +1,7 @@
 // Viết kết luận của lab/lane.js thành câu đi đường: lúc nào dùng chiêu chính, chiêu nào của đối thủ phải né hoặc phải chờ.
 import {brief, coreOf, own} from './tell.js';
 import {VERB} from './fight.js';
-import {botPlan, chainOf, lanePlan, roamPlan} from '../../lab/lane.js';
+import {botPlan, chainOf, lanePlan, raidPlan, roamPlan} from '../../lab/lane.js';
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
 /** Câu bảo mình dùng một chiêu. */
@@ -83,6 +83,19 @@ export function duoLines(data, draft, across, {losing = false, even = losing, he
   const heat = n => { const p = lanePlan(coreOf(data), me, n, lane); return (p?.sharp[0]?.w ?? 0) + (p?.still ? 0.2 : 0); }, out = [];
   for (const n of [...across].sort((a, b) => heat(b) - heat(a))) { const l = laneLines(data, {me, lane}, n, {losing, heard: [heard, ...out].join(' ').trim()}); if (l?.length) out.push(l[0]); }
   return out.length ? out : null;
+}
+
+const BLOCK = {shield: 'chiêu này chặn khống chế', guard: 'chiêu này chặn khống chế', ground: 'chiêu này chặn mọi chiêu lướt ở gần', wall: 'chiêu này chặn mọi đạn bay tới'};
+/** Người đi rừng tới đường đã chọn thì dùng chiêu nào lên ai, chờ chiêu gì. Tướng chưa làm tới hoặc không có khống chế cứng thì trả về null. */
+export function raidLine(data, draft, side) {
+  const p = own(data, draft.me) ? raidPlan(coreOf(data), draft, side) : null;
+  if (!p) return null;
+  const {key, kind, prey, slip, again, stop, mate, lead} = p, act = `dùng ${key} ${VERB[kind]} ${prey}`;
+  if (stop) return brief(`Khi gank, chờ ${stop.who} dùng ${stop.key} rồi mới dùng ${mine(key, stop.key)} lên ${prey}: ${BLOCK[stop.kind]}.`, `Khi gank, chờ ${stop.who} dùng ${stop.key} rồi mới dùng ${mine(key, stop.key)}: ${BLOCK[stop.kind]}.`);
+  if (slip && again) return `Khi gank, ${act}, giữ lượt ${key} thứ hai để bắt lại sau khi ${prey} dùng ${slip}.`;
+  if (lead) return brief(`Khi gank, để ${lead.who} dùng ${lead.key} lên ${prey} trước rồi mới ${act}: mục tiêu đang bị khống chế thì chiêu này khó trượt.`, `Khi gank, để ${lead.who} dùng ${lead.key} trước rồi mới ${act}.`);
+  if (slip) return `Khi gank, chờ ${prey} dùng ${slip} rồi mới dùng ${mine(key, slip)}: ${prey} không còn chiêu để thoát.`;
+  return `Khi gank, ${act} rồi dồn sát thương${mate ? ` cùng ${mate}` : ''}${again ? `, trượt thì còn lượt ${key} thứ hai` : ''}.`;
 }
 
 const SIDE = {baron: 'đường Baron', dragon: 'đường Rồng'};

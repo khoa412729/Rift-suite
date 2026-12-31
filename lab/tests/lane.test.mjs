@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {botPlan, chainOf, gankPlan, lanePlan, mainOf, slipOf, roamPlan, flowOf, stillOf} from '../lane.js';
+import {botPlan, chainOf, gankPlan, lanePlan, mainOf, slipOf, roamPlan, flowOf, raidPlan, stillOf} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -180,4 +180,20 @@ test('chiêu tự chặn khống chế của mình dùng đúng lúc đối th�
   const parry = foe => lanePlan(core, 'Ambessa', foe, 'baron').parry;
   assert.deepEqual([parry('Sett'), parry('Renekton'), parry('Volibear')].map(x => [x.key, x.vs]), [['W', 'E'], ['W', 'W'], ['W', 'Q']]);
   assert.equal(parry('Garen'), null); assert.equal(parry('Dr. Mundo'), null); assert.equal(lanePlan(core, 'Aatrox', 'Sett', 'baron').parry, null);
+});
+
+test('chiêu khống chế có hai lượt: lượt sau bắt lại người vừa lướt đi; chiêu một lượt, bẫy và chiêu cần điều kiện thì không', () => {
+  assert.equal(vs('Amumu', 'Lee Sin', 'jungle').again, true);
+  for (const [me, lane] of [['Ahri', 'mid'], ['Zilean', 'support'], ['Caitlyn', 'dragon'], ['Corki', 'mid']]) assert.equal(vs(me, 'Lee Sin', lane).again, false, me);
+});
+test('người đi rừng tới gank: bắt ai, bằng chiêu nào, chờ chiêu gì, ai nối tiếp', () => {
+  const raid = (me, side, enemies, allies = {dragon: 'Jinx', support: 'Lulu'}) => raidPlan(core, {me, allies, enemies}, side);
+  const free = raid('Amumu', 'dragon', {dragon: 'Ashe', support: 'Lulu'}); assert.deepEqual([free.prey, free.key, free.slip, free.stop], ['Ashe', 'Q', null, null]); assert.equal(free.mate, 'Jinx');
+  const slippery = raid('Amumu', 'dragon', {dragon: 'Ezreal', support: 'Rakan'}); assert.equal(slippery.again, true); assert.ok(slippery.slip);
+  assert.deepEqual(raid('Amumu', 'dragon', {dragon: 'Jhin', support: 'Morgana'}).stop, {who: 'Morgana', key: 'E', kind: 'shield'});
+  assert.deepEqual(raid('Amumu', 'mid', {mid: 'Yasuo'}, {mid: 'Ahri'}).stop, {who: 'Yasuo', key: 'W', kind: 'wall'});
+  assert.equal(raid('Amumu', 'baron', {baron: 'Fiora'}, {baron: 'Ornn'}).stop.key, 'W');
+  assert.deepEqual(raid('Amumu', 'dragon', {dragon: 'Ashe', support: 'Lulu'}, {dragon: 'Jinx', support: 'Leona'}).lead, {who: 'Leona', key: 'E'}); assert.equal(free.lead?.who, 'Lulu');
+  assert.equal(raid('Amumu', 'mid', {mid: 'Annie'}, {mid: 'Orianna'}).lead, null);
+  assert.equal(raid('Master Yi', 'dragon', {dragon: 'Ashe', support: 'Lulu'}), null); assert.equal(raid('Amumu', 'mid', {}), null);
 });

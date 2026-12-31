@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {leavePlan, pressPlan, shieldPlan} from '../now.js';
+import {leavePlan, openPlan, pressPlan, shieldPlan} from '../now.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta};
 const US = {baron: 'Ornn', jungle: 'Vi', dragon: 'Jinx', support: 'Lulu'}, SOFT = {baron: 'Garen', jungle: 'Lee Sin', mid: 'Annie', dragon: 'Ashe', support: 'Soraka'}, WALL = {baron: 'Dr. Mundo', jungle: 'Sion', mid: 'Galio', dragon: "Cho'Gath", support: 'Braum'};
@@ -39,4 +39,10 @@ test('hỗ trợ đỡ đòn: người khác đang giữ hai chiêu khống ch�
 test('rút lui: lướt bằng nội tại sau khi ra chiêu, không dùng chiêu đưa mình tới phía địch để giữ chân người đuổi theo', () => {
   const at = {lane: 'baron', allies: {dragon: 'Jinx'}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon: "Kai'Sa", support: 'Nami'}}, p = leavePlan(core, {...at, me: 'Ambessa'});
   assert.deepEqual(p.run, {key: 'E', fast: false, flow: true, drag: true}); assert.equal(p.stop, null); assert.equal(p.answer.key, 'W');
+});
+test('người mở giao tranh trước tướng địch đang mạnh: giữ lượt khống chế nào để ngắt, hay lúc nào khống chế không có tác dụng', () => {
+  const at = {me: 'Amumu', lane: 'jungle', allies: {baron: 'Ornn', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}}, plan = (enemies, foe, more = {}) => openPlan(core, {...at, ...more, enemies: {...SOFT, ...enemies}}, foe);
+  const kat = plan({mid: 'Katarina'}, 'Katarina'); assert.deepEqual([kat.halt.key, kat.halt.who], ['R', 'Katarina']); assert.equal(plan({mid: 'Katarina'}, 'Ashe').halt, null);
+  assert.equal(plan({jungle: 'Olaf'}, 'Olaf').bar.key, 'R'); assert.equal(plan({}, 'Annie').bar, null);
+  assert.equal(openPlan(core, draft('Ahri', SOFT), 'Annie'), null, 'không phải người mở giao tranh');
 });
