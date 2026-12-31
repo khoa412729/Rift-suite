@@ -289,7 +289,24 @@ function choose(core, draft, base, clash, keep, limit, sure) {
   const shoes = out.changes < limit ? better(base.boots, BOOTS.filter(n => core.items[n]), SAFE) : null;
   if (shoes) { out.boots = shoes; out.changes++; }
   // Phép của hỗ trợ dùng để giữ mạng cho xạ thủ, nên tính theo xạ thủ. Người giúp được đồng đội thì phép tính ở trên đã gồm việc đó.
-  const shooter = guarded(core, draft, base), kept = shooter && usualOf(core, shooter, 'dragon'), aid = kept && scale(core, {...draft, me: shooter, lane: 'dragon', allies: {...draft.allies, dragon: null, support: draft.me}}, kept), forCarry = (old, options, least) => pick(aid, [...kept.runes, kept.boots, ...kept.items.slice(0, 3)], old, options, least);
+  const shooter = guarded(core, draft, base), kept = shooter && usualOf(core, shooter, 'dragon'), aid = kept && scale(core, {...draft, me: shooter, lane: 'dragon', allies: {...draft.allies, dragon: null, support: draft.me}}, kept);
+  // Phép bảo vệ xạ thủ dùng suốt trận. Ghép đúng cùng đối thủ ở hai mốc
+  // rồi mới đo độ lệch, tránh quyết định chỉ theo món thứ ba của xạ thủ.
+  const forCarry = (old, options, least) => {
+    const stages = [3,5].map(k => [...kept.runes, kept.boots, ...kept.items.slice(0,k)]);
+    const weighBoth = (_, name) => {
+      const [a,b] = stages.map(h => aid.weigh(h,name));
+      return {...a, got:(a.got+b.got)/2, shift:(a.shift+b.shift)/2,
+        runs:a.runs.map((v,i) => (v+b.runs[i])/2)};
+    };
+    const whyBoth = (_, name) => {
+      const [a,b] = stages.map(h => aid.cause(h,name));
+      if (!a || a.kind !== b?.kind) return null;
+      const who = a.who.filter(n => b.who.includes(n));
+      return who.length ? {...a,who,by:(a.by+b.by)/2} : null;
+    };
+    return pick({weigh:weighBoth,cause:whyBoth},stages[0],old,options,least);
+  };
   for (const [list, options] of [[out.spells, SPELLS(draft.lane)], [out.runes, RUNES]]) {
     const at = list.findIndex(n => options.includes(n)), won = at >= 0 && (aid && list === out.spells ? forCarry : better)(list[at], options === RUNES ? ['Perseverance'] : options, list === out.spells && draft.lane === 'support' ? 1 : KEEP);
     if (won) { list[at] = won.name; out.causes[won.name] = won.cause; }
