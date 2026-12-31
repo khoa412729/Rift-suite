@@ -1,3 +1,4 @@
+import {makeBuild} from '../../app/src/build.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
@@ -123,7 +124,9 @@ test('thử đúng ô thay của sản phẩm, không tự đẩy món lên trư
 
 test('không bỏ qua tình huống chỉ có tiêu chí ở hướng phụ và không cộng vào điểm gốc', () => {
   const entries = ENTRIES.filter(x => x.me === 'Malphite' && x.lane === 'baron');
-  const x = reviewGear(entries,true);
+  // Dùng đồng đội đỡ đòn để thực sự chọn hướng phụ trong hai ca cần kiểm.
+  const x = reviewGear(entries,true,null,d =>
+    Object.values(d.enemies).includes('Amumu') ? d : {...d,allies:{...d.allies,jungle:'Amumu'}});
   assert.equal(x.total,Object.values(WANT).filter(w => w.tank).length);
   assert.equal(x.branch.same + x.branch.gained.length + x.branch.lost.length + x.branch.unrated.length,x.total);
   assert.ok(x.branch.unrated.includes('Malphite|baron|mixed'));
@@ -147,4 +150,23 @@ test('đề bổ sung đòi đúng hiệu ứng của hướng đang mua, thiế
     assert.equal(check(items),true);
     for (const n of items) assert.equal(check(items.filter(x => x !== n)),false);
   }
+});
+
+test('sáu câu đổi hướng: xét vai trò đồng đội trước khi chấm món', () => {
+  const pick = d => makeBuild(data,d).type;
+  for (const team of ['magic','physical','calm','mixed']) {
+    const d = draftOf('Malphite','baron',team);
+    assert.equal(d.allies.jungle,'Vi');
+    assert.equal(pick(d),'tank',team);
+    if (team === 'calm') {
+      assert.equal(pick({...d,allies:{...d.allies,jungle:'Amumu'}}),'mburst');
+      assert.equal(makeBuild(data,d,'alt').type,'mburst');
+    }
+  }
+  const red = draftOf('Kayn','jungle','tanks');
+  assert.equal(pick(red),'fig');
+  assert.equal(pick({...red,enemies:draftOf('Kayn','jungle','calm').enemies}),'ada');
+  const mf = draftOf('Miss Fortune','dragon','calm');
+  assert.equal(pick(mf),'ada');
+  assert.equal(pick({...mf,allies:{...mf.allies,baron:'Fiora',jungle:'Graves'}}),'crit');
 });

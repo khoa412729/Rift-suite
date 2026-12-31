@@ -198,9 +198,10 @@ export function compareGear(before, after) {
   return diff;
 }
 
-export function reviewGear(entries = ENTRIES, details = false, before = null) {
+export function reviewGear(entries = ENTRIES, details = false, before = null, prepare = d => d) {
   const data = loadData(), plans = [];
-  const rows = gradeGear(draft => {
+  const rows = gradeGear(input => {
+    const draft = prepare(input);
     const plan = makeBuild(data, draft);
     plans.push({...plan, draft});
     return plan;
@@ -214,7 +215,7 @@ export function reviewGear(entries = ENTRIES, details = false, before = null) {
     if (!alt || alt === kind) continue;
     for (const [team, rules] of Object.entries(WANT)) {
       if (rules[kind] || !rules[alt]) continue;
-      const plan = makeBuild(data, draftOf(me, lane, team));
+      const plan = makeBuild(data, prepare(draftOf(me, lane, team)));
       if (!plan.useAlt) continue;
       const names = plan.items.map(x => x.name);
       const o = shape(data, {...plan, items: names, boots: names.find(n => data.items[n].boots)});
