@@ -49,7 +49,7 @@ export const measure = (now, name, lane) => { const core = moved(now, name, lane
     const w = LOCK[kind] * Math.min(2.5, lasts(f, kind)) * lands(f) * (key === 'R' ? 0.8 : Math.min(1.2, 14 / coolOf(f, key))), sure = f.has.has('aimed') ? 1 : ['shot', 'trap', 'delay'].some(x => f.has.has(x)) ? 0.3 : (f.range ?? 400) <= 500 ? 0.85 : 0.55;
     return {key, kind, w, grip: w * sure, aimed: f.has.has('aimed'), dash: f.has.has('dash'), shove: f.has.has('push') && f.has.has('aimed'), group: f.has.has('group'), cond: f.has.has('cond'), time: lasts(f, kind), ...kind === 'pull' && f.over > 1 && {drag: true}};
   }).sort((a, b) => b.w - a.w).slice(0, 1)).sort((a, b) => b.w - a.w);
-  const moves = own.filter(({f}) => MOVE.some(w => f.has.has(w))).map(({key, f}) => ({key, range: f.range ?? 450, free: !['aimed', 'needshit', 'unstoppable', 'back'].some(w => f.has.has(w)), firm: f.has.has('unstoppable')}));
+  const moves = own.filter(({f}) => MOVE.some(w => f.has.has(w))).map(({key, f}) => ({key, range: f.range ?? 450, free: !['aimed', 'needshit', 'unstoppable', 'back'].some(w => f.has.has(w)), firm: f.has.has('unstoppable'), ...f.has.has('ally') && {ally: true}}));
   return {
     name, kit, near, range: u.range, armor: u.armor, mr: u.mr, bulk: u.hp * (1 + (u.armor + u.mr) / 200), deal: dealt(activeStats(core, u), kit), locks, moves,
     gap: near ? Math.max(0, ...moves.map(m => m.range)) : 0, slow: Math.max(0, ...kit.map(k => most(k.f, 'slow'))), stays: !moves.some(m => m.free),

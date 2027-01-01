@@ -326,3 +326,35 @@ test('người dồn chiêu từ xa có khống chế cứng thì giữ nó đ�
   // Hai người áp sát thì khống chế dành cho họ, trừ khi chính một trong hai người đó đứng vận.
   assert.notEqual(at(['Camille', "Kha'Zix", 'Zed', 'Miss Fortune', 'Nami']).halt?.who, 'Miss Fortune');
 });
+test('chiêu chắn đạn có đúng một việc trong giao tranh, và mọi phần đọc cùng một kết luận', () => {
+  const p = plan('support', put('support', 'Braum'), ['Garen', 'Lee Sin', 'Ahri', 'Jhin', 'Soraka']);
+  assert.deepEqual([p.parry.key, p.parry.who, p.parry.vs, p.parry.stream], ['E', 'Jhin', 'R', true]);
+  const open = plan('support', ['Teemo', 'Kindred', 'Orianna', 'Jinx', 'Braum'], ['Garen', 'Lee Sin', 'Annie', 'Ashe', 'Soraka']);
+  assert.deepEqual(open.answers.filter(a => a.key === 'E').map(a => a.to.map(x => [x.who, x.key])), [[[open.parry.who, open.parry.vs]]]);
+  assert.equal(plan('support', put('support', 'Leona'), FOES).parry, null);
+});
+test('chiêu lao tới đồng đội kèm giáp là chiêu cứu người, không phải chiêu để áp sát địch', () => {
+  const p = plan('support', put('support', 'Braum'), DIVE);
+  assert.equal(p.jump.key, 'W'); assert.equal(p.go, null); assert.equal(plan('support', put('support', 'Lulu'), DIVE).jump, null);
+  // Khống chế chính giữ cho người áp sát thứ nhất, hoặc để ngắt ai, thì chiêu nhảy dành cho người còn lại.
+  assert.equal(p.jump.who, p.divers.find(d => d.who !== (p.halt?.who ?? p.divers[0].who)).who); assert.equal(p.jump.apart, true);
+});
+test('không có chiêu áp sát mà chiêu cuối khống chế bay xa: mở giao tranh từ xa, không phải đi bộ tới gần', () => {
+  const p = plan('support', ['Teemo', 'Kindred', 'Orianna', 'Jinx', 'Braum'], ['Garen', 'Rammus', 'Annie', 'Ashe', 'Soraka']);
+  assert.equal(p.job, 'open'); assert.equal(p.afar, true); assert.equal(p.near, false, 'hai người đứng trước không cản được chiêu đi xuyên'); assert.equal(p.cut, null, 'không phải đi đường nào nên không ai chặn giữa đường');
+  assert.equal(plan('support', put('support', 'Leona', ['Teemo', 'Kindred', 'Orianna', 'Jinx', 'Leona']), FOES).afar, false, 'Leona có chiêu lướt để áp sát');
+});
+test('khống chế chính là chiêu cuối vẫn dùng để ngắt chiêu cuối phải đứng vận, trừ khi có người áp sát nguy hiểm hơn', () => {
+  const at = l => plan('support', put('support', 'Braum'), l).halt, k = at(['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']);
+  assert.deepEqual([k.who, k.key, k.by], ['Katarina', 'R', 'R']); assert.deepEqual([at(['Garen', 'Nunu & Willump', 'Ahri', "Kai'Sa", 'Nami']).by, at(['Garen', 'Fiddlesticks', 'Ahri', "Kai'Sa", 'Nami']).by], ['R', 'R']);
+  assert.equal(at(['Camille', "Kha'Zix", 'Zed', 'Miss Fortune', 'Nami']), null);
+});
+test('tích đủ đòn mới choáng: đặt đòn đầu lên ai, xong thì chuyển sang ai', () => {
+  const p = plan('support', put('support', 'Braum'), ['Garen', 'Lee Sin', 'Ahri', 'Jhin', 'Soraka']);
+  assert.deepEqual([p.tally.key, p.tally.hits, p.tally.kind], ['Q', 4, 'stun']); assert.ok(p.tally.on && p.tally.next && p.tally.on !== p.tally.next); assert.equal(plan('support', put('support', 'Leona'), FOES).tally, null);
+});
+test('chiêu đã có khống chế để ngắt thì khiên chắn đạn dành cho chiêu khác; đồng đội chờ địch bị hất tung thì nêu tên', () => {
+  const p = plan('support', put('support', 'Braum'), ['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']);
+  assert.equal(p.halt.who, 'Katarina'); assert.notEqual(p.parry.who, 'Katarina'); assert.equal(p.lift, null);
+  assert.equal(plan('support', ['Ornn', 'Vi', 'Yasuo', 'Jinx', 'Braum'], FOES).lift, 'Yasuo');
+});

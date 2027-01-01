@@ -2,7 +2,7 @@
 import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
 import {HARD, isThin, offers, strikeOf, trouble} from './fight.js';
-import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, menaceOf, pinOf} from './clash.js';
+import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, menaceOf, pinOf, isAfar} from './clash.js';
 import {chainOf, flowOf, hookOf, mainOf} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
@@ -69,7 +69,8 @@ export function shieldPlan(core, draft, foe) {
   const all = trouble(core, me, foe), freed = p.answers.find(a => a.kind === 'cleanse'), mine = freed?.to[0].who === foe ? all.find(x => x.group === 'lock' && x.key === freed.to[0].key) : null, lock = mine ?? all.find(x => x.group === 'lock' && x.w >= FELT) ?? null, free = mine ? freed.key : null;
   const at = p.divers.findIndex(x => x.who === foe), spare = p.spare?.key ?? null, other = p.halt && p.halt.by === spare ? p.halt.who : null, split = p.divers.length > 1 && spare && !p.tools?.save;
   const use = at === 0 ? [p.pin.key, !split && !other && spare].filter(Boolean) : at === 1 && split && !other ? [spare] : [], taken = at < 0 || use.length ? [] : [...new Set([p.divers[0].who, other ?? (split ? p.divers[1].who : null)])].filter(n => n && n !== foe);
-  return {use, taken, held: heldBy(p, foe), open: p.job === 'open', prey: p.job === 'open' && p.target === foe, ward: p.ward, pin: p.pin, spare: p.spare, chain: chainOf(core, me), reel: p.reel, lure: p.reel?.lures.find(x => x.who === foe) ?? null, halt: p.halt?.who === foe ? p.halt : null, dives: diversOf(core, [row]).length > 0, last: all.find(x => x.kind === 'undying') ?? null, lock, free, thin: isThin(core, foe, row[0]), flee: fleeOf(core, foe), other: p.divers.map(x => x.who).find(n => n !== foe) ?? null};
+  // `parry`: khiên hay tường đang giữ cho một chiêu của chính người này; `jump`: chiêu nhảy về cạnh đồng đội dành cho người này.
+  return {use, taken, parry: p.parry?.who === foe ? p.parry : null, jump: p.jump?.who === foe && p.jump.apart ? p.jump.key : null, held: heldBy(p, foe), open: p.job === 'open', prey: p.job === 'open' && p.target === foe, ward: p.ward, pin: p.pin, spare: p.spare, chain: chainOf(core, me), reel: p.reel, lure: p.reel?.lures.find(x => x.who === foe) ?? null, halt: p.halt?.who === foe ? p.halt : null, dives: diversOf(core, [row]).length > 0, last: all.find(x => x.kind === 'undying') ?? null, lock, free, thin: isThin(core, foe, row[0]), flee: fleeOf(core, foe), other: p.divers.map(x => x.who).find(n => n !== foe) ?? null};
 }
 
 /** Hỗ trợ bảo vệ trước một tướng địch: chiêu nào dành cho người này khi áp sát (`use`), phải ngắt chiêu nào (`halt`), hay trúng cùng ai thì đáng dùng chiêu cuối (`pair`). `taken`: các chiêu đó đã dành cho ai, khi người này cũng áp sát. Không phải kiểu tướng này thì trả về null. */
@@ -105,7 +106,10 @@ export function pressPlan(core, draft) {
   // Người sẽ tự lao vào đồng đội đang giữ thì chờ họ tới, không bỏ vị trí để đi bắt.
   if (p.job === 'stay' || p.job === 'guard' && p.pin && p.ward && p.divers.some(d => d.who === p.target)) return {stay: true, ward: p.ward, pin: p.pin, divers: p.divers.slice(0, 2).map(d => d.who)};
   const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin = p.pin && p.pin.key !== go?.key ? p.pin : null;
-  return {reel: p.reel, aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
+  // Còn người đứng chắn mà muốn dành khống chế cho người phía sau (`behind`) thì hỏi chiêu đó đã giữ cho ai khác chưa.
+  const behind = wall && wall !== target && p.thin ? target : null;
+  // `afar`: khống chế chính bắn được từ xa nên không phải tiến tới gần.
+  return {reel: p.reel, aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, behind ?? wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind, afar: isAfar(pin), tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
 }
 
 /** Người vắng mặt vẫn ảnh hưởng đến mua đồ, nhưng không tham gia giao tranh hiện tại.

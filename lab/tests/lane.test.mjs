@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf} from '../lane.js';
+import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -320,4 +320,33 @@ test('đường hai người của pháp sư có khống chế chắc trúng: ai
   const n = at('Draven', 'Nautilus'); assert.deepEqual([n.rush.who, n.rush.key, n.rush.pull, n.key, n.prime, n.kind], ['Nautilus', 'Q', true, 'Q', 'E', 'stun']);
   assert.equal(at('Jhin', 'Soraka').rush, null); assert.deepEqual(at('Jhin', 'Soraka').spread, {key: 'E', on: ['Jhin', 'Soraka']});
   assert.equal(shieldLane(core, {...DUO('Jhin', 'Soraka', {}, {}), me: 'Brand', lane: 'mid'}), null);
+});
+test('chiêu lướt chỉ tới được đồng đội không phải chiêu để mình né, nhưng vẫn giúp đối thủ rời chỗ', () => {
+  assert.equal(vs('Braum', 'Lux', 'support').step, null); assert.equal(vs('Braum', 'Lux', 'support').net, null);
+  assert.equal(slipOf(core, 'Braum').key, 'W'); assert.equal(vs('Rakan', 'Lux', 'support').step, 'W', 'còn chiêu lướt khác thì vẫn né được');
+});
+test('khống chế phải tích đủ đòn: chiêu nào đặt đòn đầu, cần mấy đòn, lính có chắn được không', () => {
+  assert.deepEqual(tallyOf(core, 'Braum'), {kind: 'stun', key: 'Q', hits: 4, stops: true});
+  for (const n of ['Ashe', 'Vayne', 'Annie', 'Kennen', 'Aurora', 'Darius']) assert.equal(tallyOf(core, n), null, n);
+  const o = vs('Braum', 'Morgana', 'support'); assert.deepEqual([o.main.key, o.main.tally, o.block], ['Q', 4, 'E'], 'mất đòn đầu là mất cả cú choáng nên phải chờ lá chắn');
+  assert.equal(vs('Braum', 'Samira', 'support').block, 'W');
+});
+test('chiêu chắn đạn chỉ dành cho một chiêu: ở đường là chiêu kéo, khống chế cứng rồi cấu rỉa; trong giao tranh là loạt đạn của chiêu cuối, rồi chiêu cuối khống chế', () => {
+  const at = (early, ...foes) => { const x = parryOf(core, 'Braum', foes, {early}); return x && [x.key, x.vs, x.who]; }, bot = (ad, sup) => [['dragon', ad], ['support', sup]];
+  for (const n of ['Blitzcrank', 'Thresh', 'Nautilus', 'Pyke']) assert.deepEqual(at(true, ...bot('Jhin', n)), ['E', 'Q', n]);
+  assert.deepEqual(at(true, ...bot('Caitlyn', 'Lux')), ['E', 'Q', 'Lux']); assert.deepEqual(at(true, ...bot('Ezreal', 'Nami')), ['E', 'Q', 'Nami']);
+  for (const n of ['Miss Fortune', 'Jhin', 'Ashe', 'Varus']) assert.deepEqual(at(false, ...bot(n, 'Nami'), ['mid', 'Ahri']), ['E', 'R', n]);
+  assert.equal(parryOf(core, 'Braum', bot('Jhin', 'Blitzcrank'), {early: true}).pull, true); assert.equal(parryOf(core, 'Braum', bot('Jhin', 'Nami')).stream, true);
+  assert.equal(at(false, ['baron', 'Malphite'], ['mid', "Vel'Koz"], ['support', 'Alistar'])?.[1] === 'R', false, 'cú húc và tia sáng không phải đạn bay');
+  assert.equal(parryOf(core, 'Ornn', bot('Jhin', 'Nami')), null, 'không có chiêu chắn đạn');
+});
+test('đường hai người của tướng phải tích đủ đòn: nhắm ai, chờ gì, cùng ai đánh, chắn chiêu nào, ai lao vào đồng đội', () => {
+  const at = (ad, sup, mate = 'Jinx') => tallyPlan(core, {me: 'Braum', lane: 'support', allies: {dragon: mate}, enemies: {dragon: ad, support: sup}});
+  const a = at('Jhin', 'Soraka'); assert.deepEqual([a.key, a.hits, a.prey.who, a.prey.slip, a.other.who, a.mate, a.quick, a.guard], ['Q', 4, 'Jhin', null, 'Soraka', 'Jinx', true, null]);
+  assert.equal(at('Jhin', 'Soraka', 'Seraphine').quick, false, 'tướng dùng chiêu là chính thì không đánh đủ nhanh');
+  assert.deepEqual(at('Jhin', 'Morgana').guard, {who: 'Morgana', key: 'E', wall: false}); assert.deepEqual(at('Samira', 'Nami').guard, {who: 'Samira', key: 'W', wall: true});
+  assert.equal(at('Ezreal', 'Karma').other?.slip ?? at('Ezreal', 'Karma').prey.slip, 'E');
+  for (const [n, k] of [['Alistar', 'W'], ['Rakan', 'W']]) { const x = at('Draven', n); assert.deepEqual([x.rush.who, x.rush.key, x.leap], [n, k, 'W']); }
+  const t = at('Jhin', 'Thresh'); assert.deepEqual([t.parry.who, t.parry.vs, t.rush], ['Thresh', 'Q', null], 'chiêu kéo đã có khiên chắn nên không tính là người lao vào');
+  assert.equal(tallyPlan(core, {me: 'Leona', lane: 'support', allies: {dragon: 'Jinx'}, enemies: {dragon: 'Jhin', support: 'Nami'}}), null);
 });

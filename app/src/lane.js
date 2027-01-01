@@ -3,7 +3,7 @@ import {brief, cast, coreOf, keep, own} from './tell.js';
 import {STORED, VERB} from './fight.js';
 import {attaches} from '../../lab/aid.js';
 import {join} from './base.js';
-import {botPlan, bowPlan, chainOf, lanePlan, hookPlan, pinchPlan, raidPlan, roamPlan, shieldLane} from '../../lab/lane.js';
+import {botPlan, bowPlan, chainOf, lanePlan, hookPlan, pinchPlan, raidPlan, roamPlan, shieldLane, tallyOf, tallyPlan} from '../../lab/lane.js';
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
 /** Câu bảo mình dùng một chiêu. */
@@ -119,6 +119,8 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
   if (kill && !wild && (out.length === 1 || late && !out.length && heard) && !/cấp 5/.test(out[0] ?? heard)) out.push(`Từ cấp 5, ${tool} trúng ${foe} thì dùng ${late ? `${then} rồi ${kill}` : kill} để kết liễu${/không có chiêu thoát/.test(out[0] ?? '') ? '' : `: ${none}`}.`);
   // Đối thủ không có đường thoát thì luôn nói, vì chiêu mở đầu trúng là dồn được cả bộ.
   if (then && still && !block && out.length === 1 && !/không có chiêu thoát|bước ra/.test(out[0]) && !told(tool)) out.push(`${none}: dùng ${act()} khi ${stops ? wild ? 'không có gì chắn giữa' : 'không có lính chắn giữa' : `${foe} đứng yên`}, ${late ? `trúng thì nối ${then} ngay` : 'trúng thì dồn mọi chiêu còn lại'}.`);
+  // Khống chế phải tích đủ đòn: một mình ở đường thì tự đánh cho đủ.
+  if (p.main.tally && !wild && out.length < 2 && !MINE.test(out.join(' '))) out.push(`Dùng ${act()} lên ${foe}${stops ? ' khi không có lính chắn giữa' : ''}, đánh thường thêm ${more(p.main.tally)} đòn để ${VERB[tallyOf(coreOf(data), me).kind]}.`);
   // Cấu rỉa từ xa, hoặc lướt được sau mỗi chiêu, thì không phải đợi thời điểm, nên người không có đường thoát luôn được nhắc.
   if ((poke || stand || slide) && still && !wild && !block && out.length < 2 && !/không có chiêu thoát/.test(out[0] ?? '') && !told(tool)) out.push(`${none}: dùng ${act()} mỗi khi ${foe} tiến lên ăn lính${losing ? ' rồi lùi lại' : ''}.`);
   // Người gần như không gây sát thương: áp sát chỉ có ích khi nối được khống chế.
@@ -147,6 +149,8 @@ function openerLines(data, draft, {even, heard}) {
 }
 /** Ở đường, khống chế tầm gần của tướng có chiêu móc đã để dành cho người sẽ lao vào đồng đội. */
 export const holds = (data, draft) => Boolean(own(data, draft.me) && hookPlan(coreOf(data), draft)?.rush);
+/** Phần đi đường đã dặn cùng đồng đội đánh cho đủ đòn. */
+export const tallied = (data, draft) => Boolean(own(data, draft.me) && tallyPlan(coreOf(data), draft));
 /** Đường hai người của tướng có chiêu móc: kéo ai, chờ gì, và khống chế tầm gần để nối sau khi kéo hay để dành cho người sẽ lao vào đồng đội. Mỗi chiêu chỉ giao một việc. */
 function hookLines(data, draft, {even, heard}) {
   const p = hookPlan(coreOf(data), draft);
@@ -159,11 +163,31 @@ function hookLines(data, draft, {even, heard}) {
   const rest = other && !rush && (other.block && !(guard?.who === other.who) ? `Chỉ kéo ${other.who} khi ${other.who} đã dùng ${other.block}: ${bars(other.wall)}.` : other.slip && `Chỉ kéo ${other.who} khi ${other.who} đã dùng ${other.slip}.`);
   return (even && save ? [save, pull] : [pull, save, rest]).filter(Boolean);
 }
+/** Chiêu mở đầu đã tính là một đòn nên chỉ còn phải đánh thêm phần còn lại. */
+const more = hits => ({2: 'hai', 3: 'ba', 4: 'bốn', 5: 'năm'})[hits - 1] ?? hits - 1;
+/** Cách tích cho đủ đòn: cùng đồng đội dựa vào đòn đánh (`quick`) thì nêu tên người đó. */
+const fillText = ({hits, kind, quick, mate}) => `cùng ${quick ? mate : 'đồng đội'} đánh ${quick ? '' : 'thường '}thêm ${more(hits)} đòn để ${VERB[kind]}`;
+/** Đường hai người của tướng phải tích đủ đòn mới làm choáng: đặt đòn đầu lên ai, chắn chiêu nào cho đồng đội, và làm gì khi có người lao vào đồng đội. Yếu thế hoặc cân sức thì việc bảo vệ đứng trước. */
+function tallyLines(data, draft, {even, heard}) {
+  const p = tallyPlan(coreOf(data), draft);
+  if (!p) return null;
+  const {key, stops, prey, other, guard, parry, rush, leap, mate} = p, who = mate ?? 'đồng đội', fill = fillText(p), told = x => heard.includes(`${x.key} của ${x.who}`) || heard.includes(`${x.who} dùng ${x.key}`), clear = stops ? ' khi không có lính chắn giữa' : '', bars = wall => `chiêu này chặn ${wall ? 'mọi đạn bay tới' : 'khống chế'}`;
+  const wait = x => `Chờ ${x.who} dùng ${x.key} rồi mới dùng ${mine(key, x.key)} lên ${prey.who}`, bar = guard && !told(guard) ? guard : null, slip = !bar && prey.slip && {who: prey.who, key: prey.slip};
+  const hit = bar ? brief(`${wait(bar)}, ${fill}: ${bars(bar.wall)}.`, `${wait(bar)}: ${bars(bar.wall)}.`) : slip ? brief(`${wait(slip)}${clear}, ${fill}.`, `${wait(slip)}, ${fill}.`) : brief(...prey.still && !prey.later ? [`${prey.who} không có chiêu thoát: dùng ${key}${clear}, ${fill}.`, `${prey.who} không có chiêu thoát: dùng ${key}, ${fill}.`] : [], `Dùng ${key} lên ${prey.who}${clear}, ${fill}.`, `Dùng ${key} lên ${prey.who}, ${fill}.`);
+  const shield = parry && !told({who: parry.who, key: parry.vs}) ? `Đứng trước ${who}, giữ ${mine(parry.key, parry.vs)} để chặn ${parry.vs} của ${parry.who}: ${parry.pull ? `${who} bị kéo đi thì rất dễ bị hạ gục` : parry.kind ? `chiêu này ${HURT[parry.kind] ?? VERB[parry.kind]}` : 'chiêu này gây nhiều sát thương'}.` : null;
+  const save = rush && leap && !rush.pull && !told(rush) ? brief(`Khi ${rush.who} dùng ${rush.key} lao vào ${who}, dùng ${mine(leap, rush.key)} tới cạnh ${who} rồi cùng đánh ${rush.who} để ${VERB[p.kind]}.`, `Khi ${rush.who} dùng ${rush.key} lao vào ${who}, dùng ${mine(leap, rush.key)} tới cạnh ${who} ngay.`) : null;
+  const care = save && !parry?.pull ? [save, shield] : [shield, save], rest = other && (other.block && guard?.who !== other.who ? `Chỉ dùng ${mine(key, other.block)} lên ${other.who} khi ${other.who} đã dùng ${other.block}: ${bars(other.wall)}.` : other.slip && !told({who: other.who, key: other.slip}) && `Chỉ dùng ${mine(key, other.slip)} lên ${other.who} khi ${other.who} đã dùng ${other.slip}.`);
+  return (even ? [care[0], hit, care[1], rest] : [hit, care[0], ...rest ? [rest] : [care[1]]]).filter(Boolean);
+}
 /** Đường hai người: người có chiêu nguy hiểm nhất được nói trước, sau đó tới người còn lại nếu có điều khác đáng nói. */
-export function duoLines(data, draft, across, {losing = false, even = losing, heard = ''} = {}) {
-  const {me, lane} = draft;
-  if (!own(data, me)) return null;
-  const open = openerLines(data, draft, {even, heard}) ?? hookLines(data, draft, {even, heard}) ?? pinchLines(data, draft, heard);
+export function duoLines(data, draft, across, said = {}) {
+  const lines = own(data, draft.me) ? duoPlan(data, draft, across, said) : null, [x] = across.map(who => ({who, tally: tallyOf(coreOf(data), who)})).filter(x => x.tally);
+  // Gặp tướng làm choáng bằng cách tích đòn: trúng đòn đầu là lúc phải lùi.
+  if (!x || !lines || [said.heard, ...lines].join(' ').includes(`${x.tally.key} của ${x.who}`)) return lines;
+  return [...lines.slice(0, 2), `Trúng ${x.tally.key} của ${x.who} thì lùi lại ngay: chịu thêm ${more(x.tally.hits)} đòn nữa là bị ${VERB[x.tally.kind].replace('làm ', '')}.`];
+}
+function duoPlan(data, draft, across, {losing = false, even = losing, heard = ''} = {}) {
+  const {me, lane} = draft, open = openerLines(data, draft, {even, heard}) ?? hookLines(data, draft, {even, heard}) ?? tallyLines(data, draft, {even, heard}) ?? pinchLines(data, draft, heard);
   if (open) return open;
   const {rush = null, spread = null, ...hold} = shieldLane(coreOf(data), draft) ?? {}, ward = hold.mate ?? 'đồng đội';
   const heat = n => { const p = lanePlan(coreOf(data), me, n, lane); return (p?.sharp[0]?.w ?? 0) + (p?.still ? 0.2 : 0); }, out = [];

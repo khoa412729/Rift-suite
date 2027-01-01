@@ -361,3 +361,47 @@ test('khống chế chính đã có việc trong giao tranh thì lời dặn v�
   }
   assert.ok(met > 15, `${met}`); assert.deepEqual(bad.slice(0, 4), []);
 });
+test('hỗ trợ có chiêu nhảy về đồng đội và khiên chắn đạn: thẻ từng tướng địch nói đúng việc mà giao tranh đã giao cho chiêu đó', () => {
+  const bad = []; let jumps = 0, blocks = 0;
+  for (const d of drafts('Braum', 'support', 40)) {
+    const p = clashPlan(coreOf(data), d), m = runMatch(data, stateOf(d)), card = n => enemyCard(data, m, n).lines.filter(x => x.tag !== 'Trang bị' && x.tag !== 'Giao tranh').map(x => x.text).join(' ');
+    if (p.jump?.apart) { jumps++; if (!card(p.jump.who).includes(`dùng chiêu 2 tới cạnh ${p.ward}`)) bad.push(`${p.jump.who}: ${card(p.jump.who)}`); }
+    if (p.parry) { blocks++; if (!/chiêu 3(?: của bạn)? (?:để chặn|về phía)/.test(card(p.parry.who))) bad.push(`${p.parry.who} ${p.parry.vs}: ${card(p.parry.who)}`); }
+  }
+  assert.ok(jumps > 5 && blocks > 15, `${jumps} ${blocks}`); assert.deepEqual(bad.slice(0, 5), []);
+});
+test('chiêu lướt chỉ tới được đồng đội thì không câu nào bảo giữ để né hay để thoát', () => {
+  const bad = [];
+  for (const lane of ['support', 'mid', 'baron']) for (const d of drafts('Braum', lane, 25)) {
+    const m = runMatch(data, stateOf(d)), all = [...seen(d).all, ...[m.reminder].flat(), ...Object.values(d.enemies).flatMap(n => [...enemyCard(data, m, n).lines.map(x => x.text), ...runLive(data, m, {...EVEN, foe: n, team: 'behind', self: 'behind'}).advice.map(x => x.text)])];
+    for (const l of all) if (/chiêu 2 (?:của bạn )?(?:để (?:né|thoát|lùi)|áp sát)/.test(l)) bad.push(l);
+  }
+  assert.deepEqual([...new Set(bad)].slice(0, 6), []);
+});
+test('tướng đánh gần chỉ có chiêu nhảy về đồng đội: không câu nào nói bạn áp sát địch, đồng đội không chờ bạn áp sát để nối chiêu cuối', () => {
+  const bad = [];
+  for (const d of drafts('Braum', 'support', 80)) for (const l of [...seen(d).all, ...matchOf(d).team.pairs.map(x => x.text)]) if (/[Bb]ạn (?:chỉ )?áp sát|bạn chờ [^.]* áp sát|quả cầu lên bạn/.test(l)) bad.push(l);
+  assert.deepEqual([...new Set(bad)].slice(0, 6), []);
+});
+test('đi đường đã dặn cùng ai đánh cho đủ đòn để làm choáng thì không thêm câu phối hợp nói lại đúng việc đó', () => {
+  const bad = []; let met = 0;
+  for (const d of drafts('Braum', 'support', 60)) { const {early} = seen(d), text = [early].flat().join(' '); if (!/thêm ba đòn để làm choáng/.test(text)) continue; met++; if (/đủ đòn làm choáng rất sớm|kích hoạt choáng/.test(text)) bad.push(text); }
+  assert.ok(met > 20, `${met}`); assert.deepEqual(bad.slice(0, 3), []);
+});
+test('khống chế mở giao tranh bay từ xa: lúc đang mạnh không bảo tiến tới, và không nói đồng đội đánh xa thì không ai theo kịp', () => {
+  const bad = []; let met = 0;
+  for (const d of drafts('Braum', 'support', 60)) {
+    const m = runMatch(data, stateOf(d)), strong = runLive(data, m, {...EVEN, self: 'ahead'}), all = [...seen(d).all, ...strong.advice.map(x => x.text), ...strong.clash?.lines ?? []];
+    if (strong.advice.some(x => /^Cùng đồng đội bắt/.test(x.text))) met++;
+    for (const l of all) if (/tiến tới, nối|không ai theo kịp/.test(l)) bad.push(l);
+  }
+  assert.ok(met > 15, `${met}`); assert.deepEqual([...new Set(bad)].slice(0, 4), []);
+});
+test('hỗ trợ đỡ đòn đang mạnh: khống chế đã giữ cho người áp sát thì không câu nào bảo để dành cho người đứng sau tuyến trước', () => {
+  const bad = []; let met = 0;
+  for (const me of ['Braum', 'Alistar']) for (const d of drafts(me, 'support', 60)) {
+    const m = runMatch(data, stateOf(d)), x = runLive(data, m, {...EVEN, self: 'ahead'}), l = x.advice.map(a => a.text).find(t => /thay vì tướng đỡ đòn đứng trước/.test(t)), p = clashPlan(coreOf(data), {...d, live: true});
+    met++; if (l && p.job !== 'open' && p.divers.length && !l.includes(p.divers[0].who)) bad.push(`${me}: ${l} ‖ ${x.clash?.lines?.[0]}`);
+  }
+  assert.ok(met > 60); assert.deepEqual(bad.slice(0, 4), []);
+});
