@@ -263,6 +263,17 @@ function snipeOf(core, me, foes, target) {
   return {key, still: has(f, 'channel'), by: blockerOf(core, foes, target), wall: has(f, 'bolt') ? foes.map(([, who]) => ({who, key: kitOf(core, who).find(k => k.key !== 'P' && k.key !== 'R' && has(k.f, 'wall', 'reflect'))?.key})).find(x => x.key) ?? null : null};
 }
 
+/** Chiêu cuối tích được nhiều lượt bắn, bay rất xa và không phải đứng ngắm. */
+export const volleys = (core, me) => { const {key, f} = kitOf(core, me).at(-1); return key === 'R' && f.charges > 1 && has(f, 'shot') && f.damage.length > 0 && !has(f, 'channel') ? key : null; };
+/** Chiêu cuối nhiều lượt bắn thì bắn dần để cấu rỉa trước giao tranh. `by`: tướng địch dễ chắn nhất khi đạn nổ ở người đầu tiên. `mirror`: chiêu phản lại đạn, phải chờ hết. */
+function salvoOf(core, me, foes, target) {
+  const key = volleys(core, me), {f} = kitOf(core, me).at(-1);
+  if (!key) return null;
+  return {key, by: has(f, 'first', 'firstc') ? blockerOf(core, foes, target) : null, mirror: has(f, 'bolt') ? foes.map(([, who]) => ({who, key: own(kitOf(core, who)).find(k => has(k.f, 'reflect'))?.key})).find(x => x.key) ?? null : null};
+}
+/** Chiêu thường giảm giáp, kháng phép của người trúng: cả đội cùng được lợi khi phải hạ tướng đỡ đòn. */
+const softenOf = (core, me) => { const x = own(kitOf(core, me)).find(({key, f}) => key !== 'R' && has(f, 'shred', 'mshred')); return x ? {key: x.key, armor: has(x.f, 'shred'), magic: has(x.f, 'mshred')} : null; };
+
 /** Chiêu cuối lướt tới hai lượt, lượt sau gây thêm sát thương khi mục tiêu ít máu: để dành lượt đó mà kết liễu. */
 const closesOf = (core, me) => { const {key, f} = kitOf(core, me).at(-1); return key === 'R' && has(f, 'finish') && has(f, 'dash') && f.damage.length > 1 ? key : null; };
 /** Chiêu chỉ cứu được đúng người đã kết ước: coi là người đi cùng đường Rồng. */
@@ -343,6 +354,6 @@ export function clashPlan(core, {me, lane, allies, enemies, strong = [], weak = 
     // Chiêu tự thoát thân của người đứng xa.
     // Một chiêu thoát không đủ cho hai người áp sát: bẫy đặt sẵn dưới chân lo người còn lại. `many`: quá nửa đội địch là tướng đỡ đòn.
     lay: !melee && divers.length > 1 ? trapOf(core, me) : null, many: walls.length > 2,
-    away: melee ? null : fleeOf(core, me), snare: melee ? null : snareOf(core, me, foes, fleeOf(core, me)), snipe: melee ? null : snipeOf(core, me, foes, target), avenge: avengeOf(core, me, mates, foes, divers, up), tools: helps ? toolsOf(core, me) : null, spare, halt: helps ? halt : go?.again ? haltOf(core, me, foes, {pin: {key: go.key, kind: 'stun'}}, up) : load?.ult ? recastOf(core, me, foes, up) : bow.halt ?? bomb.halt ?? halt ?? cuts, hits: ward ? leansOnAttacks(core, ward) : false, heavy: locks.find(x => x.w >= HEAVY) ?? null,
+    away: melee ? null : fleeOf(core, me), snare: melee ? null : snareOf(core, me, foes, fleeOf(core, me)), snipe: melee ? null : snipeOf(core, me, foes, target), salvo: melee ? null : salvoOf(core, me, foes, target), soften: melee ? null : softenOf(core, me), avenge: avengeOf(core, me, mates, foes, divers, up), tools: helps ? toolsOf(core, me) : null, spare, halt: helps ? halt : go?.again ? haltOf(core, me, foes, {pin: {key: go.key, kind: 'stun'}}, up) : load?.ult ? recastOf(core, me, foes, up) : bow.halt ?? bomb.halt ?? halt ?? cuts, hits: ward ? leansOnAttacks(core, ward) : false, heavy: locks.find(x => x.w >= HEAVY) ?? null,
   };
 }

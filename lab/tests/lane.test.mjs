@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {facePlan} from '../now.js';
-import {cageOf, endsOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -399,4 +399,16 @@ test('chiêu cuối chỉ để kết liễu, và câm lặng cả nhóm ngay tr
 test('câm lặng trước: nối ngay khi đối thủ sống nhờ chiêu, không nhắc trước người sống nhờ đòn đánh', () => {
   const mute = foe => lanePlan(core, "Cho'Gath", foe, 'baron').mute;
   assert.deepEqual(mute('Rumble'), {key: 'W', bites: true}); assert.deepEqual(mute('Kayle'), {key: 'W', bites: false}); assert.equal(lanePlan(core, 'Camille', 'Rumble', 'baron').mute, null);
+});
+test('người đánh xa còn chiêu bắn được từ xa thì không lấy chiêu phải đứng lại xả liên tục làm chiêu chính', () => {
+  assert.equal(mainOf(core, 'Corki', 'dragon').key, 'Q'); assert.equal(lanePlan(core, 'Corki', 'Jhin', 'dragon').spray, 'E');
+  assert.equal(lanePlan(core, 'Caitlyn', 'Jhin', 'dragon').spray, null); assert.equal(lanePlan(core, 'Garen', 'Jhin', 'baron').spray, null, 'Garen đánh gần');
+});
+test('người đánh xa chỉ lướt vào khi chiêu lướt được hồi lại lúc hạ gục', () => {
+  const dive = (me, lane) => lanePlan(core, me, 'Ezreal', lane).dive;
+  assert.equal(dive('Corki', 'dragon'), null); assert.equal(dive('Akshan', 'mid'), 'E'); assert.equal(dive('Camille', 'baron'), 'E');
+});
+test('đồng đội giữ chân trước thì nối bằng chiêu tự gây sát thương ngay, không phải chiêu thoát, bẫy, nội tại hay chiêu cần cộng dồn', () => {
+  const list = {Corki: ['Q', 'E'], Caitlyn: ['Q'], Jhin: ['Q', 'W'], Ashe: ['W'], Ezreal: ['Q', 'W'], Vayne: [], Twitch: [], Draven: []};
+  for (const [n, keys] of Object.entries(list)) assert.deepEqual(followOf(core, n), keys, n);
 });

@@ -420,3 +420,11 @@ test('chiêu đã giữ để ngắt chiêu cuối của một người thì kh�
   for (const foe of ['Riven', 'Katarina']) assert.doesNotMatch(said(held, foe), /[Dd]ùng chiêu 2 câm lặng/, foe);
   assert.match(said(foes('Ahri'), 'Riven'), /Dùng chiêu 2 câm lặng Riven trước/, 'không phải giữ cho ai thì vẫn dùng câm lặng trước');
 });
+test('chiêu lướt đã giữ để thoát người áp sát thì không được bảo dùng để né chiêu của tướng khác', () => {
+  for (const [me, k] of [['Corki', 2], ['Caitlyn', 3]]) {
+    const bot = jungle => play('dragon', me, ['Ornn', 'Vi', 'Orianna', null, 'Lulu'], ['Garen', jungle, 'Ahri', 'Jhin', 'Nami']), of = (m, foe) => now(m, {foe}).advice.filter(l => l.about === foe).map(l => l.text).join(' | '), spend = new RegExp(`Dùng chiêu ${k} để né`);
+    const held = bot("Kha'Zix"); assert.match(fight(now(held, {foe: 'Ahri'})), new RegExp(`giữ chiêu ${k} để thoát khi Kha'Zix áp sát`), me);
+    for (const foe of ['Ahri', 'Nami', 'Garen']) assert.doesNotMatch(of(held, foe), spend, `${me} gặp ${foe}`);
+    assert.match(of(bot('Amumu'), 'Nami'), spend, `${me}: không ai áp sát thì vẫn dùng chiêu lướt để né`);
+  }
+});

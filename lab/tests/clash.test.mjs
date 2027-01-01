@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {answerOf, canOpen, catchOf, clashPlan, fleeOf, goOf, leadOf, spoilOf} from '../clash.js';
+import {answerOf, canOpen, catchOf, clashPlan, fleeOf, goOf, leadOf, spoilOf, volleys} from '../clash.js';
 import {trouble} from '../fight.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
@@ -387,4 +387,14 @@ test('người đánh gần còn khống chế thứ hai thì giữ lại để 
   assert.deepEqual(halt('Katarina'), {who: 'Katarina', key: 'R', by: 'W'}); assert.equal(halt('Ahri'), null);
   // Q của Aatrox là chiêu gây sát thương chính: không giữ lại chỉ để ngắt.
   assert.equal(plan('baron', put('baron', 'Aatrox'), ['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Nami']).halt, null);
+});
+test('chiêu cuối tích nhiều lượt bắn: nêu người dễ chắn nhất và chiêu phản lại đạn', () => {
+  assert.deepEqual(Object.keys(core.champions).filter(n => volleys(core, n)), ['Corki']);
+  const of = (...foes) => plan('dragon', put('dragon', 'Corki'), foes).salvo;
+  assert.deepEqual(of('Garen', 'Lee Sin', 'Veigar', 'Jhin', 'Soraka'), {key: 'R', by: 'Garen', mirror: null}); assert.deepEqual(of('Garen', 'Lee Sin', 'Mel', 'Jhin', 'Soraka').mirror, {who: 'Mel', key: 'W'});
+  assert.equal(plan('dragon', put('dragon', 'Jinx'), ['Garen', 'Lee Sin', 'Veigar', 'Jhin', 'Soraka']).salvo, null);
+});
+test('chiêu giảm giáp hoặc kháng phép của người đánh xa', () => {
+  const of = me => plan('dragon', put('dragon', me), ['Garen', 'Lee Sin', 'Veigar', 'Jhin', 'Soraka']).soften;
+  assert.deepEqual(of('Corki'), {key: 'E', armor: true, magic: true}); assert.equal(of('Ashe'), null);
 });

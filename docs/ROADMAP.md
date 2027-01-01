@@ -125,7 +125,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora ở chặng 8 làm xong cùng ngày, trừ trang bị.
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
-- Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Caitlyn, Camille và Cho'Gath đã xong, kế tiếp là Corki.
+- Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Cả bốn tướng đã xong.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -641,7 +641,7 @@ Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng 
 
 **Chữ B (chủ dự án bảo làm ngày 01/01/2027):** Bard, Blitzcrank, Brand, Braum, mỗi lúc một tướng, mỗi tướng một lượt gộp. Trang bị cũng để sau bản 8.0.
 
-**Chữ C (chủ dự án bảo làm ngày 01/01/2027):** Caitlyn, Camille, Cho'Gath, Corki, cùng cách làm với chữ B. Cassiopeia chưa có trong Tốc Chiến. Từ chữ D trở đi thì chờ chủ dự án bảo.
+**Chữ C (chủ dự án bảo làm ngày 01/01/2027):** Caitlyn, Camille, Cho'Gath, Corki, cùng cách làm với chữ B. Đã xong cả bốn, trừ trang bị. Cassiopeia chưa có trong Tốc Chiến. Từ chữ D trở đi thì chờ chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `lab/exam/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -670,6 +670,7 @@ Cách làm cho mỗi tướng:
 | Caitlyn (Rồng) | 42/42 | 27/27 | Đề riêng, lần chấm đầu: 14/29 và 7/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Camille (Baron) | 45/45 | 26/26 | Đề riêng, lần chấm đầu: 23/28 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Cho'Gath (Baron, đi rừng) | 47/47 | 26/26 | Đề riêng, lần chấm đầu: 18/31 và 5/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Corki (Rồng) | 40/40 | 27/27 | Đề riêng, lần chấm đầu: 13/27 và 5/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -1013,3 +1014,14 @@ Bốn đề được sửa. Đề 1 xếp nhầm Draven rồi Kog'Maw vào nhóm
 - Đang mạnh thì không còn bị bảo chờ đủ trang bị, kể cả khi cả hai đội đều mạnh về cuối trận.
 
 Năm chỗ của đề được sửa, chỉ ở bộ dò. Đề 6 tính nhầm chiêu 2 của mình là chiêu của Poppy. Đề 7 nhận thêm cách đặt chiêu 1 khi địch chạy tới, đúng với chiêu nổ trễ. Đề 31, và đề 28 của Camille, đặt nhầm tướng vào đội nhà. Hàm chấm chung bỏ sót phần việc của bạn trong câu "để đồng đội dùng chiêu trước rồi mới dùng chiêu của mình".
+
+**Corki đã làm đổi những gì cho cả suite:**
+
+- Người đánh xa không lấy chiêu phải đứng lại xả liên tục làm chiêu chính khi còn chiêu bắn được từ xa. Chiêu xả đó chỉ được nhắc thêm khi đứng lại đánh tiếp được, không nhắc trước đối thủ mạnh hơn ở đầu trận.
+- Người đánh xa chỉ được dặn lướt vào khi chiêu lướt được hồi lại lúc hạ gục (Akshan). Chiêu lướt duy nhất của Corki chỉ để né và thoát.
+- Người đứng xa đã giữ chiêu lướt để thoát người áp sát thì không còn bị bảo dùng chính chiêu đó để né chiêu của tướng khác (`exitFor`). Trước khi sửa, 47 trong 125 trường hợp của Corki và 34 trong 150 trường hợp của Caitlyn bị lỗi này.
+- Chiêu cuối tích được nhiều lượt bắn (`volleys`) được dặn bắn dần trước giao tranh: nhắm ai, ai dễ chắn nhất, chờ chiêu phản đạn nào.
+- Chiêu giảm giáp, kháng phép của người đánh xa (`soften`) được dặn dùng lên người đứng gần nhất khi địch nhiều tướng đỡ đòn.
+- Đồng đội cùng đường giữ chân địch trước thì app nói rõ nối bằng chiêu nào (`followOf`) thay cho câu chung "dồn sát thương ngay sau đó". Bẫy, nội tại, chiêu thoát, chiêu đẩy địch ra xa và chiêu cần cộng dồn không được tính.
+
+Ba chỗ của đề được sửa, chỉ ở bộ dò. Đề 6 bảo né W của Alistar, chiêu này chọn thẳng mục tiêu nên không lướt né được. Đề 10 bảo đứng lại xả chiêu 3 trước Leona, cặp mạnh hơn ở đầu trận. Đề 27 bắt buộc nhắc Corki trong khi nhắm Ahri cũng đúng. Ba đề của Cho'Gath có tướng đứng ở cả hai đội cũng được sửa.

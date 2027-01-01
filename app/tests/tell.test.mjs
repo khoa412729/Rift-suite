@@ -6,6 +6,7 @@ import {fightLines, laneLine, coreOf} from '../src/tell.js';
 import {makeBuild} from '../src/build.js';
 import {makePlan} from '../src/play.js';
 import {field} from '../src/match.js';
+import {laneCombo} from '../src/lab.js';
 
 const YI = 'Master Yi', five = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
 const US = ['Ornn', null, 'Orianna', 'Jinx', 'Nami'], yi = (them, us = US, lane = 'jungle') => draft({lane, me: YI, allies: five(us), enemies: five(them)});
@@ -226,4 +227,21 @@ test('chiêu câm lặng và chiêu cuối kết liễu: nói dùng trước chi
 test('đồng đội chờ địch bị hất tung mới dùng được chiêu cuối: người đánh gần được nhắc', () => {
   const m = makePlan(data, draft({lane: 'baron', me: "Cho'Gath", allies: {jungle: 'Vi', mid: 'Yasuo', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon: 'Ashe', support: 'Nami'}}));
   assert.ok(told(m).some(t => /hất tung nhiều người một lúc bằng Q: Yasuo nối R ngay/.test(t)), told(m).join(' | '));
+});
+const COR = (foes = {}, support = 'Lulu') => makePlan(data, draft({lane: 'dragon', me: 'Corki', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', support}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon: 'Jhin', support: 'Soraka', ...foes}}));
+test('chiêu cuối nhiều lượt bắn: cấu rỉa ai trước giao tranh, ai chắn được, chờ chiêu phản đạn nào', () => {
+  assert.ok(told(COR()).includes('Trước giao tranh, bắn R từ xa cấu rỉa Jhin, chọn góc không bị Garen chắn.'), told(COR()).join(' | '));
+  assert.ok(told(COR({mid: 'Mel'})).some(t => /^Trước giao tranh, bắn R từ xa cấu rỉa .* khi Mel đã dùng W/.test(t) && wordCount(t) <= 25), told(COR({mid: 'Mel'})).join(' | '));
+});
+test('đội địch nhiều tướng đỡ đòn: chiêu giảm giáp, kháng phép dùng lên người đứng gần nhất cho cả đội', () => {
+  const tanks = {baron: 'Dr. Mundo', jungle: 'Sion', mid: 'Galio', dragon: 'Ashe', support: 'Braum'}, line = /^Dùng E lên tướng đứng gần nhất: giáp và kháng phép/;
+  assert.ok(told(COR(tanks)).some(t => line.test(t)), told(COR(tanks)).join(' | ')); assert.ok(!told(COR()).some(t => line.test(t)));
+});
+test('đồng đội giữ chân trước ở đường Rồng: nói rõ bạn nối bằng chiêu nào', () => {
+  for (const [n, k] of [['Morgana', 'Q'], ['Lux', 'Q'], ['Leona', 'Q']]) assert.ok(told(COR({}, n)).some(t => t.startsWith(`${n} `) && t.includes(`bằng ${k}, bạn dùng Q và E ngay sau đó.`)), `${n}: ${told(COR({}, n)).join(' | ')}`);
+});
+test('phối hợp ở đường Rồng mà cần chiêu cuối thì luôn nói từ cấp 5, ở mọi cặp tướng', () => {
+  const at = l => Object.keys(data.builds).filter(n => data.builds[n][l]), says = (me, mate) => laneCombo(data, me, mate) ?? '';
+  assert.match(says('Corki', 'Nautilus'), /^Từ cấp 5, Nautilus giữ chân địch bằng R, bạn dùng Q và E ngay sau đó\.$/);
+  for (const [l, o] of [['dragon', 'support'], ['support', 'dragon']]) for (const me of at(l)) for (const mate of at(o).filter(n => n !== me)) if (/(?<![\p{L}'])R(?![\p{L}'])/u.test(says(me, mate))) assert.match(says(me, mate), /^Từ cấp 5, /, `${me} cùng ${mate}`);
 });
