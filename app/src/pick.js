@@ -55,10 +55,10 @@ function together(data, name, lane, allies, enemies) {
   for (const s of data.synergies) {
     const other = s.a === name ? s.b : s.b === name ? s.a : null;
     const at = other && Object.keys(allies).find(l => allies[l] === other);
-    if (at) { add(s.power * (facing(at, lane) ? 0.7 : 0.5), sentence(s.why), 'synergy'); known.add(other); }
+    if (at && (!s.bound || facing(at, lane))) { add(s.power * (facing(at, lane) ? 0.7 : 0.5), sentence(s.why), 'synergy'); known.add(other); }
   }
   // Cặp chưa có trong bảng thì Lab xét bộ chiêu của hai tướng; cặp sau chỉ tính một nửa cặp trước.
-  Object.entries(allies).filter(([, n]) => n && !known.has(n)).map(([l, n]) => ({l, x: combos(data, name, n)[0]})).filter(c => c.x)
+  Object.entries(allies).filter(([, n]) => n && !known.has(n)).map(([l, n]) => ({l, x: combos(data, name, n, null, facing(l, lane))[0]})).filter(c => c.x)
     .map(({l, x}) => ({score: x.w * (facing(l, lane) ? 0.6 : 0.4), text: x.text})).sort((a, b) => b.score - a.score).forEach((c, i) => add(c.score * 0.5 ** i, c.text, 'synergy'));
   for (const x of joins(coreOf(data), seats({[lane]: name})[0], seats(allies), seats(enemies))) { const [kind, text] = joinText[x.id](x); out.push({id: x.id, score: x.w, text, kind, part: x.part, ...x.id === 'melt' ? {fronts: x.who} : {}}); }
   return out;
@@ -238,11 +238,11 @@ const theirs = r => ({...r, text: r.text.replace(/^Đội (?!ta)/, 'Đối phư�
 export function suggestPairs(data, draft, side, limit = 2) {
   const foe = side === 'enemies', us = {...draft.allies, ...draft.me ? {[draft.lane]: draft.me} : {}}, mine = foe ? draft.enemies : us, used = taken(draft), open = LANES.filter(l => !mine[l]);
   const view = {allies: mine, enemies: foe ? us : draft.enemies, bans: draft.bans, me: null, metaWeight: draft.metaWeight}, out = [];
-  for (const {a, b, power, why} of data.synergies) {
+  for (const {a, b, power, why, bound} of data.synergies) {
     if (used.has(a) || used.has(b)) continue;
     let best = null;
     for (const la of open) for (const lb of open) {
-      if (la === lb || !data.meta.lanes[la][a] || !data.meta.lanes[lb][b]) continue;
+      if (la === lb || bound && !facing(la, lb) || !data.meta.lanes[la][a] || !data.meta.lanes[lb][b]) continue;
       const score = scorePick(data, {...view, lane: la}, a).score + scorePick(data, {...view, lane: lb}, b).score + power * (facing(la, lb) ? 0.7 : 0.5);
       if (!best || score > best.score) best = {names: [a, b], lanes: [la, lb], score, why: sentence(why)};
     }

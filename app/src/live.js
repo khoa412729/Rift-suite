@@ -53,7 +53,7 @@ function rideTalk(data, now, ally, gone, leave) {
 function allyTalk(data, draft, ally, prey) {
   const [lane] = Object.entries(draft.allies).find(([, n]) => n === ally), {[lane]: _, ...rest} = draft.allies, p = data.core ? clashPlan(coreOf(data), {me: ally, lane, allies: {...rest, [draft.lane]: draft.me}, enemies: draft.enemies}) : null;
   if (!p) return [];
-  const core = coreOf(data), here = [[lane, ally]], lead = leadOf(core, here), saver = saverOf(core, here), open = lead && `Để ${ally} mở giao tranh bằng ${lead.key}, cả đội vào ngay sau đó.`, save = saver && SAVES[saver.kind](saver), [catcher] = p.grabs;
+  const core = coreOf(data), here = [[lane, ally]], lead = leadOf(core, here), saver = saverOf(core, here, draft.lane), open = lead && `Để ${ally} mở giao tranh bằng ${lead.key}, cả đội vào ngay sau đó.`, save = saver && SAVES[saver.kind](saver), [catcher] = p.grabs;
   if (['guard', 'shield'].includes(p.style)) {
     const [lock] = Object.values(draft.enemies).flatMap(n => trouble(core, n, ally)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), follow = lock && `Đánh ngay mục tiêu trúng ${lock.key} của ${ally}.`;
     return [(p.style === 'guard' ? save ?? open : open ?? save) ?? follow ?? `Chỉ giao tranh khi có ${ally} ở gần.`];

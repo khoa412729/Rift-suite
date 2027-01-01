@@ -1,6 +1,6 @@
 // Bước cấm và bước chọn: ai ngồi ghế nào, thông tin nào đã có ở lượt của người chơi, nên cấm ai, nên chọn ai.
 // Điểm và lý do lấy từ pick.js và Lab; file này chỉ ghép lại theo từng ô của màn hình.
-import {LANES, cap, join, damageOf, lanesOf} from './base.js';
+import {LANES, cap, join, facing, damageOf, lanesOf} from './base.js';
 import {versus, scorePick, suggestBans, suggestPairs, suggestPicks, suggestTurn, assignLanes, strongAt} from './pick.js';
 import {combos} from './why.js';
 import {patchEffect} from './patch.js';
@@ -152,12 +152,12 @@ export const quickPicks = s => [...new Set([s.intendedPrimary, ...backupPool(s)]
 
 // ---- Hai đội hình
 /** Mọi cặp phối hợp trong một đội, mạnh nhất đứng trước. */
-export function pairs(data, names, first = null) {
-  const out = [];
+export function pairs(data, names, first = null, lanes = {}) {
+  const out = [], at = n => LANES.find(l => lanes[l] === n);
   for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
-    const [a, b] = [names[i], names[j]], bonus = first && [a, b].includes(first) ? 1 : 0, row = data.synergies.find(x => x.a === a && x.b === b || x.a === b && x.b === a);
+    const [a, b] = [names[i], names[j]], bonus = first && [a, b].includes(first) ? 1 : 0, near = Boolean(at(a)) && facing(at(a), at(b)), row = data.synergies.find(x => (near || !x.bound) && (x.a === a && x.b === b || x.a === b && x.b === a));
     if (row) out.push({who: [row.a, row.b], w: row.power + bonus, text: `${upper(row.why)}.`});
-    else { const [x] = combos(data, a, b); if (x) out.push({id: x.id, by: x.by, who: x.who, w: x.w * 0.9 + bonus, text: x.text}); }
+    else { const [x] = combos(data, a, b, null, near); if (x) out.push({id: x.id, by: x.by, who: x.who, w: x.w * 0.9 + bonus, text: x.text}); }
   }
   return out.sort((a, b) => b.w - a.w);
 }

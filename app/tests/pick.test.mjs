@@ -32,7 +32,7 @@ test('địch có Yasuo và Jinx, đội chưa có người đỡ đòn: gợi �
   assert.equal(r.picks.length, 3);
   assert.ok(data.champions[r.picks[0].name].tags.includes('front'), r.picks[0].name);
   // Bước chọn hiện ba lý do nặng nhất; khắc chế thẳng Jinx có thể đứng trước chỗ thiếu của đội.
-  assert.match(r.picks[0].all.slice(0, 3).map(x => x.text).join(' '), /Đội chưa có tướng đỡ đòn/);
+  assert.match(r.picks[0].all.slice(0, 3).map(x => x.text).join(' '), /Bổ sung tướng đỡ đòn[^.]* cho đội\./);
 });
 
 test('không gợi ý tướng đã bị cấm, đã có người chọn, hoặc không đi đường đó', () => {

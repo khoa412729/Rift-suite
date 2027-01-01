@@ -101,7 +101,7 @@ export function runMatch(data, s) {
   const all = seats(s), at = resolveRoles(data, s, all), of = side => all.filter(x => x.side === side && x.champion).map(x => ({name: x.champion, id: x.id, mine: x.mine, ...at[x.id]})).sort((a, b) => LANES.indexOf(a.role) - LANES.indexOf(b.role)), us = of('ally'), them = of('enemy');
   const map = l => Object.fromEntries(l.filter(x => !x.mine && x.role).map(x => [x.role, x.name])), draft = {lane: s.playerRole, me, allies: map(us), enemies: map(them), bans: banNames(s), pool: {}, plan: null, metaWeight: s.overrides.meta};
   const plan = makePlan(data, draft, {red: redSide(s)}), names = us.map(x => x.name), foes = them.map(x => x.name), vn = vnOf(data);
-  const mate = draft.allies[{dragon: 'support', support: 'dragon'}[draft.lane]], team = {pairs: pairs(data, names, me).filter(p => !plan.ward || !p.who.includes(me) || p.who.includes(plan.ward) || p.who.includes(mate)).filter(p => plan.kind !== 'peel' || !p.who.includes(me) || !p.text.includes(`${me} áp sát`)).map(p => ({...p, text: bond(p, me, plan)})).filter(p => p.text), foePairs: pairs(data, foes), clashes: clashes(data, names, foes)};
+  const mate = draft.allies[{dragon: 'support', support: 'dragon'}[draft.lane]], team = {pairs: pairs(data, names, me, {...draft.allies, [draft.lane]: me}).filter(p => !plan.ward || !p.who.includes(me) || p.who.includes(plan.ward) || p.who.includes(mate)).filter(p => plan.kind !== 'peel' || !p.who.includes(me) || !p.text.includes(`${me} áp sát`)).map(p => ({...p, text: bond(p, me, plan)})).filter(p => p.text), foePairs: pairs(data, foes, null, draft.enemies), clashes: clashes(data, names, foes)};
   // Hai người cùng đường luôn có cách nối chiêu, kể cả khi không phải cặp nổi bật trong bảng.
   const lane = mate && !team.pairs.some(p => p.who.includes(me) && p.who.includes(mate)) ? laneCombo(data, me, mate) : null;
   if (lane) team.pairs.splice(team.pairs[0]?.w > 2.5 ? 1 : 0, 0, {who: [me, mate], w: 2, text: lane});
@@ -111,7 +111,7 @@ export function runMatch(data, s) {
   const mine = evaluate(data, view(data, s, 'full'), me);
   Object.assign(m, {
     verdict: {title: plan.task.title, why: plan.task.why, fight: plan.bare}, phases: timeline(plan, draft.lane), rivals: rivals(data, draft, plan), endings: endings(plan, team, draft.me), fight, power: plan.power,
-    comps: {us: comp(names, {...draft.allies, [draft.lane]: me}, foes), them: comp(foes, draft.enemies, names)}, fit: {tier: mine.tier, reasons: mine.reasons.filter(r => !['main', 'open'].includes(r.kind) && Math.abs(r.score) >= 0.3).slice(0, 5)}, lanes: plan.lanes,
+    comps: {us: comp(names, {...draft.allies, [draft.lane]: me}, foes), them: comp(foes, draft.enemies, names)}, fit: {tier: mine.tier, reasons: mine.reasons.filter(r => !r.vague && !['main', 'open'].includes(r.kind) && Math.abs(r.score) >= 0.3).slice(0, 5)}, lanes: plan.lanes,
   });
   m.reminder = reminder(data, m);
   m.text = [`${planText(data, draft, plan)}`, `Trang bị: ${m.loadout.items.map(i => vn(i.name)).join(', ')}`, `Ngọc bổ trợ: ${m.loadout.runes.map(vn).join(', ')}`, `Phép bổ trợ: ${m.loadout.spells.map(vn).join(', ')}`].join('\n');

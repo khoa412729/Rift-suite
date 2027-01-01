@@ -60,10 +60,10 @@ export function factsText(data, draft, {red = null} = {}) {
 
   const vs = [], on = (a, b) => names(a).flatMap(x => names(b).map(y => [x, y]));
   for (const [a, b] of [...on(us, them), ...on(them, us)]) for (const c of data.counters) if (c.by === a && c.vs === b) vs.push(`- ${a} khắc chế ${b} (mức ${c.power}/5): ${c.why}.`);
-  for (const at of [us, them]) for (const s of data.synergies) if (names(at).includes(s.a) && names(at).includes(s.b)) vs.push(`- ${at === us ? 'Đội ta' : 'Đội địch'}: ${s.why}.`);
+  for (const at of [us, them]) for (const s of data.synergies) if (names(at).includes(s.a) && names(at).includes(s.b) && (!s.bound || facing(...[s.a, s.b].map(n => LANES.find(l => at[l] === n))))) vs.push(`- ${at === us ? 'Đội ta' : 'Đội địch'}: ${s.why}.`);
   if (me) {
     for (const l of LANES) if (facing(l, lane) && them[l]) { const tip = data.duels.find(([a, b]) => a === me && b === them[l])?.[2]; vs.push(`- Đấu đường với ${them[l]}: ${tip ?? duel(data, me, them[l], lane)}`); }
-    for (const n of names(draft.allies)) { const [best] = combos(data, me, n); if (best) vs.push(`- Phối hợp với ${n}: ${best.text}`); }
+    for (const l of LANES) if (draft.allies[l]) { const n = draft.allies[l], [best] = combos(data, me, n, null, facing(l, lane)); if (best) vs.push(`- Phối hợp với ${n}: ${best.text}`); }
   }
   out.push(box('TƯƠNG TÁC', [...new Set(vs)]));
 

@@ -65,9 +65,9 @@ const ANSWER = {reach: 'Cản được lối áp sát của địch.', far: 'Áp
 /** Một kết luận của `joins` thành lý do. `kind` để màn hình xếp vào đúng nhóm. */
 export const joinText = {
   guard: x => ['plus', `Bảo vệ được ${x.whom} trước ${join(x.who.slice(0, 3))}.`], style: x => ['style', `Phù hợp lối ${WAY[x.way]} của đội.`], answer: x => ['answer', ANSWER[x.way]],
-  frontopen: () => ['need', 'Đội chưa có tướng đỡ đòn và mở giao tranh.'], front: () => ['need', 'Đội chưa có tướng đỡ đòn.'], open: () => ['need', 'Đội thiếu tướng mở giao tranh.'], nofront: () => ['minus', 'Đội vẫn chưa có tướng đỡ đòn.'],
-  magic: () => ['need', 'Đội thiếu sát thương phép.'], physical: () => ['need', 'Đội thiếu sát thương vật lý.'], surplus: x => ['minus', `Đội đã thiên về sát thương ${x.type === 'physical' ? 'vật lý' : 'phép'}, địch dễ chống đỡ.`],
-  steady: () => ['need', 'Đội thiếu sát thương liên tục để hạ tướng đỡ đòn.'], frail: () => ['minus', 'Đội đã nhiều tướng mỏng, kém cơ động.'], lock: () => ['need', 'Đội thiếu khống chế.'],
+  frontopen: () => ['need', 'Bổ sung tướng đỡ đòn và mở giao tranh cho đội.'], front: () => ['need', 'Bổ sung tướng đỡ đòn cho đội.'], open: () => ['need', 'Bổ sung tướng mở giao tranh cho đội.'], nofront: () => ['minus', 'Đội vẫn chưa có tướng đỡ đòn.'],
+  magic: () => ['need', 'Bổ sung sát thương phép cho đội.'], physical: () => ['need', 'Bổ sung sát thương vật lý cho đội.'], surplus: x => ['minus', `Đội đã thiên về sát thương ${x.type === 'physical' ? 'vật lý' : 'phép'}, địch dễ chống đỡ.`],
+  steady: () => ['need', 'Bổ sung sát thương liên tục để hạ tướng đỡ đòn.'], frail: () => ['minus', 'Đội đã nhiều tướng mỏng, kém cơ động.'], lock: () => ['need', 'Bổ sung khống chế cho đội.'],
   melt: x => ['plus', `Hạ được tướng đỡ đòn: ${join(x.who.slice(0, 3))}.`], blunt: () => ['minus', 'Địch nhiều tướng đỡ đòn, khó hạ gục.'],
   kite: () => ['answer', 'Giữ được khoảng cách với đội hình đánh gần.'], brittle: () => ['minus', 'Phải áp sát nhiều tướng bền.'], weak: () => ['answer', 'Địch ít sát thương, ít rủi ro khi áp sát.'], sturdy: () => ['answer', 'Đủ bền trước đội hình dồn sát thương.'],
   escape: () => ['answer', 'Tự thoát thân được khi địch áp sát.'], 'open field': () => ['answer', 'Chưa thấy tướng đỡ đòn bên địch cản đường.'], onetype: x => ['answer', `Địch thiên hẳn về sát thương ${x.type === 'physical' ? 'vật lý, ưu tiên giáp' : 'phép, ưu tiên kháng phép'}.`],
@@ -85,8 +85,8 @@ const WITH = {
   ferry: ({by}, a, b) => `${a} dùng ${by} đưa ${b} vào giữa đội hình địch.`, fetch: ({by}, a, b) => `${a} dùng ${by} đưa ${b} về vị trí an toàn.`,
   peel: ({by, how}, a, b) => how === 'wall' ? `${a} dùng ${by} chắn đạn cho ${b}.` : how ? `${a} bảo vệ ${b} bằng ${by}.` : `${a} ngăn địch áp sát ${b}.`, hold: ({by, how}, a, b) => `${a} giữ chân địch bằng ${by} để ${b} ${how === 'reach' ? 'áp sát' : 'dồn sát thương'}.`,
 };
-/** Những cách phối hợp của hai tướng, tốt nhất đứng trước. `you`: tướng của người chơi, được gọi là "bạn". */
-export const combos = (data, a, b, you = null) => data.core ? pair(coreOf(data), a, b).map(x => ({id: x.id, w: x.w, who: x.who, by: x.by, text: upper(WITH[x.id](x, ...x.who.map(n => n === you ? 'bạn' : n)))})) : [];
+/** Những cách phối hợp của hai tướng, tốt nhất đứng trước. `you`: tướng của người chơi, được gọi là "bạn". `near`: hai người đi cùng đường; không thì bỏ cách chỉ có giữa hai người cùng đường. */
+export const combos = (data, a, b, you = null, near = true) => data.core ? pair(coreOf(data), a, b).filter(x => near || !x.bound).map(x => ({id: x.id, w: x.w, who: x.who, by: x.by, text: upper(WITH[x.id](x, ...x.who.map(n => n === you ? 'bạn' : n)))})) : [];
 /** Câu phối hợp có mình (`me`), khi đã biết việc của từng chiêu trong giao tranh: chiêu có việc riêng (`once`) thì không nối theo đồng đội nữa, trả về null; người phải đứng vận chiêu (`stream`) thì tận dụng lúc đồng đội khống chế cả nhóm. */
 export function bond({id, who, by, text}, me, {once = null, stream = null} = {}) {
   if (stream && id === 'follow' && who[1] === me) return `Duy trì ${stream} ngay khi ${who[0]} khống chế cả nhóm bằng ${by}: lúc đó địch khó ngắt được chiêu.`;

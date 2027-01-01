@@ -1,11 +1,13 @@
 // Bước sẵn sàng: mọi khối dựng được từ mười tướng bất kỳ, chỉ nói về tướng có trong trận, chữ theo bản tiếng Việt.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, draft, randomMatch, stateOf, wordCount} from './load.mjs';
+import {data, draft, LANES, randomMatch, stateOf, wordCount} from './load.mjs';
 import {newState, reduce, ORDER} from '../src/state.js';
 import {cureFor} from '../src/build.js';
 import * as M from '../src/match.js';
 import {speak} from '../src/speak.js';
+import {evaluate, view} from '../src/advise.js';
+import {suggestPairs} from '../src/pick.js';
 
 const LETTER = /(?<![\p{L}\p{N}'’&.-])[PQWER](?![\p{L}\p{N}'’])/u;
 const CHAMPS = Object.keys(data.champions).sort((a, b) => b.length - a.length), THINGS = [...Object.keys(data.items), ...Object.keys(data.runes), ...Object.keys(data.spells)].filter(n => /[a-z]/.test(n) && !Object.values(data.items).some(i => i.vn === n));
@@ -160,4 +162,34 @@ test('chọn để xem một tướng đánh xa không khiến họ biết áp s
 test('chiêu cuối đã có việc riêng thì cách thắng cũng không giao thêm việc nối theo đồng đội', () => {
   const m = M.runMatch(data, stateOf({me: 'Aurelion Sol', lane: 'mid', allies: {baron: 'Maokai', jungle: 'Kindred', dragon: 'Varus', support: 'Seraphine'}, enemies: {baron: 'Smolder', jungle: 'Olaf', mid: 'Viktor', dragon: 'Draven', support: 'Jarvan IV'}})), said = [...m.endings.win.map(l => l.text), ...m.team.pairs.map(p => p.text), m.reminder].join(' ');
   assert.doesNotMatch(said, /(?:bạn|Aurelion Sol) nối (?:R|chiêu cuối)/, said); assert.match(said, /uy trì (?:Q|chiêu 1) ngay khi (?:Maokai|Seraphine)/, said);
+});
+
+test('sẵn sàng: lý do quá yếu để nêu ở bước chọn thì cũng không hiện lại ở đây', () => {
+  for (let i = 0; i < 60; i++) {
+    const s = randomMatch(i), m = M.runMatch(data, s), faint = evaluate(data, view(data, s, 'full'), m.me).reasons.filter(r => r.vague).map(r => r.text);
+    for (const r of m.fit.reasons) assert.ok(!faint.includes(r.text), `${i} ${m.me}: ${r.text}`);
+  }
+});
+
+test('chiêu cuối của Kalista chỉ dùng được với một đồng đội đã chọn từ đầu trận: chỉ nói về người đi cùng đường', () => {
+  const five = (...l) => Object.fromEntries(LANES.map((lane, i) => [lane, l[i]]).filter(([, n]) => n));
+  const said = (lane, me, allies, enemies = five('Garen', 'Vi', 'Lux', 'Jinx', 'Leona')) => [...new Set(lines(M.runMatch(data, stateOf({lane, me, allies, enemies, bans: []}))))].filter(t => /Kalista dùng (?:R|chiêu cuối) (?:đưa|để cứu|bảo vệ)|^Bạn dùng (?:R|chiêu cuối) đưa|(?:R|chiêu cuối) của Kalista giữ mạng/.test(t));
+  assert.ok(said('support', 'Alistar', five('Ornn', 'Amumu', 'Annie', 'Kalista')).some(t => /đưa (?:bạn|Alistar)/.test(t)));
+  for (const [lane, me, allies] of [['baron', 'Ambessa', five(null, 'Amumu', 'Annie', 'Kalista', 'Leona')], ['jungle', 'Ambessa', five('Ornn', null, 'Annie', 'Kalista', 'Leona')], ['mid', 'Ahri', five('Ornn', 'Amumu', null, 'Kalista', 'Leona')]]) assert.deepEqual(said(lane, me, allies).filter(t => !t.includes('Leona')), [], lane);
+  // Kalista đi đường khác thì chưa biết người được chọn là ai.
+  assert.deepEqual(said('support', 'Alistar', five('Kalista', 'Amumu', 'Annie', 'Jinx')), []);
+  assert.deepEqual(said('dragon', 'Kalista', five('Ornn', 'Ambessa', 'Annie', null, 'Leona')).filter(t => !t.includes('Leona')), []);
+  // Lượt chọn hai tướng cũng chỉ gợi ý cặp này khi đi cùng đường.
+  for (const p of suggestPairs(data, draft({lane: 'mid'}), 'allies', 500)) if (/Kalista dùng R đưa/.test(p.why)) assert.deepEqual([...p.lanes].sort(), ['dragon', 'support'], JSON.stringify(p));
+  // Đội địch cũng vậy.
+  assert.deepEqual(said('mid', 'Ahri', five('Ornn', 'Amumu', null, 'Jinx', 'Leona'), five('Ambessa', 'Jarvan IV', 'Lux', 'Kalista', 'Nami')).filter(t => !t.includes('Nami')), []);
+});
+
+test('sẵn sàng: điểm mạnh nói tướng này bổ sung gì, không nói đội còn thiếu thứ đã có', () => {
+  let n = 0;
+  for (let i = 0; i < 200; i++) {
+    const m = M.runMatch(data, randomMatch(i + 300));
+    for (const r of m.fit.reasons) { if (r.score > 0) assert.doesNotMatch(r.text, /^Đội (?:đang |vẫn )?(?:thiếu|chưa có)/, `${i} ${m.me}`); if (/^Bổ sung/.test(r.text)) n++; }
+  }
+  assert.ok(n > 5, `${n}`);
 });

@@ -15,11 +15,11 @@ const mix = now => { const core = yard(now); return once(core, 'usual mix', () =
 
 /** `a` có gì trước `b`. Trả về [mức, chiêu của a, chiêu của b, kiểu] hoặc null. */
 const FACETS = {
-  // Khống chế của b bị chặn, bị miễn hoặc được giải.
+  // Khống chế của b bị chặn, bị miễn hoặc được giải. Khiên giảm gần hết sát thương thì chỉ chặn sát thương, không chặn khống chế (`deny`).
   shrug(a, b) {
     const locks = b.locks.filter(l => l.key !== 'P');
     if (!locks.length) return null;
-    const rows = [...of(a, 'guard').map(k => ['guard', k, locks[0].w * (k.key === 'P' ? 0.6 : 1), [locks[0].key]]), ...of(a, 'immune').map(k => ['immune', k, sum(b.locks, l => l.w) * (k.key === 'R' ? 0.6 : 1), locks.map(l => l.key)]),
+    const rows = [...of(a, 'guard').filter(k => most(k.f, 'dr') < 80).map(k => ['guard', k, locks[0].w * (k.key === 'P' ? 0.6 : 1), [locks[0].key]]), ...of(a, 'immune').map(k => ['immune', k, sum(b.locks, l => l.w) * (k.key === 'R' ? 0.6 : 1), locks.map(l => l.key)]),
       ...of(a, 'cleanse').map(k => { const l = locks.find(x => !NOCLEAR.includes(x.kind)); return ['cleanse', k, l ? l.w * 0.6 : 0, l ? [l.key] : []]; })].filter(r => r[2] > 0).sort((x, y) => y[2] - x[2]);
     return rows.length ? [rows[0][2], [rows[0][1].key], rows[0][3], rows[0][0]] : null;
   },
@@ -57,7 +57,7 @@ export const FACET_IDS = Object.keys(FACETS);
 export const facets = (core, a, b) => compare(core, measure(core, a), measure(core, b));
 const compare = (core, x, y) => FACET_IDS.map(id => FACETS[id](x, y, core));
 /** Đơn vị: logit. Chép từ kết quả của lab/fit.mjs; đổi cách tính một điều ở trên thì phải khớp lại. */
-const WEIGHTS = {shrug: 1.11, evade: 0.33, ground: 1.97, deny: 1.97, stop: 1.68, wall: 1.96, steal: 0.74, silence: 1.31, outrange: 0.23, tank: 1.30, mshield: 1.30, suits: 5.55, repel: 0.63, grab: 0.07, dive: 0.16};
+const WEIGHTS = {shrug: 1.22, evade: 0.34, ground: 1.98, deny: 2.03, stop: 1.68, wall: 1.96, steal: 0.75, silence: 1.31, outrange: 0.24, tank: 1.30, mshield: 1.26, suits: 5.53, repel: 0.63, grab: 0.09, dive: 0.16};
 const SCALES = FACET_IDS.map(id => WEIGHTS[id]);
 const weigh = rows => { const out = []; rows.forEach((x, i) => { const w = x ? x[0] * SCALES[i] : 0; if (w) out.push({id: FACET_IDS[i], w, by: x[1], vs: x[2], how: x[3] ?? null}); }); return out; };
 const gains = (now, a, b) => { const core = from(now, a, b); return once(core, `gains ${a} ${b}`, () => weigh(facets(core, a, b))); };
