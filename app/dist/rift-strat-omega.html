@@ -4059,7 +4059,7 @@ const sum = (l, f) => l.reduce((s, x) => s + f(x), 0), ramp = (x, a, b) => Math.
 const FRONT = [0.65, 0.8], OPEN = [0.55, 0.8], MUCH = 0.75;
 const firm = r => ramp(r.entry, ...FRONT), frail = r => r.tough < 0.5, dives = r => r.harm > 0.2 ? ramp(r.reach, 0.55, 0.8) : 0, guards = r => r.guard >= MUCH, bites = r => r.grind < 0.6 ? 0 : (ramp(r.grind, 0.6, 0.95) + ramp(r.pierce, 0.4, 0.9)) / 2, comes = r => r.reach >= MUCH || r.near && r.open >= MUCH;
 const deal = r => Math.min(1, r.force / 3000);
-const EVEN = 0.45, USUAL = 0.86, skew = (magic, physical) => 54 * (magic / (magic + physical) - EVEN) ** 2;
+const EVEN = 0.45, USUAL = 0.86, skew = (magic, physical) => 43 * (magic / (magic + physical) - EVEN) ** 2;
 const damage = l => ({magic: sum(l, r => deal(r) * r.magic), physical: sum(l, r => deal(r) * (1 - r.magic))});
 
 const WAYS = {reach: r => r.reach, far: r => r.far, clash: r => (r.open + r.wide) / 2, protect: r => r.guard, line: r => (r.tough + r.steady) / 2};

@@ -867,17 +867,17 @@ Chủ dự án giao ngày 01/01/2027: nghiên cứu, sửa và kiểm định ph
 
 **Cả đội: hai luật vào app** (`lab/team.js`).
 
-- *Cân bằng sát thương:* thay ngưỡng cũ bằng đường cong 54 × (tỉ lệ sát thương phép − 0,45)². Đội càng lệch thì người bù càng đáng, người làm lệch thêm càng bị trừ.
+- *Cân bằng sát thương:* thay ngưỡng cũ bằng đường cong 43 × (tỉ lệ sát thương phép − 0,45)². Hệ số khớp trên bộ 2024 là 54, hai bộ xác nhận chỉ cho 0,79 mức đó nên lấy 43. Với 54, một test sẵn có cũng lỗi: khi đội thiếu người đỡ đòn hay mở giao tranh, gợi ý phải bù được ít nhất 65% chỗ thiếu. Mức 43 đạt 238/365, bằng bản cũ. Đội càng lệch thì người bù càng đáng, người làm lệch thêm càng bị trừ.
 - *Đánh gần:* tướng đánh gần thứ tư bị trừ.
-- *Khi chưa đủ đồng đội:* người chưa chọn được tính như người trung bình. Nếu bỏ qua họ, hai người đầu cùng loại sát thương đã bị coi là cả đội lệch, và một điểm chỉ còn đáng 0,27 điểm phần trăm. Với cách tính này, một điểm đáng 0,79, 0,90 và 0,95 khi biết hai, ba và bốn đồng đội (bộ 2024). Trên bộ 2025, hai mức đầu là +0,56 và +0,40 nhưng chưa chắc (z 1,1 và 1,3).
+- *Khi chưa đủ đồng đội:* người chưa chọn được tính như người trung bình. Nếu bỏ qua họ, hai người đầu cùng loại sát thương đã bị coi là cả đội lệch, và một điểm chỉ còn đáng 0,34 điểm phần trăm thắng. Với cách tính này, một điểm đáng khoảng 1,0, 1,1 và 1,2 khi biết hai, ba và bốn đồng đội (bộ 2024). Hai bộ còn lại gộp: +0,75 khi biết hai (z 1,4, chưa chắc) và +0,59 khi biết ba (z 2,0).
 
 | Điểm phần trăm thắng ứng với một điểm của app | 2024 (phát triển) | 2025 và 2026 (xác nhận) |
 |---|---:|---:|
-| Cân bằng sát thương | +0,98 (z 7,5) | +0,79 (z 4,0) |
+| Cân bằng sát thương | +1,23 (z 7,5) | +1,00 (z 4,0) |
 | Đánh gần | +1,63 (z 3,9) | +1,39 (z 2,4) |
 | Các luật có sẵn | +0,50 (z 3,5) | +0,54 (z 2,8) |
 
-- Gói mở để xác nhận có bốn luật. Hai luật không lặp lại nên đã bỏ: người đỡ đòn thứ ba (z 4,4 ở 2024, 0,3 khi xác nhận) và đội toàn tướng đánh xa (z 2,4 và −0,6). Giao thức không ghi trước là xét từng luật, và số trong bảng được tính lại sau khi bỏ hai luật đó trên chính các bộ đã mở.
+- Gói mở để xác nhận có bốn luật. Hai luật không lặp lại nên đã bỏ: người đỡ đòn thứ ba (z 4,4 ở 2024, 0,3 khi xác nhận) và đội toàn tướng đánh xa (z 2,4 và −0,6). Giao thức không ghi trước là xét từng luật, và số trong bảng được tính lại trên chính các bộ đã mở, sau khi bỏ hai luật đó và giảm hệ số.
 - Dùng 123.792 trận có đủ mười tướng mà Core biết. Nguồn: EUW 2024 của renecotyfanboy (MIT), NA 2025 của californianbill (CC0), 16.18 của JavierVeny (CC BY 4.0). Đây là League PC, chưa kiểm được trên trận Tốc Chiến.
 
 **Phát hiện để ngỏ:**

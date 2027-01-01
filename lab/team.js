@@ -8,8 +8,8 @@ const FRONT = [0.65, 0.8], OPEN = [0.55, 0.8], MUCH = 0.75;
 const firm = r => ramp(r.entry, ...FRONT), frail = r => r.tough < 0.5, dives = r => r.harm > 0.2 ? ramp(r.reach, 0.55, 0.8) : 0, guards = r => r.guard >= MUCH, bites = r => r.grind < 0.6 ? 0 : (ramp(r.grind, 0.6, 0.95) + ramp(r.pierce, 0.4, 0.9)) / 2, comes = r => r.reach >= MUCH || r.near && r.open >= MUCH;
 /** Phần góp vào sát thương của đội, tướng gây sát thương chính là 1. */
 const deal = r => Math.min(1, r.force / 3000);
-/** Đội có tỉ lệ sát thương phép lệch khỏi mức cân bằng thì mất chừng này điểm phần trăm thắng. Dạng đường cong và hệ số đo trên kết quả trận (docs/ROADMAP.md, CSE). */
-const EVEN = 0.45, USUAL = 0.86, skew = (magic, physical) => 54 * (magic / (magic + physical) - EVEN) ** 2;
+/** Đội có tỉ lệ sát thương phép lệch khỏi mức cân bằng thì mất chừng này điểm phần trăm thắng. Dạng đường cong và hệ số đo trên kết quả trận; hệ số lấy theo mức mà hai bộ trận độc lập xác nhận (docs/ROADMAP.md, CSE). */
+const EVEN = 0.45, USUAL = 0.86, skew = (magic, physical) => 43 * (magic / (magic + physical) - EVEN) ** 2;
 const damage = l => ({magic: sum(l, r => deal(r) * r.magic), physical: sum(l, r => deal(r) * (1 - r.magic))});
 
 /** Các lối đánh, mỗi lối là một mức ghép từ những việc tạo nên nó. */
