@@ -57,7 +57,7 @@ export const FACET_IDS = Object.keys(FACETS);
 export const facets = (core, a, b) => compare(core, measure(core, a), measure(core, b));
 const compare = (core, x, y) => FACET_IDS.map(id => FACETS[id](x, y, core));
 /** Đơn vị: logit. Chép từ kết quả của lab/fit.mjs; đổi cách tính một điều ở trên thì phải khớp lại. */
-const WEIGHTS = {shrug: 1.22, evade: 0.34, ground: 1.98, deny: 2.03, stop: 1.68, wall: 1.96, steal: 0.75, silence: 1.31, outrange: 0.24, tank: 1.30, mshield: 1.26, suits: 5.53, repel: 0.63, grab: 0.09, dive: 0.16};
+const WEIGHTS = {shrug: 1.22, evade: 0.34, ground: 1.98, deny: 2.03, stop: 1.66, wall: 1.96, steal: 0.75, silence: 1.31, outrange: 0.24, tank: 1.30, mshield: 1.25, suits: 5.53, repel: 0.64, grab: 0.08, dive: 0.16};
 const SCALES = FACET_IDS.map(id => WEIGHTS[id]);
 const weigh = rows => { const out = []; rows.forEach((x, i) => { const w = x ? x[0] * SCALES[i] : 0; if (w) out.push({id: FACET_IDS[i], w, by: x[1], vs: x[2], how: x[3] ?? null}); }); return out; };
 const gains = (now, a, b) => { const core = from(now, a, b); return once(core, `gains ${a} ${b}`, () => weigh(facets(core, a, b))); };

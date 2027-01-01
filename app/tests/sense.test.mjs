@@ -6,6 +6,11 @@ import {runMatch, enemyCard} from '../src/match.js';
 import {runLive} from '../src/live.js';
 import {readTeam} from '../src/team.js';
 import {suggestBans, suggestPicks} from '../src/pick.js';
+import {rhythm} from '../src/lab.js';
+import {coreOf} from '../src/tell.js';
+import {riverThreats} from '../../lab/epic.js';
+import {exits} from '../../lab/lane.js';
+import {kitOf} from '../../lab/unit.js';
 
 const EVEN = {team: 'even', self: 'even', foe: null, ally: null, away: [], bought: []};
 const match = (lane, me, us, them) => { const at = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(([, n]) => n)); return {lane, me, allies: at(us), enemies: at(them), bans: []}; };
@@ -156,4 +161,69 @@ test('đội không có tướng đỡ đòn: không dặn vừa áp sát vừa 
   for (let i = 0; i < 120; i++) { const r = randomDraft(i, {full: true}), x = seen(r); assert.ok(!x.all.some(l => /không vào trước, chỉ dọn mục tiêu/.test(l)), `${i}`); }
   const d = match('mid', 'Annie', ['Akali', 'Evelynn', null, 'Jinx', 'Nami'], ['Garen', 'Rammus', 'Lux', 'Ashe', 'Lulu']);
   assert.match(live(d).join('\n'), /không có tướng đỡ đòn/); assert.doesNotMatch(live(d, {away: ['Garen', 'Rammus']}).join('\n'), /lùi lại khi địch tiến lên/);
+});
+
+test('tướng có chiêu thường để lướt đi thì không được ghi là không có chiêu cơ động', () => {
+  const bad = Object.entries(data.champions).filter(([n, c]) => c.tags.includes('immobile') && kitOf(coreOf(data), n).some(({key, f}) => key !== 'P' && key !== 'R' && exits(f) && ['dash', 'blink'].some(k => f.has.has(k)))).map(([n]) => n);
+  assert.deepEqual(bad, []);
+});
+test('bắn chiêu cuối từ xa ở cấp 5: mục tiêu còn chiêu cuối để né thì chờ chiêu đó', () => {
+  const t = ready(match('dragon', 'Ashe', ['Garen', 'Lee Sin', 'Ahri', null, 'Nami'], ['Shen', 'Vi', 'Annie', 'Xayah', 'Yuumi']));
+  assert.match(t, /Từ cấp 5, bắn chiêu cuối làm choáng Xayah khi Xayah đã dùng chiêu cuối/);
+});
+test('đối thủ chặn được chiêu lướt: không dùng chính chiêu lướt đó để mở đầu lúc rừng nhà tới gank', () => {
+  const t = ready(match('mid', 'Aurora', ['Garen', 'Lee Sin', null, 'Jinx', 'Nami'], ['Shen', 'Vi', 'Taliyah', 'Xayah', 'Lulu'])), call = t.split('\n').find(l => /Lee Sin gank/.test(l));
+  assert.match(call, /khi Taliyah đã dùng chiêu 3/); assert.doesNotMatch(t, /gank sớm: bạn dùng chiêu 3 trước/);
+});
+test('chiêu lướt phải trúng địch cũng bị chiêu chặn lướt khắc, và đi rừng thì không có lính chắn', () => {
+  assert.match(card(match('jungle', 'Amumu', ['Garen', null, 'Lux', 'Jinx', 'Nami'], ['Ornn', 'Poppy', 'Ahri', 'Samira', 'Lulu']), 'Poppy'), /Không dùng chiêu 1 khi Poppy còn chiêu 2|Chiêu 1 của bạn bị chiêu 2 của Poppy chặn/);
+  const d = match('jungle', 'Amumu', ['Garen', null, 'Lux', 'Jinx', 'Nami'], ['Ornn', 'Volibear', 'Ahri', 'Samira', 'Lulu']), early = matchOf(d).phases.find(p => p.id === 'early').lines.map(l => l.text ?? l).join('\n');
+  assert.doesNotMatch(early, /lính chắn/);
+});
+test('chiêu cuối bắn từ xa bị tường chắn đạn cản thì nói tới tường đó', () => {
+  const line = ready(match('mid', 'Akshan', ['Garen', 'Lee Sin', null, 'Jinx', 'Nami'], ['Shen', 'Vi', 'Yasuo', 'Xayah', 'Lulu'])).split('\n').find(l => /Dùng chiêu cuối kết liễu/.test(l));
+  assert.match(line, /Yasuo/);
+});
+test('chiêu trúng người xa nhất: lúc nào cũng nói mục tiêu phải đứng xa nhất, kể cả khi còn phải chờ chiêu thoát', () => {
+  const d = match('baron', 'Ambessa', [null, 'Lee Sin', 'Ahri', 'Jinx', 'Nami'], ['Shen', 'Vi', 'Lux', 'Ezreal', 'Lulu']);
+  assert.match(ready(d), /xa nhất/); assert.match(live(d, {self: 'ahead'}).join('\n'), /xa nhất/);
+});
+test('chiêu cuối có hai lượt, lượt sau mạnh hơn khi mục tiêu ít máu: phần giao tranh có nhắc', () => {
+  assert.match(seen(match('mid', 'Akali', ['Garen', 'Lee Sin', null, 'Jinx', 'Nami'], ['Ornn', 'Vi', 'Lux', 'Ashe', 'Sona'])).fight.join('\n'), /lượt chiêu cuối thứ hai để kết liễu/);
+});
+test('Kalista địch chỉ cứu được người đi cùng đường', () => {
+  const at = mid => live(match('mid', 'Ahri', ['Garen', 'Lee Sin', null, 'Jinx', 'Nami'], [mid, 'Vi', 'Ornn', 'Kalista', 'Nautilus']), {foe: mid}).join('\n');
+  assert.doesNotMatch(at('Kayle'), /chiêu cuối của Kalista giữ mạng/);
+});
+test('hang hẹp: chỉ tính chiêu cuối khống chế thật, chiêu mạnh nhất đứng trước', () => {
+  assert.deepEqual(riverThreats(coreOf(data), ['Thresh', 'Teemo', 'Amumu']).caught, ['Amumu', 'Thresh']);
+});
+test('chỉ nói khó đẩy lính khi đối thủ thật sự dọn lính nhanh hơn', () => {
+  for (const me of ['Ahri', 'Aurora', 'Annie']) for (const d of drafts(me, 'mid', 30)) { const l = ready(d).split('\n').find(l => /^Khó đẩy lính trước/.test(l)); if (l) assert.ok(rhythm(data, d.enemies.mid).push > rhythm(data, me).push, `${d.id} ${d.enemies.mid}: ${l}`); }
+});
+test('tướng mạnh về cuối trận mà lúc này đã mạnh thì không dặn gây áp lực từ đầu trận', () => {
+  for (const foe of ['Kayle', 'Nasus']) for (const me of ['Ahri', 'Amumu']) {
+    const d = match(me === 'Ahri' ? 'mid' : 'jungle', me, ['Garen', me === 'Ahri' ? 'Lee Sin' : null, me === 'Ahri' ? null : 'Lux', 'Jinx', 'Nami'], [foe, 'Vi', 'Orianna', 'Ashe', 'Lulu']), x = runLive(data, matchOf(d), {...EVEN, foe}).advice.filter(a => a.tag?.includes(foe));
+    assert.ok(x.length); for (const a of x) assert.doesNotMatch(a.text, /đầu trận|áp lực sớm|kéo dài/, `${me} ${foe}: ${a.text}`);
+  }
+});
+test('chỉ gọi là mối đe dọa lớn nhất khi đúng là người đó', () => {
+  for (const me of ['Ahri', 'Annie', 'Akali']) for (const d of drafts(me, 'mid', 20)) { const m = matchOf(d); for (const e of m.endings.lose) if (/^Mối đe dọa lớn nhất/.test(e.title)) assert.ok(e.title.endsWith(m.plan.threats[0].name), `${d.id}: ${e.title}`); }
+});
+test('địch ai cũng có chiêu thoát: Aatrox ưu tiên lúc địch đã lướt, không phải chỉ dùng chiêu 1 lúc đó', () => {
+  for (const d of drafts('Aatrox', 'baron', 30)) assert.doesNotMatch(ready(d), /chỉ dùng chiêu 1 khi địch đã lướt/, d.id);
+});
+test('ngắt một chiêu cuối chỉ giao cho một chiêu của mình', () => {
+  const bad = [];
+  for (const [me, lane] of [['Amumu', 'jungle'], ['Alistar', 'support'], ['Annie', 'mid'], ['Ashe', 'dragon']]) for (const d of drafts(me, lane, 30)) {
+    const by = {}; for (const [, x, who] of ready(d).matchAll(/[Gg]iữ (?:lượt )?(chiêu (?:\d|cuối))(?: thứ hai)? để ngắt chiêu cuối của ([^.,:\n]+)/gu)) (by[who] ??= new Set()).add(x);
+    for (const [who, l] of Object.entries(by)) if (l.size > 1) bad.push(`${d.id} ${who}: ${[...l].join(' và ')}`);
+  }
+  assert.deepEqual(bad, []);
+});
+test('tên chiêu của mình cần để cứu đồng đội ghi rõ là của bạn', () => {
+  for (const d of drafts('Alistar', 'support', 40)) assert.doesNotMatch(ready(d), /cần chiêu \d để thoát/, d.id);
+});
+test('khống chế có hai lượt: gặp chiêu thoát thì để dành lượt sau, không phải chờ rồi mới dùng lượt đầu', () => {
+  for (const foe of ['Lee Sin', 'Graves', 'Kindred']) { const t = card(match('jungle', 'Amumu', ['Garen', null, 'Lux', 'Jinx', 'Nami'], ['Ornn', foe, 'Ahri', 'Ashe', 'Lulu']), foe); assert.doesNotMatch(t, new RegExp(`Chờ ${foe} dùng chiêu \\d rồi mới dùng chiêu 1: chiêu này giúp`), t); }
 });

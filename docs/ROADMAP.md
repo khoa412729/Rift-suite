@@ -122,6 +122,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Phần duy nhất của #62 chưa có là đọc dòng hút máu trong ghi chú bản vá. Đã đưa vào `lab/revise.js`: phân biệt hút máu từ kỹ năng, hút máu vật lý và hút máu toàn phần, không đổi nhầm khi hai loại trùng số. Dòng chỉ ghi "hồi máu" nay cũng đổi được phần hồi theo sát thương của Camille, Fiddlesticks, Lee Sin.
 - Chủ dự án bỏ yêu cầu kiểm chứng trong game. Các câu yêu cầu thử, quay hay đo trong trận đã gỡ khỏi tài liệu này và `core/README.md`, chỗ nguồn còn mâu thuẫn ghi là giả định.
 - Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora ở chặng 8 làm xong cùng ngày, trừ trang bị.
+- Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -789,6 +790,21 @@ Một đề được sửa vì chấm nhầm: đề 12 đọc "Zed dùng W áp s
 - Câu viết sẵn nói Aurora "giam" địch bằng chiêu cuối là sai: địch ra vào vùng chỉ bị làm chậm. Đã sửa cả câu của mình lẫn câu khi gặp Aurora.
 
 Năm đề được sửa vì chấm nhầm. Đề 12 và 13 đạt nhầm nhờ đọc chiêu cuối của Orianna hay Soraka thành của mình, nay chỉ tính câu bảo mình dùng chiêu. Đề 5 đòi đủ cả chiêu 3, nhưng chiêu này có khi đã dùng để né, lúc đó đòn đánh thường thay chỗ. Đề 19 bỏ sót chiêu cuối của Ahri, cũng là chiêu thoát. Đề 23 đọc nhầm tên tướng ở dòng tiêu đề của lời nhắc cuối.
+
+**Soát lại 11 tướng chữ A (ngày 01/01/2027).** Đọc lại toàn bộ câu app hiện cho Aatrox, Ahri, Akali, Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora trên nhiều trận, rồi kiểm từng chỗ nghi sai với Core. Lỗi thật được sửa bằng luật chung, mỗi lỗi có đề trong `app/tests/sense.test.mjs`. Trang bị không nằm trong lần soát này.
+
+- Nói nhầm vai: cách thắng của đội địch từng dặn người chơi và gọi đội ta là "địch"; lời dặn của đội bảo đồng đội để người chơi lại một mình.
+- Chờ nhầm chiêu: Yone thoát bằng chiêu 3 chứ không phải lượt lướt có điều kiện của chiêu 1; không nói địch "không còn chiêu để áp sát" khi còn chiêu lướt khác (`chase`); khiên chặn khống chế chỉ phải chờ khi khống chế của mình đáng kể (`firm`); người đứng vận chiêu không chờ chiêu hồi dưới bốn giây, và chỉ cần đứng ngoài tầm chiêu cuối ngắn hơn tầm của mình (`outranged`); bẫy đặt sẵn không phải chiêu để né; khống chế chọn mục tiêu ra ngay (Annie) không phải chờ chiêu thoát; khống chế có hai lượt (Amumu) để dành lượt sau cho chiêu thoát.
+- Chiêu cuối bắn từ xa (Ashe) chờ chiêu cuối của mục tiêu nếu chiêu đó né được (Xayah). Chiêu cuối của Akshan chờ tường chắn đạn.
+- Đối thủ chặn được lướt (Taliyah, Poppy, Singed) thì cũng chặn chiêu phải trúng mới lướt tới (Amumu), và không gọi gank bằng chính chiêu lướt đó.
+- Một chiêu một việc trong trận: chiêu chặn khống chế dành cho đúng một chiêu của địch (Ambessa), chiêu tự giải của Alistar không còn được viết như chiêu giải cho đồng đội, chiêu dùng để mở giao tranh không đồng thời được giữ để đỡ cho ai, chiêu cuối của Annie đã giao việc thì không dặn giữ để tự vệ.
+- Lúc mạnh: câu đi bắt phải chờ đúng chiêu mà khối giao tranh dặn tránh (`mind`), mục tiêu tự lao vào thì không dặn đuổi theo, người đang ở lại giữ đồng đội thì vẫn ở lại.
+- Khống chế của đồng đội mà đứng vận chiêu theo được thì tính loại khống chế: không đánh thức mục tiêu đang ngủ, không đánh mục tiêu đang miễn sát thương.
+- Kết ước của Kalista (`oath` trong Core) chỉ tính cho người đi cùng đường, ở cả hai đội. Giảm sát thương một hướng của Pantheon không còn tính là chặn khống chế.
+- Aurelion Sol, Teemo và Ziggs có chiêu lướt nên bỏ thẻ "không có chiêu cơ động".
+- Hang hẹp chỉ tính chiêu cuối khống chế thật, mạnh nhất đứng trước. "Khó đẩy lính" chỉ nói khi đối thủ dọn lính nhanh hơn. "Mối đe dọa lớn nhất" chỉ dùng cho đúng người đó. Tướng mạnh về cuối trận mà đã mạnh thì không còn lời dặn gây áp lực từ đầu trận. Tướng có chiêu soi bản đồ vẫn được nhắc Mắt Kiểm Soát.
+
+Sửa luật khắc chế nên tính lại trọng số bằng `lab/fit.mjs`. Trên 111 cặp khắc chế để riêng, xếp hạng 0,650 thành 0,659 và đúng chiều 0,694 thành 0,685; trên 216 cặp phối hợp, xếp hạng 0,728 thành 0,729.
 
 ## Luật giữ hướng
 

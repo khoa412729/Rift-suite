@@ -114,7 +114,7 @@ function firstJob(data, draft, side, edges) {
   const {lane, allies, enemies, me} = draft, jungler = allies.jungle ?? 'tướng đi rừng';
   if (lane === 'jungle') return side ? `Dọn xong bãi quái phía ${WHERE[side]} trước phút ${firstMinute(data)} rồi tới hang cùng ${join(on(allies, side)) || 'đồng đội'}.` : 'Địch lấy một mục tiêu thì lấy ngay mục tiêu ở phía còn lại.';
   if (!side) return `Giữ lính và trụ, chỉ tới hang khi ${jungler} gọi và đội đủ người.`;
-  if (lane === 'mid') return edges.find(e => e.lane === 'mid')?.marks[2] < 0 ? `Khó đẩy lính trước ${enemies.mid}: bỏ một đợt lính để tới hang cùng lúc với ${jungler}.` : `Đẩy lính ở phút ${prepareMinute(data)} rồi sang phía ${WHERE[side]} cùng ${jungler}.`;
+  if (lane === 'mid') return edges.find(e => e.lane === 'mid')?.marks[2] < 0 ? rhythm(data, enemies.mid).push > rhythm(data, me).push ? `Khó đẩy lính trước ${enemies.mid}: bỏ một đợt lính để tới hang cùng lúc với ${jungler}.` : `${enemies.mid} mạnh hơn ở cấp 5: dọn lính từ xa rồi tới hang cùng lúc với ${jungler}, không đi trước.` : `Đẩy lính ở phút ${prepareMinute(data)} rồi sang phía ${WHERE[side]} cùng ${jungler}.`;
   const mate = allies[lane === 'dragon' ? 'support' : 'dragon'], foe = on(enemies, lane)[0];
   if (at(lane).includes(side)) return lane === 'baron' ? `Đẩy lính ở phút ${prepareMinute(data)} rồi vào hang cùng ${jungler}.` : lane === 'support' ? `Rời đường trước phút ${firstMinute(data)} để kiểm soát tầm nhìn quanh hang, ${mate ?? 'xạ thủ'} đẩy lính rồi theo sau.` : `Đẩy lính ở phút ${prepareMinute(data)} rồi tới hang cùng ${mate ?? jungler}, có mặt trước địch.`;
   if (lane === 'support') return `Ở cạnh ${mate ?? 'xạ thủ'} giữ trụ, không tới hang Rồng khi thiếu người.`;

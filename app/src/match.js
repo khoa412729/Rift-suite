@@ -80,7 +80,7 @@ function endings(plan, team, me) {
   if (bad) add(lose, `Bất lợi ở ${LANE_VN[bad.lane]}`, bad.why);
   // Câu về đối thủ này đã nằm ở phần đi đường thì nói tới người nguy hiểm kế tiếp.
   const said = [...plan.phases.flatMap(p => p.lines), ...plan.map.times.flatMap(t => t.lines)], worst = plan.threats.find(t => freshOf(t, said));
-  if (lose.length < 3 && worst) add(lose, `Mối đe dọa lớn nhất: ${worst.name}`, freshOf(worst, said));
+  if (lose.length < 3 && worst) add(lose, `Mối đe dọa ${worst === plan.threats[0] ? 'lớn nhất' : 'khác'}: ${worst.name}`, freshOf(worst, said));
   return {win: win.slice(0, 4), lose: lose.slice(0, 4)};
 }
 

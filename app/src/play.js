@@ -306,7 +306,9 @@ export function makePlan(data, draft, {red = null} = {}) {
 /** Thử thế trận có một tướng địch vượt trội: đối phó ra sao, món nào đáp ứng. */
 export function whenFed(data, draft, plan, foe, spells = []) {
   const {tip, text, warn} = plan.threats.find(t => t.name === foe), own = faceLines(data, draft, foe, spells);
-  return {name: foe, lines: own?.length ? own : [tip, unbuy(text), warn].filter(Boolean), ...answerTo(data, draft, foe)};
+  // Đã mạnh rồi thì lời dặn cho đầu trận không còn dùng được; đội có người ngắt chiêu rồi thì không dặn ngắt lần nữa.
+  const now = unbuy(text)?.split(/(?<=\.) /).filter(s => !/đầu trận|sớm|kéo dài/.test(s) && !(tip?.includes('ngắt') && s.includes('ngắt'))).join(' '), said = [tip, now, warn].filter(Boolean);
+  return {name: foe, lines: own?.length ? own : said.length ? said : [`Không đấu tay đôi với ${foe}: chỉ giao tranh khi có đồng đội và ${foe} đã dùng bớt chiêu.`], ...answerTo(data, draft, foe)};
 }
 
 /** Cách chơi ngắn của một tướng khi chưa biết trận: dùng trong phần xem kỹ của gợi ý. */
