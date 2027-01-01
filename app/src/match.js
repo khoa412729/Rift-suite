@@ -30,8 +30,8 @@ export function loadout(data, draft, mode = 'match') {
 const opener = (plan, lane) => { const talk = plan.phases.find(p => p.id === 'gank').lines, own = specific(plan); return lane === 'jungle' && plan.path ? [...own.some(l => /đối đầu với/.test(l)) ? talk.filter(l => !/tránh đối đầu trong rừng/.test(l)) : talk, ...own] : own; };
 /** Diễn biến ba giai đoạn: mỗi dòng có nhãn cho biết nói về việc gì. */
 function timeline(plan, lane) {
-  const of = id => plan.phases.find(p => p.id === id).lines, jungle = lane === 'jungle', at = Object.fromEntries(plan.map.times.map(x => [x.id, x])), rows = (tag, lines) => lines.map((text, i) => ({tag: i ? null : tag, text})), stamp = id => at[id] ? rows(`${at[id].at} · ${at[id].what}`, at[id].lines) : [], [ward, hidden] = plan.map.wards;
-  const early = [...rows(jungle ? 'Đi rừng' : 'Đi đường', opener(plan, lane)), ...stamp('crab'), ...rows('Phối hợp với rừng', jungle ? [] : of('gank')), ...rows('Hướng gank của địch', [plan.map.target].filter(Boolean)), ...rows('Cắm mắt', [ward].filter(Boolean))];
+  const of = id => plan.phases.find(p => p.id === id).lines, jungle = lane === 'jungle', at = Object.fromEntries(plan.map.times.map(x => [x.id, x])), rows = (tag, lines) => lines.map((text, i) => ({tag: i ? null : tag, text})), stamp = id => at[id] ? rows(`${at[id].at} · ${at[id].what}`, at[id].lines) : [], {wards, hidden} = plan.map;
+  const early = [...rows(jungle ? 'Đi rừng' : 'Đi đường', opener(plan, lane)), ...stamp('crab'), ...rows('Phối hợp với rừng', jungle ? [] : of('gank')), ...rows('Hướng gank của địch', [plan.map.target].filter(Boolean)), ...rows('Cắm mắt', wards.filter(l => l !== hidden))];
   const mid = [...stamp('first'), ...rows('Lối đánh', of('mid').slice(0, 1)), ...rows('Đối phó', of('mid').slice(1)), ...rows('Tàng hình', [hidden].filter(Boolean))];
   const late = [...rows('Giao tranh', of('fight')), ...stamp('baron'), ...rows('Địch lấy Rồng hoặc Baron', [plan.map.steal]), ...stamp('elder'), ...rows('Vị trí', of('late'))];
   return [{id: 'early', title: 'Đầu trận', lines: early}, {id: 'mid', title: 'Giữa trận', lines: mid}, {id: 'late', title: 'Cuối trận', lines: late}];
@@ -73,7 +73,7 @@ function endings(plan, team, me) {
   add(win, 'Mục tiêu đầu tiên', first ?? plan.power?.text);
   if (plan.worry) add(lose, 'Rủi ro lớn nhất', `${plan.worry.problem} ${plan.worry.fix}`);
   // Hai đội cùng một cách thắng thì không ghi lại lần nữa.
-  if (plan.theirs && plan.theirs.win.split(': ').at(-1) !== plan.win.split(': ').at(-1)) add(lose, 'Cách thắng của địch', toYou(me, plan.theirs.win.replace(/^Cả đội(?! địch)/, 'Cả đội địch')));
+  if (plan.theirs && plan.theirs.win.split(': ').at(-1) !== plan.win.split(': ').at(-1)) add(lose, 'Cách thắng của địch', toYou(me, plan.theirs.win.replace(/(?<!\p{L})địch(?!\p{L})/gu, 'đội ta').replace(/^Cả đội/, 'Cả đội địch')));
   add(lose, plan.gaps.some(g => g.text === plan.dont) ? 'Điểm yếu đội hình' : 'Lưu ý', plan.dont);
   for (const g of plan.gaps) if (lose.length < 3) add(lose, lose.at(-1)?.title === 'Điểm yếu đội hình' ? 'Điểm yếu khác' : 'Điểm yếu đội hình', g.text);
   const bad = plan.lanes.find(l => l.edge < 0);

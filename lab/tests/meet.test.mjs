@@ -127,3 +127,10 @@ test('khiên chỉ chặn sát thương từ một hướng thì không phải c
   assert.ok(meet(core, 'Pantheon', 'Ashe').gain.some(x => x.id === 'deny'), 'khiên này vẫn chặn được đòn đánh');
   assert.ok(shrugs('Fiora', 'Annie') && shrugs('Sivir', 'Ashe'));
 });
+
+test('vùng kéo dần vào tâm không phải khống chế cứng: không ngắt được chiêu đang vận', () => {
+  const stop = (a, b) => meet(core, a, b).gain.find(x => x.id === 'stop');
+  for (const n of ['Katarina', "Vel'Koz", 'Ryze', 'Miss Fortune']) assert.notEqual(stop('Aurelion Sol', n)?.by[0], 'E', n);
+  // Cú kéo một nhịp thì vẫn ngắt được.
+  assert.equal(stop('Darius', 'Katarina').by[0], 'E');
+});

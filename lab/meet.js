@@ -5,7 +5,7 @@ import {isFrontline, lands} from './fight.js';
 import {measure} from './measure.js';
 
 const has = (k, w) => k.f.has.has(w), of = (m, ...words) => m.kit.filter(k => words.some(w => has(k, w))), keys = l => l.map(k => k.key), sum = (l, f) => l.reduce((s, x) => s + f(x), 0), top = (l, f) => Math.max(0, ...l.map(f));
-const HARD = l => l.kind !== 'root', NOCLEAR = ['knockup', 'push', 'pull', 'suppress'], DENY = {dodge: 1.6, blind: 1.3, thorns: 1.8}, DEEP = 0.12;
+const HARD = l => l.kind !== 'root' && !l.drag, NOCLEAR = ['knockup', 'push', 'pull', 'suppress'], DENY = {dodge: 1.6, blind: 1.3, thorns: 1.8}, DEEP = 0.12;
 /** Tướng cận chiến có chiêu lao tới. Chỉ tính quãng vượt quá tầm đánh: lao ngắn hơn thế thì vẫn phải đi bộ tới. */
 const comes = m => m.near ? Math.min(1, Math.max(0, m.gap - m.range) / 325) : 0;
 /** Khống chế dùng được ngay khi địch lao tới: không cần lao theo, hoặc húc thẳng vào người vừa tới để đẩy ra. */

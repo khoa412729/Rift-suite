@@ -232,7 +232,7 @@ export function suggestTurn(data, draft, side, limit = 3) {
   })};
 }
 /** Câu viết theo phía mình, đọc sang phía địch thì đổi vai: "đội" là địch, "địch" là đội ta. */
-const theirs = r => ({...r, text: r.text.replace(/^Đội (?!ta)/, 'Đối phương ').replace(/^Địch/, 'Đội ta').replace(/địch/g, 'đội ta').replace(/ của đội\./, ' của đối phương.')});
+const theirs = r => ({...r, text: r.text.replace(/^Đội (?!ta)/, 'Đối phương ').replace(/^Địch/, 'Đội ta').replace(/địch/g, 'đội ta').replace(/ (của|cho) đội\./, ' $1 đối phương.')});
 
 /** Được chọn hai lượt liền thì lấy luôn một cặp hợp nhau. */
 export function suggestPairs(data, draft, side, limit = 2) {
