@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, mainOf, slipOf, roamPlan, flowOf, raidPlan, stillOf, streamOf} from '../lane.js';
+import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, slipOf, roamPlan, flowOf, raidPlan, stillOf, streamOf} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -145,6 +145,22 @@ test('tàng hình để đi lại: đảo tới đường có người không c�
   assert.equal(roam('Ahri', {dragon: 'Ashe'}), null, 'không có chiêu tàng hình để đi lại');
   assert.equal(roam('Akshan', {}), null);
   assert.equal(roamPlan(core, {me: 'Akshan', lane: 'dragon', allies: {}, enemies: {baron: 'Garen'}}), null, 'chỉ đường giữa mới tới được cả hai bên');
+});
+
+test('mở lối tắt: chỉ hỗ trợ dùng để sang đường giữa, và phải có lý do', () => {
+  const roam = (me, mid, us = {}) => roamPlan(core, {me, lane: 'support', allies: {mid: 'Orianna', dragon: 'Jinx', ...us}, enemies: {mid, dragon: 'Ashe'}});
+  const x = roam('Bard', 'Annie'); assert.deepEqual([x.key, x.to, x.foe, x.still, x.tunnel], ['E', 'mid', 'Annie', true, true]);
+  assert.equal(roam('Bard', 'Mel'), null, 'Mel thoát được, Orianna không khống chế trước được: không có lý do để sang');
+  assert.equal(roam('Leona', 'Annie'), null, 'không có chiêu mở lối');
+});
+test('khống chế cần tường hoặc người đứng sau: nhắm người không thoát được, chờ chiêu chặn, tránh chiêu nguy hiểm trước', () => {
+  const pinch = (foes, me = 'Bard') => pinchPlan(core, {me, lane: 'support', allies: {dragon: 'Jinx'}, enemies: foes});
+  const free = pinch({dragon: 'Ashe', support: 'Soraka'}); assert.deepEqual([free.key, free.kind, free.prey.wait, free.other.wait], ['Q', 'stun', null, null]);
+  assert.equal(pinch({dragon: 'Ezreal', support: 'Soraka'}).prey.who, 'Soraka');
+  assert.deepEqual((({who, key}) => [who, key])(pinch({dragon: 'Jhin', support: 'Braum'}).guard), ['Braum', 'E']);
+  assert.ok(pinch({dragon: 'Caitlyn', support: 'Lux'}).stock, 'đường cấu rỉa mạnh: đặt sẵn chiêu hồi máu'); assert.equal(pinch({dragon: 'Samira', support: 'Leona'}).stock, null);
+  assert.equal(pinch({dragon: 'Ashe', support: 'Soraka'}, 'Lux'), null, 'chiêu của Lux không cần điều kiện đó');
+  assert.equal(lanePlan(core, 'Ashe', 'Vayne', 'dragon').sharp[0].wall, 'slam'); assert.equal(lanePlan(core, 'Ashe', 'Bard', 'dragon').sharp[0].wall, 'back');
 });
 
 const bot = (me, us, them) => botPlan(core, {me, lane: 'support', allies: {dragon: us}, enemies: {dragon: them[0], support: them[1]}});

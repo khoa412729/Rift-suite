@@ -437,7 +437,7 @@ const ASHE_LIVE = [
 ];
 
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], Aurora: ['mid'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], Aurora: ['mid'], Bard: ['support'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
 // Aurelion Sol phun Q liên tục hơn ba giây: bị khống chế là mất chiêu, dừng ở người đầu tiên nên lính cũng chắn. W bay xa, vừa để thoát vừa để giữ Q không hết giờ. E hút địch vào giữa, R choáng cả nhóm. Bụi Sao tích suốt trận nên đầu trận yếu, càng về cuối càng mạnh. Trang bị để tới sau bản 8.0.
 const star = (foe, mates) => clash('Aurelion Sol', 'mid', {mid: foe}, mates), sky = (t, mates) => clash('Aurelion Sol', 'mid', t, mates);
@@ -523,4 +523,54 @@ const AURORA_LIVE = [
   {id: 'Aurora 46', group: 'Aurora, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: veil(TEAMS.tanks), other: veil(STAND), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
   {id: 'Aurora 47', group: 'Aurora, trong trận', say: 'Kém hai người: thoát bằng W hoặc E, không mở giao tranh', d: veil({}), live: {away: ['Ornn', 'Jinx']}, want: o => /(?<![\p{L}'])[WE](?![\p{L}'])/u.test(o.fight) && !/[Mm]ở giao tranh/.test(o.fight)},
 ];
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...AURORA, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...AURORA_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+// Bard: hỗ trợ đánh xa, mỏng, không có chiêu lướt. Q là tia bay thẳng, chỉ làm choáng khi chạm tiếp người thứ hai hoặc tường, nếu không thì chỉ làm chậm; vì vậy phải canh chỗ đứng của địch.
+// W đặt điện hồi máu, để đủ 5 giây mới hồi nhiều, nên đặt sẵn sau lưng đồng đội. E mở đường hầm xuyên tường cho cả đội. R đóng băng mọi người trong vùng, kể cả đồng đội: lúc đó không ai nhận sát thương, nên chỉ dồn chiêu khi vùng vừa tan.
+// Mỗi trận R chỉ nên có một việc: ngắt chiêu phải đứng vận, chặn nhiều người áp sát, hoặc giữ hai người mỏng cho cả đội tới. Trang bị để tới sau bản 8.0.
+const bell = (dragon, support, foes, mates) => clash('Bard', 'support', {dragon, support, ...foes}, mates), chime = (t, mates) => clash('Bard', 'support', t, mates);
+/** Có một câu nhắc chiêu `keys` của mình (bỏ chiêu của người khác ra) và thỏa mọi điều kiện `tests`. */
+const own = l => l.replace(/(?<![\p{L}'])[QWER](?:(?:, | và | hoặc )[QWER])* của (?=\p{Lu})/gu, '').replace(/(?<![\p{L}'])(?!Bạn )\p{Lu}[\p{L}'.]*(?: (?:&|\p{Lu}[\p{L}'.]*))*(?: đã| vừa| chưa)? (?:dùng|còn|có|mất|tung) [QWER](?:(?:, | và | hoặc )[QWER])*(?![\p{L}'])/gu, '');
+const mineIs = (text, keys, ...tests) => text.split(/(?<=(?<!Dr)\.) /).some(l => [...keys].some(k => key(k).test(own(l))) && tests.every(t => t.test(l)));
+const PINNED = /tường|thẳng hàng|phía sau|đứng sau|sau lưng/;
+const BARD = [
+  {id: 'Bard 1', group: 'Bard, đi đường', say: 'Q chỉ làm choáng khi trúng thêm tường hoặc người thứ hai: phải nói canh chỗ đứng', each: [bell('Ashe', 'Lulu'), bell('Jhin', 'Soraka'), bell('Varus', 'Nami')], want: o => mineIs(o.early, 'Q', PINNED)},
+  {id: 'Bard 2', group: 'Bard, đi đường', say: 'Ezreal, Lucian, Tristana: chờ chiêu lướt rồi mới bắn Q', each: [['Ezreal', 'E'], ['Lucian', 'E'], ['Tristana', 'W']].map(([n]) => bell(n, 'Soraka')), want: o => names(o.early, 'Ezreal', 'E') || names(o.early, 'Lucian', 'E') || names(o.early, 'Tristana', 'W')},
+  {id: 'Bard 3', group: 'Bard, đi đường', say: 'Morgana: E chặn choáng của Q', d: bell('Jhin', 'Morgana'), want: o => names(o.early, 'Morgana', 'E')},
+  {id: 'Bard 4', group: 'Bard, đi đường', say: 'Sivir: E chặn một chiêu', d: bell('Sivir', 'Lulu'), want: o => names(o.early, 'Sivir', 'E')},
+  {id: 'Bard 5', group: 'Bard, đi đường', say: 'Q là đạn bay: khiên E của Braum chắn mất', d: bell('Ashe', 'Braum'), want: o => names(o.early, 'Braum', 'E')},
+  {id: 'Bard 6', group: 'Bard, đi đường', say: 'Leona, Nautilus, Blitzcrank, Thresh bắt được Bard: nhắc đúng chiêu bắt', each: [['Leona', 'E'], ['Nautilus', 'Q'], ['Blitzcrank', 'Q'], ['Thresh', 'Q']].map(([n]) => bell('Draven', n)), want: o => names(o.early, 'Leona', 'E') || names(o.early, 'Nautilus', 'Q') || names(o.early, 'Blitzcrank', 'Q') || names(o.early, 'Thresh', 'Q')},
+  {id: 'Bard 7', group: 'Bard, đi đường', say: 'Nêu tên người dễ bắt bằng Q', each: [bell('Ashe', 'Soraka'), bell('Jhin', 'Nami')], want: o => mineIs(o.early, 'Q', /Ashe|Soraka|Jhin|Nami/)},
+  {id: 'Bard 8', group: 'Bard, đi đường', say: 'Đường bị cấu rỉa: đặt sẵn W cho Jinx', each: [bell('Caitlyn', 'Karma'), bell('Ezreal', 'Lux')], want: o => mineIs(o.early, 'W', /Jinx/, /sẵn|trước/)},
+  {id: 'Bard 9', group: 'Bard, đi đường', say: 'Không bảo dọn lính: lính là của Jinx', each: [bell('Ashe', 'Leona'), bell('Draven', 'Pyke'), bell('Ashe', 'Janna')], want: o => !/(^|\. )Dọn lính/.test(o.early)},
+  {id: 'Bard 10', group: 'Bard, đi đường', say: 'Cặp đối thủ khác thì câu nói về Q của mình khác', d: bell('Ashe', 'Lulu'), other: bell('Ezreal', 'Morgana'), want: (o, p) => { const l = x => x.early.split(/(?<=\.) /).filter(t => key('Q').test(own(t))); return l(o).length > 0 && l(p).length > 0 && !l(o).some(t => l(p).includes(t)); }},
+  {id: 'Bard 11', group: 'Bard, đường và rừng', say: 'Vi tới gank: Vi khống chế trước, Q nối tiếp vì người bị giữ chân dễ trúng', d: bell('Ashe', 'Lulu'), want: o => mineIs(o.brief, 'Q', /gank/, /Vi/) && !/[Bb]ạn khống chế trước/.test(o.brief)},
+  {id: 'Bard 12', group: 'Bard, đảo đường', say: 'Annie ở đường giữa không có chiêu thoát: nói nên đảo sang giữa vì ai', d: bell('Ashe', 'Lulu', {mid: 'Annie'}), want: o => o.brief.split(/(?<=\.) /).some(l => /đường giữa/.test(l) && /Annie/.test(l))},
+
+  {id: 'Bard 13', group: 'Bard, nhiệm vụ', say: 'Địch nhiều người áp sát: việc của bạn là giữ Jinx', d: chime(TEAMS.physical), want: o => /Jinx/.test(o.title)},
+  {id: 'Bard 14', group: 'Bard, nhiệm vụ', say: 'Không giao việc kết liễu hay dồn sát thương', each: [chime({}), chime(TEAMS.tanks), chime(STILL), chime(STILL, LONE)], want: o => !/Kết liễu|Dồn sát thương|Dồn chiêu|Hạ tướng/.test(o.title)},
+
+  {id: 'Bard 15', group: 'Bard, giao tranh', say: 'Katarina, Miss Fortune, Fiddlesticks: giữ R hoặc Q để ngắt chiêu cuối', each: [chime({mid: 'Katarina'}), chime({dragon: 'Miss Fortune'}), chime({jungle: 'Fiddlesticks'})], want: o => mineIs(o.brief, 'QR', /ngắt/, /Katarina|Miss Fortune|Fiddlesticks/)},
+  {id: 'Bard 16', group: 'Bard, giao tranh', say: 'Nhiều người áp sát: R đóng băng họ lại, nêu tên', d: chime(TEAMS.physical), want: o => mineIs(o.fight, 'R', /Zed|Kha'Zix|Tryndamere|Pyke/)},
+  {id: 'Bard 17', group: 'Bard, giao tranh', say: 'Tuyến sau đứng yên: R trúng hai người mỏng, nêu cả hai tên', d: chime(STILL, LONE), want: o => o.fight.split(/(?<=\.) /).some(l => key('R').test(own(l)) && ['Annie', 'Ashe', 'Soraka'].filter(n => l.includes(n)).length > 1)},
+  {id: 'Bard 18', group: 'Bard, giao tranh', say: 'Đang đóng băng thì không nhận sát thương: nói dồn chiêu khi vùng vừa tan', d: chime(STILL, LONE), want: o => /tan|hết đóng băng|hết hiệu lực/.test(o.brief)},
+  {id: 'Bard 19', group: 'Bard, giao tranh', say: 'Giao tranh vẫn có việc cho Q, đúng điều kiện của nó', each: [chime(STILL, LONE), chime({})], want: o => mineIs(o.brief, 'Q', PINNED)},
+  {id: 'Bard 20', group: 'Bard, giao tranh', say: 'R không phải choáng hay hất tung, Q không chắc trúng', each: [chime({}), chime(STILL, LONE), chime(TEAMS.physical), chime(TEAMS.control)], want: o => !/(?<![\p{L}'])R(?: của bạn)? (?:làm choáng|hất tung|trói)|(?:làm choáng|hất tung) [^.]{0,30}bằng R(?! của \p{Lu})/u.test(o.brief)},
+  {id: 'Bard 21', group: 'Bard, giao tranh', say: 'Mỏng và không có chiêu lướt: không câu nào bảo áp sát hay lao vào', each: [chime({}), chime(TEAMS.tanks), chime(TEAMS.kiting), chime(STILL, LONE)], want: o => !/(?:^|[.,:;] |rồi |sau đó )(?:áp sát|lao vào)|(?<!\p{L})bạn (?:áp sát|lao vào)/iu.test(o.fight)},
+  {id: 'Bard 22', group: 'Bard, phối hợp', say: 'Chiêu có trễ của đồng đội trúng chắc khi R vừa tan: nêu một đồng đội', d: chime({}), want: o => mineIs(o.brief, 'R', /Ornn|Orianna|Jinx|Vi/)},
+  {id: 'Bard 23', group: 'Bard, giao tranh', say: 'Morgana ở đội địch: nhắc E che khống chế', d: chime({support: 'Morgana'}), want: o => names(o.brief, 'Morgana', 'E')},
+  {id: 'Bard 24', group: 'Bard, giao tranh', say: 'Hai đội trái ngược thì nhiệm vụ và cách giao tranh khác nhau', d: chime(TEAMS.physical), other: chime(STILL, LONE), want: (o, p) => o.frame !== p.frame && o.title !== p.title},
+  {id: 'Bard 25', group: 'Bard, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [chime({}), chime(TEAMS.tanks), chime(STILL, LONE)], want: o => !/Bard/.test(o.brief.replace(/Bard, hỗ trợ/, ''))},
+  {id: 'Bard 26', group: 'Bard ở đội địch', say: 'Gặp Bard: choáng của Q cần tường hoặc người thứ hai, nên dặn đứng xa tường', d: clash('Ashe', 'dragon', {support: 'Bard'}), want: o => o.brief.split(/(?<=\.) /).some(l => /Bard/.test(l) && /tường/.test(l))},
+];
+const BARD_LIVE = [
+  {id: 'Bard 40', group: 'Bard, trong trận', say: 'Zed mạnh: nói dùng chiêu nào giữ Zed khỏi Jinx, không bảo tránh đấu tay đôi', d: chime({mid: 'Zed'}), live: {foe: 'Zed'}, want: o => mineIs(`${o.now} ${o.fight}`, 'QR', /Zed/) && !/đấu tay đôi/.test(o.now)},
+  {id: 'Bard 41', group: 'Bard, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: chime(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(o.now, 'Malphite', 'R')},
+  {id: 'Bard 42', group: 'Bard, trong trận', say: 'Katarina mạnh: giữ R hoặc Q để ngắt chiêu cuối', d: chime({mid: 'Katarina'}), live: {foe: 'Katarina'}, want: o => mineIs(`${o.now} ${o.fight}`, 'QR', /Katarina/, /ngắt/)},
+  {id: 'Bard 43', group: 'Bard, trong trận', say: 'Ashe mạnh: nói cách bắt Ashe bằng Q hoặc R cùng đồng đội', d: chime(STILL), live: {foe: 'Ashe'}, want: o => mineIs(o.now, 'QR', /Ashe/)},
+  {id: 'Bard 44', group: 'Bard, trong trận', say: 'Đang yếu: đứng cạnh Jinx, không tự mở giao tranh', d: chime(STILL, LONE), live: {self: 'behind'}, want: o => /Jinx/.test(o.now + o.fight) && !/Mở giao tranh khi/.test(o.fight)},
+  {id: 'Bard 45', group: 'Bard, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình', d: chime({}), live: {self: 'ahead'}, want: o => mineIs(o.now, 'QWER')},
+  {id: 'Bard 46', group: 'Bard, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: chime(TEAMS.tanks), other: chime(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  {id: 'Bard 47', group: 'Bard, trong trận', say: 'Kém hai người: mở đường hầm E để cả đội rút', d: chime({}), live: {away: ['Vi', 'Orianna']}, want: o => mineIs(o.fight, 'E', /rút|thoát|đường hầm/)},
+  {id: 'Bard 48', group: 'Bard, trong trận', say: 'Jinx mạnh: nói chiêu nào dành cho Jinx', d: chime({}), live: {ally: 'Jinx'}, want: o => mineIs(`${o.now} ${o.fight}`, 'QWER', /Jinx/)},
+];
+
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...AURORA, ...BARD, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...AURORA_LIVE, ...BARD_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

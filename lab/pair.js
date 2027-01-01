@@ -33,7 +33,7 @@ function oneWay(core, a, b) {
   // Giữ chân trước để chiêu giữ chân khó trúng của đồng đội chắc chắn trúng.
   // Không có chiêu chắc tay thì khống chế phải đủ điều kiện mới có vẫn tính khi đủ dài, nhưng kém hơn.
   const chain = kb.find(({key, f}) => key !== 'P' && has(f, 'root') && has(f, 'trap', 'shot') && has(f, 'trap', 'cond')), first = locks.filter(l => l.kind !== 'push').sort((m, n) => n.w - m.w)[0], maybe = first ?? x.locks.filter(l => l.kind !== 'push' && l.w >= 0.35).sort((m, n) => n.w - m.w)[0];
-  if (maybe && chain) add('chain', 2.5 * Math.min(1, 0.5 + maybe.w / 2) * (first ? 1 : 0.6) * (has(chain.f, 'trap') ? 1 : 0.65), maybe.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root');
+  if (maybe && chain) add('chain', 2.5 * Math.min(1, 0.5 + maybe.w / 2) * (first ? 1 : 0.6) * (has(chain.f, 'trap') ? 1 : 0.65), maybe.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root', maybe.kind === 'stasis' ? {still: true} : {});
   // Chiêu mạnh lên khi mục tiêu đang bị làm chậm hoặc đang bị trói: chậm thành trói, trói thành choáng.
   const rise = kb.find(({f}) => has(f, 'root') && has(f, 'stun') && has(f, 'cond')), bind = x.locks.find(l => l.kind === 'root' && !l.cond);
   // Làm chậm thì gần như tướng nào cũng có: chỉ tính chiêu chắc chắn trúng hoặc làm chậm thật nặng, và đủ một giây để chiêu nối tiếp tới nơi.
@@ -59,7 +59,8 @@ function oneWay(core, a, b) {
   const shield = ka.find(k => k.key !== 'P' && has(k.f, 'ally', 'mend') && has(k.f, 'shield', 'mend', 'mshield')) ?? ka.find(k => has(k.f, 'wall')) ?? null;
   if (!save && !speed) add('peel', 2 * (shield ? ramp(p.guard, 0.75, 0.95) : ramp(p.guard, 0.85, 1)) * frail * ramp(q.harm, 0.6, 0.9), shield?.key ?? null, null, shield ? has(shield.f, 'wall') ? 'wall' : 'shield' : null);
   // Khống chế chắc để đồng đội áp sát hoặc dồn sát thương.
-  if (first && comes) add('hold', 1.6 * ramp(p.grip, 0.5, 0.85) * ramp(q.harm, 0.55, 0.85) * Math.max(ramp(q.burst, 0.4, 0.8), ramp(q.reach, 0.3, 0.7)), first.key, null, q.near && q.reach > q.burst ? 'reach' : 'burst');
+  // Ngưng đọng thì không nhận sát thương, nên không phải lúc để dồn chiêu.
+  if (first && first.kind !== 'stasis' && comes) add('hold', 1.6 * ramp(p.grip, 0.5, 0.85) * ramp(q.harm, 0.55, 0.85) * Math.max(ramp(q.burst, 0.4, 0.8), ramp(q.reach, 0.3, 0.7)), first.key, null, q.near && q.reach > q.burst ? 'reach' : 'burst');
   return out;
 }
 /** Những chỗ ăn khớp của hai tướng, mạnh nhất đứng trước. `who[0]` là người tạo điều kiện bằng chiêu `by`, `who[1]` là người hưởng lợi bằng chiêu `to`; `how` nói rõ hơn cách ăn khớp; `bound`: chỉ có giữa hai người đi cùng đường, vì chiêu này chỉ dùng được với một đồng đội đã chọn từ đầu trận (`oath`). */

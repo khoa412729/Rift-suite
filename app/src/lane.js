@@ -2,7 +2,8 @@
 import {brief, coreOf, own} from './tell.js';
 import {STORED, VERB} from './fight.js';
 import {attaches} from '../../lab/aid.js';
-import {botPlan, bowPlan, chainOf, lanePlan, raidPlan, roamPlan} from '../../lab/lane.js';
+import {join} from './base.js';
+import {botPlan, bowPlan, chainOf, lanePlan, pinchPlan, raidPlan, roamPlan} from '../../lab/lane.js';
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
 /** Câu bảo mình dùng một chiêu. */
@@ -45,6 +46,29 @@ function streamLines({stream: {key, lure, kind, cut, clear, comes, out: slip}, s
   if (!out.length && live && later) return [`Khi ${foe} đã dùng R, ${hold}.`];
   return out.length ? out.slice(0, 2) : [`${upper(hold)}${wild ? '' : ` mỗi khi ${foe} tiến lên ăn lính`}.`];
 }
+/** Khống chế của địch chỉ có khi mình đứng gần tường, hoặc đứng gần tường hay ngay sau một mục tiêu khác. */
+export const wallLine = ({key, wall}, foe, wild) => wall === 'slam' ? `Không đứng gần tường khi ${foe} còn ${key}: bị đẩy trúng tường là bị choáng.` : `Không đứng gần tường hoặc ngay sau ${wild ? 'người khác' : 'lính'} khi ${foe} còn ${key}: trúng tiếp mục tiêu thứ hai mới gây choáng.`;
+/** Chiêu đáng tránh nhất của đối thủ, nói cho người đứng xa. */
+const riskLine = (top, foe, wild) => top.charge ? brief(`Giữ khoảng cách khi ${foe} còn ${top.key}: chiêu này áp sát rồi ${VERB[top.charge.kind]} ngay bằng ${top.charge.then}.`) : top.wall ? wallLine(top, foe, wild) : top.stops && !wild ? `Đứng sau lính để không trúng ${top.key} của ${foe}.` : top.dodge ? `Đứng ngoài tầm ${top.key} của ${foe} tới khi chiêu này đã dùng.` : `Chỉ tiến lên khi ${foe} đã dùng ${top.key}: chiêu này ${HURT[top.kind] ?? VERB[top.kind]}, không né được.`;
+/** Khống chế của mình chỉ có khi trúng tiếp tường hoặc người đứng phía sau: canh chỗ đứng của đối thủ, sau khi đối thủ hết chiêu chặn hoặc chiêu thoát. */
+function backLines({main: {key: tool, lock}, block, wall, slip, still, later, first, charge, sharp}, foe, {wild, live, told}) {
+  const line = wild ? 'người khác' : 'lính', spot = `${foe} đứng gần tường hoặc thẳng hàng với ${line}`, near = `lúc gần tường hoặc thẳng hàng với ${line}`, only = `lúc đó mới ${VERB[lock]}`, slow = live && later ? 'R' : slip, wait = (k, why) => brief(`Chờ ${foe} dùng ${k} rồi mới dùng ${mine(tool, k)} khi ${spot}: ${why}.`, `Chờ ${foe} dùng ${k} rồi mới dùng ${mine(tool, k)} ${near}: ${why}.`, `Chờ ${foe} dùng ${k} rồi mới dùng ${mine(tool, k)} ${near}.`);
+  const act = block && !told(block) ? `Chờ ${foe} dùng ${block} rồi mới dùng ${mine(tool, block)}: chiêu này chặn ${wall ? 'mọi đạn bay tới' : `được ${VERB[lock]}`}.` : first ? `Nội tại của ${foe} chặn khống chế đầu tiên: ${tool} trúng lần đầu chỉ phá nội tại.` : slow && !told(slow) ? wait(slow, only) : still && !(live && later) ? brief(`${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát: dùng ${tool} khi ${spot} để ${VERB[lock]}.`, `${foe} không có chiêu thoát: dùng ${tool} ${near} để ${VERB[lock]}.`) : `Dùng ${tool} khi ${spot}: ${only}.`;
+  const top = charge ? {key: charge.key, charge, w: 2} : sharp[0], risk = top && top.w >= WORTH && !(block === top.key || slow === top.key) && !told(top.key) && riskLine(top, foe, wild);
+  return (top?.w > 0.6 ? [risk, act] : [act, risk]).filter(Boolean);
+}
+/** Cũng loại khống chế đó ở đường hai người: hai đối thủ đứng thẳng hàng thì trúng cả hai. */
+function pinchLines(data, draft, heard) {
+  const p = pinchPlan(coreOf(data), draft);
+  if (!p) return null;
+  const {key, kind, prey: {who: prey, wait}, other, guard, risk, mate, stock} = p, told = x => heard.includes(`${x.key} của ${x.who}`) || heard.includes(`${x.who} dùng ${x.key}`), verb = VERB[kind], with2 = other ? other.who : 'lính';
+  const spot = `gần tường hoặc thẳng hàng với ${with2}`, act = guard && !told(guard) ? brief(`Chờ ${guard.who} dùng ${guard.key} rồi mới dùng ${mine(key, guard.key)}, nhắm ${prey} khi đứng gần tường hoặc thẳng hàng với ${guard.who === prey ? with2 : guard.who}: lúc đó mới ${verb}.`, `Chờ ${guard.who} dùng ${guard.key} rồi mới dùng ${mine(key, guard.key)}, nhắm ${prey} khi đứng gần tường hoặc thẳng hàng với ${guard.who === prey ? with2 : guard.who}.`)
+    : wait ? brief(`Chờ ${prey} dùng ${wait} rồi mới dùng ${mine(key, wait)} khi ${prey} đứng ${spot}: lúc đó mới ${verb}.`, `Chờ ${prey} dùng ${wait} rồi mới dùng ${mine(key, wait)} lúc ${spot}.`) : other && !other.wait ? `${prey} và ${other.who} đều không có chiêu thoát: dùng ${key} khi hai người đứng thẳng hàng hoặc gần tường để ${verb}.`
+    : other?.block ? brief(`Dùng ${key} vào ${prey} khi ${spot} để ${verb}: ${other.who} còn ${other.wait} để chặn.`, `Dùng ${key} vào ${prey} khi ${spot}: ${other.who} còn ${other.wait} để chặn.`)
+    : other ? brief(`Dùng ${key} vào ${prey} khi ${spot} để ${verb}, chỉ nhắm ${other.who} khi ${other.who} đã dùng ${other.wait}.`, `Dùng ${key} vào ${prey} khi ${spot}, chỉ nhắm ${other.who} khi ${other.who} đã dùng ${other.wait}.`) : `${prey} không có chiêu thoát: dùng ${key} khi ${prey} đứng ${spot} để ${verb}.`;
+  const care = stock && brief(`Đặt sẵn ${stock.key} sau lưng ${mate ?? 'đồng đội'} từ trước: ${join(stock.by)} cấu rỉa mạnh, chiêu này cần ${stock.full} giây mới hồi đủ máu.`, `Đặt sẵn ${stock.key} sau lưng ${mate ?? 'đồng đội'} từ trước: chiêu này cần ${stock.full} giây mới hồi đủ máu.`);
+  return [act, risk && !told(risk) && !act.includes(`${risk.who} dùng ${risk.key}`) ? riskLine(risk, risk.who, false) : null, care].filter(Boolean);
+}
 /** Chờ địch hết chiêu áp sát rồi mới tiến lên. Còn chiêu lướt nào thì nói chiêu đó, không nói là đã hết. */
 const chaseLine = ({more, quick, ult}, foe, slip, tool) => {
   const wait = `Khi ${foe} đã dùng ${[slip, ...more].join(' và ')}, tiến lên dùng ${tool}`;
@@ -65,13 +89,14 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
   const apart = Boolean(then && (block || slip && slip !== top?.key || hop || gone)), again = then && still && !apart;
   // Có chiêu chặn khống chế thì dùng đúng lúc địch ra chiêu; chiêu bay thẳng chỉ gây sát thương thì tung một chiêu lấy lượt lướt để né.
   const {flow, jab, parry} = p, stand = parry && (guards === true || guards === parry.vs) && parry.vs !== block && !told(parry.vs) && brief(`Dùng ${mine(parry.key, parry.vs)} khi ${parry.vs} của ${foe} sắp trúng bạn để chặn hiệu ứng ${VERB[parry.kind]}, sau đó dùng ${mine(tool, parry.vs)} phản công.`, `Dùng ${mine(parry.key, parry.vs)} khi ${parry.vs} của ${foe} sắp trúng bạn để chặn hiệu ứng ${VERB[parry.kind]}.`), slide = flow && !net && jab && jab !== block && !told(jab) && (!top || top.key === jab || !VERB[top.kind]) && `Dùng ${mine(flow.spend, jab)} rồi lướt sang bên để né ${jab} của ${foe}: chiêu này bay thẳng.`;
-  const safe = stand || slide || top && !told(top.key) && (top.veil ? brief(`Dùng ${mine(top.veil, top.key)} để né ${top.key} của ${foe}: chiêu này phải chọn được mục tiêu.`) : dodge ? top.swing ? brief(`Dùng ${step} để lùi khi ${foe} dùng ${top.key}${after}.`, `Dùng ${step} để lùi khi ${foe} dùng ${top.key}.`) : brief(`Dùng ${mine(step, top.key === step ? null : top.key)} để né ${top.key} của ${foe}${after}.`, `Dùng ${step} để né ${top.key} của ${foe}, sau đó phản công.`)
+  const safe = stand || slide || top && !told(top.key) && (top.wall ? wallLine(top, foe, wild) : top.veil ? brief(`Dùng ${mine(top.veil, top.key)} để né ${top.key} của ${foe}: chiêu này phải chọn được mục tiêu.`) : dodge ? top.swing ? brief(`Dùng ${step} để lùi khi ${foe} dùng ${top.key}${after}.`, `Dùng ${step} để lùi khi ${foe} dùng ${top.key}.`) : brief(`Dùng ${mine(step, top.key === step ? null : top.key)} để né ${top.key} của ${foe}${after}.`, `Dùng ${step} để né ${top.key} của ${foe}, sau đó phản công.`)
     : top.dodge ? heard ? null : top.stops && !wild ? `Đứng sau lính để không trúng ${top.key} của ${foe}${again ? `, bước ra dùng ${mine(tool, top.key)} khi ${foe} vừa dùng xong` : ''}.` : `Giữ khoảng cách tới khi ${foe} đã dùng ${top.key}${apart ? '' : `, sau đó dùng ${mine(tool, top.key)}`}${again ? stuck : ''}.` : `Chỉ giao tranh khi ${foe} đã dùng ${top.key}: chiêu này ${HURT[top.kind] ?? VERB[top.kind]}, không né được.`);
   if (p.load) {
     const main = loadLines({...p, still, load: {...p.load, slip: p.load.slip ?? (live && later ? 'R' : null)}}, foe, {wild, live, told}), risk = top && ![block, gone, p.load.comes, p.load.slip].includes(top.key) && !told(top.key) && (top.stops && !wild ? `Đứng sau lính để không trúng ${top.key} của ${foe}.` : top.dodge ? `Đứng ngoài tầm ${top.key} của ${foe} tới khi chiêu này đã dùng.` : `Chỉ tiến lên khi ${foe} đã dùng ${top.key}: chiêu này ${HURT[top.kind] ?? VERB[top.kind]}, không né được.`);
     return [main[0], risk && (top.w > 0.6 || !main[1]) ? risk : main[1]].filter(Boolean);
   }
   if (p.stream) return streamLines(fled ? {...p, stream: {...p.stream, comes: null}} : p, foe, {wild, live, told});
+  if (p.main.back) return backLines(p, foe, {wild, live, told});
   // Đánh xa mà bị áp sát thì chịu luôn chiêu khống chế nối theo: chiêu áp sát là chiêu phải tránh trước mọi chiêu khác.
   if (p.charge && !told(p.charge.key)) return [brief(`Giữ khoảng cách khi ${foe} còn ${p.charge.key}: chiêu này áp sát rồi ${VERB[p.charge.kind]} ngay bằng ${p.charge.then}.`)];
   // `leap`: chiêu lướt của mình dùng để áp sát người đánh xa thì không còn để né.
@@ -122,7 +147,7 @@ function openerLines(data, draft, {even, heard}) {
 export function duoLines(data, draft, across, {losing = false, even = losing, heard = ''} = {}) {
   const {me, lane} = draft;
   if (!own(data, me)) return null;
-  const open = openerLines(data, draft, {even, heard});
+  const open = openerLines(data, draft, {even, heard}) ?? pinchLines(data, draft, heard);
   if (open) return open;
   const heat = n => { const p = lanePlan(coreOf(data), me, n, lane); return (p?.sharp[0]?.w ?? 0) + (p?.still ? 0.2 : 0); }, out = [];
   for (const n of [...across].sort((a, b) => heat(b) - heat(a))) { const l = laneLines(data, {me, lane}, n, {losing, heard: [heard, ...out].join(' ').trim()}); if (l?.length) out.push(l[0]); }
@@ -162,11 +187,11 @@ export function raidLine(data, draft, side) {
   return `Khi gank, ${act} rồi dồn sát thương${mate ? ` cùng ${mate}` : ''}${again ? `, trượt thì còn lượt ${key} thứ hai` : ''}.`;
 }
 
-const SIDE = {baron: 'đường Baron', dragon: 'đường Rồng'};
-/** Có chiêu tàng hình để đi lại: đẩy lính xong thì đảo sang đường nào, vì ai. */
+const SIDE = {baron: 'đường Baron', mid: 'đường giữa', dragon: 'đường Rồng'};
+/** Có chiêu tàng hình để đi lại, hoặc chiêu mở lối tắt: đẩy lính xong thì đảo sang đường nào, vì ai. */
 export function roamLine(data, draft) {
   const p = own(data, draft.me) ? roamPlan(coreOf(data), draft) : null;
   if (!p) return null;
-  const lead = `Đẩy lính xong, dùng ${p.key} tàng hình sang ${SIDE[p.to]}`, stuck = p.still ? `${p.foe} không có chiêu cơ động` : null, help = p.mate && p.kind ? (p.still ? `có ${p.mate} ${VERB[p.kind]} trước` : `${p.mate} ${VERB[p.kind]} được ${p.foe}`) : null;
+  const lead = p.tunnel ? `Khi ${draft.allies.dragon ?? 'xạ thủ'} đã đẩy lính vào trụ, dùng ${p.key} mở lối tắt sang ${SIDE[p.to]}` : `Đẩy lính xong, dùng ${p.key} tàng hình sang ${SIDE[p.to]}`, stuck = p.still ? `${p.foe} không có chiêu cơ động` : null, help = p.mate && p.kind ? (p.still ? `có ${p.mate} ${VERB[p.kind]} trước` : `${p.mate} ${VERB[p.kind]} được ${p.foe}`) : null;
   return brief(`${lead}: ${[stuck, help].filter(Boolean).join(', ')}.`, `${lead}: ${stuck ?? help}.`);
 }

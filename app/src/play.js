@@ -69,7 +69,7 @@ function opening(data, draft, r) {
   if (plan) return [taught, ...plan, roamLine(data, draft), plan.length > 1 && marks.every(x => !x) || /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? '') ? null : wave(data, us, across, marks, lane)].filter(Boolean).slice(0, 3);
   const lack = lane === 'support' ? supportLine(data, me, mate, across) : null, duo = !bot ? null : duoLines(data, draft, across, {losing: marks[0] + marks[1] < 0, even: marks[0] + marks[1] <= 0, heard: taught ?? ''}) ?? pairLines(data, me, across);
   // Tướng đã làm trọn: phần mở đầu nói dùng chiêu nào của mình trước ai, sau khi nói rõ mình thiếu gì cho đồng đội.
-  if (duo) return [taught, lack, ...(lack || taught ? [duo.find(l => MINE.test(l)) ?? duo[0]] : duo.slice(0, 2)), bowLine(data, draft, taught ?? ''), wave(data, us, across, marks, lane, {calm: true, hands: lane === 'support' ? mate ?? 'đồng đội' : null}), pairing].filter(Boolean).slice(0, 4);
+  if (duo) return [taught, lack, ...(lack || taught ? [duo.find(l => MINE.test(l)) ?? duo[0]] : duo.slice(0, 3)), bowLine(data, draft, taught ?? ''), wave(data, us, across, marks, lane, {calm: true, hands: lane === 'support' ? mate ?? 'đồng đội' : null}), pairing].filter(Boolean).slice(0, 4);
   const blocked = across.find(n => jungleReason(data, me, n)), extra = bot && !lack && blocked && !usual.includes(blocked + ' đã') ? laneLine(data, me, blocked) : null, first = taught ?? lack ?? (bot ? null : laneLine(data, me, across[0], usual)) ?? usual;
   // Tướng bám được vào đồng đội: lúc nào rời ra quan trọng hơn mọi câu khác về đường này.
   const ride = rideLane(data, draft, mate, across, marks);

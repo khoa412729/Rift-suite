@@ -265,3 +265,33 @@ test('lý do hạ một tướng mỏng: còn chiêu để thoát thì nêu chi�
   for (const d of drafts('Annie', 'mid', 12)) for (const t of matchOf(d).targets) if (t.why === 'Mỏng, gây nhiều sát thương.' && fleeOf(coreOf(data), t.name)) bad.push(t.name);
   assert.deepEqual([...new Set(bad)], []);
 });
+test('Bard mở lối tắt sang đường giữa: luôn nói vì sao, không có lý do thì bỏ câu đó', () => {
+  let n = 0;
+  for (const d of [match('support', 'Bard', ['Olaf', 'Maokai', 'Orianna', "Kog'Maw", null], ['Kennen', 'Poppy', 'Mel', "Kai'Sa", 'Ornn']), ...drafts('Bard', 'support', 40)]) for (const l of seen(d).all.filter(x => /lối tắt sang/.test(x))) { n++; assert.match(l, /: [^.]{8,}\.$/, `${d.id}: ${l}`); }
+  assert.ok(n > 10, `${n}`);
+});
+test('chiêu 1 của Bard chỉ làm choáng khi trúng tiếp mục tiêu thứ hai: đứng ngay sau lính là tự rơi vào thế đó', () => {
+  for (const [lane, me] of [['dragon', 'Ashe'], ['support', 'Alistar']]) {
+    const t = ready(match(lane, me, lane === 'dragon' ? ['Ornn', 'Vi', 'Orianna', null, 'Lulu'] : ['Ornn', 'Vi', 'Orianna', 'Jinx', null], ['Garen', 'Lee Sin', 'Annie', 'Jhin', 'Bard']));
+    assert.doesNotMatch(t, /[Đđ]ứng sau (?:lính|\p{Lu}[^.]*) để không trúng chiêu 1 của Bard/u, me);
+  }
+  assert.match(ready(match('dragon', 'Ashe', ['Ornn', 'Vi', 'Orianna', null, 'Lulu'], ['Garen', 'Lee Sin', 'Annie', 'Jhin', 'Bard'])), /Không đứng gần tường hoặc ngay sau lính khi Bard còn chiêu 1/);
+});
+test('chiêu đẩy vào tường mới choáng (Vayne, Poppy): dặn tránh tường, không dặn né', () => {
+  for (const [lane, us, them, who] of [['dragon', ['Ornn', 'Vi', 'Orianna', null, 'Lulu'], ['Garen', 'Lee Sin', 'Annie', 'Vayne', 'Soraka'], 'Vayne'], ['baron', [null, 'Vi', 'Orianna', 'Jinx', 'Lulu'], ['Poppy', 'Lee Sin', 'Annie', 'Jhin', 'Soraka'], 'Poppy']]) {
+    const d = match(lane, lane === 'baron' ? 'Aatrox' : 'Ashe', us, them), t = `${ready(d)}\n${card(d, who)}`;
+    assert.match(t, new RegExp(`[Kk]hông đứng gần tường[^.]*${who}`), t);
+  }
+});
+test('ngưng đọng thì không ai nhận sát thương: không câu nào bảo dồn chiêu vào người đang ngưng đọng', () => {
+  const bad = [];
+  const look = (d, l) => { for (const x of l) if (/ngưng đọng/.test(x) && /(?:rồi|và) dồn|nối tiếp|để [^.]*dồn sát thương/.test(x)) bad.push(`${d.id}: ${x}`); };
+  for (const d of drafts('Bard', 'support', 40)) { look(d, seen(d).all); for (const state of [{self: 'ahead'}, {self: 'behind'}, {foe: Object.values(d.enemies)[1]}]) look(d, live(d, state)); }
+  for (const [me, lane] of [['Ashe', 'dragon'], ['Annie', 'mid'], ['Amumu', 'jungle']]) for (const d of drafts(me, lane, 12)) { const x = {...d, allies: {...d.allies, support: 'Bard'}}; if (![...Object.values(d.allies), ...Object.values(d.enemies)].includes('Bard')) look(x, seen(x).all); }
+  assert.deepEqual(bad, []);
+});
+test('đi đường mà cần chiêu cuối thì nói rõ từ cấp 5', () => {
+  const bad = [];
+  for (const [me, lane] of [['Bard', 'support'], ['Alistar', 'support'], ['Ashe', 'dragon']]) for (const d of drafts(me, lane, 30)) for (const l of seen(d).early) if (/đặt bẫy|trói ngay|nối tiếp/.test(l) && /chiêu cuối/.test(l) && !/cấp 5|gank/.test(l)) bad.push(`${d.id}: ${l}`);
+  assert.deepEqual(bad, []);
+});

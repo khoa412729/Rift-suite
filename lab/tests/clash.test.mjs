@@ -271,3 +271,10 @@ test('chiêu lướt hồi lại khi hạ gục, chiêu cuối tạo vùng để
   const d = at(DIVE).bomb; assert.deepEqual([d.zone, d.dive], [true, true]);
   assert.equal(plan('mid', put('mid', 'Ahri'), ['Garen', 'Lee Sin', 'Orianna', 'Ashe', 'Soraka']).renew, null); assert.equal(goOf(core, 'Caitlyn'), null, 'bật lùi không phải áp sát');
 });
+test('chiêu cuối làm cả nhóm ngưng đọng: mỗi trận đúng một việc', () => {
+  const at = foes => clashPlan(core, {me: 'Bard', lane: 'support', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx'}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Annie', dragon: 'Ashe', support: 'Soraka', ...foes}}).freeze;
+  const calm = at({}); assert.deepEqual([calm.halt, calm.dive, calm.on.slice().sort()], [null, false, ['Annie', 'Ashe']]);
+  const cut = at({mid: 'Katarina'}); assert.deepEqual([cut.halt.who, cut.halt.key], ['Katarina', 'R']);
+  const dive = at({baron: 'Camille', jungle: 'Zed', mid: 'Fizz'}); assert.ok(dive.dive && dive.on.length === 2 && !dive.halt);
+  assert.equal(clashPlan(core, {me: 'Lulu', lane: 'support', allies: {baron: 'Ornn', dragon: 'Jinx'}, enemies: {baron: 'Garen', mid: 'Annie'}}).freeze, null);
+});

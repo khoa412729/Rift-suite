@@ -8,6 +8,8 @@ const data = loadData(), LANES = {baron: 'đường Baron', jungle: 'đi rừng'
 const SPARE = {baron: 'Garen', jungle: 'Lee Sin', mid: 'Syndra', dragon: 'Jhin', support: 'Nami'}, HOME = {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'};
 /** Trận của `me`; tướng đang chơi có sẵn trong đội hình mẫu thì chỗ đó đổi sang người khác. */
 const game = (me, lane, foes = {}) => { const d = clash(me, lane, foes); for (const l of Object.keys(SPARE)) if (d.enemies[l] === me) d.enemies[l] = SPARE[l]; return d; };
+/** Món gỡ khống chế cho đồng đội, theo Core. */
+const frees = n => /\bally cleanse\b/.test(data.core.items[n] ?? '');
 const gives = kind => n => Boolean(data.items[n]?.gives.includes(kind)), GO = /Kết liễu|Dồn sát thương|Dồn chiêu|Hạ tướng/;
 
 /** Còn lại chiêu của chính mình sau khi bỏ mọi chỗ nói về chiêu của người khác. */
@@ -41,7 +43,8 @@ export function liveCases(me, lane) {
   // Bộ đồ gốc đã có món giảm hồi máu làm món đầu thì đề về món đó không còn ý nghĩa.
   const cures = !gives('antiheal')(first);
   return [
-    say(1, 'mua tiếp', 'Syndra mạnh: món kế tiếp có kháng phép', TEAMS.magic, {foe: 'Syndra', bought: one}, o => gives('mr')(o.next)),
+    // Ban đầu chỉ nhận món có kháng phép. Sửa: hỗ trợ hồi máu không phải mục tiêu của Syndra, nên món gỡ choáng của Syndra cho xạ thủ cũng đúng.
+    say(1, 'mua tiếp', 'Syndra mạnh: món kế tiếp có kháng phép, hoặc gỡ được khống chế cho đồng đội', TEAMS.magic, {foe: 'Syndra', bought: one}, o => gives('mr')(o.next) || frees(o.next)),
     say(2, 'mua tiếp', 'Zed mạnh: món kế tiếp có giáp', TEAMS.physical, {foe: 'Zed', bought: one}, o => gives('armor')(o.next)),
     cures && say(3, 'mua tiếp', `${healer} mạnh: món kế tiếp giảm hồi máu`, heals, {foe: healer, bought: one}, o => gives('antiheal')(o.next)),
     cures && say(4, 'mua tiếp', 'Đã có món giảm hồi máu thì không khuyên món thứ hai', heals, {foe: healer, bought: [...one, Object.keys(data.items).find(n => gives('antiheal')(n) && gives(data.champions[me].dmg === 'ap' ? 'ap' : 'ad')(n))]}, o => heal(o).length === 1 && !gives('antiheal')(o.next)),

@@ -168,7 +168,8 @@ export const rules = part => { for (const me of DONE.filter((_, i) => i % 2 === 
     for (const m of all) for (const team of ['even', 'behind']) {
       const foe = m.them.find(x => x.role === m.draft.lane)?.name, said = now(m, {self: 'ahead', team, foe}), hunt = said.find(l => new RegExp(`[Bb]ắt ${foe}|dùng .+ hạ ${foe}`).test(l));
       if (!hunt) continue;
-      seen++; assert.match(hunt, /cùng (đồng )?đội|địch tiến tới trụ/i, hunt);
+      // Ban đầu chỉ nhận chữ "cùng đồng đội". Sửa: nêu đích danh người đi cùng còn rõ hơn.
+      seen++; assert.ok(/cùng (đồng )?đội|địch tiến tới trụ/i.test(hunt) || Object.values(m.draft.allies).some(n => hunt.startsWith(`Cùng ${n} `)), hunt);
       assert.ok(!said.some(l => /Không đấu tay đôi/.test(l)), said.join(' ‖ '));
     }
     // Tướng bám vào đồng đội không tự đi bắt ai.
