@@ -983,6 +983,7 @@ Ba đề được sửa. Đề 15 thêm điều kiện dùng chiêu cuối từ 
 - Chiêu cuối phải đứng yên để ngắm chỉ được dặn dùng khi người áp sát ở xa. Chiều ngược lại, người đang thấp máu gặp Caitlyn hay Akshan được dặn đứng sau tướng đỡ đòn.
 - Core có thêm hai từ `farhit` và `netted`: mục tiêu vừa trúng bẫy hoặc lưới thì đòn cường hóa bắn được từ xa gấp đôi. Câu giữ chiêu lùi và câu phối hợp lúc giao tranh có nói điều này.
 - Đường Rồng chỉ còn một chỗ trống thì câu nối chiêu với đồng đội đứng trước câu về tốc độ dọn lính. Hỗ trợ chỉ khống chế chắc bằng chiêu cuối nhưng có chiêu móc, như Nautilus, thì nối theo chiêu móc ngay từ đầu trận.
+- Hai câu về Baron từng đọc y hệt nhau ở phần lớn số trận nay nêu tên người đi rừng địch: cắm mắt để biết người đó tới lúc nào, và người đó vắng mặt thì lấy Baron an toàn hơn.
 - Một câu về lối đánh bị cắt cụt ("Phía sau khi địch đang lấy Rồng.") khi đội không có ai áp sát được, nay đã trọn câu.
 
 Bốn đề được sửa. Đề 1 xếp nhầm Draven rồi Kog'Maw vào nhóm đánh gần hơn hẳn, nay dùng Sivir. Đề 9 cấm cả chiêu cuối của Sona, trong khi chiêu đó làm choáng thật. Đề 10 chấm nhầm chiêu của người khác. Đề 29 có cả Akshan ở đường giữa, nơi không gặp Caitlyn, nay thay bằng một cặp đường Rồng có Leona. Hàm chấm chung trước đây tính "bạn đặt bẫy" là việc của đồng đội. Hai câu viết sẵn cũng được sửa: cặp Caitlyn và Jinx, và lý do chọn trước Zeri (tầm đánh của Zeri xa hơn Caitlyn).
