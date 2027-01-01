@@ -128,3 +128,14 @@ test('nối chiêu cuối: khống chế quá ngắn, hoặc làm địch không
   assert.equal(follow('Amumu', 'Miss Fortune').how, 'stun');
   assert.equal(follow('Lillia', 'Aurora').how, 'sleep');
 });
+
+test('hai cách phối hợp chủ dự án xác nhận trong game: khống chế của đồng đội cộng dấu cho Kai\'Sa, Yasuo nối R sau R của Diana', () => {
+  has('Diana', 'Yasuo', 'air', 'R', 'R');
+  assert.equal(pair(core, 'Diana', 'Yasuo').find(x => x.id === 'air').how, 'airborne');
+  for (const a of ['Jarvan IV', 'Leona', 'Nautilus', 'Ashe', 'Malphite', 'Rakan']) has(a, "Kai'Sa", 'mark', null, 'R');
+  // Người không khống chế được, hoặc không phải người mở giao tranh, thì không tạo được thời cơ cho R.
+  for (const a of ['Soraka', 'Master Yi', 'Sivir']) assert.ok(!pair(core, a, "Kai'Sa").some(x => x.id === 'mark'), a);
+  // Đi từ dữ kiện của chiêu, không theo tên: chỉ chiêu cuối cần dấu mới được lợi; chiêu kéo khác chưa ai xác nhận nên Yasuo chưa nối được.
+  for (const b of NAMES) if (b !== "Kai'Sa") assert.ok(!pair(core, 'Leona', b).some(x => x.id === 'mark'), b);
+  for (const a of ['Orianna', 'Swain', 'Darius']) assert.ok(!pair(core, a, 'Yasuo').some(x => x.id === 'air'), a);
+});

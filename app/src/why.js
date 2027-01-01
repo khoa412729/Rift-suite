@@ -76,7 +76,7 @@ export const joinText = {
 
 /** Hai tướng cùng đội phối hợp thế nào; `a` tạo điều kiện, `b` hưởng lợi. */
 const WITH = {
-  air: ({by, how}, a, b) => `${a} ${how === 'knockup' ? 'hất tung' : 'đẩy văng địch'} bằng ${by}, ${b} nối R.`, ball: (x, a, b) => `${b} đặt quả cầu lên ${a}, dùng R khi ${a} áp sát.`,
+  air: ({by, how}, a, b) => how === 'airborne' ? `${a} dùng ${by} trúng địch, ${b} nối R.` : `${a} ${how === 'knockup' ? 'hất tung' : 'đẩy văng địch'} bằng ${by}, ${b} nối R.`, mark: ({by, to}, a, b) => `${a} khống chế bằng ${by} để tạo dấu, ${b} dùng ${to} bay tới.`, ball: (x, a, b) => `${b} đặt quả cầu lên ${a}, dùng R khi ${a} áp sát.`,
   follow: ({by, how}, a, b) => how === 'cage' ? `${a} giam địch bằng R, ${b} nối R.` : how === 'pull' ? `${a} kéo địch vào một chỗ bằng ${by}, ${b} nối R.` : how === 'slow' ? `${a} làm chậm mạnh cả nhóm bằng ${by}, ${b} nối R.` : `${a} khống chế cả nhóm bằng ${by}, ${b} nối R.`, escort: ({how}, a, b) => how === 'save' ? `${b} dùng R bảo vệ ${a} khi áp sát.` : `${a} áp sát trước, ${b} dùng R bay theo.`,
   chain: ({by, to, how, still, hook}, a, b) => hook ? `${a} kéo bằng ${hook}${by ? ` rồi nối ${by}` : ''}, ${b} ${how === 'trap' ? `đặt bẫy ${to}` : `dùng ${to} trói`} tiếp.` : still ? how === 'trap' ? `${b} đặt bẫy ${to} dưới chân địch đang ngưng đọng vì ${by} của ${a}.` : `${b} chờ hết ngưng đọng từ ${by} của ${a} rồi dùng ${to} trói ngay.` : how === 'trap' ? `${a} khống chế bằng ${label(by)}, ${b} đặt bẫy ${to} nối tiếp.` : `${a} khống chế bằng ${label(by)}, ${b} dùng ${to} trói nối tiếp.`,
   deepen: ({by, to, how}, a, b) => how === 'stun' ? `${a} trói địch bằng ${label(by)}, ${b} nối ${to} để làm choáng.` : `${a} làm chậm địch bằng ${label(by)}, ${b} nối ${to} để trói.`,

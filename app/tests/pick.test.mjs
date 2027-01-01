@@ -22,6 +22,16 @@ test('14 mẫu xếp hạng của app cũ, cả khi tính lẫn không tính t�
   }
 });
 
+test('gợi ý nghiêng về tướng đang mạnh nhưng vẫn tính hợp trận (chủ dự án chọn ngày 01/01/2027)', () => {
+  // Trước đây tướng đứng đầu chỉ hơn mức 50% khoảng 0,9 điểm; gợi ý mà bỏ qua đội hình địch thì cũng không đạt.
+  let edge = 0, hits = 0, n = 0;
+  for (let i = 0; i < 150; i++) {
+    const d = randomDraft(i + 9000, {me: false, full: true}), [{name, row}] = suggestPicks(data, d).picks;
+    n++; edge += row ? (row[0] - 50) * row[1] / (row[1] + 3) : -1; hits += data.counters.some(c => c.by === name && Object.values(d.enemies).includes(c.vs));
+  }
+  assert.ok(edge / n > 1.3, `hơn mức 50%: ${(edge / n).toFixed(2)}`); assert.ok(hits / n > 0.4, `khắc ít nhất một địch: ${hits}/${n}`);
+});
+
 test('khắc chế cùng đường nặng hơn khác đường', () => {
   const s = lane => scorePick(data, draft({lane: 'baron', enemies: {[lane]: 'Tryndamere'}}), 'Malphite').score;
   assert.ok(s('baron') > s('jungle'));

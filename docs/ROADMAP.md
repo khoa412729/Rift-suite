@@ -863,7 +863,7 @@ Chủ dự án giao ngày 01/01/2027: nghiên cứu, sửa và kiểm định ph
 - Khắc chế nhỏ hơn cảm giác: sau khi trừ sức mạnh riêng, một cặp cùng đường lệch thật khoảng 1,8 điểm phần trăm ở đường Baron, 1,5 ở đường giữa, 0,8 ở đường Rồng và hỗ trợ. Các cặp trong bảng khắc chế lệch trung bình khoảng 0,8.
 - Đã thử và loại: mô hình thống kê trên 36 chỉ số (tương quan 0,13 khi gặp tướng lạ, Lab khoảng 0,20), khớp kèm số liệu trận, trọng số riêng theo đường, bộ chiêu theo đường, chống thiên lệch bằng trọng số nghịch.
 
-**Phối hợp: giữ nguyên.** Bỏ thử từng luật thì không luật nào gây hại. Luật "tăng tốc chạy cho đồng đội đánh gần" có dấu dương nhưng khoảng tin cậy còn chứa 0 (cùng đường −0,27 đến +2,58; khác đường −0,15 đến +0,77), nên chưa đưa vào. 13 cặp trong bảng vẫn chưa có luật nào giải thích.
+**Phối hợp: giữ nguyên.** Bỏ thử từng luật thì không luật nào gây hại. Luật "tăng tốc chạy cho đồng đội đánh gần" có dấu dương nhưng khoảng tin cậy còn chứa 0 (cùng đường −0,27 đến +2,58; khác đường −0,15 đến +0,77), nên chưa đưa vào. Lúc đó 13 cặp trong bảng chưa có luật nào giải thích.
 
 **Cả đội: hai luật vào app** (`lab/team.js`).
 
@@ -880,9 +880,18 @@ Chủ dự án giao ngày 01/01/2027: nghiên cứu, sửa và kiểm định ph
 - Gói mở để xác nhận có bốn luật. Hai luật không lặp lại nên đã bỏ: người đỡ đòn thứ ba (z 4,4 ở 2024, 0,3 khi xác nhận) và đội toàn tướng đánh xa (z 2,4 và −0,6). Giao thức không ghi trước là xét từng luật, và số trong bảng được tính lại trên chính các bộ đã mở, sau khi bỏ hai luật đó và giảm hệ số.
 - Dùng 123.792 trận có đủ mười tướng mà Core biết. Nguồn: EUW 2024 của renecotyfanboy (MIT), NA 2025 của californianbill (CC0), 16.18 của JavierVeny (CC BY 4.0). Đây là League PC, chưa kiểm được trên trận Tốc Chiến.
 
+**Gợi ý nghiêng về tướng đang mạnh** (chủ dự án chọn ngày 01/01/2027, với điều kiện cách này hợp lý hơn; `STRONG` và `FIT` trong `app/src/pick.js`). Điểm khắc chế và phối hợp từng được tính nặng gấp ba tới sáu lần mức ảnh hưởng thật so với khoản tỉ lệ thắng. Nay tỉ lệ thắng, tăng giảm của bản cập nhật và tướng tủ nặng gấp 2,5 lần so với trước, tính trên phần hợp trận (khắc chế, phối hợp, đội hình).
+
+- *Kiểm trên trận thật:* mỗi đội lấy ngẫu nhiên một người, chấm khi đã biết cả mười tướng, rồi xem bên điểm cao hơn có thắng không. Bảng tỉ lệ thắng lấy từ các trận khác. Độ chính xác (AUC, 0,5 là đoán mò) trên 123.792 trận League PC: cách cũ 0,5200; 2,5 lần 0,5232; 4 lần 0,5240; chỉ nhìn tỉ lệ thắng 0,5192; chỉ nhìn hợp trận 0,5156. Chênh lệch của mức 2,5 so với cũ là +0,0032 (+0,0022 đến +0,0044).
+- *Giới hạn:* phần hơn đến từ bộ 2024 (+0,0046). Hai bộ nhỏ hơn không hơn không kém: +0,0008 (−0,0014 đến +0,0030) và +0,0002 (−0,0030 đến +0,0033). Mức hợp nhất nằm khoảng 2 tới 6 tùy bộ, nên lấy gần đầu nhẹ. Chưa có trận Tốc Chiến để kiểm.
+- *Tướng đang mạnh ở Tốc Chiến có giữ được sức mạnh không:* so hai bảng Tencent ngày 23 và 27/12/2026, 181 dòng tương quan 0,75. Trong 33 tướng từng thắng trên 51,5%, 30 tướng vẫn trên 50%. Hai bảng chỉ cách bốn ngày và có thể chung một phần số trận.
+- *Gợi ý đổi ra sao:* trên 400 lượt chọn, tướng đứng đầu hơn mức 50% trung bình 1,61 điểm (trước là 0,87), 56% khắc ít nhất một địch (trước là 69%). Chỗ thiếu của đội được bù 245/365 (trước là 238). Số tướng khác nhau từng đứng đầu giảm, nhiều nhất ở đường giữa: 11 còn 5.
+- *Không đổi:* bước cấm, phần đoán lượt địch và câu lý do. Ai muốn nghiêng về hợp trận thì chọn mức "Thấp" ở "Mức ưu tiên tỉ lệ thắng": phần tỉ lệ thắng khi đó gần bằng mức cũ.
+
+**Hai cách phối hợp chủ dự án xác nhận trong game** (01/01/2027): khống chế của đồng đội cộng dấu cho Kai'Sa nên R có mục tiêu (`teammark`, luật `mark`), và Yasuo nối được R sau R của Diana (`airborne`). Lab xếp hạng bảng phối hợp từ 0,728 lên 0,742. Hai cặp này nằm trong 13 cặp chưa có luật nào giải thích, nên mức tăng không phải phép kiểm độc lập.
+
 **Phát hiện để ngỏ:**
 
-- Điểm khắc chế và phối hợp cao hơn mức ảnh hưởng thật khoảng ba tới sáu lần so với khoản tỉ lệ thắng. Các khoản này khá cân với nhau, nên thứ tự giữa chúng ít bị lệch, nhưng so với tỉ lệ thắng thì đang được tính nặng. Chưa đổi, vì đó là lựa chọn sản phẩm và chưa có số liệu Tốc Chiến.
 - Khoản "chọn sớm dễ bị khắc" đếm theo bảng. Số cặp được ghi chỉ tương quan 0,13 với mức dao động thật của tướng, nên khoản này yếu.
 - Chưa đọc mẫu WRstats. Một trang có khoảng 11 cặp, trung vị 222 trận. Muốn thấy được hiệu ứng cỡ 0,3 điểm phần trăm cần khoảng 800 cặp, tức hơn 70 trang, mà điều khoản của họ cấm thu thập tự động hàng loạt. Đọc vài trang thì không kết luận được gì.
 
