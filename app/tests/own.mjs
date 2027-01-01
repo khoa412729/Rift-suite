@@ -1,4 +1,5 @@
 // Các tướng đã được làm trọn mọi bước (`DONE` trong tell.js): những luật phải đúng trong mọi trận, tướng làm thêm sau này tự được kiểm tra.
+// Chia làm hai tệp `own-first.test.mjs` và `own-second.test.mjs`, mỗi tệp một nửa số tướng, để các phần của CI chạy song song.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES, randomDraft, stateOf} from './load.mjs';
@@ -28,7 +29,8 @@ const shown = m => [
   ...m.them.flatMap(({name}) => enemyCard(data, m, name).lines.map(l => l.text)), ...now(m, {self: 'ahead'}), ...now(m, {self: 'behind'}), ...now(m, {foe: m.them[0].name}), ...now(m, {foe: m.them[3].name}),
 ].filter(Boolean);
 
-for (const me of DONE) {
+/** Kiểm mọi luật cho một nửa số tướng: `part` 0 hoặc 1, lấy xen kẽ để hai nửa luôn gần bằng nhau. */
+export const rules = part => { for (const me of DONE.filter((_, i) => i % 2 === part)) {
   const all = matches(me, 90), core = coreOf(data), rides = attaches(core, me), melee = unit(core, me, []).range < 380;
   // Người gây sát thương đều từ xa có hơn nửa sát thương từ đòn đánh, nên lời dặn ngừng đánh thường vẫn đúng với họ.
   const hits = Object.keys(data.builds[me]).some(l => LANES.includes(l) && styleOf(core, me, l) === 'shoot') || leansOnAttacks(core, me);
@@ -166,7 +168,8 @@ for (const me of DONE) {
     for (const m of all) for (const team of ['even', 'behind']) {
       const foe = m.them.find(x => x.role === m.draft.lane)?.name, said = now(m, {self: 'ahead', team, foe}), hunt = said.find(l => new RegExp(`[Bb]ắt ${foe}|dùng .+ hạ ${foe}`).test(l));
       if (!hunt) continue;
-      seen++; assert.match(hunt, /cùng (đồng )?đội|địch tiến tới trụ/i, hunt);
+      // Ban đầu chỉ nhận chữ "cùng đồng đội". Sửa: nêu đích danh người đi cùng còn rõ hơn.
+      seen++; assert.ok(/cùng (đồng )?đội|địch tiến tới trụ/i.test(hunt) || Object.values(m.draft.allies).some(n => hunt.startsWith(`Cùng ${n} `)), hunt);
       assert.ok(!said.some(l => /Không đấu tay đôi/.test(l)), said.join(' ‖ '));
     }
     // Tướng bám vào đồng đội không tự đi bắt ai.
@@ -185,4 +188,4 @@ for (const me of DONE) {
       for (const t of back) assert.doesNotMatch(t, /chờ đủ trang bị|^Chủ động/, back.join(' ‖ '));
     }
   });
-}
+} };

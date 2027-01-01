@@ -77,7 +77,7 @@ export const joinText = {
 const WITH = {
   air: ({by, how}, a, b) => `${a} ${how === 'knockup' ? 'hất tung' : 'đẩy văng địch'} bằng ${by}, ${b} nối R.`, ball: (x, a, b) => `${b} đặt quả cầu lên ${a}, dùng R khi ${a} áp sát.`,
   follow: ({by, how}, a, b) => how === 'cage' ? `${a} giam địch bằng R, ${b} nối R.` : how === 'pull' ? `${a} kéo địch vào một chỗ bằng ${by}, ${b} nối R.` : `${a} khống chế cả nhóm bằng ${by}, ${b} nối R.`, escort: ({how}, a, b) => how === 'save' ? `${b} dùng R bảo vệ ${a} khi áp sát.` : `${a} áp sát trước, ${b} dùng R bay theo.`,
-  chain: ({by, to, how}, a, b) => how === 'trap' ? `${a} khống chế bằng ${label(by)}, ${b} đặt bẫy ${to} nối tiếp.` : `${a} khống chế bằng ${label(by)}, ${b} dùng ${to} trói nối tiếp.`,
+  chain: ({by, to, how, still}, a, b) => still ? how === 'trap' ? `${b} đặt bẫy ${to} dưới chân địch đang ngưng đọng vì ${by} của ${a}.` : `${b} chờ hết ngưng đọng từ ${by} của ${a} rồi dùng ${to} trói ngay.` : how === 'trap' ? `${a} khống chế bằng ${label(by)}, ${b} đặt bẫy ${to} nối tiếp.` : `${a} khống chế bằng ${label(by)}, ${b} dùng ${to} trói nối tiếp.`,
   deepen: ({by, to, how}, a, b) => how === 'stun' ? `${a} trói địch bằng ${label(by)}, ${b} nối ${to} để làm choáng.` : `${a} làm chậm địch bằng ${label(by)}, ${b} nối ${to} để trói.`,
   empower: ({by}, a, b) => `${a} dùng ${by} tăng sát thương đòn đánh cho ${b}.`, expose: ({by}, a, b) => `${a} đánh thường trước: sát thương phép của ${b} lên mục tiêu đó mạnh hơn.`,
   speed: ({by}, a, b) => by === 'P' ? `Nội tại của ${a} chia tốc độ đánh cho ${b}.` : `${a} dùng ${by} tăng tốc độ đánh cho ${b}.`, reach: ({by}, a, b) => `${a} dùng ${by} tăng tầm bắn cho ${b}.`, proc: (x, a, b) => `${b} đánh nhanh, kích hoạt choáng từ nội tại của ${a}.`,

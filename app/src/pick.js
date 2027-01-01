@@ -127,7 +127,7 @@ export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1
 
 /** Điểm mạnh nhất của một tướng khi chưa biết hai đội hình, đọc từ vai trò Lab tính. */
 export function strongAt(data, name, lane) {
-  const r = done(data, name) ? role(coreOf(data), name, lane) : null, said = !r ? null : avenges(coreOf(data), name) ? 'Hồi sinh được đồng đội khi hạ kẻ vừa hạ gục họ.' : r.guard >= 0.85 ? 'Bảo vệ đồng đội rất tốt.' : r.open >= 0.7 ? 'Mở giao tranh tốt cho đội.' : r.burst >= 0.8 ? 'Hạ nhanh mục tiêu mỏng.' : r.near && r.steady >= 0.5 ? 'Giao tranh càng lâu càng lợi.' : !r.near && r.steady >= 0.8 ? 'Gây sát thương liên tục từ xa.' : null;
+  const r = done(data, name) ? role(coreOf(data), name, lane) : null, said = !r ? null : avenges(coreOf(data), name) ? 'Hồi sinh được đồng đội khi hạ kẻ vừa hạ gục họ.' : r.guard >= 0.85 ? 'Bảo vệ đồng đội rất tốt.' : r.open >= 0.7 ? 'Mở giao tranh tốt cho đội.' : r.burst >= 0.8 ? 'Hạ nhanh mục tiêu mỏng.' : r.near && r.steady >= 0.5 ? 'Giao tranh càng lâu càng lợi.' : !r.near && r.steady >= 0.8 ? 'Gây sát thương liên tục từ xa.' : r.grip >= 0.85 ? 'Khống chế địch được lâu.' : null;
   return said ?? `${data.champions[name].role}.`;
 }
 

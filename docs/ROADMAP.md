@@ -28,9 +28,9 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 **Quyết định của chủ dự án sau [#80](https://github.com/khoa412729/Rift-suite/pull/80).** Tạm dừng trang bị tại `95fe22e` ([CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52873935674) đạt 4/4). Sau khi Riot phát hành bản 8.0 của Tốc Chiến, xử lý chung [các tồn đọng trang bị đã ghi trong Core](../core/README.md#giới-hạn-dữ-liệu-trang-bị-trước-80) với thay đổi của bản mới. Đo lại độ bao phủ, kiểm các cơ chế còn ước lượng và tương tác nhiều món. Giữ mốc 1.367/1.367 theo hướng thực tế và 1.365/1.367 theo cách chấm cũ để đối chiếu.
 
-**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
+**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora và Bard còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
 - Xem lại bộ đồ gốc, giày, ngọc, phép, bộ khi thắng thế, khi thua thế và bộ thứ hai theo 8.0.
-- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora cần viết đề mới.
+- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora và Bard cần viết đề mới.
 - Chấm lại cả đề trước trận và trong trận, vì câu mua món tiếp theo cũng đổi theo.
 
 ### Kiểm định Core từ #63 (30/12/2026, giờ Việt Nam)
@@ -123,6 +123,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Chủ dự án bỏ yêu cầu kiểm chứng trong game. Các câu yêu cầu thử, quay hay đo trong trận đã gỡ khỏi tài liệu này và `core/README.md`, chỗ nguồn còn mâu thuẫn ghi là giả định.
 - Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora ở chặng 8 làm xong cùng ngày, trừ trang bị.
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
+- Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Bard đã xong.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -634,14 +635,16 @@ Trước khi làm tiếp từng tướng, 576 chiêu và 144 nội tại trong C
 ### 8. Từng tướng một, theo thứ tự ABC (bắt đầu ngày 27/12/2026)
 Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng kế tiếp, mỗi tướng làm trọn cả app: lý do cấm và chọn, bước Sẵn sàng, tab Trong trận. Chặng này thay cho hai đề xuất cũ (Lab tính nhịp đi đường; bỏ dần nhãn gán tay): làm tới tướng nào thì tướng đó bỏ câu viết sẵn.
 
-**Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan và Alistar lại, các tướng sau làm theo cùng cách: chờ bản 8.0 vì bản đó có thể đổi nhiều món. Khi đó các tướng đã làm trước cũng được làm lại trang bị, xem [Đang ở đâu](#đang-ở-đâu). Cùng ngày, chủ dự án bảo làm tiếp hết các tướng bắt đầu bằng chữ A: sau Aurelion Sol còn Aurora, mỗi lúc một tướng. Từ chữ B trở đi thì chờ chủ dự án bảo.
+**Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan và Alistar lại, các tướng sau làm theo cùng cách: chờ bản 8.0 vì bản đó có thể đổi nhiều món. Khi đó các tướng đã làm trước cũng được làm lại trang bị, xem [Đang ở đâu](#đang-ở-đâu). Cùng ngày, chủ dự án bảo làm tiếp hết các tướng bắt đầu bằng chữ A: sau Aurelion Sol còn Aurora, mỗi lúc một tướng.
+
+**Chữ B (chủ dự án bảo làm ngày 01/01/2027):** Bard, Blitzcrank, Brand, Braum, mỗi lúc một tướng, mỗi tướng một lượt gộp. Trang bị cũng để sau bản 8.0. Từ chữ C trở đi thì chờ chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
 2. Đọc toàn bộ chữ app đưa ra cho mọi đường tướng đó đi, trước nhiều đội hình.
 3. Sửa Core và Lab theo nguyên tắc chung, không viết riêng cho một tướng; thêm tên tướng vào `DONE`.
 4. Qua bộ đề chung `yi-lab/common.mjs`: đi lệch vị trí ở mọi đường, và 18 tình huống giữa trận (mua tiếp món nào, ai vắng mặt, ai đang mạnh, bạn đang yếu). Tướng bám vào đồng đội như Yuumi có bộ đề riêng.
-5. Chạy lại mọi bộ đề cũ, `app/tests/own.test.mjs` và bộ kiểm tra màn hình.
+5. Chạy lại mọi bộ đề cũ, `app/tests/own.mjs` và bộ kiểm tra màn hình.
 
 | Tướng | Trước trận | Trong trận | Ghi chú |
 |---|---|---|---|
@@ -656,10 +659,11 @@ Cách làm cho mỗi tướng:
 | Ashe (Rồng) | 41/41 | 27/27 | Đề riêng, lần chấm đầu: 15/28 và 8/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Aurelion Sol (giữa) | 40/40 | 26/26 | Đề riêng, lần chấm đầu: 17/24 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Aurora (giữa) | 40/40 | 26/26 | Đề riêng, lần chấm đầu: 15/24 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Bard (hỗ trợ) | 38/38 | 27/27 | Đề riêng, lần chấm đầu: 11/26 và 7/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
-Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Yi: 77/79 trước trận, 58/59 trong trận; thêm đề "bạn đang yếu" thì 65/68. Bộ luật chung trong `own.test.mjs` khi áp cho cả bốn tướng hỏng 14 luật ở lần đầu.
+Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Yi: 77/79 trước trận, 58/59 trong trận; thêm đề "bạn đang yếu" thì 65/68. Bộ luật chung trong `own.mjs` khi áp cho cả bốn tướng hỏng 14 luật ở lần đầu.
 
 **Aatrox đã làm đổi những gì cho cả suite:**
 - Đi đường: Lab chỉ ra chiêu nào của đối thủ chặn, né hay thoát khỏi chiêu chính của mình, chiêu nào phải né trước (`lab/lane.js`). Chiêu kéo được xếp trên chiêu làm chậm.
@@ -804,7 +808,7 @@ Năm đề được sửa vì chấm nhầm. Đề 12 và 13 đạt nhầm nhờ
 - Aurelion Sol, Teemo và Ziggs có chiêu lướt nên bỏ thẻ "không có chiêu cơ động".
 - Hang hẹp chỉ tính chiêu cuối khống chế thật, mạnh nhất đứng trước. "Khó đẩy lính" chỉ nói khi đối thủ dọn lính nhanh hơn. "Mối đe dọa lớn nhất" chỉ dùng cho đúng người đó. Tướng mạnh về cuối trận mà đã mạnh thì không còn lời dặn gây áp lực từ đầu trận. Tướng có chiêu soi bản đồ vẫn được nhắc Mắt Kiểm Soát.
 
-Luật "cả đội đánh từ xa" trong `app/tests/own.test.mjs` cũng được sửa: mục "Cách thắng của địch" kể việc của địch nên không tính là lời dặn cho người chơi. Trước đây luật đạt chỉ vì mục đó nói nhầm vai.
+Luật "cả đội đánh từ xa" trong `app/tests/own.mjs` cũng được sửa: mục "Cách thắng của địch" kể việc của địch nên không tính là lời dặn cho người chơi. Trước đây luật đạt chỉ vì mục đó nói nhầm vai.
 
 Bỏ thẻ `immobile` sai làm lộ ra ba luật suy điều khác từ thẻ đó, nay dùng đúng dữ kiện: tướng mỏng đánh xa không cơ động được cảnh báo khi có từ ba người áp sát, đánh gần hay xa xét theo thẻ `ranged`, và lý do chọn mục tiêu nêu chiêu thoát của mọi tướng mỏng.
 
@@ -832,3 +836,15 @@ Mô phỏng từng mili giây, bảng sát thương cho người chơi xem, li�
 - **Con số của Lab là ước lượng.** Lab chỉ được tin ở mức so sánh, không phải con số tuyệt đối.
 - **Bộ trang bị gốc và danh sách mua thêm của Yi** dựa trên lối chơi phổ biến, chưa đối chiếu hết với tỉ lệ thắng thật.
 - **Core lỗi thời sau mỗi bản cập nhật của Riot** nếu chưa dán patch notes vào app.
+
+**Bard đã làm đổi những gì cho cả suite:**
+
+- Core có thêm bốn từ. `backstop`: khống chế chỉ có khi trúng tiếp tường hoặc người đứng phía sau (chiêu 1 của Bard). `slam`: choáng khi bị đẩy trúng tường (Vayne, Poppy). `both`: trúng cả đồng đội lẫn địch. `ripen`: đặt sẵn, đủ số giây mới có tác dụng cao nhất.
+- Ngưng đọng không còn được coi là lúc dồn sát thương, vì không ai trong vùng nhận sát thương. App từng khuyên nối chiêu vào người đang ngưng đọng và ghép Bard với Ornn để "ngưng đọng thêm". Nay mọi câu đều nói dồn chiêu khi hết ngưng đọng, kể cả khi Bard là đồng đội.
+- Chiêu cuối làm ngưng đọng cả nhóm có một việc mỗi trận (`freezeOf`): ngắt chiêu đứng vận, chặn những người cùng áp sát, hoặc giữ hai người mỏng cho đội kịp tới. Chiêu 1 nối ngay khi ngưng đọng vừa tan, lúc hai người còn đứng gần nhau.
+- Khống chế cần tường hoặc người đứng sau (`pinchPlan`): nói nhắm ai, canh lúc thẳng hàng với ai, chờ chiêu thoát hay chiêu chặn nào. Ở phía bị bắn, app không còn bảo đứng sau lính để né chiêu 1 của Bard, vì như vậy là tự rơi vào thế bị choáng. Gặp Vayne hoặc Poppy thì dặn tránh tường.
+- Hỗ trợ có chiêu mở lối tắt được chỉ lúc nào sang đường giữa và vì ai (`roamPlan`), và cả đội rút bằng lối đó khi kém người.
+- Tướng hỗ trợ bảo vệ có câu riêng khi đang mạnh, đang yếu và trước một tướng địch đang mạnh (`carePlan`). Trước đây chỉ Yuumi và tướng áp sát có.
+- Ở phần đi đường, cặp chiêu cần chiêu cuối nay ghi "Từ cấp 5".
+
+Một đề chung được sửa: gặp Syndra mạnh, món kế tiếp của hỗ trợ hồi máu không bắt buộc có kháng phép. Món gỡ khống chế cho đồng đội cũng đúng, vì người Syndra nhắm tới là xạ thủ.

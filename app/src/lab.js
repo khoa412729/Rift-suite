@@ -295,7 +295,8 @@ export function botLane(data, me, lane, mate, foes, marks) {
 /** Hai người cùng đường nối chiêu ra sao: cặp chiêu đặc biệt trước, sau đó là khống chế rồi dồn sát thương. */
 export function laneCombo(data, me, mate) {
   const [best] = combos(data, me, mate, me), lock = n => top(locksOf(data, n, {not: ['cond', 'push']}).filter(([s]) => s !== 'R'), 1)[0], mine = lock(me), theirs = lock(mate);
-  if (best) return best.text;
+  // Ở đường, cặp chiêu cần chiêu cuối chỉ dùng được từ cấp 5.
+  if (best) return /(?<![\p{L}'])R(?![\p{L}'])/u.test(best.text) ? `Từ cấp 5, ${best.text.replace(/^Bạn /, 'bạn ')}` : best.text;
   if (mine && isSquishyCarry(data, mate)) return `Bạn khống chế bằng ${mine}, ${mate} dồn sát thương ngay sau đó.`;
   return theirs && isSquishyCarry(data, me) ? `${mate} khống chế bằng ${theirs}, bạn dồn sát thương ngay sau đó.` : null;
 }
