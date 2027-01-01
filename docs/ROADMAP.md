@@ -641,7 +641,7 @@ Cách làm cho mỗi tướng:
 2. Đọc toàn bộ chữ app đưa ra cho mọi đường tướng đó đi, trước nhiều đội hình.
 3. Sửa Core và Lab theo nguyên tắc chung, không viết riêng cho một tướng; thêm tên tướng vào `DONE`.
 4. Qua bộ đề chung `yi-lab/common.mjs`: đi lệch vị trí ở mọi đường, và 18 tình huống giữa trận (mua tiếp món nào, ai vắng mặt, ai đang mạnh, bạn đang yếu). Tướng bám vào đồng đội như Yuumi có bộ đề riêng.
-5. Chạy lại mọi bộ đề cũ, `app/tests/own.test.mjs` và bộ kiểm tra màn hình.
+5. Chạy lại mọi bộ đề cũ, `app/tests/own.mjs` và bộ kiểm tra màn hình.
 
 | Tướng | Trước trận | Trong trận | Ghi chú |
 |---|---|---|---|
@@ -659,7 +659,7 @@ Cách làm cho mỗi tướng:
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
-Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Yi: 77/79 trước trận, 58/59 trong trận; thêm đề "bạn đang yếu" thì 65/68. Bộ luật chung trong `own.test.mjs` khi áp cho cả bốn tướng hỏng 14 luật ở lần đầu.
+Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Yi: 77/79 trước trận, 58/59 trong trận; thêm đề "bạn đang yếu" thì 65/68. Bộ luật chung trong `own.mjs` khi áp cho cả bốn tướng hỏng 14 luật ở lần đầu.
 
 **Aatrox đã làm đổi những gì cho cả suite:**
 - Đi đường: Lab chỉ ra chiêu nào của đối thủ chặn, né hay thoát khỏi chiêu chính của mình, chiêu nào phải né trước (`lab/lane.js`). Chiêu kéo được xếp trên chiêu làm chậm.
@@ -804,7 +804,7 @@ Năm đề được sửa vì chấm nhầm. Đề 12 và 13 đạt nhầm nhờ
 - Aurelion Sol, Teemo và Ziggs có chiêu lướt nên bỏ thẻ "không có chiêu cơ động".
 - Hang hẹp chỉ tính chiêu cuối khống chế thật, mạnh nhất đứng trước. "Khó đẩy lính" chỉ nói khi đối thủ dọn lính nhanh hơn. "Mối đe dọa lớn nhất" chỉ dùng cho đúng người đó. Tướng mạnh về cuối trận mà đã mạnh thì không còn lời dặn gây áp lực từ đầu trận. Tướng có chiêu soi bản đồ vẫn được nhắc Mắt Kiểm Soát.
 
-Luật "cả đội đánh từ xa" trong `app/tests/own.test.mjs` cũng được sửa: mục "Cách thắng của địch" kể việc của địch nên không tính là lời dặn cho người chơi. Trước đây luật đạt chỉ vì mục đó nói nhầm vai.
+Luật "cả đội đánh từ xa" trong `app/tests/own.mjs` cũng được sửa: mục "Cách thắng của địch" kể việc của địch nên không tính là lời dặn cho người chơi. Trước đây luật đạt chỉ vì mục đó nói nhầm vai.
 
 Bỏ thẻ `immobile` sai làm lộ ra ba luật suy điều khác từ thẻ đó, nay dùng đúng dữ kiện: tướng mỏng đánh xa không cơ động được cảnh báo khi có từ ba người áp sát, đánh gần hay xa xét theo thẻ `ranged`, và lý do chọn mục tiêu nêu chiêu thoát của mọi tướng mỏng.
 
