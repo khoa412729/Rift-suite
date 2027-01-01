@@ -1,5 +1,5 @@
 // Nên chọn ai, nên cấm ai. Hàm thuần: đưa dữ liệu và đội hình vào, nhận gợi ý kèm lý do ra.
-// Điểm tính theo cỡ "điểm phần trăm thắng"; mỗi khoản cộng trừ đều mang theo câu lý do của chính nó.
+// Điểm chỉ để so các lựa chọn với nhau, không phải tỉ lệ thắng: đo trên kết quả trận, một điểm ở phần khắc chế và phối hợp ứng với chưa tới một điểm phần trăm thắng (docs/ROADMAP.md, CSE). Mỗi khoản cộng trừ đều mang theo câu lý do của chính nó.
 
 import {LANES, LANE_VN, has, wordCount, cap, join, facing, lanesOf} from './base.js';
 import {against} from '../../lab/meet.js';
@@ -14,7 +14,7 @@ import {DEEP, combos, faceText, joinText} from './why.js';
 const TEXT_WORDS = 13;
 const MAIN = 0.8;
 /** Lab tính theo logit; nhân với SCALE thì một cặp chênh lệch ngang mức của bản chấm tay trước đây. Một lý do không vượt quá MOST, nhỏ hơn SMALL thì bỏ. */
-const SCALE = 0.66, MOST = 3, SMALL = 0.05;
+const SCALE = 0.85, MOST = 3, SMALL = 0.05;
 /** Lab chấm bất lợi từ mức này trở lên thì mới đáng dùng làm lý do cấm. */
 const TROUBLE = 0.8;
 
@@ -45,7 +45,7 @@ export function versus(data, name, lane, enemies) {
   }
   for (const x of against(coreOf(data), name, foes.map(([l, n]) => ({name: n, near: facing(l, lane) ? 1.5 : 1})), direct)) {
     const score = SCALE * Math.max(-MOST, cap(x.w, MOST));
-    if (Math.abs(score) >= SMALL) out.push({id: x.id, mine: x.mine, score, text: faceText(x), ...x.how ? {how: x.how} : {}, kind: score > 0 ? 'plus' : 'minus', ...x.id === 'suits' && !x.mine && !x.high || x.faint ? {vague: true} : {}, ...x.foes.length ? {names: x.foes.map(f => f.name)} : {}});
+    if (Math.abs(score) >= SMALL) out.push({id: x.id, mine: x.mine, score, text: faceText(x), ...x.how ? {how: x.how} : {}, kind: score > 0 ? 'plus' : 'minus', ...x.id === 'outrange' && !x.foes.length || x.id === 'suits' && !x.mine && !x.high || x.faint ? {vague: true} : {}, ...x.foes.length ? {names: x.foes.map(f => f.name)} : {}});
   }
   return out;
 }

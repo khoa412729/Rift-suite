@@ -113,10 +113,21 @@ test('cân bằng sát thương: đội càng lệch thì người bù càng đ�
   assert.equal(ids('Zed', 'mid', red).surplus.slight, false);
 });
 
-test('trùng vai: người đỡ đòn thứ ba, đội toàn tướng đánh xa và đội bốn tướng đánh gần đều bị trừ', () => {
-  const tanks = ['Ornn', null, 'Ahri', 'Jinx', 'Leona'];
-  assert.ok(ids('Amumu', 'jungle', tanks).crowded?.w < 0 && !ids('Lillia', 'jungle', tanks).crowded, JSON.stringify(ids('Amumu', 'jungle', tanks)));
-  assert.ok(ids('Lux', 'support', ['Teemo', 'Kindred', 'Ahri', 'Jinx', null]).distant?.w < 0);
-  assert.ok(ids('Yasuo', 'mid', ['Darius', 'Vi', null, 'Jinx', 'Leona']).melee?.w < 0 && !ids('Ahri', 'mid', ['Darius', 'Vi', null, 'Jinx', 'Leona']).melee);
-  for (const id of ['crowded', 'distant', 'melee']) assert.equal(ids('Amumu', 'jungle', ['Ornn', null, null, null, null])[id], undefined, 'mới biết một đồng đội thì chưa kết luận');
+test('tướng đánh gần thứ tư bị trừ; tướng đánh xa vào cùng chỗ đó thì không', () => {
+  const close = ['Darius', 'Vi', null, 'Jinx', 'Leona'];
+  assert.ok(ids('Yasuo', 'mid', close).melee?.w < 0 && !ids('Ahri', 'mid', close).melee);
+  assert.equal(ids('Yasuo', 'mid', ['Darius', 'Vi', null, 'Jinx', 'Lux']).melee, undefined, 'mới là người đánh gần thứ ba');
+  assert.equal(ids('Yasuo', 'mid', ['Darius', 'Vi', null, null, null]).melee, undefined, 'mới biết hai đồng đội thì chưa kết luận');
+});
+
+test('kết luận về đội không phụ thuộc thứ tự nhập đồng đội, và không có giá trị hỏng ở đội hình bất kỳ', () => {
+  const names = Object.keys(data.champions); let x = 7;
+  const draw = n => (x = (x * 48271) % 2147483647) % n;
+  for (let t = 0; t < 400; t++) {
+    const pool = names.slice(), take = () => pool.splice(draw(pool.length), 1)[0], lane = LANES[draw(5)], me = {name: take(), lane};
+    const mates = LANES.filter(l => l !== lane).filter(() => draw(5)).map(l => ({name: take(), lane: l})), foes = LANES.filter(() => draw(2)).map(l => ({name: take(), lane: l}));
+    const show = l => joins(core, me, l, foes).map(r => `${r.id} ${r.w.toFixed(6)}`).sort(), one = show(mates);
+    assert.deepEqual(show(mates.slice().reverse()), one);
+    assert.ok(one.every(s => Number.isFinite(Number(s.split(' ').pop())) && Math.abs(Number(s.split(' ').pop())) < 12), `${me.name} ${JSON.stringify(mates)}: ${one}`);
+  }
 });

@@ -199,7 +199,7 @@ test('chọn: không chê một chiêu khống chế là kém giá trị chỉ v
 test('cấm: cặp chưa có trong bảng khắc chế thì Lab nói chiêu nào gây khó cho tướng dự định', () => {
   const known = new Set(data.counters.map(c => `${c.by}|${c.vs}`)), ban = plan => suggestBans(data, {...draft({lane: 'mid'}), plan}, 8);
   assert.ok(!known.has('Morgana|Ahri'));
-  assert.match(ban('Ahri').find(b => b.name === 'Morgana').reasons[0].text, /^Gây khó cho Ahri: .*E của Morgana /);
+  assert.match(ban('Ahri').find(b => b.name === 'Morgana').reasons[0].text, /^Gây khó cho Ahri: E .*E của Morgana chặn/);
   for (const plan of ['Ahri', 'Orianna', 'Zed', 'Yasuo']) for (const b of ban(plan)) if (/^Gây khó/.test(b.reasons[0].text)) assert.ok(b.reasons[0].text.includes(plan) && !known.has(`${b.name}|${plan}`), b.reasons[0].text);
 });
 test('cấm: tướng bị cấm nhiều nhất phải được nhắc tới, kể cả khi tỉ lệ thắng của nó chỉ quanh 50%', () => {
@@ -280,4 +280,17 @@ test('người có chiêu móc giữ chân địch bằng chiêu móc, không ph
   for (const t of r) assert.doesNotMatch(t, /E giữ chân|[Kk]hó giữ chân địch bằng E/);
   const all = ['Ahri', 'Yasuo', 'Zed', 'Fizz'].flatMap(mid => scorePick(data, draft({lane: 'support', allies: {dragon: 'Jinx'}, enemies: {baron: 'Camille', jungle: "Kha'Zix", mid, dragon: 'Ezreal', support: 'Rakan'}}), 'Blitzcrank').reasons.map(x => x.text)).concat(r);
   assert.ok(all.some(t => /Q giữ chân|giữ chân địch bằng Q/.test(t)), all.join('\n'));
+});
+
+test('câu về đội khớp với điểm: khoản trừ nói điều thiếu, khoản cộng nói điều được bổ sung, ở đội hình bất kỳ', () => {
+  const seen = new Set();
+  for (let seed = 1; seed <= 250; seed++) {
+    const d = randomDraft(seed), r = scorePick(data, d, d.me ?? Object.values(d.allies).find(Boolean) ?? 'Ahri');
+    for (const x of r.reasons.filter(x => ['magic', 'physical', 'surplus', 'melee'].includes(x.id))) {
+      seen.add(x.id);
+      assert.equal(x.score > 0, ['magic', 'physical'].includes(x.id), `${seed} ${x.id} ${x.score}`);
+      assert.ok(wordCount(x.text) <= 25 && /thiên về|đánh gần/.test(x.text) === x.score < 0, x.text);
+    }
+  }
+  assert.ok(seen.has('surplus') && (seen.has('magic') || seen.has('physical')), [...seen].join());
 });

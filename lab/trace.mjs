@@ -7,11 +7,11 @@ import {fileURLToPath} from 'node:url';
 import {counterBench, held} from './bench.mjs';
 import {edge, meet} from './meet.js';
 
-/** Lý do ghi trong bảng khắc chế nói về điều nào của Lab. Từ khóa đọc từ chính các câu đó; không khớp từ nào thì để trống. `early`, `outrange` và `dive` là những lý do Lab chưa có điều nào tương ứng. */
+/** Lý do ghi trong bảng khắc chế nói về điều nào của Lab. Từ khóa đọc từ chính các câu đó; không khớp từ nào thì để trống. `early` là lý do Lab chưa có điều nào tương ứng. */
 const REASON = [
   ['early', /đầu trận|còn yếu|trước cấp|sớm/], ['deny', /đòn đánh|mù|tốc đánh|sát thương vật lý/], ['shrug', /miễn|giải|khiên (?:phép|chặn|E|W)|chặn (?:trói|choáng|khống|chiêu trói)|không bị khống/],
-  ['ground', /chặn (?:pha|mọi|các|E|chiêu)?\s*(?:lượt )?(?:lướt|áp sát|đu)|cản chiêu/], ['wall', /tường|phản lại|chặn đạn|chắn/], ['stop', /ngắt/], ['dodge', /né|tránh|miễn sát thương/],
-  ['tank', /máu tối đa|theo máu|sát thương chuẩn/], ['mshield', /kháng phép|phép thuật/], ['plate', /giáp|giảm sát thương|bền bỉ/], ['outrange', /tầm|cấu rỉa|từ xa/], ['repel', /đẩy|hất|biến hình|giữ chân|choáng|trói|khống chế/], ['dive', /áp sát|tiếp cận|không có chiêu (?:cơ động|lướt)|lao/], ['grab', /kéo|giam|khóa|áp chế/],
+  ['ground', /chặn (?:pha|mọi|các|E|chiêu)?\s*(?:lượt )?(?:lướt|áp sát|đu)|cản chiêu/], ['wall', /tường|phản lại|chặn đạn|chắn/], ['stop', /ngắt/], ['evade', /né|tránh|miễn sát thương/],
+  ['tank', /máu tối đa|theo máu|sát thương chuẩn/], ['mshield', /kháng phép|phép thuật/], ['outrange', /tầm|cấu rỉa|từ xa/], ['repel', /đẩy|hất|biến hình|giữ chân|choáng|trói|khống chế/], ['dive', /áp sát|tiếp cận|không có chiêu (?:cơ động|lướt)|lao/], ['grab', /kéo|giam|khóa|áp chế/],
 ];
 export const topicsOf = why => REASON.filter(([, r]) => r.test(why)).map(([id]) => id);
 

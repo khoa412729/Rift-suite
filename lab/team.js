@@ -34,7 +34,7 @@ export const roles = (core, l) => l.map(x => { const r = role(core, x.as ?? x.na
 /** Người cần được giữ mạng: xạ thủ, không có thì người mỏng đánh liên tục nhất. */
 const carryIn = l => l.find(r => r.lane === 'dragon' && frail(r)) ?? l.filter(r => frail(r) && r.harm > 0.5).sort((a, b) => b.steady - a.steady)[0] ?? null;
 
-/** Kết luận [{id, w, …}], `w` theo điểm phần trăm thắng ước lượng. Biết từ hai đồng đội mới xét chỗ thiếu của đội. */
+/** Kết luận [{id, w, …}], `w` cùng thang với điểm chọn tướng (app/src/pick.js). Biết từ hai đồng đội mới xét chỗ thiếu của đội. */
 export function joins(core, who, mates, foes) {
   const [me] = roles(core, [who]);
   if (!me) return [];
@@ -53,11 +53,7 @@ export function joins(core, who, mates, foes) {
     const now = damage(us), mine = deal(me), even = skew(now.magic + mine * EVEN, now.physical + mine * (1 - EVEN)) - skew(now.magic + mine * me.magic, now.physical + mine * (1 - me.magic)), share = now.magic / (now.magic + now.physical);
     if (even > 0) add(me.magic > EVEN ? 'magic' : 'physical', f * even);
     else add('surplus', f * even, {type: me.magic > EVEN ? 'magic' : 'physical', slight: Math.abs(share - EVEN) < 0.15});
-    // Chỗ của người thứ ba đứng trước, hay người đánh xa thứ tư, là chỗ đội cần việc khác.
-    const firms = us.map(firm).sort((a, b) => b - a);
-    if (firms[1] > 0.5 && firm(me) > 0.5) add('crowded', -3 * f * firms[1] * firm(me));
-    else if (us.length > 2 && !me.near && us.filter(r => r.near).length < 2) add('distant', -1.2 * f);
-    else if (us.length > 2 && me.near && us.filter(r => r.near).length > 2) add('melee', -1.4 * f);
+    if (us.length > 2 && me.near && us.filter(r => r.near).length > 2) add('melee', -1.4 * f);
     if (us.length > 2 && fronts.length > 1 && Math.max(...us.map(bites)) < 0.3 && bites(me) > 0.4) add('steady', 1.4 * f);
     if (us.filter(r => frail(r) && !r.moves.length).length > 2 && frail(me) && !me.moves.length) add('frail', -0.9);
     if (us.length > 2 && us.filter(r => r.grip > 0.4).length < 2 && me.grip > 0.6) add('lock', 0.9 * f);
