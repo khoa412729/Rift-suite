@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ROSTER, ROSTER_CASES, ROSTER_LIVE} from '../roster.mjs';
 import {grade, gradeLive} from '../run.mjs';
-import {loadData} from '../../app/build.mjs';
+import {loadData} from '../../../app/build.mjs';
 
 const ALL = [...ROSTER_CASES, ...ROSTER_LIVE];
 

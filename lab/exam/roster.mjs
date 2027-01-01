@@ -2,7 +2,7 @@
 // Kỳ vọng viết theo dữ kiện chiêu trong Core, trước khi sửa Lab. Sai đề thì sửa đề và ghi lý do, không sửa cho khớp kết quả.
 import {TEAMS, names} from './cases.mjs';
 import {clash} from './clash.mjs';
-import {loadData} from '../app/build.mjs';
+import {loadData} from '../../app/build.mjs';
 import {awayCases, liveCases} from './common.mjs';
 
 const five = (baron, jungle, mid, dragon, support) => ({baron, jungle, mid, dragon, support}), slots = o => o.items.filter(i => !/Greaves|Treads|Steelcaps|Boots/.test(i)), at = (o, n) => { const k = slots(o).indexOf(n); return k < 0 ? 9 : k; };

@@ -6,14 +6,15 @@ Lập ngày 25/12/2026, sau khi mở lại đủ bốn phần. Đây là bản k
 
 Một file HTML chạy offline. Trong 30–60 giây trước trận, người chơi nhận được lời khuyên đúng cho trận đó: đội hình, cấm chọn, đối thủ, kế hoạch. Giao diện đi theo bốn bước của Rift Strat Ω: Thiết lập, Cấm, Chọn, Sẵn sàng; sau đó là bước Trong trận. Kết luận do Lab tính ra, không dựa vào nhãn gán tay.
 
-## Bốn phần
+## Ba phần
 
 | Phần | Vai trò | Không được làm |
 |---|---|---|
 | **Core** (`core/`) | Đầu vào: dữ kiện của tướng, chiêu, trang bị, ngọc, phép, bản đồ, tỉ lệ thắng | Kết luận, chấm điểm, gán nhãn |
-| **Lab** (`lab/`) | Tương tác: cho các dữ kiện tác động lên nhau rồi rút ra kết luận kèm nguyên nhân | Tự thêm dữ kiện, viết câu cho người chơi |
+| **Lab** (`lab/`) | Tương tác: cho các dữ kiện tác động lên nhau rồi rút ra kết luận kèm nguyên nhân. Bộ đề (`lab/exam/`) đặt nhiều tướng vào nhiều trận khác nhau, xem cả suite có thích ứng không | Tự thêm dữ kiện, viết câu cho người chơi. Bộ đề không lấy kết luận của Lab làm đáp án |
 | **Strat** (`app/`) | Đầu ra: hiện kết luận của Lab đúng lúc, đúng chỗ, bằng câu ngắn | Tự nghĩ ra lời khuyên |
-| **Yi Lab** (`yi-lab/`) | Thước đo: đặt Master Yi, từ chặng 6 cả Yuumi, từ chặng 7 thêm 22 cặp tướng và đường đại diện cho mọi lối chơi, vào nhiều trận khác nhau, xem cả suite có thích ứng không | Có mô hình riêng |
+
+Bộ đề trước đây là phần thứ tư, tên Yi Lab, ở thư mục `yi-lab/`. Ngày 01/01/2027 chủ dự án quyết định gộp vào Lab; đề, đáp án và cách chấm giữ nguyên. Các mục ghi trước ngày đó vẫn dùng tên cũ, còn đường dẫn lệnh đã đổi sang `lab/exam/`. Chạy lại ở commit cũ thì dùng đường dẫn cũ.
 
 Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất mạnh theo trận: sợ khống chế, sống nhờ đòn đánh, đi được nhiều đường, gặp Jax, Rammus hay Teemo thì phải chơi khác hẳn. Yuumi được chọn làm tướng thử thứ hai (chủ dự án quyết định ngày 26/12/2026) vì gần như ngược hẳn: tự mình không gây sát thương, giá trị nằm ở người được bám.
 
@@ -41,7 +42,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 #### Phạm vi và mốc đo lại
 
 - Phần ngoài Core đã khép lại ở [#64](https://github.com/khoa412729/Rift-suite/pull/64), `e96da3f`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52768163073) đạt 4/4. Cả hai trình duyệt đạt 86/86 khi chạy riêng. Khi so file dựng với `837ffbb`, chỉ khác CSS. Chặng 8 và bản AI không thuộc đợt này.
-- Kiểm lại từ `837ffbb` với `node yi-lab/audit-core.mjs --details`, `node yi-lab/lineups.mjs --rows`, `node lab/bench.mjs` và đủ 1.367 câu trang bị. Giữ bộ đối chứng gồm 1.548 trận và 10.836 trạng thái. Không lấy điểm trang bị hoặc tỉ lệ đúng chiều làm căn cứ sửa số.
+- Kiểm lại từ `837ffbb` với `node lab/exam/audit-core.mjs --details`, `node lab/exam/lineups.mjs --rows`, `node lab/bench.mjs` và đủ 1.367 câu trang bị. Giữ bộ đối chứng gồm 1.548 trận và 10.836 trạng thái. Không lấy điểm trang bị hoặc tỉ lệ đúng chiều làm căn cứ sửa số.
 
 | Nhóm | Dữ kiện lúc vào | Chỗ dùng, giả định và ảnh hưởng nếu sai |
 |---|---|---|
@@ -69,7 +70,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Đối chiếu từng tình huống của #62, giữ nguyên PR nháp. Khi so đồ, Lab tách sát thương chuẩn, hồi từ đòn đánh, kỹ năng, vùng hiệu lực, hồi trước giảm trừ, trần lên quái và từng nguồn xuyên kháng. Đổi cách đọc máu cộng thêm của Nỏ Thần Dominik, hào quang Mặt Nạ Vực Thẳm, thời gian chờ hồi sinh của Giáp Thiên Thần, điều kiện Chùy Gai và số lớp Giáp Thiên Nhiên. Xem nguồn và giới hạn ở [Core](../core/README.md).
 - Thử bỏ nội tại Lillia thì Lab không thấy nguồn dồn sát thương đủ rõ cho Giáp Thiên Thần của Ezreal đường giữa. Khi tính lại phấn hoa duy trì, Lab chỉ ra Lillia. Trong tình huống đối chứng cả ba địch được thay rồi món vẫn có giá hơn, giữ lý do không gán tên. Giáp Thiên Nhiên còn mâu thuẫn về loại sát thương tích lớp. Nếu chỉ tính chiêu gây sát thương phép, Hecarim rừng và Jarvan IV Baron gặp đội đỡ đòn đều bỏ món trị tuyến trước để lấy kháng phép.
 - Trên bộ đề cố định được 1.339/1.367, giữ nguyên kết quả đúng hoặc sai ở từng câu so với #66. Có 244 bộ đổi đầu ra, 38 chỉ thay thứ tự. Hai vị trí của Olaf chỉ qua ở bản thử chưa giới hạn thời gian đánh tiếp sau khi hồi sinh. Không ghi nhận hai câu này. Không thay đáp án hoặc sàn trên main.
-- `node yi-lab/audit-effects.mjs --details` tách 4.939 lần đổi số, 3.519 lần gỡ hiệu ứng và 223 lần đổi thời lượng. Kiểm soát 207/207 cặp tướng và đường, phản ứng của HP, giáp, kháng phép cùng chiều. `fit` cho 0,730 và 0,760. `bench` cho 364/500 và 75/111, thứ hạng 0,7004 và 0,6514. Phép so hai đầu trên cùng 1.473 dãy còn 244 khác. Thay đổi cách tính hay điểm số đều chưa xác nhận được cơ chế trong game.
+- `node lab/exam/audit-effects.mjs --details` tách 4.939 lần đổi số, 3.519 lần gỡ hiệu ứng và 223 lần đổi thời lượng. Kiểm soát 207/207 cặp tướng và đường, phản ứng của HP, giáp, kháng phép cùng chiều. `fit` cho 0,730 và 0,760. `bench` cho 364/500 và 75/111, thứ hạng 0,7004 và 0,6514. Phép so hai đầu trên cùng 1.473 dãy còn 244 khác. Thay đổi cách tính hay điểm số đều chưa xác nhận được cơ chế trong game.
 
 #### Luật mua và biến đổi trang bị
 
@@ -94,14 +95,14 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 #### Đối chiếu bộ trang bị theo từng câu
 
 - [CI sau gộp #69](https://github.com/khoa412729/Rift-suite/actions/runs/52783634853) đạt 4/4. [#70](https://github.com/khoa412729/Rift-suite/pull/70) gộp tại `b4c3187`, [CI PR](https://github.com/khoa412729/Rift-suite/actions/runs/52783732901) đạt 4/4.
-- `node yi-lab/review-gear.mjs --details` đo lại đúng 207 cặp, 1.367 câu qua đường dựng bộ đồ của sản phẩm. Thêm `--compare <tệp JSON lần trước>` để đối chiếu từng tướng, đường, đội địch, kể cả thứ tự, giày, phép và trường hợp đổi đúng/sai. Giữ tệp chi tiết bên ngoài sản phẩm.
+- `node lab/exam/review-gear.mjs --details` đo lại đúng 207 cặp, 1.367 câu qua đường dựng bộ đồ của sản phẩm. Thêm `--compare <tệp JSON lần trước>` để đối chiếu từng tướng, đường, đội địch, kể cả thứ tự, giày, phép và trường hợp đổi đúng/sai. Giữ tệp chi tiết bên ngoài sản phẩm.
 - Ở #70, 1.339 câu đạt, mọi lựa chọn trong đề giữ nguyên so với #68. 99/118 món hiện trong bộ theo trận kể cả món đầu và nhiệm vụ, 91 món đi vào tiêu chí chấm, 101 hiện khi có lợi thế, 97 khi thất thế. 16 món chưa gặp kể cả phương án thay thế, 14 món ngoài cả bộ gốc, hướng phụ, danh sách mua thêm và thay thế ở các trận này.
 - Đã phân loại 28 câu lệch bằng cách thử lại chính tiêu chí cũ. 3 đổi nhóm chấm, 2 đổi bộ mốc, 1 thiếu tiêu chí cho hướng đang dùng, 6 chỉ đổi thứ tự, 4 vướng cùng nhóm kích hoạt với món mở đầu của Kennen, 2 bị bỏ món có sẵn khi điều chỉnh bộ của Mel và Veigar, 10 có cách thay món khác. Đây là các phép thử giả định, chưa đủ căn cứ đổi đề hay ép Lab chọn món.
 
 #### Trang bị theo trạng thái và căn cứ từng trường
 
 - [CI sau gộp #70](https://github.com/khoa412729/Rift-suite/actions/runs/52784731749) đạt 4/4. [#71](https://github.com/khoa412729/Rift-suite/pull/71) gộp tại `d36ee6e`, [CI PR](https://github.com/khoa412729/Rift-suite/actions/runs/52785778943) và [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52786781879) cùng đạt 4/4.
-- `fd2171f`, `d43e98f` gắn địa chỉ 186 ghi chép của chủ dự án và 69 thay đổi đã lưu cho 118 món, 48 thành phần và 11 dạng nâng cấp. `node yi-lab/audit-items.mjs --details` so được 621 giá và chỉ số, gồm 579 có nguồn, 41 khớp hai nguồn và 1 theo thay đổi mới hơn của Riot (Stormsurge). Sáu giá kế thừa từ món trước được ghi riêng là suy dẫn. Đây là số giá và chỉ số, không phải số hiệu ứng.
+- `fd2171f`, `d43e98f` gắn địa chỉ 186 ghi chép của chủ dự án và 69 thay đổi đã lưu cho 118 món, 48 thành phần và 11 dạng nâng cấp. `node lab/exam/audit-items.mjs --details` so được 621 giá và chỉ số, gồm 579 có nguồn, 41 khớp hai nguồn và 1 theo thay đổi mới hơn của Riot (Stormsurge). Sáu giá kế thừa từ món trước được ghi riêng là suy dẫn. Đây là số giá và chỉ số, không phải số hiệu ứng.
 - Giày, giải khống chế, điều kiện nhận lá chắn, hỗ trợ đồng minh, tích đòn, tích điện và kích hoạt nhiều tia đã có kiểm thử theo sự kiện. Gỡ khi bị khống chế, miễn ngay trước khi trúng và di dời được xét riêng. Băng Giáp cần đúng dạng, đúng mục tiêu và số tướng gần đó. Lư Hương và Trượng Lưu Thủy cấp hiệu ứng cho cả hai người trong 6 giây. Đã sửa hồi quy Yi, Jinx, chí mạng Yun Tal và vai trò xuyên giáp khi tính cả cộng dồn, giữ nguyên các ngưỡng kiểm định cũ.
 - Trước khi sửa Chiến Giáp theo review, đã chạy 517 kiểm thử tập trung và so đủ 1.367 câu với #70. 231 câu đổi đầu ra, gồm 132 đổi món, 91 chỉ đổi thứ tự trong danh sách món, 13 đổi giày, 5 đổi phép (có thể trùng nhóm). Fiora đường Baron gặp đội nhiều đỡ đòn có Gươm Suy Vong, Janna hỗ trợ gặp đội áp sát có Dây Chuyền. 1.341 đạt, không mất câu nào. 26 còn lệch gồm 8 phương án thay món, 6 thứ tự, 4 vướng nhóm, 3 nhóm chấm, 2 bộ mốc, 2 bỏ món trong bộ và 1 thiếu tiêu chí. Lựa chọn của Lissandra nhạy với thay đổi ở các đội tham chiếu, kể cả việc bỏ hồi 4 giây không có căn cứ của Phong Thần Kiếm. Không dùng điểm tăng để xác nhận số liệu.
 - Lần ghép đầu trên #72 còn trượt tình huống A5 của Yi giữa trận. Phép so sát thương sau ba món quên phần tốc đánh cộng dồn của Cuồng Đao. Đã thêm đối chứng đổi một hệ số trên hai tướng, sửa cùng cửa sổ với phép so đồ và giữ riêng độ bền trước giao tranh. 35/35 kiểm tra tập trung đạt lại.
@@ -127,7 +128,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
-- [#74](https://github.com/khoa412729/Rift-suite/pull/74) tại `7c2627f`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52860987411) đạt 4/4. Nền #75 tại `4132a67`. Chạy lại `node yi-lab/review-gear.mjs --details` và so bằng `--compare` cho 207 cặp, 1.341/1.367. Không đổi bộ, câu đúng sai hoặc 21 ngưỡng. Không có căn cứ sửa số liệu Core chỉ từ các câu này.
+- [#74](https://github.com/khoa412729/Rift-suite/pull/74) tại `7c2627f`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52860987411) đạt 4/4. Nền #75 tại `4132a67`. Chạy lại `node lab/exam/review-gear.mjs --details` và so bằng `--compare` cho 207 cặp, 1.341/1.367. Không đổi bộ, câu đúng sai hoặc 21 ngưỡng. Không có căn cứ sửa số liệu Core chỉ từ các câu này.
 - Công cụ giữ điểm cũ và đối chiếu thêm hướng thật sự được chọn trên cả câu đúng lẫn sai (`branch`). 5 câu trượt chuyển thành đạt khi dùng đúng nhóm hoặc mốc. Hai câu không có tiêu chí ở hướng đã chọn, kể cả Kayn gặp khiên vốn được tính đúng. Có thêm Malphite gặp đội lao vào, chơi phép và mua Đồng Hồ ở vị trí 3, đạt tiêu chí vốn chỉ có cho pháp sư trong hai hướng của tướng này. Không bù các kết quả này vào điểm gốc.
 - Bảng theo thứ tự 26 câu trượt. Số câu tính từ 1 trong toàn bộ đề. Vị trí mua không tính giày. Thử độc lập mỗi phương án ứng dụng đưa ra (`alternatives`), bỏ đúng món, giữ đúng ô và kiểm nhóm loại trừ. 10 câu có phương án đạt, gồm 6 câu cần đổi cả món đầu. Không cộng điểm cho gợi ý có điều kiện. Nhóm còn lại gồm 6 câu lệch cách chấm, 6 câu thứ tự và 4 câu thiếu xuyên phép sớm dù gợi ý thay có Trượng Hư Vô ở ô 5.
 
@@ -162,7 +163,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 #### Xử lý 26 câu và các cơ chế trang bị còn lệch
 
-- Nền [#76](https://github.com/khoa412729/Rift-suite/pull/76) tại `095b3c7`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52864283753) đạt 4/4. Phạm vi dừng ở trang bị. Giữ nguyên đề 1.367 câu trên 207 cặp và nâng sáu ngưỡng theo kiểu lên đồ. Đối chiếu bằng `node yi-lab/review-gear.mjs --details --compare <bản JSON #76>`.
+- Nền [#76](https://github.com/khoa412729/Rift-suite/pull/76) tại `095b3c7`, [CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52864283753) đạt 4/4. Phạm vi dừng ở trang bị. Giữ nguyên đề 1.367 câu trên 207 cặp và nâng sáu ngưỡng theo kiểu lên đồ. Đối chiếu bằng `node lab/exam/review-gear.mjs --details --compare <bản JSON #76>`.
 - STT 1–4, 7, 10, 16, 18–24 trong bảng trên gồm 14 câu gặp nhiều đỡ đòn. Lab ước lượng phần sát thương bị chặn bởi kháng dương ở ba và năm món. Khi biết đủ năm địch, cả máu và sức cản loại sát thương chính đều vượt trung bình hai độ lệch chuẩn của đội tham chiếu và có nhiều mục tiêu bền, giữ một ô xuyên kháng phép hoặc giảm giáp theo danh sách được phép. Giữ các món lõi, có thể đổi thứ tự. Đây là dự báo theo bộ thường dùng, không có thông tin mua thực tế.
 - STT 6, 8, 9, 11 dùng hướng Kennen có ngưng đọng khi gặp áp sát thiên vật lý. STT 25–26 dùng hướng Yasuo có kháng phép và tốc đánh khi nhiều nguồn sát thương cả hai loại. Hai hướng giữ luật loại trừ, không mua đồng thời hai món cùng nhóm.
 - Đề gốc tăng từ 1.341 lên 1.361, không mất câu đúng. Sáu câu còn trượt đề gốc gồm Kayn gặp đỡ đòn, Malphite gặp phép, vật lý, đội ít thiên lệch hoặc hỗn hợp và Miss Fortune gặp đội ít thiên lệch. Ba câu dùng nhóm của hướng mặc định, hai câu so với bộ mặc định và một câu thiếu tiêu chí. `selected` chấm riêng theo bộ thực tế, gồm cả câu áp sát chỉ xuất hiện ở hướng phụ. Hai tiêu chí bổ sung yêu cầu pháp sư có ngưng đọng và xuyên kháng phép theo phần trăm từ món sức mạnh phép thuật, đấu sĩ có món công vật lý giảm lá chắn. Đã kiểm loại từng hiệu ứng. Đây là kiểm tra tính nhất quán trên các tình huống đã biết, không đo độ tối ưu trong trận thật.
@@ -265,7 +266,7 @@ Mốc đầu là [PR #47](https://github.com/khoa412729/Rift-suite/pull/47), `82
 
 ### Nguồn và độ phủ của dữ liệu
 
-[#52](https://github.com/khoa412729/Rift-suite/pull/52) đã gộp ở `b380e58`. Chạy `node yi-lab/audit-core.mjs --details` tại thư mục gốc. Cần có mốc `64d91ff` ở nhánh lưu trữ để so với số cũ. Lệnh chỉ đọc, không tải ảnh hay gọi mạng. Bảng nguồn, cách so, sai số làm tròn và các mâu thuẫn đã xác minh nằm trong [Core](../core/README.md).
+[#52](https://github.com/khoa412729/Rift-suite/pull/52) đã gộp ở `b380e58`. Chạy `node lab/exam/audit-core.mjs --details` tại thư mục gốc. Cần có mốc `64d91ff` ở nhánh lưu trữ để so với số cũ. Lệnh chỉ đọc, không tải ảnh hay gọi mạng. Bảng nguồn, cách so, sai số làm tròn và các mâu thuẫn đã xác minh nằm trong [Core](../core/README.md).
 
 | Phần | Kết quả ở bản 7.3i | Giới hạn và ảnh hưởng |
 |---|---|---|
@@ -372,7 +373,7 @@ Mốc sản phẩm là [#61](https://github.com/khoa412729/Rift-suite/pull/61), 
 
 Ở #47, chạy riêng trình duyệt còn 3 ca lỗi với headless shell và 11 với Chromium. Chạy lại từng ca đều qua, giữ giới hạn 5 giây. Số #61 lấy từ CI sau gộp, gồm cả kiểm thử màn hình dùng dữ liệu giả của quy trình sẵn có. Hai môi trường khác nhau. So trực tiếp bằng `node lab/bench.mjs` cho thấy chiều khắc chế và thứ hạng phối hợp giảm. Thước đo này dựa vào danh sách của dự án. Không dùng nó để hứa hẹn tỉ lệ thắng.
 
-**Cách kiểm lại.** Chạy `node yi-lab/lineups.mjs --rows` để lưu kết quả mỗi trận ra đầu ra chuẩn và nhận tổng hợp ở đầu ra lỗi. Thử 207 cặp có bộ riêng với năm đội cực đoan và 513 cặp trái đường với một đội mỗi cặp. Mỗi trận có bảy lần thay đổi trạng thái. Kiểm tra tướng đã lấy, thứ tự nhập, trang bị, ngọc, phép, tăng chiêu, người vắng, mua đủ đồ và kế hoạch không bị sửa khi vào trận. Lượt thử ở #47 thấy 13 trận sai cấp của Jayce, hai bộ trong trận mất nhiệm vụ hỗ trợ và 1.548/1.548 ca còn nêu người vắng ở lời khuyên về đối thủ mạnh. Khi đọc lại kết quả, loại các báo động nhầm do khối trống hợp lệ hoặc tên Infinity Edge, Infinity Orb. Thử hình thức và phản ứng với đầu vào không xác nhận phương án tối ưu. Không dùng các đội trong đề trang bị làm đáp án.
+**Cách kiểm lại.** Chạy `node lab/exam/lineups.mjs --rows` để lưu kết quả mỗi trận ra đầu ra chuẩn và nhận tổng hợp ở đầu ra lỗi. Thử 207 cặp có bộ riêng với năm đội cực đoan và 513 cặp trái đường với một đội mỗi cặp. Mỗi trận có bảy lần thay đổi trạng thái. Kiểm tra tướng đã lấy, thứ tự nhập, trang bị, ngọc, phép, tăng chiêu, người vắng, mua đủ đồ và kế hoạch không bị sửa khi vào trận. Lượt thử ở #47 thấy 13 trận sai cấp của Jayce, hai bộ trong trận mất nhiệm vụ hỗ trợ và 1.548/1.548 ca còn nêu người vắng ở lời khuyên về đối thủ mạnh. Khi đọc lại kết quả, loại các báo động nhầm do khối trống hợp lệ hoặc tên Infinity Edge, Infinity Orb. Thử hình thức và phản ứng với đầu vào không xác nhận phương án tối ưu. Không dùng các đội trong đề trang bị làm đáp án.
 
 **Mức tin cậy.** Cao với khả năng dựng lại tệp, cấu trúc bộ đồ và các lỗi đã có ca tái hiện. Trung bình với số liệu có nguồn cùng phiên bản, điều chỉnh theo đội và suy luận chiến thuật. Thấp với thời gian dọn rừng, ngưỡng tranh mục tiêu, hiệu quả thắng thật và khả năng đọc kịp trên máy người chơi.
 
@@ -567,7 +568,7 @@ Khu "Tình huống trong trận" ở cuối bước Sẵn sàng thành một bư
 - Hơn hay kém người, và ai còn Trừng Phạt, quyết định lấy Baron, lấy Rồng, phá trụ hay lùi.
 - Món đã mua giữ nguyên, phần còn lại tính lại; đủ sáu món thì chỉ nói đổi món nào.
 
-**Phát triển theo Master Yi và Yuumi (chủ dự án yêu cầu, 26/12/2026).** Bộ đề `yi-lab/live.mjs` giữ nguyên đội hình, chỉ đổi tình hình, viết trước khi sửa. Lần chấm đầu: Yi 12/26, Yuumi 6/26. Đọc lại kết quả và ảnh chụp màn hình thì thêm mười câu mà bản sửa đầu vẫn sai. Nay Yi 33/33, Yuumi 29/29. Những gì đổi:
+**Phát triển theo Master Yi và Yuumi (chủ dự án yêu cầu, 26/12/2026).** Bộ đề `lab/exam/live.mjs` giữ nguyên đội hình, chỉ đổi tình hình, viết trước khi sửa. Lần chấm đầu: Yi 12/26, Yuumi 6/26. Đọc lại kết quả và ảnh chụp màn hình thì thêm mười câu mà bản sửa đầu vẫn sai. Nay Yi 33/33, Yuumi 29/29. Những gì đổi:
 
 - Kém người: chỉ nói cách rút (giữ chiêu nào để né, chạy bằng gì), không còn mục tiêu để hạ. Trước đó tab vừa bảo lùi vừa bảo lao vào kết liễu. Áp dụng cho mọi tướng.
 - Địch còn nhiều nhất hai người: lấy mục tiêu trước, người đi rừng được dặn cách dùng Trừng Phạt. Áp dụng cho mọi tướng.
@@ -593,7 +594,7 @@ Chủ dự án yêu cầu đem mọi thứ của bản trước (nhánh `archive
 | 550 chiều tương tác giữa hai tướng địch | `app/src/lab.js`, `lab/lane.js`, `lab/meet.js` | Bất tử gặp chiêu kết liễu, chặn sát thương từ ngoài vùng, khống chế nằm ở nội tại |
 | Tương tác giữa hai đồng đội | `lab/pair.js` | Làm chậm rồi trói, trói rồi choáng, khống chế có điều kiện rồi đặt bẫy, tăng sức mạnh đòn đánh, tăng sát thương phép |
 | 37 luật về trang bị, ngọc, phép và tướng đặc thù | `lab/gear.js`, `lab/score.js` | Đã có sẵn trong phép tính của Lab; kiểm lại trên 206 cặp tướng và đường trước tám đội hình |
-| 60 tình huống nghiên cứu của Yi Lab | `core/`, `yi-lab/` | Mọi cơ chế đã có trong Core; tình huống có đáp án rõ đã nằm trong bộ đề |
+| 60 tình huống nghiên cứu của Yi Lab | `core/`, `lab/exam/` | Mọi cơ chế đã có trong Core; tình huống có đáp án rõ đã nằm trong bộ đề |
 
 Trên 550 chiều tương tác, số chiều app nêu đúng chiêu và đúng tướng tăng từ 436 lên 471. Phần còn lại Lab vẫn tính nhưng nhường chỗ cho câu quan trọng hơn, vì mỗi chiêu chỉ được giao một việc và mỗi thẻ tướng địch chỉ có một lời dặn. Kiểm tra chéo với bảng khắc chế tăng từ 0,714 lên 0,722 về xếp hạng, từ 0,755 lên 0,763 về chiều.
 
@@ -640,10 +641,10 @@ Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng 
 **Chữ B (chủ dự án bảo làm ngày 01/01/2027):** Bard, Blitzcrank, Brand, Braum, mỗi lúc một tướng, mỗi tướng một lượt gộp. Trang bị cũng để sau bản 8.0. Từ chữ C trở đi thì chờ chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
-1. Viết bộ đề của tướng đó vào `yi-lab/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
+1. Viết bộ đề của tướng đó vào `lab/exam/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
 2. Đọc toàn bộ chữ app đưa ra cho mọi đường tướng đó đi, trước nhiều đội hình.
 3. Sửa Core và Lab theo nguyên tắc chung, không viết riêng cho một tướng; thêm tên tướng vào `DONE`.
-4. Qua bộ đề chung `yi-lab/common.mjs`: đi lệch vị trí ở mọi đường, và 18 tình huống giữa trận (mua tiếp món nào, ai vắng mặt, ai đang mạnh, bạn đang yếu). Tướng bám vào đồng đội như Yuumi có bộ đề riêng.
+4. Qua bộ đề chung `lab/exam/common.mjs`: đi lệch vị trí ở mọi đường, và 18 tình huống giữa trận (mua tiếp món nào, ai vắng mặt, ai đang mạnh, bạn đang yếu). Tướng bám vào đồng đội như Yuumi có bộ đề riêng.
 5. Chạy lại mọi bộ đề cũ, `app/tests/own.mjs` và bộ kiểm tra màn hình.
 
 | Tướng | Trước trận | Trong trận | Ghi chú |
@@ -892,7 +893,7 @@ Chủ dự án giao ngày 01/01/2027: nghiên cứu, sửa và kiểm định ph
 
 1. Chặng nào cũng phải tới được màn hình của Strat. Không làm Core hay Lab chỉ để cho đủ.
 2. Core giữ đủ dữ kiện về game của bản trước (chủ dự án quyết định ngày 27/12/2026). Dữ kiện mới thì chỉ thêm khi Lab cần để trả lời một câu hỏi cụ thể. Dữ kiện không làm đổi lời khuyên thì không hiện ra màn hình.
-3. Kỳ vọng viết trước, mã viết sau. Điểm Yi Lab chỉ được tăng; kiểm thử chặn việc tụt lại.
+3. Kỳ vọng viết trước, mã viết sau. Điểm bộ đề chỉ được tăng; kiểm thử chặn việc tụt lại.
 4. Luật cũ chỉ bị thay khi Lab trả lời cùng bộ đề đó tốt ít nhất bằng.
 5. Lab không chắc thì nói ít đi, không đoán.
 6. Không thêm cổng duyệt, sổ trạng thái hay bản kế hoạch thứ hai.
@@ -904,7 +905,7 @@ Mô phỏng từng mili giây, bảng sát thương cho người chơi xem, li�
 
 ## Rủi ro đã biết
 
-- **Kỳ vọng của Yi Lab do Claude viết** từ dữ kiện chiêu, chưa có người chơi Yi hay Yuumi xem lại. Đề sai thì suite sẽ học sai.
+- **Đáp án của bộ đề do Claude viết** từ dữ kiện chiêu, chưa có người chơi thật xem lại. Đề sai thì suite sẽ học sai.
 - **Con số của Lab là ước lượng.** Lab chỉ được tin ở mức so sánh, không phải con số tuyệt đối.
 - **Bộ trang bị gốc và danh sách mua thêm của Yi** dựa trên lối chơi phổ biến, chưa đối chiếu hết với tỉ lệ thắng thật.
 - **Core lỗi thời sau mỗi bản cập nhật của Riot** nếu chưa dán patch notes vào app.

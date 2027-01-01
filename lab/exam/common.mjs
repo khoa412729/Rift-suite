@@ -1,6 +1,6 @@
 // Đề bài chung mà tướng nào đã làm xong cũng phải qua: đi lệch vị trí và lúc trận đang diễn ra. Đề riêng của từng tướng nằm ở roster.mjs.
 // Kỳ vọng viết theo việc một người chơi cần biết lúc đó, không theo câu chữ đang có. Tướng bám vào đồng đội có bộ đề riêng ở live.mjs nên không dùng bộ này.
-import {loadData} from '../app/build.mjs';
+import {loadData} from '../../app/build.mjs';
 import {TEAMS} from './cases.mjs';
 import {clash} from './clash.mjs';
 

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {YI_LIVE, YUUMI_LIVE} from '../live.mjs';
 import {gradeLive} from '../run.mjs';
-import {loadData} from '../../app/build.mjs';
+import {loadData} from '../../../app/build.mjs';
 
 /** Những tình hình giữa trận mà Strat hiện chưa trả lời được. Làm được câu nào thì xóa câu đó khỏi đây; không được thêm câu mới vào. */
 const OPEN = [];
