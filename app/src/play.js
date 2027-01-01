@@ -208,7 +208,7 @@ const STATES = {
   poke: ['Dọn lính từ xa để giữ trụ, không tiến lên trước đồng đội.', 'Vây trụ và cấu rỉa, không để địch tiếp cận.'],
 };
 /** Lối chơi dồn sát thương mà không đi đường: không có lính để ăn. */
-const LANELESS = {jungle: 'Dọn rừng phía mình, đi cùng đội, tránh vào rừng địch một mình.', support: 'Đi cùng đội, đứng sau tướng đỡ đòn, tránh cắm mắt một mình.'};
+const LANELESS = {jungle: 'Dọn rừng phía mình, đi cùng đội, tránh vào rừng địch một mình.', support: 'Đi cùng đội, đứng ở tuyến sau, tránh cắm mắt một mình.'};
 const LATE = {
   open: 'Một lượt mở giao tranh có thể quyết định trận đấu: chỉ vào khi đồng đội ở ngay phía sau.', hold: 'Đứng giữa địch và chủ lực, không truy đuổi xa để tuyến sau trống người.', carry: 'Bị hạ gục lúc này rất dễ dẫn tới thua trận: đi sau tướng đỡ đòn, không tự đi cắm mắt.', burst: 'Hạ gục một chủ lực địch rồi rút lui, không cần kéo dài giao tranh.',
   brawl: 'Giao tranh cùng cả đội, quay lại giữ chủ lực khi có kẻ áp sát.',

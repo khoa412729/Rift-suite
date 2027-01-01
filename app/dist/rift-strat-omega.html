@@ -5788,7 +5788,7 @@ return {baronOf, groundOf, dragonOf, SLOW_BARON, baronLosses, firstObjectives, r
 const $lab_now = (() => {
 const {baronLosses} = $lab_epic;
 const {known, kitOf, most} = $lab_unit;
-const {HARD, isThin, offers, strikeOf, trouble} = $lab_fight;
+const {HARD, isFrontline, isThin, offers, strikeOf, trouble} = $lab_fight;
 const {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, menaceOf, pinOf, isAfar} = $lab_clash;
 const {chainOf, flowOf, hookOf, mainOf} = $lab_lane;
 const {attaches, leaveOf, ridePlan} = $lab_aid;
@@ -5816,7 +5816,7 @@ const snipesOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); retu
 const endsOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return key === 'R' && f.has.has('aimed') && !f.has.has('channel') && !f.has.has('untouchable') && (f.has.has('finish') || f.has.has('reset') || f.damage.some(d => d.terms.some(t => t.unit === 'miss'))) ? key : null; };
 const FELT = 0.6, HARMLESS = 0.35, DEADLY = 0.7, BLAST = 0.8;
 function facePlan(core, draft, foe) {
-const {me, enemies} = draft, [lane] = here(core, enemies).find(([, n]) => n === foe) ?? [];
+const {me, allies, enemies} = draft, [lane] = here(core, enemies).find(([, n]) => n === foe) ?? [];
 if (!known(core, me) || !lane) return null;
 const threat = role(core, foe, lane), dives = diversOf(core, [[lane, foe]]).length > 0;
 if (attaches(core, me)) {
@@ -5827,7 +5827,7 @@ return {host: p.host, shield: p.shield, key, dives, near, harm: threat.harm, kil
 }
 const all = trouble(core, me, foe), deny = all.find(x => x.group === 'deny' && x.w > 1) ?? null, last = all.find(x => x.kind === 'undying') ?? null, evade = own(kitOf(core, me)).find(({key, f}) => key !== 'R' && f.has.has('untouchable') && !f.has.has('ally'))?.key ?? null;
 const lock = all.find(x => x.group === 'lock' && x.w >= 0.35 && x.key !== deny?.key) ?? null, hit = strikeOf(core, foe);
-return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe), snipes: snipesOf(core, foe)};
+return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe), snipes: snipesOf(core, foe), cover: here(core, allies).find(([l, n]) => isFrontline(core, n, l))?.[1] ?? null};
 }
 
 function openPlan(core, draft, foe) {
@@ -8603,12 +8603,12 @@ spells.includes('Exhaust') && p.harm >= 0.5 ? `Dùng Kiệt Sức lên ${foe} ng
 }
 const aid = own(data, draft.me) && !draft.leave ? shieldPlan(core, draft, foe) : null;
 if (aid) return shieldLines(aid, foe, busy);
-const {deny, last, evade, faint, flee, lock, ends, snipes} = p;
+const {deny, last, evade, faint, flee, lock, ends, snipes, cover} = p;
 if (own(data, draft.me) && !draft.leave) {
 const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled}) ?? [], met = care?.held ? all.map(l => spared(l, care.held, foe)).filter(Boolean) : all;
 const said = care && careLine(care, foe);
 if (care?.held && !said && !met.length) met.push(`Giữ ${care.held.key} để đối phó ${care.held.who} trước, chỉ dùng lên ${foe} khi ${care.held.who} còn ở xa.`);
-return [said, ...openerFace(core, draft, foe), last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, snipes && `Khi thấp máu, đứng sau tướng đỡ đòn: ${snipes} của ${foe} bắn từ rất xa, trúng người đứng chắn trước.`, p.rival && !care && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
+return [said, ...openerFace(core, draft, foe), last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, snipes && `Khi thấp máu, ${cover ? `đứng sau ${cover}` : 'lùi hẳn về sau'}: ${snipes} của ${foe} bắn từ rất xa, trúng người đứng chắn trước.`, p.rival && !care && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
 }
 const waited = lock && !draft.leave && (busy || lock.kind && heardIn(lead)(lock));
 if (!deny && !last && !lock && !draft.leave) return [faint && LANE[faint.kind] ? LANE[faint.kind](faint) : flee ? `${foe} khó giữ chân bạn nhưng còn ${flee} để thoát: chờ ${foe} dùng chiêu này rồi mới đuổi theo.` : `${foe} khó giữ chân bạn và không có chiêu thoát: ${evade ? `dùng ${evade} tới ${foe}` : `áp sát ${foe}`} ngay khi có cơ hội.`, p.rival && draft.live && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean);
@@ -8874,7 +8874,7 @@ brawl: ['Chờ địch tiến lên rồi giao tranh cùng đội, không đuổi
 split: ['Đẩy lính tới giữa đường rồi lùi, không qua sông khi chưa rõ vị trí địch.', 'Đẩy liên tục, buộc địch cử hai tướng ngăn chặn.'],
 poke: ['Dọn lính từ xa để giữ trụ, không tiến lên trước đồng đội.', 'Vây trụ và cấu rỉa, không để địch tiếp cận.'],
 };
-const LANELESS = {jungle: 'Dọn rừng phía mình, đi cùng đội, tránh vào rừng địch một mình.', support: 'Đi cùng đội, đứng sau tướng đỡ đòn, tránh cắm mắt một mình.'};
+const LANELESS = {jungle: 'Dọn rừng phía mình, đi cùng đội, tránh vào rừng địch một mình.', support: 'Đi cùng đội, đứng ở tuyến sau, tránh cắm mắt một mình.'};
 const LATE = {
 open: 'Một lượt mở giao tranh có thể quyết định trận đấu: chỉ vào khi đồng đội ở ngay phía sau.', hold: 'Đứng giữa địch và chủ lực, không truy đuổi xa để tuyến sau trống người.', carry: 'Bị hạ gục lúc này rất dễ dẫn tới thua trận: đi sau tướng đỡ đòn, không tự đi cắm mắt.', burst: 'Hạ gục một chủ lực địch rồi rút lui, không cần kéo dài giao tranh.',
 brawl: 'Giao tranh cùng cả đội, quay lại giữ chủ lực khi có kẻ áp sát.',

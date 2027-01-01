@@ -1,7 +1,7 @@
 // Lúc trận đang diễn ra: kém người thì rút bằng gì, tướng địch đang mạnh thì giữ chiêu nào cho người đó. Trả về kết luận kèm nguyên nhân, không viết câu.
 import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
-import {HARD, isThin, offers, strikeOf, trouble} from './fight.js';
+import {HARD, isFrontline, isThin, offers, strikeOf, trouble} from './fight.js';
 import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, menaceOf, pinOf, isAfar} from './clash.js';
 import {chainOf, flowOf, hookOf, mainOf} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
@@ -37,7 +37,7 @@ const endsOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return
 /** Giữ chiêu nào cho một tướng địch đang mạnh. Không có gì riêng để nói thì danh sách rỗng. */
 const FELT = 0.6, HARMLESS = 0.35, DEADLY = 0.7, BLAST = 0.8;
 export function facePlan(core, draft, foe) {
-  const {me, enemies} = draft, [lane] = here(core, enemies).find(([, n]) => n === foe) ?? [];
+  const {me, allies, enemies} = draft, [lane] = here(core, enemies).find(([, n]) => n === foe) ?? [];
   if (!known(core, me) || !lane) return null;
   const threat = role(core, foe, lane), dives = diversOf(core, [[lane, foe]]).length > 0;
   if (attaches(core, me)) {
@@ -49,7 +49,7 @@ export function facePlan(core, draft, foe) {
   }
   const all = trouble(core, me, foe), deny = all.find(x => x.group === 'deny' && x.w > 1) ?? null, last = all.find(x => x.kind === 'undying') ?? null, evade = own(kitOf(core, me)).find(({key, f}) => key !== 'R' && f.has.has('untouchable') && !f.has.has('ally'))?.key ?? null;
   const lock = all.find(x => x.group === 'lock' && x.w >= 0.35 && x.key !== deny?.key) ?? null, hit = strikeOf(core, foe);
-  return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe), snipes: snipesOf(core, foe)};
+  return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe), snipes: snipesOf(core, foe), cover: here(core, allies).find(([l, n]) => isFrontline(core, n, l))?.[1] ?? null};
 }
 
 /** Người mở giao tranh, người có khống chế tích sẵn, hoặc người phải giữ mục tiêu lại để đứng vận chiêu, trước một tướng địch: giữ lượt sau để ngắt chiêu của người này (`halt`) hay chiêu nào của người này làm khống chế mất tác dụng (`bar`). Không thuộc các loại này thì trả về null. */

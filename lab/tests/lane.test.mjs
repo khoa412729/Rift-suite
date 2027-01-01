@@ -376,4 +376,6 @@ test('chiêu cuối ngắm từ rất xa mà người đứng giữa đỡ thay:
   const face = foe => facePlan(core, DUO(foe, 'Lulu'), foe);
   assert.deepEqual([face('Caitlyn').snipes, face('Caitlyn').ends], ['R', null]); assert.equal(face('Jhin').snipes, null); assert.equal(face('Jinx').snipes, null);
   const p = facePlan(core, DUO('Jhin', 'Lulu', {}, {baron: 'Darius'}), 'Darius'); assert.deepEqual([p.snipes, p.ends], [null, 'R']);
+  // Chỉ nêu người đỡ thay khi đội thật sự còn một tướng đỡ đòn.
+  assert.equal(face('Caitlyn').cover, 'Ornn'); assert.equal(facePlan(core, DUO('Caitlyn', 'Lulu', {baron: 'Teemo', jungle: 'Master Yi', mid: 'Jinx', support: 'Soraka'}), 'Caitlyn').cover, null);
 });
