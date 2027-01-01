@@ -111,6 +111,8 @@ test('cân bằng sát thương: đội càng lệch thì người bù càng đ�
   assert.ok(w('Syndra', 'mid', red) > w('Syndra', 'mid', even) + 1 && w('Zed', 'mid', even) > w('Zed', 'mid', red) + 1);
   assert.ok(w('Zed', 'mid', ['Garen', 'Amumu', null, 'Ziggs', 'Lux']) > 0, 'đội toàn sát thương phép thì người sát thương vật lý được cộng');
   assert.ok(ids('Zed', 'mid', red).surplus.lean > 0.15, 'đội đã lệch sẵn');
+  const two = ids('Jayce', 'mid', ['Mordekaiser', 'Amumu', null, null, null]), four = ids('Jayce', 'mid', ['Mordekaiser', 'Amumu', null, 'Ziggs', 'Lux']);
+  assert.ok(two.physical.w > 0 && two.physical.w < 1.3 && four.physical.w > two.physical.w + 1, `hai đồng đội cùng loại chưa phải cả đội đã lệch: ${two.physical.w} ${four.physical.w}`);
 });
 
 test('tướng đánh gần thứ tư bị trừ; tướng đánh xa vào cùng chỗ đó thì không', () => {

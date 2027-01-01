@@ -4059,7 +4059,7 @@ const sum = (l, f) => l.reduce((s, x) => s + f(x), 0), ramp = (x, a, b) => Math.
 const FRONT = [0.65, 0.8], OPEN = [0.55, 0.8], MUCH = 0.75;
 const firm = r => ramp(r.entry, ...FRONT), frail = r => r.tough < 0.5, dives = r => r.harm > 0.2 ? ramp(r.reach, 0.55, 0.8) : 0, guards = r => r.guard >= MUCH, bites = r => r.grind < 0.6 ? 0 : (ramp(r.grind, 0.6, 0.95) + ramp(r.pierce, 0.4, 0.9)) / 2, comes = r => r.reach >= MUCH || r.near && r.open >= MUCH;
 const deal = r => Math.min(1, r.force / 3000);
-const EVEN = 0.45, skew = (magic, physical) => 54 * (magic / (magic + physical) - EVEN) ** 2;
+const EVEN = 0.45, USUAL = 0.86, skew = (magic, physical) => 54 * (magic / (magic + physical) - EVEN) ** 2;
 const damage = l => ({magic: sum(l, r => deal(r) * r.magic), physical: sum(l, r => deal(r) * (1 - r.magic))});
 
 const WAYS = {reach: r => r.reach, far: r => r.far, clash: r => (r.open + r.wide) / 2, protect: r => r.guard, line: r => (r.tough + r.steady) / 2};
@@ -4093,7 +4093,7 @@ if (front > 0.2 && open > 0.2) add('frontopen', front + open);
 else if (front > 0.2) add('front', front);
 else if (open > 0.2) add('open', open);
 if (us.length > 3 && noFront > 0.8 && firm(me) < 0.2) add('nofront', -0.8);
-const now = damage(us), mine = deal(me), even = skew(now.magic + mine * EVEN, now.physical + mine * (1 - EVEN)) - skew(now.magic + mine * me.magic, now.physical + mine * (1 - me.magic)), type = me.magic > EVEN ? 'magic' : 'physical';
+const now = damage(us), mine = deal(me), rest = USUAL * (4 - us.length), even = [EVEN, me.magic].map(m => skew(now.magic + rest * EVEN + mine * m, now.physical + rest * (1 - EVEN) + mine * (1 - m))).reduce((a, b) => a - b), type = me.magic > EVEN ? 'magic' : 'physical';
 if (even > 0) add(type, f * even); else add('surplus', f * even, {type, lean: now[type] / (now.magic + now.physical) - (type === 'magic' ? EVEN : 1 - EVEN)});
 if (us.length > 2 && me.near && us.filter(r => r.near).length > 2) add('melee', -1.4 * f);
 if (us.length > 2 && fronts.length > 1 && Math.max(...us.map(bites)) < 0.3 && bites(me) > 0.4) add('steady', 1.4 * f);

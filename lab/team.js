@@ -9,7 +9,7 @@ const firm = r => ramp(r.entry, ...FRONT), frail = r => r.tough < 0.5, dives = r
 /** Phần góp vào sát thương của đội, tướng gây sát thương chính là 1. */
 const deal = r => Math.min(1, r.force / 3000);
 /** Đội có tỉ lệ sát thương phép lệch khỏi mức cân bằng thì mất chừng này điểm phần trăm thắng. Dạng đường cong và hệ số đo trên kết quả trận (docs/ROADMAP.md, CSE). */
-const EVEN = 0.45, skew = (magic, physical) => 54 * (magic / (magic + physical) - EVEN) ** 2;
+const EVEN = 0.45, USUAL = 0.86, skew = (magic, physical) => 54 * (magic / (magic + physical) - EVEN) ** 2;
 const damage = l => ({magic: sum(l, r => deal(r) * r.magic), physical: sum(l, r => deal(r) * (1 - r.magic))});
 
 /** Các lối đánh, mỗi lối là một mức ghép từ những việc tạo nên nó. */
@@ -49,8 +49,8 @@ export function joins(core, who, mates, foes) {
     else if (front > 0.2) add('front', front);
     else if (open > 0.2) add('open', open);
     if (us.length > 3 && noFront > 0.8 && firm(me) < 0.2) add('nofront', -0.8);
-    // Địch chỉ cần lên một loại kháng khi cả đội gây cùng loại sát thương. So với một người gây đủ hai loại, người này kéo đội gần hay xa mức cân bằng.
-    const now = damage(us), mine = deal(me), even = skew(now.magic + mine * EVEN, now.physical + mine * (1 - EVEN)) - skew(now.magic + mine * me.magic, now.physical + mine * (1 - me.magic)), type = me.magic > EVEN ? 'magic' : 'physical';
+    // Địch chỉ cần lên một loại kháng khi cả đội gây cùng loại sát thương. So với một người gây đủ hai loại, người này kéo đội gần hay xa mức cân bằng. Đồng đội chưa chọn được tính như người trung bình (`USUAL`, `EVEN`), để hai người đầu cùng loại sát thương chưa bị coi là cả đội đã lệch.
+    const now = damage(us), mine = deal(me), rest = USUAL * (4 - us.length), even = [EVEN, me.magic].map(m => skew(now.magic + rest * EVEN + mine * m, now.physical + rest * (1 - EVEN) + mine * (1 - m))).reduce((a, b) => a - b), type = me.magic > EVEN ? 'magic' : 'physical';
     // `lean`: đội đang lệch về phía sát thương của người này bao nhiêu. Âm là đang lệch phía kia, người này vào thì mới lệch sang.
     if (even > 0) add(type, f * even); else add('surplus', f * even, {type, lean: now[type] / (now.magic + now.physical) - (type === 'magic' ? EVEN : 1 - EVEN)});
     if (us.length > 2 && me.near && us.filter(r => r.near).length > 2) add('melee', -1.4 * f);

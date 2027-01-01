@@ -869,6 +869,7 @@ Chủ dự án giao ngày 01/01/2027: nghiên cứu, sửa và kiểm định ph
 
 - *Cân bằng sát thương:* thay ngưỡng cũ bằng đường cong 54 × (tỉ lệ sát thương phép − 0,45)². Đội càng lệch thì người bù càng đáng, người làm lệch thêm càng bị trừ.
 - *Đánh gần:* tướng đánh gần thứ tư bị trừ.
+- *Khi chưa đủ đồng đội:* người chưa chọn được tính như người trung bình. Nếu bỏ qua họ, hai người đầu cùng loại sát thương đã bị coi là cả đội lệch, và một điểm chỉ còn đáng 0,27 điểm phần trăm. Với cách tính này, một điểm đáng 0,79, 0,90 và 0,95 khi biết hai, ba và bốn đồng đội (bộ 2024). Trên bộ 2025, hai mức đầu là +0,56 và +0,40 nhưng chưa chắc (z 1,1 và 1,3).
 
 | Điểm phần trăm thắng ứng với một điểm của app | 2024 (phát triển) | 2025 và 2026 (xác nhận) |
 |---|---:|---:|
