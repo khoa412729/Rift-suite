@@ -337,8 +337,8 @@ function clashLines(data, draft, covered, said) {
   if (!p) return null;
   // Câu dặn lúc bạn đang mạnh đã nói chiêu lướt hồi lại thì không nhắc lần nữa.
   if (/hồi lại ngay/.test([covered].flat().join(' '))) p.renew = null;
-  // Câu về tướng đang mạnh đã bảo dùng khống chế chính lên người đó thì không dặn giữ cho người khác.
-  if (p.near && p.pin && draft.live && [covered].flat().join(' ').split(/(?<=\.) /).some(l => !l.includes(p.target) && new RegExp(`(?:dùng|nối) ${p.pin.key}(?![\\p{L}'])(?! của \\p{Lu})`, 'u').test(l.replace(/\p{Lu}[\p{L}'.]*(?: đã)? dùng [QWER]/gu, '')))) p.spoken = true;
+  // Câu về tướng đang mạnh đã bảo dùng khống chế chính lên người đó thì không dặn giữ cho người khác, cũng không dặn dùng lên mục tiêu khác. Khống chế là việc chính (ở lại giữ đồng đội, mở giao tranh) hoặc là chính cú lướt để vào thì vẫn phải nói.
+  if (p.pin && p.job !== 'stay' && (p.near || p.job === 'enter' && p.pin.key !== p.go?.key) && draft.live && [covered].flat().join(' ').split(/(?<=\.) /).some(l => !l.includes(p.target) && new RegExp(`(?:dùng|nối) ${p.pin.key}(?![\\p{L}'])(?! của \\p{Lu})`, 'u').test(l.replace(/\p{Lu}[\p{L}'.]*(?: đã)? dùng [QWER]/gu, '')))) p.spoken = true;
   const heard = heardIn(covered, said), front = p.front || Object.values(draft.allies).some(n => data.champions[n].tags.includes('front')), o = ['shoot', 'cast'].includes(p.job) ? farLines(p, heard, draft.live, draft.weak) : p.job === 'guard' ? (p.freeze ? freezeLines : guardLines)(p, heard, draft.me) : closeLines(p, heard, front, draft.me, draft.weak);
   const {near, thin} = p;
   return {near, cage: p.cage && thin && !near ? p.cage : null, walls: p.walls, soft: thin, thin: thin && !near, target: near ? p.walls[0] ?? p.target : p.target, why: near ? null : because(p.why) || null, job: p.job, opener: p.opener?.who ?? null, ward: null, guard: null, ...o, lines: o.lines.slice(0, 3)};

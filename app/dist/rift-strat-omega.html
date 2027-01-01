@@ -7712,7 +7712,7 @@ function clashLines(data, draft, covered, said) {
 const p = data.core && !rideLines(data, draft) ? clashPlan(coreOf(data), draft) : null;
 if (!p) return null;
 if (/hồi lại ngay/.test([covered].flat().join(' '))) p.renew = null;
-if (p.near && p.pin && draft.live && [covered].flat().join(' ').split(/(?<=\.) /).some(l => !l.includes(p.target) && new RegExp(`(?:dùng|nối) ${p.pin.key}(?![\\p{L}'])(?! của \\p{Lu})`, 'u').test(l.replace(/\p{Lu}[\p{L}'.]*(?: đã)? dùng [QWER]/gu, '')))) p.spoken = true;
+if (p.pin && p.job !== 'stay' && (p.near || p.job === 'enter' && p.pin.key !== p.go?.key) && draft.live && [covered].flat().join(' ').split(/(?<=\.) /).some(l => !l.includes(p.target) && new RegExp(`(?:dùng|nối) ${p.pin.key}(?![\\p{L}'])(?! của \\p{Lu})`, 'u').test(l.replace(/\p{Lu}[\p{L}'.]*(?: đã)? dùng [QWER]/gu, '')))) p.spoken = true;
 const heard = heardIn(covered, said), front = p.front || Object.values(draft.allies).some(n => data.champions[n].tags.includes('front')), o = ['shoot', 'cast'].includes(p.job) ? farLines(p, heard, draft.live, draft.weak) : p.job === 'guard' ? (p.freeze ? freezeLines : guardLines)(p, heard, draft.me) : closeLines(p, heard, front, draft.me, draft.weak);
 const {near, thin} = p;
 return {near, cage: p.cage && thin && !near ? p.cage : null, walls: p.walls, soft: thin, thin: thin && !near, target: near ? p.walls[0] ?? p.target : p.target, why: near ? null : because(p.why) || null, job: p.job, opener: p.opener?.who ?? null, ward: null, guard: null, ...o, lines: o.lines.slice(0, 3)};
