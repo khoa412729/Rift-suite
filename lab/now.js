@@ -95,7 +95,7 @@ export function pressPlan(core, draft) {
   // Dồn chiêu từ xa: bắt người mỏng bằng chiêu khống chế; không có ai mỏng thì dọn đường bằng chiêu chính.
   // `mind`: giao tranh dặn đứng ngoài tầm chiêu này của chính mục tiêu, nên phải chờ dùng xong rồi mới đi bắt. `comes`: mục tiêu tự lao vào mình.
   const peril = p ? menaceOf(p) : null, mind = peril?.catcher?.who === p?.target && peril?.catcher ? peril.catcher.key : null, comes = Boolean(peril?.divers.some(d => d.who === p.target));
-  if (main && p.style === 'cast') return {cast: true, mind, target: p.target, thin: p.thin, tool: main.key, pin: p.pin, flee: p.flee, sturdy: p.sturdy, renew: p.renew, second: p.second, fed: fed(p.target)};
+  if (main && p.style === 'cast') return {cast: true, mind, comes, target: p.target, thin: p.thin, tool: main.key, pin: p.halt && p.halt.by === p.pin?.key ? null : p.pin, flee: p.flee, sturdy: p.sturdy, renew: p.renew, second: p.second, fed: fed(p.target)};
   // Gây sát thương đều từ xa: vẫn giữ chiêu thoát khi đi bắt người.
   if (main && p.style === 'shoot') return {shoot: true, mind, comes, target: p.target, thin: p.thin, tool: main.key, away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
   // Hỗ trợ bảo vệ: đi bắt người cùng đồng đội, mở lối tắt nếu có.

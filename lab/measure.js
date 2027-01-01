@@ -1,6 +1,7 @@
 // Số liệu của một tướng ở giữa trận: gây sát thương kiểu gì, bền tới đâu, khống chế và di chuyển bằng chiêu nào.
 // Mọi con số đều tính từ chiêu, chỉ số gốc và ba trang bị đầu của bộ thường dùng. Không có nhãn nào được gán tay ở đây.
 import {activeStats, once, known, kitOf, most, mid, perHit, speedBonus, unit, damageValue, usualOf, moved, yard} from './unit.js';
+import {PRIMED} from './fight.js';
 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
 export const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
@@ -9,13 +10,13 @@ export const MOVE = ['dash', 'blink', 'untouchable'];
 const T = 8, DUMMY = {hp: 3000}, FAR = 750;
 
 /** Chiêu nhắm thẳng luôn trúng; chiêu phải bắn trúng hay cần điều kiện thì bớt đi. */
-const lands = f => (f.has.has('aimed') ? 1 : f.has.has('shot') ? f.has.has('first') ? 0.7 : 0.8 : f.has.has('trap') ? 0.6 : 0.85) * (['cond', 'proc', 'needsAir'].some(w => f.has.has(w)) ? 0.4 : 1);
+const lands = f => (f.has.has('aimed') ? 1 : f.has.has('shot') ? f.has.has('first') ? 0.7 : 0.8 : f.has.has('trap') ? 0.6 : 0.85) * (['cond', 'proc', 'needsAir'].some(w => f.has.has(w)) ? 0.4 : f.has.has('primed') ? PRIMED : 1);
 const lasts = (f, kind) => Math.max(0, ...(f.effects[kind] ?? []).map(e => e.terms.length ? mid(e.terms[0].v) : 0)) || (kind === 'push' || kind === 'pull' ? 0.8 : 1);
 const coolOf = (f, key) => f.cd ? mid(f.cd) : key === 'P' ? 6 : 10;
 
 /** Sát thương trong một lượt giao tranh, tách theo loại và theo cách gây ra. */
 function dealt(u, kit) {
-  const out = {p: 0, m: 0, t: 0, hits: 0, bolt: 0, channel: 0, far: 0, move: 0, share: 0, trueShare: 0};
+  const out = {p: 0, m: 0, t: 0, hits: 0, bolt: 0, channel: 0, far: 0, move: 0, share: 0, trueShare: 0, burn: {}};
   let hit = u.ad, speed = u.as;
   const rows = kit.map(({key, f}) => { const cool = coolOf(f, key); return {key, f, casts: key === 'R' ? 0.8 : key === 'P' ? Math.min(1, T / (f.cd ? mid(f.cd) : T)) : Math.min(4, 1 + Math.floor(T / Math.max(cool, 1)) * 0.7) + (f.charges - 1) * 0.5, up: key === 'P' ? 1 : key === 'R' ? 0.7 : Math.min(1, (most(f, 'for') || cool * 0.6) / cool)}; });
   for (const {f, up} of rows) speed += u.ratio * speedBonus(f, up) / 100;
@@ -25,7 +26,7 @@ function dealt(u, kit) {
     const v = damageValue(u, f, d, DUMMY) * d.times * (onHit ? perHit(d, up) * T * 0.6 : when === 's' ? up * T * 0.5 : casts);
     out[type] += v;
     if (d.terms.some(t => t.unit === 'max' || t.unit === 'cur')) {
-      out.share += v;
+      out.share += v; out.burn[key] = (out.burn[key] ?? 0) + v;
       if (type === 't') out.trueShare += v;
     }
     if (onHit || when === 'n') { out.hits += v; continue; }

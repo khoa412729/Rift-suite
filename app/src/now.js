@@ -1,7 +1,7 @@
 // Viết kết luận của lab/now.js thành câu cho tab "Trong trận": rút khi kém người, lấy mục tiêu khi hơn hẳn người, đối phó tướng địch đang mạnh.
 import {join} from './base.js';
-import {coreOf, rideLines, isReady, own, brief, fightLines as chase, heardIn, LANE} from './tell.js';
-import {HOLDS, NEXT, SPOIL, STORED, VERB, catches, doing} from './fight.js';
+import {coreOf, rideLines, isReady, own, brief, cast, keep, fightLines as chase, heardIn, LANE} from './tell.js';
+import {HOLDS, NEXT, SPOIL, STORED, VERB, catches, doing, melt} from './fight.js';
 import {laneLines} from './lane.js';
 import {clashPlan} from '../../lab/clash.js';
 import {leavePlan, facePlan, openPlan, shieldPlan, carePlan, chains, helpOf, pressPlan} from '../../lab/now.js';
@@ -20,7 +20,7 @@ export function leaveLines(data, draft) {
   return {title: 'Rút về trụ', lines: [
     g && (a ? a.kind === 'immune' ? `Giữ ${a.key} để không bị ${g.key} của ${g.who} khống chế trong lúc rút.` : `Giữ ${a.key} để ${ANSWER[a.kind]} ${g.key} của ${g.who} trong lúc rút.` : `Rút trước khi ${g.who} vào tầm: ${g.key} của ${g.who} ${catches(g.kind, 'người đang rút')}.`),
     run && (run.tunnel ? `Dùng ${run.key} mở lối tắt xuyên tường để cả đội rút về trụ: địch đi theo thì chậm hơn.` : run.flow ? `Dùng ${run.key} vào người đuổi theo rồi lướt về phía trụ${run.drag ? ': chiêu này làm chậm mạnh' : ''}.` : run.tire ? `Chỉ dùng ${run.key} khi một lượt chạy đủ về tới trụ: hết tăng tốc thì chính bạn bị làm chậm.` : run.fast ? `Dùng ${run.key} để tăng tốc và rút về trụ.` : `Dành ${run.key} để thoát thân, không dùng để lao vào địch.`),
-    stop ? stop.load ? `Giữ sẵn nội tại để ${VERB[stop.kind]} người đuổi theo gần nhất bằng ${stop.key}.` : `Dùng ${stop.key} ${VERB[stop.kind]} người đuổi theo gần nhất.` : slow && `Dùng ${slow} làm chậm người đuổi theo gần nhất.`,
+    stop ? stop.load ? `Giữ sẵn nội tại để ${VERB[stop.kind]} người đuổi theo gần nhất bằng ${stop.key}.` : `Dùng ${stop.soft === stop.kind ? cast(stop) : stop.key} ${VERB[stop.soft]} người đuổi theo gần nhất.` : slow && `Dùng ${slow} làm chậm người đuổi theo gần nhất.`,
   ].filter(Boolean).slice(0, 3)};
 }
 
@@ -100,9 +100,11 @@ const hunt = (t, fed) => `${fed ? 'Cùng đồng đội bắt' : 'Bắt'} ${t}`;
 /** Chờ địch dùng xong những chiêu nào. */
 const past = (t, ...keys) => { const l = [...new Set(keys.filter(Boolean))]; return l.length ? ` khi ${t} đã dùng ${l.join(' và ')}` : ''; };
 /** Đang mạnh với bộ chiêu dồn sát thương từ xa. */
-function castLine({target: t, thin, tool, pin, flee, mind, sturdy, renew, second, fed}, trail) {
-  const how = pin ? `${pin.load ? 'tích sẵn nội tại, ' : ''}dùng ${pin.key} ${VERB[pin.kind]}${NEXT(pin.kind)}` : 'dồn chiêu ngay khi vào tầm';
+function castLine({target: t, thin, tool, pin, flee, mind, comes, sturdy, renew, second, fed}, trail) {
+  const how = pin ? `${pin.load ? 'tích sẵn nội tại, ' : ''}dùng ${cast(pin)} ${VERB[pin.kind]}${NEXT(pin.kind, pin.prime)}` : 'dồn chiêu ngay khi vào tầm';
   if (!thin) return trail ? `Dọn lính dưới trụ bằng ${tool}, dồn chiêu vào ${t} khi ${t} tiến quá sâu.` : `Vây trụ cùng đội, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính${sturdy ? `, không đứng trước ${sturdy}` : ''}.`;
+  // Giao tranh dặn giữ khống chế chờ chính người này lao vào thì không bảo đi bắt.
+  if (comes && pin && !trail && !renew) return brief(`Không cần đuổi theo ${t}: chờ ${t} lao vào, ${how}, sau đó lấy trụ hoặc Rồng.`, `Không cần đuổi theo ${t}: chờ ${t} lao vào, ${how}.`);
   const start = trail ? `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu` : `${fed ? hunt(t, fed) : `Chủ động bắt ${t}`}${past(t, flee, mind)}`;
   if (renew && second) return brief(`${start}: ${how}, hạ gục xong ${renew} hồi lại ngay, dùng ${renew} chuyển sang ${second}.`, `${start}, hạ gục xong ${renew} hồi lại ngay, dùng ${renew} chuyển sang ${second}.`);
   return brief(`${start}: ${how}, sau đó lấy trụ hoặc Rồng.`, `${start}: ${how}.`);
@@ -166,7 +168,7 @@ export function heldLine(data, draft, mode, prize, trail) {
   if (draft.weak) return mode === 'take' && !rideLines(data, draft) ? `Đi cùng đội để lấy ${prize ?? 'mục tiêu'}, đứng sau đồng đội khi địch tới tranh.` : null;
   if (mode === 'leave') return 'Không ở lại giao tranh dù đang mạnh: bị hạ gục lúc này là mất cả tiền thưởng lẫn mục tiêu.';
   const p = own(data, draft.me) && mode === 'take' ? pressPlan(coreOf(data), draft) : null;
-  if (p?.cast || p?.shoot || p?.care) return `Đứng sau đồng đội, dùng ${p.pin?.key ?? p.tool} ${p.pin ? VERB[p.pin.kind] : 'lên'} ${p.target} khi ${p.target} tới tranh ${prize ?? 'mục tiêu'}.`;
+  if (p?.cast || p?.shoot || p?.care) return `Đứng sau đồng đội, dùng ${p.pin ? cast(p.pin) : p.tool} ${p.pin ? VERB[p.pin.kind] : 'lên'} ${p.target} khi ${p.target} tới tranh ${prize ?? 'mục tiêu'}.`;
   if (p?.reel && !p.wall) return `Đứng trước đồng đội, dùng ${p.reel.key} kéo ${p.target} khi ${p.target} tới tranh ${prize ?? 'mục tiêu'}.`;
   if (p) return `Đứng chắn giữa ${p.target} và đồng đội, dùng ${p.tool} cản ${p.target} trong lúc đội lấy ${prize ?? 'mục tiêu'}.`;
   const prey = mode === 'take' && isReady(data, draft.me) ? chase(data, draft)?.target : null;

@@ -8,12 +8,13 @@ import {factsOf, most} from '../../lab/unit.js';
 import {read} from '../../lab/read.js';
 import {facePlan} from '../../lab/now.js';
 import {catchOf} from '../../lab/clash.js';
+import {primed} from '../../lab/lane.js';
 import {sides} from '../../lab/role.js';
 
 /** Master Yi sống nhờ đòn đánh và lao vào bằng một chiêu không thể bị chọn làm mục tiêu nên có cách giao tranh riêng. */
 const CHASER = 'Master Yi';
 /** Những tướng đã đọc và sửa từng câu ở mọi bước, lần lượt theo thứ tự chữ cái. Tướng khác giữ câu viết sẵn ở phần đi đường và phần tự đánh giá. */
-export const DONE = ['Aatrox', 'Ahri', 'Akali', 'Akshan', 'Alistar', 'Ambessa', 'Amumu', 'Annie', 'Ashe', 'Aurelion Sol', 'Aurora', 'Bard', 'Blitzcrank', 'Master Yi', 'Yuumi'];
+export const DONE = ['Aatrox', 'Ahri', 'Akali', 'Akshan', 'Alistar', 'Ambessa', 'Amumu', 'Annie', 'Ashe', 'Aurelion Sol', 'Aurora', 'Bard', 'Blitzcrank', 'Brand', 'Master Yi', 'Yuumi'];
 const cores = new WeakMap(), plain = new WeakMap();
 const full = (core, {builds, meta}) => {
   // Khi người chơi bỏ một bảng thống kê hoặc bộ đồ, không giữ lại toàn bộ phép tính của bản cũ.
@@ -29,6 +30,12 @@ export function coreOf(data) {
   if (!cores.has(data)) cores.set(data, data.core.yard ? {...data.core, builds: data.builds, meta: data.meta, yard: full(data.core.yard, data)} : full(data.core, data));
   return cores.get(data);
 }
+/** Khống chế phải mồi trước thì nói cả hai chiêu: "E rồi Q" khi ra tay. `other`: chiêu của địch vừa nhắc, trùng phím thì nói rõ là chiêu của bạn. */
+export const cast = ({key, prime}, other = null, link = 'rồi') => `${prime ? `${prime} ${link} ` : ''}${key}${[prime, key].includes(other ?? 0) ? ' của bạn' : ''}`;
+/** Như trên khi giữ lại hoặc còn phải chờ: "E và Q". */
+export const keep = (x, other = null) => cast(x, other, 'và');
+/** Một chiêu của tướng này kèm chiêu mồi của nó, nếu có. */
+export const armed = (data, me, key) => ({key, ...Boolean(data.core?.champions[me]) && primed(coreOf(data), me, key)});
 const ready = (data, me) => Boolean(data.core) && me === CHASER;
 export const done = (data, me) => Boolean(data.core) && DONE.includes(me);
 /** Tướng bám được vào đồng đội: không tự đi bộ, không tự né, không tự đi hạ gục ai. */

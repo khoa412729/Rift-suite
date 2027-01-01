@@ -64,6 +64,8 @@ test('phối hợp nhờ chiêu của người này làm chiêu của người k
   has('Nami', "Kog'Maw", 'empower', 'E'); has('Nami', 'Vayne', 'empower', 'E'); has('Nami', 'Twitch', 'empower', 'E');
   // Cặp Nami và Lucian đã có trong bảng phối hợp viết tay; Lab thấy phần lớn sát thương của Lucian đến từ chiêu nên không tính thêm.
   has('Ryze', 'Seraphine', 'deepen', 'W', 'E'); has('Morgana', 'Seraphine', 'deepen', 'Q', 'E'); has('Ashe', 'Seraphine', 'deepen', null, 'E');
+  // Chiêu 2 của Ryze chỉ trói người đã dính chiêu 3: câu phối hợp phải mang theo chiêu mồi.
+  assert.equal(pair(core, 'Ryze', 'Seraphine').find(x => x.id === 'deepen').prime, 'E'); assert.equal(pair(core, 'Morgana', 'Seraphine').find(x => x.id === 'deepen').prime, undefined);
   has('Amumu', 'Brand', 'expose', 'P'); has('Amumu', 'Lillia', 'expose', 'P'); has('Amumu', 'Syndra', 'expose', 'P');
   assert.ok(!pair(core, 'Akali', 'Seraphine').some(x => x.id === 'deepen'), 'chậm nửa giây thì chiêu nối tiếp chưa tới nơi');
   assert.ok(!pair(core, 'Lux', 'Seraphine').some(x => x.id === 'deepen' && x.how === 'root'), 'đã trói được thì không nhắc tới làm chậm');

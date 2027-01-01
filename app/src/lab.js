@@ -3,7 +3,7 @@
 // Hàm thuần, chỉ nói điều suy ra được từ bộ chiêu của cả hai bên. Tướng chưa có chi tiết chiêu thì không kết luận.
 import {has, join, cap, facing, isSquishyCarry, damageShare} from './base.js';
 import {combos} from './why.js';
-import {coreOf} from './tell.js';
+import {armed, cast, coreOf, keep} from './tell.js';
 import {known} from '../../lab/unit.js';
 import {swings} from '../../lab/role.js';
 import {hookOf} from '../../lab/lane.js';
@@ -91,7 +91,7 @@ export function answers(data, a, b) {
     const by = r.by(data, a, b), vs = by.length ? r.vs(data, b, a) : [];
     if (!by.length || LINKED.has(r.id) && !vs.length) continue;
     const how = r.id === 'deny' ? DENY.find(x => slots(data, a, [x]).length) : null;
-    out.push({id: r.id, by: r.id === 'deny' ? slots(data, a, [how]) : by, vs, how, w: how === 'weaken' && !has(data, a, 'stopsAttacks') ? 0.5 : r.w, self: !slots(data, a, ['ally']).some(s => by.includes(s)), helps: slots(data, a, ['ally']).some(s => by.includes(s)) || ['stop', 'ground', 'wall', 'hold', 'see'].includes(r.id) || how === 'blind'});
+    out.push({id: r.id, ...r.id === 'stop' && {prime: armed(data, a, by[0]).prime}, by: r.id === 'deny' ? slots(data, a, [how]) : by, vs, how, w: how === 'weaken' && !has(data, a, 'stopsAttacks') ? 0.5 : r.w, self: !slots(data, a, ['ally']).some(s => by.includes(s)), helps: slots(data, a, ['ally']).some(s => by.includes(s)) || ['stop', 'ground', 'wall', 'hold', 'see'].includes(r.id) || how === 'blind'});
   }
   return out;
 }
@@ -99,7 +99,7 @@ export function answers(data, a, b) {
 const DENIED = {dodge: 'vô hiệu hóa', blind: 'vô hiệu hóa', thorns: 'phản lại', weaken: 'làm yếu'};
 /** Việc cần làm trong trận. `who`: 'me' là chiêu của bạn, 'ally' là chiêu của đồng đội `a`, 'foe' là chiêu của địch `a` khắc bạn (`b`). */
 export function tipFor(x, a, b, who) {
-  const by = list(x.by), vs = list(x.vs), passive = x.by[0] === 'P';
+  const by = x.prime ? (who === 'me' ? keep : cast)({key: x.by[0], prime: x.prime}) : list(x.by), vs = list(x.vs), passive = x.by[0] === 'P';
   if (who === 'me') return {
     stop: () => `Giữ ${by} để ngắt ${vs} của ${b}.`, guard: () => `Giữ ${by} để chặn ${vs} của ${b}.`, wall: () => `Giữ ${by} để chặn ${vs} của ${b}.`, evade: () => `Giữ ${by} để né ${vs} của ${b}.`,
     ground: () => passive ? `Nội tại sẵn sàng thì chặn được ${vs} của ${b}.` : `Giữ ${by} để chặn ${vs} của ${b}.`, deny: () => `Dùng ${by} khi ${b} đánh thường để ${DENIED[x.how]} đòn đánh.`,
@@ -143,7 +143,7 @@ function dodge(data, me, allies, foe, {soft, alone, spent}) {
   const line = rows.length ? rows : locksOf(data, foe, {not: ['link']}), [s] = top(line, 1), f = line.find(r => r[0] === s)?.[1], [move] = slots(data, foe, ['dash', 'blink'], ['unstoppable', ...NEEDS_FOE]).filter(x => x !== 'P' && x !== 'R');
   if (soft && has(data, foe, 'dive') && !slots(data, foe, ['unstoppable']).length) {
     const mine = locksOf(data, me).filter(([x]) => !spent.includes(x)), near = mine.filter(([x]) => x !== 'R'), [cc] = top(near.length ? near : mine, 1), guard = alone ? null : allies.find(n => has(data, n, 'peel'));
-    if (cc) return say(`Giữ ${cc} để ngăn ${foe} áp sát.`, [cc]);
+    if (cc) return say(`Giữ ${keep(armed(data, me, cc))} để ngăn ${foe} áp sát.`, [cc]);
     if (guard) return say(`Đứng cạnh ${guard} khi chưa rõ vị trí ${foe}.`);
   }
   if (!f) {
@@ -300,8 +300,8 @@ export function laneCombo(data, me, mate, kept = false) {
   if (best && kept && best.alone && best.who[0] === me) return best.alone;
   if (best) return /(?<![\p{L}'])R(?![\p{L}'])/u.test(best.text) ? `Từ cấp 5, ${best.text.replace(/^Bạn /, 'bạn ')}` : best.text;
   if (pull && isSquishyCarry(data, mate)) return `Bạn kéo địch bằng ${pull.key}${kept ? '' : ` rồi nối ${pull.then}`}, ${mate} dồn sát thương ngay sau đó.`;
-  if (mine && isSquishyCarry(data, mate)) return `Bạn khống chế bằng ${mine}, ${mate} dồn sát thương ngay sau đó.`;
-  return theirs && isSquishyCarry(data, me) ? `${mate} khống chế bằng ${theirs}, bạn dồn sát thương ngay sau đó.` : null;
+  if (mine && isSquishyCarry(data, mate)) return `Bạn khống chế bằng ${cast(armed(data, me, mine))}, ${mate} dồn sát thương ngay sau đó.`;
+  return theirs && isSquishyCarry(data, me) ? `${mate} khống chế bằng ${cast(armed(data, mate, theirs))}, bạn dồn sát thương ngay sau đó.` : null;
 }
 
 /** Đi lệch vị trí mà chưa biết đối thủ thì nói theo kiểu tướng, đúng việc của đường đang đi. */
@@ -312,12 +312,12 @@ export function offLane(data, me, lane) {
   return far ? 'Giữ khoảng cách, cấu rỉa khi đối thủ ăn lính và không đẩy quá sông.' : tempo(data, me) > 0 ? 'Trao đổi sớm trước khi đối thủ có trang bị, lùi lại khi thiếu chiêu.' : 'Ăn lính an toàn, chờ đủ trang bị đầu tiên rồi mới trao đổi.';
 }
 
-/** `spent`: chiêu khống chế đã có việc khác trong giao tranh nên không dặn giữ lại; tự vệ bằng chiêu lướt của mình nếu có. Lựa chọn này hỏng ở đâu trong trận này và xoay xở thế nào. Không có gì đáng lo thì trả về null. */
+/** `spent`: các chiêu khống chế đã có việc khác trong giao tranh nên không dặn giữ lại; tự vệ bằng chiêu lướt của mình nếu có. Lựa chọn này hỏng ở đâu trong trận này và xoay xở thế nào. Không có gì đáng lo thì trả về null. */
 export function adapt(data, draft, spent = null) {
   const {me, lane} = draft, foes = Object.values(draft.enemies), allies = Object.values(draft.allies), is = (n, t) => has(data, n, t), out = [];
   if (foes.length < 3 || !me) return null;
   const by = f => foes.filter(f), hitters = by(n => is(n, 'attacks')), dealt = t => by(n => data.champions[n].dmg === t && damageShare(data, n) > 0.2), ap = dealt('ap'), ad = dealt('ad');
-  const [deny] = slots(data, me, DENY), cc = top(locksOf(data, me).filter(([s]) => s !== spent), 1)[0], [flee] = spent ? slots(data, me, ['dash', 'blink'], NEEDS_FOE).filter(s => s !== 'P' && s !== 'R') : [], save = flee ? `, giữ ${flee} để thoát` : cc ? `, giữ ${cc} để tự vệ` : '', killer = by(n => is(n, 'dive') && is(n, 'burst'))[0] ?? by(n => is(n, 'dive'))[0], add = (w, problem, fix) => out.push({w, problem, fix});
+  const [deny] = slots(data, me, DENY), cc = top(locksOf(data, me).filter(([s]) => ![spent].flat().includes(s)), 1)[0], [flee] = spent ? slots(data, me, ['dash', 'blink'], NEEDS_FOE).filter(s => s !== 'P' && s !== 'R') : [], save = flee ? `, giữ ${flee} để thoát` : cc ? `, giữ ${keep(armed(data, me, cc))} để tự vệ` : '', killer = by(n => is(n, 'dive') && is(n, 'burst'))[0] ?? by(n => is(n, 'dive'))[0], add = (w, problem, fix) => out.push({w, problem, fix});
   if (deny && is(me, 'front') && hitters.length < 2 && ap.length > 2) {
     const next = killer ? is(me, 'engage') ? `, mở giao tranh xong thì quay lại chặn ${killer}` : cc ? `, dành ${cc} cho ${killer}` : '' : cc ? `, đóng góp bằng ${cc} thay vì đứng đỡ đòn đánh` : '';
     add(2 + ap.length / 2, `Địch chủ yếu gây sát thương phép nên ${slots(data, me, ['thorns']).length ? 'khả năng phản đòn của ' : ''}${label(deny)} ít tác dụng.`, `Ưu tiên kháng phép${next}.`);

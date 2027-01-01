@@ -2,7 +2,7 @@
 import {once, known, kitOf, mid, most} from './unit.js';
 import {LOCK, measure} from './measure.js';
 import {role} from './role.js';
-import {hookOf} from './lane.js';
+import {hookOf, primed} from './lane.js';
 
 const has = (f, ...w) => w.some(x => f.has.has(x)), ramp = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a)));
 const SURE = l => !l.cond && l.key !== 'P';
@@ -20,14 +20,14 @@ function oneWay(core, a, b) {
       return other.find(l => l.kind === kind) ?? other.find(l => !ka.some(k => k.key === l.key && has(k.f, 'channel'))) ?? other[0];
     };
     const up = lifts('knockup'), air = up ?? lifts('push');
-    if (air) add('air', up ? 3 : 2.4, air.key, needs.key, up ? 'knockup' : 'push');
+    if (air) add('air', up ? 3 : 2.4, air.key, needs.key, up ? 'knockup' : 'push', primed(core, a, air.key));
   }
   // Khống chế cả nhóm, đồng đội nối một chiêu cuối diện rộng. Đẩy lùi thì địch tản ra nên không tính. Chiêu cuối là bẫy phải đặt sẵn (`set`) thì không nối tiếp được.
   // Khống chế chưa tới nửa giây thì không kịp nối; ngưng đọng và biến mất làm địch không nhận sát thương.
   const crowd = locks.filter(l => l.group && !['push', 'stasis', 'banish'].includes(l.kind) && LOCK[l.kind] >= 0.5 && l.time >= 0.5).sort((m, n) => (n.key === 'R') - (m.key === 'R') || n.w - m.w)[0], ball = its('ball'), set = has(ult, 'trap') && !has(ult, 'dash');
   const cage = has(ka[4].f, 'trap') && has(ka[4].f, 'dash') && has(ka[4].f, 'group');
   if (ball && comes) add('ball', 3 * comes, dash.key, ball.key);
-  else if (!has(ult, 'needsAir') && !set && crowd && has(ult, 'group') && ult.damage.length) add('follow', 2.6 * ramp(q.flood, 0.5, 0.85) * (crowd.key === 'R' ? 1 : 0.8) * ramp(p.open, 0.35, 0.7), crowd.key, 'R', has(ka.find(k => k.key === crowd.key).f, 'push') ? 'push' : crowd.kind);
+  else if (!has(ult, 'needsAir') && !set && crowd && has(ult, 'group') && ult.damage.length) add('follow', 2.6 * ramp(q.flood, 0.5, 0.85) * (crowd.key === 'R' ? 1 : 0.8) * ramp(p.open, 0.35, 0.7), crowd.key, 'R', has(ka.find(k => k.key === crowd.key).f, 'push') ? 'push' : crowd.kind, primed(core, a, crowd.key));
   else if (!has(ult, 'needsAir') && !set && cage && has(ult, 'group') && ult.damage.length) add('follow', 2.4 * ramp(q.flood, 0.5, 0.85), 'R', 'R', 'cage');
   const escort = its('escort', 'ally') ?? (has(ult, 'ally') && has(ult, 'knockup') && !has(ult, 'save') ? kb[4] : null);
   if (escort && comes) add('escort', 2 * comes, dash.key, escort.key, has(escort.f, 'save') ? 'save' : 'join');
@@ -35,13 +35,13 @@ function oneWay(core, a, b) {
   // Không có chiêu chắc tay thì khống chế phải đủ điều kiện mới có vẫn tính khi đủ dài, nhưng kém hơn.
   const chain = kb.find(({key, f}) => key !== 'P' && has(f, 'root') && has(f, 'trap', 'shot') && has(f, 'trap', 'cond')), first = locks.filter(l => l.kind !== 'push').sort((m, n) => n.w - m.w)[0], maybe = first ?? x.locks.filter(l => l.kind !== 'push' && l.w >= 0.35).sort((m, n) => n.w - m.w)[0];
   // Khống chế tầm gần của người có chiêu móc chỉ với tới sau khi đã kéo.
-  const hook = hookOf(core, a), via = l => hook?.then?.key === l.key ? {hook: hook.key} : {};
+  const hook = hookOf(core, a), via = l => hook?.then?.key === l.key ? {hook: hook.key} : primed(core, a, l.key);
   if (maybe && chain) add('chain', 2.5 * Math.min(1, 0.5 + maybe.w / 2) * (first ? 1 : 0.6) * (has(chain.f, 'trap') ? 1 : 0.65), maybe.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root', {...maybe.kind === 'stasis' && {still: true}, ...via(maybe)});
   // Chiêu mạnh lên khi mục tiêu đang bị làm chậm hoặc đang bị trói: chậm thành trói, trói thành choáng.
   const rise = kb.find(({f}) => has(f, 'root') && has(f, 'stun') && has(f, 'cond')), bind = x.locks.find(l => l.kind === 'root' && !l.cond);
   // Làm chậm thì gần như tướng nào cũng có: chỉ tính chiêu chắc chắn trúng hoặc làm chậm thật nặng, và đủ một giây để chiêu nối tiếp tới nơi.
   const drag = ka.filter(k => (k.f.effects.slow ?? []).some(e => !e.for || mid(e.for) >= 1) && most(k.f, 'slow') >= (k.key === 'P' || has(k.f, 'aimed') ? 20 : 45)).sort((m, n) => (m.key === 'R') - (n.key === 'R') || most(n.f, 'slow') - most(m.f, 'slow'))[0];
-  if (rise && bind) add('deepen', 2, bind.key, rise.key, 'stun');
+  if (rise && bind) add('deepen', 2, bind.key, rise.key, 'stun', primed(core, a, bind.key));
   else if (rise && drag) add('deepen', drag.key === 'R' ? 0.8 : 1.3, drag.key, rise.key, 'root');
   // Đồng đội sống nhờ đòn đánh.
   const hits = ramp(y.deal.hits / y.deal.all, 0.5, 0.65) * ramp(q.steady, 0.5, 0.8), frail = ramp(0.6 - q.tough, 0, 0.25), shares = ka.find(k => has(k.f, 'share') && k.f.effects.as), speed = ka.find(k => has(k.f, 'ally') && k.f.effects.as), reach = my('reach', 'ally') ?? ka.find(k => has(k.f, 'reach') && has(k.f, 'mend')), proc = my('proc', 'stun');

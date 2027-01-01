@@ -28,9 +28,9 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 **Quyết định của chủ dự án sau [#80](https://github.com/khoa412729/Rift-suite/pull/80).** Tạm dừng trang bị tại `95fe22e` ([CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52873935674) đạt 4/4). Sau khi Riot phát hành bản 8.0 của Tốc Chiến, xử lý chung [các tồn đọng trang bị đã ghi trong Core](../core/README.md#giới-hạn-dữ-liệu-trang-bị-trước-80) với thay đổi của bản mới. Đo lại độ bao phủ, kiểm các cơ chế còn ước lượng và tương tác nhiều món. Giữ mốc 1.367/1.367 theo hướng thực tế và 1.365/1.367 theo cách chấm cũ để đối chiếu.
 
-**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard và Blitzcrank còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
+**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard, Blitzcrank và Brand còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
 - Xem lại bộ đồ gốc, giày, ngọc, phép, bộ khi thắng thế, khi thua thế và bộ thứ hai theo 8.0.
-- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard và Blitzcrank cần viết đề mới.
+- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard, Blitzcrank và Brand cần viết đề mới.
 - Chấm lại cả đề trước trận và trong trận, vì câu mua món tiếp theo cũng đổi theo.
 
 ### Kiểm định Core từ #63 (30/12/2026, giờ Việt Nam)
@@ -123,7 +123,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Chủ dự án bỏ yêu cầu kiểm chứng trong game. Các câu yêu cầu thử, quay hay đo trong trận đã gỡ khỏi tài liệu này và `core/README.md`, chỗ nguồn còn mâu thuẫn ghi là giả định.
 - Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora ở chặng 8 làm xong cùng ngày, trừ trang bị.
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
-- Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Bard và Blitzcrank đã xong.
+- Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Bard, Blitzcrank và Brand đã xong.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -661,6 +661,7 @@ Cách làm cho mỗi tướng:
 | Aurora (giữa) | 40/40 | 26/26 | Đề riêng, lần chấm đầu: 15/24 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Bard (hỗ trợ) | 38/38 | 27/27 | Đề riêng, lần chấm đầu: 11/26 và 7/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Blitzcrank (hỗ trợ) | 40/40 | 27/27 | Đề riêng, lần chấm đầu: 6/28 và 6/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Brand (giữa, rừng, hỗ trợ) | 37/37 | 27/27 | Đề riêng, lần chấm đầu: 11/28 và 3/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -860,3 +861,17 @@ Một đề chung được sửa: gặp Syndra mạnh, món kế tiếp của h�
 - Core có từ mới `tire`: tăng tốc xong thì chính mình bị làm chậm (chiêu 2 của Blitzcrank). Chiêu như vậy không còn được khuyên dùng để áp sát, và khi rút thì chỉ dùng nếu một lượt chạy đủ về tới trụ.
 
 Một đề riêng được sửa: đề 20 ban đầu đòi phần giao tranh nhắc khiên phép của Nocturne. Khiên đó chỉ che chính Nocturne, người không nên kéo, nên đề đổi sang Sivir. Chiêu phải chờ đã nói ở phần đi đường thì giao tranh không giải thích lại.
+
+**Brand đã làm đổi những gì cho cả suite:**
+
+- Khống chế phải mồi trước nay có tên riêng trong Core (`primed`, chiêu mồi là `prime`): chiêu 1 của Brand, chiêu 2 của Ryze, chiêu 3 của Syndra. Trước đây cả 180 trận thử đều bảo Brand làm choáng bằng chiêu 1 mà không nhắc phải châm lửa. Nay mọi câu đều nói đủ thứ tự, "chiêu 3 rồi chiêu 1". Dặn giữ lại thì giữ cả hai chiêu.
+- Chiêu nổ trễ chỉ được khuyên nối sau khi khống chế đã trúng. Từ cấp 5, trúng khống chế thì nói luôn cách dồn chiêu cuối vào đối thủ không có chiêu thoát.
+- Chiêu cuối nảy giữa những người đứng gần nhau (`bounce`) có một việc mỗi trận: dùng khi hai người cùng áp sát, khi đồng đội khống chế cả nhóm, hoặc lên mục tiêu có người đứng cạnh.
+- Sát thương theo máu tối đa (`melts`): đội địch toàn tướng đỡ đòn thì nói vì sao vẫn nên dồn chiêu vào người đứng gần nhất.
+- Tướng dồn chiêu từ xa biết giữ khống chế để ngắt chiêu cuối phải đứng vận, như của Katarina, Samira, Miss Fortune, Fiddlesticks, Vel'Koz.
+- Khống chế đã dùng lên mục tiêu hoặc giữ để ngắt thì phần rủi ro không còn bảo giữ chính chiêu đó để tự vệ. Lỗi này có từ trước, Lux gặp ở 14 trong 80 trận.
+- Hỗ trợ đánh xa (`shieldLane`): khống chế dành cho người sẽ lao vào xạ thủ hoặc kéo xạ thủ đi. Không có ai như vậy thì nói chiêu nào lan sang cả hai người ở đường Rồng.
+- Tường chắn đạn: nêu đủ các chiêu của mình bị chặn, không chỉ khống chế chính.
+- Tỉ lệ trúng của khống chế phải mồi (`PRIMED` trong `lab/fight.js`) đặt ở 0,5, vì cần hai chiêu trúng liên tiếp. Mức 0,7 làm trận có Syndra đổi trang bị của tướng khác và trượt một câu trong bộ đề trang bị. Điểm đo khắc chế gần như không đổi (0,7039 so với 0,7050). Trọng số khắc chế khớp lại cũng không khá hơn ở nhóm để riêng nên giữ trọng số cũ.
+
+Ba đề riêng được sửa. Đề 3 nhận thêm câu "chiêu 1 trúng thì dùng chiêu 2", vì lúc đó mục tiêu đang choáng. Đề 11 nhận thêm cách để đồng đội có khống chế chắc trúng ra tay trước. Đề 24 tách phần của Olaf thành đề 29: chỉ cấm bảo làm choáng Olaf mà không nhắc chiêu cuối của Olaf.
