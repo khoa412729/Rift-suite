@@ -296,12 +296,12 @@ export function botLane(data, me, lane, mate, foes, marks) {
 /** Hai người cùng đường nối chiêu ra sao: cặp chiêu đặc biệt trước, sau đó là khống chế rồi dồn sát thương. `skip`: cách phối hợp mà phần đi đường đã nói. */
 export function laneCombo(data, me, mate, kept = false, skip = []) {
   const [best] = combos(data, me, mate, me).filter(x => !skip.includes(x.id)), lock = n => top(locksOf(data, n, {not: ['cond', 'push']}).filter(([s]) => s !== 'R'), 1)[0], hook = n => data.core?.champions[n] ? (x => x?.then && {key: x.key, then: x.then.key})(hookOf(coreOf(data), n)) : null, mine = lock(me), theirs = lock(mate), pull = hook(me), follow = known(data.core ? coreOf(data) : null, me) ? followOf(coreOf(data), me) : [];
-  // Ở đường, cặp chiêu cần chiêu cuối chỉ dùng được từ cấp 5.
   if (best && kept && best.alone && best.who[0] === me) return best.alone;
   const after = `bạn ${follow.length ? `dùng ${follow.join(' và ')}` : 'dồn sát thương'} ngay sau đó.`;
   // Đồng đội giữ chân trước: nói rõ bạn nối bằng chiêu nào.
-  if (best?.id === 'hold' && follow.length && best.text.endsWith(' để bạn dồn sát thương.')) return best.text.replace(' để bạn dồn sát thương.', `, ${after}`);
-  if (best) return /(?<![\p{L}'])R(?![\p{L}'])/u.test(best.text) ? `Từ cấp 5, ${best.text.replace(/^Bạn /, 'bạn ')}` : best.text;
+  const line = best?.id === 'hold' && follow.length ? best.text.replace(/ để bạn dồn sát thương\.$/, `, ${after}`) : best?.text;
+  // Ở đường, cặp chiêu cần chiêu cuối chỉ dùng được từ cấp 5.
+  if (line) return /(?<![\p{L}'])R(?![\p{L}'])/u.test(line) ? `Từ cấp 5, ${line.replace(/^Bạn /, 'bạn ')}` : line;
   if (pull && isSquishyCarry(data, mate)) return `Bạn kéo địch bằng ${pull.key}${kept ? '' : ` rồi nối ${pull.then}`}, ${mate} dồn sát thương ngay sau đó.`;
   if (mine && isSquishyCarry(data, mate)) return `Bạn khống chế bằng ${cast(armed(data, me, mine))}, ${mate} dồn sát thương ngay sau đó.`;
   return theirs && isSquishyCarry(data, me) ? `${mate} khống chế bằng ${cast(armed(data, mate, theirs))}, ${after}` : null;

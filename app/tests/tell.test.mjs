@@ -6,6 +6,7 @@ import {fightLines, laneLine, coreOf} from '../src/tell.js';
 import {makeBuild} from '../src/build.js';
 import {makePlan} from '../src/play.js';
 import {field} from '../src/match.js';
+import {laneCombo} from '../src/lab.js';
 
 const YI = 'Master Yi', five = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
 const US = ['Ornn', null, 'Orianna', 'Jinx', 'Nami'], yi = (them, us = US, lane = 'jungle') => draft({lane, me: YI, allies: five(us), enemies: five(them)});
@@ -238,4 +239,9 @@ test('đội địch nhiều tướng đỡ đòn: chiêu giảm giáp, kháng p
 });
 test('đồng đội giữ chân trước ở đường Rồng: nói rõ bạn nối bằng chiêu nào', () => {
   for (const [n, k] of [['Morgana', 'Q'], ['Lux', 'Q'], ['Leona', 'Q']]) assert.ok(told(COR({}, n)).some(t => t.startsWith(`${n} `) && t.includes(`bằng ${k}, bạn dùng Q và E ngay sau đó.`)), `${n}: ${told(COR({}, n)).join(' | ')}`);
+});
+test('phối hợp ở đường Rồng mà cần chiêu cuối thì luôn nói từ cấp 5, ở mọi cặp tướng', () => {
+  const at = l => Object.keys(data.builds).filter(n => data.builds[n][l]), says = (me, mate) => laneCombo(data, me, mate) ?? '';
+  assert.match(says('Corki', 'Nautilus'), /^Từ cấp 5, Nautilus giữ chân địch bằng R, bạn dùng Q và E ngay sau đó\.$/);
+  for (const [l, o] of [['dragon', 'support'], ['support', 'dragon']]) for (const me of at(l)) for (const mate of at(o).filter(n => n !== me)) if (/(?<![\p{L}'])R(?![\p{L}'])/u.test(says(me, mate))) assert.match(says(me, mate), /^Từ cấp 5, /, `${me} cùng ${mate}`);
 });
