@@ -4,7 +4,7 @@ import {coreOf, rideLines, isReady, own, brief, cast, keep, fightLines as chase,
 import {HOLDS, NEXT, SPOIL, STORED, VERB, catches, doing, melt, parryText} from './fight.js';
 import {laneLines} from './lane.js';
 import {clashPlan} from '../../lab/clash.js';
-import {leavePlan, facePlan, openPlan, shieldPlan, carePlan, cutFor, chains, helpOf, pressPlan} from '../../lab/now.js';
+import {leavePlan, facePlan, openPlan, shieldPlan, carePlan, cutFor, exitFor, chains, helpOf, pressPlan} from '../../lab/now.js';
 
 const inCore = (data, me) => Boolean(data.core?.champions[me]);
 const upper = s => s[0].toUpperCase() + s.slice(1), ANSWER = {gone: 'né', guard: 'chặn', cleanse: 'giải'};
@@ -85,7 +85,7 @@ export function faceLines(data, draft, foe, spells = [], lead = '', busy = false
   const {deny, last, evade, faint, flee, lock, ends, snipes, cover} = p;
   // Chiêu cuối của người này đáng chờ nhất; sau đó là chiêu nào làm hỏng chiêu chính của mình, chiêu nào né được.
   if (own(data, draft.me) && !draft.leave) {
-    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), cut = cutFor(core, draft), held = care?.held ?? cut, all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled, kept: cut?.key}) ?? [], met = held ? all.map(l => spared(l, held, foe)).filter(Boolean) : all;
+    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), cut = cutFor(core, draft), held = care?.held ?? cut, all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled, kept: cut?.key, exit: exitFor(core, draft, foe)}) ?? [], met = held ? all.map(l => spared(l, held, foe)).filter(Boolean) : all;
     const said = care && careLine(care, foe);
     if (care?.held && !said && !met.length) met.push(`Giữ ${care.held.key} để đối phó ${care.held.who} trước, chỉ dùng lên ${foe} khi ${care.held.who} còn ở xa.`);
     // Chiêu chính đã giữ để ngắt một chiêu cuối: nói rõ giữ cho ai thay vì để trống.

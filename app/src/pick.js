@@ -5,7 +5,7 @@ import {LANES, LANE_VN, has, wordCount, cap, join, facing, lanesOf} from './base
 import {against} from '../../lab/meet.js';
 import {joins} from '../../lab/team.js';
 import {amounts, role} from '../../lab/role.js';
-import {avenges} from '../../lab/clash.js';
+import {avenges, volleys} from '../../lab/clash.js';
 import {hookOf} from '../../lab/lane.js';
 import {patchEffect} from './patch.js';
 import {coreOf, done} from './tell.js';
@@ -132,7 +132,7 @@ export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1
 
 /** Điểm mạnh nhất của một tướng khi chưa biết hai đội hình, đọc từ vai trò Lab tính. */
 export function strongAt(data, name, lane) {
-  const r = done(data, name) ? role(coreOf(data), name, lane) : null, hook = r && hookOf(coreOf(data), name), said = !r ? null : avenges(coreOf(data), name) ? 'Hồi sinh được đồng đội khi hạ kẻ vừa hạ gục họ.' : hook && !hook.carries ? `Bắt địch từ xa bằng ${hook.key}, kéo về giữa đội ta.` : r.guard >= 0.85 ? 'Bảo vệ đồng đội rất tốt.' : r.open >= 0.7 ? 'Mở giao tranh tốt cho đội.' : r.burst >= 0.8 ? 'Hạ nhanh mục tiêu mỏng.' : r.near && r.steady >= 0.5 ? 'Giao tranh càng lâu càng lợi.' : !r.near && r.steady >= 0.8 ? 'Gây sát thương liên tục từ xa.' : r.grip >= 0.85 ? 'Khống chế địch được lâu.' : null;
+  const r = done(data, name) ? role(coreOf(data), name, lane) : null, hook = r && hookOf(coreOf(data), name), said = !r ? null : avenges(coreOf(data), name) ? 'Hồi sinh được đồng đội khi hạ kẻ vừa hạ gục họ.' : hook && !hook.carries ? `Bắt địch từ xa bằng ${hook.key}, kéo về giữa đội ta.` : r.guard >= 0.85 ? 'Bảo vệ đồng đội rất tốt.' : r.open >= 0.7 ? 'Mở giao tranh tốt cho đội.' : volleys(coreOf(data), name) ? 'Cấu rỉa địch từ rất xa bằng R trước giao tranh.' : r.burst >= 0.8 ? 'Hạ nhanh mục tiêu mỏng.' : r.near && r.steady >= 0.5 ? 'Giao tranh càng lâu càng lợi.' : !r.near && r.steady >= 0.8 ? 'Gây sát thương liên tục từ xa.' : r.grip >= 0.85 ? 'Khống chế địch được lâu.' : null;
   return said ?? `${data.champions[name].role}.`;
 }
 
