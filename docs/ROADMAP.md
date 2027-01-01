@@ -186,7 +186,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 **Tạm dừng ngày 30/12/2026 ở bản sản phẩm `118aa5a`.** Xem [bàn giao đợt kiểm toán](#bàn-giao-đợt-kiểm-toán-ngày-30122026) và [34 câu trang bị](#đối-chiếu-từng-câu-trang-bị) bên dưới. Các con số từng chặng ghi lại thời điểm nghiệm thu chặng đó.
 
-**Yi Lab: Yi đạt 42/42 câu từ chặng 4 tới nay; Yuumi đạt 28/28 câu từ chặng 6; bộ đề giao tranh cho mọi lối chơi đạt 79/79 ở chặng 7; bộ đề giữa trận: Yi 33/33, Yuumi 29/29.** Lúc đầu là 22/41, sau chặng 1 là 37/41, sau chặng 2 là 41/42. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
+**Bộ đề: Yi đạt 42/42 câu từ chặng 4 tới nay; Yuumi đạt 28/28 câu từ chặng 6; bộ đề giao tranh cho mọi lối chơi đạt 79/79 ở chặng 7; bộ đề giữa trận: Yi 33/33, Yuumi 29/29.** Lúc đầu là 22/41, sau chặng 1 là 37/41, sau chặng 2 là 41/42. Kỳ vọng được viết trước khi viết phần Lab trả lời chúng; câu thứ 42 được thêm ở chặng 2 khi đọc lại bộ trang bị lúc thua thế và thấy sai.
 
 | Phần | Lúc đầu | Sau chặng 1 | Sau chặng 2 | Sau chặng 4 | Nhận xét |
 |---|---|---|---|---|---|
