@@ -409,3 +409,8 @@ test('khống chế tích sẵn: đối thủ thoát được bằng chiêu cu�
   for (const foe of ['Ahri', 'Kassadin']) { assert.doesNotMatch(at(foe), new RegExp(`${foe} không có chiêu thoát`), foe); assert.match(at(foe), new RegExp(`trước khi ${foe} kịp dùng chiêu cuối`), foe); }
   assert.match(texts(now(m, {foe: 'Orianna'})).join(' '), /Orianna không có chiêu thoát/);
 });
+test('địch ngắm chiêu cuối từ rất xa: chỉ bảo đứng sau tướng đỡ đòn khi đội còn người đó', () => {
+  const said = (mates, away = []) => { const m = runMatch(data, stateOf({me: 'Ahri', lane: 'mid', allies: {baron: 'Teemo', jungle: 'Master Yi', dragon: 'Jinx', support: 'Soraka', ...mates}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Orianna', dragon: 'Caitlyn', support: 'Lulu'}})); return runLive(data, m, {...LIVE, foe: 'Caitlyn', away}).advice.map(l => l.text).join(' '); };
+  assert.match(said({}), /lùi hẳn về sau: chiêu cuối của Caitlyn/); assert.doesNotMatch(said({}), /tướng đỡ đòn/);
+  assert.match(said({baron: 'Ornn'}), /đứng sau Ornn: chiêu cuối của Caitlyn/); assert.doesNotMatch(said({baron: 'Ornn'}, ['Ornn']), /đứng sau/);
+});

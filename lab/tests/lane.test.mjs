@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {facePlan} from '../now.js';
+import {farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -240,7 +241,8 @@ test('chiêu cuối khống chế bắn từ rất xa: ai có, dừng ở ai, t�
   for (const n of ['Varus', 'Jinx', 'Ornn', 'Leona', 'Annie', 'Caitlyn']) assert.equal(bowOf(core, n), null, n);
 });
 test('người đánh xa gặp tướng áp sát rồi khống chế ngay: chiêu phải giữ khoảng cách là chiêu áp sát', () => {
-  assert.deepEqual(vs('Ashe', 'Leona', 'dragon').charge, {key: 'E', then: 'Q', kind: 'stun'}); assert.deepEqual(vs('Ashe', 'Alistar', 'dragon').charge, {key: 'W', then: 'Q', kind: 'knockup'});
+  // `miss`: chiêu áp sát phải bắn trúng nên né được, còn chiêu chọn thẳng mục tiêu thì không.
+  assert.deepEqual(vs('Ashe', 'Leona', 'dragon').charge, {key: 'E', then: 'Q', kind: 'stun', miss: true}); assert.deepEqual(vs('Ashe', 'Alistar', 'dragon').charge, {key: 'W', then: 'Q', kind: 'knockup', miss: false});
   assert.equal(vs('Ashe', 'Soraka', 'dragon').charge, null); assert.equal(vs('Garen', 'Leona').charge, null, 'người đánh gần thì không');
 });
 test('chiêu cuối bắn từ xa ở đường mình và sang đường khác: nhắm ai, chờ gì, ai nối tiếp', () => {
@@ -349,4 +351,31 @@ test('đường hai người của tướng phải tích đủ đòn: nhắm ai,
   for (const [n, k] of [['Alistar', 'W'], ['Rakan', 'W']]) { const x = at('Draven', n); assert.deepEqual([x.rush.who, x.rush.key, x.leap], [n, k, 'W']); }
   const t = at('Jhin', 'Thresh'); assert.deepEqual([t.parry.who, t.parry.vs, t.rush], ['Thresh', 'Q', null], 'chiêu kéo đã có khiên chắn nên không tính là người lao vào');
   assert.equal(tallyPlan(core, {me: 'Leona', lane: 'support', allies: {dragon: 'Jinx'}, enemies: {dragon: 'Jhin', support: 'Nami'}}), null);
+});
+test('bẫy đặt dưới đất: ai đặt sẵn được, và đồng đội khống chế trước rồi bẫy mới nối theo', () => {
+  assert.deepEqual(trapOf(core, 'Caitlyn'), {key: 'W', kind: 'root'}); assert.equal(trapOf(core, 'Jinx'), null, 'một lượt, hồi chiêu dài thì không đặt sẵn'); assert.equal(trapOf(core, 'Không có'), null);
+  const p = gankPlan(core, 'Caitlyn', 'Vi', 'Jhin'); assert.deepEqual([p.lead, p.mine.key, p.mine.set], ['mate', 'W', true]);
+  assert.equal(gankPlan(core, 'Caitlyn', 'Master Yi', 'Jhin').lead, 'me', 'người đi rừng không giữ được ai thì đành để bẫy đi trước');
+  assert.equal(gankPlan(core, 'Annie', 'Vi', 'Orianna').mine.set, undefined, 'chiêu thường thì không phải bẫy');
+});
+test('chiêu làm chậm rồi đưa mình lùi: giữ cho chiêu địch lao tới, kể cả xạ thủ nhảy vào', () => {
+  const kick = foe => vs('Caitlyn', foe, 'dragon').kick;
+  assert.deepEqual(kick('Leona'), {key: 'E', vs: 'E', far: true}); assert.deepEqual(kick('Tristana'), {key: 'E', vs: 'W', far: true}, 'đáp xuống làm chậm là nhảy vào mình');
+  assert.equal(kick('Lucian'), null, 'lướt ngắn để đổi vị trí thì không phải lao vào'); assert.equal(kick('Jinx'), null);
+  assert.equal(kick('Aurora'), null, 'chiêu chỉ lùi lại thì không dùng để lao tới'); assert.equal(vs('Aurora', 'Caitlyn', 'mid').kick, null); assert.equal(vs('Aurora', 'Leona', 'mid').kick.far, undefined);
+});
+test('trúng bẫy hoặc lưới rồi thì đòn cường hóa bắn xa gấp đôi: chỉ hai chiêu đó', () => {
+  assert.ok(farHit(core, 'Caitlyn', 'W') && farHit(core, 'Caitlyn', 'E')); assert.ok(!farHit(core, 'Caitlyn', 'Q')); assert.ok(!farHit(core, 'Jhin', 'W'));
+});
+test('đánh thường xa hơn hẳn xạ thủ địch: chênh ít thì không tính, địch có chiêu tăng tầm cũng không tính', () => {
+  for (const n of ['Lucian', 'Samira', 'Sivir', 'Nilah']) assert.ok(outreaches(core, 'Caitlyn', n), n);
+  for (const n of ['Jhin', 'Draven', "Kog'Maw", 'Không có']) assert.ok(!outreaches(core, 'Caitlyn', n), n);
+  assert.ok(!outreaches(core, 'Lucian', 'Caitlyn')); assert.ok(!outreaches(core, 'Seraphine', 'Nilah'), 'pháp sư sống nhờ chiêu');
+});
+test('chiêu cuối ngắm từ rất xa mà người đứng giữa đỡ thay: khác với chiêu kết liễu không né được', () => {
+  const face = foe => facePlan(core, DUO(foe, 'Lulu'), foe);
+  assert.deepEqual([face('Caitlyn').snipes, face('Caitlyn').ends], ['R', null]); assert.equal(face('Jhin').snipes, null); assert.equal(face('Jinx').snipes, null);
+  const p = facePlan(core, DUO('Jhin', 'Lulu', {}, {baron: 'Darius'}), 'Darius'); assert.deepEqual([p.snipes, p.ends], [null, 'R']);
+  // Chỉ nêu người đỡ thay khi đội thật sự còn một tướng đỡ đòn.
+  assert.equal(face('Caitlyn').cover, 'Ornn'); assert.equal(facePlan(core, DUO('Caitlyn', 'Lulu', {baron: 'Teemo', jungle: 'Master Yi', mid: 'Jinx', support: 'Soraka'}), 'Caitlyn').cover, null);
 });

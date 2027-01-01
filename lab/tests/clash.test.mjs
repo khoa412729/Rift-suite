@@ -358,3 +358,10 @@ test('chiêu đã có khống chế để ngắt thì khiên chắn đạn dành
   assert.equal(p.halt.who, 'Katarina'); assert.notEqual(p.parry.who, 'Katarina'); assert.equal(p.lift, null);
   assert.equal(plan('support', ['Ornn', 'Vi', 'Yasuo', 'Jinx', 'Braum'], FOES).lift, 'Yasuo');
 });
+test('xạ thủ có bẫy: bẫy dưới chân khi nhiều người áp sát; chiêu cuối phải đứng ngắm; quá nửa địch là tướng đỡ đòn', () => {
+  const us = put('dragon', 'Caitlyn');
+  assert.deepEqual(plan('dragon', us, ['Garen', "Kha'Zix", 'Zed', 'Jhin', 'Soraka']).lay, {key: 'W', kind: 'root'}); assert.equal(plan('dragon', us, ['Garen', 'Nunu', 'Orianna', 'Jhin', 'Soraka']).lay, null);
+  assert.equal(plan('dragon', put('dragon', 'Jinx'), ['Garen', "Kha'Zix", 'Zed', 'Jhin', 'Soraka']).lay, null);
+  assert.equal(plan('dragon', us, FOES).snipe.still, true);
+  assert.equal(plan('dragon', us, ['Ornn', 'Rammus', 'Galio', 'Jhin', 'Braum']).many, true); assert.equal(plan('dragon', us, FOES).many, false);
+});

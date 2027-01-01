@@ -29,9 +29,9 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 **Quyết định của chủ dự án sau [#80](https://github.com/khoa412729/Rift-suite/pull/80).** Tạm dừng trang bị tại `95fe22e` ([CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52873935674) đạt 4/4). Sau khi Riot phát hành bản 8.0 của Tốc Chiến, xử lý chung [các tồn đọng trang bị đã ghi trong Core](../core/README.md#giới-hạn-dữ-liệu-trang-bị-trước-80) với thay đổi của bản mới. Đo lại độ bao phủ, kiểm các cơ chế còn ước lượng và tương tác nhiều món. Giữ mốc 1.367/1.367 theo hướng thực tế và 1.365/1.367 theo cách chấm cũ để đối chiếu.
 
-**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard, Blitzcrank, Brand và Braum còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
+**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard, Blitzcrank, Brand, Braum và Caitlyn còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
 - Xem lại bộ đồ gốc, giày, ngọc, phép, bộ khi thắng thế, khi thua thế và bộ thứ hai theo 8.0.
-- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard, Blitzcrank, Brand và Braum cần viết đề mới.
+- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard, Blitzcrank, Brand, Braum và Caitlyn cần viết đề mới.
 - Chấm lại cả đề trước trận và trong trận, vì câu mua món tiếp theo cũng đổi theo.
 
 ### Kiểm định Core từ #63 (30/12/2026, giờ Việt Nam)
@@ -125,6 +125,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora ở chặng 8 làm xong cùng ngày, trừ trang bị.
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
+- Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Caitlyn đã xong, kế tiếp là Camille.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -638,7 +639,9 @@ Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng 
 
 **Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora xong ngày 31/12/2026, trừ trang bị.** Chủ dự án dặn để phần trang bị của Akshan và Alistar lại, các tướng sau làm theo cùng cách: chờ bản 8.0 vì bản đó có thể đổi nhiều món. Khi đó các tướng đã làm trước cũng được làm lại trang bị, xem [Đang ở đâu](#đang-ở-đâu). Cùng ngày, chủ dự án bảo làm tiếp hết các tướng bắt đầu bằng chữ A: sau Aurelion Sol còn Aurora, mỗi lúc một tướng.
 
-**Chữ B (chủ dự án bảo làm ngày 01/01/2027):** Bard, Blitzcrank, Brand, Braum, mỗi lúc một tướng, mỗi tướng một lượt gộp. Trang bị cũng để sau bản 8.0. Từ chữ C trở đi thì chờ chủ dự án bảo.
+**Chữ B (chủ dự án bảo làm ngày 01/01/2027):** Bard, Blitzcrank, Brand, Braum, mỗi lúc một tướng, mỗi tướng một lượt gộp. Trang bị cũng để sau bản 8.0.
+
+**Chữ C (chủ dự án bảo làm ngày 01/01/2027):** Caitlyn, Camille, Cho'Gath, Corki, cùng cách làm với chữ B. Cassiopeia chưa có trong Tốc Chiến. Từ chữ D trở đi thì chờ chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `lab/exam/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -664,6 +667,7 @@ Cách làm cho mỗi tướng:
 | Blitzcrank (hỗ trợ) | 40/40 | 27/27 | Đề riêng, lần chấm đầu: 6/28 và 6/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Brand (giữa, rừng, hỗ trợ) | 37/37 | 27/27 | Đề riêng, lần chấm đầu: 11/28 và 3/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Braum (hỗ trợ) | 40/40 | 27/27 | Đề riêng, lần chấm đầu: 10/28 và 6/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Caitlyn (Rồng) | 42/42 | 27/27 | Đề riêng, lần chấm đầu: 14/29 và 7/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -969,3 +973,17 @@ Ba đề riêng được sửa. Đề 3 nhận thêm câu "chiêu 1 trúng thì 
 - Thẻ từng tướng địch nói cùng một việc với phần giao tranh cho cả ba chiêu.
 
 Ba đề được sửa. Đề 15 thêm điều kiện dùng chiêu cuối từ xa. Đề 25 nhận cả câu nêu đích danh người kế tiếp. Đề 44 không còn tính nhầm chiêu của Ashe và Orianna là của mình. Đề 12 viết sau khi đã đọc chữ của app, các đề khác viết trước.
+
+**Caitlyn đã làm đổi những gì cho cả suite:**
+
+- Bẫy đặt dưới đất (`trapOf`) không còn được gọi như một chiêu khống chế bắn ra. Đồng đội khống chế trước rồi bẫy mới nối theo, kể cả khi người đi rừng tới gank. Bẫy có nhiều lượt được đặt sẵn ở bụi sông khi chưa rõ rừng địch ở đâu, hoặc ngay dưới chân khi hai người cùng áp sát được.
+- Chiêu làm chậm rồi đưa mình lùi lại được giữ cho đúng chiêu địch dùng để lao tới, kể cả xạ thủ nhảy vào như Tristana. Hai người cùng lao tới được thì gộp thành một câu. Chiêu chỉ lùi lại của địch không còn bị coi là chiêu áp sát; lỗi này từng có giữa Aurora và Caitlyn.
+- Chiêu thoát duy nhất không còn bị đem né một chiêu chỉ làm chậm hay câm lặng. Gặp chiêu kéo thì câu dặn là đứng sau lính, chiêu thoát để dành cho lúc hết lính chắn.
+- Xạ thủ đánh xa hơn hẳn xạ thủ địch (`outreaches`, chênh từ 125) được nhắc dùng lợi thế đó thay cho câu chung về tốc độ dọn lính. Địch có chiêu tăng tầm đánh thì không tính.
+- Chiêu cuối phải đứng yên để ngắm chỉ được dặn dùng khi người áp sát ở xa. Chiều ngược lại, người đang thấp máu gặp Caitlyn hay Akshan được dặn đứng sau tướng đỡ đòn.
+- Core có thêm hai từ `farhit` và `netted`: mục tiêu vừa trúng bẫy hoặc lưới thì đòn cường hóa bắn được từ xa gấp đôi. Câu giữ chiêu lùi và câu phối hợp lúc giao tranh có nói điều này.
+- Đường Rồng chỉ còn một chỗ trống thì câu nối chiêu với đồng đội đứng trước câu về tốc độ dọn lính. Hỗ trợ chỉ khống chế chắc bằng chiêu cuối nhưng có chiêu móc, như Nautilus, thì nối theo chiêu móc ngay từ đầu trận.
+- Hai câu về Baron từng đọc y hệt nhau ở phần lớn số trận nay nêu tên người đi rừng địch: cắm mắt để biết người đó tới lúc nào, và người đó vắng mặt thì lấy Baron an toàn hơn.
+- Một câu về lối đánh bị cắt cụt ("Phía sau khi địch đang lấy Rồng.") khi đội không có ai áp sát được, nay đã trọn câu.
+
+Bốn đề được sửa. Đề 1 xếp nhầm Draven rồi Kog'Maw vào nhóm đánh gần hơn hẳn, nay dùng Sivir. Đề 9 cấm cả chiêu cuối của Sona, trong khi chiêu đó làm choáng thật. Đề 10 chấm nhầm chiêu của người khác. Đề 29 có cả Akshan ở đường giữa, nơi không gặp Caitlyn, nay thay bằng một cặp đường Rồng có Leona. Hàm chấm chung trước đây tính "bạn đặt bẫy" là việc của đồng đội. Hai câu viết sẵn cũng được sửa: cặp Caitlyn và Jinx, và lý do chọn trước Zeri (tầm đánh của Zeri xa hơn Caitlyn).
