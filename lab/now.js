@@ -85,6 +85,9 @@ export function carePlan(core, draft, foe) {
   return {ward: p.ward, pin: p.pin, use, held, halt: z?.halt?.who === foe ? z.halt : null, pair: z && !z.dive && !z.halt && z.on.includes(foe) ? z.on.find(n => n !== foe) : null, taken: at >= 0 && !use && z?.halt?.who !== foe ? (z?.on.length ? z.on : [p.divers[0].who]) : []};
 }
 
+/** Người đánh gần giữ khống chế thứ hai, hay câm lặng, để ngắt chiêu cuối của ai: chiêu đó không còn để dùng lên người khác. Chiêu có hai lượt thì chỉ giữ lượt sau, lượt đầu vẫn dùng bình thường. */
+export const cutFor = (core, draft) => { const p = known(core, draft.me) ? clashPlan(core, draft) : null; return p?.melee && !['shield', 'guard'].includes(p.style) && p.halt && p.halt.by !== p.pin?.key && p.halt.by !== 'R' && !(p.go?.again && p.halt.by === p.go.key) ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null; };
+
 /** Chiêu cuối còn tác dụng một lúc và được làm mới khi hạ gục: hạ được người đầu tiên thì đánh tiếp. */
 export const chains = (core, me) => known(core, me) && own(kitOf(core, me)).some(({key, f}) => key === 'R' && f.has.has('reset') && f.has.has('for'));
 /** Đang yếu thì chờ ai khống chế địch trước. */

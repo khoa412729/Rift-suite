@@ -4384,7 +4384,7 @@ const halt = helps ? haltOf(core, me, foes, {pin, spare, diver: divers[0]?.who, 
 const leap = helps && job !== 'open' && divers.length && ward ? leapOf(core, me) : null, held = halt?.by === pin?.key && halt ? halt.who : divers[0]?.who, late = divers.find(d => d.who !== held)?.who, jump = leap ? {key: leap, who: late ?? divers[0].who, apart: Boolean(late)} : null;
 const parry = helps ? parryOf(core, me, foes.filter(([, n]) => n !== halt?.who), {up}) : null, lift = pin?.kind === 'knockup' ? mates.find(([, n]) => own(kitOf(core, n)).some(({key, f}) => key === 'R' && has(f, 'needsAir')))?.[1] ?? null : null;
 const cut = go?.firm ? null : foes.flatMap(([l, n]) => role(core, n, l).guard >= GUARD ? locks.filter(x => x.who === n && x.kind !== 'root' && x.w >= 0.5 && !has(kitOf(core, n).find(k => k.key === x.key).f, 'cond')) : [])[0] ?? null;
-const loose = melee && !helps ? spareOf(core, me, pin) : null, stray = loose && loose.key !== go?.key && (HARD.includes(loose.kind) || loose.kind === 'silence') ? haltOf(core, me, foes, {pin: {key: loose.key, kind: 'stun'}}, up) : null, cuts = stray?.key === 'R' ? stray : null;
+const loose = melee && !helps ? spareOf(core, me, pin) : null, stray = loose && loose.key !== go?.key && loose.key !== turn?.key && (HARD.includes(loose.kind) || loose.kind === 'silence') ? haltOf(core, me, foes, {pin: {key: loose.key, kind: 'stun'}}, up) : null, cuts = stray?.key === 'R' ? stray : null;
 const hushed = melee && pin && !pin.sure && !pin.swift && !cuts && !spoilOf(core, foes, target, pin, null).some(x => x.kind === 'shield') ? muteOf(core, me) : null, slipAway = fleeOf(core, target), mute = hushed && hushed !== pin.key && slipAway ? {key: hushed, slip: slipAway} : null;
 const reap = melee && pin?.key !== 'R' ? reapOf(core, me) : null, keeper = reap ? stuns.find(x => x.kind === 'save') ?? null : null;
 const cage = melee ? cageOf(core, me) : null, starter = cage ? leadOf(core, foes.filter(([, n]) => n !== target)) : null, over = starter?.key === 'R' && answerOf(core, me, [], locks.filter(x => x.who === starter.who && x.key === 'R')).some(a => a.key === cage) ? starter.who : null, free = cage ? answers.filter(a => !(a.kind === 'gone' && a.key === cage)) : answers;
@@ -5873,6 +5873,8 @@ const held = p.turn && left && left !== foe ? {key: p.turn.key, who: left} : nul
 return {ward: p.ward, pin: p.pin, use, held, halt: z?.halt?.who === foe ? z.halt : null, pair: z && !z.dive && !z.halt && z.on.includes(foe) ? z.on.find(n => n !== foe) : null, taken: at >= 0 && !use && z?.halt?.who !== foe ? (z?.on.length ? z.on : [p.divers[0].who]) : []};
 }
 
+const cutFor = (core, draft) => { const p = known(core, draft.me) ? clashPlan(core, draft) : null; return p?.melee && !['shield', 'guard'].includes(p.style) && p.halt && p.halt.by !== p.pin?.key && p.halt.by !== 'R' && !(p.go?.again && p.halt.by === p.go.key) ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null; };
+
 const chains = (core, me) => known(core, me) && own(kitOf(core, me)).some(({key, f}) => key === 'R' && f.has.has('reset') && f.has.has('for'));
 const helpOf = (core, draft) => leadOf(core, here(core, draft.allies))?.who ?? null;
 
@@ -5924,7 +5926,7 @@ const short = info || team === 'behind';
 return {info, short, press: !short};
 }
 
-return {rushOf, leavePlan, facePlan, openPlan, shieldPlan, carePlan, chains, helpOf, pressPlan, numbersPlan, dragonCall};
+return {rushOf, leavePlan, facePlan, openPlan, shieldPlan, carePlan, cutFor, chains, helpOf, pressPlan, numbersPlan, dragonCall};
 })();
 const $src_tell = (() => {
 const {golds, join, wordCount} = $src_base;
@@ -8044,10 +8046,10 @@ if (reap) return bulky && reap.pure ? `Từ cấp 5, để dành ${reap.key} k�
 if (!key) return null;
 return bulky && pure ? `Đánh đòn ${key} đầu, chờ một nhịp rồi đánh đòn thứ hai: đòn này gây sát thương chuẩn, giáp của ${foe} không cản được.` : `Trao đổi bằng ${key}: đánh đòn đầu, chờ một nhịp rồi đánh đòn thứ hai${pure ? ' gây sát thương chuẩn' : ''}, sau đó lùi lại.`;
 }
-function laneLines(data, {me, lane}, foe, {losing = false, heard = '', live = false, guards = true, fled = false} = {}) {
+function laneLines(data, {me, lane}, foe, {losing = false, heard = '', live = false, guards = true, fled = false, kept = null} = {}) {
 if (!own(data, me) || !known(coreOf(data), foe)) return null;
 if (attaches(coreOf(data), foe)) return [`Không nhắm được ${foe} khi ${foe} bám vào đồng đội: đánh người được bám, chỉ dồn chiêu vào ${foe} khi ${foe} rời ra.`];
-const p = lanePlan(coreOf(data), me, foe, lane);
+const plan = lanePlan(coreOf(data), me, foe, lane), p = kept && plan?.mute?.key === kept ? {...plan, mute: null} : plan;
 if (!p?.main) return null;
 const {main: {key: tool, lock, then, stops, late}, step: hops, rush, block, wall, slip, hop, gone, net, run, hide, later, far, first, plate, sharp, kill, tied, poke, dive} = p, step = hops, still = p.still && !(live && later), none = `${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát`, wild = live || lane === 'jungle', chain = chainOf(coreOf(data), me), told = k => new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(heard), out = [];
 const all = p.mute?.bites ? [`trúng thì dùng ${p.mute.key} câm lặng ngay để ${foe} không kịp trả đòn`, `trúng thì câm lặng ngay bằng ${p.mute.key}`, `trúng thì nối ${p.mute.key}`] : p.beat && !p.beat.foil ? [`trúng thì đánh hai đòn ${p.beat.key}, đòn sau chờ một nhịp`, `trúng thì đánh hai đòn ${p.beat.key} cách một nhịp`, `trúng thì đánh hai đòn ${p.beat.key}`] : ['trúng thì dồn mọi chiêu còn lại'], ends = (head, tail = all) => brief(...tail.map(x => `${head}${x}.`));
@@ -8576,7 +8578,7 @@ const {coreOf, rideLines, isReady, own, brief, cast, keep, fightLines: chase, he
 const {HOLDS, NEXT, SPOIL, STORED, VERB, catches, doing, melt, parryText} = $src_fight;
 const {laneLines} = $src_lane;
 const {clashPlan} = $lab_clash;
-const {leavePlan, facePlan, openPlan, shieldPlan, carePlan, chains, helpOf, pressPlan} = $lab_now;
+const {leavePlan, facePlan, openPlan, shieldPlan, carePlan, cutFor, chains, helpOf, pressPlan} = $lab_now;
 
 const inCore = (data, me) => Boolean(data.core?.champions[me]);
 const upper = s => s[0].toUpperCase() + s.slice(1), ANSWER = {gone: 'né', guard: 'chặn', cleanse: 'giải'};
@@ -8642,9 +8644,10 @@ const aid = own(data, draft.me) && !draft.leave ? shieldPlan(core, draft, foe) :
 if (aid) return shieldLines(aid, foe, busy);
 const {deny, last, evade, faint, flee, lock, ends, snipes, cover} = p;
 if (own(data, draft.me) && !draft.leave) {
-const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled}) ?? [], met = care?.held ? all.map(l => spared(l, care.held, foe)).filter(Boolean) : all;
+const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), cut = cutFor(core, draft), held = care?.held ?? cut, all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled, kept: cut?.key}) ?? [], met = held ? all.map(l => spared(l, held, foe)).filter(Boolean) : all;
 const said = care && careLine(care, foe);
 if (care?.held && !said && !met.length) met.push(`Giữ ${care.held.key} để đối phó ${care.held.who} trước, chỉ dùng lên ${foe} khi ${care.held.who} còn ở xa.`);
+if (cut && all.length && !met.length) met.push(cut.who === foe ? HOLDS.keep({by: cut.key, key: cut.vs, who: foe}) : `Giữ ${cut.key} để ngắt ${cut.vs} của ${cut.who}, chỉ dùng lên ${foe} khi chiêu cuối đó đã dùng.`);
 return [said, ...openerFace(core, draft, foe), last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, snipes && `Khi thấp máu, ${cover ? `đứng sau ${cover}` : 'lùi hẳn về sau'}: ${snipes} của ${foe} bắn từ rất xa, trúng người đứng chắn trước.`, p.rival && !care && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
 }
 const waited = lock && !draft.leave && (busy || lock.kind && heardIn(lead)(lock));

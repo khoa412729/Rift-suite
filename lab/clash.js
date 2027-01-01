@@ -314,8 +314,8 @@ export function clashPlan(core, {me, lane, allies, enemies, strong = [], weak = 
   const parry = helps ? parryOf(core, me, foes.filter(([, n]) => n !== halt?.who), {up}) : null, lift = pin?.kind === 'knockup' ? mates.find(([, n]) => own(kitOf(core, n)).some(({key, f}) => key === 'R' && has(f, 'needsAir')))?.[1] ?? null : null;
   // Người mở giao tranh sợ nhất chiêu ngắt được cú lướt, nhất là của tướng chuyên bảo vệ.
   const cut = go?.firm ? null : foes.flatMap(([l, n]) => role(core, n, l).guard >= GUARD ? locks.filter(x => x.who === n && x.kind !== 'root' && x.w >= 0.5 && !has(kitOf(core, n).find(k => k.key === x.key).f, 'cond')) : [])[0] ?? null;
-  // Người lao vào còn khống chế thứ hai, hay câm lặng, không dùng để áp sát: giữ lại để ngắt chiêu cuối mà địch phải đứng vận.
-  const loose = melee && !helps ? spareOf(core, me, pin) : null, stray = loose && loose.key !== go?.key && (HARD.includes(loose.kind) || loose.kind === 'silence') ? haltOf(core, me, foes, {pin: {key: loose.key, kind: 'stun'}}, up) : null, cuts = stray?.key === 'R' ? stray : null;
+  // Người lao vào còn khống chế thứ hai, hay câm lặng, không dùng để áp sát và không phải chiêu gây sát thương chính: giữ lại để ngắt chiêu cuối mà địch phải đứng vận.
+  const loose = melee && !helps ? spareOf(core, me, pin) : null, stray = loose && loose.key !== go?.key && loose.key !== turn?.key && (HARD.includes(loose.kind) || loose.kind === 'silence') ? haltOf(core, me, foes, {pin: {key: loose.key, kind: 'stun'}}, up) : null, cuts = stray?.key === 'R' ? stray : null;
   // Câm lặng trước thì mục tiêu không dùng được chiêu để né khống chế chính, nên không phải đợi chiêu đó nữa. Chiêu câm lặng đã giữ để ngắt thì thôi.
   const hushed = melee && pin && !pin.sure && !pin.swift && !cuts && !spoilOf(core, foes, target, pin, null).some(x => x.kind === 'shield') ? muteOf(core, me) : null, slipAway = fleeOf(core, target), mute = hushed && hushed !== pin.key && slipAway ? {key: hushed, slip: slipAway} : null;
   const reap = melee && pin?.key !== 'R' ? reapOf(core, me) : null, keeper = reap ? stuns.find(x => x.kind === 'save') ?? null : null;

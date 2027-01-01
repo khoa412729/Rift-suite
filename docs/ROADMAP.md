@@ -1006,7 +1006,7 @@ Bốn đề được sửa. Đề 1 xếp nhầm Draven rồi Kog'Maw vào nhóm
 - Khống chế trúng người sống nhờ chiêu thì nối câm lặng ngay để họ không kịp trả đòn.
 - Chiêu cuối chỉ để kết liễu (`reapOf`) được nói rõ dành cho ai: trong giao tranh là người đứng gần nhất hoặc mục tiêu mỏng, khi đi đường là đối thủ. Địch có người giữ mạng cho đồng đội thì đợi chiêu đó trước, trừ người chỉ cứu được đồng đội như Shen.
 - Người đánh xa gặp tướng có chiêu cuối kết liễu không né được (Garen, Veigar, Cho'Gath) được nhắc không đứng gần khi thấp máu.
-- Người đánh gần còn khống chế thứ hai, hay câm lặng, được nhắc giữ lại để ngắt chiêu cuối mà địch phải đứng vận. Trước đây chỉ hỗ trợ và người dồn chiêu từ xa mới có câu này.
+- Người đánh gần còn khống chế thứ hai, hay câm lặng, được nhắc giữ lại để ngắt chiêu cuối mà địch phải đứng vận, trừ khi đó là chiêu gây sát thương chính như chiêu 1 của Aatrox. Trước đây chỉ hỗ trợ và người dồn chiêu từ xa mới có câu này. Chiêu đã giữ như vậy thì phần đối phó tướng địch đang mạnh và các thẻ không bảo dùng lên người khác nữa.
 - Đồng đội chỉ dùng được chiêu cuối khi địch đang bị hất tung (Yasuo) được nhắc ngay trong phần giao tranh của người đánh gần.
 - Chiêu cuối mạnh hơn hẳn lên quái (`beast`, từ mới trong Core) được nhắc dùng để kết liễu Rồng, Sứ Giả và Baron.
 - Người đỡ đòn ở cuối trận có câu riêng theo trận: đứng trước ai, ai áp sát thì quay về. Câu cắm mắt phía Baron và câu giữ Dịch Chuyển nêu tên người đi rừng thay cho câu giống nhau ở mọi trận.

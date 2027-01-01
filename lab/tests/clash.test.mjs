@@ -385,4 +385,6 @@ test('chiêu cuối chỉ để kết liễu: đợi người giữ mạng cho �
 test('người đánh gần còn khống chế thứ hai thì giữ lại để ngắt chiêu cuối phải đứng vận', () => {
   const halt = mid => plan('baron', put('baron', "Cho'Gath"), ['Garen', 'Lee Sin', mid, 'Ashe', 'Nami']).halt;
   assert.deepEqual(halt('Katarina'), {who: 'Katarina', key: 'R', by: 'W'}); assert.equal(halt('Ahri'), null);
+  // Q của Aatrox là chiêu gây sát thương chính: không giữ lại chỉ để ngắt.
+  assert.equal(plan('baron', put('baron', 'Aatrox'), ['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Nami']).halt, null);
 });

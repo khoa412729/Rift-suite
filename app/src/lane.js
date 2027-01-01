@@ -88,13 +88,13 @@ function tradeLine({main, beat, rim, cage, slip, bulky, near, mute, reap}, foe, 
   if (!key) return null;
   return bulky && pure ? `Đánh đòn ${key} đầu, chờ một nhịp rồi đánh đòn thứ hai: đòn này gây sát thương chuẩn, giáp của ${foe} không cản được.` : `Trao đổi bằng ${key}: đánh đòn đầu, chờ một nhịp rồi đánh đòn thứ hai${pure ? ' gây sát thương chuẩn' : ''}, sau đó lùi lại.`;
 }
-/** Tối đa hai câu về đối thủ này. `losing`: đối thủ mạnh hơn ở đầu trận; `heard`: câu đã có, chiêu nhắc trong đó không nói lại; `live`: nói về giao tranh giữa trận, không nhắc chuyện ăn lính; `guards`: chiêu chặn khống chế của mình còn dùng được cho tướng này không, hoặc chỉ dành cho đúng chiêu nào của họ; `fled`: chiêu lùi khi bị áp sát đã dành cho tướng khác. Tướng chưa làm tới, hoặc không có trong Core, thì trả về null. */
-export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', live = false, guards = true, fled = false} = {}) {
+/** Tối đa hai câu về đối thủ này. `losing`: đối thủ mạnh hơn ở đầu trận; `heard`: câu đã có, chiêu nhắc trong đó không nói lại; `live`: nói về giao tranh giữa trận, không nhắc chuyện ăn lính; `guards`: chiêu chặn khống chế của mình còn dùng được cho tướng này không, hoặc chỉ dành cho đúng chiêu nào của họ; `fled`: chiêu lùi khi bị áp sát đã dành cho tướng khác; `kept`: chiêu đã giữ để ngắt một chiêu cuối nên không dùng để câm lặng trước. Tướng chưa làm tới, hoặc không có trong Core, thì trả về null. */
+export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', live = false, guards = true, fled = false, kept = null} = {}) {
   // Tướng người chơi tự thêm chưa có bộ chiêu trong Core: để lời khuyên viết sẵn lo phần này.
   if (!own(data, me) || !known(coreOf(data), foe)) return null;
   // Đang bám vào đồng đội thì không ai chọn làm mục tiêu được.
   if (attaches(coreOf(data), foe)) return [`Không nhắm được ${foe} khi ${foe} bám vào đồng đội: đánh người được bám, chỉ dồn chiêu vào ${foe} khi ${foe} rời ra.`];
-  const p = lanePlan(coreOf(data), me, foe, lane);
+  const plan = lanePlan(coreOf(data), me, foe, lane), p = kept && plan?.mute?.key === kept ? {...plan, mute: null} : plan;
   if (!p?.main) return null;
   const {main: {key: tool, lock, then, stops, late}, step: hops, rush, block, wall, slip, hop, gone, net, run, hide, later, far, first, plate, sharp, kill, tied, poke, dive} = p, step = hops, still = p.still && !(live && later), none = `${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát`, wild = live || lane === 'jungle', chain = chainOf(coreOf(data), me), told = k => new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(heard), out = [];
   // Khống chế phải mồi trước thì câu nào bảo dùng nó cũng nói cả chiêu mồi.
