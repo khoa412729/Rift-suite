@@ -149,6 +149,7 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
   - Kog'Maw: 105, thêm 35 mỗi cấp, theo ảnh. Wiki ghi mức cuối là 650 thay vì 630.
   - Wukong: ảnh không ghi giáp tăng theo cấp; mức 18 mỗi cộng dồn ở cấp 15 lấy từ Wiki.
   - Bard mạnh theo số chuông chứ không theo cấp: thêm 12 mỗi 3 chuông. Lá chắn của Blitzcrank bằng 30% năng lượng tối đa.
+- Blitzcrank bị chậm 33% khi chiêu 2 hết tác dụng (`tire`): Riot, [bản 3.1](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-3-1/); [bản 5.1](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-5-1/) ghi kháng làm chậm có tác dụng với hiệu ứng này. Thời gian 1 giây theo ghi chú từ ảnh trong game; bản 3.1 từng ghi 1,5 giây.
 - Kháng phép từ chiêu của Jax, Leona, Nasus, Kennen, Olaf, Gwen, Jayce từng bị bỏ sót, chỉ ghi giáp; bổ sung ngày 29/12/2026 theo [WildRiftFire](https://www.wildriftfire.com/), đối chiếu Jax, Nasus, Kennen với League of Legends Wiki. Phần cộng thêm khi chiêu cuối của Jax trúng nhiều tướng chưa ghi.
 - 168 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
 - 86 chiêu không ghi tầm. 71 chiêu chỉ tác động lên chính mình, đòn đánh của mình hoặc bản đồ nên không cần; 15 chiêu còn lại (lướt, dịch chuyển hoặc tỏa quanh mình) thì ảnh và Wiki đều không ghi số.

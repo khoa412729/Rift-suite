@@ -76,9 +76,11 @@ function gankCall(data, {me, lane, enemies}, mate, said) {
   const foe = at(lane).map(l => enemies[l]).find(Boolean) ?? null, p = data.core ? gankPlan(coreOf(data), me, mate, foe) : null;
   if (!p?.lead) return null;
   const {mine, theirs, lead, slip, still, later} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : later ? `Gọi ${mate} gank trước khi ${foe} có R` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
-  if (lead === 'mate') return `${when}: ${mate} dùng ${theirs.key} trước, bạn ${mine ? mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${mine.key} nối tiếp` : 'dồn sát thương ngay sau đó'}.`;
-  const acts = mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [`dùng ${mine.key}`], ends = [theirs ? `dùng ${theirs.key} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
-  return short(ends.flatMap(end => acts.map(act => `${when}: bạn ${act} trước, ${mate} ${end}.`)));
+  // Khống chế tầm gần của người có chiêu móc chỉ với tới sau khi đã kéo.
+  const pull = mine?.then && `kéo bằng ${mine.key} rồi nối ${mine.then.key}`;
+  if (lead === 'mate') return `${when}: ${mate} dùng ${theirs.key} trước, bạn ${mine ? pull ? pull : mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${mine.key} nối tiếp` : 'dồn sát thương ngay sau đó'}.`;
+  const acts = pull ? [pull, `kéo bằng ${mine.key}`] : mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [`dùng ${mine.key}`], ends = [theirs ? `dùng ${theirs.key} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
+  return short(ends.flatMap(end => acts.map(act => `${when}: bạn ${act}${pull ? '' : ' trước'}, ${mate} ${end}.`)));
 }
 
 /** Hai câu về rừng ở đầu trận. Người đi rừng: đi đâu, đối đầu hay tránh rừng địch. Người đi đường: rừng địch gank lúc nào. */
@@ -196,7 +198,7 @@ function wards(data, draft, {side, target, path, ride}) {
     mid: () => rover ? `${rover} hay rời đường: cắm mắt hai bên sông, báo hiệu ngay khi ${rover} mất dấu.` : river ? `Cắm mắt bụi sông phía ${WHERE[river]}, hướng ${foe ?? 'rừng địch'} dễ đi qua nhất.` : 'Cắm mắt bụi sông ở phía chưa rõ vị trí rừng địch.',
     dragon: () => side === 'dragon' ? `Cắm mắt bụi sông từ cấp 2 để thấy ${foe ?? 'rừng địch'} tới gank, giữ một mắt cho cửa hang Rồng trước phút ${firstMinute(data)}.` : 'Cắm mắt bụi sông từ cấp 2, lùi về trụ khi mắt hết hạn.',
     // Người bám vào đồng đội cắm mắt ngay trong lúc đang bám nên việc này là của cả hai.
-    support: () => ride ? side === 'dragon' ? `Cùng ${ride} cắm mắt hai lối từ rừng địch tới hang Rồng trước phút ${firstMinute(data)}.` : side ? `Cùng ${ride} cắm mắt trong hang Rồng trước phút ${firstMinute(data)} để biết địch lấy lúc nào.` : `Cắm mắt bụi sông và lối vào hang Rồng trong lúc bám ${ride}.` : side === 'dragon' ? `Trước phút ${firstMinute(data)}, cắm mắt hai lối từ rừng địch tới hang Rồng.` : side ? `Trước phút ${firstMinute(data)}, cắm mắt trong hang Rồng để biết địch lấy lúc nào.` : 'Cắm mắt bụi sông và lối vào hang Rồng, đi cùng đồng đội khi cắm sâu.',
+    support: () => ride ? side === 'dragon' ? `Cùng ${ride} cắm mắt hai lối từ rừng địch tới hang Rồng trước phút ${firstMinute(data)}.` : side ? `Cùng ${ride} cắm mắt trong hang Rồng trước phút ${firstMinute(data)} để biết địch lấy lúc nào.` : `Cắm mắt bụi sông và lối vào hang Rồng trong lúc bám ${ride}.` : side === 'dragon' ? `Trước phút ${firstMinute(data)}, cắm mắt hai lối từ rừng địch tới hang Rồng để biết ${foe ?? 'rừng địch'} tới lúc nào.` : side ? `Trước phút ${firstMinute(data)}, cắm mắt trong hang Rồng để biết địch lấy lúc nào.` : 'Cắm mắt bụi sông và lối vào hang Rồng, đi cùng đồng đội khi cắm sâu.',
   }[lane]();
   const eye = lane === 'jungle' ? null : scoutOf(coreOf(data), draft.me), look = eye && `Trước phút ${firstMinute(data)}, dùng ${eye} soi ${side ? `lối từ rừng địch tới hang ${WHERE[side]}` : 'bụi sông'} để biết ${foe ?? 'rừng địch'} ở đâu.`;
   const hidden = sneak.length ? `Đặt Mắt Kiểm Soát ở lối vào sông, đề phòng ${join(sneak.slice(0, 2))} tàng hình tới gank.` : null;

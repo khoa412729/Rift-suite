@@ -13,7 +13,7 @@ import {sides} from '../../lab/role.js';
 /** Master Yi sống nhờ đòn đánh và lao vào bằng một chiêu không thể bị chọn làm mục tiêu nên có cách giao tranh riêng. */
 const CHASER = 'Master Yi';
 /** Những tướng đã đọc và sửa từng câu ở mọi bước, lần lượt theo thứ tự chữ cái. Tướng khác giữ câu viết sẵn ở phần đi đường và phần tự đánh giá. */
-export const DONE = ['Aatrox', 'Ahri', 'Akali', 'Akshan', 'Alistar', 'Ambessa', 'Amumu', 'Annie', 'Ashe', 'Aurelion Sol', 'Aurora', 'Bard', 'Master Yi', 'Yuumi'];
+export const DONE = ['Aatrox', 'Ahri', 'Akali', 'Akshan', 'Alistar', 'Ambessa', 'Amumu', 'Annie', 'Ashe', 'Aurelion Sol', 'Aurora', 'Bard', 'Blitzcrank', 'Master Yi', 'Yuumi'];
 const cores = new WeakMap(), plain = new WeakMap();
 const full = (core, {builds, meta}) => {
   // Khi người chơi bỏ một bảng thống kê hoặc bộ đồ, không giữ lại toàn bộ phép tính của bản cũ.
@@ -57,8 +57,8 @@ export const SAVES = {
   cleanse: x => `Đứng gần ${x.who}: ${x.key} của ${x.who} giải khống chế cho bạn.`, immune: x => `Vào giao tranh cùng ${x.who}: ${x.key} của ${x.who} giúp bạn miễn khống chế.`,
 };
 
-/** Chiêu này đã được nhắc trong phần khác của kế hoạch chưa. */
-export const heardIn = covered => x => new RegExp(`(?<![\\p{L}])${x.key} của ${x.who}|${x.who} (đã )?(dùng|còn|bật) [QWER, và]*${x.key}`, 'u').test(covered);
+/** Chiêu này đã được nhắc trong phần khác của kế hoạch chưa. `text`: mọi lời đã nói, để không nói lại cùng một lý do. */
+export const heardIn = (covered, said = covered) => Object.assign(x => new RegExp(`(?<![\\p{L}])${x.key} của ${x.who}|${x.who} (đã )?(dùng|còn|bật) [QWER, và]*${x.key}`, 'u').test(covered), {text: [said].flat().join(' ')});
 
 /** Cách đánh giao tranh: câu đầu là lúc vào và mục tiêu, các câu sau là điều đáng nhớ, quan trọng nhất đứng trước. Chiêu đã nhắc trong `covered`, tức phần khác của kế hoạch, thì không nhắc lại.
  *  `draft.live`: trận đang diễn ra, `covered` là lời dặn về tướng địch đang mạnh; `draft.weak`: người chơi đang yếu. */

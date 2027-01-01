@@ -103,7 +103,7 @@ export function runMatch(data, s) {
   const plan = makePlan(data, draft, {red: redSide(s)}), names = us.map(x => x.name), foes = them.map(x => x.name), vn = vnOf(data);
   const mate = draft.allies[{dragon: 'support', support: 'dragon'}[draft.lane]], team = {pairs: pairs(data, names, me, {...draft.allies, [draft.lane]: me}).filter(p => !plan.ward || !p.who.includes(me) || p.who.includes(plan.ward) || p.who.includes(mate)).filter(p => plan.kind !== 'peel' || !p.who.includes(me) || !p.text.includes(`${me} áp sát`)).map(p => ({...p, text: bond(p, me, plan)})).filter(p => p.text), foePairs: pairs(data, foes, null, draft.enemies), clashes: clashes(data, names, foes)};
   // Hai người cùng đường luôn có cách nối chiêu, kể cả khi không phải cặp nổi bật trong bảng.
-  const lane = mate && !team.pairs.some(p => p.who.includes(me) && p.who.includes(mate)) ? laneCombo(data, me, mate) : null;
+  const lane = mate && !team.pairs.some(p => p.who.includes(me) && p.who.includes(mate)) ? laneCombo(data, me, mate, Boolean(plan.kept)) : null;
   if (lane) team.pairs.splice(team.pairs[0]?.w > 2.5 ? 1 : 0, 0, {who: [me, mate], w: 2, text: lane});
   const comp = (l, lanes, others) => { const c = readComp(data, l, lanes, others); return {names: l, style: c.style?.name ?? null, plan: c.style?.plan ?? null, note: c.style?.note ?? null, gap: c.gaps[0]?.text ?? null, damage: damageProfile(data, l)}; };
   const m = {me, draft, slot: s.sideGuessed ? null : slotOf(s), full: us.length + them.length === 10, us, them, plan, team, wrong: wrongLane(data, me, draft.lane), loadout: loadout(data, draft), targets: targets(data, draft, plan)};

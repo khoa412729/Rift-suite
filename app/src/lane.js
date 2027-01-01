@@ -3,7 +3,7 @@ import {brief, coreOf, own} from './tell.js';
 import {STORED, VERB} from './fight.js';
 import {attaches} from '../../lab/aid.js';
 import {join} from './base.js';
-import {botPlan, bowPlan, chainOf, lanePlan, pinchPlan, raidPlan, roamPlan} from '../../lab/lane.js';
+import {botPlan, bowPlan, chainOf, lanePlan, hookPlan, pinchPlan, raidPlan, roamPlan} from '../../lab/lane.js';
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
 /** Câu bảo mình dùng một chiêu. */
@@ -143,11 +143,25 @@ function openerLines(data, draft, {even, heard}) {
   if (!first.length) first.push(`${into()[0].toUpperCase()}${into().slice(1)} khi ${prey} tiến lên trước lính.`);
   return first.length < 2 && shove ? [...first, `Dùng ${go} mà không nối ${then} thì ${prey} bị đẩy ra xa ${who}: chỉ làm vậy để giữ khoảng cách.`] : first;
 }
+/** Ở đường, khống chế tầm gần của tướng có chiêu móc đã để dành cho người sẽ lao vào đồng đội. */
+export const holds = (data, draft) => Boolean(own(data, draft.me) && hookPlan(coreOf(data), draft)?.rush);
+/** Đường hai người của tướng có chiêu móc: kéo ai, chờ gì, và khống chế tầm gần để nối sau khi kéo hay để dành cho người sẽ lao vào đồng đội. Mỗi chiêu chỉ giao một việc. */
+function hookLines(data, draft, {even, heard}) {
+  const p = hookPlan(coreOf(data), draft);
+  if (!p) return null;
+  const {key, then, prey, other, guard, rush, mate} = p, who = mate ?? 'đồng đội', kept = Boolean(rush && then), told = x => heard.includes(`${x.key} của ${x.who}`) || heard.includes(`${x.who} dùng ${x.key}`), next = of => kept || !then ? '' : ` rồi ${VERB[then.kind]} ngay bằng ${mine(then.key, of)}`, bars = wall => `chiêu này chặn ${wall ? 'mọi đạn bay tới' : 'khống chế'}`, clear = 'khi không có lính chắn giữa';
+  const pull = guard && !told(guard) ? brief(`Chờ ${guard.who} dùng ${guard.key} rồi mới dùng ${mine(key, guard.key)} kéo ${prey.who}${next(guard.key)}: ${bars(guard.wall)}.`, `Chờ ${guard.who} dùng ${guard.key} rồi mới dùng ${mine(key, guard.key)} kéo ${prey.who}: ${bars(guard.wall)}.`, `Chờ ${guard.who} dùng ${guard.key} rồi mới dùng ${mine(key, guard.key)} kéo ${prey.who}.`)
+    : prey.slip ? brief(`Chờ ${prey.who} dùng ${prey.slip} rồi mới dùng ${mine(key, prey.slip)} kéo ${prey.who}${next(prey.slip)}, ${clear}.`, `Chờ ${prey.who} dùng ${prey.slip} rồi mới dùng ${mine(key, prey.slip)} kéo ${prey.who}${next(prey.slip)}.`)
+    : brief(`${prey.still && !prey.later ? `${prey.who} không có chiêu thoát: d` : 'D'}ùng ${key} kéo ${prey.who} ${clear}${next(null)}.`, `Dùng ${key} kéo ${prey.who} ${clear}${next(null)}.`);
+  const save = kept && (rush.pull ? brief(`Không kéo ${rush.who}: giữ ${mine(then.key, rush.key)} để ${VERB[then.kind]} khi ${rush.who} kéo trúng rồi áp sát ${who}.`) : brief(`Không kéo ${rush.who}: giữ ${mine(then.key, rush.key)} để ${VERB[then.kind]} khi ${rush.who} dùng ${rush.key} lao vào ${who}.`));
+  const rest = other && !rush && (other.block && !(guard?.who === other.who) ? `Chỉ kéo ${other.who} khi ${other.who} đã dùng ${other.block}: ${bars(other.wall)}.` : other.slip && `Chỉ kéo ${other.who} khi ${other.who} đã dùng ${other.slip}.`);
+  return (even && save ? [save, pull] : [pull, save, rest]).filter(Boolean);
+}
 /** Đường hai người: người có chiêu nguy hiểm nhất được nói trước, sau đó tới người còn lại nếu có điều khác đáng nói. */
 export function duoLines(data, draft, across, {losing = false, even = losing, heard = ''} = {}) {
   const {me, lane} = draft;
   if (!own(data, me)) return null;
-  const open = openerLines(data, draft, {even, heard}) ?? pinchLines(data, draft, heard);
+  const open = openerLines(data, draft, {even, heard}) ?? hookLines(data, draft, {even, heard}) ?? pinchLines(data, draft, heard);
   if (open) return open;
   const heat = n => { const p = lanePlan(coreOf(data), me, n, lane); return (p?.sharp[0]?.w ?? 0) + (p?.still ? 0.2 : 0); }, out = [];
   for (const n of [...across].sort((a, b) => heat(b) - heat(a))) { const l = laneLines(data, {me, lane}, n, {losing, heard: [heard, ...out].join(' ').trim()}); if (l?.length) out.push(l[0]); }
