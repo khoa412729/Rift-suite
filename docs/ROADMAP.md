@@ -818,6 +818,19 @@ Bỏ thẻ `immobile` sai làm lộ ra ba luật suy điều khác từ thẻ đ
 
 Sửa luật khắc chế nên tính lại trọng số bằng `lab/fit.mjs`. Trên 111 cặp khắc chế để riêng, xếp hạng 0,650 thành 0,659 và đúng chiều 0,694 thành 0,685; trên 216 cặp phối hợp, xếp hạng 0,728 thành 0,729.
 
+### Song song chặng 8: CSE, khắc chế và phối hợp (bắt đầu ngày 01/01/2027)
+
+Chủ dự án giao ngày 01/01/2027: nghiên cứu, sửa và kiểm định phần tướng gặp tướng (`lab/meet.js`) và phần phối hợp (`lab/pair.js`), chạy song song với chặng 8, không thay chặng 8. Mốc đầu `56336fc` (#97): 365/500 và 76/111 đúng chiều, thứ hạng 0,7039 và 0,6608, phối hợp 0,7288. Đích nghiên cứu, không phải điều kiện: đúng chiều 0,85 và 0,80, thứ hạng 0,80 và 0,75, phối hợp 0,80.
+
+**Giao thức kiểm định, ghi trước khi mở số liệu trận:**
+
+- *Nhóm phát triển:* 389 cặp không thuộc nhóm cất riêng, cộng 108 cặp phối hợp (đã đọc hết từng cặp nên không còn nhóm nào sạch để kiểm định phối hợp). Được soi từng cặp.
+- *111 cặp cất riêng:* chỉ đọc số gộp, không đọc từng cặp, và chỉ đọc lại một lần khi đã chọn xong mô hình. Nhóm này đã được xem qua nhiều phiên bản nên chỉ còn là phép kiểm hồi quy.
+- *Số liệu trận của Liên Minh Huyền Thoại trên máy tính (League PC):* ba bộ công khai, 447.301 trận xếp hạng. Không phải Tốc Chiến: chỉ dùng để kiểm hướng của cơ chế chung, không ghi vào Core và không đưa dòng trận nào vào repo. Lợi thế của một cặp là phần lệch so với mức mà sức mạnh riêng của mười tướng trong trận dự đoán, tính theo logit, kèm trọng số theo số trận. Bỏ trước Norra (không có trên máy tính) và Skarner (làm lại giữa bộ số liệu 2024).
+- *Khối niêm phong:* mọi cặp có ít nhất một tướng trong khoảng một phần năm số tướng, chia bằng `mix(tên + "#cse") % 5 === 0`. Không dùng khi khớp hay chọn mô hình. Mở một lần ở cuối.
+- *Tốc Chiến:* mẫu trang WRstats rút ngẫu nhiên trước, đọc tay từng trang trong giới hạn điều khoản của họ, sau khi đã chọn xong mô hình. Chỉ dùng để chấm, không dùng để khớp và không chép bảng vào repo.
+- *Chọn mô hình:* kiểm tra chéo theo tướng trên nhóm phát triển và phần không niêm phong. Khoảng tin cậy lấy mẫu lại theo cả hai tướng. Mô hình mới phải hơn bản đang chạy ở phép so cặp đôi, không làm hỏng Yi Lab và các bộ đề cũ. Không hơn thì giữ bản cũ.
+
 ## Luật giữ hướng
 
 1. Chặng nào cũng phải tới được màn hình của Strat. Không làm Core hay Lab chỉ để cho đủ.
