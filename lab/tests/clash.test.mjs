@@ -372,3 +372,17 @@ test('chiêu cuối nhốt một người: dành cho mục tiêu nên không d�
   assert.equal(plan('baron', put('baron', 'Camille'), ['Malphite', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).cage.over, 'Malphite', 'nhảy vào đúng lúc chiêu cuối của Malphite thì né được luôn');
   const j = plan('baron', put('baron', 'Jax'), ['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami']); assert.equal(j.cage, null); assert.equal(j.go.anchor, undefined);
 });
+test('câm lặng trước khống chế: không phải đợi mục tiêu hết chiêu thoát, trừ khi địch có lá chắn chặn được', () => {
+  const cho = (...foes) => plan('baron', put('baron', "Cho'Gath"), foes), p = cho('Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami');
+  assert.deepEqual(p.mute, {key: 'W', slip: 'E'}); assert.equal(p.flee, null);
+  const q = cho('Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Morgana'); assert.equal(q.mute, null); assert.equal(q.flee, 'E');
+});
+test('chiêu cuối chỉ để kết liễu: đợi người giữ mạng cho địch trước, và người đánh xa phải tránh khi thấp máu', () => {
+  const cho = (...foes) => plan('baron', put('baron', "Cho'Gath"), foes).reap;
+  assert.equal(cho('Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Nami').stop, null); assert.deepEqual(cho('Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Zilean').stop, {who: 'Zilean', key: 'R', others: false}); assert.equal(cho('Shen', 'Lee Sin', 'Ahri', 'Ashe', 'Nami').stop.others, true);
+  assert.equal(plan('dragon', put('dragon', 'Jinx'), ["Cho'Gath", 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).doom, "Cho'Gath"); assert.equal(plan('dragon', put('dragon', 'Jinx'), ['Camille', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).doom, null);
+});
+test('người đánh gần còn khống chế thứ hai thì giữ lại để ngắt chiêu cuối phải đứng vận', () => {
+  const halt = mid => plan('baron', put('baron', "Cho'Gath"), ['Garen', 'Lee Sin', mid, 'Ashe', 'Nami']).halt;
+  assert.deepEqual(halt('Katarina'), {who: 'Katarina', key: 'R', by: 'W'}); assert.equal(halt('Ahri'), null);
+});

@@ -125,7 +125,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora ở chặng 8 làm xong cùng ngày, trừ trang bị.
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
-- Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Caitlyn và Camille đã xong, kế tiếp là Cho'Gath.
+- Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Caitlyn, Camille và Cho'Gath đã xong, kế tiếp là Corki.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -669,6 +669,7 @@ Cách làm cho mỗi tướng:
 | Braum (hỗ trợ) | 40/40 | 27/27 | Đề riêng, lần chấm đầu: 10/28 và 6/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Caitlyn (Rồng) | 42/42 | 27/27 | Đề riêng, lần chấm đầu: 14/29 và 7/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Camille (Baron) | 45/45 | 26/26 | Đề riêng, lần chấm đầu: 23/28 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Cho'Gath (Baron, đi rừng) | 47/47 | 26/26 | Đề riêng, lần chấm đầu: 18/31 và 5/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -998,3 +999,17 @@ Bốn đề được sửa. Đề 1 xếp nhầm Draven rồi Kog'Maw vào nhóm
 - Chiêu phải móc vào địa hình thì câu giao tranh nói luôn là móc vào tường gần mục tiêu.
 - Đường hai người luôn có ít nhất một câu nói dùng chiêu nào của mình lên ai, kể cả khi câu đầu chỉ dặn né.
 - Core có thêm hai từ `paced` và `scatter` (đẩy mọi địch khác ra khỏi chỗ mục tiêu).
+
+**Cho'Gath đã làm đổi những gì cho cả suite:**
+
+- Câm lặng cả nhóm ngay trước mặt (`muteOf`) được dùng trước chiêu khống chế: địch không lướt hay né được chiêu theo sau, nên app không còn bảo đợi địch dùng hết chiêu thoát. Địch có lá chắn chặn khống chế như Morgana thì vẫn phải đợi lá chắn đó.
+- Khống chế trúng người sống nhờ chiêu thì nối câm lặng ngay để họ không kịp trả đòn.
+- Chiêu cuối chỉ để kết liễu (`reapOf`) được nói rõ dành cho ai: trong giao tranh là người đứng gần nhất hoặc mục tiêu mỏng, khi đi đường là đối thủ. Địch có người giữ mạng cho đồng đội thì đợi chiêu đó trước, trừ người chỉ cứu được đồng đội như Shen.
+- Người đánh xa gặp tướng có chiêu cuối kết liễu không né được (Garen, Veigar, Cho'Gath) được nhắc không đứng gần khi thấp máu.
+- Người đánh gần còn khống chế thứ hai, hay câm lặng, được nhắc giữ lại để ngắt chiêu cuối mà địch phải đứng vận. Trước đây chỉ hỗ trợ và người dồn chiêu từ xa mới có câu này.
+- Đồng đội chỉ dùng được chiêu cuối khi địch đang bị hất tung (Yasuo) được nhắc ngay trong phần giao tranh của người đánh gần.
+- Chiêu cuối mạnh hơn hẳn lên quái (`beast`, từ mới trong Core) được nhắc dùng để kết liễu Rồng, Sứ Giả và Baron.
+- Người đỡ đòn ở cuối trận có câu riêng theo trận: đứng trước ai, ai áp sát thì quay về. Câu cắm mắt phía Baron và câu giữ Dịch Chuyển nêu tên người đi rừng thay cho câu giống nhau ở mọi trận.
+- Đang mạnh thì không còn bị bảo chờ đủ trang bị, kể cả khi cả hai đội đều mạnh về cuối trận.
+
+Năm chỗ của đề được sửa, chỉ ở bộ dò. Đề 6 tính nhầm chiêu 2 của mình là chiêu của Poppy. Đề 7 nhận thêm cách đặt chiêu 1 khi địch chạy tới, đúng với chiêu nổ trễ. Đề 31, và đề 28 của Camille, đặt nhầm tướng vào đội nhà. Hàm chấm chung bỏ sót phần việc của bạn trong câu "để đồng đội dùng chiêu trước rồi mới dùng chiêu của mình".

@@ -3,7 +3,7 @@ import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
 import {HARD, isFrontline, isThin, offers, strikeOf, trouble} from './fight.js';
 import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, menaceOf, pinOf, isAfar} from './clash.js';
-import {chainOf, flowOf, hookOf, mainOf} from './lane.js';
+import {chainOf, endsOf, flowOf, hookOf, mainOf} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
 
@@ -32,8 +32,6 @@ export function leavePlan(core, draft) {
 /** Chiêu cuối khóa một người từ rất xa để kết liễu, nhưng người đứng chắn giữa sẽ đỡ thay. */
 const SNIPE = 1500;
 const snipesOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return key === 'R' && f.has.has('aimed') && f.has.has('channel') && (f.has.has('first') || f.has.has('firstc')) && f.range >= SNIPE ? key : null; };
-/** Chiêu cuối kết liễu người còn ít máu và nhắm thẳng nên không né được. */
-const endsOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return key === 'R' && f.has.has('aimed') && !f.has.has('channel') && !f.has.has('untouchable') && (f.has.has('finish') || f.has.has('reset') || f.damage.some(d => d.terms.some(t => t.unit === 'miss'))) ? key : null; };
 /** Giữ chiêu nào cho một tướng địch đang mạnh. Không có gì riêng để nói thì danh sách rỗng. */
 const FELT = 0.6, HARMLESS = 0.35, DEADLY = 0.7, BLAST = 0.8;
 export function facePlan(core, draft, foe) {

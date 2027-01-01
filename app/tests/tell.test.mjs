@@ -215,3 +215,15 @@ test('hai đòn cường hóa phải chờ nhịp: mỗi loại đối thủ m�
   assert.match(start('Olaf'), /chờ một nhịp rồi đánh đòn thứ hai: đòn này gây sát thương chuẩn, giáp của Olaf không cản được/);
   assert.match(start('Kennen'), /nửa ngoài vùng chiêu/); assert.match(start('Ornn'), /Từ cấp 5, nhốt Ornn bằng R/);
 });
+test('chiêu câm lặng và chiêu cuối kết liễu: nói dùng trước chiêu nào, dành cho ai, không dặn chờ người đó lướt', () => {
+  const cho = (baron, foes) => told(CAM(baron, foes, "Cho'Gath")), l = cho('Garen', {dragon: "Kai'Sa"});
+  assert.ok(l.includes("Dùng W câm lặng Kai'Sa trước rồi hất tung bằng Q: Kai'Sa không dùng được E để né."), l.join(' | ')); assert.ok(l.some(t => /^Để dành R kết liễu Garen khi Garen thấp máu/.test(t)), l.join(' | ')); assert.ok(!l.some(t => /khi Kai'Sa đã dùng E/.test(t)), l.join(' | '));
+  assert.ok(cho('Garen', {support: 'Zilean'}).some(t => /^Để dành R kết liễu .* nhưng chờ Zilean dùng R trước/.test(t))); assert.ok(!cho('Shen').some(t => /chờ Shen dùng R trước/.test(t)), 'Shen chỉ cứu được đồng đội');
+  assert.ok(cho('Malphite').some(t => /^Trước cấp 5, Malphite không có chiêu thoát: .*câm lặng ngay bằng W/.test(t) && wordCount(t) <= 25)); assert.ok(CAM('Garen', {}, "Cho'Gath").map.times.some(x => x.lines.some(t => /dùng R kết liễu Sứ Giả và Baron/.test(t) && /Lee Sin khó cướp/.test(t))));
+  // Tên người đi rừng dài tới mấy thì câu này vẫn không quá 25 chữ.
+  for (const jungle of ['Jarvan IV', 'Nunu & Willump']) assert.ok(CAM('Garen', {jungle}, "Cho'Gath").map.times.flatMap(x => x.lines).filter(t => /kết liễu Sứ Giả và Baron/.test(t)).every(t => wordCount(t.replace(/(?<!\p{L})R(?!\p{L})/u, 'chiêu cuối')) <= 25));
+});
+test('đồng đội chờ địch bị hất tung mới dùng được chiêu cuối: người đánh gần được nhắc', () => {
+  const m = makePlan(data, draft({lane: 'baron', me: "Cho'Gath", allies: {jungle: 'Vi', mid: 'Yasuo', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon: 'Ashe', support: 'Nami'}}));
+  assert.ok(told(m).some(t => /hất tung nhiều người một lúc bằng Q: Yasuo nối R ngay/.test(t)), told(m).join(' | '));
+});
