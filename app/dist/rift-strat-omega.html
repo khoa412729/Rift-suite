@@ -5723,7 +5723,7 @@ const peril = p ? menaceOf(p) : null, mind = peril?.catcher?.who === p?.target &
 if (main && p.style === 'cast') return {cast: true, mind, target: p.target, thin: p.thin, tool: main.key, pin: p.pin, flee: p.flee, sturdy: p.sturdy, renew: p.renew, second: p.second, fed: fed(p.target)};
 if (main && p.style === 'shoot') return {shoot: true, mind, comes, target: p.target, thin: p.thin, tool: main.key, away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
 if (!main || !p.melee) return null;
-if (p.job === 'stay') return {stay: true, ward: p.ward, pin: p.pin, divers: p.divers.slice(0, 2).map(d => d.who)};
+if (p.job === 'stay' || p.job === 'guard' && p.pin && p.ward && p.divers.some(d => d.who === p.target)) return {stay: true, ward: p.ward, pin: p.pin, divers: p.divers.slice(0, 2).map(d => d.who)};
 const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin = p.pin && p.pin.key !== go?.key ? p.pin : null;
 return {aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
 }
@@ -7272,7 +7272,7 @@ const get = go ? `dùng ${go.key} áp sát ${t}` : `tiến tới ${t}`;
 if (!pin) return flee ? go ? `${get} khi ${t} đã dùng ${flee}` : `chỉ đuổi theo ${t} khi ${t} đã dùng ${flee}` : get;
 if (go?.shove && go.key !== k) return flee ? `chờ ${t} dùng ${flee}, sau đó dùng ${go.key} áp sát rồi nối ${k} ngay` : `dùng ${go.key} áp sát ${t} rồi nối ${k} ngay để ${verb}`;
 if (pin.sure) return `dùng ${k} ${verb} ${t}`;
-if (go?.key === k) return flee ? `chỉ dùng ${k} vào ${t} khi ${t} đã dùng ${flee}${pierce ? ' và đứng xa nhất trên đường chiêu' : ''}` : `dùng ${k} ${verb} ${t}`;
+if (go?.key === k) return flee ? `chỉ dùng ${k} vào ${t} khi ${t} đã dùng ${flee}` : `dùng ${k} ${verb} ${t}`;
 return flee ? go ? `${get}, giữ ${k} tới khi ${t} đã dùng ${flee}` : `chỉ dùng ${k} ${verb} ${t} khi ${t} đã dùng ${flee}` : `${get} rồi ${verb} bằng ${k}`;
 }
 const upper = s => s[0].toUpperCase() + s.slice(1), names = l => join(l.map(x => x.who)), either = l => l.slice(0, 2).map(x => x.who).join(' hoặc ');
@@ -7797,7 +7797,7 @@ return [main[0], risk && (top.w > 0.6 || !main[1]) ? risk : main[1]].filter(Bool
 }
 if (p.stream) return streamLines(fled ? {...p, stream: {...p.stream, comes: null}} : p, foe, {wild, live, told});
 if (p.charge && !told(p.charge.key)) return [brief(`Giữ khoảng cách khi ${foe} còn ${p.charge.key}: chiêu này áp sát rồi ${VERB[p.charge.kind]} ngay bằng ${p.charge.then}.`)];
-const leap = Boolean(slip && slip !== top?.key && far && step), escape = slip && (slip !== top?.key || !safe) && slip !== block && !told(slip) ? poke && p.near ? chaseLine(p.chase, foe, slip, mine(tool, slip)) : poke && dive && !net && !wild ? `Khi ${foe} đã dùng ${slip}, dùng ${mine(dive, slip)} áp sát rồi nối tiếp bằng ${mine(tool, slip)}: ${foe} không còn chiêu thoát.` : p.again && !run && !hide ? `Khi ${foe} dùng ${slip} để thoát, dùng lượt ${mine(tool, slip)} thứ hai bắt lại.` : leap ? `Chờ ${foe} dùng ${slip}, sau đó dùng ${mine(step, slip)} áp sát rồi dùng ${mine(step === tool && then ? then : tool, slip)}.` : `Chờ ${foe} dùng ${slip} rồi mới dùng ${mine(tool, slip)}: ${then ? `chiêu này giúp ${foe} né` : hide ? `${foe} tàng hình để tránh chiêu này` : `${foe} ${run ? 'chạy' : 'lướt'} được ra khỏi chiêu này`}.`
+const leap = Boolean(slip && slip !== top?.key && far && step), escape = slip && (slip !== top?.key || !safe) && slip !== block && !told(slip) ? poke && p.near ? chaseLine(p.chase, foe, slip, mine(tool, slip)) : poke && dive && !net && !wild ? `Khi ${foe} đã dùng ${slip}, dùng ${mine(dive, slip)} áp sát rồi nối tiếp bằng ${mine(tool, slip)}: ${foe} không còn chiêu thoát.` : p.again && !run && !hide ? `Khi ${foe} dùng ${slip} để thoát, dùng lượt ${tool} thứ hai${tool === slip ? ' của bạn' : ''} bắt lại.` : leap ? `Chờ ${foe} dùng ${slip}, sau đó dùng ${mine(step, slip)} áp sát rồi dùng ${mine(step === tool && then ? then : tool, slip)}.` : `Chờ ${foe} dùng ${slip} rồi mới dùng ${mine(tool, slip)}: ${then ? `chiêu này giúp ${foe} né` : hide ? `${foe} tàng hình để tránh chiêu này` : `${foe} ${run ? 'chạy' : 'lướt'} được ra khỏi chiêu này`}.`
 : hop && !wild && !told(hop) && !heard.includes('lính') ? `Dùng ${tool} khi quanh ${foe} còn ít lính: ${foe} dùng ${hop} lướt qua lính để né.` : gone && !told(gone) ? `Chờ ${foe} dùng ${gone} rồi mới dùng ${mine(tool, gone)}: chiêu này giúp ${foe} né mọi chiêu.` : null;
 if (block && !told(block)) out.push(`Chờ ${foe} dùng ${block} rồi mới dùng ${mine(tool, block)}: chiêu này chặn ${wall ? 'mọi đạn bay tới' : lock ? `được ${VERB[lock]}` : 'được một chiêu'}.`);
 else if (first) out.push(`Nội tại của ${foe} chặn khống chế đầu tiên: ${tool} trúng lần đầu chỉ phá nội tại, chưa ${VERB[lock]} được.`);
@@ -9214,7 +9214,7 @@ const gone = live.ally && live.away.includes(live.ally), rides = Boolean(rideLin
 if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), ['leave', 'take', 'wait'].includes(mode)).filter(Boolean).forEach((x, i) => add(!i && ['leave', 'wait', 'take'].includes(mode) ? 'Khi đủ người trở lại' : x.tag, null, [x.text]));
 if (!solo && live.self !== 'even' && (foes || !m.them.length)) add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [heldLine(data, now, mode, prize, live.team === 'behind') ?? moment.states[live.self]]);
 const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
-if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !l.startsWith('Không đấu tay đôi')));
+if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !/^(?:Không đấu tay đôi|Chỉ bắt .+ cùng đồng đội)/.test(l)));
 if (live.ally && mode !== 'take' && !solo) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
 const covered = fed ? fed.lines.join(' ') : '';
 const leave = foes && now.leave && !solo ? spare(leaveLines(data, now), covered) : null;

@@ -8,6 +8,7 @@ import {readTeam} from '../src/team.js';
 import {suggestBans, suggestPicks} from '../src/pick.js';
 import {rhythm} from '../src/lab.js';
 import {coreOf} from '../src/tell.js';
+import {clashPlan} from '../../lab/clash.js';
 import {riverThreats} from '../../lab/epic.js';
 import {exits} from '../../lab/lane.js';
 import {kitOf} from '../../lab/unit.js';
@@ -226,4 +227,25 @@ test('tên chiêu của mình cần để cứu đồng đội ghi rõ là của
 });
 test('khống chế có hai lượt: gặp chiêu thoát thì để dành lượt sau, không phải chờ rồi mới dùng lượt đầu', () => {
   for (const foe of ['Lee Sin', 'Graves', 'Kindred']) { const t = card(match('jungle', 'Amumu', ['Garen', null, 'Lux', 'Jinx', 'Nami'], ['Ornn', foe, 'Ahri', 'Ashe', 'Lulu']), foe); assert.doesNotMatch(t, new RegExp(`Chờ ${foe} dùng chiêu \\d rồi mới dùng chiêu 1: chiêu này giúp`), t); }
+});
+test('lượt thứ hai của chiêu viết đúng thứ tự khi trùng tên chiêu của địch', () => {
+  const t = live(match('jungle', 'Amumu', ['Garen', null, 'Lux', 'Jinx', 'Nami'], ['Ornn', 'Vi', 'Ahri', 'Ashe', 'Lulu']), {foe: 'Vi'}).join('\n');
+  assert.doesNotMatch(t, /của bạn thứ hai/); assert.match(t, /lượt chiêu 1 thứ hai của bạn/);
+});
+test('Ambessa: câu mở giao tranh giữ lời dặn chờ chiêu thoát của mục tiêu', () => {
+  let n = 0;
+  for (const d of drafts('Ambessa', 'baron', 40)) { const p = clashPlan(coreOf(data), d), [first] = seen(d).fight; if (!p?.flee || p.near || !p.pierce || p.go?.key !== p.pin?.key) continue; n++; assert.match(seen(d).fight.join('\n'), new RegExp(`${p.target} (?:đã )?dùng chiêu`), `${d.id}: ${first}`); assert.match(seen(d).fight.join('\n'), /xa nhất/, d.id); }
+  assert.ok(n > 5, `${n}`);
+});
+test('đang mạnh mà việc là đứng cạnh giữ đồng đội: không dặn lao vào chính người sẽ tự áp sát', () => {
+  let n = 0;
+  for (const d of drafts('Alistar', 'support', 40)) { const lines = live(d, {self: 'ahead'}), stay = lines.find(l => /^Đứng cạnh /.test(l)), hunt = lines.find(l => /^(?:Cùng đồng đội bắt|Bắt|Chủ động bắt) /.test(l)); if (!stay || !hunt) continue; n++; const t = hunt.match(/bắt (.+?)(?: khi|:)/i)[1]; assert.doesNotMatch(stay, new RegExp(`(?:tung|choáng|chân) [^.]*${t}[^.]* khi áp sát`), `${d.id}: ${hunt} / ${stay}`); }
+});
+test('bạn và một tướng địch cùng mạnh: cách bắt người đó chỉ nói một lần', () => {
+  let n = 0;
+  for (const d of drafts('Alistar', 'support', 30)) for (const foe of Object.values(d.enemies)) {
+    const lines = live(d, {self: 'ahead', foe}), hunt = lines.filter(l => l.startsWith(`Cùng đồng đội bắt ${foe}`) || l.startsWith(`Chỉ bắt ${foe} cùng đồng đội`));
+    if (hunt.length) n++; assert.ok(hunt.length < 2, `${d.id} ${foe}: ${hunt.join(' / ')}`);
+  }
+  assert.ok(n > 5, `${n}`);
 });

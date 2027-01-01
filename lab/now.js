@@ -89,7 +89,8 @@ export function pressPlan(core, draft) {
   if (main && p.style === 'shoot') return {shoot: true, mind, comes, target: p.target, thin: p.thin, tool: main.key, away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
   if (!main || !p.melee) return null;
   // Việc trong giao tranh là ở lại giữ đồng đội thì lúc mạnh cũng không bỏ đi bắt người khác.
-  if (p.job === 'stay') return {stay: true, ward: p.ward, pin: p.pin, divers: p.divers.slice(0, 2).map(d => d.who)};
+  // Người sẽ tự lao vào đồng đội đang giữ thì chờ họ tới, không bỏ vị trí để đi bắt.
+  if (p.job === 'stay' || p.job === 'guard' && p.pin && p.ward && p.divers.some(d => d.who === p.target)) return {stay: true, ward: p.ward, pin: p.pin, divers: p.divers.slice(0, 2).map(d => d.who)};
   const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin = p.pin && p.pin.key !== go?.key ? p.pin : null;
   return {aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
 }
