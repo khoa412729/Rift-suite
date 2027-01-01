@@ -5741,7 +5741,8 @@ const p = known(core, draft.me) ? clashPlan(core, draft) : null;
 if (p?.style !== 'guard' || !p.pin || attaches(core, draft.me)) return null;
 const at = p.divers.findIndex(x => x.who === foe), z = p.freeze, mine = z ? z.dive && z.on.includes(foe) : at === 0, left = z ? p.divers.find(d => !z.on.includes(d.who) && z.halt?.who !== d.who)?.who : null;
 const use = mine ? p.pin : left === foe && p.turn ? {key: p.turn.key, kind: 'slow'} : null;
-return {ward: p.ward, pin: p.pin, use, halt: z?.halt?.who === foe ? z.halt : null, pair: z && !z.dive && !z.halt && z.on.includes(foe) ? z.on.find(n => n !== foe) : null, taken: at >= 0 && !use && z?.halt?.who !== foe ? (z?.on.length ? z.on : [p.divers[0].who]) : []};
+const held = p.turn && left && left !== foe ? {key: p.turn.key, who: left} : null;
+return {ward: p.ward, pin: p.pin, use, held, halt: z?.halt?.who === foe ? z.halt : null, pair: z && !z.dive && !z.halt && z.on.includes(foe) ? z.on.find(n => n !== foe) : null, taken: at >= 0 && !use && z?.halt?.who !== foe ? (z?.on.length ? z.on : [p.divers[0].who]) : []};
 }
 
 const chains = (core, me) => known(core, me) && own(kitOf(core, me)).some(({key, f}) => key === 'R' && f.has.has('reset') && f.has.has('for'));
@@ -7403,7 +7404,7 @@ function freezeLines(p, heard, me) {
 const {freeze: {halt, on: [a, b], dive}, turn, divers, opener, pin, sturdy} = p, ward = p.ward ?? 'đồng đội', r = pin.key, left = divers.find(d => d.who !== a && d.who !== b), worst = p.heavy ?? p.grabs[0];
 const first = halt ? brief(`Đứng cạnh ${ward}, giữ ${r} để ngắt ${halt.key} của ${halt.who}, không bắn sớm hơn.`) : dive ? `Đứng cạnh ${ward}, giữ ${r} để làm ngưng đọng ${b ? `${a} và ${b} khi cả hai áp sát` : a ? `${a} khi áp sát` : `người áp sát ${ward}`}.`
 : brief(`Đứng cạnh ${ward}, dùng ${r} khi ${a} và ${b} đứng gần nhau: cả hai ngưng đọng, ${opener?.who ?? 'cả đội'} kịp áp sát.`, `Dùng ${r} khi ${a} và ${b} đứng gần nhau: cả hai ngưng đọng, ${opener?.who ?? 'cả đội'} kịp áp sát.`);
-const pinch = turn && (left ? brief(`Dùng ${turn.key} làm chậm ${left.who} khi áp sát: phía sau ${left.who} có tường hoặc người khác thì chiêu này ${VERB[turn.kind]}.`) : b ? brief(`Khi ${r} vừa tan, dùng ${turn.key} lúc ${a} và ${b} còn đứng gần nhau để ${VERB[turn.kind]} cả hai.`) : a && !halt ? `Khi ${r} vừa tan, dùng ${turn.key} nếu phía sau ${a} có tường hoặc người khác để ${VERB[turn.kind]} tiếp.` : brief(`Dùng ${turn.key} khi ${halt?.who ?? p.target} đứng gần tường hoặc thẳng hàng với người khác để ${VERB[turn.kind]}.`));
+const pinch = turn && (left ? brief(`Dùng ${turn.key} làm chậm ${left.who} khi áp sát: phía sau ${left.who} có tường hoặc người khác thì chiêu này ${VERB[turn.kind]}.`) : b ? brief(`Khi ${r} vừa tan, dùng ${turn.key} lúc ${a} và ${b} đứng thẳng hàng để ${VERB[turn.kind]} cả hai.`) : a && !halt ? `Khi ${r} vừa tan, dùng ${turn.key} nếu phía sau ${a} có tường hoặc người khác để ${VERB[turn.kind]} tiếp.` : brief(`Dùng ${turn.key} khi ${halt?.who ?? p.target} đứng gần tường hoặc thẳng hàng với người khác để ${VERB[turn.kind]}.`));
 const after = halt ? null : dive ? a && p.ward && brief(`${r} làm ngưng đọng cả đồng đội: dùng lên cả ${ward} khi ${ward} sắp bị hạ gục.`) : opener ? brief(`Khi ngưng đọng, địch không nhận sát thương: ${opener.who} chỉ dùng ${opener.key} lúc ${opener.key === r ? `${r} của bạn` : r} vừa tan.`) : `Khi ngưng đọng, địch không nhận sát thương: cả đội chỉ dồn chiêu lúc ${r} vừa tan.`;
 const spoil = p.spoil.find(x => x.kind === 'shield' && !heard(x)), loose = p.grabs.find(g => !heard(g) && ![a, b, left?.who].includes(g.who)), dodge = loose && evade(loose, sturdy === me ? null : sturdy), frail = p.known > 2 && !p.front && 'Đội không có tướng đỡ đòn: lùi lại cùng cả đội khi địch tiến lên, không đứng chắn phía trước.';
 const acts = {...Object.fromEntries((halt || dive ? [a, b] : []).filter(Boolean).map(n => [n, `Giữ ${r} chờ sẵn`])), ...left && turn && {[left.who]: `Giữ ${turn.key} chờ sẵn`}}, who = Object.keys(acts).slice(0, 2);
@@ -8367,6 +8368,10 @@ thin && !dives && !halt && (held.length ? brief(`Chỉ bắt ${foe} cùng đồn
 ].filter(Boolean).slice(0, 2);
 }
 const careLine = ({ward, pin, use, halt, pair, taken}, foe) => halt ? HOLDS.bow(halt) : use ? `Khi ${foe} áp sát ${ward ?? 'đồng đội'}, dùng ${use.key} ${use.kind === 'slow' ? 'làm chậm' : VERB[use.kind]} ${foe}.` : pair ? `Dùng ${pin.key} khi ${foe} và ${pair} đứng gần nhau: cả hai ngưng đọng, đồng đội kịp áp sát.` : taken.length ? `${pin.key} đã dành cho ${join(taken)}: ${ward ?? 'đồng đội'} phải tự giữ khoảng cách với ${foe}.` : null;
+function spared(line, held, foe) {
+const use = new RegExp(`(?<!${foe} (?:đã |vừa )?)(?:dùng|giữ) (?:lượt )?${held.key}(?!\\p{L})(?! của ${foe})`, 'iu'), short = line.replace(/, sau đó .+$/u, m => use.test(m) ? '.' : m);
+return use.test(short) ? null : short;
+}
 const guards = (core, draft, foe) => { const to = clashPlan(core, draft)?.answers.find(a => a.kind === 'guard')?.to[0]; return !draft.live && draft.enemies[draft.lane] === foe ? true : to?.who === foe ? to.key : false; };
 function openerFace(core, draft, foe) {
 const p = openPlan(core, draft, foe);
@@ -8388,8 +8393,10 @@ const aid = own(data, draft.me) && !draft.leave ? shieldPlan(core, draft, foe) :
 if (aid) return shieldLines(aid, foe, busy);
 const {deny, last, evade, faint, flee, lock, ends} = p;
 if (own(data, draft.me) && !draft.leave) {
-const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, met = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled}) ?? [], care = carePlan(core, draft, foe);
-return [care && careLine(care, foe), ...openerFace(core, draft, foe), last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, p.rival && !care && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
+const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled}) ?? [], met = care?.held ? all.map(l => spared(l, care.held, foe)).filter(Boolean) : all;
+const said = care && careLine(care, foe);
+if (care?.held && !said && !met.length) met.push(`Giữ ${care.held.key} để đối phó ${care.held.who} trước, chỉ dùng lên ${foe} khi ${care.held.who} còn ở xa.`);
+return [said, ...openerFace(core, draft, foe), last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, p.rival && !care && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
 }
 const waited = lock && !draft.leave && (busy || lock.kind && heardIn(lead)(lock));
 if (!deny && !last && !lock && !draft.leave) return [faint && LANE[faint.kind] ? LANE[faint.kind](faint) : flee ? `${foe} khó giữ chân bạn nhưng còn ${flee} để thoát: chờ ${foe} dùng chiêu này rồi mới đuổi theo.` : `${foe} khó giữ chân bạn và không có chiêu thoát: ${evade ? `dùng ${evade} tới ${foe}` : `áp sát ${foe}`} ngay khi có cơ hội.`, p.rival && draft.live && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean);

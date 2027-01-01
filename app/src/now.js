@@ -50,6 +50,11 @@ function shieldLines({ward, pin, spare, use, taken, held, open, prey, chain, hal
 }
 /** Hỗ trợ bảo vệ: chiêu nào dành cho tướng này. Các chiêu đã dành cho người khác thì nói rõ. */
 const careLine = ({ward, pin, use, halt, pair, taken}, foe) => halt ? HOLDS.bow(halt) : use ? `Khi ${foe} áp sát ${ward ?? 'đồng đội'}, dùng ${use.key} ${use.kind === 'slow' ? 'làm chậm' : VERB[use.kind]} ${foe}.` : pair ? `Dùng ${pin.key} khi ${foe} và ${pair} đứng gần nhau: cả hai ngưng đọng, đồng đội kịp áp sát.` : taken.length ? `${pin.key} đã dành cho ${join(taken)}: ${ward ?? 'đồng đội'} phải tự giữ khoảng cách với ${foe}.` : null;
+/** Chiêu đã dành cho người khác (`held`) thì bỏ phần bảo dùng chiêu đó lên `foe`; không còn gì để nói thì trả về null. */
+function spared(line, held, foe) {
+  const use = new RegExp(`(?<!${foe} (?:đã |vừa )?)(?:dùng|giữ) (?:lượt )?${held.key}(?!\\p{L})(?! của ${foe})`, 'iu'), short = line.replace(/, sau đó .+$/u, m => use.test(m) ? '.' : m);
+  return use.test(short) ? null : short;
+}
 /** Chiêu chặn khống chế chỉ dành được cho một chiêu của một người trong giao tranh (trả về chiêu đó); trước trận thì thêm đối thủ cùng đường, vì hai bên còn gặp riêng nhau. */
 const guards = (core, draft, foe) => { const to = clashPlan(core, draft)?.answers.find(a => a.kind === 'guard')?.to[0]; return !draft.live && draft.enemies[draft.lane] === foe ? true : to?.who === foe ? to.key : false; };
 /** Mình là người mở giao tranh: giữ chiêu nào để ngắt chiêu của tướng địch này, hay lúc nào khống chế không có tác dụng lên người này. */
@@ -77,8 +82,10 @@ export function faceLines(data, draft, foe, spells = [], lead = '', busy = false
   const {deny, last, evade, faint, flee, lock, ends} = p;
   // Chiêu cuối của người này đáng chờ nhất; sau đó là chiêu nào làm hỏng chiêu chính của mình, chiêu nào né được.
   if (own(data, draft.me) && !draft.leave) {
-    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, met = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled}) ?? [], care = carePlan(core, draft, foe);
-    return [care && careLine(care, foe), ...openerFace(core, draft, foe), last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, p.rival && !care && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
+    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled}) ?? [], met = care?.held ? all.map(l => spared(l, care.held, foe)).filter(Boolean) : all;
+    const said = care && careLine(care, foe);
+    if (care?.held && !said && !met.length) met.push(`Giữ ${care.held.key} để đối phó ${care.held.who} trước, chỉ dùng lên ${foe} khi ${care.held.who} còn ở xa.`);
+    return [said, ...openerFace(core, draft, foe), last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, p.rival && !care && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
   }
   // Phần giao tranh đã dặn chờ chiêu này thì chiêu né phải còn để vào ngay sau đó.
   const waited = lock && !draft.leave && (busy || lock.kind && heardIn(lead)(lock));

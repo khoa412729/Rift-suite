@@ -78,7 +78,9 @@ export function carePlan(core, draft, foe) {
   if (p?.style !== 'guard' || !p.pin || attaches(core, draft.me)) return null;
   const at = p.divers.findIndex(x => x.who === foe), z = p.freeze, mine = z ? z.dive && z.on.includes(foe) : at === 0, left = z ? p.divers.find(d => !z.on.includes(d.who) && z.halt?.who !== d.who)?.who : null;
   const use = mine ? p.pin : left === foe && p.turn ? {key: p.turn.key, kind: 'slow'} : null;
-  return {ward: p.ward, pin: p.pin, use, halt: z?.halt?.who === foe ? z.halt : null, pair: z && !z.dive && !z.halt && z.on.includes(foe) ? z.on.find(n => n !== foe) : null, taken: at >= 0 && !use && z?.halt?.who !== foe ? (z?.on.length ? z.on : [p.divers[0].who]) : []};
+  // `held`: chiêu chậm hơn đã dành cho một người áp sát khác.
+  const held = p.turn && left && left !== foe ? {key: p.turn.key, who: left} : null;
+  return {ward: p.ward, pin: p.pin, use, held, halt: z?.halt?.who === foe ? z.halt : null, pair: z && !z.dive && !z.halt && z.on.includes(foe) ? z.on.find(n => n !== foe) : null, taken: at >= 0 && !use && z?.halt?.who !== foe ? (z?.on.length ? z.on : [p.divers[0].who]) : []};
 }
 
 /** Chiêu cuối còn tác dụng một lúc và được làm mới khi hạ gục: hạ được người đầu tiên thì đánh tiếp. */

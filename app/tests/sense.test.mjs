@@ -295,3 +295,17 @@ test('đi đường mà cần chiêu cuối thì nói rõ từ cấp 5', () => {
   for (const [me, lane] of [['Bard', 'support'], ['Alistar', 'support'], ['Ashe', 'dragon']]) for (const d of drafts(me, lane, 30)) for (const l of seen(d).early) if (/đặt bẫy|trói ngay|nối tiếp/.test(l) && /chiêu cuối/.test(l) && !/cấp 5|gank/.test(l)) bad.push(`${d.id}: ${l}`);
   assert.deepEqual(bad, []);
 });
+test('làm choáng cả hai sau khi ngưng đọng: phải thẳng hàng, đứng gần nhau chưa đủ', () => {
+  const t = ready(match('support', 'Bard', ['Ornn', 'Vi', 'Orianna', 'Jinx'], ['Garen', 'Amumu', 'Annie', 'Ashe', 'Soraka']));
+  assert.match(t, /vừa tan, dùng chiêu 1 lúc [^.]* thẳng hàng để làm choáng cả hai/); assert.doesNotMatch(t, /dùng chiêu 1 lúc [^.]*gần nhau/);
+});
+test('chiêu đã dành cho người áp sát thì không bảo dùng lên tướng khác', () => {
+  const bad = [], use = /(?<!(?:đã|vừa|khi [^.,:]{1,16}) )dùng chiêu 1(?! của)/iu, d = match('support', 'Bard', ['Ornn', 'Vi', 'Orianna', 'Jinx'], ['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Soraka']);
+  let met = 0;
+  for (const x of [d, ...drafts('Bard', 'support', 60)]) for (const foe of Object.values(x.enemies)) {
+    const r = runLive(data, matchOf(x), {...EVEN, foe}), to = (r.clash?.lines ?? []).map(l => l.match(/Dùng chiêu 1 làm chậm (.+?) khi áp sát/)?.[1]).find(Boolean);
+    if (!to || to === foe) continue;
+    for (const l of r.advice.filter(l => l.about === foe)) { met++; if (use.test(l.text) && !l.text.includes(to)) bad.push(`${Object.values(x.enemies)} | ${foe}: ${l.text}`); }
+  }
+  assert.ok(met > 20, `${met}`); assert.deepEqual(bad.slice(0, 6), []);
+});
