@@ -45,7 +45,7 @@ export function versus(data, name, lane, enemies) {
   }
   for (const x of against(coreOf(data), name, foes.map(([l, n]) => ({name: n, near: facing(l, lane) ? 1.5 : 1})), direct)) {
     const score = SCALE * Math.max(-MOST, cap(x.w, MOST));
-    if (Math.abs(score) >= SMALL) out.push({id: x.id, mine: x.mine, score, text: faceText(x), ...x.how ? {how: x.how} : {}, kind: score > 0 ? 'plus' : 'minus', ...x.id === 'outrange' && !x.foes.length || x.id === 'suits' && !x.mine && !x.high || x.faint ? {vague: true} : {}, ...x.foes.length ? {names: x.foes.map(f => f.name)} : {}});
+    if (Math.abs(score) >= SMALL) out.push({id: x.id, mine: x.mine, score, text: faceText(x), ...x.how ? {how: x.how} : {}, kind: score > 0 ? 'plus' : 'minus', ...x.id === 'suits' && !x.mine && !x.high || x.faint ? {vague: true} : {}, ...x.foes.length ? {names: x.foes.map(f => f.name)} : {}});
   }
   return out;
 }

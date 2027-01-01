@@ -1,6 +1,6 @@
 // Hai tướng ở hai đội gặp nhau: ai có lợi, nhờ chiêu nào. Mỗi điều dưới đây là một câu hỏi về dữ kiện chiêu của cả hai bên,
 // trả lời bằng một con số kèm tên chiêu gây ra. Trọng số của từng điều được khớp với các cặp khắc chế đã đối chiếu (lab/fit.mjs).
-import {once, known, most, slowed, moved, yard, from} from './unit.js';
+import {once, known, mid, most, slowed, moved, yard, from} from './unit.js';
 import {isFrontline, lands} from './fight.js';
 import {measure} from './measure.js';
 import {hookOf} from './lane.js';
@@ -11,6 +11,16 @@ const HARD = l => l.kind !== 'root' && !l.drag, NOCLEAR = ['knockup', 'push', 'p
 const comes = m => m.near ? Math.min(1, Math.max(0, m.gap - m.range) / 325) : 0;
 /** Khống chế dùng được ngay khi địch lao tới: không cần lao theo, hoặc húc thẳng vào người vừa tới để đẩy ra. */
 const stopping = m => m.locks.filter(l => HARD(l) && l.key !== 'P' && (!l.dash || l.shove));
+/** Chiêu còn bảo vệ được bao nhiêu phần thời gian: nội tại luôn có, chiêu cuối chỉ có trong một nửa số lần giao tranh. */
+const lasting = ({key, f}) => key === 'P' || !f.cd ? 1 : key === 'R' ? 0.5 : Math.min(1, (most(f, 'for') || mid(f.cd) * 0.4) / mid(f.cd));
+/** Giáp và phần giảm sát thương mà chiêu cho thêm, tính bằng phần sát thương vật lý bớt được. Khiên chặn theo hướng đã nằm ở `deny`. */
+const plates = m => m.kit.filter(k => !has(k, 'guard')).map(k => {
+  const more = sum(['armor', 'resist'].flatMap(w => k.f.effects[w] ?? []).flatMap(e => e.terms), t => t.unit ? ['ar', 'bar'].includes(t.unit) ? mid(t.v) / 100 * m.armor * 0.6 : 0 : mid(t.v));
+  return {key: k.key, w: (more / (100 + m.armor + more) + most(k.f, 'dr') / 100) * lasting(k)};
+}).filter(r => r.w > 0).sort((x, y) => y.w - x.w);
+/** Chiêu tránh được đòn đang bay tới: lướt, dịch chuyển hoặc không thể bị chọn làm mục tiêu. Phải có chỗ đáp mới dùng được thì tính nhẹ hơn. */
+const slips = m => m.moves.filter(x => !x.ally).map(x => ({...x, f: m.kit.find(k => k.key === x.key).f})).filter(({f}) => !f.has.has('needsAir') && !f.has.has('back'))
+  .map(({key, free, f}) => ({key, w: (key === 'R' ? 0.5 : 1) * Math.min(1, 10 / Math.max(3, mid(f.cd ?? [10, 10]))) * (free || f.has.has('untouchable') ? 1 : 0.6)})).sort((x, y) => y.w - x.w);
 const taken = {p: m => 100 / (100 + m.armor), m: m => 100 / (100 + m.mr), t: () => 1}, TYPES = Object.keys(taken);
 const mix = now => { const core = yard(now); return once(core, 'usual mix', () => { const l = Object.keys(core.champions).map(n => measure(core, n)); return {deal: TYPES.map(k => sum(l, m => m.deal[k] / m.deal.all) / l.length), taken: TYPES.map(k => sum(l, m => taken[k](m)) / l.length)}; }); };
 
@@ -24,7 +34,11 @@ const FACETS = {
       ...of(a, 'cleanse').map(k => { const l = locks.find(x => !NOCLEAR.includes(x.kind)); return ['cleanse', k, l ? l.w * 0.6 : 0, l ? [l.key] : []]; })].filter(r => r[2] > 0).sort((x, y) => y[2] - x[2]);
     return rows.length ? [rows[0][2], [rows[0][1].key], rows[0][3], rows[0][0]] : null;
   },
-  evade(a, b) { const [k] = a.kit.filter(k => k.key !== 'P' && has(k, 'untouchable') && !has(k, 'ally')), l = b.locks.find(l => l.key !== 'P'); return k && l ? [l.w, [k.key], [l.key]] : null; },
+  // Chiêu phải ngắm thì lướt sang bên là tránh được. Địch sống nhờ đòn đánh hoặc chiêu không cần ngắm thì lướt không giúp gì.
+  dodge(a, b) {
+    const hurt = b.kit.filter(k => k.key !== 'P' && k.f.damage.length), shots = hurt.filter(k => has(k, 'shot')), ways = slips(a);
+    return shots.length && ways.length ? [sum(ways, x => x.w) * (1 - b.deal.hits / b.deal.all) * shots.length / hurt.length, [ways[0].key], keys(shots).slice(0, 2)] : null;
+  },
   ground(a, b) { const k = of(a, 'ground'), m = b.moves.filter(m => !m.firm); return k.length && m.length ? [Math.min(1, m.length / 2) * (1 + b.deal.move / b.deal.all), keys(k), m.map(x => x.key)] : null; },
   deny(a, b) {
     const rows = a.kit.map(k => { const how = Object.keys(DENY).find(w => has(k, w)) ?? (has(k, 'guard') && most(k.f, 'dr') >= 80 ? 'guard' : has(k, 'weaken') ? 'weaken' : has(k, 'drattack') ? 'drattack' : null); return how && {key: k.key, how, w: DENY[how] ?? (how === 'weaken' ? slowed(k.f) * lands(k.f) / 30 : how === 'guard' ? 1 : 0.5)}; }).filter(Boolean).sort((x, y) => y.w - x.w), part = b.deal.hits / b.deal.all;
@@ -39,9 +53,9 @@ const FACETS = {
   // Lấy chiêu cuối của b: đáng giá khi chiêu đó trúng cả nhóm hoặc khống chế.
   steal(a, b) { const {f} = a.kit[4], r = b.kit[4]; return f.effects.steal?.some(e => !e.terms.length) ? [(has(r, 'group') ? 1 : 0.3) * (0.4 + (b.locks.find(l => l.key === 'R')?.w ?? 0)), ['R'], ['R']] : null; },
   silence(a, b) { const k = of(a, 'silence').filter(k => !has(k, 'self')); return k.length ? [1 - b.deal.hits / b.deal.all, keys(k).slice(0, 1), []] : null; },
-  outrange: (a, b) => !a.near && !b.near && a.range > b.range ? [(a.range - b.range) / 100, [], []] : null,
   // Sát thương theo máu và sát thương chuẩn trước mục tiêu bền.
   tank(a, b) { const part = (a.deal.share + a.deal.t - a.deal.trueShare) / a.deal.all; return b.bulk > 5500 && part > DEEP / 2 ? [(b.bulk - 5500) / 2000 * Math.min(1, part / DEEP), [], [], a.deal.share >= a.deal.t ? 'share' : 'true'] : null; },
+  plate(a, b) { const part = b.deal.p / b.deal.all, rows = part > 0.5 ? plates(a) : []; return rows.length ? [sum(rows, r => r.w) * part, [rows[0].key], []] : null; },
   mshield(a, b) { const k = of(a, 'mshield', 'mdr'); return k.length ? [b.deal.m / b.deal.all, keys(k).slice(0, 1), []] : null; },
   // Loại sát thương của a có hợp với giáp và kháng phép của b hơn mức thường không.
   suits(a, b, core) {
@@ -51,7 +65,6 @@ const FACETS = {
   repel(a, b) { const l = stopping(a), w = comes(b) * sum(l, x => x.grip * (['push', 'knockup', 'polymorph'].includes(x.kind) ? 1.4 : 1)); return w ? [w, [l.sort((x, y) => y.grip - x.grip)[0].key], b.moves.map(m => m.key)] : null; },
   // Người có chiêu móc bắt người bằng chiêu móc; khống chế tầm gần chỉ nối theo sau.
   grab(a, b, core) { const l = a.locks.filter(HARD), hook = hookOf(core, a.name); return l.length ? [sum(l, x => x.w) * (b.stays ? 1 : 0.2) * (b.near ? 0.3 : 1), [hook?.then?.key === l[0].key ? hook.key : l[0].key], []] : null; },
-  dive: (a, b) => b.near || !comes(a) ? null : [comes(a) * (b.stays ? 1 : 0.35) * 5500 / b.bulk * Math.max(0.2, 1 - sum(stopping(b), l => l.grip) * 0.4), [[...a.moves].sort((x, y) => y.range - x.range)[0].key], []],
 };
 export const FACET_IDS = Object.keys(FACETS);
 
@@ -59,7 +72,7 @@ export const FACET_IDS = Object.keys(FACETS);
 export const facets = (core, a, b) => compare(core, measure(core, a), measure(core, b));
 const compare = (core, x, y) => FACET_IDS.map(id => FACETS[id](x, y, core));
 /** Đơn vị: logit. Chép từ kết quả của lab/fit.mjs; đổi cách tính một điều ở trên thì phải khớp lại. */
-const WEIGHTS = {shrug: 1.22, evade: 0.34, ground: 1.98, deny: 2.03, stop: 1.66, wall: 1.96, steal: 0.75, silence: 1.31, outrange: 0.24, tank: 1.30, mshield: 1.25, suits: 5.53, repel: 0.64, grab: 0.08, dive: 0.16};
+const WEIGHTS = {shrug: 1.55, dodge: 0.82, ground: 3.04, deny: 2.44, stop: 0.90, wall: 1.68, steal: 2.22, silence: 1.77, tank: 1.44, plate: 3.68, mshield: 3.11, suits: 6.50, repel: 0.66, grab: 0.25};
 const SCALES = FACET_IDS.map(id => WEIGHTS[id]);
 const weigh = rows => { const out = []; rows.forEach((x, i) => { const w = x ? x[0] * SCALES[i] : 0; if (w) out.push({id: FACET_IDS[i], w, by: x[1], vs: x[2], how: x[3] ?? null}); }); return out; };
 const gains = (now, a, b) => { const core = from(now, a, b); return once(core, `gains ${a} ${b}`, () => weigh(facets(core, a, b))); };
@@ -74,7 +87,7 @@ export function meet(core, a, b) {
 }
 const raw = (core, a, b) => sum(gains(core, a, b), g => g.w) - sum(gains(core, b, a), g => g.w);
 /** Tướng hay gặp trong các trận bình thường, kèm tỉ lệ được chọn. */
-const crowd = now => once(yard(now), 'crowd', () => { const core = yard(now); const use = {}; for (const rows of Object.values(core.meta.lanes)) for (const [n, r] of Object.entries(rows)) if (known(core, n)) use[n] = (use[n] ?? 0) + r[1]; return Object.entries(use).sort((a, b) => b[1] - a[1]).slice(0, 60); });
+export const crowd = now => once(yard(now), 'crowd', () => { const core = yard(now); const use = {}; for (const rows of Object.values(core.meta.lanes)) for (const [n, r] of Object.entries(rows)) if (known(core, n)) use[n] = (use[n] ?? 0) + r[1]; return Object.entries(use).sort((a, b) => b[1] - a[1]).slice(0, 60); });
 const level = (core, a) => once(from(core, a), `level ${a}`, () => { const l = crowd(core).filter(([n]) => n !== a); return sum(l, ([n, w]) => w * (sum(often(core, a, n, true), g => g.w) - sum(often(core, a, n, false), g => g.w))) / sum(l, x => x[1]); });
 /** `a` có lợi trước `b` hơn mức bình thường bao nhiêu. Tướng nào nhìn chung mạnh thì tỉ lệ thắng đã nói rồi, ở đây chỉ tính phần do riêng cặp này. */
 export const edge = (core, a, b) => known(core, a) && known(core, b) && a !== b ? raw(core, a, b) - level(core, a) + level(core, b) : 0;
@@ -91,8 +104,8 @@ const usual = (core, a) => once(from(core, a), `usual gains ${a}`, () => {
   return out;
 });
 const TEAM = 3;
-/** Có bao nhiêu địch thật sự có điều `id`: mức ít nhất bằng nửa mức thường gặp ở những tướng có điều đó. Tầm đánh thì hơn bao nhiêu cũng tính. */
-const HALF = 0.5, holders = (core, a, foes, mine, id, {sum: s, use}) => foes.filter(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > (id === 'outrange' ? 0 : HALF * s / use))).length;
+/** Có bao nhiêu địch thật sự có điều `id`: mức ít nhất bằng nửa mức thường gặp ở những tướng có điều đó. */
+const HALF = 0.5, holders = (core, a, foes, mine, id, {sum: s, use}) => foes.filter(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > HALF * s / use)).length;
 /** Giáp (hoặc kháng phép) của `a` cao hơn hẳn mức thường của các tướng. */
 const plated = (core, a, type) => taken[type](measure(core, a)) < mix(core).taken[TYPES.indexOf(type)] * 0.95;
 /** Loại sát thương không hợp: chỉ nêu những địch có giáp hoặc kháng phép cao thật. Địch mỏng đều cả hai thì phần thua kém chỉ đáng tính điểm. */
