@@ -293,9 +293,9 @@ export function botLane(data, me, lane, mate, foes, marks) {
   if (first < 0) return `${them} mạnh hơn ở đầu trận: ${lane === 'support' ? `đứng gần ${mate ?? 'xạ thủ'}` : 'ăn lính an toàn'}, chỉ trao đổi ${when}.`;
   return `Cân sức với ${them}: chỉ trao đổi ${when}.`;
 }
-/** Hai người cùng đường nối chiêu ra sao: cặp chiêu đặc biệt trước, sau đó là khống chế rồi dồn sát thương. */
-export function laneCombo(data, me, mate, kept = false) {
-  const [best] = combos(data, me, mate, me), lock = n => top(locksOf(data, n, {not: ['cond', 'push']}).filter(([s]) => s !== 'R'), 1)[0], hook = n => data.core?.champions[n] ? (x => x?.then && {key: x.key, then: x.then.key})(hookOf(coreOf(data), n)) : null, mine = lock(me), theirs = lock(mate), pull = hook(me);
+/** Hai người cùng đường nối chiêu ra sao: cặp chiêu đặc biệt trước, sau đó là khống chế rồi dồn sát thương. `skip`: cách phối hợp mà phần đi đường đã nói. */
+export function laneCombo(data, me, mate, kept = false, skip = []) {
+  const [best] = combos(data, me, mate, me).filter(x => !skip.includes(x.id)), lock = n => top(locksOf(data, n, {not: ['cond', 'push']}).filter(([s]) => s !== 'R'), 1)[0], hook = n => data.core?.champions[n] ? (x => x?.then && {key: x.key, then: x.then.key})(hookOf(coreOf(data), n)) : null, mine = lock(me), theirs = lock(mate), pull = hook(me);
   // Ở đường, cặp chiêu cần chiêu cuối chỉ dùng được từ cấp 5.
   if (best && kept && best.alone && best.who[0] === me) return best.alone;
   if (best) return /(?<![\p{L}'])R(?![\p{L}'])/u.test(best.text) ? `Từ cấp 5, ${best.text.replace(/^Bạn /, 'bạn ')}` : best.text;

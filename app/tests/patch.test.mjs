@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, draft} from './load.mjs';
+import {data, draft, randomDraft, stateOf, LANES} from './load.mjs';
 import {readPatch, readRates, readPaste, applyUpdates, restoreUpdates, noUpdates, patchEffect} from '../src/patch.js';
 import {scorePick, chores, suggestBans, assignLanes} from '../src/pick.js';
 import {makeBuild} from '../src/build.js';
+import {runMatch, enemyCard} from '../src/match.js';
+import {runLive} from '../src/live.js';
+import {DONE} from '../src/tell.js';
 
 // Đoạn mẫu tự viết theo đúng bố cục trang của Riot, không chép nguyên văn.
 const EN = `WILD RIFT PATCH NOTES 7.9X
@@ -128,6 +131,25 @@ test('tướng mới: khai tên, đường và tướng giống nhất là dùng
   assert.doesNotMatch(early + fight + threat, /Aatrox/);
   assert.match(role, /mới/);
   assert.ok(Number.isFinite(scorePick(d, draft({lane: 'baron', enemies: {baron: 'Garen'}}), 'Zaahen').score));
+});
+
+test('tướng mới chưa có trong Core: đứng ở bất kỳ vị trí nào thì bước Sẵn sàng, thẻ tướng địch và Trong trận vẫn có lời khuyên', () => {
+  const like = {baron: 'Aatrox', jungle: 'Vi', mid: 'Ahri', dragon: 'Jhin', support: 'Lulu'}, bad = new Map();
+  let met = 0;
+  for (const l of LANES) {
+    const d = applyUpdates(data, {...noUpdates(), champions: {Zaahen: {like: like[l], lanes: [l]}}});
+    for (let i = 0; i < 14; i++) {
+      const r = randomDraft(i, {full: true}), there = [...Object.values(r.allies), ...Object.values(r.enemies)], mine = DONE.filter(n => data.builds[n][r.lane] && !there.includes(n)), me = i % 2 && mine.length ? mine[i % mine.length] : r.me;
+      const seats = [{...r, me, enemies: {...r.enemies, [l]: 'Zaahen'}}, r.lane === l ? {...r, me: 'Zaahen'} : {...r, me, allies: {...r.allies, [l]: 'Zaahen'}}];
+      for (const [side, x] of seats.entries()) try {
+        const m = runMatch(d, stateOf(x));
+        for (const n of Object.values(x.enemies)) enemyCard(d, m, n);
+        for (const self of ['even', 'ahead', 'behind']) assert.ok(runLive(d, m, {team: 'even', self, foe: x.enemies[l], ally: null, away: [], bought: []}).advice.length);
+        met++;
+      } catch (e) { bad.set(`${side ? 'ta' : 'địch'} ${l}: ${e.message}`, `${x.me} ${x.lane}`); }
+    }
+  }
+  assert.deepEqual([...bad], []); assert.equal(met, 140);
 });
 
 test('đồ mới và bộ đồ tự sửa', () => {

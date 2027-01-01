@@ -91,7 +91,7 @@ const scale = (now, part) => { const core = yard(now); return once(core, `scale 
 
 /** Mức của một tướng ở một đường. Đường chưa rõ thì lấy đường quen. */
 export const role = (core, name, lane) => !known(core, name) ? null : once(moved(core, name, lane) ? core : yard(core), `role ${name} ${lane}`, () => {
-  const x = amounts(core, name, lane), m = measure(core, name, lane), out = {name, lane, near: m.near, magic: x.magic, moves: m.moves.filter(k => k.key !== 'R').map(k => k.key), lock: m.locks.find(l => l.key !== 'P' && !l.cond)?.key ?? null, force: x.harm};
+  const x = amounts(core, name, lane), m = measure(core, name, lane), out = {name, lane, near: m.near, post: m.near && m.moves.length > 0 && m.moves.every(k => k.ally), magic: x.magic, moves: m.moves.filter(k => k.key !== 'R').map(k => k.key), lock: m.locks.find(l => l.key !== 'P' && !l.cond)?.key ?? null, force: x.harm};
   for (const p of PARTS) { const l = scale(core, p); let a = 0, b = l.length; while (a < b) { const c = a + b >> 1; if (l[c] < x[p]) a = c + 1; else b = c; } out[p] = a / l.length; }
   return out;
 });
