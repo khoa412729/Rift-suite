@@ -8,7 +8,8 @@ import {readTeam} from '../src/team.js';
 import {suggestBans, suggestPicks} from '../src/pick.js';
 import {rhythm} from '../src/lab.js';
 import {coreOf} from '../src/tell.js';
-import {clashPlan} from '../../lab/clash.js';
+import {makePlay} from '../src/play.js';
+import {clashPlan, fleeOf} from '../../lab/clash.js';
 import {riverThreats} from '../../lab/epic.js';
 import {exits} from '../../lab/lane.js';
 import {kitOf} from '../../lab/unit.js';
@@ -248,4 +249,19 @@ test('bạn và một tướng địch cùng mạnh: cách bắt người đó c
     if (hunt.length) n++; assert.ok(hunt.length < 2, `${d.id} ${foe}: ${hunt.join(' / ')}`);
   }
   assert.ok(n > 5, `${n}`);
+});
+test('tướng mỏng đánh xa chỉ có một chiêu thoát: ba người áp sát được thì vẫn phải cảnh báo, hai người thì chiêu đó đủ', () => {
+  const sol = foes => matchOf(match('mid', 'Aurelion Sol', ['Ornn', 'Vi', null, 'Jinx', 'Lulu'], foes)).plan.worry;
+  assert.match(sol(["Kha'Zix", 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami'])?.problem ?? '', /đều áp sát được bạn/);
+  assert.equal(sol(['Garen', 'Nocturne', 'Diana', 'Jhin', 'Nami']), null);
+});
+test('đánh gần hay đánh xa tính theo tầm đánh, không suy từ việc thiếu chiêu cơ động: tướng đánh xa được cảnh báo về người áp sát', () => {
+  const watch = (us, them) => makePlay(data, match('mid', 'Aurelion Sol', us, them)).watch;
+  assert.match(watch(['Kayle', 'Olaf', null, 'Vayne', 'Milio'], ['Mordekaiser', 'Jarvan IV', 'Norra', 'Seraphine', 'Poppy']), /^Jarvan IV/);
+  assert.match(watch(['Shen', 'Nasus', null, 'Corki', 'Galio'], ['Olaf', 'Vi', 'Annie', 'Varus', 'Karma']), /^Vi /);
+});
+test('lý do hạ một tướng mỏng: còn chiêu để thoát thì nêu chiêu đó', () => {
+  const bad = [];
+  for (const d of drafts('Annie', 'mid', 12)) for (const t of matchOf(d).targets) if (t.why === 'Mỏng, gây nhiều sát thương.' && fleeOf(coreOf(data), t.name)) bad.push(t.name);
+  assert.deepEqual([...new Set(bad)], []);
 });

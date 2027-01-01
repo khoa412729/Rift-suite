@@ -7225,7 +7225,7 @@ const wall = by(n => is(n, 'stopsAttacks'));
 if (wall.length) add(1.1 * wall.length, `Đòn đánh của bạn bị ${join(wall.map(n => `${label(slots(data, n, DENY)[0] ?? 'chiêu')} của ${n}`).slice(0, 2))} hạn chế.`, 'Đánh mục tiêu khác tới khi hiệu ứng hết.');
 }
 const dives = by(n => is(n, 'dive'));
-if (is(me, 'immobile') && isSquishyCarry(data, me) && dives.length > 1) {
+if (isSquishyCarry(data, me) && (is(me, 'immobile') ? dives.length > 1 : is(me, 'ranged') && !is(me, 'dashes') && dives.length > 2)) {
 const guard = [draft.allies.support, ...allies].find(n => n && is(n, 'peel'));
 add(0.95 * dives.length, `${join(dives.slice(0, 3))} đều áp sát được bạn.`, guard ? `Luôn đứng cạnh ${guard}${save}.` : `Đội không có tướng bảo vệ: đứng xa hơn, mua trang bị phòng thủ sớm${save}.`);
 }
@@ -8462,7 +8462,7 @@ return tailored.length < 3 && !ride && atHome(data, draft, self) ? [...tailored,
 
 function watch(data, draft, {has, enemies, me}) {
 if (!enemies.length) return null;
-const carryish = isSquishyCarry(data, me), melee = !has(me, 'projectile') && !has(me, 'immobile');
+const carryish = isSquishyCarry(data, me), melee = !has(me, 'ranged');
 const danger = ([lane, n]) => {
 const lost = versus(data, me, draft.lane, {[lane]: n}).filter(x => x.score < 0).reduce((s, x) => s - x.score, 0);
 return lost + (has(n, 'dive') && !melee ? 0.8 : 0) + (has(n, 'cc') && has(n, 'engage') && carryish ? 0.6 : 0) + (has(n, 'burst') ? 0.3 : 0) + (has(n, 'dps') ? 0.3 : 0) + (lane === draft.lane ? 0.4 : 0);
@@ -8490,7 +8490,7 @@ if (allies.length < 2 || enemies.length < 2) return null;
 const count = (l, t) => l.filter(n => has(n, t)).length, options = [];
 const add = (score, text) => options.push({score, text});
 const divers = enemies.filter(n => has(n, 'dive')), carry = allyCarry(data, draft);
-const mine = has(me, 'dps') && has(me, 'immobile');
+const mine = has(me, 'dps') && has(me, 'ranged') && !has(me, 'dashes');
 if (divers.length > 1 && (mine || carry)) {
 add(mine ? 2.5 : has(me, 'peel') ? 3 : 1.5, `Địch có ${join(divers.slice(0, 3))} chuyên áp sát: ${mine ? 'đứng gần đồng đội' : `đi cùng ${carry}`}, tránh đi lẻ.`);
 }
@@ -8704,7 +8704,7 @@ if (protect && ward && rush.includes(name)) return {kind: 'protect', first, held
 if (near && !protect && (main || walls?.includes(name) || front)) return {kind: 'near', main, front: front || walls?.includes(name), rank: main ? 5 : 4};
 if (front && !(main && thin)) return {kind: 'front', rank: antitank ? 1.6 : 0.4};
 if (!protect && ranged && rush.includes(name) && !main) return {kind: 'diver', rank: 2.4};
-const check = fixed && core && known(core, name), escape = check ? fleeOf(core, name) : null;
+const check = core && known(core, name), escape = check ? fleeOf(core, name) : null;
 const stuck = fixed && (!check || !escape && stillOf(core, name));
 const rank = (frail ? 2 : 0) + (stuck ? 1 : 0) + (dps ? 0.6 : 0) + (peel ? 0.7 : 0) + (main ? protect ? 1 : 6 : 0);
 return {kind: frail ? 'frail' : peel ? 'peel' : 'other', rank, main, stuck, escape};

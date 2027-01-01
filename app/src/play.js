@@ -82,7 +82,7 @@ function opening(data, draft, r) {
 
 function watch(data, draft, {has, enemies, me}) {
   if (!enemies.length) return null;
-  const carryish = isSquishyCarry(data, me), melee = !has(me, 'projectile') && !has(me, 'immobile');
+  const carryish = isSquishyCarry(data, me), melee = !has(me, 'ranged');
   const danger = ([lane, n]) => {
     const lost = versus(data, me, draft.lane, {[lane]: n}).filter(x => x.score < 0).reduce((s, x) => s - x.score, 0);
     return lost + (has(n, 'dive') && !melee ? 0.8 : 0) + (has(n, 'cc') && has(n, 'engage') && carryish ? 0.6 : 0) + (has(n, 'burst') ? 0.3 : 0) + (has(n, 'dps') ? 0.3 : 0) + (lane === draft.lane ? 0.4 : 0);
@@ -110,7 +110,7 @@ function goal(data, draft, r, said) {
   const count = (l, t) => l.filter(n => has(n, t)).length, options = [];
   const add = (score, text) => options.push({score, text});
   const divers = enemies.filter(n => has(n, 'dive')), carry = allyCarry(data, draft);
-  const mine = has(me, 'dps') && has(me, 'immobile');
+  const mine = has(me, 'dps') && has(me, 'ranged') && !has(me, 'dashes');
   if (divers.length > 1 && (mine || carry)) {
     add(mine ? 2.5 : has(me, 'peel') ? 3 : 1.5, `Địch có ${join(divers.slice(0, 3))} chuyên áp sát: ${mine ? 'đứng gần đồng đội' : `đi cùng ${carry}`}, tránh đi lẻ.`);
   }

@@ -90,7 +90,12 @@ for (const me of DONE) {
     }
   });
   if (melee && !rides) test(`${me} đánh gần: cả đội đánh từ xa thì câu về lối đánh phải nói rõ phần việc của mình, không bảo chính mình cấu rỉa hay lùi dần`, () => {
-    for (const m of all) for (const l of shown(m)) if (/[Cc]ấu rỉa|sát thương từ xa/.test(l) && !/ịch|khắc chế/.test(l.split(/[:,]/)[0])) assert.match(l, /[Đđ]ồng đội|đội địch|\p{Lu}\S+ (đều )?(cấu rỉa|đánh xa)/u, l);
+    for (const m of all) {
+      // Mục "Cách thắng của địch" kể việc của địch, không phải lời dặn cho bạn: bỏ đúng một lần câu đó, và câu đó không được nói như đang dặn đội mình.
+      const way = m.endings.lose.find(x => x.title === 'Cách thắng của địch')?.text, lines = shown(m);
+      if (way) { lines.splice(lines.indexOf(way), 1); assert.doesNotMatch(way, /[Đđ]ồng đội|bạn (chỉ|chờ|giữ)/, way); }
+      for (const l of lines) if (/[Cc]ấu rỉa|sát thương từ xa/.test(l) && !/ịch|khắc chế/.test(l.split(/[:,]/)[0])) assert.match(l, /[Đđ]ồng đội|đội địch|\p{Lu}\S+ (đều )?(cấu rỉa|đánh xa)/u, l);
+    }
   });
   test(`${me}: mối đe dọa lớn nhất không nhắc lại câu đã có ở diễn biến trận, không dặn ngừng đánh thường khi sát thương đến từ chiêu`, () => {
     for (const m of all) {
