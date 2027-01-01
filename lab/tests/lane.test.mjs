@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {facePlan} from '../now.js';
-import {cageOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {cageOf, endsOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -390,4 +390,13 @@ test('hai đòn cường hóa phải chờ nhịp: nêu chiêu của địch là
 test('chiêu chỉ mạnh ở nửa ngoài không được nối ngay sau khi áp sát; tướng khác vẫn nối chiêu chính', () => {
   const p = vs('Camille', 'Kennen'); assert.equal(p.rim, 'W'); assert.deepEqual([p.main.key, p.main.then], ['E', 'Q']);
   assert.equal(vs('Garen', 'Kennen').rim, null);
+});
+test('chiêu cuối chỉ để kết liễu, và câm lặng cả nhóm ngay trước mặt: ai có', () => {
+  const names = Object.keys(core.champions), who = f => names.filter(n => f(core, n)).sort();
+  assert.deepEqual(who(reapOf), ["Cho'Gath", 'Garen', 'Veigar']); assert.deepEqual(who(endsOf), ['Akali', "Cho'Gath", 'Darius', 'Garen', 'Veigar']); assert.deepEqual(who(muteOf), ["Cho'Gath", 'Fiddlesticks']);
+  assert.deepEqual(reapOf(core, "Cho'Gath"), {key: 'R', pure: true, grow: true, beast: true}); assert.deepEqual(reapOf(core, 'Veigar'), {key: 'R', pure: false, grow: false, beast: false});
+});
+test('câm lặng trước: nối ngay khi đối thủ sống nhờ chiêu, không nhắc trước người sống nhờ đòn đánh', () => {
+  const mute = foe => lanePlan(core, "Cho'Gath", foe, 'baron').mute;
+  assert.deepEqual(mute('Rumble'), {key: 'W', bites: true}); assert.deepEqual(mute('Kayle'), {key: 'W', bites: false}); assert.equal(lanePlan(core, 'Camille', 'Rumble', 'baron').mute, null);
 });

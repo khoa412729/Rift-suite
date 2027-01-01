@@ -414,3 +414,9 @@ test('địch ngắm chiêu cuối từ rất xa: chỉ bảo đứng sau tướ
   assert.match(said({}), /lùi hẳn về sau: chiêu cuối của Caitlyn/); assert.doesNotMatch(said({}), /tướng đỡ đòn/);
   assert.match(said({baron: 'Ornn'}), /đứng sau Ornn: chiêu cuối của Caitlyn/); assert.doesNotMatch(said({baron: 'Ornn'}, ['Ornn']), /đứng sau/);
 });
+test('chiêu đã giữ để ngắt chiêu cuối của một người thì không được bảo dùng lên tướng địch đang mạnh', () => {
+  const foes = mid => play('baron', "Cho'Gath", [null, 'Vi', 'Orianna', 'Jinx', 'Lulu'], ['Riven', 'Lee Sin', mid, 'Ashe', 'Nami']), said = (m, foe) => now(m, {foe}).advice.map(l => l.text).join(' | ');
+  const held = foes('Katarina'); assert.match(fight(now(held, {foe: 'Riven'})), /Giữ chiêu 2 để ngắt chiêu cuối của Katarina/);
+  for (const foe of ['Riven', 'Katarina']) assert.doesNotMatch(said(held, foe), /[Dd]ùng chiêu 2 câm lặng/, foe);
+  assert.match(said(foes('Ahri'), 'Riven'), /Dùng chiêu 2 câm lặng Riven trước/, 'không phải giữ cho ai thì vẫn dùng câm lặng trước');
+});

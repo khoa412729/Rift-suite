@@ -5,7 +5,8 @@ import {makeBuild} from './build.js';
 import {rhythm} from './lab.js';
 import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
-import {gankPlan, trapOf} from '../../lab/lane.js';
+import {gankPlan, reapOf, trapOf} from '../../lab/lane.js';
+import {known} from '../../lab/unit.js';
 import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats, scoutOf} from '../../lab/epic.js';
 import {brief, cast, kitOffers} from './tell.js';
 import {raidLine, reachLine, roamLine} from './lane.js';
@@ -121,7 +122,7 @@ function firstJob(data, draft, side, edges) {
   const mate = allies[lane === 'dragon' ? 'support' : 'dragon'], foe = on(enemies, lane)[0];
   if (at(lane).includes(side)) return lane === 'baron' ? `Đẩy lính ở phút ${prepareMinute(data)} rồi vào hang cùng ${jungler}.` : lane === 'support' ? `Rời đường trước phút ${firstMinute(data)} để kiểm soát tầm nhìn quanh hang, ${mate ?? 'xạ thủ'} đẩy lính rồi theo sau.` : `Đẩy lính ở phút ${prepareMinute(data)} rồi tới hang cùng ${mate ?? jungler}, có mặt trước địch.`;
   if (lane === 'support') return `Ở cạnh ${mate ?? 'xạ thủ'} giữ trụ, không tới hang Rồng khi thiếu người.`;
-  return lane === 'baron' && makeBuild(data, draft).spells.includes('Teleport') ? `Đẩy lính ở phút ${prepareMinute(data)}, giữ Dịch Chuyển để tới hang khi giao tranh bắt đầu.` : `Ở lại giữ trụ, đẩy lính ngay khi ${me && foe ? foe : 'đối thủ'} rời đường.`;
+  return lane === 'baron' && makeBuild(data, draft).spells.includes('Teleport') ? `Đẩy lính ở phút ${prepareMinute(data)}, giữ Dịch Chuyển để tới hang giúp ${jungler} khi giao tranh bắt đầu.` : `Ở lại giữ trụ, đẩy lính ngay khi ${me && foe ? foe : 'đối thủ'} rời đường.`;
 }
 
 /** Cua đầu tiên: chỉ người đi rừng và người đi đường giữa tới kịp. */
@@ -148,8 +149,9 @@ const rob = (top, jungler) => { const say = `Cân nhắc Baron khi ${top} còn �
 function baronTalk(data, {me, lane, allies, enemies}) {
   const team = {...allies, [lane]: me}, foes = Object.values(enemies), name = n => n === me ? 'bạn' : n;
   if (Object.keys(team).length < 4 || foes.length < 3) return [];
-  const core = coreOf(data), {par, top} = baronOf(core, team), {caught} = riverThreats(core, foes);
+  const core = coreOf(data), {par, top} = baronOf(core, team), {caught} = riverThreats(core, foes), reap = known(core, me) ? reapOf(core, me) : null;
   return [top.length < 5 || par === null ? null : par >= FAST ? `Đội ta hạ Baron nhanh nhờ ${join(top.slice(0, 2).map(x => name(x.who)))}: cân nhắc lấy khi địch mất hai người.` : par >= SLOW ? rob(name(top[0].who), enemies.jungle) : 'Đội ta hạ Baron chậm: dùng Baron để buộc địch tới giao tranh, chỉ lấy khi địch mất ba người.',
+    reap?.beast && ['jungle', 'baron'].includes(lane) ? (head => brief(...enemies.jungle ? [`${head}: chiêu này gây sát thương chuẩn lớn lên quái to, ${enemies.jungle} khó cướp.`, `${head}: sát thương chuẩn lớn lên quái to, ${enemies.jungle} khó cướp.`] : [], `${head}: chiêu này gây sát thương chuẩn lớn lên quái to.`))(lane === 'jungle' ? 'Từ cấp 5, dùng R kết liễu Rồng, Sứ Giả và Baron' : 'Vào hang cùng đội thì dùng R kết liễu Sứ Giả và Baron') : null,
     caught.length ? `Không tụ trong hang: R của ${join(caught.slice(0, 2))} khống chế được cả nhóm.` : null].filter(Boolean);
 }
 
@@ -197,7 +199,7 @@ function wards(data, draft, {side, target, path, ride}) {
   const river = ['baron', 'dragon'].includes(target) ? target : side, rover = has(data, enemies.mid, 'roam') ? enemies.mid : null;
   const first = {
     jungle: () => `Cắm mắt lối vào rừng địch phía ${WHERE[path.gank]} trước khi gank, tránh bị ${foe ?? 'rừng địch'} phản gank.`,
-    baron: () => side === 'baron' ? `Trước phút ${firstMinute(data)}, cắm mắt lối từ rừng địch tới hang Baron để biết ${foe ?? 'rừng địch'} tới lúc nào.` : side ? 'Cắm mắt bụi sông phía Baron, vì bạn ở một mình khi đội tranh Rồng.' : 'Cắm mắt bụi sông phía Baron trước mỗi lần đẩy lính.',
+    baron: () => side === 'baron' ? `Trước phút ${firstMinute(data)}, cắm mắt lối từ rừng địch tới hang Baron để biết ${foe ?? 'rừng địch'} tới lúc nào.` : side ? `Cắm mắt bụi sông phía Baron: bạn ở một mình khi đội tranh Rồng, ${foe ?? 'rừng địch'} dễ tới gank.` : 'Cắm mắt bụi sông phía Baron trước mỗi lần đẩy lính.',
     mid: () => rover ? `${rover} hay rời đường: cắm mắt hai bên sông, báo hiệu ngay khi ${rover} mất dấu.` : river ? `Cắm mắt bụi sông phía ${WHERE[river]}, hướng ${foe ?? 'rừng địch'} dễ đi qua nhất.` : 'Cắm mắt bụi sông ở phía chưa rõ vị trí rừng địch.',
     dragon: () => side === 'dragon' ? `Cắm mắt bụi sông từ cấp 2 để thấy ${foe ?? 'rừng địch'} tới gank, giữ một mắt cho cửa hang Rồng trước phút ${firstMinute(data)}.` : 'Cắm mắt bụi sông từ cấp 2, lùi về trụ khi mắt hết hạn.',
     // Người bám vào đồng đội cắm mắt ngay trong lúc đang bám nên việc này là của cả hai.

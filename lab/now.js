@@ -3,7 +3,7 @@ import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
 import {HARD, isFrontline, isThin, offers, strikeOf, trouble} from './fight.js';
 import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, menaceOf, pinOf, isAfar} from './clash.js';
-import {chainOf, flowOf, hookOf, mainOf} from './lane.js';
+import {chainOf, endsOf, flowOf, hookOf, mainOf} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
 
@@ -32,8 +32,6 @@ export function leavePlan(core, draft) {
 /** Chiêu cuối khóa một người từ rất xa để kết liễu, nhưng người đứng chắn giữa sẽ đỡ thay. */
 const SNIPE = 1500;
 const snipesOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return key === 'R' && f.has.has('aimed') && f.has.has('channel') && (f.has.has('first') || f.has.has('firstc')) && f.range >= SNIPE ? key : null; };
-/** Chiêu cuối kết liễu người còn ít máu và nhắm thẳng nên không né được. */
-const endsOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return key === 'R' && f.has.has('aimed') && !f.has.has('channel') && !f.has.has('untouchable') && (f.has.has('finish') || f.has.has('reset') || f.damage.some(d => d.terms.some(t => t.unit === 'miss'))) ? key : null; };
 /** Giữ chiêu nào cho một tướng địch đang mạnh. Không có gì riêng để nói thì danh sách rỗng. */
 const FELT = 0.6, HARMLESS = 0.35, DEADLY = 0.7, BLAST = 0.8;
 export function facePlan(core, draft, foe) {
@@ -86,6 +84,9 @@ export function carePlan(core, draft, foe) {
   const held = p.turn && left && left !== foe ? {key: p.turn.key, who: left} : null;
   return {ward: p.ward, pin: p.pin, use, held, halt: z?.halt?.who === foe ? z.halt : null, pair: z && !z.dive && !z.halt && z.on.includes(foe) ? z.on.find(n => n !== foe) : null, taken: at >= 0 && !use && z?.halt?.who !== foe ? (z?.on.length ? z.on : [p.divers[0].who]) : []};
 }
+
+/** Người đánh gần giữ khống chế thứ hai, hay câm lặng, để ngắt chiêu cuối của ai: chiêu đó không còn để dùng lên người khác. Chiêu có hai lượt thì chỉ giữ lượt sau, lượt đầu vẫn dùng bình thường. */
+export const cutFor = (core, draft) => { const p = known(core, draft.me) ? clashPlan(core, draft) : null; return p?.melee && !['shield', 'guard'].includes(p.style) && p.halt && p.halt.by !== p.pin?.key && p.halt.by !== 'R' && !(p.go?.again && p.halt.by === p.go.key) ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null; };
 
 /** Chiêu cuối còn tác dụng một lúc và được làm mới khi hạ gục: hạ được người đầu tiên thì đánh tiếp. */
 export const chains = (core, me) => known(core, me) && own(kitOf(core, me)).some(({key, f}) => key === 'R' && f.has.has('reset') && f.has.has('for'));

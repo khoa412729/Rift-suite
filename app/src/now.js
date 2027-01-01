@@ -4,7 +4,7 @@ import {coreOf, rideLines, isReady, own, brief, cast, keep, fightLines as chase,
 import {HOLDS, NEXT, SPOIL, STORED, VERB, catches, doing, melt, parryText} from './fight.js';
 import {laneLines} from './lane.js';
 import {clashPlan} from '../../lab/clash.js';
-import {leavePlan, facePlan, openPlan, shieldPlan, carePlan, chains, helpOf, pressPlan} from '../../lab/now.js';
+import {leavePlan, facePlan, openPlan, shieldPlan, carePlan, cutFor, chains, helpOf, pressPlan} from '../../lab/now.js';
 
 const inCore = (data, me) => Boolean(data.core?.champions[me]);
 const upper = s => s[0].toUpperCase() + s.slice(1), ANSWER = {gone: 'né', guard: 'chặn', cleanse: 'giải'};
@@ -85,9 +85,11 @@ export function faceLines(data, draft, foe, spells = [], lead = '', busy = false
   const {deny, last, evade, faint, flee, lock, ends, snipes, cover} = p;
   // Chiêu cuối của người này đáng chờ nhất; sau đó là chiêu nào làm hỏng chiêu chính của mình, chiêu nào né được.
   if (own(data, draft.me) && !draft.leave) {
-    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled}) ?? [], met = care?.held ? all.map(l => spared(l, care.held, foe)).filter(Boolean) : all;
+    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), cut = cutFor(core, draft), held = care?.held ?? cut, all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled, kept: cut?.key}) ?? [], met = held ? all.map(l => spared(l, held, foe)).filter(Boolean) : all;
     const said = care && careLine(care, foe);
     if (care?.held && !said && !met.length) met.push(`Giữ ${care.held.key} để đối phó ${care.held.who} trước, chỉ dùng lên ${foe} khi ${care.held.who} còn ở xa.`);
+    // Chiêu chính đã giữ để ngắt một chiêu cuối: nói rõ giữ cho ai thay vì để trống.
+    if (cut && all.length && !met.length) met.push(cut.who === foe ? HOLDS.keep({by: cut.key, key: cut.vs, who: foe}) : `Giữ ${cut.key} để ngắt ${cut.vs} của ${cut.who}, chỉ dùng lên ${foe} khi chiêu cuối đó đã dùng.`);
     return [said, ...openerFace(core, draft, foe), last && LANE.undying(last), wait, ...met.slice(0, wait || last ? 1 : 2), ends && `Rút khi máu xuống thấp: ${ends} của ${foe} kết liễu và không né được.`, snipes && `Khi thấp máu, ${cover ? `đứng sau ${cover}` : 'lùi hẳn về sau'}: ${snipes} của ${foe} bắn từ rất xa, trúng người đứng chắn trước.`, p.rival && !care && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 3);
   }
   // Phần giao tranh đã dặn chờ chiêu này thì chiêu né phải còn để vào ngay sau đó.
