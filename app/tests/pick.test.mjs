@@ -275,3 +275,9 @@ test('lý do chọn không vừa khen dễ áp sát vừa chê khó áp sát: đ
   }
   assert.ok(hard > 3, `${hard}`);
 });
+test('người có chiêu móc giữ chân địch bằng chiêu móc, không phải bằng chiêu chỉ với tới sau khi đã kéo', () => {
+  const r = scorePick(data, draft({lane: 'support', allies: {dragon: 'Jinx'}, enemies: {baron: 'Garen', jungle: 'Amumu', mid: 'Annie', dragon: 'Ashe', support: 'Soraka'}}), 'Blitzcrank').reasons.map(x => x.text);
+  for (const t of r) assert.doesNotMatch(t, /E giữ chân|[Kk]hó giữ chân địch bằng E/);
+  const all = ['Ahri', 'Yasuo', 'Zed', 'Fizz'].flatMap(mid => scorePick(data, draft({lane: 'support', allies: {dragon: 'Jinx'}, enemies: {baron: 'Camille', jungle: "Kha'Zix", mid, dragon: 'Ezreal', support: 'Rakan'}}), 'Blitzcrank').reasons.map(x => x.text)).concat(r);
+  assert.ok(all.some(t => /Q giữ chân|giữ chân địch bằng Q/.test(t)), all.join('\n'));
+});

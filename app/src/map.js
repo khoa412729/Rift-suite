@@ -76,9 +76,11 @@ function gankCall(data, {me, lane, enemies}, mate, said) {
   const foe = at(lane).map(l => enemies[l]).find(Boolean) ?? null, p = data.core ? gankPlan(coreOf(data), me, mate, foe) : null;
   if (!p?.lead) return null;
   const {mine, theirs, lead, slip, still, later} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : later ? `Gọi ${mate} gank trước khi ${foe} có R` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
-  if (lead === 'mate') return `${when}: ${mate} dùng ${theirs.key} trước, bạn ${mine ? mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${mine.key} nối tiếp` : 'dồn sát thương ngay sau đó'}.`;
-  const acts = mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [`dùng ${mine.key}`], ends = [theirs ? `dùng ${theirs.key} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
-  return short(ends.flatMap(end => acts.map(act => `${when}: bạn ${act} trước, ${mate} ${end}.`)));
+  // Khống chế tầm gần của người có chiêu móc chỉ với tới sau khi đã kéo.
+  const pull = mine?.then && `kéo bằng ${mine.key} rồi nối ${mine.then.key}`;
+  if (lead === 'mate') return `${when}: ${mate} dùng ${theirs.key} trước, bạn ${mine ? pull ? pull : mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${mine.key} nối tiếp` : 'dồn sát thương ngay sau đó'}.`;
+  const acts = pull ? [pull, `kéo bằng ${mine.key}`] : mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [`dùng ${mine.key}`], ends = [theirs ? `dùng ${theirs.key} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
+  return short(ends.flatMap(end => acts.map(act => `${when}: bạn ${act}${pull ? '' : ' trước'}, ${mate} ${end}.`)));
 }
 
 /** Hai câu về rừng ở đầu trận. Người đi rừng: đi đâu, đối đầu hay tránh rừng địch. Người đi đường: rừng địch gank lúc nào. */

@@ -309,3 +309,34 @@ test('chiêu đã dành cho người áp sát thì không bảo dùng lên tư�
   }
   assert.ok(met > 20, `${met}`); assert.deepEqual(bad.slice(0, 6), []);
 });
+const PULL = /(?:dùng chiêu 1 kéo|kéo trúng|^Kéo|[.:] Kéo)/iu;
+test('người không nên kéo về giữa đội mình thì không câu nào bảo kéo', () => {
+  const bad = []; let met = 0;
+  for (const d of drafts('Blitzcrank', 'support', 60)) {
+    const p = clashPlan(coreOf(data), d), foe = p?.reel?.lure?.who; if (!foe) continue; met++;
+    for (const l of [...seen(d).all, ...live(d, {foe}), ...live(d, {self: 'ahead', foe}), ...card(d, foe).split('\n')]) if (PULL.test(l) && new RegExp(`(?<!không )kéo ${foe}|Bắt ${foe}.*kéo`, 'iu').test(l)) bad.push(`${foe}: ${l}`);
+  }
+  assert.ok(met > 8, `${met}`); assert.deepEqual([...new Set(bad)].slice(0, 6), []);
+});
+test('đi đường: khống chế tầm gần đã để dành cho người lao vào thì không nối sau chiêu móc nữa', () => {
+  const bad = []; let met = 0;
+  for (const d of [...drafts('Blitzcrank', 'support', 60), ...['Leona', 'Pyke', 'Rakan', 'Alistar'].map(n => match('support', 'Blitzcrank', ['Ornn', 'Vi', 'Ahri', 'Seraphine'], ['Garen', 'Lee Sin', 'Orianna', 'Ashe', n]))]) {
+    const l = makePlay(data, d, runMatch(data, stateOf(d)).loadout.spells).phases?.[0]?.lines ?? seen(d).early; if (!l.some(x => /giữ chiêu 3/.test(x))) continue; met++;
+    for (const x of l) if (/nối chiêu 3|ngay bằng chiêu 3/.test(x)) bad.push(x);
+  }
+  assert.ok(met > 5, `${met}`); assert.deepEqual(bad.slice(0, 6), []);
+});
+test('đã dặn chờ chiêu nào trước khi kéo thì phần giao tranh không bảo kéo ngay', () => {
+  const t = seen(match('support', 'Blitzcrank', ['Ornn', 'Vi', 'Ahri', 'Jinx'], ['Garen', 'Lee Sin', 'Orianna', 'Samira', 'Nami'])).all;
+  assert.ok(t.some(l => /Chờ Samira dùng chiêu 2/.test(l))); assert.ok(!t.some(l => /kéo Samira khi Samira tiến lên/.test(l)), t.filter(l => /Samira/.test(l)).join('\n'));
+});
+test('giao tranh: khống chế tầm gần đang giữ cho người áp sát thì phần phối hợp không bảo nối sau chiêu móc', () => {
+  const bad = []; let met = 0;
+  for (const d of drafts('Blitzcrank', 'support', 80)) {
+    const p = clashPlan(coreOf(data), d); if (p?.job !== 'guard') continue;
+    const m = matchOf(d), l = [...m.team.pairs.map(x => x.text), ...m.plan.phases.find(x => /[Gg]iao tranh/.test(x.title ?? x.name ?? ''))?.lines ?? []], on = p.divers.length > 0; met++;
+    for (const x of l) if (on && /nối chiêu 3|nối E(?![\p{L}])/u.test(x)) bad.push(x);
+    if (!on && seen(d).all.some(x => /chiêu 3 nối tiếp chiêu cuối của/.test(x))) bad.push(`${d.id}: chiêu 3 vừa nối sau khi kéo vừa nối chiêu cuối của đồng đội`);
+  }
+  assert.ok(met > 20, `${met}`); assert.deepEqual([...new Set(bad)].slice(0, 6), []);
+});

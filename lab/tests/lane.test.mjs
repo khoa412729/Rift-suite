@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, slipOf, roamPlan, flowOf, raidPlan, stillOf, streamOf} from '../lane.js';
+import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, stillOf, streamOf} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -274,4 +274,29 @@ test('chiêu lướt lùi: dùng để giữ khoảng cách, không bao giờ đ
 });
 test('nội tại đủ ba đòn, chiêu chính có hai lượt: nối bằng chiêu nào', () => {
   assert.deepEqual(vs('Aurora', 'Orianna', 'mid').trio, {key: 'Q', link: 'E'}); for (const n of ['Ahri', 'Diana', 'Annie']) assert.equal(vs(n, 'Orianna', 'mid').trio, null, n);
+});
+
+test('chiêu móc: ai có, tự bay tới hay kéo địch về, nối bằng chiêu nào', () => {
+  assert.deepEqual(hookOf(core, 'Blitzcrank'), {key: 'Q', range: 920, bolt: true, carries: false, then: {key: 'E', kind: 'knockup'}, hush: 'R'});
+  for (const n of ['Thresh', 'Nautilus']) assert.equal(hookOf(core, n).carries, true, `${n} bay tới chỗ địch`);
+  assert.deepEqual((({key, carries, then, hush}) => ({key, carries, then, hush}))(hookOf(core, 'Pyke')), {key: 'Q', carries: false, then: {key: 'E', kind: 'stun'}, hush: null});
+  for (const n of ['Darius', 'Mordekaiser', 'Amumu', 'Leona', 'Swain', 'Orianna']) assert.equal(hookOf(core, n), null, n);
+});
+test('không nên kéo ai về giữa đội mình: tướng đỡ đòn có khống chế cứng quanh mình', () => {
+  const lure = (...l) => lureOf(core, l.map((n, i) => [['baron', 'jungle', 'mid', 'dragon', 'support'][i], n]), hookOf(core, 'Blitzcrank')).map(x => `${x.who} ${x.key} ${x.kind}`);
+  assert.deepEqual(lure('Malphite', 'Amumu', 'Ahri', 'Ashe', 'Soraka').sort(), ['Amumu R stun', 'Malphite R knockup']); assert.deepEqual(lure('Kennen'), ['Kennen R stun'], 'bão sét quanh mình cộng với choáng của nội tại');
+  assert.deepEqual(lure('Garen', 'Lee Sin', 'Annie', 'Katarina', 'Morgana'), []);
+  assert.deepEqual(lureOf(core, [['baron', 'Malphite']], hookOf(core, 'Thresh')), [], 'mình bay tới địch thì không đưa ai về');
+});
+test('đường hai người có chiêu móc: kéo ai, chờ gì, chiêu nối để dành cho ai', () => {
+  const at = (dragon, support) => hookPlan(core, {...DUO(dragon, support, {dragon: 'Jinx'}), me: 'Blitzcrank', lane: 'support'}), brief = p => [p.prey.who, p.guard?.who ?? null, p.prey.slip, p.rush?.who ?? null, p.other?.who ?? null];
+  assert.deepEqual(brief(at('Ashe', 'Nami')).slice(0, 4), ['Ashe', null, null, null]); assert.equal(at('Ezreal', 'Soraka').prey.who, 'Soraka', 'người không có chiêu thoát trước'); assert.equal(at('Ezreal', 'Soraka').other.slip, 'E');
+  assert.deepEqual([at('Jhin', 'Morgana').guard.who, at('Jhin', 'Morgana').guard.wall], ['Morgana', false]); assert.deepEqual([at('Jhin', 'Braum').guard.who, at('Jhin', 'Braum').guard.wall], ['Braum', true]);
+  assert.equal(at('Twitch', 'Hwei').rush, null, 'tướng đánh xa kéo từ xa thì không lao vào'); for (const n of ['Thresh', 'Pyke']) assert.equal(at('Ashe', n).rush?.who, n);
+  for (const n of ['Leona', 'Alistar', 'Rell']) { const p = at('Jhin', n); assert.equal(p.prey.who, 'Jhin', n); assert.equal(p.rush.who, n); }
+  assert.equal(at('Ashe', 'Yuumi').other, null, 'người đang bám thì không nhắm được'); assert.equal(hookPlan(core, {...DUO('Ashe', 'Nami'), me: 'Leona', lane: 'support'}), null);
+});
+test('gank cùng người có chiêu móc: móc trước, khống chế tầm gần nối sau', () => {
+  const p = gankPlan(core, 'Blitzcrank', 'Vi', 'Ashe'); assert.deepEqual([p.mine.key, p.mine.then], ['Q', {key: 'E', kind: 'knockup'}]);
+  assert.equal(gankPlan(core, 'Leona', 'Vi', 'Ashe').mine.then, undefined);
 });

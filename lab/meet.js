@@ -3,6 +3,7 @@
 import {once, known, most, slowed, moved, yard, from} from './unit.js';
 import {isFrontline, lands} from './fight.js';
 import {measure} from './measure.js';
+import {hookOf} from './lane.js';
 
 const has = (k, w) => k.f.has.has(w), of = (m, ...words) => m.kit.filter(k => words.some(w => has(k, w))), keys = l => l.map(k => k.key), sum = (l, f) => l.reduce((s, x) => s + f(x), 0), top = (l, f) => Math.max(0, ...l.map(f));
 const HARD = l => l.kind !== 'root' && !l.drag, NOCLEAR = ['knockup', 'push', 'pull', 'suppress'], DENY = {dodge: 1.6, blind: 1.3, thorns: 1.8}, DEEP = 0.12;
@@ -48,7 +49,8 @@ const FACETS = {
     return [Math.log(dot(deal, hurt) * dot(u.deal, u.taken) / dot(deal, u.taken) / dot(u.deal, hurt)), [], [], a.deal.m > a.deal.p ? 'm' : 'p'];
   },
   repel(a, b) { const l = stopping(a), w = comes(b) * sum(l, x => x.grip * (['push', 'knockup', 'polymorph'].includes(x.kind) ? 1.4 : 1)); return w ? [w, [l.sort((x, y) => y.grip - x.grip)[0].key], b.moves.map(m => m.key)] : null; },
-  grab(a, b) { const l = a.locks.filter(HARD); return l.length ? [sum(l, x => x.w) * (b.stays ? 1 : 0.2) * (b.near ? 0.3 : 1), [l[0].key], []] : null; },
+  // Người có chiêu móc bắt người bằng chiêu móc; khống chế tầm gần chỉ nối theo sau.
+  grab(a, b, core) { const l = a.locks.filter(HARD), hook = hookOf(core, a.name); return l.length ? [sum(l, x => x.w) * (b.stays ? 1 : 0.2) * (b.near ? 0.3 : 1), [hook?.then?.key === l[0].key ? hook.key : l[0].key], []] : null; },
   dive: (a, b) => b.near || !comes(a) ? null : [comes(a) * (b.stays ? 1 : 0.35) * 5500 / b.bulk * Math.max(0.2, 1 - sum(stopping(b), l => l.grip) * 0.4), [[...a.moves].sort((x, y) => y.range - x.range)[0].key], []],
 };
 export const FACET_IDS = Object.keys(FACETS);

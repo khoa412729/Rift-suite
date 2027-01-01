@@ -3,7 +3,7 @@ import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
 import {HARD, isThin, offers, strikeOf, trouble} from './fight.js';
 import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, menaceOf, pinOf} from './clash.js';
-import {chainOf, flowOf, mainOf} from './lane.js';
+import {chainOf, flowOf, hookOf, mainOf} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
 
@@ -24,7 +24,7 @@ export function leavePlan(core, draft) {
   // Tướng địch đang mạnh đuổi theo là nguy hiểm nhất nên chiêu giữ lại dành cho người đó trước.
   const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, draft, star) : null, [usual = null] = catchOf(core, foes.flatMap(([, n]) => trouble(core, me, n)).filter(x => x.group === 'lock')), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab]).find(a => a.kind !== 'dodge') ?? null : null;
   // Chiêu cuối và chiêu lướt phải trúng địch là để lao vào, không phải để chạy.
-  const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), flow = flowOf(core, me), tunnel = own(kitOf(core, me)).find(({f}) => f.has.has('roam'))?.key, run = tunnel ? {key: tunnel, tunnel: true} : away && flee !== answer?.key ? {key: flee, fast: false} : flow && flow.spend !== answer?.key ? {key: flow.spend, fast: false, flow: true, drag: flow.drag} : (key => key && {key, fast: true})(rushOf(core, me, [answer?.key])), pin = loadPin(core, me, false) ?? pinOf(core, me);
+  const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), flow = flowOf(core, me), tunnel = own(kitOf(core, me)).find(({f}) => f.has.has('roam'))?.key, run = tunnel ? {key: tunnel, tunnel: true} : away && flee !== answer?.key ? {key: flee, fast: false} : flow && flow.spend !== answer?.key ? {key: flow.spend, fast: false, flow: true, drag: flow.drag} : (key => key && {key, fast: true, ...kitOf(core, me).find(k => k.key === key).f.has.has('tire') && {tire: true}})(rushOf(core, me, [answer?.key])), pin = loadPin(core, me, false) ?? pinOf(core, me);
   const stop = pin && !pin.dash && !pin.ally && (HARD.includes(pin.kind) || ['root', 'push', 'stasis'].includes(pin.kind)) && ![answer?.key, run?.key].includes(pin.key) ? pin : null, {slow} = offers(core, me);
   return {grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
 }
@@ -69,7 +69,7 @@ export function shieldPlan(core, draft, foe) {
   const all = trouble(core, me, foe), freed = p.answers.find(a => a.kind === 'cleanse'), mine = freed?.to[0].who === foe ? all.find(x => x.group === 'lock' && x.key === freed.to[0].key) : null, lock = mine ?? all.find(x => x.group === 'lock' && x.w >= FELT) ?? null, free = mine ? freed.key : null;
   const at = p.divers.findIndex(x => x.who === foe), spare = p.spare?.key ?? null, other = p.halt && p.halt.by === spare ? p.halt.who : null, split = p.divers.length > 1 && spare && !p.tools?.save;
   const use = at === 0 ? [p.pin.key, !split && !other && spare].filter(Boolean) : at === 1 && split && !other ? [spare] : [], taken = at < 0 || use.length ? [] : [...new Set([p.divers[0].who, other ?? (split ? p.divers[1].who : null)])].filter(n => n && n !== foe);
-  return {use, taken, held: heldBy(p, foe), open: p.job === 'open', prey: p.job === 'open' && p.target === foe, ward: p.ward, pin: p.pin, spare: p.spare, chain: chainOf(core, me), halt: p.halt?.who === foe ? p.halt : null, dives: diversOf(core, [row]).length > 0, last: all.find(x => x.kind === 'undying') ?? null, lock, free, thin: isThin(core, foe, row[0]), flee: fleeOf(core, foe), other: p.divers.map(x => x.who).find(n => n !== foe) ?? null};
+  return {use, taken, held: heldBy(p, foe), open: p.job === 'open', prey: p.job === 'open' && p.target === foe, ward: p.ward, pin: p.pin, spare: p.spare, chain: chainOf(core, me), reel: p.reel, lure: p.reel?.lures.find(x => x.who === foe) ?? null, halt: p.halt?.who === foe ? p.halt : null, dives: diversOf(core, [row]).length > 0, last: all.find(x => x.kind === 'undying') ?? null, lock, free, thin: isThin(core, foe, row[0]), flee: fleeOf(core, foe), other: p.divers.map(x => x.who).find(n => n !== foe) ?? null};
 }
 
 /** Hỗ trợ bảo vệ trước một tướng địch: chiêu nào dành cho người này khi áp sát (`use`), phải ngắt chiêu nào (`halt`), hay trúng cùng ai thì đáng dùng chiêu cuối (`pair`). `taken`: các chiêu đó đã dành cho ai, khi người này cũng áp sát. Không phải kiểu tướng này thì trả về null. */
@@ -105,7 +105,7 @@ export function pressPlan(core, draft) {
   // Người sẽ tự lao vào đồng đội đang giữ thì chờ họ tới, không bỏ vị trí để đi bắt.
   if (p.job === 'stay' || p.job === 'guard' && p.pin && p.ward && p.divers.some(d => d.who === p.target)) return {stay: true, ward: p.ward, pin: p.pin, divers: p.divers.slice(0, 2).map(d => d.who)};
   const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin = p.pin && p.pin.key !== go?.key ? p.pin : null;
-  return {aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
+  return {reel: p.reel, aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
 }
 
 /** Người vắng mặt vẫn ảnh hưởng đến mua đồ, nhưng không tham gia giao tranh hiện tại.

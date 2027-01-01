@@ -6,6 +6,10 @@ import {clashPlan, menaceOf} from '../../lab/clash.js';
 
 /** Khống chế làm gì với mục tiêu. */
 export const VERB = {suppress: 'áp chế', stun: 'làm choáng', knockup: 'hất tung', charm: 'mê hoặc', fear: 'làm hoảng sợ', taunt: 'khiêu khích', sleep: 'ru ngủ', polymorph: 'biến hình', stasis: 'làm ngưng đọng', banish: 'tách khỏi giao tranh', push: 'đẩy lùi', pull: 'kéo', root: 'giữ chân'};
+/** Như trên, kể cả câm lặng: không giữ chân được ai nhưng cắt được loạt chiêu. */
+export const doing = kind => VERB[kind] ?? 'câm lặng';
+/** Chiêu của bạn trùng phím với chiêu vừa nhắc của tướng khác thì nói rõ là của ai. */
+const yours = (key, other) => key === other ? `${key} của bạn` : key;
 /** Khống chế xong thì làm gì: đang ngưng đọng thì không nhận sát thương, phải chờ hết mới dồn chiêu. */
 export const NEXT = kind => kind === 'stasis' ? ', dồn chiêu ngay khi hết ngưng đọng' : ' rồi dồn chiêu';
 /** Khống chế tích sẵn ở nội tại, gọi tên để giữ hay để chờ. */
@@ -31,6 +35,8 @@ function actOf(p, pin) {
   const {target: t, go, flee, pierce} = p, k = pin?.key, verb = VERB[pin?.kind];
   // Không phải chờ chiêu thoát nào thì nói luôn cách nhắm.
   if (pierce && !flee) return pierce.over ? `dùng ${pierce.key} xuyên qua ${pierce.over} trúng ${t} ở xa nhất trên đường chiêu${pierce.then ? `, nối ${pierce.then} ngay` : ''}` : `dùng ${pierce.key} khi ${t} là người xa nhất trên đường chiêu${pierce.then ? `, trúng thì nối ${pierce.then} ngay` : ''}`;
+  // Kéo địch về chỗ mình thì không phải áp sát.
+  if (p.reel) { const then = p.reel.then ? ` rồi ${VERB[p.reel.then.kind]} ngay bằng ${yours(p.reel.then.key, flee)}` : ''; return flee ? `chờ ${t} dùng ${flee}, sau đó dùng ${yours(p.reel.key, flee)} kéo về${then}` : `dùng ${p.reel.key} kéo ${t} về${then}`; }
   const get = go ? `dùng ${go.key} áp sát ${t}` : `tiến tới ${t}`;
   if (!pin) return flee ? go ? `${get} khi ${t} đã dùng ${flee}` : `chỉ đuổi theo ${t} khi ${t} đã dùng ${flee}` : get;
   // Cú húc đẩy mục tiêu ra xa đồng đội nếu không nối khống chế ngay.
@@ -52,6 +58,7 @@ const CHAIN = {'Jarvan IV': (t, flee) => `dùng E rồi Q để áp sát và h�
 const SECOND = key => `lượt ${key} thứ hai`;
 export const HOLDS = {
   halt: ({by, key, who}) => `Giữ ${SECOND(by)} để ngắt ${key} của ${who}.`,
+  keep: ({by, key, who}) => `Giữ ${yours(by, key)} để ngắt ${key} của ${who}, không dùng sớm hơn.`,
   bow: ({by, key, who, wall}) => `Giữ ${by} để ngắt ${key} của ${who}, ${wall ? `chỉ bắn khi ${who} đã dùng ${wall}` : 'không bắn sớm hơn'}.`,
   recast: ({key, who, kind}) => `Giữ lượt R thứ hai để ngắt ${key} của ${who}: lượt này ${VERB[kind]}, không cần nội tại.`,
   again: (go, pin, t, flee) => `Khi ${t} dùng ${flee} để thoát, dùng ${SECOND(go.key)} bắt lại${pin && pin.key !== go.key ? ` rồi ${VERB[pin.kind]} ngay` : ''}.`,
@@ -139,6 +146,18 @@ function shootLater({target: t, thin, divers, avenge}, catcher, home) {
   if (catcher) return `Không đi trước đội khi ${catcher.who} còn ${catcher.key}: bị bắt lúc này rất dễ dẫn tới thua trận.`;
   return thin ? `Ép trụ từ sau ${home ?? 'đồng đội'}, hạ ${t} khi ${t} tiến lên giữ trụ.` : `Hạ tướng đỡ đòn cần nhiều thời gian: đánh liên tục từ sau ${home ?? 'đồng đội'}, không tiến lên trước.`;
 }
+/** Chiêu móc đưa địch về giữa đội mình: kéo ai, không kéo ai, phải chờ chiêu nào. */
+function reelLines({reel: {key, lure, spoil}, target: t, thin, near, flee, hush, halt}, heard) {
+  // Chiêu cản đã nhắc ở phần đi đường thì không giải thích lại, nhưng vẫn phải chờ.
+  const bars = spoil.filter(s => ['shield', 'guard', 'wall', 'mirror', 'immune'].includes(s.kind) && (s.who === t || ['shield', 'wall'].includes(s.kind))), x = bars.find(s => !heard(s)), told = x ? null : bars[0], wait = told ? ` khi ${told.who} đã dùng ${told.key}` : '', prey = thin && !near && halt?.by !== key, how = hush?.who === t ? `, tới nơi thì dùng ${yours(hush.key, flee)} câm lặng ngay` : '';
+  const ban = lure && `${lure.key} của ${lure.who} ${VERB[lure.kind]} cả nhóm`;
+  return [
+    prey && x && brief(`Chờ ${x.who} dùng ${x.key} rồi mới dùng ${yours(key, x.key)} kéo ${t}: chiêu này chặn ${['wall', 'mirror'].includes(x.kind) ? 'mọi đạn bay tới' : 'khống chế'}.`),
+    lure ? prey && !x && !flee ? brief(`Dùng ${yours(key, told?.key)} kéo ${t}${wait}, không kéo ${lure.who} vào đội ta: ${ban}.`, `Không kéo ${lure.who} vào đội ta: ${ban}.`) : `Không kéo ${lure.who} vào đội ta: ${ban}.` : prey && !x && (flee ? `Chỉ dùng ${yours(key, flee)} kéo ${t} khi ${t} đã dùng ${flee}${how}.` : told ? `Chỉ dùng ${yours(key, told.key)} kéo ${t}${wait}.` : `Dùng ${key} kéo ${t} khi ${t} tiến lên: ${t} không có chiêu thoát.`),
+  ].filter(Boolean);
+}
+/** Kéo trúng người còn chiêu thoát thì phải câm lặng ngay, nếu không họ thoát trước khi bị hạ gục. */
+const hushLine = ({key, who, flee}) => `Kéo trúng ${who} thì dùng ${yours(key, flee)} câm lặng ngay: ${who} không kịp dùng ${flee} để thoát.`;
 const curbLine = x => x.kind === 'blind' ? `Dùng ${x.key} lên ${x.who} khi ${x.who} bắt đầu đánh: đòn đánh sẽ trượt.` : `Dùng ${x.key} lên ${x.who}: đây là người dựa vào đòn đánh nhiều nhất bên địch.`;
 
 /** Cuối trận của người bảo vệ: ai bắt được người đang giữ thì phải biết họ ở đâu; không có ai thì được đi trước. */
@@ -180,13 +199,13 @@ function guardLines(p, heard, me) {
   }
   x = next();
   // Có hai người áp sát thì chia chiêu: khống chế cho người nguy hiểm nhất, chiêu cứu mạng cho người còn lại.
-  const {spare, halt, answers} = p, free = answers.find(a => a.kind === 'cleanse'), split = divers.length > 1 && pin && !k.save && spare, tied = halt && halt.by === spare?.key, busy = tied && !heard(halt);
+  const {spare, halt, answers, reel} = p, free = answers.find(a => a.kind === 'cleanse'), split = divers.length > 1 && pin && !k.save && spare, tied = halt && halt.by === spare?.key, busy = tied && !heard(halt);
   const second = divers.length > 1 && pin && k.save && k.save !== pin.key ? divers[1].who : null;
   // Không có chiêu cứu mạng thì chiêu khống chế thứ hai dành cho người còn lại; chỉ có một người thì đẩy chính người đó ra xa.
   if (busy) add(spare.key, `giữ ${spare.key} để ngắt ${halt.key} của ${halt.who}`);
   // Người áp sát nguy hiểm nhất cũng là người phải đứng vận chiêu: khống chế chính để dành cho đúng lúc đó.
   const ends = halt && !busy && divers[0]?.who === halt.who && pin && !heard(halt);
-  if (split) { out[0] = `giữ ${kept} để ${VERB[pin.soft]} ${divers[0].who} khi áp sát`; if (!tied) add(spare.key, `dành ${spare.key} để ${VERB[spare.kind]} ${divers[1].who}`); }
+  if (split) { out[0] = `giữ ${kept} để ${VERB[pin.soft]} ${divers[0].who} khi áp sát`; if (!tied) add(spare.key, `dành ${spare.key} để ${doing(spare.kind)} ${divers[1].who}`); }
   else if (divers.length && spare && !tied && !k.save && !heard({who: divers[0].who, key: 'áp sát'}) && ['push', 'knockup'].includes(spare.kind)) add(spare.key, `sau khi ${VERB[pin.soft]}, dùng ${spare.key} đẩy ${divers[0].who} ra xa ${ward}`);
   if (ends) out[0] = `giữ ${kept} để ngắt ${halt.key} của ${halt.who}`;
   else if (halt && !busy && !heard(halt)) add('ngắt', `dùng ${halt.by} ngắt ${halt.key} của ${halt.who}`);
@@ -196,7 +215,9 @@ function guardLines(p, heard, me) {
   add(k.save, k.back ? divers.length ? `giữ ${k.save} để hồi sinh ${ward} khi ${who} dồn sát thương` : x && `giữ ${k.save} để hồi sinh ${ward} khi trúng ${x.key} của ${x.who}` : divers.length ? `giữ ${k.save} để cứu ${ward} khi ${who} dồn sát thương` : x ? `giữ ${k.save} để cứu ${ward} khi trúng ${x.key} của ${x.who}` : null);
   x = next(); if (x) add(k.shield, `dùng ${k.shield} tạo lá chắn cho ${ward} khi ${x.who} dùng ${x.key}`);
   if (k.haste && p.hits) add(k.haste, `dùng ${k.haste} lên ${ward} khi ${ward} bắt đầu đánh để tăng tốc độ đánh`);
-  if (!divers.length && pin && opener) add(pin.key, `dùng ${pin.key} nối tiếp ${opener.key} của ${opener.who} để ${VERB[pin.kind]} thêm`);
+  // Có chiêu móc thì khống chế tầm gần để nối ngay sau khi kéo, không chạy theo chiêu cuối của đồng đội.
+  if (!divers.length && pin && reel?.then?.key === pin.key && halt?.by !== pin.key) add(pin.key, `kéo trúng ${p.thin && !p.near ? p.target : 'địch'} thì dùng ${pin.key} ${VERB[pin.kind]} ngay`);
+  if (!divers.length && pin && opener && !reel) add(pin.key, `dùng ${pin.key} nối tiếp ${opener.key} của ${opener.who} để ${VERB[pin.kind]} thêm`);
   // Còn chỗ thì nêu chiêu bắt được người ở tuyến sau mà chưa ai lo: đứng cạnh đồng đội cũng phải tránh chiêu đó.
   if (!out.length) add(pin?.key, pin && `giữ ${kept} để ${VERB[pin.soft]} người áp sát ${ward}`);
   const {sturdy} = p, loose = p.grabs.find(g => !heard(g) && !out.some(l => l.includes(`${g.key} của ${g.who}`) || l.includes(`${g.who} dùng ${g.key}`)) && !divers.slice(0, 2).some(d => d.who === g.who));
@@ -205,9 +226,11 @@ function guardLines(p, heard, me) {
   if (out.length < 2) { add(k.shield, `dùng ${k.shield} tạo lá chắn cho ${ward} khi ${ward} tiến lên`); add(k.mend, `hồi máu cho ${ward} trước những đồng đội khác`); } add(pin?.key, pin && `giữ ${kept} để ${VERB[pin.soft]} người áp sát ${ward}`);
   const [one = 'không rời ra một mình', ...rest] = out, spoil = p.spoil.filter(s => SPOIL[s.kind] && s.kind !== 'ground' && !heard(s) && pin && divers.some(d => d.who === s.who)).slice(0, 1).map(s => SPOIL[s.kind](s, pin.key)), first = brief(`Đứng cạnh ${ward}, ${one}.`, `${upper(one)}.`);
   const bare = p.known > 2 && !p.front && !p.tough ? ['Đội không có tướng đỡ đòn: lùi lại cùng cả đội khi địch tiến lên, không đứng chắn phía trước.'] : [];
-  const worst = p.heavy ?? p.grabs[0], hit = `${ward} là nguồn sát thương chính của đội.`;
+  const worst = p.heavy ?? p.grabs[0], hit = `${ward} là nguồn sát thương chính của đội.`, pulls = reel ? [...reelLines(p, heard), ...p.hush && p.hush.who !== p.target ? [hushLine(p.hush)] : []] : [];
+  // Chiêu cuối đã có việc, hoặc chỉ có tác dụng quanh mình trong lúc phải đứng cạnh đồng đội, thì không nối theo chiêu của người khác.
+  const last = used.has('R') || p.hush || p.around ? 'R' : null, tail = rest.map(l => `${upper(l)}.`), duty = pulls.length && (split || halt) ? 1 : 0;
   return {
-    lines: [first, ...bare, ...rest.slice(0, spoil.length + bare.length ? 1 : 2).map(l => `${upper(l)}.`), ...spoil], bare: first, kind: 'peel', ward: p.ward, near: false, keys: [...used],
+    lines: pulls.length ? [first, ...tail.slice(0, duty), ...pulls.slice(0, 2), ...bare, ...spoil, ...tail.slice(duty)] : [first, ...bare, ...tail.slice(0, spoil.length + bare.length ? 1 : 2), ...spoil], once: last, kept: Boolean(reel && divers.length), bare: first, kind: 'peel', ward: p.ward, near: false, keys: [...used],
     task: {title: `Bảo vệ ${ward}`, why: divers.length ? reachable(divers) : worst ? `${worst.key} của ${worst.who} là khống chế nguy hiểm nhất với ${ward}.` : p.ward ? hit : null},
     guard: {acts: second ? {[second]: `Giữ ${k.save} chờ sẵn`} : split ? {[divers[1].who]: tied ? 'Đề phòng' : `Giữ ${spare.key} chờ sẵn`} : {}, act: pin && divers.length ? `Giữ ${pin.key} chờ sẵn` : 'Đề phòng', who: divers.length ? divers.slice(0, 2).map(d => d.who) : worst ? [worst.who] : [], rush: divers.map(d => d.who), why: divers.length || !worst ? null : `Có khống chế nguy hiểm nhất với ${ward}: ${worst.key}.`},
     lasts: guardLater(p, ward),
@@ -231,7 +254,7 @@ function closeLines(p, heard, front, me, weak) {
   // Câu đầy đủ quá dài thì rút gọn, nhưng vẫn giữ chiêu thoát phải chờ và cách nhắm.
   const short = p.pierce && !near ? `dùng ${go.key} vào ${t} khi ${t}${p.flee ? ` đã dùng ${p.flee} và` : ''} đứng xa nhất` : plain;
   const after = n => n ? `Chờ ${uses(wait.slice(0, n))}, sau đó ` : led ? `Để ${opener.who} mở giao tranh bằng ${opener.key}, sau đó ` : '', say = (n, body, tail = '') => `${upper(after(n) + body)}${tail ? `: ${tail}` : ''}.`, n = wait.length, one = Math.min(1, n);
-  const spoils = p.spoil.filter(x => SPOIL[x.kind] && !heard(x) && (x.kind === 'ground' || x.kind === 'wall' && go?.bolt || pin) && (p.job !== 'stay' || p.divers.some(d => d.who === x.who))).slice(0, go?.flow ? 2 : 1).map(x => [x.w, SPOIL[x.kind](x, x.kind === 'wall' && !pin?.bolt && go?.bolt ? go.key : pin?.key, go?.key, go?.flow)]);
+  const reel = p.job === 'open' ? p.reel : null, spoils = reel ? reel.spoil.filter(x => SPOIL[x.kind] && !heard(x)).slice(0, 1).map(x => [x.w, SPOIL[x.kind](x, reel.key)]) : p.spoil.filter(x => SPOIL[x.kind] && !heard(x) && (x.kind === 'ground' || x.kind === 'wall' && go?.bolt || pin) && (p.job !== 'stay' || p.divers.some(d => d.who === x.who))).slice(0, go?.flow ? 2 : 1).map(x => [x.w, SPOIL[x.kind](x, x.kind === 'wall' && !pin?.bolt && go?.bolt ? go.key : pin?.key, go?.key, go?.flow)]);
   const [a, b] = p.divers.map(x => x.who), left = p.divers.find(x => x.who !== t)?.who, rescue = p.rescue && !heard(p.rescue) && !near && [1.55, TROUBLE.save({...p.rescue, to: t})], trait = TRAIT[me] && [1.15, TRAIT[me](p)], line = said => p.pierce && !near && !said.includes('xa nhất') && [1.88, PIERCE(p.pierce, t)], curb = p.curb && !heard(p.curb) && [1.25, curbLine(p.curb)], air = p.air && [1.7, p.air.who ? `Dùng ${p.air.key} ngay khi ${p.air.by} của ${p.air.who} hất tung địch.` : `Dùng ${p.air.key} ngay khi ${p.air.by} hất tung được địch.`];
   if (p.job === 'stay') {
     const first = `Đứng cạnh ${ward}, giữ ${CHAIN[me] ? 'E và Q' : pin.key} để ${VERB[pin.soft]} ${b ? `${a} hoặc ${b}` : a} ngay khi áp sát.`;
@@ -240,13 +263,13 @@ function closeLines(p, heard, front, me, weak) {
   if (p.job === 'open') {
     const lead = p.follow ? `Mở giao tranh khi ${p.follow} ở gần` : 'Mở giao tranh khi đồng đội ở gần', first = brief(`${lead}: ${act}.`, `${lead}: ${short}.`);
     const more = rank([
-      last && !heard(last) && [1.8, `Khi ${last.who} dùng ${last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`], p.known > 2 && !p.follow && [1.9, 'Đồng đội đều đánh từ xa, không ai theo kịp: chỉ mở giao tranh khi địch đã tiến sát.'],
+      last && !heard(last) && [1.8, `Khi ${last.who} dùng ${last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`], reel?.lure && [1.79, `Không kéo ${reel.lure.who} vào đội ta: ${reel.lure.key} của ${reel.lure.who} ${VERB[reel.lure.kind]} cả nhóm.`], reel && p.hush && [1.82, hushLine(p.hush)], p.known > 2 && !p.follow && !reel && [1.9, 'Đồng đội đều đánh từ xa, không ai theo kịp: chỉ mở giao tranh khi địch đã tiến sát.'],
       p.cut && !heard(p.cut) && [1.75, `Chờ ${p.cut.who} dùng ${p.cut.key} rồi mới mở giao tranh: chiêu này chặn được bạn giữa đường.`], ...spoils.map(([w, l]) => [p.go?.shove && /chiêu lướt/.test(l) ? 1.95 : p.go?.again && /đạn bay|chiêu lướt/.test(l) ? 1.78 : w, l]), line(first), ...kept.map(x => [1.6, ANSWER[x.kind](x)]), rescue, ...p.deny.filter(x => x.w > 1 && !heard(x)).slice(0, 1).map(x => [1.5, HALT[x.kind](x)]),
-      p.halt && !heard(p.halt) ? [1.85, HOLDS.halt(p.halt)] : go?.again && p.flee && !near && !p.halt && [1.72, HOLDS.again(go, pin, t, p.flee)], p.ring && !near && pin && [1.35, `Dùng ${p.ring.key} khi cả ${t} và ${p.ring.who} đều trong tầm: chiêu này ${VERB[pin.kind]} mọi người xung quanh.`],
+      p.halt && !heard(p.halt) ? [1.85, go?.again && p.halt.by === go.key ? HOLDS.halt(p.halt) : HOLDS.keep(p.halt)] : go?.again && p.flee && !near && !p.halt && [1.72, HOLDS.again(go, pin, t, p.flee)], p.ring && !near && pin && [1.35, `Dùng ${p.ring.key} khi cả ${t} và ${p.ring.who} đều trong tầm: chiêu này ${VERB[pin.kind]} mọi người xung quanh.`],
       p.mark.length > 0 && [p.mark.length > 1 ? 1.45 : 1.1, `Đánh thường vào mục tiêu trước khi ${join(p.mark.slice(0, 2))} dồn chiêu: mục tiêu sẽ chịu thêm sát thương phép.`],
       left && ward && ward !== p.follow && [b ? 1.7 : 1.2, `Mở giao tranh xong, quay lại giữ ${ward}: ${left} tới được tuyến sau.`], curb, trait, saver && [0.8, SAVES[saver.kind](saver)],
     ]);
-    return {lines: [first, ...more], bare: first, kind: 'open', lasts: openLater(p), task: {title: near ? 'Mở giao tranh vào tướng đứng gần nhất' : `Mở giao tranh vào ${t}`, why: `${upper(near ? reason : because(why) || 'mục tiêu dễ tới nhất')}.`}};
+    return {lines: [first, ...more], bare: first, kind: 'open', once: reel && (p.hush || p.halt?.by === 'R') ? 'R' : null, lasts: openLater(p), task: {title: reel ? `Kéo ${t} để mở giao tranh` : near ? 'Mở giao tranh vào tướng đứng gần nhất' : `Mở giao tranh vào ${t}`, why: `${upper(near ? reason : because(why) || 'mục tiêu dễ tới nhất')}.`}};
   }
   // Đang yếu: đồng đội vào trước, mình chỉ kết liễu người đã thấp máu, và vẫn phải đợi khống chế nguy hiểm nhất.
   const late = weak && (near ? 'Để đồng đội giao tranh trước, chỉ vào khi có mục tiêu thấp máu.' : `Để đồng đội giao tranh trước, chỉ ${go ? plain : `đánh ${t}`} khi ${t} đã thấp máu.`);

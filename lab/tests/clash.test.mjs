@@ -278,3 +278,20 @@ test('chiêu cuối làm cả nhóm ngưng đọng: mỗi trận đúng một vi
   const dive = at({baron: 'Camille', jungle: 'Zed', mid: 'Fizz'}); assert.ok(dive.dive && dive.on.length === 2 && !dive.halt);
   assert.equal(clashPlan(core, {me: 'Lulu', lane: 'support', allies: {baron: 'Ornn', dragon: 'Jinx'}, enemies: {baron: 'Garen', mid: 'Annie'}}).freeze, null);
 });
+
+const LIMP = ['Garen', 'Lee Sin', 'Annie', 'Ashe', 'Soraka'], ALONE = ['Teemo', 'Kindred', 'Ziggs', 'Jinx', 'Blitzcrank'], hooker = (them, us = put('support', 'Blitzcrank')) => plan('support', us, them);
+test('chiêu móc tầm xa mở được giao tranh khi không ai trong đội mở tốt hơn', () => {
+  const p = hooker(LIMP, ALONE); assert.equal(p.job, 'open'); assert.equal(p.reel.key, 'Q'); assert.ok(['Annie', 'Ashe', 'Soraka'].includes(p.target), p.target); assert.equal(p.go, null, 'chạy nhanh rồi bị chậm thì không phải cách áp sát');
+  assert.equal(hooker(LIMP).job, 'guard', 'đã có Ornn và Vi'); assert.equal(hooker(['Ornn', 'Sion', 'Galio', 'Jinx', 'Braum'], ALONE).target, 'Jinx');
+  assert.equal(canOpen(core, 'Blitzcrank', 'support'), true); assert.equal(leadOf(core, [['support', 'Blitzcrank']]).key, 'Q');
+});
+test('mỗi chiêu của người có móc một việc: người áp sát thứ hai, chiêu phải ngắt, hay người còn chiêu thoát', () => {
+  const two = hooker(['Tryndamere', "Kha'Zix", 'Zed', 'Draven', 'Pyke']); assert.deepEqual([two.pin.key, two.spare], ['E', {key: 'R', kind: 'silence'}]); assert.equal(two.hush, null, 'chiêu cuối đã dành cho người áp sát thứ hai');
+  const far = hooker(['Garen', 'Lee Sin', 'Ahri', 'Miss Fortune', 'Nami']); assert.deepEqual([far.halt.who, far.halt.by], ['Miss Fortune', 'Q'], 'chiêu ở xa chỉ có móc với tới');
+  const near = hooker(['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Soraka'], ALONE); assert.deepEqual([near.halt.who, near.halt.by, near.hush], ['Katarina', 'R', null], 'móc và hất tung để mở giao tranh, chiêu cuối để ngắt');
+  const slip = hooker(['Garen', 'Lee Sin', 'Annie', 'Ezreal', 'Soraka'], ALONE); assert.deepEqual(slip.hush, {key: 'R', who: 'Ezreal', flee: 'E'});
+});
+test('chiêu móc bị tường chắn đạn hay lá chắn cản, và ai không nên kéo về', () => {
+  const at = l => hooker(l).reel; assert.ok(at(['Garen', 'Lee Sin', 'Yasuo', 'Ashe', 'Nami']).spoil.some(x => x.who === 'Yasuo' && x.kind === 'wall')); assert.ok(at(['Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Morgana']).spoil.some(x => x.who === 'Morgana' && x.kind === 'shield'));
+  assert.equal(at(['Malphite', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).lure.who, 'Malphite'); assert.equal(at(FOES).lure, null); assert.equal(hooker(FOES, put('support', 'Thresh')).reel, null, 'Thresh bay tới địch, cách đánh cũ vẫn đúng');
+});
