@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {facePlan} from '../now.js';
-import {farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {cageOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -378,4 +378,16 @@ test('chiêu cuối ngắm từ rất xa mà người đứng giữa đỡ thay:
   const p = facePlan(core, DUO('Jhin', 'Lulu', {}, {baron: 'Darius'}), 'Darius'); assert.deepEqual([p.snipes, p.ends], [null, 'R']);
   // Chỉ nêu người đỡ thay khi đội thật sự còn một tướng đỡ đòn.
   assert.equal(face('Caitlyn').cover, 'Ornn'); assert.equal(facePlan(core, DUO('Caitlyn', 'Lulu', {baron: 'Teemo', jungle: 'Master Yi', mid: 'Jinx', support: 'Soraka'}), 'Caitlyn').cover, null);
+});
+test('chiêu cuối chọn một tướng rồi nhốt lại: khác với chiêu cuối khống chế cả vùng', () => {
+  assert.equal(cageOf(core, 'Camille'), 'R'); for (const n of ['Amumu', 'Jarvan IV', 'Malzahar', 'Warwick', 'Không có']) assert.equal(cageOf(core, n), null, n);
+});
+test('hai đòn cường hóa phải chờ nhịp: nêu chiêu của địch làm đòn đánh hỏng, không có thì để trống', () => {
+  const beat = foe => vs('Camille', foe).beat;
+  assert.deepEqual(beat('Teemo'), {key: 'Q', pure: true, foil: {key: 'Q', kind: 'blind'}}); assert.deepEqual(beat('Jax').foil, {key: 'E', kind: 'dodge'}); assert.equal(beat('Garen').foil, null);
+  assert.equal(vs('Garen', 'Teemo').beat, null); assert.equal(vs('Jax', 'Teemo').beat, null);
+});
+test('chiêu chỉ mạnh ở nửa ngoài không được nối ngay sau khi áp sát; tướng khác vẫn nối chiêu chính', () => {
+  const p = vs('Camille', 'Kennen'); assert.equal(p.rim, 'W'); assert.deepEqual([p.main.key, p.main.then], ['E', 'Q']);
+  assert.equal(vs('Garen', 'Kennen').rim, null);
 });

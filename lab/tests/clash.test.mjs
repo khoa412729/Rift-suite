@@ -365,3 +365,10 @@ test('xạ thủ có bẫy: bẫy dưới chân khi nhiều người áp sát; c
   assert.equal(plan('dragon', us, FOES).snipe.still, true);
   assert.equal(plan('dragon', us, ['Ornn', 'Rammus', 'Galio', 'Jhin', 'Braum']).many, true); assert.equal(plan('dragon', us, FOES).many, false);
 });
+test('chiêu cuối nhốt một người: dành cho mục tiêu nên không dặn dùng để né, và không phải đợi mục tiêu hết chiêu thoát', () => {
+  const p = plan('baron', put('baron', 'Camille'), ['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami']);
+  assert.deepEqual(p.cage, {key: 'R', slip: 'E', alone: true, over: null}); assert.equal(p.flee, null); assert.ok(!p.answers.some(a => a.kind === 'gone' && a.key === 'R')); assert.equal(p.go.anchor, true);
+  const q = plan('baron', put('baron', 'Camille'), FOES); assert.equal(q.cage.slip, null);
+  assert.equal(plan('baron', put('baron', 'Camille'), ['Malphite', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).cage.over, 'Malphite', 'nhảy vào đúng lúc chiêu cuối của Malphite thì né được luôn');
+  const j = plan('baron', put('baron', 'Jax'), ['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami']); assert.equal(j.cage, null); assert.equal(j.go.anchor, undefined);
+});

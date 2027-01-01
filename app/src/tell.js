@@ -14,7 +14,7 @@ import {sides} from '../../lab/role.js';
 /** Master Yi sống nhờ đòn đánh và lao vào bằng một chiêu không thể bị chọn làm mục tiêu nên có cách giao tranh riêng. */
 const CHASER = 'Master Yi';
 /** Những tướng đã đọc và sửa từng câu ở mọi bước, lần lượt theo thứ tự chữ cái. Tướng khác giữ câu viết sẵn ở phần đi đường và phần tự đánh giá. */
-export const DONE = ['Aatrox', 'Ahri', 'Akali', 'Akshan', 'Alistar', 'Ambessa', 'Amumu', 'Annie', 'Ashe', 'Aurelion Sol', 'Aurora', 'Bard', 'Blitzcrank', 'Brand', 'Braum', 'Caitlyn', 'Master Yi', 'Yuumi'];
+export const DONE = ['Aatrox', 'Ahri', 'Akali', 'Akshan', 'Alistar', 'Ambessa', 'Amumu', 'Annie', 'Ashe', 'Aurelion Sol', 'Aurora', 'Bard', 'Blitzcrank', 'Brand', 'Braum', 'Caitlyn', 'Camille', 'Master Yi', 'Yuumi'];
 const cores = new WeakMap(), plain = new WeakMap();
 const full = (core, {builds, meta}) => {
   // Khi người chơi bỏ một bảng thống kê hoặc bộ đồ, không giữ lại toàn bộ phép tính của bản cũ.
@@ -131,7 +131,7 @@ export function rideLane(data, draft, mate, foes, marks) {
 }
 
 export const LANE = {
-  dodge: x => `Đòn đánh của bạn trượt hết khi ${x.who} dùng ${x.key}: lùi lại, chỉ giao tranh khi ${x.key} đã hết.`, blind: x => `${x.key} của ${x.who} làm đòn đánh của bạn trượt: chỉ áp sát khi ${x.who} đã dùng ${x.key}.`,
+  dodge: x => `Đòn đánh của bạn trượt hết khi ${x.who} dùng ${x.key}: lùi lại, chỉ giao tranh khi ${x.key} đã hết.`, blind: x => `${x.key} của ${x.who} làm đòn đánh của bạn trượt: chỉ áp sát khi ${x.who} đã dùng ${x.key} và bạn hết mù.`,
   thorns: x => `${x.key} của ${x.who} phản sát thương đòn đánh: ngừng đánh tới khi ${x.key} kết thúc.`, weaken: x => `${x.key} của ${x.who} làm chậm tốc độ đánh: chỉ giao tranh khi ${x.who} đã dùng ${x.key}.`,
   guard: x => `${x.key} của ${x.who} chặn gần hết sát thương: ngừng đánh tới khi ${x.key} kết thúc.`, undying: x => `${x.who} không thể bị hạ gục trong lúc dùng ${x.key}: lùi lại, quay lại khi chiêu kết thúc.`,
 };

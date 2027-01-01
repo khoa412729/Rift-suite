@@ -232,6 +232,9 @@ function kindOf(data, draft, roles) {
   return has('dps') && !has('dive') ? 'carry' : has('burst') || has('dive') ? 'burst' : has('poke') ? 'poke' : has('front') ? 'hold' : 'carry';
 }
 
+/** Người đẩy lẻ có chiêu cuối nhốt được một tướng thì tới giao tranh để bắt người. Chỉ khi thắng được đường của mình, buộc địch cử thêm người ra giữ, thì mới đẩy lẻ. */
+const joins = (lab, edges, lane) => Boolean(lab?.cage) && !((edges.find(l => l.lane === lane)?.edge ?? 0) > 0);
+
 const upper = s => s && s[0].toUpperCase() + s.slice(1);
 /** Nhiệm vụ của mình trong trận này: một câu ngắn có tên người liên quan, kèm lý do. Chưa biết địch thì chưa có lý do. */
 function taskOf(data, {draft, kind, prey, thin, lab, ride, threats, carry, edges}) {
@@ -272,7 +275,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   const style = readTeam(data, team, enemies, lead, {...seat, losing: behind(-1)}), theirs = readTeam(data, enemies, team, null, {...seat, losing: behind(1), facing: style?.way}), gaps = gapsOf(data, team, enemies, seat);
   const flank = flanker(data, draft);
   if (theirs) theirs.beat = flank(theirs.beat);
-  const path = junglePath(data, draft, red, edges), risk = adapt(data, draft), start = opening(data, draft, r), lab = fightLines(data, draft, [risk?.problem, ...draft.lane === 'jungle' ? start : start.slice(0, 1)].join(' '), start.join(' ')), worry = lab?.spent ? adapt(data, draft, lab.spent) : risk, prey = lab?.target ?? preyOf(data, draft), usual = kindOf(data, draft, roles), kind = !lab?.kind || usual === 'split' || lab.kind === 'carry' && usual === 'poke' ? usual : lab.kind === 'cast' ? ['poke', 'carry'].includes(usual) ? usual : 'burst' : lab.kind, threats = threatsTo(data, draft, {...reserved(start, enemies), ...reserved((lab ?? ride)?.lines, enemies)}, lab?.lines[0]);
+  const path = junglePath(data, draft, red, edges), risk = adapt(data, draft), start = opening(data, draft, r), lab = fightLines(data, draft, [risk?.problem, ...draft.lane === 'jungle' ? start : start.slice(0, 1)].join(' '), start.join(' ')), worry = lab?.spent ? adapt(data, draft, lab.spent) : risk, prey = lab?.target ?? preyOf(data, draft), usual = joins(lab, edges, draft.lane) && kindOf(data, draft, roles) === 'split' ? lab.kind : kindOf(data, draft, roles), kind = !lab?.kind || usual === 'split' || lab.kind === 'carry' && usual === 'poke' ? usual : lab.kind === 'cast' ? ['poke', 'carry'].includes(usual) ? usual : 'burst' : lab.kind, threats = threatsTo(data, draft, {...reserved(start, enemies), ...reserved((lab ?? ride)?.lines, enemies)}, lab?.lines[0]);
   const locks = kitOffers(data, me)?.lock ?? has(me, 'cc'), carry = lab?.ward ? lab.ward : !ride && roles.carry && roles.carry !== me ? roles.carry : allyCarry(data, draft) ?? 'xạ thủ của đội', diver = lab?.guard?.rush?.[0] ?? enemies.find(n => has(n, 'dive')), thin = lab ? lab.thin : !enemies.length || isSquishyCarry(data, prey);
   // Lab đã chỉ ra ai mở giao tranh thì bảng phân công ghi đúng người đó; được dặn ở lại hoặc vào sau thì không phải mình.
   if (kind === 'open') roles.engage = me;
