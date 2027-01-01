@@ -14,7 +14,7 @@ import {DEEP, combos, faceText, joinText} from './why.js';
 const TEXT_WORDS = 13;
 const MAIN = 0.8;
 /** Lab tính theo logit; nhân với SCALE thì một cặp chênh lệch ngang mức của bản chấm tay trước đây. Một lý do không vượt quá MOST, nhỏ hơn SMALL thì bỏ. */
-const SCALE = 0.85, MOST = 3, SMALL = 0.05;
+const SCALE = 0.66, MOST = 3, SMALL = 0.05;
 /** Lab chấm bất lợi từ mức này trở lên thì mới đáng dùng làm lý do cấm. */
 const TROUBLE = 0.8;
 

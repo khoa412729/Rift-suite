@@ -6,7 +6,9 @@ import {counterBench, fold, held} from './bench.mjs';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, {others, run} = counterBench(data), open = data.counters.filter(c => !held(c)), names = Object.keys(data.champions);
 const memo = new Map(), raw = (a, b) => { const k = `${a}|${b}`; if (!memo.has(k)) memo.set(k, facets(core, a, b).map(x => x?.[0] ?? 0)); return memo.get(k); };
-const size = FACET_IDS.map((_, i) => { const v = names.flatMap(a => names.filter(b => b !== a).map(b => raw(a, b)[i])), m = v.reduce((s, x) => s + x, 0) / v.length; return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length) || 1; });
+/** Những tướng có điều đó. Chỉ một tướng có thì không kiểm chéo được giữa các tướng, khớp sẽ chỉ học riêng tướng đó: giữ ở mức chung, tính theo độ dao động trong chính các cặp của tướng ấy. */
+const owners = FACET_IDS.map((_, i) => names.filter(a => names.some(b => b !== a && raw(a, b)[i]))), ALONE = owners.map(l => l.length < 2);
+const size = FACET_IDS.map((_, i) => { const v = (ALONE[i] ? owners[i] : names).flatMap(a => names.filter(b => b !== a).map(b => raw(a, b)[i])), m = v.reduce((s, x) => s + x, 0) / v.length; return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length) || 1; });
 /** Lợi thế của mình trừ đi lợi thế của người kia, mỗi điều chia cho độ dao động của nó. */
 const lead = (a, b) => { const x = raw(a, b), y = raw(b, a); return x.map((v, i) => (v - y[i]) / size[i]); };
 const often = crowd(core), levels = Object.fromEntries(names.map(a => { const l = often.filter(([n]) => n !== a), all = l.reduce((s, x) => s + x[1], 0); return [a, l.reduce((s, [n, use]) => lead(a, n).map((v, i) => s[i] + v * use / all), FACET_IDS.map(() => 0))]; }));
@@ -22,7 +24,7 @@ function train(rows) {
   for (let step = 0; step < 300; step++) {
     const slope = w.map(v => HOLD * (v - PRIOR));
     for (const [d, m] of pairs) { const p = m / total / (1 + Math.exp(d.reduce((s, v, k) => s + v * w[k], 0))); d.forEach((v, k) => { slope[k] -= p * v; }); }
-    w = w.map((v, k) => Math.max(0, v - 0.5 * slope[k]));
+    w = w.map((v, k) => ALONE[k] ? v : Math.max(0, v - 0.5 * slope[k]));
   }
   return w;
 }

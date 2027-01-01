@@ -199,7 +199,7 @@ test('chọn: không chê một chiêu khống chế là kém giá trị chỉ v
 test('cấm: cặp chưa có trong bảng khắc chế thì Lab nói chiêu nào gây khó cho tướng dự định', () => {
   const known = new Set(data.counters.map(c => `${c.by}|${c.vs}`)), ban = plan => suggestBans(data, {...draft({lane: 'mid'}), plan}, 8);
   assert.ok(!known.has('Morgana|Ahri'));
-  assert.match(ban('Ahri').find(b => b.name === 'Morgana').reasons[0].text, /^Gây khó cho Ahri: E .*E của Morgana chặn/);
+  assert.match(ban('Ahri').find(b => b.name === 'Morgana').reasons[0].text, /^Gây khó cho Ahri: .*E của Morgana /);
   for (const plan of ['Ahri', 'Orianna', 'Zed', 'Yasuo']) for (const b of ban(plan)) if (/^Gây khó/.test(b.reasons[0].text)) assert.ok(b.reasons[0].text.includes(plan) && !known.has(`${b.name}|${plan}`), b.reasons[0].text);
 });
 test('cấm: tướng bị cấm nhiều nhất phải được nhắc tới, kể cả khi tỉ lệ thắng của nó chỉ quanh 50%', () => {

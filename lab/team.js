@@ -8,6 +8,8 @@ const FRONT = [0.65, 0.8], OPEN = [0.55, 0.8], MUCH = 0.75;
 const firm = r => ramp(r.entry, ...FRONT), frail = r => r.tough < 0.5, dives = r => r.harm > 0.2 ? ramp(r.reach, 0.55, 0.8) : 0, guards = r => r.guard >= MUCH, bites = r => r.grind < 0.6 ? 0 : (ramp(r.grind, 0.6, 0.95) + ramp(r.pierce, 0.4, 0.9)) / 2, comes = r => r.reach >= MUCH || r.near && r.open >= MUCH;
 /** Phần góp vào sát thương của đội, tướng gây sát thương chính là 1. */
 const deal = r => Math.min(1, r.force / 3000);
+/** Đội có tỉ lệ sát thương phép lệch khỏi mức cân bằng thì mất chừng này điểm phần trăm thắng. Dạng đường cong và hệ số đo trên kết quả trận (docs/ROADMAP.md, CSE). */
+const EVEN = 0.45, skew = (magic, physical) => 54 * (magic / (magic + physical) - EVEN) ** 2;
 const damage = l => ({magic: sum(l, r => deal(r) * r.magic), physical: sum(l, r => deal(r) * (1 - r.magic))});
 
 /** Các lối đánh, mỗi lối là một mức ghép từ những việc tạo nên nó. */
@@ -47,12 +49,15 @@ export function joins(core, who, mates, foes) {
     else if (front > 0.2) add('front', front);
     else if (open > 0.2) add('open', open);
     if (us.length > 3 && noFront > 0.8 && firm(me) < 0.2) add('nofront', -0.8);
-    const now = damage(us), mine = deal(me);
-    for (const [much, little, part] of [['physical', 'magic', me.magic], ['magic', 'physical', 1 - me.magic]]) {
-      if (now[much] < 1.6 || now[little] > now[much] * 0.35) continue;
-      if (part > 0.6) add(little, 1.8 * f * mine * part);
-      else if (part < 0.35) add('surplus', -f * mine * (1 - part), {type: much});
-    }
+    // Địch chỉ cần lên một loại kháng khi cả đội gây cùng loại sát thương. So với một người gây đủ hai loại, người này kéo đội gần hay xa mức cân bằng.
+    const now = damage(us), mine = deal(me), even = skew(now.magic + mine * EVEN, now.physical + mine * (1 - EVEN)) - skew(now.magic + mine * me.magic, now.physical + mine * (1 - me.magic)), share = now.magic / (now.magic + now.physical);
+    if (even > 0) add(me.magic > EVEN ? 'magic' : 'physical', f * even);
+    else add('surplus', f * even, {type: me.magic > EVEN ? 'magic' : 'physical', slight: Math.abs(share - EVEN) < 0.15});
+    // Chỗ của người thứ ba đứng trước, hay người đánh xa thứ tư, là chỗ đội cần việc khác.
+    const firms = us.map(firm).sort((a, b) => b - a);
+    if (firms[1] > 0.5 && firm(me) > 0.5) add('crowded', -3 * f * firms[1] * firm(me));
+    else if (us.length > 2 && !me.near && us.filter(r => r.near).length < 2) add('distant', -1.2 * f);
+    else if (us.length > 2 && me.near && us.filter(r => r.near).length > 2) add('melee', -1.4 * f);
     if (us.length > 2 && fronts.length > 1 && Math.max(...us.map(bites)) < 0.3 && bites(me) > 0.4) add('steady', 1.4 * f);
     if (us.filter(r => frail(r) && !r.moves.length).length > 2 && frail(me) && !me.moves.length) add('frail', -0.9);
     if (us.length > 2 && us.filter(r => r.grip > 0.4).length < 2 && me.grip > 0.6) add('lock', 0.9 * f);

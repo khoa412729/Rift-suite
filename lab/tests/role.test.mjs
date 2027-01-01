@@ -103,3 +103,20 @@ test('thứ hạng sát thương để xếp đồ lấy trung bình khi bằng 
   assert.ok(!all.some(x => x.force === now.force));
   assert.equal(damageRank(patch, 'Ahri', 'mid'), all.filter(x => x.force < now.force).length / all.length);
 });
+
+test('cân bằng sát thương: đội càng lệch thì người bù càng đáng, người làm lệch thêm càng bị trừ; đội đã cân thì gần như không tính', () => {
+  const w = (me, lane, mates) => { const x = ids(me, lane, mates); return (x.magic ?? x.physical ?? x.surplus)?.w ?? 0; };
+  const red = ['Darius', 'Lee Sin', null, 'Jinx', 'Pyke'], even = ['Darius', 'Amumu', null, 'Jinx', 'Lux'];
+  assert.ok(w('Syndra', 'mid', red) > 1.5 && w('Zed', 'mid', red) < -1.5, `${w('Syndra', 'mid', red)} ${w('Zed', 'mid', red)}`);
+  assert.ok(w('Syndra', 'mid', red) > w('Syndra', 'mid', even) + 1 && w('Zed', 'mid', even) > w('Zed', 'mid', red) + 1);
+  assert.ok(w('Zed', 'mid', ['Garen', 'Amumu', null, 'Ziggs', 'Lux']) > 0, 'đội toàn sát thương phép thì người sát thương vật lý được cộng');
+  assert.equal(ids('Zed', 'mid', red).surplus.slight, false);
+});
+
+test('trùng vai: người đỡ đòn thứ ba, đội toàn tướng đánh xa và đội bốn tướng đánh gần đều bị trừ', () => {
+  const tanks = ['Ornn', null, 'Ahri', 'Jinx', 'Leona'];
+  assert.ok(ids('Amumu', 'jungle', tanks).crowded?.w < 0 && !ids('Lillia', 'jungle', tanks).crowded, JSON.stringify(ids('Amumu', 'jungle', tanks)));
+  assert.ok(ids('Lux', 'support', ['Teemo', 'Kindred', 'Ahri', 'Jinx', null]).distant?.w < 0);
+  assert.ok(ids('Yasuo', 'mid', ['Darius', 'Vi', null, 'Jinx', 'Leona']).melee?.w < 0 && !ids('Ahri', 'mid', ['Darius', 'Vi', null, 'Jinx', 'Leona']).melee);
+  for (const id of ['crowded', 'distant', 'melee']) assert.equal(ids('Amumu', 'jungle', ['Ornn', null, null, null, null])[id], undefined, 'mới biết một đồng đội thì chưa kết luận');
+});

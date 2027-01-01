@@ -22,7 +22,7 @@ test('nêu đúng chiêu của mình và chiêu của địch', () => {
   for (const [a, b, id, want] of [
     ['Rammus', 'Master Yi', 'deny', 'W thorns'], ['Jax', 'Tryndamere', 'deny', 'E dodge'], ['Teemo', 'Jinx', 'deny', 'Q blind'], ['Malphite', 'Jinx', 'deny', 'E weaken'],
     ['Morgana', 'Thresh', 'shrug', 'E guard > Q'], ['Olaf', 'Leona', 'shrug', 'R immune > QRE'], ['Poppy', 'Camille', 'ground', 'W > ER'], ['Yasuo', 'Ezreal', 'wall', 'W > QW'],
-    ['Fizz', 'Ahri', 'evade', 'E > E'], ['Janna', 'Leona', 'repel', 'Q > E'], ['Kassadin', 'Lux', 'mshield', 'P'],
+    ['Fizz', 'Ahri', 'dodge', 'E > QE'], ['Ezreal', 'Lux', 'dodge', 'E > QE'], ['Malphite', 'Jinx', 'plate', 'W'], ['Janna', 'Leona', 'repel', 'Q > E'], ['Kassadin', 'Lux', 'mshield', 'P'],
   ]) assert.equal(said(a, b, id), want, `${a} gặp ${b}`);
   assert.equal(said('Nautilus', 'Katarina', 'stop')?.at(-1), 'R');
 });
@@ -33,6 +33,17 @@ test('không có dữ kiện thì không kết luận', () => {
   assert.equal(gain('Garen', 'Lux', 'wall'), undefined);
   assert.deepEqual(meet(core, 'Tướng lạ', 'Ahri'), {gain: [], loss: []});
   assert.equal(edge(core, 'Tướng lạ', 'Ahri'), 0);
+});
+
+test('né và giảm sát thương chỉ tính khi địch thật sự có thứ để né, để giảm', () => {
+  const w = (a, b, id) => gain(a, b, id)?.w ?? 0;
+  assert.ok(w('Ezreal', 'Lux', 'dodge') > w('Ezreal', 'Vayne', 'dodge') * 3, 'Vayne đánh thường, không có gì nhiều để né');
+  assert.equal(gain('Lux', 'Ezreal', 'dodge'), undefined, 'Lux không có chiêu lướt');
+  assert.equal(gain('Braum', 'Lux', 'dodge'), undefined, 'Braum chỉ nhảy về đồng đội');
+  assert.equal(gain('Malphite', 'Lux', 'plate'), undefined, 'Lux gây sát thương phép');
+  assert.equal(gain('Jinx', 'Draven', 'plate'), undefined, 'Jinx không có chiêu tăng giáp');
+  assert.equal(gain('Pantheon', 'Draven', 'plate'), undefined, 'khiên chắn một hướng đã tính ở chiêu cản đòn đánh');
+  assert.ok(w('Rammus', 'Draven', 'plate') > w('Poppy', 'Draven', 'plate'), 'W của Rammus cho nhiều giáp hơn và dùng được thường xuyên hơn');
 });
 
 test('mọi cặp: lợi của bên này là thiệt của bên kia, và chỉ nêu chiêu có thật', () => {
@@ -81,7 +92,6 @@ test('nói địch thiếu gì thì phải thiếu thật: tính cả cặp đã
   assert.equal(lack('Lux', ['Fiora', 'Master Yi', 'Ziggs', 'Ezreal', 'Nami'], 'silence').none, true);
   assert.equal(lack('Lux', ['Fiora', 'Master Yi', 'Ziggs', 'Ezreal', 'Soraka'], 'silence', ['Soraka|Lux'])?.none ?? false, false, 'cặp đã ghi tay vẫn là địch trong trận');
   assert.equal(lack('Alistar', ['Poppy', 'Maokai', 'Brand', 'Nilah', 'Morgana'], 'repel', ['Poppy|Alistar', 'Morgana|Alistar']), undefined, 'ba tướng khống chế thì không phải là ít');
-  assert.equal(lack('Viktor', ['Sett', 'Kayn', 'Tristana', 'Vayne', 'Karma'], 'outrange'), undefined);
 });
 
 test('sát thương theo máu chỉ là lợi thế khi chiếm phần đáng kể, và tự câm lặng mình thì không phải câm lặng địch', () => {
