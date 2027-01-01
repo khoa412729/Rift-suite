@@ -279,7 +279,7 @@ const AMBESSA = [
   {id: 'Ambessa 26', group: 'Ambessa, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: pack(TEAMS.control), other: pack(STILL), want: (o, p) => o.frame !== p.frame},
   {id: 'Ambessa 27', group: 'Ambessa, giao tranh', say: 'Đồng đội là Lulu: không nhắc tăng tốc độ đánh, vì sát thương đến từ chiêu', d: pack({}), want: o => !/tốc độ đánh/.test(o.brief)},
   {id: 'Ambessa 28', group: 'Ambessa, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [pack({}), pack(TEAMS.tanks), prowl({})], want: o => !/Ambessa/.test(o.brief.replace(/Ambessa, (đường|đi) /, ''))},
-  {id: 'Ambessa 29', group: 'Ambessa ở đội địch', say: 'Gặp Ambessa: lướt được sau mỗi chiêu nên không nói là không có chiêu thoát, và phải nhắc W chặn khống chế', d: top('Ambessa'), want: o => !/Ambessa không có chiêu/.test(o.brief) && names(o.early, 'Ambessa', 'W')},
+  {id: 'Ambessa 29', group: 'Ambessa ở đội địch', say: 'Gặp Ambessa: lướt được sau mỗi chiêu nên không nói là không có chiêu thoát, và phải nhắc W chặn khống chế', d: top('Ambessa'), want: o => !/Ambessa không có chiêu/.test(o.brief) && names(o.brief, 'Ambessa', 'W')},
 ];
 const AMBESSA_LIVE = [
   {id: 'Ambessa 40', group: 'Ambessa, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: pack(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(o.now, 'Malphite', 'R')},

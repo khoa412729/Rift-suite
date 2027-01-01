@@ -804,6 +804,8 @@ Năm đề được sửa vì chấm nhầm. Đề 12 và 13 đạt nhầm nhờ
 - Aurelion Sol, Teemo và Ziggs có chiêu lướt nên bỏ thẻ "không có chiêu cơ động".
 - Hang hẹp chỉ tính chiêu cuối khống chế thật, mạnh nhất đứng trước. "Khó đẩy lính" chỉ nói khi đối thủ dọn lính nhanh hơn. "Mối đe dọa lớn nhất" chỉ dùng cho đúng người đó. Tướng mạnh về cuối trận mà đã mạnh thì không còn lời dặn gây áp lực từ đầu trận. Tướng có chiêu soi bản đồ vẫn được nhắc Mắt Kiểm Soát.
 
+Đề Ambessa 29 được sửa: nó đòi phần đi đường của Aatrox phải chờ chiêu 2 của Ambessa, nhưng chiêu 1 của Aatrox chỉ hất tung trong chốc lát và vẫn gây đủ sát thương qua khiên. Lời nhắc này nay nằm ở phần giao tranh, lúc dùng chiêu 2 của Aatrox.
+
 Sửa luật khắc chế nên tính lại trọng số bằng `lab/fit.mjs`. Trên 111 cặp khắc chế để riêng, xếp hạng 0,650 thành 0,659 và đúng chiều 0,694 thành 0,685; trên 216 cặp phối hợp, xếp hạng 0,728 thành 0,729.
 
 ## Luật giữ hướng
