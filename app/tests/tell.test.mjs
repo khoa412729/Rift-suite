@@ -192,3 +192,24 @@ test('xạ thủ có bẫy: nhiều người áp sát thì đặt bẫy dưới 
 test('xạ thủ có bẫy đi cùng người chỉ khống chế chắc bằng chiêu cuối nhưng có chiêu móc: nối theo chiêu móc từ đầu trận', () => {
   const l = early('Jhin', 'Lulu', {}, {support: 'Nautilus'}); assert.ok(l.includes('Nautilus kéo bằng Q, bạn đặt bẫy W tiếp.'), l.join(' | '));
 });
+
+const CAM = (baron, foes = {}, me = 'Camille') => makePlan(data, draft({lane: 'baron', me, allies: {jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron, jungle: 'Lee Sin', mid: 'Ahri', dragon: 'Ashe', support: 'Nami', ...foes}}));
+const told = m => m.phases.flatMap(p => p.lines);
+test('chiêu cuối nhốt mục tiêu: nói nhốt ai và vì sao, không dặn để dành né chiêu', () => {
+  for (const [dragon, why] of [['Ashe', /địch đứng cạnh bị đẩy ra ngoài/], ["Kai'Sa", /Kai'Sa còn E cũng không ra được/]]) {
+    const l = told(CAM('Garen', {dragon})), cage = l.filter(t => /nhốt lại bằng R/.test(t)); assert.equal(cage.length, 1, l.join(' | ')); assert.match(cage[0], why); assert.ok(wordCount(cage[0]) <= 25);
+    assert.ok(!l.some(t => /Dùng R đúng lúc .* né/.test(t)), l.join(' | ')); assert.ok(l.some(t => /móc E vào tường gần/.test(t)), l.join(' | '));
+  }
+});
+test('chiêu cuối nhốt mục tiêu gặp Malphite: một câu nói cả hai việc, nhảy vào nhốt đúng lúc đó để né luôn', () => {
+  const l = told(CAM('Malphite', {dragon: "Kai'Sa"})).filter(t => /nhốt/.test(t)); assert.ok(l.includes("Dùng R nhảy vào nhốt Kai'Sa đúng lúc Malphite dùng R: vừa né được chiêu này, vừa giữ Kai'Sa lại."), l.join(' | '));
+});
+test('người đẩy lẻ có chiêu nhốt thì tới giao tranh để bắt người, trừ khi thắng được đường của mình; người không có chiêu nhốt vẫn đẩy lẻ', () => {
+  assert.match(CAM('Garen').task.title, /^Kết liễu /); assert.equal(CAM('Kayle').task.title, 'Đẩy đường xa'); assert.equal(CAM('Garen', {}, 'Fiora').task.title, 'Đẩy đường xa');
+});
+test('hai đòn cường hóa phải chờ nhịp: mỗi loại đối thủ một cách nói', () => {
+  const start = foe => CAM(foe).phases[0].lines.join(' | ');
+  assert.match(start('Teemo'), /Chờ Teemo dùng Q rồi mới đánh hai đòn Q của bạn: chiêu này làm đòn đánh của bạn trượt/);
+  assert.match(start('Olaf'), /chờ một nhịp rồi đánh đòn thứ hai: đòn này gây sát thương chuẩn, giáp của Olaf không cản được/);
+  assert.match(start('Kennen'), /nửa ngoài vùng chiêu/); assert.match(start('Ornn'), /Từ cấp 5, nhốt Ornn bằng R/);
+});

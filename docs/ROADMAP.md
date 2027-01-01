@@ -29,9 +29,9 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 
 **Quyết định của chủ dự án sau [#80](https://github.com/khoa412729/Rift-suite/pull/80).** Tạm dừng trang bị tại `95fe22e` ([CI sau gộp](https://github.com/khoa412729/Rift-suite/actions/runs/52873935674) đạt 4/4). Sau khi Riot phát hành bản 8.0 của Tốc Chiến, xử lý chung [các tồn đọng trang bị đã ghi trong Core](../core/README.md#giới-hạn-dữ-liệu-trang-bị-trước-80) với thay đổi của bản mới. Đo lại độ bao phủ, kiểm các cơ chế còn ước lượng và tương tác nhiều món. Giữ mốc 1.367/1.367 theo hướng thực tế và 1.365/1.367 theo cách chấm cũ để đối chiếu.
 
-**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard, Blitzcrank, Brand, Braum và Caitlyn còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
+**Các tướng đã làm trọn cũng được làm lại trang bị sau 8.0** (chủ dự án quyết định ngày 31/12/2026): Aatrox, Ahri, Akali, Master Yi, Yuumi, cùng với Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard, Blitzcrank, Brand, Braum, Caitlyn và Camille còn chưa làm phần này. Thứ tự: đưa thay đổi của 8.0 vào Core, xử lý phần trang bị chung ở trên, rồi tới từng tướng. Với mỗi tướng:
 - Xem lại bộ đồ gốc, giày, ngọc, phép, bộ khi thắng thế, khi thua thế và bộ thứ hai theo 8.0.
-- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard, Blitzcrank, Brand, Braum và Caitlyn cần viết đề mới.
+- Xem lại các đề trang bị cũ trước khi chấm: món bị xóa hay đổi tác dụng thì sửa đề kèm lý do. Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol, Aurora, Bard, Blitzcrank, Brand, Braum, Caitlyn và Camille cần viết đề mới.
 - Chấm lại cả đề trước trận và trong trận, vì câu mua món tiếp theo cũng đổi theo.
 
 ### Kiểm định Core từ #63 (30/12/2026, giờ Việt Nam)
@@ -125,7 +125,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Akshan, Alistar, Ambessa, Amumu, Annie, Ashe, Aurelion Sol và Aurora ở chặng 8 làm xong cùng ngày, trừ trang bị.
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
-- Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Caitlyn đã xong, kế tiếp là Camille.
+- Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Caitlyn và Camille đã xong, kế tiếp là Cho'Gath.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -668,6 +668,7 @@ Cách làm cho mỗi tướng:
 | Brand (giữa, rừng, hỗ trợ) | 37/37 | 27/27 | Đề riêng, lần chấm đầu: 11/28 và 3/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Braum (hỗ trợ) | 40/40 | 27/27 | Đề riêng, lần chấm đầu: 10/28 và 6/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Caitlyn (Rồng) | 42/42 | 27/27 | Đề riêng, lần chấm đầu: 14/29 và 7/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Camille (Baron) | 45/45 | 26/26 | Đề riêng, lần chấm đầu: 23/28 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -987,3 +988,13 @@ Ba đề được sửa. Đề 15 thêm điều kiện dùng chiêu cuối từ 
 - Một câu về lối đánh bị cắt cụt ("Phía sau khi địch đang lấy Rồng.") khi đội không có ai áp sát được, nay đã trọn câu.
 
 Bốn đề được sửa. Đề 1 xếp nhầm Draven rồi Kog'Maw vào nhóm đánh gần hơn hẳn, nay dùng Sivir. Đề 9 cấm cả chiêu cuối của Sona, trong khi chiêu đó làm choáng thật. Đề 10 chấm nhầm chiêu của người khác. Đề 29 có cả Akshan ở đường giữa, nơi không gặp Caitlyn, nay thay bằng một cặp đường Rồng có Leona. Hàm chấm chung trước đây tính "bạn đặt bẫy" là việc của đồng đội. Hai câu viết sẵn cũng được sửa: cặp Caitlyn và Jinx, và lý do chọn trước Zeri (tầm đánh của Zeri xa hơn Caitlyn).
+
+**Camille đã làm đổi những gì cho cả suite:**
+
+- Chiêu cuối chọn một tướng rồi nhốt lại (`cageOf`) chỉ còn một việc: bắt mục tiêu. App nói nhốt ai, ngay sau khống chế nào, và vì sao không phải đợi người đó dùng hết chiêu thoát. Trước đây app vừa bảo đợi mục tiêu lướt, vừa bảo để dành chiêu này để né cả chiêu nhỏ. Nay chỉ khi địch mở giao tranh bằng chiêu cuối như Malphite, app mới nhắc né, và gộp vào cùng một câu: nhảy vào nhốt mục tiêu đúng lúc đó.
+- Người đẩy lẻ có chiêu nhốt thì được giao việc tới giao tranh để bắt người. Chỉ khi thắng được đường của mình, như khi gặp Kayle hay Sion, app mới giao việc đẩy lẻ. Trước đây trận nào app cũng bảo đẩy lẻ. Người đẩy lẻ khác không đổi.
+- Hai đòn cường hóa mà đòn sau phải chờ một nhịp (`paced`) có câu riêng cho từng loại đối thủ: chờ địch dùng chiêu gây mù hoặc né đòn, nhấn vào sát thương chuẩn trước người nhiều giáp, hoặc đánh xong thì lùi.
+- Chiêu chỉ mạnh ở nửa ngoài (`outer`) không còn được dặn nối ngay sau khi áp sát. Trước địch đánh xa, app nhắc canh cho địch nằm ở nửa ngoài.
+- Chiêu phải móc vào địa hình thì câu giao tranh nói luôn là móc vào tường gần mục tiêu.
+- Đường hai người luôn có ít nhất một câu nói dùng chiêu nào của mình lên ai, kể cả khi câu đầu chỉ dặn né.
+- Core có thêm hai từ `paced` và `scatter` (đẩy mọi địch khác ra khỏi chỗ mục tiêu).

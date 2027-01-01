@@ -438,7 +438,7 @@ const ASHE_LIVE = [
 ];
 
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], Aurora: ['mid'], Bard: ['support'], Blitzcrank: ['support'], Brand: ['mid', 'jungle', 'support'], Braum: ['support'], Caitlyn: ['dragon'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], Aurora: ['mid'], Bard: ['support'], Blitzcrank: ['support'], Brand: ['mid', 'jungle', 'support'], Braum: ['support'], Caitlyn: ['dragon'], Camille: ['baron'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
 // Aurelion Sol phun Q liên tục hơn ba giây: bị khống chế là mất chiêu, dừng ở người đầu tiên nên lính cũng chắn. W bay xa, vừa để thoát vừa để giữ Q không hết giờ. E hút địch vào giữa, R choáng cả nhóm. Bụi Sao tích suốt trận nên đầu trận yếu, càng về cuối càng mạnh. Trang bị để tới sau bản 8.0.
 const star = (foe, mates) => clash('Aurelion Sol', 'mid', {mid: foe}, mates), sky = (t, mates) => clash('Aurelion Sol', 'mid', t, mates);
@@ -808,4 +808,52 @@ const CAITLYN_LIVE = [
   {id: 'Caitlyn 48', group: 'Caitlyn, trong trận', say: 'Zed, Camille và Kha\'Zix vắng mặt: không còn dặn đề phòng họ khi ngắm R', d: scope(RAID), live: {away: ['Zed', 'Camille', "Kha'Zix"]}, want: o => !/Zed|Camille|Kha'Zix/.test(o.fight)},
 ];
 
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...AURORA, ...BARD, ...BLITZ, ...BRAND, ...BRAUM, ...CAITLYN, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...AURORA_LIVE, ...BARD_LIVE, ...BLITZ_LIVE, ...BRAND_LIVE, ...BRAUM_LIVE, ...CAITLYN_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+// Camille. Core: Q là hai đòn đánh cường hóa, đòn thứ hai chờ một nhịp mới đủ mạnh và gây sát thương chuẩn, nên ai né đòn hay gây mù thì cản được; W chỉ hồi máu và làm chậm khi trúng nửa ngoài; E phải móc vào địa hình rồi mới lướt tới làm choáng, nên không kịp dùng để né.
+// R nhảy vào một tướng, lúc nhảy không thể bị chọn làm mục tiêu, rồi nhốt tướng đó trong một vùng: có chiêu lướt cũng không ra được. Nội tại cho lá chắn khi đánh trúng tướng. Trang bị để tới sau bản 8.0 nên bộ này không hỏi.
+const hinge = (foe, mates) => clash('Camille', 'baron', {baron: foe}, mates), steel = (t, mates) => clash('Camille', 'baron', t, mates);
+/** Bảo dùng E để né: E cần móc tường trước nên không kịp. */
+const HOOKDODGE = /(?<!\p{L})[Dd]ùng E(?: của bạn)? (?:để )?né|[Gg]iữ E(?: của bạn)? để né/u, CAGE = /nhốt|giam|khóa|không (?:thể )?(?:thoát|ra)/;
+const CAMILLE = [
+  {id: 'Camille 1', group: 'Camille, đi đường', say: 'Jax: E né đòn đánh, gồm cả hai đòn Q, phải nhắc E', d: hinge('Jax'), want: o => names(o.early, 'Jax', 'E')},
+  {id: 'Camille 2', group: 'Camille, đi đường', say: 'Teemo: Q gây mù làm hỏng đòn Q, phải nhắc Q', d: hinge('Teemo'), want: o => names(o.early, 'Teemo', 'Q')},
+  {id: 'Camille 3', group: 'Camille, đi đường', say: 'Fiora: W đỡ được cú choáng của E, phải chờ W', d: hinge('Fiora'), want: o => names(o.early, 'Fiora', 'W')},
+  {id: 'Camille 4', group: 'Camille, đi đường', say: 'Poppy: W cấm lướt, phải chờ W rồi mới dùng E', d: hinge('Poppy'), want: o => names(o.early, 'Poppy', 'W') && key('E').test(o.early)},
+  {id: 'Camille 5', group: 'Camille, đi đường', say: 'Renekton: W làm choáng, nhắm thẳng nên không né được, phải nhắc W', d: hinge('Renekton'), want: o => names(o.early, 'Renekton', 'W')},
+  {id: 'Camille 6', group: 'Camille, đi đường', say: 'Darius: nhắc cú kéo E hoặc vòng chém Q', d: hinge('Darius'), want: o => names(o.early, 'Darius', 'EQ')},
+  {id: 'Camille 7', group: 'Camille, đi đường', say: 'Sett: nhắc cú kéo choáng E hoặc W', d: hinge('Sett'), want: o => names(o.early, 'Sett', 'EW')},
+  {id: 'Camille 8', group: 'Camille, đi đường', say: 'E phải móc vào tường trước nên không bao giờ dặn dùng E để né', each: ['Darius', 'Sett', 'Jax', 'Aatrox', 'Kennen', 'Garen', 'Dr. Mundo'].map(n => hinge(n)), want: o => !HOOKDODGE.test(ours(o.brief))},
+  {id: 'Camille 9', group: 'Camille, đi đường', say: 'Garen, Nasus, Darius không có chiêu thoát: không dặn chờ họ lướt, có nói dùng chiêu nào của mình', each: ['Garen', 'Nasus', 'Darius'].map(n => hinge(n)), want: o => !/(Garen|Nasus|Darius) [^.,]*lướt/.test(o.early) && ['Q', 'W', 'E'].some(k => key(k).test(ours(o.early)))},
+  {id: 'Camille 10', group: 'Camille, đi đường', say: 'Có trận nói về đòn Q thứ hai: chờ một nhịp rồi mới đánh', each: ['Garen', 'Nasus', 'Sett'].map(n => hinge(n)), want: o => says(o.early, key('Q'), /thứ hai|lần hai|lượt sau|nhịp/)},
+  {id: 'Camille 11', group: 'Camille, đi đường', say: 'Nói tới W của mình khi đi đường thì phải nói trúng bằng nửa ngoài', each: ['Garen', 'Nasus', 'Darius', 'Sett', 'Dr. Mundo', 'Kennen'].map(n => hinge(n)), want: o => !key('W').test(ours(o.early)) || /nửa ngoài|rìa ngoài/.test(o.early)},
+  {id: 'Camille 12', group: 'Camille, đi đường', say: 'Hai đối thủ khác nhau thì câu dặn về chiêu của mình khác nhau', d: hinge('Garen'), other: hinge('Jax'), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+  {id: 'Camille 13', group: 'Camille, đường và rừng', say: 'Rừng nhà tới gank: nói Vi dùng chiêu gì và mình nối gì', d: hinge('Garen'), want: o => /gank/.test(o.brief) && names(o.brief, 'Vi', 'QR')},
+  {id: 'Camille 14', group: 'Camille, đi đường', say: 'Tryndamere, Olaf: chiêu cuối làm hỏng lúc kết liễu hoặc khống chế, phải nhắc R', each: ['Tryndamere', 'Olaf'].map(n => hinge(n)), want: o => names(o.brief, 'Tryndamere', 'R') || names(o.brief, 'Olaf', 'R')},
+
+  {id: 'Camille 15', group: 'Camille, nhiệm vụ', say: 'Tuyến sau mỏng, không có chiêu thoát: hạ người ở tuyến sau, khóa bằng R', d: steel(STILL), want: o => /Annie|Ashe|Soraka/.test(o.title) && key('R').test(o.fight)},
+  {id: 'Camille 16', group: 'Camille, nhiệm vụ', say: 'Năm tướng đỡ đòn: không giao việc hạ mục tiêu mỏng ở tuyến sau', d: steel(TEAMS.tanks), want: o => !/Kết liễu/.test(o.title) && !/mục tiêu mỏng/i.test(o.fight)},
+
+  {id: 'Camille 17', group: 'Camille, giao tranh', say: 'R nhốt một tướng: nói rõ dùng lên ai', each: [steel({}), steel(STILL), steel(TEAMS.kiting)], want: o => says(ours(o.fight), key('R'))},
+  {id: 'Camille 18', group: 'Camille, giao tranh', say: 'Xạ thủ có chiêu thoát vẫn không ra khỏi vùng R: nói R nhốt người đó lại', d: steel(TEAMS.kiting), want: o => says(o.fight, key('R'), CAGE)},
+  {id: 'Camille 19', group: 'Camille, giao tranh', say: 'E phải có tường ở gần: có chỗ nhắc điều này', each: [steel({}), steel(STILL), steel(TEAMS.kiting)], want: o => /tường|địa hình/.test(o.brief)},
+  {id: 'Camille 20', group: 'Camille, giao tranh', say: 'Địch nhiều khống chế: nêu chiêu khống chế phải chờ hoặc tránh', d: steel(TEAMS.control), want: o => LOCKS.some(([who, k]) => names(o.fight, who, k))},
+  {id: 'Camille 21', group: 'Camille, giao tranh', say: 'Poppy: W cấm lướt, phải được nhắc', d: steel({jungle: 'Poppy'}), want: o => names(o.fight, 'Poppy', 'W')},
+  {id: 'Camille 22', group: 'Camille, giao tranh', say: 'Morgana: E chặn cú choáng, phải được nhắc', d: steel({support: 'Morgana'}), want: o => names(o.brief, 'Morgana', 'E')},
+  {id: 'Camille 23', group: 'Camille, giao tranh', say: 'Zilean, Kayle: R cứu người sắp bị hạ gục, phải được nhắc', each: [steel({support: 'Zilean'}), steel({mid: 'Kayle'})], want: o => names(o.brief, 'Zilean', 'R') || names(o.brief, 'Kayle', 'R')},
+  {id: 'Camille 24', group: 'Camille, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: steel(TEAMS.control), other: steel(STILL), want: (o, p) => o.frame !== p.frame},
+  {id: 'Camille 25', group: 'Camille, phối hợp', say: 'Galio bay theo người đã áp sát: nói Galio dùng R', d: steel({}, {mid: 'Galio'}), want: o => names(o.brief, 'Galio', 'R')},
+  {id: 'Camille 26', group: 'Camille, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [steel({}), steel(TEAMS.tanks), steel(STILL)], want: o => !/Camille/.test(o.brief.replace(/Camille, (đường|đi) /, ''))},
+  {id: 'Camille 27', group: 'Camille ở đội địch', say: 'Đi đường gặp Camille: nhắc E làm choáng, W ở nửa ngoài, hoặc đòn Q thứ hai', d: top('Camille'), want: o => names(o.early, 'Camille', 'EWQ')},
+  {id: 'Camille 28', group: 'Camille ở đội địch', say: 'Xạ thủ gặp Camille: nhắc R nhốt hoặc E lao tới', d: bow({baron: 'Camille', dragon: 'Jhin', support: 'Soraka'}), want: o => names(o.brief, 'Camille', 'ER')},
+];
+const CAMILLE_LIVE = [
+  {id: 'Camille 40', group: 'Camille, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: steel(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(o.now, 'Malphite', 'R')},
+  {id: 'Camille 41', group: 'Camille, trong trận', say: 'Jax mạnh: chờ E né đòn', d: hinge('Jax'), live: {foe: 'Jax'}, want: o => names(o.now, 'Jax', 'E')},
+  {id: 'Camille 42', group: 'Camille, trong trận', say: 'Poppy mạnh: chờ W cấm lướt', d: hinge('Poppy'), live: {foe: 'Poppy'}, want: o => names(o.now, 'Poppy', 'W')},
+  {id: 'Camille 43', group: 'Camille, trong trận', say: "Kai'Sa mạnh: dùng R của mình nhốt lại, hoặc nhắc đúng chiêu của Kai'Sa", d: steel({}), live: {foe: "Kai'Sa"}, want: o => names(o.now, "Kai'Sa", 'ER') || says(o.now, key('R'), CAGE)},
+  {id: 'Camille 44', group: 'Camille, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh và người khống chế giúp mình', d: steel({}), live: {self: 'behind'}, want: o => /Garen/.test(o.now) && /Vi|Orianna|Lulu/.test(o.now)},
+  {id: 'Camille 45', group: 'Camille, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình, có nhắc chiêu', d: steel({}), live: {self: 'ahead'}, want: o => ['Q', 'W', 'E', 'R'].some(k => key(k).test(ours(o.now)))},
+  {id: 'Camille 46', group: 'Camille, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: steel(TEAMS.tanks), other: steel(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  {id: 'Camille 47', group: 'Camille, trong trận', say: 'Kém hai người: thoát bằng E qua tường, không mở giao tranh', d: steel({}), live: {away: ['Vi', 'Orianna']}, want: o => key('E').test(o.fight) && !/[Mm]ở giao tranh/.test(o.fight)},
+];
+
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...AURORA, ...BARD, ...BLITZ, ...BRAND, ...BRAUM, ...CAITLYN, ...CAMILLE, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...AURORA_LIVE, ...BARD_LIVE, ...BLITZ_LIVE, ...BRAND_LIVE, ...BRAUM_LIVE, ...CAITLYN_LIVE, ...CAMILLE_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

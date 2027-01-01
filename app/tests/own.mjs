@@ -10,7 +10,7 @@ import {evaluate, explain, view} from '../src/advise.js';
 import {runLive} from '../src/live.js';
 import {leansOnAttacks} from '../../lab/fight.js';
 import {attaches, leaveOf} from '../../lab/aid.js';
-import {role} from '../../lab/role.js';
+import {role, sides} from '../../lab/role.js';
 import {styleOf} from '../../lab/clash.js';
 import {unit} from '../../lab/unit.js';
 
@@ -32,8 +32,8 @@ const shown = m => [
 /** Kiểm mọi luật cho một nửa số tướng: `part` 0 hoặc 1, lấy xen kẽ để hai nửa luôn gần bằng nhau. */
 export const rules = part => { for (const me of DONE.filter((_, i) => i % 2 === part)) {
   const all = matches(me, 90), core = coreOf(data), rides = attaches(core, me), melee = unit(core, me, []).range < 380;
-  // Người gây sát thương đều từ xa có hơn nửa sát thương từ đòn đánh, nên lời dặn ngừng đánh thường vẫn đúng với họ.
-  const hits = Object.keys(data.builds[me]).some(l => LANES.includes(l) && styleOf(core, me, l) === 'shoot') || leansOnAttacks(core, me);
+  // Người gây sát thương đều từ xa, và người đẩy lẻ đánh gần như Camille, có hơn nửa sát thương từ đòn đánh (tính cả đòn cường hóa), nên lời dặn ngừng đánh thường vẫn đúng với họ.
+  const hits = Object.keys(data.builds[me]).some(l => LANES.includes(l) && styleOf(core, me, l) === 'shoot') || leansOnAttacks(core, me) || LANES.some(l => data.builds[me][l] && sides(core, me, l));
   test(`${me}: việc của bạn trong trận không phải một câu dùng cho mọi trận`, () => {
     const jobs = new Map();
     for (const m of all) { const j = m.plan.job; jobs.set(j, (jobs.get(j) ?? 0) + 1); }
