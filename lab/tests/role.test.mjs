@@ -103,3 +103,33 @@ test('thứ hạng sát thương để xếp đồ lấy trung bình khi bằng 
   assert.ok(!all.some(x => x.force === now.force));
   assert.equal(damageRank(patch, 'Ahri', 'mid'), all.filter(x => x.force < now.force).length / all.length);
 });
+
+test('cân bằng sát thương: đội càng lệch thì người bù càng đáng, người làm lệch thêm càng bị trừ; đội đã cân thì gần như không tính', () => {
+  const w = (me, lane, mates) => { const x = ids(me, lane, mates); return (x.magic ?? x.physical ?? x.surplus)?.w ?? 0; };
+  const red = ['Darius', 'Lee Sin', null, 'Jinx', 'Pyke'], even = ['Darius', 'Amumu', null, 'Jinx', 'Lux'];
+  assert.ok(w('Syndra', 'mid', red) > 1.5 && w('Zed', 'mid', red) < -1.5, `${w('Syndra', 'mid', red)} ${w('Zed', 'mid', red)}`);
+  assert.ok(w('Syndra', 'mid', red) > w('Syndra', 'mid', even) + 1 && w('Zed', 'mid', even) > w('Zed', 'mid', red) + 1);
+  assert.ok(w('Zed', 'mid', ['Garen', 'Amumu', null, 'Ziggs', 'Lux']) > 0, 'đội toàn sát thương phép thì người sát thương vật lý được cộng');
+  assert.ok(ids('Zed', 'mid', red).surplus.lean > 0.15, 'đội đã lệch sẵn');
+  const two = ids('Jayce', 'mid', ['Mordekaiser', 'Amumu', null, null, null]), four = ids('Jayce', 'mid', ['Mordekaiser', 'Amumu', null, 'Ziggs', 'Lux']);
+  assert.ok(two.physical.w > 0 && two.physical.w < 1.3 && four.physical.w > two.physical.w + 1, `hai đồng đội cùng loại chưa phải cả đội đã lệch: ${two.physical.w} ${four.physical.w}`);
+});
+
+test('tướng đánh gần thứ tư bị trừ; tướng đánh xa vào cùng chỗ đó thì không', () => {
+  const close = ['Darius', 'Vi', null, 'Jinx', 'Leona'];
+  assert.ok(ids('Yasuo', 'mid', close).melee?.w < 0 && !ids('Ahri', 'mid', close).melee);
+  assert.equal(ids('Yasuo', 'mid', ['Darius', 'Vi', null, 'Jinx', 'Lux']).melee, undefined, 'mới là người đánh gần thứ ba');
+  assert.equal(ids('Yasuo', 'mid', ['Darius', 'Vi', null, null, null]).melee, undefined, 'mới biết hai đồng đội thì chưa kết luận');
+});
+
+test('kết luận về đội không phụ thuộc thứ tự nhập đồng đội, và không có giá trị hỏng ở đội hình bất kỳ', () => {
+  const names = Object.keys(data.champions); let x = 7;
+  const draw = n => (x = (x * 48271) % 2147483647) % n;
+  for (let t = 0; t < 400; t++) {
+    const pool = names.slice(), take = () => pool.splice(draw(pool.length), 1)[0], lane = LANES[draw(5)], me = {name: take(), lane};
+    const mates = LANES.filter(l => l !== lane).filter(() => draw(5)).map(l => ({name: take(), lane: l})), foes = LANES.filter(() => draw(2)).map(l => ({name: take(), lane: l}));
+    const show = l => joins(core, me, l, foes).map(r => `${r.id} ${r.w.toFixed(6)}`).sort(), one = show(mates);
+    assert.deepEqual(show(mates.slice().reverse()), one);
+    assert.ok(one.every(s => Number.isFinite(Number(s.split(' ').pop())) && Math.abs(Number(s.split(' ').pop())) < 12), `${me.name} ${JSON.stringify(mates)}: ${one}`);
+  }
+});

@@ -66,7 +66,8 @@ const ANSWER = {reach: 'Cản được lối áp sát của địch.', far: 'Áp
 export const joinText = {
   guard: x => ['plus', `Bảo vệ được ${x.whom} trước ${join(x.who.slice(0, 3))}.`], style: x => ['style', `Phù hợp lối ${WAY[x.way]} của đội.`], answer: x => ['answer', ANSWER[x.way]],
   frontopen: () => ['need', 'Bổ sung tướng đỡ đòn và mở giao tranh cho đội.'], front: () => ['need', 'Bổ sung tướng đỡ đòn cho đội.'], open: () => ['need', 'Bổ sung tướng mở giao tranh cho đội.'], nofront: () => ['minus', 'Đội vẫn chưa có tướng đỡ đòn.'],
-  magic: () => ['need', 'Bổ sung sát thương phép cho đội.'], physical: () => ['need', 'Bổ sung sát thương vật lý cho đội.'], surplus: x => ['minus', `Đội đã thiên về sát thương ${x.type === 'physical' ? 'vật lý' : 'phép'}, địch dễ chống đỡ.`],
+  magic: () => ['need', 'Bổ sung sát thương phép cho đội.'], physical: () => ['need', 'Bổ sung sát thương vật lý cho đội.'], surplus: x => ['minus', `Đội ${x.lean > 0.15 ? 'đã' : x.lean > 0.03 ? 'hơi' : 'sẽ'} thiên về sát thương ${x.type === 'physical' ? 'vật lý' : 'phép'}, địch dễ chống đỡ.`],
+  melee: () => ['minus', 'Đội nhiều tướng đánh gần, dễ bị địch giữ khoảng cách.'],
   steady: () => ['need', 'Bổ sung sát thương liên tục để hạ tướng đỡ đòn.'], frail: () => ['minus', 'Đội đã nhiều tướng mỏng, kém cơ động.'], lock: () => ['need', 'Bổ sung khống chế cho đội.'],
   melt: x => ['plus', `Hạ được tướng đỡ đòn: ${join(x.who.slice(0, 3))}.`], blunt: () => ['minus', 'Địch nhiều tướng đỡ đòn, khó hạ gục.'],
   kite: () => ['answer', 'Giữ được khoảng cách với đội hình đánh gần.'], brittle: () => ['minus', 'Phải áp sát nhiều tướng bền.'], weak: () => ['answer', 'Địch ít sát thương, ít rủi ro khi áp sát.'], sturdy: () => ['answer', 'Đủ bền trước đội hình dồn sát thương.'],

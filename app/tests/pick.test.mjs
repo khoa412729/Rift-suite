@@ -281,3 +281,28 @@ test('người có chiêu móc giữ chân địch bằng chiêu móc, không ph
   const all = ['Ahri', 'Yasuo', 'Zed', 'Fizz'].flatMap(mid => scorePick(data, draft({lane: 'support', allies: {dragon: 'Jinx'}, enemies: {baron: 'Camille', jungle: "Kha'Zix", mid, dragon: 'Ezreal', support: 'Rakan'}}), 'Blitzcrank').reasons.map(x => x.text)).concat(r);
   assert.ok(all.some(t => /Q giữ chân|giữ chân địch bằng Q/.test(t)), all.join('\n'));
 });
+
+test('câu về đội khớp với điểm: khoản trừ nói điều thiếu, khoản cộng nói điều được bổ sung, ở đội hình bất kỳ', () => {
+  const seen = new Set();
+  for (let seed = 1; seed <= 250; seed++) {
+    const d = randomDraft(seed), r = scorePick(data, d, d.me ?? Object.values(d.allies).find(Boolean) ?? 'Ahri');
+    for (const x of r.reasons.filter(x => ['magic', 'physical', 'surplus', 'melee'].includes(x.id))) {
+      seen.add(x.id);
+      assert.equal(x.score > 0, ['magic', 'physical'].includes(x.id), `${seed} ${x.id} ${x.score}`);
+      assert.ok(wordCount(x.text) <= 25 && /thiên về|đánh gần/.test(x.text) === x.score < 0, x.text);
+    }
+  }
+  assert.ok(seen.has('surplus') && (seen.has('magic') || seen.has('physical')), [...seen].join());
+});
+
+test('câu "đã thiên về" chỉ nói khi đội đang lệch sẵn; người mới vào làm lệch thì nói "sẽ"', () => {
+  const core = coreOf(data), told = {đã: 0, hơi: 0, sẽ: 0};
+  for (let seed = 1; seed <= 400; seed++) {
+    const d = randomDraft(seed, {full: true}), mates = Object.values(d.allies).filter(Boolean), x = scorePick(data, d, d.me).reasons.find(r => r.id === 'surplus');
+    if (!x) continue;
+    const word = x.text.split(' ')[1], magic = / phép/.test(x.text), same = Object.entries(d.allies).filter(([, n]) => n).filter(([l, n]) => role(core, n, l).magic > 0.45 === magic).length;
+    told[word]++;
+    if (word === 'đã') assert.ok(same * 2 >= mates.length, `${seed} ${mates}: ${x.text}`);
+  }
+  assert.ok(Object.values(told).every(Boolean), JSON.stringify(told));
+});

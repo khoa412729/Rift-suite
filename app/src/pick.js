@@ -1,5 +1,5 @@
 // Nên chọn ai, nên cấm ai. Hàm thuần: đưa dữ liệu và đội hình vào, nhận gợi ý kèm lý do ra.
-// Điểm tính theo cỡ "điểm phần trăm thắng"; mỗi khoản cộng trừ đều mang theo câu lý do của chính nó.
+// Điểm chỉ để so các lựa chọn với nhau, không phải tỉ lệ thắng: đo trên kết quả trận, một điểm ở phần khắc chế và phối hợp ứng với chưa tới một điểm phần trăm thắng (docs/ROADMAP.md, CSE). Mỗi khoản cộng trừ đều mang theo câu lý do của chính nó.
 
 import {LANES, LANE_VN, has, wordCount, cap, join, facing, lanesOf} from './base.js';
 import {against} from '../../lab/meet.js';

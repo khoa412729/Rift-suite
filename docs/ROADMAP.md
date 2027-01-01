@@ -819,6 +819,75 @@ Bỏ thẻ `immobile` sai làm lộ ra ba luật suy điều khác từ thẻ đ
 
 Sửa luật khắc chế nên tính lại trọng số bằng `lab/fit.mjs`. Trên 111 cặp khắc chế để riêng, xếp hạng 0,650 thành 0,659 và đúng chiều 0,694 thành 0,685; trên 216 cặp phối hợp, xếp hạng 0,728 thành 0,729.
 
+### Song song chặng 8: CSE, khắc chế và phối hợp (bắt đầu ngày 01/01/2027)
+
+Chủ dự án giao ngày 01/01/2027: nghiên cứu, sửa và kiểm định phần tướng gặp tướng (`lab/meet.js`) và phần phối hợp (`lab/pair.js`), chạy song song với chặng 8, không thay chặng 8. Mốc đầu `56336fc` (#97): 365/500 và 76/111 đúng chiều, thứ hạng 0,7039 và 0,6608, phối hợp 0,7288. Đích nghiên cứu, không phải điều kiện: đúng chiều 0,85 và 0,80, thứ hạng 0,80 và 0,75, phối hợp 0,80.
+
+**Giao thức kiểm định, ghi trước khi mở số liệu trận:**
+
+- *Nhóm phát triển:* 389 cặp không thuộc nhóm cất riêng, cộng 108 cặp phối hợp (đã đọc hết từng cặp nên không còn nhóm nào sạch để kiểm định phối hợp). Được soi từng cặp.
+- *111 cặp cất riêng:* chỉ đọc số gộp, không đọc từng cặp, và chỉ đọc lại một lần khi đã chọn xong mô hình. Nhóm này đã được xem qua nhiều phiên bản nên chỉ còn là phép kiểm hồi quy.
+- *Số liệu trận của Liên Minh Huyền Thoại trên máy tính (League PC):* ba bộ công khai, 447.301 trận xếp hạng. Không phải Tốc Chiến: chỉ dùng để kiểm hướng của cơ chế chung, không ghi vào Core và không đưa dòng trận nào vào repo. Lợi thế của một cặp là phần lệch so với mức mà sức mạnh riêng của mười tướng trong trận dự đoán, tính theo logit, kèm trọng số theo số trận. Bỏ trước Norra (không có trên máy tính) và Skarner (làm lại giữa bộ số liệu 2024).
+- *Khối niêm phong:* mọi cặp có ít nhất một tướng trong khoảng một phần năm số tướng, chia bằng `mix(tên + "#cse") % 5 === 0`. Không dùng khi khớp hay chọn mô hình. Mở một lần ở cuối.
+- *Phần cả đội* (`lab/team.js`, cân bằng sát thương, trùng vai): bộ 2024 để phát triển, hai bộ 2025 và 2026 chỉ mở một lần để xác nhận sau khi đã chọn công thức. Riêng dấu của từng đặc điểm theo cặp đã nhìn thấy trên cả ba bộ ở phần không niêm phong.
+- *Tốc Chiến:* mẫu trang WRstats rút ngẫu nhiên trước, đọc tay từng trang trong giới hạn điều khoản của họ, sau khi đã chọn xong mô hình. Chỉ dùng để chấm, không dùng để khớp và không chép bảng vào repo.
+- *Chọn mô hình:* kiểm tra chéo theo tướng trên nhóm phát triển và phần không niêm phong. Khoảng tin cậy lấy mẫu lại theo cả hai tướng. Mô hình mới phải hơn bản đang chạy ở phép so cặp đôi, không làm hỏng Yi Lab và các bộ đề cũ. Không hơn thì giữ bản cũ.
+
+**Kết luận (01/01/2027):** phần khắc chế và phần phối hợp giữ nguyên, vì không phương án nào được chứng minh là hơn bản đang chạy. Phần cả đội có hai luật mới được xác nhận và đã vào app. Chưa đạt đích nghiên cứu nào ở trên.
+
+**Thước đo.** `node lab/bench.mjs` nay in thêm khoảng tin cậy 95% lấy mẫu lại theo cả hai tướng của cặp, số đo trên đúng điểm app dùng khi chọn và cấm (`shown`), và hai cách chống thiên lệch của bảng: mốc chỉ đếm số lần được ghi (`listing`), thứ hạng chỉ so với tướng được ghi nhiều ngang nhau (`even`). `node lab/trace.mjs` soi từng cặp của nhóm phát triển và xếp nguyên nhân sai.
+
+| Mốc `56336fc`, không đổi sau đợt này | Đúng chiều | Thứ hạng | So với tướng được ghi ngang nhau |
+|---|---:|---:|---:|
+| 500 cặp | 0,730 (0,647 đến 0,797) | 0,704 (0,651 đến 0,752) | 0,642 |
+| 111 cặp cất riêng | 0,685 (0,518 đến 0,824) | 0,661 (0,558 đến 0,754) | 0,615 |
+| 500 cặp, trên điểm app dùng | 0,774 | 0,727 | 0,627 |
+| Chỉ đếm số lần được ghi, không đọc chiêu | 0,735 | 0,780 | 0,500 |
+
+- Bảng khắc chế thiên về tướng quen thuộc: chỉ đếm đã đạt thứ hạng 0,780, cao hơn Lab. Vì vậy thứ hạng 0,80 trên bảng này không chứng minh Lab hiểu khắc chế hơn, và không nên dùng làm đích.
+- 100 cặp sai của nhóm phát triển: 42 do trừ mức thường của tướng, 29 thiếu tương tác, 13 sai trọng số, 13 là lợi thế theo thời điểm, 3 không rõ. Cách xếp này dựa vào từ khóa trong câu lý do nên chỉ là gần đúng.
+
+**Khắc chế: có một bản mới, đã loại.** Bản đó khớp trọng số trên đúng điểm app dùng, thêm né chiêu định hướng và giảm sát thương vật lý, bỏ ba điều `evade`, `outrange`, `dive`. Mã nằm ở commit `b4f27af` của nhánh.
+
+| Mới trừ cũ | Chênh lệch | Khoảng 95% |
+|---|---:|---:|
+| 389 cặp phát triển, đúng chiều (đã dùng để khớp) | +0,046 | −0,010 đến +0,102 |
+| 111 cặp cất riêng, đúng chiều | +0,009 | −0,115 đến +0,133 |
+| 111 cặp cất riêng, đúng chiều trên điểm app dùng | +0,036 | −0,047 đến +0,127 |
+| League PC không niêm phong, tướng đối đầu, điểm phần trăm thắng mỗi độ lệch chuẩn | +0,048 | −0,02 đến +0,11 |
+| League PC niêm phong, tướng đối đầu | +0,004 | −0,07 đến +0,10 |
+| League PC niêm phong, khác đường | −0,017 | −0,06 đến +0,02 |
+
+- Theo giao thức thì giữ bản cũ. Khối niêm phong và 111 cặp đã mở, lần sau không còn là phép kiểm độc lập.
+- Bản cũ vẫn có tín hiệu thật trên khối niêm phong: +0,44 điểm phần trăm thắng mỗi độ lệch chuẩn khi đối đầu (0,03 đến 0,81), +0,23 khi khác đường (0,08 đến 0,38).
+- Khắc chế nhỏ hơn cảm giác: sau khi trừ sức mạnh riêng, một cặp cùng đường lệch thật khoảng 1,8 điểm phần trăm ở đường Baron, 1,5 ở đường giữa, 0,8 ở đường Rồng và hỗ trợ. Các cặp trong bảng khắc chế lệch trung bình khoảng 0,8.
+- Đã thử và loại: mô hình thống kê trên 36 chỉ số (tương quan 0,13 khi gặp tướng lạ, Lab khoảng 0,20), khớp kèm số liệu trận, trọng số riêng theo đường, bộ chiêu theo đường, chống thiên lệch bằng trọng số nghịch.
+
+**Phối hợp: giữ nguyên.** Bỏ thử từng luật thì không luật nào gây hại. Luật "tăng tốc chạy cho đồng đội đánh gần" có dấu dương nhưng khoảng tin cậy còn chứa 0 (cùng đường −0,27 đến +2,58; khác đường −0,15 đến +0,77), nên chưa đưa vào. 13 cặp trong bảng vẫn chưa có luật nào giải thích.
+
+**Cả đội: hai luật vào app** (`lab/team.js`).
+
+- *Cân bằng sát thương:* thay ngưỡng cũ bằng đường cong 43 × (tỉ lệ sát thương phép − 0,45)². Hệ số khớp trên bộ 2024 là 54, hai bộ xác nhận chỉ cho 0,79 mức đó nên lấy 43. Với 54, một test sẵn có cũng lỗi: khi đội thiếu người đỡ đòn hay mở giao tranh, gợi ý phải bù được ít nhất 65% chỗ thiếu. Mức 43 đạt 238/365, bằng bản cũ. Đội càng lệch thì người bù càng đáng, người làm lệch thêm càng bị trừ.
+- *Đánh gần:* tướng đánh gần thứ tư bị trừ.
+- *Khi chưa đủ đồng đội:* người chưa chọn được tính như người trung bình. Nếu bỏ qua họ, hai người đầu cùng loại sát thương đã bị coi là cả đội lệch, và một điểm chỉ còn đáng 0,34 điểm phần trăm thắng. Với cách tính này, một điểm đáng khoảng 1,0, 1,1 và 1,2 khi biết hai, ba và bốn đồng đội (bộ 2024). Hai bộ còn lại gộp: +0,75 khi biết hai (z 1,4, chưa chắc) và +0,59 khi biết ba (z 2,0).
+
+| Điểm phần trăm thắng ứng với một điểm của app | 2024 (phát triển) | 2025 và 2026 (xác nhận) |
+|---|---:|---:|
+| Cân bằng sát thương | +1,23 (z 7,5) | +1,00 (z 4,0) |
+| Đánh gần | +1,63 (z 3,9) | +1,39 (z 2,4) |
+| Các luật có sẵn | +0,50 (z 3,5) | +0,54 (z 2,8) |
+
+- Gói mở để xác nhận có bốn luật. Hai luật không lặp lại nên đã bỏ: người đỡ đòn thứ ba (z 4,4 ở 2024, 0,3 khi xác nhận) và đội toàn tướng đánh xa (z 2,4 và −0,6). Giao thức không ghi trước là xét từng luật, và số trong bảng được tính lại trên chính các bộ đã mở, sau khi bỏ hai luật đó và giảm hệ số.
+- Dùng 123.792 trận có đủ mười tướng mà Core biết. Nguồn: EUW 2024 của renecotyfanboy (MIT), NA 2025 của californianbill (CC0), 16.18 của JavierVeny (CC BY 4.0). Đây là League PC, chưa kiểm được trên trận Tốc Chiến.
+
+**Phát hiện để ngỏ:**
+
+- Điểm khắc chế và phối hợp cao hơn mức ảnh hưởng thật khoảng ba tới sáu lần so với khoản tỉ lệ thắng. Các khoản này khá cân với nhau, nên thứ tự giữa chúng ít bị lệch, nhưng so với tỉ lệ thắng thì đang được tính nặng. Chưa đổi, vì đó là lựa chọn sản phẩm và chưa có số liệu Tốc Chiến.
+- Khoản "chọn sớm dễ bị khắc" đếm theo bảng. Số cặp được ghi chỉ tương quan 0,13 với mức dao động thật của tướng, nên khoản này yếu.
+- Chưa đọc mẫu WRstats. Một trang có khoảng 11 cặp, trung vị 222 trận. Muốn thấy được hiệu ứng cỡ 0,3 điểm phần trăm cần khoảng 800 cặp, tức hơn 70 trang, mà điều khoản của họ cấm thu thập tự động hàng loạt. Đọc vài trang thì không kết luận được gì.
+
+**Tiếp theo cho CSE:** cần số liệu cặp tướng của chính Tốc Chiến, kèm số trận (xin WRstats một bản xuất qua trang liên hệ của họ là cách rõ nhất). Chưa có nguồn đó thì không khớp lại phần khắc chế.
+
 ## Luật giữ hướng
 
 1. Chặng nào cũng phải tới được màn hình của Strat. Không làm Core hay Lab chỉ để cho đủ.
