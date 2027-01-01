@@ -29,8 +29,8 @@ test('đội hình cho mọi cặp tướng và đường luôn đủ mười ng
 });
 
 test('hướng phụ vẫn phải có đúng cơ chế và giữ bộ mốc của chính nó', async () => {
-  const {makeBuild} = await import('../../app/src/build.js');
-  const {loadData} = await import('../../app/build.mjs');
+  const {makeBuild} = await import('../../../app/src/build.js');
+  const {loadData} = await import('../../../app/build.mjs');
   const data = loadData();
   const entries = ENTRIES.filter(e => e.me === 'Kayn' && e.lane === 'jungle' || e.me === 'Miss Fortune' && e.lane === 'dragon');
   const run = change => gradeGear(d => {

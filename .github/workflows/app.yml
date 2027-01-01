@@ -28,7 +28,7 @@ jobs:
           git fetch --depth=1 --no-tags origin 64d91ffc93911e1302332afd613bc03d19caf4e1
           node app/build.mjs --check
           node app/build.mjs --ai
-          node --test core/tests/*.test.mjs lab/tests/*.test.mjs yi-lab/tests/*.test.mjs
+          node --test core/tests/*.test.mjs lab/tests/*.test.mjs lab/exam/tests/*.test.mjs
       - if: matrix.part == 'app 1/3'
         run: node --test --test-shard=1/3 app/tests/*.test.mjs
       - if: matrix.part == 'app 2/3'

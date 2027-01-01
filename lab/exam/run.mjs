@@ -1,18 +1,18 @@
-// Chạy bộ đề của Yi, của Yuumi và bộ đề giao tranh cho mọi lối chơi trên Strat hiện tại: node yi-lab/run.mjs (thêm "de" để chỉ chấm đề)
+// Chạy bộ đề của Yi, của Yuumi và bộ đề giao tranh cho mọi lối chơi trên Strat hiện tại: node lab/exam/run.mjs (thêm "de" để chỉ chấm đề)
 // Phần sau đo độ thích ứng: giữ nguyên một tướng, đổi cả chín người còn lại, xem lời khuyên lặp lại bao nhiêu.
 import {fileURLToPath} from 'node:url';
-import {loadData} from '../app/build.mjs';
-import {loadout} from '../app/src/match.js';
-import {suggestPicks} from '../app/src/pick.js';
-import {seen as shown, stateOf} from '../app/tests/load.mjs';
+import {loadData} from '../../app/build.mjs';
+import {loadout} from '../../app/src/match.js';
+import {suggestPicks} from '../../app/src/pick.js';
+import {seen as shown, stateOf} from '../../app/tests/load.mjs';
 import {CASES, ME} from './cases.mjs';
 import {YUUMI, YUUMI_CASES} from './yuumi.mjs';
 import {CLASH_CASES} from './clash.mjs';
 import {YI_LIVE, YUUMI_LIVE} from './live.mjs';
 import {ROSTER_CASES, ROSTER_LIVE} from './roster.mjs';
-import {runMatch} from '../app/src/match.js';
-import {runLive} from '../app/src/live.js';
-import {LIVE} from '../app/src/state.js';
+import {runMatch} from '../../app/src/match.js';
+import {runLive} from '../../app/src/live.js';
+import {LIVE} from '../../app/src/state.js';
 
 const data = loadData(), LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'];
 /** Bộ đề viết tên chiêu bằng phím như trong Core, còn màn hình ghi "chiêu 1", "chiêu cuối". */

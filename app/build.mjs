@@ -9,7 +9,7 @@ const at = p => new URL(p, import.meta.url);
 const text = p => fs.readFileSync(at(p), 'utf8');
 const base64 = p => fs.readFileSync(at(p)).toString('base64');
 const TABLES = ['champions', 'abilities', 'rhythm', 'builds', 'pools', 'items', 'parts', 'runes', 'spells', 'counters', 'synergies', 'duels', 'heroes', 'patches', 'map', 'meta'];
-/** Dữ kiện của Core và phần tính của Lab nằm ở thư mục riêng của chúng, dùng chung với Yi Lab. */
+/** Dữ kiện của Core và phần tính của Lab nằm ở thư mục riêng của chúng, dùng chung với bộ đề ở `lab/exam/`. */
 const CORE = ['champions', 'ranks', 'levels', 'items', 'itemSources', 'shop', 'runes', 'spells', 'map'], VENDOR = ['preact', 'preact-hooks', 'htm'];
 const AI_OUT = 'dist/rift-strat-ai.html', OUT = 'dist/rift-strat-omega.html';
 /** Mã nguồn ghi tên bản offline; bản dùng với AI đổi sang tên của nó khi dựng. */

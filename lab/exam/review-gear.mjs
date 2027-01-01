@@ -1,14 +1,14 @@
 // Kiểm riêng các câu trang bị chưa đạt. Giữ kết quả của gradeGear làm gốc.
-// node yi-lab/review-gear.mjs [--details] [--compare <tệp kết quả cũ>]
+// node lab/exam/review-gear.mjs [--details] [--compare <tệp kết quả cũ>]
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {loadData} from '../app/build.mjs';
-import {makeBuild} from '../app/src/build.js';
-import {canBuy} from '../app/src/shop.js';
-import {coreOf} from '../app/src/tell.js';
-import {read} from '../lab/read.js';
-import {most} from '../lab/unit.js';
-import {scale} from '../lab/gear.js';
+import {loadData} from '../../app/build.mjs';
+import {makeBuild} from '../../app/src/build.js';
+import {canBuy} from '../../app/src/shop.js';
+import {coreOf} from '../../app/src/tell.js';
+import {read} from '../read.js';
+import {most} from '../unit.js';
+import {scale} from '../gear.js';
 import {draftOf, ENTRIES, gradeGear, kindOf, WANT} from './gear.mjs';
 
 const evidence = {

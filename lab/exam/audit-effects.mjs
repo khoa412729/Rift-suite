@@ -1,21 +1,21 @@
-// node yi-lab/audit-effects.mjs [--details]
+// node lab/exam/audit-effects.mjs [--details]
 // Đối chứng độc lập, không ghi vào Core. Kỳ vọng trước khi chạy:
 // 1. Thay bản sao giống hệt không được đổi kết quả. Tăng riêng máu, giáp hoặc kháng phép gốc
 //    phải tăng độ bền thô, không được làm tụt thứ hạng độ bền. Mọi phép tính phải hữu hạn.
 // 2. Một chiêu có thể đổi trị số giao tranh nhưng chưa đủ đổi ưu tiên. Đếm riêng mức độ và quyết định.
 // 3. Bỏ hẳn một hiệu ứng có thể khác giảm một nửa cường độ hoặc thời gian. Đếm từng cách một.
 //    Không đổi trên mẫu này chưa chứng minh hiệu ứng bị bỏ qua ở mọi trận. Không đặt ngưỡng tỉ lệ đổi.
-import {loadData} from '../app/build.mjs';
-import {read} from '../lab/read.js';
-import {mid, unit} from '../lab/unit.js';
-import {amounts, role} from '../lab/role.js';
-import {teamOf, effort, grind, strike} from '../lab/score.js';
-import {gift} from '../lab/aid.js';
-import {gankPlan, lanePlan} from '../lab/lane.js';
-import {needsBlue} from '../lab/clear.js';
-import {isFrontline, leansOnAttacks, trouble} from '../lab/fight.js';
-import {meet} from '../lab/meet.js';
-import {pair} from '../lab/pair.js';
+import {loadData} from '../../app/build.mjs';
+import {read} from '../read.js';
+import {mid, unit} from '../unit.js';
+import {amounts, role} from '../role.js';
+import {teamOf, effort, grind, strike} from '../score.js';
+import {gift} from '../aid.js';
+import {gankPlan, lanePlan} from '../lane.js';
+import {needsBlue} from '../clear.js';
+import {isFrontline, leansOnAttacks, trouble} from '../fight.js';
+import {meet} from '../meet.js';
+import {pair} from '../pair.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, details = process.argv.includes('--details');
 // Mỗi đường có một đối thủ và một đồng đội mẫu. Cột thứ hai dùng khi trùng người đang kiểm.
