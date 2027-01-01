@@ -312,7 +312,8 @@ test('chiêu đã dành cho người áp sát thì không bảo dùng lên tư�
 const PULL = /(?:dùng chiêu 1 kéo|kéo trúng|^Kéo|[.:] Kéo)/iu;
 test('người không nên kéo về giữa đội mình thì không câu nào bảo kéo', () => {
   const bad = []; let met = 0;
-  for (const d of drafts('Blitzcrank', 'support', 60)) {
+  // Trận viết sẵn: người không nên kéo lại là người mỏng duy nhất kéo được.
+  for (const d of [match('support', 'Blitzcrank', ['Teemo', 'Kindred', 'Ziggs', 'Jinx'], ['Garen', 'Lee Sin', 'Kennen', 'Dr. Mundo', 'Yuumi']), ...drafts('Blitzcrank', 'support', 60)]) {
     const p = clashPlan(coreOf(data), d), foe = p?.reel?.lure?.who; if (!foe) continue; met++;
     for (const l of [...seen(d).all, ...live(d, {foe}), ...live(d, {self: 'ahead', foe}), ...card(d, foe).split('\n')]) if (PULL.test(l) && new RegExp(`(?<!không )kéo ${foe}|Bắt ${foe}.*kéo`, 'iu').test(l)) bad.push(`${foe}: ${l}`);
   }

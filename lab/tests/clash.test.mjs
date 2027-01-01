@@ -295,3 +295,10 @@ test('chiêu móc bị tường chắn đạn hay lá chắn cản, và ai khôn
   const at = l => hooker(l).reel; assert.ok(at(['Garen', 'Lee Sin', 'Yasuo', 'Ashe', 'Nami']).spoil.some(x => x.who === 'Yasuo' && x.kind === 'wall')); assert.ok(at(['Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Morgana']).spoil.some(x => x.who === 'Morgana' && x.kind === 'shield'));
   assert.equal(at(['Malphite', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).lure.who, 'Malphite'); assert.equal(at(FOES).lure, null); assert.equal(hooker(FOES, put('support', 'Thresh')).reel, null, 'Thresh bay tới địch, cách đánh cũ vẫn đúng');
 });
+
+test('người không nên kéo về thì không bao giờ là mục tiêu của chiêu móc, kể cả khi đó là người mỏng duy nhất; không còn ai đáng kéo thì ở lại bảo vệ đồng đội', () => {
+  const p = hooker(['Garen', 'Lee Sin', 'Kennen', 'Dr. Mundo', 'Yuumi']);
+  assert.ok(p.reel.lures.some(x => x.who === 'Kennen')); assert.notEqual(p.target, 'Kennen'); assert.notEqual(p.job, 'open');
+  // Cả đội địch đều không nên kéo thì vẫn phải có một mục tiêu để nói.
+  assert.ok(hooker(['Kennen']).target);
+});

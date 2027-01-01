@@ -148,12 +148,12 @@ function shootLater({target: t, thin, divers, avenge}, catcher, home) {
 }
 /** Chiêu móc đưa địch về giữa đội mình: kéo ai, không kéo ai, phải chờ chiêu nào. */
 function reelLines({reel: {key, lure, spoil}, target: t, thin, near, flee, hush, halt}, heard) {
-  // Chiêu cản đã nhắc ở phần đi đường thì không giải thích lại, nhưng vẫn phải chờ.
+  // Chiêu cản đã nhắc ở phần đi đường thì chỉ dặn gọn lại: vẫn phải chờ.
   const bars = spoil.filter(s => ['shield', 'guard', 'wall', 'mirror', 'immune'].includes(s.kind) && (s.who === t || ['shield', 'wall'].includes(s.kind))), x = bars.find(s => !heard(s)), told = x ? null : bars[0], wait = told ? ` khi ${told.who} đã dùng ${told.key}` : '', prey = thin && !near && halt?.by !== key, how = hush?.who === t ? `, tới nơi thì dùng ${yours(hush.key, flee)} câm lặng ngay` : '';
   const ban = lure && `${lure.key} của ${lure.who} ${VERB[lure.kind]} cả nhóm`;
   return [
     prey && x && brief(`Chờ ${x.who} dùng ${x.key} rồi mới dùng ${yours(key, x.key)} kéo ${t}: chiêu này chặn ${['wall', 'mirror'].includes(x.kind) ? 'mọi đạn bay tới' : 'khống chế'}.`),
-    lure ? prey && !x && !flee ? brief(`Dùng ${yours(key, told?.key)} kéo ${t}${wait}, không kéo ${lure.who} vào đội ta: ${ban}.`, `Không kéo ${lure.who} vào đội ta: ${ban}.`) : `Không kéo ${lure.who} vào đội ta: ${ban}.` : prey && !x && (flee ? `Chỉ dùng ${yours(key, flee)} kéo ${t} khi ${t} đã dùng ${flee}${how}.` : told ? `Chỉ dùng ${yours(key, told.key)} kéo ${t}${wait}.` : `Dùng ${key} kéo ${t} khi ${t} tiến lên: ${t} không có chiêu thoát.`),
+    lure ? prey && !x && !flee ? brief(`Dùng ${yours(key, told?.key)} kéo ${t}${wait}, không kéo ${lure.who} vào đội ta: ${ban}.`, `Không kéo ${lure.who} vào đội ta: ${ban}.`) : `Không kéo ${lure.who} vào đội ta: ${ban}.` : prey && !x && (flee ? `Chỉ dùng ${yours(key, flee)} kéo ${t} khi ${t} đã dùng ${flee}${how}.` : told ? `Chỉ dùng ${yours(key, told.key)} kéo ${t}${wait}: chiêu này chặn ${['wall', 'mirror'].includes(told.kind) ? 'mọi đạn bay tới' : 'khống chế'}.` : heard.text.includes(`${t} không có chiêu thoát`) ? `Dùng ${key} kéo ${t} ngay khi ${t} tiến lên trước đồng đội.` : `Dùng ${key} kéo ${t} khi ${t} tiến lên: ${t} không có chiêu thoát.`),
   ].filter(Boolean);
 }
 /** Kéo trúng người còn chiêu thoát thì phải câm lặng ngay, nếu không họ thoát trước khi bị hạ gục. */
@@ -287,15 +287,15 @@ function closeLines(p, heard, front, me, weak) {
 }
 
 /** Câu giao tranh theo kết luận của Lab. Trả về cùng khuôn với phần của Master Yi, thêm nhiệm vụ và loại việc. */
-function clashLines(data, draft, covered) {
+function clashLines(data, draft, covered, said) {
   const p = data.core && !rideLines(data, draft) ? clashPlan(coreOf(data), draft) : null;
   if (!p) return null;
   // Câu dặn lúc bạn đang mạnh đã nói chiêu lướt hồi lại thì không nhắc lần nữa.
   if (/hồi lại ngay/.test([covered].flat().join(' '))) p.renew = null;
-  const heard = heardIn(covered), front = p.front || Object.values(draft.allies).some(n => data.champions[n].tags.includes('front')), o = ['shoot', 'cast'].includes(p.job) ? farLines(p, heard, draft.live, draft.weak) : p.job === 'guard' ? (p.freeze ? freezeLines : guardLines)(p, heard, draft.me) : closeLines(p, heard, front, draft.me, draft.weak);
+  const heard = heardIn(covered, said), front = p.front || Object.values(draft.allies).some(n => data.champions[n].tags.includes('front')), o = ['shoot', 'cast'].includes(p.job) ? farLines(p, heard, draft.live, draft.weak) : p.job === 'guard' ? (p.freeze ? freezeLines : guardLines)(p, heard, draft.me) : closeLines(p, heard, front, draft.me, draft.weak);
   const {near, thin} = p;
   return {near, walls: p.walls, soft: thin, thin: thin && !near, target: near ? p.walls[0] ?? p.target : p.target, why: near ? null : because(p.why) || null, job: p.job, opener: p.opener?.who ?? null, ward: null, guard: null, ...o, lines: o.lines.slice(0, 3)};
 }
 
 /** Cách đánh giao tranh của tướng đang chơi, do Lab tính. Chưa biết địch là ai thì trả về null. */
-export const fightLines = (data, draft, covered = '') => own(data, draft, covered) ?? clashLines(data, draft, covered);
+export const fightLines = (data, draft, covered = '', said = covered) => own(data, draft, covered) ?? clashLines(data, draft, covered, said);

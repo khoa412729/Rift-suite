@@ -57,8 +57,8 @@ export const SAVES = {
   cleanse: x => `Đứng gần ${x.who}: ${x.key} của ${x.who} giải khống chế cho bạn.`, immune: x => `Vào giao tranh cùng ${x.who}: ${x.key} của ${x.who} giúp bạn miễn khống chế.`,
 };
 
-/** Chiêu này đã được nhắc trong phần khác của kế hoạch chưa. */
-export const heardIn = covered => x => new RegExp(`(?<![\\p{L}])${x.key} của ${x.who}|${x.who} (đã )?(dùng|còn|bật) [QWER, và]*${x.key}`, 'u').test(covered);
+/** Chiêu này đã được nhắc trong phần khác của kế hoạch chưa. `text`: mọi lời đã nói, để không nói lại cùng một lý do. */
+export const heardIn = (covered, said = covered) => Object.assign(x => new RegExp(`(?<![\\p{L}])${x.key} của ${x.who}|${x.who} (đã )?(dùng|còn|bật) [QWER, và]*${x.key}`, 'u').test(covered), {text: [said].flat().join(' ')});
 
 /** Cách đánh giao tranh: câu đầu là lúc vào và mục tiêu, các câu sau là điều đáng nhớ, quan trọng nhất đứng trước. Chiêu đã nhắc trong `covered`, tức phần khác của kế hoạch, thì không nhắc lại.
  *  `draft.live`: trận đang diễn ra, `covered` là lời dặn về tướng địch đang mạnh; `draft.weak`: người chơi đang yếu. */
