@@ -209,7 +209,9 @@ test('người đẩy lẻ có chiêu nhốt thì tới giao tranh để bắt n
 });
 test('hai đòn cường hóa phải chờ nhịp: mỗi loại đối thủ một cách nói', () => {
   const start = foe => CAM(foe).phases[0].lines.join(' | ');
-  assert.match(start('Teemo'), /Chờ Teemo dùng Q rồi mới đánh hai đòn Q của bạn: chiêu này làm đòn đánh của bạn trượt/);
+  assert.match(start('Teemo'), /Chờ Teemo dùng Q và bạn hết mù rồi mới đánh hai đòn Q của bạn: đang mù thì đòn đánh trượt/);
+  // Vừa dùng chiêu thì né đòn mới bắt đầu: phải chờ hết hiệu ứng chứ không đánh ngay lúc đó.
+  for (const n of ['Shen', 'Nilah']) assert.match(start(n), new RegExp(`Chờ ${n} dùng W và hết né đòn rồi mới đánh hai đòn Q`));
   assert.match(start('Olaf'), /chờ một nhịp rồi đánh đòn thứ hai: đòn này gây sát thương chuẩn, giáp của Olaf không cản được/);
   assert.match(start('Kennen'), /nửa ngoài vùng chiêu/); assert.match(start('Ornn'), /Từ cấp 5, nhốt Ornn bằng R/);
 });

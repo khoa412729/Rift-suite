@@ -131,7 +131,7 @@ export function rideLane(data, draft, mate, foes, marks) {
 }
 
 export const LANE = {
-  dodge: x => `Đòn đánh của bạn trượt hết khi ${x.who} dùng ${x.key}: lùi lại, chỉ giao tranh khi ${x.key} đã hết.`, blind: x => `${x.key} của ${x.who} làm đòn đánh của bạn trượt: chỉ áp sát khi ${x.who} đã dùng ${x.key}.`,
+  dodge: x => `Đòn đánh của bạn trượt hết khi ${x.who} dùng ${x.key}: lùi lại, chỉ giao tranh khi ${x.key} đã hết.`, blind: x => `${x.key} của ${x.who} làm đòn đánh của bạn trượt: chỉ áp sát khi ${x.who} đã dùng ${x.key} và bạn hết mù.`,
   thorns: x => `${x.key} của ${x.who} phản sát thương đòn đánh: ngừng đánh tới khi ${x.key} kết thúc.`, weaken: x => `${x.key} của ${x.who} làm chậm tốc độ đánh: chỉ giao tranh khi ${x.who} đã dùng ${x.key}.`,
   guard: x => `${x.key} của ${x.who} chặn gần hết sát thương: ngừng đánh tới khi ${x.key} kết thúc.`, undying: x => `${x.who} không thể bị hạ gục trong lúc dùng ${x.key}: lùi lại, quay lại khi chiêu kết thúc.`,
 };

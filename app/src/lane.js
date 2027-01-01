@@ -80,7 +80,7 @@ const KICKS = /Giữ ([QWE])(?: của bạn)? tới khi (.+?) dùng ([QWE]) áp 
 /** Cách trao đổi riêng của người đánh gần: hai đòn cường hóa phải chờ nhịp, chiêu chỉ mạnh ở nửa ngoài, chiêu cuối nhốt được người còn chiêu lướt. Chọn điều hợp nhất với đối thủ này. */
 function tradeLine({beat, rim, cage, slip, bulky, near}, foe, said, told) {
   const {key, pure, foil} = beat ?? {};
-  if (foil && !told(foil.key) && !said.includes(`${foe} đã dùng ${foil.key}`)) return `Chờ ${foe} dùng ${foil.key} rồi mới đánh hai đòn ${mine(key, foil.key)}: chiêu này ${foil.kind === 'blind' ? 'làm đòn đánh của bạn trượt' : 'né được đòn đánh'}.`;
+  if (foil && !told(foil.key) && !said.includes(`${foe} đã dùng ${foil.key}`)) return foil.kind === 'blind' ? `Chờ ${foe} dùng ${foil.key} và bạn hết mù rồi mới đánh hai đòn ${mine(key, foil.key)}: đang mù thì đòn đánh trượt.` : `Chờ ${foe} dùng ${foil.key} và hết né đòn rồi mới đánh hai đòn ${mine(key, foil.key)}.`;
   if (rim && !near && !new RegExp(`(?<!\\p{L}|${foe} đã dùng |${foe} dùng )${rim}(?!\\p{L})(?! của)`, 'u').test(said)) return `Dùng ${rim} sao cho ${foe} nằm ở nửa ngoài vùng chiêu: chỉ nửa này mới làm chậm và hồi máu cho bạn.`;
   if (cage && slip) return brief(`Từ cấp 5, nhốt ${foe} bằng ${cage} rồi mới dồn chiêu: ${foe} còn ${slip} cũng không ra được.`);
   if (!key) return null;
