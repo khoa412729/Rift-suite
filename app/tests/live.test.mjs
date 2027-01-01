@@ -428,3 +428,18 @@ test('chiêu lướt đã giữ để thoát người áp sát thì không đư�
     assert.match(of(bot('Amumu'), 'Nami'), spend, `${me}: không ai áp sát thì vẫn dùng chiêu lướt để né`);
   }
 });
+
+test('khống chế duy nhất đã giữ để ngắt chiêu cuối, hoặc đã dành cho tướng đang mạnh, thì không câu nào khác bảo dùng nó cho người khác', () => {
+  const axe = foes => play('baron', 'Darius', [null, 'Skarner', 'Ahri', 'Jinx', 'Lulu'], foes), mf = axe(["Cho'Gath", 'Fizz', 'Hwei', 'Miss Fortune', 'Swain']), up = now(mf, {self: 'ahead'}), all = [...up.advice.map(l => l.text), fight(up)].join(' | ');
+  assert.match(all, /Chủ động bắt Miss Fortune: tiến tới, giữ chiêu 3 để ngắt chiêu cuối của Miss Fortune/); assert.doesNotMatch(all, /kéo bằng chiêu 3|dùng chiêu 3 kéo/);
+  const hot = axe(['Dr. Mundo', 'Wukong', 'Annie', 'Caitlyn', 'Brand']); assert.match(fight(now(hot)), /giữ chiêu 3 để kéo Annie/);
+  const on = now(hot, {foe: 'Brand'}); assert.ok(on.advice.some(l => /dùng chiêu 3: Brand không có chiêu thoát/.test(l.text))); assert.doesNotMatch(fight(on), /giữ chiêu 3 để kéo Annie/);
+  // Với tới được tuyến sau thì chiêu kéo cũng chỉ dành cho một người.
+  const open = play('baron', 'Darius', [null, 'Vi', 'Orianna', 'Jinx', 'Lulu'], ['Garen', 'Fizz', 'Hwei', 'Ashe', 'Brand']), brand = now(open, {foe: 'Brand'});
+  assert.match(fight(now(open)), /chiêu 3 kéo Fizz/); assert.ok(brand.advice.some(l => /dùng chiêu 3: Brand không có chiêu thoát/.test(l.text))); assert.doesNotMatch(fight(brand), /chiêu 3 kéo Fizz|kéo bằng chiêu 3/);
+});
+
+test('ở lại giữ đồng đội thì khống chế vẫn được nói, dù câu về tướng đang mạnh đã nhắc chiêu đó', () => {
+  const cho = play('baron', "Cho'Gath", [null, 'Shyvana', 'Zed', 'Ezreal', 'Pyke'], ['Garen', 'Kayn', 'Sylas', 'Sivir', 'Rakan']);
+  for (const foe of [null, 'Garen', 'Kayn', 'Sylas', 'Sivir', 'Rakan']) assert.match(fight(now(cho, {foe})), /giữ chiêu 1 để/, String(foe));
+});

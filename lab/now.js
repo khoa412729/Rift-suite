@@ -86,7 +86,7 @@ export function carePlan(core, draft, foe) {
 }
 
 /** Người đánh gần giữ khống chế thứ hai, hay câm lặng, để ngắt chiêu cuối của ai: chiêu đó không còn để dùng lên người khác. Chiêu có hai lượt thì chỉ giữ lượt sau, lượt đầu vẫn dùng bình thường. */
-export const cutFor = (core, draft) => { const p = known(core, draft.me) ? clashPlan(core, draft) : null; return p?.melee && !['shield', 'guard'].includes(p.style) && p.halt && p.halt.by !== p.pin?.key && p.halt.by !== 'R' && !(p.go?.again && p.halt.by === p.go.key) ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null; };
+export const cutFor = (core, draft) => { const p = known(core, draft.me) ? clashPlan(core, draft) : null; return p?.melee && !['shield', 'guard'].includes(p.style) && p.halt && (p.halt.by !== p.pin?.key || p.held) && p.halt.by !== 'R' && !(p.go?.again && p.halt.by === p.go.key) ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null; };
 
 const BOT = ['dragon', 'support'];
 /** Người đứng xa giữ chiêu lướt để thoát những ai áp sát: với tướng khác thì không dùng chiêu đó để né nữa. Còn khống chế để chặn người áp sát thì chiêu lướt vẫn rảnh. Trước trận, đối thủ cùng đường còn gặp riêng ở đầu trận nên không tính. */
@@ -122,7 +122,8 @@ export function pressPlan(core, draft) {
   // Còn người đứng chắn mà muốn dành khống chế cho người phía sau (`behind`) thì hỏi chiêu đó đã giữ cho ai khác chưa.
   const behind = wall && wall !== target && p.thin ? target : null;
   // `afar`: khống chế chính bắn được từ xa nên không phải tiến tới gần.
-  return {reel: p.reel, aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, behind ?? wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind, afar: isAfar(pin), tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
+  // `save`: khống chế duy nhất đã giữ để ngắt chiêu cuối của ai, nên không dùng để bắt người.
+  return {save: p.held ? {who: p.halt.who, key: p.halt.key, by: p.halt.by} : null, reel: p.reel, aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, behind ?? wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind, afar: isAfar(pin), tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
 }
 
 /** Người vắng mặt vẫn ảnh hưởng đến mua đồ, nhưng không tham gia giao tranh hiện tại.

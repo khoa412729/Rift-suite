@@ -224,6 +224,17 @@ test('chiêu câm lặng và chiêu cuối kết liễu: nói dùng trước chi
   // Tên người đi rừng dài tới mấy thì câu này vẫn không quá 25 chữ.
   for (const jungle of ['Jarvan IV', 'Nunu & Willump']) assert.ok(CAM('Garen', {jungle}, "Cho'Gath").map.times.flatMap(x => x.lines).filter(t => /kết liễu Sứ Giả và Baron/.test(t)).every(t => wordCount(t.replace(/(?<!\p{L})R(?!\p{L})/u, 'chiêu cuối')) <= 25));
 });
+test('cộng dồn chảy máu và chiêu kéo ngay trước mặt: trúng nửa ngoài, chờ hết né đòn, đủ cộng dồn mới kết liễu', () => {
+  const axe = (baron, foes) => told(CAM(baron, foes, 'Darius')), rim = l => l.some(t => /^Dùng Q sao cho .+ nằm ở nửa ngoài vùng chiêu: chỉ nửa này mới cộng dồn chảy máu và hồi máu/.test(t));
+  for (const n of ['Garen', 'Nasus', 'Sett', 'Mordekaiser']) assert.ok(rim(axe(n)), n);
+  assert.ok(axe('Sett').includes('Sett không có chiêu thoát: dùng E khi Sett đứng yên, trúng thì nối W ngay.'));
+  const foil = l => l.find(t => /đánh dài: đòn đánh .*không đặt được cộng dồn chảy máu/.test(t)); assert.match(foil(axe('Teemo')) ?? '', /^Chờ Teemo dùng Q và bạn hết mù/);
+  const reap = l => l.find(t => /kết liễu .* đủ năm cộng dồn chảy máu/.test(t)); assert.match(reap(axe('Garen')), /hạ gục thì dùng lại được ngay lên Lee Sin\.$/); assert.match(reap(axe('Garen', {support: 'Zilean'})), /và Zilean đã dùng R: hạ gục là dùng lại được\.$/);
+  const kat = axe('Garen', {mid: 'Katarina'}); assert.ok(kat.includes('Giữ E để ngắt R của Katarina, không dùng sớm hơn.')); assert.ok(!kat.some(t => /giữ E để kéo/.test(t)), kat.join(' | '));
+  // Gặp tướng có nội tại này thì mình là người phải lùi trước khi bị đặt đủ.
+  assert.ok(told(CAM('Darius', {}, 'Aatrox')).some(t => /^Trao đổi ngắn rồi lùi lại: chịu đủ năm cộng dồn chảy máu/.test(t)));
+  for (const n of ['Nunu & Willump', "Cho'Gath", 'Dr. Mundo']) assert.ok(axe(n).every(t => wordCount(t) <= 25), n);
+});
 test('đồng đội chờ địch bị hất tung mới dùng được chiêu cuối: người đánh gần được nhắc', () => {
   const m = makePlan(data, draft({lane: 'baron', me: "Cho'Gath", allies: {jungle: 'Vi', mid: 'Yasuo', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon: 'Ashe', support: 'Nami'}}));
   assert.ok(told(m).some(t => /hất tung nhiều người một lúc bằng Q: Yasuo nối R ngay/.test(t)), told(m).join(' | '));

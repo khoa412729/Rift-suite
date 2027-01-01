@@ -126,6 +126,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
 - Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Cả bốn tướng đã xong.
+- Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Darius đã xong, kế tiếp là Diana.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -641,7 +642,9 @@ Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng 
 
 **Chữ B (chủ dự án bảo làm ngày 01/01/2027):** Bard, Blitzcrank, Brand, Braum, mỗi lúc một tướng, mỗi tướng một lượt gộp. Trang bị cũng để sau bản 8.0.
 
-**Chữ C (chủ dự án bảo làm ngày 01/01/2027):** Caitlyn, Camille, Cho'Gath, Corki, cùng cách làm với chữ B. Đã xong cả bốn, trừ trang bị. Cassiopeia chưa có trong Tốc Chiến. Từ chữ D trở đi thì chờ chủ dự án bảo.
+**Chữ C (chủ dự án bảo làm ngày 01/01/2027):** Caitlyn, Camille, Cho'Gath, Corki, cùng cách làm với chữ B. Đã xong cả bốn, trừ trang bị. Cassiopeia chưa có trong Tốc Chiến.
+
+**Chữ D (chủ dự án bảo làm ngày 01/01/2027):** Darius, Diana, Dr. Mundo, Draven, cùng cách làm với chữ C, trừ trang bị. Từ chữ E trở đi thì chờ chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `lab/exam/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -671,6 +674,7 @@ Cách làm cho mỗi tướng:
 | Camille (Baron) | 45/45 | 26/26 | Đề riêng, lần chấm đầu: 23/28 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Cho'Gath (Baron, đi rừng) | 47/47 | 26/26 | Đề riêng, lần chấm đầu: 18/31 và 5/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Corki (Rồng) | 40/40 | 27/27 | Đề riêng, lần chấm đầu: 13/27 và 5/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Darius (Baron, rừng) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 19/33 và 7/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -1025,3 +1029,14 @@ Năm chỗ của đề được sửa, chỉ ở bộ dò. Đề 6 tính nhầm 
 - Đồng đội cùng đường giữ chân địch trước thì app nói rõ nối bằng chiêu nào (`followOf`) thay cho câu chung "dồn sát thương ngay sau đó". Bẫy, nội tại, chiêu thoát, chiêu đẩy địch ra xa và chiêu cần cộng dồn không được tính.
 
 Ba chỗ của đề được sửa, chỉ ở bộ dò. Đề 6 bảo né W của Alistar, chiêu này chọn thẳng mục tiêu nên không lướt né được. Đề 10 bảo đứng lại xả chiêu 3 trước Leona, cặp mạnh hơn ở đầu trận. Đề 27 bắt buộc nhắc Corki trong khi nhắm Ahri cũng đúng. Ba đề của Cho'Gath có tướng đứng ở cả hai đội cũng được sửa.
+
+**Darius đã làm đổi những gì cho cả suite:**
+
+- Người đánh gần có chiêu kéo mọi địch ngay trước mặt (`tugOf`) thì chiêu đó là chiêu mở đầu khi không có khống chế nào chắc hơn: lúc nào kéo, nối chiêu nào, chiêu nào của địch chặn được, kéo ai khi đi gank.
+- Nội tại đặt cộng dồn chảy máu (`bleedOf`): nói rõ khi nào đánh dài mới đáng, vì đòn đánh trượt thì không đặt được cộng dồn. Tướng khác gặp Darius được dặn lùi trước khi bị đặt đủ năm cộng dồn.
+- Chiêu chỉ mạnh ở nửa ngoài nêu đúng thứ mất đi khi trúng nửa trong: làm chậm với Camille, cộng dồn chảy máu với Darius.
+- Chiêu cuối hạ gục xong dùng lại được cũng là chiêu để kết liễu, dù có kèm lướt. App nói đủ cộng dồn mới dùng, dành cho ai, chuyển tiếp sang ai, chờ ai dùng chiêu cứu mạng trước.
+- Khống chế duy nhất đã giữ để ngắt một chiêu cuối thì không câu nào bảo dùng nó để bắt người, kể cả lúc đang mạnh. Khống chế đã dành cho tướng đang mạnh thì câu giao tranh không dặn giữ cho người khác.
+- Câu dạy riêng cho một cặp tướng chưa nói tới chiêu mở đầu hoặc cách trao đổi thì app thêm câu tính từ chiêu, vẫn không quá ba câu.
+
+Hai câu dạy riêng cho Garen và Nasus được viết lại để không lẫn chiêu của họ với chiêu của Darius. Không đề nào phải sửa.

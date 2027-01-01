@@ -144,12 +144,12 @@ function pressLine(p, trail) {
   if (p.shoot) return shootLine(p, trail);
   if (p.aid) return aidLine(p, trail);
   if (p.stay) return `Đi cùng ${p.ward} ép trụ và mục tiêu: giữ ${p.pin.key} cho lúc ${p.divers.join(' hoặc ')} áp sát, sau đó phản công.`;
-  const {target: t, wall, behind, tool, go, pin, flee, fed} = p, hold = pin ? ` rồi ${VERB[pin.kind]} bằng ${pin.key}` : '';
+  const {target: t, wall, behind, tool, go, pin, flee, fed, save} = p, hold = save ? `, giữ ${save.by} để ngắt ${save.key} của ${save.who}` : pin ? ` rồi ${VERB[pin.kind]} bằng ${pin.key}` : '';
   // Đội đang giữ trụ thì chờ địch tiến tới rồi phản công, không lao ra trước.
   if (trail) return wall ? `Khi địch tiến tới trụ, dùng ${tool} hạ ${t} trước, sau đó phản công lấy trụ hoặc Rồng.` : brief(`${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}, sau đó lấy trụ hoặc Rồng.`, `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu${go ? `: dùng ${go} áp sát` : ''}.`);
   if (wall) return brief(`Chủ động giao tranh cùng đội: dùng ${tool} hạ ${t}, buộc ${behind ?? 'tuyến sau'} lùi lại, sau đó lấy trụ hoặc Rồng.`, `Dùng ${tool} hạ ${t} trước, sau đó lấy trụ hoặc Rồng.`);
   const lead = fed ? hunt(t, fed) : `Chủ động bắt ${t}`;
-  return brief(`${lead}${flee ? ` khi ${t} đã dùng ${flee}` : ''}: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}, sau đó lấy trụ hoặc Rồng.`, `${lead}: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}.`);
+  return brief(`${lead}${flee && !save ? ` khi ${t} đã dùng ${flee}` : ''}: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}, sau đó lấy trụ hoặc Rồng.`, `${lead}: ${go ? `dùng ${go} áp sát` : 'tiến tới'}${hold}.`);
 }
 /** Đang mạnh với chiêu cuối được làm mới sau mỗi lần hạ gục: bắt ai trước, xong thì chuyển sang ai. */
 function chainLine(data, draft) {

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {facePlan} from '../now.js';
-import {cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -388,13 +388,26 @@ test('hai đòn cường hóa phải chờ nhịp: nêu chiêu của địch là
   assert.equal(vs('Garen', 'Teemo').beat, null); assert.equal(vs('Jax', 'Teemo').beat, null);
 });
 test('chiêu chỉ mạnh ở nửa ngoài không được nối ngay sau khi áp sát; tướng khác vẫn nối chiêu chính', () => {
-  const p = vs('Camille', 'Kennen'); assert.equal(p.rim, 'W'); assert.deepEqual([p.main.key, p.main.then], ['E', 'Q']);
+  const p = vs('Camille', 'Kennen'); assert.deepEqual(p.rim, {key: 'W', slow: true, bleed: false}); assert.deepEqual([p.main.key, p.main.then], ['E', 'Q']);
   assert.equal(vs('Garen', 'Kennen').rim, null);
 });
 test('chiêu cuối chỉ để kết liễu, và câm lặng cả nhóm ngay trước mặt: ai có', () => {
   const names = Object.keys(core.champions), who = f => names.filter(n => f(core, n)).sort();
-  assert.deepEqual(who(reapOf), ["Cho'Gath", 'Garen', 'Veigar']); assert.deepEqual(who(endsOf), ['Akali', "Cho'Gath", 'Darius', 'Garen', 'Veigar']); assert.deepEqual(who(muteOf), ["Cho'Gath", 'Fiddlesticks']);
+  assert.deepEqual(who(reapOf), ["Cho'Gath", 'Darius', 'Garen', 'Veigar']); assert.deepEqual(who(endsOf), ['Akali', "Cho'Gath", 'Darius', 'Garen', 'Veigar']); assert.deepEqual(who(muteOf), ["Cho'Gath", 'Fiddlesticks']);
   assert.deepEqual(reapOf(core, "Cho'Gath"), {key: 'R', pure: true, grow: true, beast: true}); assert.deepEqual(reapOf(core, 'Veigar'), {key: 'R', pure: false, grow: false, beast: false});
+  // Lướt chỉ là cách ra đòn khi hạ gục xong dùng lại được; chiêu cuối của Akali còn để áp sát và thoát ra.
+  assert.deepEqual(reapOf(core, 'Darius'), {key: 'R', pure: true, grow: false, beast: false, again: true, ripe: 5});
+});
+test('chiêu kéo ngay trước mặt của người đánh gần là chiêu mở đầu, sau đó nối chiêu không cần đứng xa', () => {
+  const names = Object.keys(core.champions); assert.deepEqual(names.filter(n => tugOf(core, n)), ['Darius']);
+  const of = foe => lanePlan(core, 'Darius', foe, 'baron'), p = of('Sett'); assert.deepEqual([p.main.key, p.main.lock, p.main.then], ['E', 'pull', 'W']);
+  assert.equal(of('Fiora').block, 'W'); assert.equal(of('Dr. Mundo').first, 'pull'); assert.equal(of('Vayne').slip, 'Q'); assert.equal(of('Poppy').block, null); assert.equal(of('Poppy').net, null, 'kéo không phải lướt');
+  assert.equal(gankPlan(core, 'Darius', 'Vi', 'Sett').mine.key, 'E'); assert.equal(raidPlan(core, {me: 'Darius', allies: {baron: 'Ornn'}, enemies: {baron: 'Sett'}}, 'baron').key, 'E');
+});
+test('cộng dồn chảy máu: đòn đánh trượt thì không đặt được, và địch có loại nội tại này thì mình là người phải lùi', () => {
+  const of = (me, foe) => lanePlan(core, me, foe, 'baron');
+  assert.deepEqual(of('Darius', 'Teemo').bleed, {hits: 5, ult: 'R', again: true, pure: true, foil: {key: 'Q', kind: 'blind'}}); assert.equal(of('Darius', 'Sett').bleed.foil, null);
+  assert.equal(of('Garen', 'Sett').bleed, null); assert.equal(of('Garen', 'Darius').drips.hits, 5); assert.equal(of('Garen', 'Sett').drips, null);
 });
 test('câm lặng trước: nối ngay khi đối thủ sống nhờ chiêu, không nhắc trước người sống nhờ đòn đánh', () => {
   const mute = foe => lanePlan(core, "Cho'Gath", foe, 'baron').mute;
