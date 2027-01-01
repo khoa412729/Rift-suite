@@ -126,7 +126,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
 - Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Cả bốn tướng đã xong.
-- Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Darius đã xong, kế tiếp là Diana.
+- Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Darius và Diana đã xong, kế tiếp là Dr. Mundo.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -675,6 +675,7 @@ Cách làm cho mỗi tướng:
 | Cho'Gath (Baron, đi rừng) | 47/47 | 26/26 | Đề riêng, lần chấm đầu: 18/31 và 5/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Corki (Rồng) | 40/40 | 27/27 | Đề riêng, lần chấm đầu: 13/27 và 5/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Darius (Baron, rừng) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 19/33 và 7/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Diana (rừng, giữa) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 23/34 và 4/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -1040,3 +1041,12 @@ Ba chỗ của đề được sửa, chỉ ở bộ dò. Đề 6 bảo né W c�
 - Câu dạy riêng cho một cặp tướng chưa nói tới chiêu mở đầu hoặc cách trao đổi thì app thêm câu tính từ chiêu, vẫn không quá ba câu.
 
 Hai câu dạy riêng cho Garen và Nasus được viết lại để không lẫn chiêu của họ với chiêu của Darius. Không đề nào phải sửa.
+
+**Diana đã làm đổi những gì cho cả suite:**
+
+- Chiêu lướt hồi lại ngay khi mục tiêu đang mang dấu (`spurOf`): mọi câu bảo lao vào đều nói chiêu đặt dấu trước, ở đường, khi gank, trong giao tranh và lúc đang mạnh. Tường chắn đạn, chiêu né và chiêu cấm lướt được tính lên đúng chiêu bị hỏng.
+- Đi gank không cần khống chế cứng mới có câu riêng: có chiêu đặt dấu rồi lướt tới cũng nói rõ nhắm ai, chờ chiêu gì, ai khống chế trước.
+- Tướng khác gặp người có bộ chiêu này được dặn né đúng chiêu đặt dấu.
+- Chiêu cuối chỉ nổ quanh mình (`novaOf`) có một việc trong mỗi trận: nối ngay sau đồng đội khống chế cả nhóm, không có ai như vậy thì chờ hai địch đứng gần. Câu phối hợp không giao thêm việc khác cho chiêu này.
+
+Một đề được sửa cho đúng bộ chiêu: chiêu cuối của Diana cũng đặt dấu, nên câu lao vào sau khi chiêu cuối trúng không phải nhắc chiêu 1.

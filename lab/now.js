@@ -123,7 +123,7 @@ export function pressPlan(core, draft) {
   const behind = wall && wall !== target && p.thin ? target : null;
   // `afar`: khống chế chính bắn được từ xa nên không phải tiến tới gần.
   // `save`: khống chế duy nhất đã giữ để ngắt chiêu cuối của ai, nên không dùng để bắt người.
-  return {save: p.held ? {who: p.halt.who, key: p.halt.key, by: p.halt.by} : null, reel: p.reel, aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, behind ?? wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind, afar: isAfar(pin), tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
+  return {save: p.held ? {who: p.halt.who, key: p.halt.key, by: p.halt.by} : null, reel: p.reel, aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, behind ?? wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind, afar: isAfar(pin), tool: main.key, go: go?.key ?? null, prime: go?.prime ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
 }
 
 /** Người vắng mặt vẫn ảnh hưởng đến mua đồ, nhưng không tham gia giao tranh hiện tại.

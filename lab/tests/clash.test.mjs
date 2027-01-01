@@ -401,3 +401,8 @@ test('chiêu giảm giáp hoặc kháng phép của người đánh xa', () => {
   const of = me => plan('dragon', put('dragon', me), ['Garen', 'Lee Sin', 'Veigar', 'Jhin', 'Soraka']).soften;
   assert.deepEqual(of('Corki'), {key: 'E', armor: true, magic: true}); assert.equal(of('Ashe'), null);
 });
+test('chiêu cuối chỉ nổ quanh mình: nối sau đồng đội khống chế cả nhóm, không có thì chờ hai địch đứng gần', () => {
+  const moon = (baron, jungle, dragon, support) => plan('mid', [baron, jungle, 'Diana', dragon, support], ['Garen', 'Lee Sin', 'Annie', 'Ashe', 'Soraka']);
+  const plain = moon('Garen', 'Master Yi', 'Ezreal', 'Soraka'), held = moon('Malphite', 'Master Yi', 'Ezreal', 'Soraka');
+  assert.deepEqual([plain.nova.key, plain.nova.spur, plain.nova.on.length, plain.nova.by, plain.go.prime], ['R', 'E', 2, null, 'Q']); assert.deepEqual(held.nova.by, {who: 'Malphite', key: 'R'});
+});

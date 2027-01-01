@@ -256,3 +256,11 @@ test('phối hợp ở đường Rồng mà cần chiêu cuối thì luôn nói 
   assert.match(says('Corki', 'Nautilus'), /^Từ cấp 5, Nautilus giữ chân địch bằng R, bạn dùng Q và E ngay sau đó\.$/);
   for (const [l, o] of [['dragon', 'support'], ['support', 'dragon']]) for (const me of at(l)) for (const mate of at(o).filter(n => n !== me)) if (/(?<![\p{L}'])R(?![\p{L}'])/u.test(says(me, mate))) assert.match(says(me, mate), /^Từ cấp 5, /, `${me} cùng ${mate}`);
 });
+test('chiêu lướt hồi lại nhờ dấu: mọi câu lao vào đều nói chiêu đặt dấu trước, chiêu cuối chỉ có một việc', () => {
+  const at = (me, mid) => told(makePlan(data, draft({lane: 'mid', me, allies: {baron: 'Ornn', jungle: 'Vi', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid, dragon: 'Ashe', support: 'Nami'}}))), moon = mid => at('Diana', mid);
+  for (const n of ['Annie', 'Lux', 'Zed', 'Galio', 'Nunu & Willump', "Cho'Gath"]) for (const t of moon(n)) { assert.ok(wordCount(t) <= 25, t); if (/(?:áp sát|lao tới)/.test(t) && /(?<!\p{L})E(?!\p{L})/u.test(t)) assert.match(t, /(?<!\p{L})[QR](?!\p{L})/u, t); }
+  assert.ok(moon('Annie').some(t => /trúng thì .*E, từ cấp 5 thêm R/.test(t))); assert.ok(moon('Yasuo').some(t => /^Chờ Yasuo dùng W rồi mới dùng Q/.test(t)));
+  const mine = moon('Annie').filter(t => /(?:dùng|nối) R(?! của \p{Lu})/iu.test(t) && !/cấp 5/.test(t)); assert.ok(mine.length <= 1, mine.join(' | '));
+  // Ở phía bên kia, chiêu đặt dấu là chiêu phải né.
+  assert.ok(at('Ahri', 'Diana').some(t => /^Né Q của Diana/.test(t)));
+});
