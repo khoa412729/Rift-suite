@@ -6107,7 +6107,7 @@ const up = lifts('knockup'), counts = up ? null : my('airborne'), air = up ?? co
 if (air) add('air', up ? 3 : 2.4, air.key, needs.key, up ? 'knockup' : counts ? 'airborne' : 'push', primed(core, a, air.key));
 }
 if (has(ult, 'marked') && has(ult, 'dash') && its('teammark')) {
-const far = l => l.dash || (ka.find(k => k.key === l.key).f.range ?? 0) >= 600, [tag] = x.locks.filter(l => l.key !== 'P' && !['stasis', 'banish'].includes(l.kind)).sort((m, n) => far(n) - far(m) || n.w - m.w);
+const far = l => l.dash || (ka.find(k => k.key === l.key).f.range ?? 0) >= 600, [tag] = x.locks.filter(l => l.key !== 'P' && !l.drag && !['stasis', 'banish'].includes(l.kind)).sort((m, n) => far(n) - far(m) || n.w - m.w);
 if (tag) add('mark', 2 * ramp(p.open, 0.5, 0.85), tag.key, 'R', null, primed(core, a, tag.key));
 }
 const brief = l => has(ka.find(k => k.key === l.key).f, 'tail'), crowd = locks.filter(l => l.group && (!brief(l) || most(ka.find(k => k.key === l.key).f, 'slow') >= 40) && !['push', 'stasis', 'banish'].includes(l.kind) && LOCK[l.kind] >= 0.5 && l.time >= 0.5).sort((m, n) => (n.key === 'R') - (m.key === 'R') || n.w - m.w)[0], ball = its('ball'), set = has(ult, 'trap') && !has(ult, 'dash');

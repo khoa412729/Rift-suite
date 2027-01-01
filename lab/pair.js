@@ -25,9 +25,9 @@ function oneWay(core, a, b) {
     if (air) add('air', up ? 3 : 2.4, air.key, needs.key, up ? 'knockup' : counts ? 'airborne' : 'push', primed(core, a, air.key));
   }
   // Chiêu cuối chỉ bay tới tướng đang có dấu, mà khống chế của đồng đội cũng cộng dấu: người mở giao tranh từ xa tạo mục tiêu cho chiêu đó trước khi chủ nhân của dấu vào tầm đánh.
-  // Ngưng đọng và biến mất làm địch không thể bị nhắm tới nên không tính.
+  // Chỉ khống chế làm bất động mới cộng dấu: vùng kéo dần (`drag`) thì không. Ngưng đọng và biến mất làm địch không thể bị nhắm tới nên cũng không tính.
   if (has(ult, 'marked') && has(ult, 'dash') && its('teammark')) {
-    const far = l => l.dash || (ka.find(k => k.key === l.key).f.range ?? 0) >= 600, [tag] = x.locks.filter(l => l.key !== 'P' && !['stasis', 'banish'].includes(l.kind)).sort((m, n) => far(n) - far(m) || n.w - m.w);
+    const far = l => l.dash || (ka.find(k => k.key === l.key).f.range ?? 0) >= 600, [tag] = x.locks.filter(l => l.key !== 'P' && !l.drag && !['stasis', 'banish'].includes(l.kind)).sort((m, n) => far(n) - far(m) || n.w - m.w);
     if (tag) add('mark', 2 * ramp(p.open, 0.5, 0.85), tag.key, 'R', null, primed(core, a, tag.key));
   }
   // Khống chế cả nhóm, đồng đội nối một chiêu cuối diện rộng. Đẩy lùi thì địch tản ra nên không tính. Chiêu cuối là bẫy phải đặt sẵn (`set`) thì không nối tiếp được.

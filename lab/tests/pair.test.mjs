@@ -133,6 +133,8 @@ test('hai cách phối hợp chủ dự án xác nhận trong game: khống ch�
   has('Diana', 'Yasuo', 'air', 'R', 'R');
   assert.equal(pair(core, 'Diana', 'Yasuo').find(x => x.id === 'air').how, 'airborne');
   for (const a of ['Jarvan IV', 'Leona', 'Nautilus', 'Ashe', 'Malphite', 'Rakan']) has(a, "Kai'Sa", 'mark', null, 'R');
+  // Vùng kéo dần của Aurelion Sol không làm bất động nên không cộng dấu: phải dùng chiêu cuối làm choáng.
+  has('Aurelion Sol', "Kai'Sa", 'mark', 'R', 'R');
   // Người không khống chế được, hoặc không phải người mở giao tranh, thì không tạo được thời cơ cho R.
   for (const a of ['Soraka', 'Master Yi', 'Sivir']) assert.ok(!pair(core, a, "Kai'Sa").some(x => x.id === 'mark'), a);
   // Đi từ dữ kiện của chiêu, không theo tên: chỉ chiêu cuối cần dấu mới được lợi; chiêu kéo khác chưa ai xác nhận nên Yasuo chưa nối được.
