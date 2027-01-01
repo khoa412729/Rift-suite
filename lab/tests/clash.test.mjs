@@ -295,10 +295,34 @@ test('chiêu móc bị tường chắn đạn hay lá chắn cản, và ai khôn
   const at = l => hooker(l).reel; assert.ok(at(['Garen', 'Lee Sin', 'Yasuo', 'Ashe', 'Nami']).spoil.some(x => x.who === 'Yasuo' && x.kind === 'wall')); assert.ok(at(['Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Morgana']).spoil.some(x => x.who === 'Morgana' && x.kind === 'shield'));
   assert.equal(at(['Malphite', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).lure.who, 'Malphite'); assert.equal(at(FOES).lure, null); assert.equal(hooker(FOES, put('support', 'Thresh')).reel, null, 'Thresh bay tới địch, cách đánh cũ vẫn đúng');
 });
-
 test('người không nên kéo về thì không bao giờ là mục tiêu của chiêu móc, kể cả khi đó là người mỏng duy nhất; không còn ai đáng kéo thì ở lại bảo vệ đồng đội', () => {
   const p = hooker(['Garen', 'Lee Sin', 'Kennen', 'Dr. Mundo', 'Yuumi']);
   assert.ok(p.reel.lures.some(x => x.who === 'Kennen')); assert.notEqual(p.target, 'Kennen'); assert.notEqual(p.job, 'open');
   // Cả đội địch đều không nên kéo thì vẫn phải có một mục tiêu để nói.
   assert.ok(hooker(['Kennen']).target);
+});
+test('khống chế phải mồi trước: chiêu giữ sẵn mang theo chiêu mồi, đẩy lùi thì không cần mồi', () => {
+  const p = plan('mid', put('mid', 'Brand'), DIVE); assert.deepEqual([p.pin.key, p.pin.prime, p.pin.kind], ['Q', 'E', 'stun']);
+  const s = plan('mid', put('mid', 'Syndra'), DIVE); assert.deepEqual([s.pin.key, s.pin.prime, s.pin.soft], ['E', 'Q', 'push']);
+  assert.equal(plan('mid', put('mid', 'Annie'), DIVE).pin.prime, undefined);
+});
+test('chiêu cuối nảy giữa những người đứng gần nhau: dùng lên ai khi ai đứng cạnh', () => {
+  const two = plan('mid', put('mid', 'Brand', ['Garen', 'Lee Sin', 'Orianna', 'Jinx', 'Soraka']), DIVE); assert.deepEqual([two.bomb.bounce, two.bomb.dive, two.bomb.on.length], [true, true, 2]);
+  const thin = plan('mid', put('mid', 'Brand', ['Garen', 'Lee Sin', 'Orianna', 'Jinx', 'Soraka']), ['Garen', 'Lee Sin', 'Orianna', 'Ashe', 'Soraka']); assert.deepEqual([thin.bomb.bounce, thin.bomb.dive], [true, false]); assert.equal(thin.bomb.on[0], thin.target); assert.equal(thin.bomb.by, null);
+  // Đồng đội giữ cả nhóm tại chỗ thì đó là lúc nảy được nhiều nhất.
+  const held = plan('mid', put('mid', 'Brand', ['Garen', 'Amumu', 'Orianna', 'Jinx', 'Soraka']), ['Garen', 'Lee Sin', 'Orianna', 'Ashe', 'Soraka']); assert.deepEqual(held.bomb.by, {who: 'Amumu', key: 'R'});
+  const walls = plan('mid', put('mid', 'Brand', ['Garen', 'Lee Sin', 'Orianna', 'Jinx', 'Soraka']), ['Ornn', 'Amumu', 'Galio', 'Sion', 'Leona']); assert.equal(walls.thin, false); assert.equal(walls.bomb.on.length, 2); assert.equal(plan('mid', put('mid', 'Brand'), ['Garen']).bomb, null, 'mới biết một người thì chưa nói ai đứng cạnh');
+});
+test('sát thương theo máu tối đa: tướng đỡ đòn cũng là mục tiêu tốt', () => {
+  const TANKS = ['Ornn', 'Amumu', 'Galio', 'Sion', 'Leona']; assert.equal(plan('mid', put('mid', 'Brand'), TANKS).melts, 'P'); assert.equal(plan('dragon', put('dragon', 'Vayne'), TANKS).melts, 'W'); assert.equal(plan('mid', put('mid', 'Annie'), TANKS).melts, null);
+});
+test('tường chắn đạn: nói đủ các chiêu của mình bị chặn', () => {
+  const bars = (me, foe) => plan('mid', put('mid', me), ['Garen', 'Lee Sin', foe, 'Ashe', 'Nami']).bolts; assert.deepEqual(bars('Brand', 'Yasuo'), ['Q', 'R']); assert.deepEqual(bars('Annie', 'Yasuo'), ['Q']);
+});
+test('người dồn chiêu từ xa có khống chế cứng thì giữ nó để ngắt chiêu cuối phải đứng vận; khi đó chiêu mồi cũng phải giữ, chiêu cuối nảy dùng chiêu mồi còn lại', () => {
+  const at = them => plan('mid', put('mid', 'Brand'), them), k = at(['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Nami']), m = at(['Garen', 'Lee Sin', 'Ahri', 'Miss Fortune', 'Nami']);
+  assert.deepEqual([k.halt.who, k.halt.key, k.halt.by], ['Katarina', 'R', 'Q']); assert.deepEqual([m.halt.who, m.halt.by], ['Miss Fortune', 'Q']);
+  assert.equal(at(['Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).halt ?? null, null); assert.equal(k.bomb.prime, 'W');
+  // Hai người áp sát thì khống chế dành cho họ, trừ khi chính một trong hai người đó đứng vận.
+  assert.notEqual(at(['Camille', "Kha'Zix", 'Zed', 'Miss Fortune', 'Nami']).halt?.who, 'Miss Fortune');
 });

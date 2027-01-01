@@ -7,7 +7,7 @@ import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
 import {gankPlan} from '../../lab/lane.js';
 import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats, scoutOf} from '../../lab/epic.js';
-import {brief, kitOffers} from './tell.js';
+import {brief, cast, kitOffers} from './tell.js';
 import {raidLine, reachLine, roamLine} from './lane.js';
 import {STORED, VERB} from './fight.js';
 
@@ -78,8 +78,8 @@ function gankCall(data, {me, lane, enemies}, mate, said) {
   const {mine, theirs, lead, slip, still, later} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : later ? `Gọi ${mate} gank trước khi ${foe} có R` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
   // Khống chế tầm gần của người có chiêu móc chỉ với tới sau khi đã kéo.
   const pull = mine?.then && `kéo bằng ${mine.key} rồi nối ${mine.then.key}`;
-  if (lead === 'mate') return `${when}: ${mate} dùng ${theirs.key} trước, bạn ${mine ? pull ? pull : mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${mine.key} nối tiếp` : 'dồn sát thương ngay sau đó'}.`;
-  const acts = pull ? [pull, `kéo bằng ${mine.key}`] : mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [`dùng ${mine.key}`], ends = [theirs ? `dùng ${theirs.key} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
+  if (lead === 'mate') return `${when}: ${mate} dùng ${cast(theirs)} trước, bạn ${mine ? pull ? pull : mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${cast(mine)} nối tiếp` : 'dồn sát thương ngay sau đó'}.`;
+  const acts = pull ? [pull, `kéo bằng ${mine.key}`] : mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [`dùng ${cast(mine)}`], ends = [theirs ? `dùng ${cast(theirs)} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
   return short(ends.flatMap(end => acts.map(act => `${when}: bạn ${act}${pull ? '' : ' trước'}, ${mate} ${end}.`)));
 }
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
-import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, stillOf, streamOf} from '../lane.js';
+import {botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -299,4 +299,25 @@ test('đường hai người có chiêu móc: kéo ai, chờ gì, chiêu nối �
 test('gank cùng người có chiêu móc: móc trước, khống chế tầm gần nối sau', () => {
   const p = gankPlan(core, 'Blitzcrank', 'Vi', 'Ashe'); assert.deepEqual([p.mine.key, p.mine.then], ['Q', {key: 'E', kind: 'knockup'}]);
   assert.equal(gankPlan(core, 'Leona', 'Vi', 'Ashe').mine.then, undefined);
+});
+test('khống chế phải mồi trước: ai có, mồi bằng chiêu nào chắc trúng nhất', () => {
+  assert.deepEqual(primeOf(core, 'Brand'), {key: 'Q', kind: 'stun', by: 'E', alt: 'W'}); assert.deepEqual(primeOf(core, 'Ryze'), {key: 'W', kind: 'root', by: 'E', alt: null}); assert.deepEqual(primeOf(core, 'Syndra'), {key: 'E', kind: 'stun', by: 'Q', alt: null});
+  for (const n of ['Annie', 'Poppy', 'Kennen', 'Ahri', 'Blitzcrank']) assert.equal(primeOf(core, n), null, n);
+});
+test('đi đường với khống chế phải mồi trước: chiêu mở đầu là cả cặp, mang theo cả chuyện lính chắn', () => {
+  const at = foe => vs('Brand', foe, 'mid').main; assert.deepEqual([at('Orianna').key, at('Orianna').prime, at('Orianna').lock, at('Orianna').then, at('Orianna').stops], ['Q', 'E', 'stun', 'W', true]);
+  assert.equal(vs('Annie', 'Orianna', 'mid').main.prime, undefined);
+  const g = gankPlan(core, 'Brand', 'Pantheon', 'Orianna'); assert.deepEqual([g.mine.key, g.mine.prime, g.lead], ['Q', 'E', 'mate'], 'phải dùng hai chiêu thì đồng đội có chiêu chắc trúng đi trước');
+  const raid = raidPlan(core, {...DUO('Ashe', 'Soraka', {}, {}), me: 'Brand', lane: 'jungle'}, 'dragon'); assert.deepEqual([raid.key, raid.prime], ['Q', 'E']);
+});
+
+test('chiêu nổ trễ nối sau khống chế cứng: lúc đó mới chắc trúng; chiêu cuối nhắm thẳng hạ được người mỏng không có chiêu thoát từ cấp 5', () => {
+  const o = vs('Brand', 'Orianna', 'mid'); assert.deepEqual([o.main.then, o.main.late, o.kill], ['W', true, 'R']);
+  assert.equal(vs('Brand', 'Zed', 'mid').kill, null, 'Zed còn chiêu thoát'); assert.ok(!vs('Annie', 'Orianna', 'mid').main.late);
+});
+test('đường hai người của pháp sư có khống chế chắc trúng: ai sẽ lao vào đồng đội thì giữ khống chế cho người đó, và chiêu lan trúng được cả hai', () => {
+  const at = (ad, sup) => shieldLane(core, {...DUO(ad, sup, {}, {}), me: 'Brand', lane: 'support', allies: {dragon: 'Jinx'}});
+  const n = at('Draven', 'Nautilus'); assert.deepEqual([n.rush.who, n.rush.key, n.rush.pull, n.key, n.prime, n.kind], ['Nautilus', 'Q', true, 'Q', 'E', 'stun']);
+  assert.equal(at('Jhin', 'Soraka').rush, null); assert.deepEqual(at('Jhin', 'Soraka').spread, {key: 'E', on: ['Jhin', 'Soraka']});
+  assert.equal(shieldLane(core, {...DUO('Jhin', 'Soraka', {}, {}), me: 'Brand', lane: 'mid'}), null);
 });

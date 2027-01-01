@@ -341,3 +341,12 @@ test('giao tranh: khống chế tầm gần đang giữ cho người áp sát th
   }
   assert.ok(met > 20, `${met}`); assert.deepEqual([...new Set(bad)].slice(0, 6), []);
 });
+test('khống chế chính đã có việc trong giao tranh thì lời dặn về chỗ khó của lựa chọn không bảo giữ chính chiêu đó để tự vệ', () => {
+  const bad = []; let met = 0;
+  for (const me of ['Brand', 'Lux']) for (const d of drafts(me, 'mid', 80)) {
+    const {all, fight} = seen(d), save = all.find(l => /giữ [^.,]+ để tự vệ/.test(l)); if (!all.some(l => /đều áp sát được bạn/.test(l))) continue; met++;
+    const keys = save?.match(/giữ ([^.,]+) để tự vệ/)[1].match(/chiêu \d|chiêu cuối/g) ?? [];
+    for (const l of fight) if (!/khi (áp sát|.+ áp sát)/.test(l) && /làm choáng|giữ chân|để ngắt/.test(l) && keys.some(k => l.includes(k))) bad.push(`${me}: ${save} ‖ ${l}`);
+  }
+  assert.ok(met > 15, `${met}`); assert.deepEqual(bad.slice(0, 4), []);
+});

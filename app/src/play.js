@@ -53,7 +53,7 @@ function opening(data, draft, r) {
     const foe = draft.enemies.jungle, reason = foe ? jungleReason(data, me, foe) : null;
     // Lab đã so hai bộ chiêu thì nói đúng chiêu cần chờ hoặc cần né khi gặp nhau, thay cho lời nhắc chung.
     const cut = tip?.includes(' ngắt ') && said.own?.some(k => k.length < 2) ? tip : null, met = foe ? laneLines(data, draft, foe, {heard: taught ?? cut ?? ''}) : null;
-    if (met && edge) return [edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng: ${edge.why}.` : early(data, me, edge, `: ${edge.why}`) ?? `Chủ động giao tranh với ${edge.vs} trong rừng: ${edge.why}.`, taught ?? met[0]].filter(Boolean);
+    if (met && edge) return [edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng: ${toYou(me, edge.why)}.` : early(data, me, edge, `: ${toYou(me, edge.why)}`) ?? `Chủ động giao tranh với ${edge.vs} trong rừng: ${toYou(me, edge.why)}.`, taught ?? met[0]].filter(Boolean);
     if (edge) return [reason && edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng: ${reason}.` : fit(edge.vs === me ? `Tránh đối đầu với ${edge.by} trong rừng.` : early(data, me, edge) ?? `Chủ động giao tranh với ${edge.vs} trong rừng, bạn có lợi thế.`, own), taught ?? tip].filter(Boolean);
     const best = Object.keys(WHERE).map(l => {
       const at = l === 'dragon' ? BOT : [l];
@@ -271,7 +271,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   else if (lab?.opener) roles.engage = lab.opener;
   else if (lab?.job && roles.engage === me) roles.engage = rolesOf(data, team.filter(n => n !== me), lanes, lead).engage ?? (draft.weak || ['guard', 'stay'].includes(lab.job) ? null : me);
   const job = kind !== 'split' && lab?.deed ? lab.deed : {
-    open: `Mở giao tranh khi đồng đội ở gần, ưu tiên ${prey}.`, hold: `Đứng trước đỡ đòn cho ${carry}${diver ? `, chặn ${diver}` : ''}.`, carry: 'Gây sát thương chính. Sống sót tới cuối giao tranh quan trọng hơn hạ gục nhanh.',
+    open: `Mở giao tranh khi đồng đội ở gần, ưu tiên ${prey}.`, hold: `Đứng trước đỡ đòn cho ${carry}${diver ? `, chặn ${diver}` : ''}.`, carry: lab?.steady ?? 'Gây sát thương chính. Sống sót tới cuối giao tranh quan trọng hơn hạ gục nhanh.',
     burst: thin ? `Kết liễu ${prey}, hạ gục một mục tiêu rồi rút lui.` : lab?.soft ? `Giao tranh cùng đội, hạ ${prey} trước rồi mới tới tuyến sau.` : `Địch không có mục tiêu mỏng: giao tranh cùng đội, dồn sát thương vào ${prey}.`, peel: ride ? `Giữ ${carry} sống sót tới cuối giao tranh.` : `Bảo vệ ${carry}${diver ? `, giữ ${locks ? 'khống chế' : 'chiêu'} cho ${diver}` : ''}.`,
     brawl: thin ? `Áp sát ${prey} cùng đồng đội, ${lab?.lasts ? 'đánh liên tục' : 'giữ chân'} tới khi hạ gục.` : `Dồn sát thương vào ${prey} cùng đội, không đuổi theo sâu.`,
     split: 'Kéo địch sang đường xa, hội quân ngay khi đội giao tranh.', poke: `Cấu rỉa từ xa, làm suy yếu ${prey} trước khi đội áp sát.`,

@@ -1,6 +1,6 @@
 // Viết kết luận của Lab thành lý do chọn và cấm. Câu nào cũng ứng với một kết luận của lab/meet.js hoặc lab/team.js; không tự thêm lời khuyên.
 import {join} from './base.js';
-import {coreOf} from './tell.js';
+import {cast, coreOf} from './tell.js';
 import {pair} from '../../lab/pair.js';
 
 const label = s => s === 'P' ? 'nội tại' : s, slots = l => join(l.map(label)), upper = s => s ? s[0].toUpperCase() + s.slice(1) : '';
@@ -87,7 +87,7 @@ const WITH = {
 };
 /** Những cách phối hợp của hai tướng, tốt nhất đứng trước. `you`: tướng của người chơi, được gọi là "bạn". `near`: hai người đi cùng đường; không thì bỏ cách chỉ có giữa hai người cùng đường. */
 /** `alone`: cùng câu đó khi khống chế tầm gần của người có chiêu móc đã để dành cho người khác, nên sau khi kéo chỉ còn đồng đội nối tiếp. */
-export const combos = (data, a, b, you = null, near = true) => data.core ? pair(coreOf(data), a, b).filter(x => near || !x.bound).map(x => { const say = y => upper(WITH[x.id](y, ...x.who.map(n => n === you ? 'bạn' : n))); return {id: x.id, w: x.w, who: x.who, by: x.by, how: x.how, text: say(x), ...x.hook && {alone: say({...x, by: null})}}; }) : [];
+export const combos = (data, a, b, you = null, near = true) => data.core ? pair(coreOf(data), a, b).filter(x => near || !x.bound).map(x => { const say = y => upper(WITH[x.id](y.prime && y.by ? {...y, by: cast({key: y.by, prime: y.prime})} : y, ...x.who.map(n => n === you ? 'bạn' : n))); return {id: x.id, w: x.w, who: x.who, by: x.by, how: x.how, text: say(x), ...x.hook && {alone: say({...x, by: null})}}; }) : [];
 /** Câu phối hợp có mình (`me`), khi đã biết việc của từng chiêu trong giao tranh: chiêu có việc riêng (`once`) thì không nối theo đồng đội nữa, trả về null; khống chế tầm gần đang giữ cho người áp sát (`kept`) thì không nối sau chiêu móc; người phải đứng vận chiêu (`stream`) thì tận dụng lúc đồng đội khống chế cả nhóm. */
 export function bond({id, who, by, how, text, alone}, me, {once = null, stream = null, kept = false} = {}) {
   if (kept && alone && who[0] === me) return alone;
