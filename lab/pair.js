@@ -2,7 +2,7 @@
 import {once, known, kitOf, mid, most} from './unit.js';
 import {LOCK, measure} from './measure.js';
 import {role} from './role.js';
-import {hookOf, primed, tallyOf} from './lane.js';
+import {farHit, hookOf, primed, tallyOf} from './lane.js';
 
 const has = (f, ...w) => w.some(x => f.has.has(x)), ramp = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a)));
 const SURE = l => !l.cond && l.key !== 'P';
@@ -44,7 +44,9 @@ function oneWay(core, a, b) {
   const chain = kb.find(({key, f}) => key !== 'P' && has(f, 'root') && has(f, 'trap', 'shot') && has(f, 'trap', 'cond')), first = locks.filter(l => l.kind !== 'push').sort((m, n) => n.w - m.w)[0], maybe = first ?? x.locks.filter(l => l.kind !== 'push' && l.w >= 0.35).sort((m, n) => n.w - m.w)[0];
   // Khống chế tầm gần của người có chiêu móc chỉ với tới sau khi đã kéo.
   const hook = hookOf(core, a), via = l => hook?.then?.key === l.key ? {hook: hook.key} : primed(core, a, l.key);
-  if (maybe && chain) add('chain', 2.5 * Math.min(1, 0.5 + maybe.w / 2) * (first ? 1 : 0.6) * (has(chain.f, 'trap') ? 1 : 0.65), maybe.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root', {...maybe.kind === 'stasis' && {still: true}, ...via(maybe)});
+  // Khống chế chắc duy nhất là chiêu cuối mà có chiêu móc thì nối ngay theo chiêu móc: dùng được từ đầu trận, người bị kéo cũng không né được.
+  const reel = maybe?.key === 'R' && hook && !hook.then;
+  if (maybe && chain) add('chain', 2.5 * Math.min(1, 0.5 + maybe.w / 2) * (first ? 1 : 0.6) * (has(chain.f, 'trap') ? 1 : 0.65), reel ? null : maybe.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root', reel ? {hook: hook.key} : {...maybe.kind === 'stasis' && {still: true}, ...farHit(core, b, chain.key) && {far: true}, ...via(maybe)});
   // Chiêu mạnh lên khi mục tiêu đang bị làm chậm hoặc đang bị trói: chậm thành trói, trói thành choáng.
   const rise = kb.find(({f}) => has(f, 'root') && has(f, 'stun') && has(f, 'cond')), bind = x.locks.find(l => l.kind === 'root' && !l.cond);
   // Làm chậm thì gần như tướng nào cũng có: chỉ tính chiêu chắc chắn trúng hoặc làm chậm thật nặng, và đủ một giây để chiêu nối tiếp tới nơi.

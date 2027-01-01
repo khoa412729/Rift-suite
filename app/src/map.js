@@ -5,7 +5,7 @@ import {makeBuild} from './build.js';
 import {rhythm} from './lab.js';
 import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
-import {gankPlan} from '../../lab/lane.js';
+import {gankPlan, trapOf} from '../../lab/lane.js';
 import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats, scoutOf} from '../../lab/epic.js';
 import {brief, cast, kitOffers} from './tell.js';
 import {raidLine, reachLine, roamLine} from './lane.js';
@@ -78,8 +78,8 @@ function gankCall(data, {me, lane, enemies}, mate, said) {
   const {mine, theirs, lead, slip, still, later} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : later ? `Gọi ${mate} gank trước khi ${foe} có R` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
   // Khống chế tầm gần của người có chiêu móc chỉ với tới sau khi đã kéo.
   const pull = mine?.then && `kéo bằng ${mine.key} rồi nối ${mine.then.key}`;
-  if (lead === 'mate') return `${when}: ${mate} dùng ${cast(theirs)} trước, bạn ${mine ? pull ? pull : mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${cast(mine)} nối tiếp` : 'dồn sát thương ngay sau đó'}.`;
-  const acts = pull ? [pull, `kéo bằng ${mine.key}`] : mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [`dùng ${cast(mine)}`], ends = [theirs ? `dùng ${cast(theirs)} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
+  if (lead === 'mate') return short((mine?.set ? [`đặt bẫy ${mine.key} ngay dưới chân mục tiêu`, `đặt bẫy ${mine.key} nối tiếp`] : [mine ? pull ? pull : mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${cast(mine)} nối tiếp` : 'dồn sát thương ngay sau đó']).map(act => `${when}: ${mate} dùng ${cast(theirs)} trước, bạn ${act}.`));
+  const acts = pull ? [pull, `kéo bằng ${mine.key}`] : mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [mine.set ? `đặt bẫy ${mine.key}` : `dùng ${cast(mine)}`], ends = [theirs ? `dùng ${cast(theirs)} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
   return short(ends.flatMap(end => acts.map(act => `${when}: bạn ${act}${pull ? '' : ' trước'}, ${mate} ${end}.`)));
 }
 
@@ -90,7 +90,8 @@ export function jungleTalk(data, draft, path, edges, red, said = '') {
     const m = duelOf(data, draft, edges), raid = raidLine(data, draft, path.gank);
     return [path.text, raid, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? invade(data, draft, path, edges, red) : raid ? null : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
   }
-  const able = kitOffers(data, me), wait = foe && {gank: `${foe} thường gank từ cấp 3: ${rides(data, me) ? `cùng ${draft.allies.dragon ?? 'đồng đội'} ` : ''}cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`}[rhythm(data, foe).clear];
+  // Có bẫy đặt sẵn được thì bẫy canh bụi sông, không phải chờ mắt.
+  const able = kitOffers(data, me), trap = foe && data.core ? trapOf(coreOf(data), me) : null, wait = foe && (trap ? {gank: `${foe} thường gank từ cấp 3: đặt sẵn bẫy ${trap.key} ở bụi sông, lùi lại khi chưa rõ vị trí.`, clear: `Đặt sẵn bẫy ${trap.key} ở bụi sông, không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, sau đó đặt sẵn bẫy ${trap.key} ở bụi sông.`} : {gank: `${foe} thường gank từ cấp 3: ${rides(data, me) ? `cùng ${draft.allies.dragon ?? 'đồng đội'} ` : ''}cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`})[rhythm(data, foe).clear];
   const call = mate && (gankCall(data, draft, mate, said) ?? (!able || able.move ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : `Phối hợp ngay khi ${mate} tới gank.`));
   const lines = [wait, call, reachLine(data, draft), draft.lane === 'support' ? roamLine(data, draft) : null].filter(Boolean);
   return lines.length ? lines : ['Cắm mắt bụi sông trước khi đẩy lính, lùi lại khi chưa rõ vị trí rừng địch.'];

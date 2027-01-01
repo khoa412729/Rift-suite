@@ -279,6 +279,8 @@
  "recall": "có lượt hai do mình bấm, kéo chiêu quay về trúng thêm lần nữa, mạnh hơn khi mục tiêu ít máu",
  "anyhit": "chiêu và đòn đánh thường đều được tính là một đòn",
  "backstop": "khống chế chỉ có khi chiêu trúng tiếp tường hoặc một mục tiêu thứ hai đứng phía sau",
+ "farhit": "đánh thường được một đòn cường hóa từ xa gấp đôi vào mục tiêu vừa trúng chiêu có `netted`",
+ "netted": "trúng chiêu này thì nội tại có `farhit` bắn được ngay từ xa gấp đôi",
  "slam": "khống chế chỉ có khi đẩy mục tiêu trúng tường",
  "both": "trúng cả đồng đội lẫn địch",
  "tire": "hết tác dụng thì chính mình bị làm chậm: chỉ dùng khi một lượt chạy đủ tới nơi",

@@ -10,6 +10,7 @@ import {laneLine, pairLines, jungleReason, supportLine, untilOver, rideLines, ri
 import {diversOf} from '../../lab/clash.js';
 import {facePlan} from '../../lab/now.js';
 import {leaveOf} from '../../lab/aid.js';
+import {outreaches} from '../../lab/lane.js';
 import {role} from '../../lab/role.js';
 import {fightLines} from './fight.js';
 import {faceLines, selfLines, unbuy} from './now.js';
@@ -44,7 +45,7 @@ function rival(data, draft) {
 /** Khắc chế được người đi rừng này về sau nhưng đầu trận còn yếu hơn hẳn: nói rõ tới mốc nào mới đánh tay đôi. */
 const early = (data, me, {vs, power}, why = '') => { const at = lags(data, me, vs, power); return at && `Trước ${at} không đấu tay đôi với ${vs}, về sau bạn có lợi thế${why}.`; };
 /** Câu bảo mình dùng một chiêu, khác với câu chỉ kể chiêu của địch. */
-const MINE = /(?:^|[:,] |rồi mới |sau đó )dùng [QWER](?![\p{L}'])/iu;
+const MINE = /(?:^|[:,] |rồi mới |sau đó )(?:dùng|giữ) [QWER](?![\p{L}'])/iu;
 /** Đầu trận: trao đổi với đúng đối thủ ra sao, xử lý đợt lính thế nào, chiêu nào khắc chiêu nào, rồi mới tới cách dùng bộ chiêu. */
 function opening(data, draft, r) {
   const {lane, me} = draft, {has, self} = r, own = ownLine(data, draft, self), bot = BOT.includes(lane), mate = bot ? draft.allies[lane === 'dragon' ? 'support' : 'dragon'] : null;
@@ -69,7 +70,14 @@ function opening(data, draft, r) {
   if (plan) return [taught, ...plan, roamLine(data, draft), plan.length > 1 && marks.every(x => !x) || /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? '') ? null : wave(data, us, across, marks, lane)].filter(Boolean).slice(0, 3);
   const lack = lane === 'support' ? supportLine(data, me, mate, across) : null, duo = !bot ? null : duoLines(data, draft, across, {losing: marks[0] + marks[1] < 0, even: marks[0] + marks[1] <= 0, heard: taught ?? ''}) ?? pairLines(data, me, across);
   // Tướng đã làm trọn: phần mở đầu nói dùng chiêu nào của mình trước ai, sau khi nói rõ mình thiếu gì cho đồng đội.
-  if (duo) return [taught, lack, ...(lack || taught ? [duo.find(l => MINE.test(l)) ?? duo[0]] : duo.slice(0, 3)), bowLine(data, draft, taught ?? ''), wave(data, us, across, marks, lane, {calm: true, hands: lane === 'support' ? mate ?? 'đồng đội' : null}), pairing].filter(Boolean).slice(0, 4);
+  // Người có chiêu nguy hiểm nhất được nói trước, kể cả khi câu đó chưa giao việc cho chiêu nào của mình.
+  // Đánh thường xa hơn hẳn xạ thủ địch thì đó là lợi thế phải dùng, cụ thể hơn câu về tốc độ dọn lính.
+  const pick = duo?.find(l => MINE.test(l)) ?? duo?.[0], far = duo && lane === 'dragon' && data.core && draft.enemies.dragon && outreaches(coreOf(data), me, draft.enemies.dragon) && !/tầm (?:đánh|bắn)/.test(taught ?? '') ? `Tầm đánh của bạn xa hơn hẳn ${draft.enemies.dragon}: đánh thường mỗi khi ${draft.enemies.dragon} tiến lên ăn lính rồi lùi lại.` : null;
+  if (duo) {
+    const own = [taught, lack, ...(lack ? [pick] : taught ? [...new Set([duo[0], pick])] : duo.slice(0, 3)), bowLine(data, draft, taught ?? ''), far].filter(Boolean);
+    // Chỉ còn một chỗ thì cách hai người nối chiêu cho nhau đáng nói hơn tốc độ dọn lính.
+    return [...own, far || pairing && own.length > 2 ? null : wave(data, us, across, marks, lane, {calm: true, hands: lane === 'support' ? mate ?? 'đồng đội' : null}), pairing].filter(Boolean).slice(0, 4);
+  }
   const blocked = across.find(n => jungleReason(data, me, n)), extra = bot && !lack && blocked && !usual.includes(blocked + ' đã') ? laneLine(data, me, blocked) : null, first = taught ?? lack ?? (bot ? null : laneLine(data, me, across[0], usual)) ?? usual;
   // Tướng bám được vào đồng đội: lúc nào rời ra quan trọng hơn mọi câu khác về đường này.
   const ride = rideLane(data, draft, mate, across, marks);
@@ -253,7 +261,7 @@ function flanker(data, draft) {
   if (able([[draft.lane, draft.me]]).length) return s => s;
   const [who] = able(Object.entries(draft.allies)), part = /(?:để đồng đội )?(tiếp cận|áp sát nhanh)((?: [^\s,.:]+)*?) từ cánh/i;
   return s => !s || !part.test(s) ? s : who ? s.replace(part, (_, act, whom, at) => `${at && !/[.] $/.test(s.slice(0, at)) ? 'để' : 'Để'} ${who} ${act.toLowerCase()}${whom} từ cánh`).replace(' từ cánh hoặc hạ', ' từ cánh, cả đội hạ')
-    : s.replace(/tiếp cận(?: [^\s,.:]+)*? từ cánh hoặc /i, '').replace(/, (?:để đồng đội )?tiếp cận(?: [^\s,.:]+)*? từ cánh/, '').replace(/(^|\. )(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
+    : s.replace(/tiếp cận từ cánh hoặc phía sau /i, 'cả đội vào cùng lúc ').replace(/tiếp cận(?: [^\s,.:]+)*? từ cánh hoặc /i, '').replace(/, (?:để đồng đội )?tiếp cận(?: [^\s,.:]+)*? từ cánh/, '').replace(/(^|\. )(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
 }
 
 export function makePlan(data, draft, {red = null} = {}) {

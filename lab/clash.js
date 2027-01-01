@@ -5,7 +5,7 @@ import {HARD, LOCK, isFrontline, isThin, lands, lasts, leansOnAttacks, openerOf,
 import {role} from './role.js';
 import {measure} from './measure.js';
 import {attaches, gives, hosts} from './aid.js';
-import {bowOf, cutOf, exits, flowOf, hookOf, leapOf, loadOf, lureOf, mainOf, outranged, parryOf, primed, primeOf, slipOf, stillOf, streamOf, tallyOf, twiceOf} from './lane.js';
+import {bowOf, cutOf, exits, flowOf, hookOf, leapOf, loadOf, lureOf, mainOf, outranged, parryOf, primed, primeOf, slipOf, stillOf, streamOf, tallyOf, trapOf, twiceOf} from './lane.js';
 
 const has = (f, ...words) => words.some(w => f.has.has(w)), own = kit => kit.filter(k => k.key !== 'P'), coolOf = f => f.cd ? mid(f.cd) : 10;
 /** Đòn đánh kế tiếp mang theo hiệu ứng: né được, và trượt khi bị mù. */
@@ -260,7 +260,7 @@ const blockerOf = (core, foes, target) => foes.filter(([l, n]) => n !== target &
 function snipeOf(core, me, foes, target) {
   const {key, f} = kitOf(core, me).at(-1);
   if (key !== 'R' || !has(f, 'aimed') || !has(f, 'first', 'firstc') || !(f.range >= SNIPE)) return null;
-  return {key, by: blockerOf(core, foes, target), wall: has(f, 'bolt') ? foes.map(([, who]) => ({who, key: kitOf(core, who).find(k => k.key !== 'P' && k.key !== 'R' && has(k.f, 'wall', 'reflect'))?.key})).find(x => x.key) ?? null : null};
+  return {key, still: has(f, 'channel'), by: blockerOf(core, foes, target), wall: has(f, 'bolt') ? foes.map(([, who]) => ({who, key: kitOf(core, who).find(k => k.key !== 'P' && k.key !== 'R' && has(k.f, 'wall', 'reflect'))?.key})).find(x => x.key) ?? null : null};
 }
 
 /** Chiêu cuối lướt tới hai lượt, lượt sau gây thêm sát thương khi mục tiêu ít máu: để dành lượt đó mà kết liễu. */
@@ -334,6 +334,8 @@ export function clashPlan(core, {me, lane, allies, enemies, strong = [], weak = 
     freeze, turn: turn?.back ? {key: turn.key, kind: turn.lock} : null,
     close: melee && closesOf(core, me), bow: Boolean(!melee && bowOf(core, me)), volley: bow.volley ?? null, bomb: bomb.bomb ?? null, stream: melee ? null : streamJob(core, me, lane, foes, up), chill: melee ? [] : chillOf(core, me, foes),
     // Chiêu tự thoát thân của người đứng xa.
+    // Một chiêu thoát không đủ cho hai người áp sát: bẫy đặt sẵn dưới chân lo người còn lại. `many`: quá nửa đội địch là tướng đỡ đòn.
+    lay: !melee && divers.length > 1 ? trapOf(core, me) : null, many: walls.length > 2,
     away: melee ? null : fleeOf(core, me), snare: melee ? null : snareOf(core, me, foes, fleeOf(core, me)), snipe: melee ? null : snipeOf(core, me, foes, target), avenge: avengeOf(core, me, mates, foes, divers, up), tools: helps ? toolsOf(core, me) : null, spare, halt: helps ? halt : go?.again ? haltOf(core, me, foes, {pin: {key: go.key, kind: 'stun'}}, up) : load?.ult ? recastOf(core, me, foes, up) : bow.halt ?? bomb.halt ?? halt, hits: ward ? leansOnAttacks(core, ward) : false, heavy: locks.find(x => x.w >= HEAVY) ?? null,
   };
 }

@@ -29,6 +29,9 @@ export function leavePlan(core, draft) {
   return {grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
 }
 
+/** Chiêu cuối khóa một người từ rất xa để kết liễu, nhưng người đứng chắn giữa sẽ đỡ thay. */
+const SNIPE = 1500;
+const snipesOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return key === 'R' && f.has.has('aimed') && f.has.has('channel') && (f.has.has('first') || f.has.has('firstc')) && f.range >= SNIPE ? key : null; };
 /** Chiêu cuối kết liễu người còn ít máu và nhắm thẳng nên không né được. */
 const endsOf = (core, foe) => { const {key, f} = kitOf(core, foe).at(-1); return key === 'R' && f.has.has('aimed') && !f.has.has('channel') && !f.has.has('untouchable') && (f.has.has('finish') || f.has.has('reset') || f.damage.some(d => d.terms.some(t => t.unit === 'miss'))) ? key : null; };
 /** Giữ chiêu nào cho một tướng địch đang mạnh. Không có gì riêng để nói thì danh sách rỗng. */
@@ -46,7 +49,7 @@ export function facePlan(core, draft, foe) {
   }
   const all = trouble(core, me, foe), deny = all.find(x => x.group === 'deny' && x.w > 1) ?? null, last = all.find(x => x.kind === 'undying') ?? null, evade = own(kitOf(core, me)).find(({key, f}) => key !== 'R' && f.has.has('untouchable') && !f.has.has('ally'))?.key ?? null;
   const lock = all.find(x => x.group === 'lock' && x.w >= 0.35 && x.key !== deny?.key) ?? null, hit = strikeOf(core, foe);
-  return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe)};
+  return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe), snipes: snipesOf(core, foe)};
 }
 
 /** Người mở giao tranh, người có khống chế tích sẵn, hoặc người phải giữ mục tiêu lại để đứng vận chiêu, trước một tướng địch: giữ lượt sau để ngắt chiêu của người này (`halt`) hay chiêu nào của người này làm khống chế mất tác dụng (`bar`). Không thuộc các loại này thì trả về null. */

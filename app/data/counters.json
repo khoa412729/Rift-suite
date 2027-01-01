@@ -436,7 +436,7 @@
   {"by": "Varus", "vs": "Yunara", "power": 3, "why": "Q cấu rỉa từ xa, R trói"},
   {"by": "Xayah", "vs": "Yunara", "power": 3, "why": "R né tránh, E trói khi bị áp sát"},
   {"by": "Miss Fortune", "vs": "Yunara", "power": 2, "why": "đầu trận mạnh hơn, E làm chậm từ xa", "early": true},
-  {"by": "Caitlyn", "vs": "Zeri", "power": 3, "why": "tầm bắn xa hơn, bẫy cản áp sát"},
+  {"by": "Caitlyn", "vs": "Zeri", "power": 3, "why": "bẫy cản Zeri lướt tới, E giữ khoảng cách"},
   {"by": "Malphite", "vs": "Zeri", "power": 3, "why": "E giảm tốc đánh, giáp cao"},
   {"by": "Ezreal", "vs": "Zeri", "power": 2, "why": "Q cấu rỉa từ xa, E lùi khỏi tầm bắn"},
   {"by": "Blitzcrank", "vs": "Zilean", "power": 3, "why": "kéo trúng gần như hạ gục"},

@@ -171,3 +171,24 @@ test('lý do mua gọi đúng xuyên kháng phép và giảm giáp', () => {
   assert.match(mage.find(i => i.name === 'Void Staff')?.note ?? '', /^xuyên kháng phép/);
   assert.match(fighter.find(i => i.name === 'Black Cleaver')?.note ?? '', /^giảm giáp/);
 });
+
+const CAIT = (dragon, support, foes = {}, mates = {}) => { const d = draft({lane: 'dragon', me: 'Caitlyn', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', support: 'Nami', ...mates}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Ahri', dragon, support, ...foes}}), m = makePlan(data, d); return Object.fromEntries(m.phases.map(p => [p.id, p.lines])); };
+const early = (...a) => Object.values(CAIT(...a))[0], late = (...a) => Object.entries(CAIT(...a)).filter(([id]) => id !== 'early').flatMap(([, l]) => l);
+test('xạ thủ có bẫy: hai người cùng lao tới được thì một câu giữ chiêu, không lặp lại hai lần', () => {
+  const l = early('Nilah', 'Rakan'), held = l.filter(t => /Giữ E/.test(t)); assert.equal(held.length, 1, l.join(' | ')); assert.match(held[0], /Nilah/); assert.match(held[0], /Rakan/);
+  assert.ok(wordCount(held[0]) <= 25);
+});
+test('xạ thủ có bẫy: lợi thế tầm đánh chỉ nói trước người đánh gần hơn hẳn', () => {
+  assert.ok(early('Sivir', 'Nami', {}, {support: 'Lulu'}).some(t => /^Tầm đánh của bạn xa hơn hẳn Sivir/.test(t)));
+  for (const n of ['Jhin', "Kog'Maw", 'Draven']) assert.ok(!early(n, 'Nami', {}, {support: 'Lulu'}).some(t => /Tầm đánh của bạn xa hơn hẳn/.test(t)), n);
+});
+test('xạ thủ có bẫy: bẫy nối theo khống chế của đồng đội, và chỉ phần giao tranh nói thêm đòn bắn xa', () => {
+  const chain = l => l.filter(t => /khống chế bằng [QWER].*đặt bẫy W nối tiếp/.test(t)), a = chain(early('Jhin', 'Lulu', {}, {support: 'Leona'})), b = chain(late('Jhin', 'Lulu', {}, {support: 'Leona'}));
+  assert.ok(a.length && a.every(t => !/gấp đôi/.test(t)), a.join(' | ')); assert.ok(b.length && b.every(t => /gấp đôi/.test(t)), b.join(' | '));
+});
+test('xạ thủ có bẫy: nhiều người áp sát thì đặt bẫy dưới chân, và chỉ ngắm chiêu cuối khi họ ở xa', () => {
+  const l = late('Jhin', 'Soraka', {jungle: "Kha'Zix", mid: 'Zed'}); assert.ok(l.some(t => /đặt sẵn bẫy W dưới chân/.test(t)), l.join(' | ')); assert.ok(l.some(t => /^Chỉ dùng R kết liễu .* ở xa: bạn phải đứng yên để ngắm\.$/.test(t)), l.join(' | '));
+});
+test('xạ thủ có bẫy đi cùng người chỉ khống chế chắc bằng chiêu cuối nhưng có chiêu móc: nối theo chiêu móc từ đầu trận', () => {
+  const l = early('Jhin', 'Lulu', {}, {support: 'Nautilus'}); assert.ok(l.includes('Nautilus kéo bằng Q, bạn đặt bẫy W tiếp.'), l.join(' | '));
+});
