@@ -15,6 +15,10 @@ const TEXT_WORDS = 13;
 const MAIN = 0.8;
 /** Lab tính theo logit; nhân với SCALE thì một cặp chênh lệch ngang mức của bản chấm tay trước đây. Một lý do không vượt quá MOST, nhỏ hơn SMALL thì bỏ. */
 const SCALE = 0.85, MOST = 3, SMALL = 0.05;
+/** Khi xếp hạng, sức mạnh hiện tại của tướng (tỉ lệ thắng, tăng giảm của bản cập nhật) và độ thành thạo của người chơi nặng gấp 2,5 lần so với trước, tính trên phần hợp trận (khắc chế, phối hợp, đội hình). Chủ dự án chọn nghiêng về tướng đang mạnh, ngày 01/01/2027.
+ *  Trên 123.792 trận League PC, cách tính này đoán đội thắng tốt hơn cách cộng thẳng; bỏ hẳn phần hợp trận thì lại kém đi. Số đo ở `docs/ROADMAP.md`, mục CSE.
+ *  Hai hệ số nằm hai phía của 1 để thang điểm chung không đổi. `score` của từng lý do giữ nguyên, để câu nào đáng nói vẫn được nói. */
+const STRONG = 1.5, FIT = 0.6, strength = r => ['meta', 'patch', 'main'].includes(r.kind), sum = l => l.reduce((s, r) => s + r.score, 0), ranked = l => l.reduce((s, r) => s + r.score * (strength(r) ? STRONG : FIT), 0);
 /** Lab chấm bất lợi từ mức này trở lên thì mới đáng dùng làm lý do cấm. */
 const TROUBLE = 0.8;
 
@@ -123,7 +127,7 @@ export function scorePick(data, draft, name, {metaWeight = draft.metaWeight ?? 1
   if (patch) reasons.push({score: 0.6 * patch.dir * metaWeight, text: `${patch.dir > 0 ? 'Được tăng' : 'Bị giảm'} sức mạnh ở bản ${patch.v}.`, kind: 'patch'});
   const level = draft.pool?.[name] ?? 0, main = level === 2;
   if (level) reasons.push({score: MAIN * level / 2, text: main ? 'Tướng sở trường của bạn.' : 'Tướng bạn chơi được.', kind: 'main'});
-  return {name, lane, main, win: row?.[0] ?? null, row, score: reasons.reduce((s, r) => s + r.score, 0), reasons: reasons.sort((a, b) => Math.abs(b.score) - Math.abs(a.score))};
+  return {name, lane, main, win: row?.[0] ?? null, row, score: ranked(reasons), plain: sum(reasons), reasons: reasons.sort((a, b) => Math.abs(b.score) - Math.abs(a.score))};
 }
 
 /** Điểm mạnh nhất của một tướng khi chưa biết hai đội hình, đọc từ vai trò Lab tính. */
@@ -162,7 +166,7 @@ export function suggestPicks(data, draft, limit = 3) {
   let avoid = null, worst = -2;
   for (const s of all.filter(x => !top.includes(x))) {
     const row = data.meta.lanes[draft.lane][s.name];
-    if (!s.main && (avoid?.main || !row || row[1] < 3) || s.score > -1) continue;
+    if (!s.main && (avoid?.main || !row || row[1] < 3) || s.plain > -1) continue;
     const bad = s.reasons.filter(r => r.kind === 'countered' || r.kind === 'minus' && r.names);
     const sum = bad.reduce((x, r) => x + r.score, 0);
     if (sum < worst || sum < -2 && s.main && !avoid?.main) { worst = sum; avoid = {...s, reasons: [bad[0]]}; }
@@ -219,7 +223,7 @@ export function suggestTurn(data, draft, side, limit = 3) {
       if (used.has(n) || !data.builds[n][lane] || foe && !((rows[n]?.[1] ?? 0) > 1)) continue;
       const s = scorePick(data, {...view, lane, metaWeight: draft.metaWeight}, n);
       // Đoán địch thì tướng hay gặp phải đứng trước tướng hợp bài mà ít người chơi.
-      const rank = foe ? s.score * 0.45 + Math.log(rows[n][1] / total * 100) : s.score + (rows[n] ? cap(Math.log10(1 + rows[n][1]), 1) * 0.5 : 0);
+      const rank = foe ? s.plain * 0.45 + Math.log(rows[n][1] / total * 100) : s.score + (rows[n] ? cap(Math.log10(1 + rows[n][1]), 1) * 0.5 : 0);
       if (!best.has(n) || best.get(n).rank < rank) best.set(n, {...s, rank});
     }
   }
@@ -244,7 +248,7 @@ export function suggestPairs(data, draft, side, limit = 2) {
     let best = null;
     for (const la of open) for (const lb of open) {
       if (la === lb || bound && !facing(la, lb) || !data.meta.lanes[la][a] || !data.meta.lanes[lb][b]) continue;
-      const score = scorePick(data, {...view, lane: la}, a).score + scorePick(data, {...view, lane: lb}, b).score + power * (facing(la, lb) ? 0.7 : 0.5);
+      const score = scorePick(data, {...view, lane: la}, a).score + scorePick(data, {...view, lane: lb}, b).score + FIT * power * (facing(la, lb) ? 0.7 : 0.5);
       if (!best || score > best.score) best = {names: [a, b], lanes: [la, lb], score, why: sentence(why)};
     }
     if (best) out.push(best);

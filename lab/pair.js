@@ -20,8 +20,15 @@ function oneWay(core, a, b) {
       const other = locks.filter(l => ka.some(k => k.key === l.key && has(k.f, kind)));
       return other.find(l => l.kind === kind) ?? other.find(l => !ka.some(k => k.key === l.key && has(k.f, 'channel'))) ?? other[0];
     };
-    const up = lifts('knockup'), air = up ?? lifts('push');
-    if (air) add('air', up ? 3 : 2.4, air.key, needs.key, up ? 'knockup' : 'push', primed(core, a, air.key));
+    // `airborne`: chiêu không hất tung nhưng mục tiêu vẫn tính là đang bị hất tung, đã có người xác nhận trong game.
+    const up = lifts('knockup'), counts = up ? null : my('airborne'), air = up ?? counts ?? lifts('push');
+    if (air) add('air', up ? 3 : 2.4, air.key, needs.key, up ? 'knockup' : counts ? 'airborne' : 'push', primed(core, a, air.key));
+  }
+  // Chiêu cuối chỉ bay tới tướng đang có dấu, mà khống chế của đồng đội cũng cộng dấu: người mở giao tranh từ xa tạo mục tiêu cho chiêu đó trước khi chủ nhân của dấu vào tầm đánh.
+  // Chỉ khống chế làm bất động mới cộng dấu: vùng kéo dần (`drag`) thì không. Ngưng đọng và biến mất làm địch không thể bị nhắm tới nên cũng không tính.
+  if (has(ult, 'marked') && has(ult, 'dash') && its('teammark')) {
+    const far = l => l.dash || (ka.find(k => k.key === l.key).f.range ?? 0) >= 600, [tag] = x.locks.filter(l => l.key !== 'P' && !l.drag && !['stasis', 'banish'].includes(l.kind)).sort((m, n) => far(n) - far(m) || n.w - m.w);
+    if (tag) add('mark', 2 * ramp(p.open, 0.5, 0.85), tag.key, 'R', null, primed(core, a, tag.key));
   }
   // Khống chế cả nhóm, đồng đội nối một chiêu cuối diện rộng. Đẩy lùi thì địch tản ra nên không tính. Chiêu cuối là bẫy phải đặt sẵn (`set`) thì không nối tiếp được.
   // Chiêu chỉ khống chế lâu người đầu tiên (`tail`) thì những người khác chỉ bị làm chậm: phải chậm mạnh mới giữ được cả nhóm. Khống chế chưa tới nửa giây thì không kịp nối; ngưng đọng và biến mất làm địch không nhận sát thương.

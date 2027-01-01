@@ -296,6 +296,8 @@
  "refreshhit": "gây sát thương lên tướng địch làm mới thời gian giữ cộng dồn",
  "tillend": "duy trì hiệu ứng đến khi kết thúc giao tranh",
  "marked": "chỉ nhắm được tướng đang có dấu của mình",
+ "teammark": "khống chế của đồng đội lên tướng địch cũng cộng dấu của mình",
+ "airborne": "trúng chiêu thì tính là đang bị hất tung, đồng đội nối được chiêu cần mục tiêu đang bị hất tung",
  "combatstack": "số cộng dồn tối đa khi giao tranh với tướng địch, sau x là số giây cho mỗi cộng dồn",
  "size": "tăng kích thước theo phần trăm",
  "lifeline": "khi sát thương làm máu tụt xuống dưới ngưỡng phần trăm máu tối đa",
