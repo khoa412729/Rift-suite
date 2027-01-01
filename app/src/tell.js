@@ -75,7 +75,7 @@ export function fightLines(data, draft, covered = '') {
   const deny = p.deny.find(x => x.w > 1 && !heard(x)), {last, saver, opener} = p;
   const more = [
     draft.weak && waits.length > 0 && `Chỉ vào khi ${uses(waits.slice(0, 1)).replace(' dùng ', ' đã dùng ')}.`,
-    p.known > 2 && !p.front && !fronts && 'Đội không có tướng đỡ đòn: không vào trước, chỉ dọn mục tiêu đã thấp máu.',
+    p.known > 2 && !p.front && !fronts && 'Đội không có tướng đỡ đòn: chỉ vào khi địch đã dùng bớt chiêu, hạ gục xong thì rút ra ngay.',
     last?.kind === 'undying' && !heard(last) && `Khi ${last.who} dùng ${last.key}, chuyển sang mục tiêu khác tới khi chiêu kết thúc.`,
     deny && HALT[deny.kind](deny), saver && SAVES[saver.kind](saver), !draft.weak && opener && `Để ${opener.who} mở giao tranh bằng ${opener.key}, sau đó bạn mới vào.`,
   ].filter(Boolean);

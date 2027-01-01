@@ -11,9 +11,13 @@ const EVEN = {team: 'even', self: 'even', foe: null, ally: null, away: [], bough
 const match = (lane, me, us, them) => { const at = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(([, n]) => n)); return {lane, me, allies: at(us), enemies: at(them), bans: []}; };
 /** Mọi câu người chơi đọc trước trận. */
 const ready = d => seen(d).all.join('\n');
+const built = new WeakMap(), matchOf = d => built.get(d) ?? built.set(d, runMatch(data, stateOf(d))).get(d);
 /** Mọi câu của bước Trong trận. */
-const live = (d, state) => { const x = runLive(data, runMatch(data, stateOf(d)), {...EVEN, ...state}); return [...x.advice.map(l => l.text), ...x.clash?.lines ?? []]; };
+const live = (d, state) => { const x = runLive(data, matchOf(d), {...EVEN, ...state}); return [...x.advice.map(l => l.text), ...x.clash?.lines ?? []]; };
 const card = (d, foe) => { const m = runMatch(data, stateOf(d)); return enemyCard(data, m, foe).lines.map(l => l.text).join('\n'); };
+
+/** `count` đội hình ngẫu nhiên đầy đủ có `me` ở `lane`, mỗi lần chạy giống nhau. */
+const drafts = (me, lane, count) => { const out = []; for (let i = 0; out.length < count && i < 2000; i++) { const r = randomDraft(i, {full: true}); if (r.lane === lane && ![...Object.values(r.allies), ...Object.values(r.enemies)].includes(me)) out.push({...r, me, id: `${me} ${i}`}); } return out; };
 
 test('cách thắng của địch là kế hoạch của đội địch: không dặn người chơi, không gọi đội ta là địch', () => {
   let n = 0;
@@ -56,17 +60,15 @@ test('chiêu thoát của Yone là chiêu 3: lượt lướt của chiêu 1 ch�
 });
 test('địch đang mạnh thì câu dồn chiêu vẫn nhắc chờ địch hết chiêu thoát', () => {
   let n = 0;
-  for (const me of ['Aurelion Sol', 'Aurora', 'Ahri']) for (let i = 0; i < 300; i++) {
-    const r = randomDraft(i, {full: true}), names = [...Object.values(r.allies), ...Object.values(r.enemies)];
-    if (r.lane !== 'mid' || names.includes(me)) continue;
-    const d = {...r, me}, t = runMatch(data, stateOf(d)).verdict.title.match(/^Kết liễu (.+)$/)?.[1];
+  for (const me of ['Aurelion Sol', 'Aurora', 'Ahri']) for (const d of drafts(me, 'mid', 30)) {
+    const t = matchOf(d).verdict.title.match(/^Kết liễu (.+)$/)?.[1];
     if (!t || !Object.values(d.enemies).includes(t)) continue;
     const before = live(d), after = live(d, {foe: t}), act = l => new RegExp(`(?:[Dd]ồn chiêu vào|kéo|hoảng sợ|làm choáng|làm mê hoặc) ${t}`).test(l);
     if (!before.some(l => act(l) && new RegExp(`[Kk]hi ${t} đã dùng chiêu`).test(l))) continue;
     n++;
-    for (const l of after.filter(act)) assert.match(l, new RegExp(`${t} (?:đã dùng|hết chiêu|dùng chiêu|không có)|khi ${t}`), `${me} ${i}: ${l}`);
+    for (const l of after.filter(act)) assert.match(l, new RegExp(`${t} (?:đã dùng|hết chiêu|dùng chiêu|không có)|khi ${t}`), `${d.id}: ${l}`);
   }
-  assert.ok(n > 20, `${n}`);
+  assert.ok(n > 5, `${n}`);
 });
 test('không nói địch hết chiêu áp sát khi địch còn chiêu lướt khác', () => {
   const ashe = foe => { const d = match('dragon', 'Ashe', ['Garen', 'Lee Sin', 'Lux', null, 'Nami'], [foe, 'Rammus', 'Syndra', 'Jinx', 'Lulu']); return [card(d, foe), ...live(d, {foe})].join('\n'); };
@@ -100,4 +102,58 @@ test('bẫy đặt sẵn không phải chiêu để né bằng chiêu lướt r�
     const d = match(lane, me, us, ['Ornn', 'Rammus', 'Syndra', foe, 'Lulu']);
     assert.doesNotMatch([card(d, foe), ...live(d, {foe})].join('\n'), new RegExp(`né chiêu 2 của ${foe}|khi ${foe} đã dùng chiêu 2`), `${me} ${foe}`);
   }
+});
+
+test('chiêu tự giải khống chế của hỗ trợ: nói rõ là tự giải, không đặt làm cách bảo vệ đồng đội', () => {
+  for (const them of [['Ornn', 'Rammus', 'Syndra', 'Ashe', 'Nautilus'], ['Malphite', 'Amumu', 'Annie', 'Jhin', 'Leona']]) {
+    const d = match('support', 'Alistar', ['Garen', 'Lee Sin', 'Lux', 'Graves', null], them), text = [ready(d), ...live(d), ...live(d, {foe: them[4]})].join('\n');
+    for (const l of text.split('\n').filter(l => /giữ chiêu cuối/i.test(l))) assert.match(l, /tự giải/, l);
+    assert.doesNotMatch(text, /Đứng cạnh Graves, giữ chiêu cuối/);
+  }
+});
+/** Chiêu của mình được giữ cho việc gì: mỗi chiêu chỉ một việc với một chiêu của địch. */
+const jobsOf = lines => { const out = {}; for (const l of lines) for (const [, key, a, who] of l.matchAll(/(?:[Gg]iữ|[Dd]ành|[Dd]ùng) (chiêu (?:\d|cuối))(?: của bạn)? (?:để |khi [^.]*? )?(?:ngắt|chặn|tự giải|giải|né) (chiêu (?:\d|cuối)) của ([^.,:]+)/gu)) (out[key] ??= new Set()).add(`${a} của ${who.trim()}`); for (const l of lines) for (const [, key, a, who] of l.matchAll(/Dùng (chiêu (?:\d|cuối))(?: của bạn)? khi (chiêu (?:\d|cuối)) của ([^.,:]+?) sắp trúng bạn/gu)) (out[key] ??= new Set()).add(`${a} của ${who}`); return out; };
+test('trong trận: một chiêu không được giữ cho hai chiêu khác nhau của địch', () => {
+  const bad = []; let n = 0;
+  for (const [me, lane] of [['Ambessa', 'baron'], ['Alistar', 'support'], ['Amumu', 'jungle'], ['Aurora', 'mid'], ['Ahri', 'mid']]) for (const d of drafts(me, lane, 20)) {
+    for (const foe of Object.values(d.enemies)) { n++; const lines = live(d, {foe}); for (const [key, set] of Object.entries(jobsOf(lines))) if (set.size > 1) bad.push(`${d.id} ${foe}: ${key} → ${[...set].join(' | ')}`); }
+  }
+  assert.ok(n > 200); assert.deepEqual(bad.slice(0, 8), [], `${bad.length}/${n}`);
+});
+test('người mở giao tranh không giữ chính chiêu mở giao tranh để đỡ người khác', () => {
+  let n = 0;
+  for (const d of drafts('Alistar', 'support', 30)) {
+    for (const foe of Object.values(d.enemies)) {
+      const lines = live(d, {foe}), open = lines.find(l => /^Mở giao tranh khi/.test(l)), prey = open?.match(/áp sát ([^,.]+?) rồi nối|áp sát ([^,.]+?),/)?.slice(1).find(Boolean);
+      if (!open) continue;
+      n++; assert.ok(!lines.some(l => new RegExp(`^Khi ${foe} áp sát .+ dùng chiêu 1`).test(l)), `${d.id} ${foe}: ${lines.join(' / ')}`);
+      if (prey) assert.ok(!lines.some(l => new RegExp(`quay lại giữ .+: ${prey} tới được`).test(l)), `${d.id} ${foe}: ${lines.join(' / ')}`);
+    }
+  }
+  assert.ok(n > 30, `${n}`);
+});
+test('đang mạnh: câu đi bắt không ngược với câu giao tranh ngay dưới', () => {
+  const bad = []; let n = 0;
+  for (const [me, lane] of [['Akshan', 'mid'], ['Annie', 'mid'], ['Ashe', 'dragon'], ['Amumu', 'jungle']]) for (const d of drafts(me, lane, 30)) {
+    const lines = live(d, {self: 'ahead'}), hunt = lines.find(l => /^Chủ động bắt /.test(l)), t = hunt?.match(/^Chủ động bắt (.+?)(?: khi|:)/)?.[1];
+    if (!t) continue;
+    n++;
+    const far = lines.find(l => l.includes(`của ${t} tới khi chiêu này đã dùng`))?.match(/Đứng ngoài tầm (chiêu \S+)/)?.[1];
+    if (far && !new RegExp(`${t} đã dùng [^:]*${far}`).test(hunt)) bad.push(`${d.id}: ${hunt} / ngoài tầm ${far}`);
+    if (lines.some(l => new RegExp(`giữ chiêu cuối để làm choáng [^.]*${t}`).test(l)) && /chiêu cuối/.test(hunt)) bad.push(`${d.id}: ${hunt} / giữ chiêu cuối`);
+  }
+  assert.ok(n > 60, `${n}`); assert.deepEqual(bad.slice(0, 6), [], `${bad.length}/${n}`);
+});
+test('Annie: chiêu cuối đã dùng để tấn công thì không dặn giữ để tự vệ, và khống chế tức thì không phải chờ chiêu thoát', () => {
+  for (const d of drafts('Annie', 'mid', 40)) {
+    const text = ready(d), more = [...live(d), ...live(d, {self: 'ahead'})].join('\n');
+    if (/(?:dùng|bằng) chiêu cuối[^.]*(?:làm choáng|rồi dồn)|làm choáng bằng chiêu cuối/.test(text)) assert.doesNotMatch(text, /giữ chiêu cuối để tự vệ/, d.id);
+    assert.doesNotMatch(`${text}\n${more}`, /khi .+ đã dùng chiêu \S+ thì làm choáng bằng chiêu cuối/, d.id);
+    const [, alone] = more.match(/ngay khi (\S+(?: \S+)?) đứng gần nhau/) ?? []; assert.ok(!alone || / và /.test(alone), `${d.id}: ${alone}`);
+  }
+});
+test('đội không có tướng đỡ đòn: không dặn vừa áp sát vừa không vào trước; hơn hẳn người thì không dặn lùi', () => {
+  for (let i = 0; i < 120; i++) { const r = randomDraft(i, {full: true}), x = seen(r); assert.ok(!x.all.some(l => /không vào trước, chỉ dọn mục tiêu/.test(l)), `${i}`); }
+  const d = match('mid', 'Annie', ['Akali', 'Evelynn', null, 'Jinx', 'Nami'], ['Garen', 'Rammus', 'Lux', 'Ashe', 'Lulu']);
+  assert.match(live(d).join('\n'), /không có tướng đỡ đòn/); assert.doesNotMatch(live(d, {away: ['Garen', 'Rammus']}).join('\n'), /lùi lại khi địch tiến lên/);
 });

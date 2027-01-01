@@ -18,7 +18,7 @@ export function pinOf(core, me) {
 /** Khống chế tích sẵn ở nội tại là khống chế chính: chiêu cuối mang theo thì trúng cả nhóm, không thì tấn công bằng chiêu thường với xa nhất. `ult` là false: để tự vệ nên lấy chiêu chắc trúng nhất. */
 export function loadPin(core, me, ult = true) {
   const load = loadOf(core, me), key = ult ? load?.ult ?? load?.far : load?.sure, f = load && kitOf(core, me).find(k => k.key === key).f;
-  return load && {key, kind: load.kind, soft: load.kind, hit: false, bolt: has(f, 'bolt'), group: has(f, 'group'), dash: false, sure: false, range: f.range ?? 300, ally: false, load: true, w: LOCK[load.kind]};
+  return load && {key, kind: load.kind, soft: load.kind, hit: false, bolt: has(f, 'bolt'), group: has(f, 'group'), dash: false, sure: false, range: f.range ?? 300, ally: false, load: true, swift: !has(f, 'shot', 'delay', 'trap'), w: LOCK[load.kind]};
 }
 /** Chiêu chỉ dùng được khi địch đang bị hất tung, và ai hất tung cho mình: đồng đội trước, không có thì chiêu của chính mình (`who` là null). */
 export function airOf(core, me, mates) {
@@ -225,6 +225,12 @@ function snipeOf(core, me, foes, target) {
   return {key, by: blockerOf(core, foes, target)};
 }
 
+/** Người đứng xa sợ ai: bắt được mình bằng một chiêu từ xa thì phải tránh chiêu đó (`catcher`), giữ khống chế chờ họ là đã muộn; còn lại là người áp sát (`divers`). */
+export function menaceOf({divers: all, grabs}) {
+  const divers = all.filter(d => !grabs.some(g => g.who === d.who && g.w >= 1.5));
+  return {divers, catcher: grabs.find(x => !divers.some(d => d.who === x.who)) ?? null};
+}
+
 /** Việc của `me` trong giao tranh này. `strong`: những người đang mạnh hơn hẳn phần còn lại, chỉ biết khi trận đã bắt đầu. Chưa biết địch, hoặc tướng không có trong Core, thì trả về null. */
 export function clashPlan(core, {me, lane, allies, enemies, strong = [], weak = false}) {
   const [foes, mates] = [enemies, allies].map(side => Object.entries(side).filter(([, n]) => known(core, n)));
@@ -248,7 +254,7 @@ export function clashPlan(core, {me, lane, allies, enemies, strong = [], weak = 
   // Người mở giao tranh sợ nhất chiêu ngắt được cú lướt, nhất là của tướng chuyên bảo vệ.
   const cut = go?.firm ? null : foes.flatMap(([l, n]) => role(core, n, l).guard >= GUARD ? locks.filter(x => x.who === n && x.kind !== 'root' && x.w >= 0.5 && !has(kitOf(core, n).find(k => k.key === x.key).f, 'cond')) : [])[0] ?? null;
   return {
-    job, style, pin, go, renew: renewOf(core, me), target, thin: aim.thin, why: aim.why, near: !aim.thin || stuck, walls: stuck ? walls : [], flee: pin?.sure ? null : fleeOf(core, target), wait, divers, ward, helper, sturdy, answers, burst: bursts, lasts: melee && !bursts && mine.steady >= 0.5, melee, locks: byFoe(locks.filter(x => x.w >= 0.6)),
+    job, style, pin, go, renew: renewOf(core, me), target, thin: aim.thin, why: aim.why, near: !aim.thin || stuck, walls: stuck ? walls : [], flee: pin?.sure || pin?.swift ? null : fleeOf(core, target), ample: mates.length + 1 - foes.length > 1, wait, divers, ward, helper, sturdy, answers, burst: bursts, lasts: melee && !bursts && mine.steady >= 0.5, melee, locks: byFoe(locks.filter(x => x.w >= 0.6)),
     spoil: spoilOf(core, foes, target, pin, melee ? go : null, style === 'shoot'), deny: of('deny'), last: stuns.find(x => x.kind === 'undying') ?? null, rescue: stuns.find(x => x.kind === 'save' && x.who !== target && !['guard', 'shield'].includes(style)) ?? null,
     opener: job === 'open' ? null : leadOf(core, mates), saver: saverOf(core, mates, lane), front: Boolean(sturdy), tough, known: mates.length, follow: job === 'open' ? (chase[0] ?? nearby.sort((a, b) => b.r.reach - a.r.reach)[0])?.who ?? null : null, ring: job === 'open' || load?.ult ? ringOf(core, me, foes, pin, target) : null, mark: job === 'open' ? markOf(core, me, mates) : [], cut, grabs: catchOf(core, locks), curb: curbOf(core, me, foes), crowd: divers.length > 2 || divers.length > 1 && !helper,
     // Hạ gục mục tiêu đầu xong thì còn ai mỏng để chuyển sang.
