@@ -4093,9 +4093,8 @@ if (front > 0.2 && open > 0.2) add('frontopen', front + open);
 else if (front > 0.2) add('front', front);
 else if (open > 0.2) add('open', open);
 if (us.length > 3 && noFront > 0.8 && firm(me) < 0.2) add('nofront', -0.8);
-const now = damage(us), mine = deal(me), even = skew(now.magic + mine * EVEN, now.physical + mine * (1 - EVEN)) - skew(now.magic + mine * me.magic, now.physical + mine * (1 - me.magic)), share = now.magic / (now.magic + now.physical);
-if (even > 0) add(me.magic > EVEN ? 'magic' : 'physical', f * even);
-else add('surplus', f * even, {type: me.magic > EVEN ? 'magic' : 'physical', slight: Math.abs(share - EVEN) < 0.15});
+const now = damage(us), mine = deal(me), even = skew(now.magic + mine * EVEN, now.physical + mine * (1 - EVEN)) - skew(now.magic + mine * me.magic, now.physical + mine * (1 - me.magic)), type = me.magic > EVEN ? 'magic' : 'physical';
+if (even > 0) add(type, f * even); else add('surplus', f * even, {type, lean: now[type] / (now.magic + now.physical) - (type === 'magic' ? EVEN : 1 - EVEN)});
 if (us.length > 2 && me.near && us.filter(r => r.near).length > 2) add('melee', -1.4 * f);
 if (us.length > 2 && fronts.length > 1 && Math.max(...us.map(bites)) < 0.3 && bites(me) > 0.4) add('steady', 1.4 * f);
 if (us.filter(r => frail(r) && !r.moves.length).length > 2 && frail(me) && !me.moves.length) add('frail', -0.9);
@@ -6201,7 +6200,7 @@ const ANSWER = {reach: 'Cản được lối áp sát của địch.', far: 'Áp
 const joinText = {
 guard: x => ['plus', `Bảo vệ được ${x.whom} trước ${join(x.who.slice(0, 3))}.`], style: x => ['style', `Phù hợp lối ${WAY[x.way]} của đội.`], answer: x => ['answer', ANSWER[x.way]],
 frontopen: () => ['need', 'Bổ sung tướng đỡ đòn và mở giao tranh cho đội.'], front: () => ['need', 'Bổ sung tướng đỡ đòn cho đội.'], open: () => ['need', 'Bổ sung tướng mở giao tranh cho đội.'], nofront: () => ['minus', 'Đội vẫn chưa có tướng đỡ đòn.'],
-magic: () => ['need', 'Bổ sung sát thương phép cho đội.'], physical: () => ['need', 'Bổ sung sát thương vật lý cho đội.'], surplus: x => ['minus', `Đội ${x.slight ? 'hơi' : 'đã'} thiên về sát thương ${x.type === 'physical' ? 'vật lý' : 'phép'}, địch dễ chống đỡ.`],
+magic: () => ['need', 'Bổ sung sát thương phép cho đội.'], physical: () => ['need', 'Bổ sung sát thương vật lý cho đội.'], surplus: x => ['minus', `Đội ${x.lean > 0.15 ? 'đã' : x.lean > 0.03 ? 'hơi' : 'sẽ'} thiên về sát thương ${x.type === 'physical' ? 'vật lý' : 'phép'}, địch dễ chống đỡ.`],
 melee: () => ['minus', 'Đội nhiều tướng đánh gần, dễ bị địch giữ khoảng cách.'],
 steady: () => ['need', 'Bổ sung sát thương liên tục để hạ tướng đỡ đòn.'], frail: () => ['minus', 'Đội đã nhiều tướng mỏng, kém cơ động.'], lock: () => ['need', 'Bổ sung khống chế cho đội.'],
 melt: x => ['plus', `Hạ được tướng đỡ đòn: ${join(x.who.slice(0, 3))}.`], blunt: () => ['minus', 'Địch nhiều tướng đỡ đòn, khó hạ gục.'],

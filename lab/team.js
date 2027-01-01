@@ -50,9 +50,9 @@ export function joins(core, who, mates, foes) {
     else if (open > 0.2) add('open', open);
     if (us.length > 3 && noFront > 0.8 && firm(me) < 0.2) add('nofront', -0.8);
     // Địch chỉ cần lên một loại kháng khi cả đội gây cùng loại sát thương. So với một người gây đủ hai loại, người này kéo đội gần hay xa mức cân bằng.
-    const now = damage(us), mine = deal(me), even = skew(now.magic + mine * EVEN, now.physical + mine * (1 - EVEN)) - skew(now.magic + mine * me.magic, now.physical + mine * (1 - me.magic)), share = now.magic / (now.magic + now.physical);
-    if (even > 0) add(me.magic > EVEN ? 'magic' : 'physical', f * even);
-    else add('surplus', f * even, {type: me.magic > EVEN ? 'magic' : 'physical', slight: Math.abs(share - EVEN) < 0.15});
+    const now = damage(us), mine = deal(me), even = skew(now.magic + mine * EVEN, now.physical + mine * (1 - EVEN)) - skew(now.magic + mine * me.magic, now.physical + mine * (1 - me.magic)), type = me.magic > EVEN ? 'magic' : 'physical';
+    // `lean`: đội đang lệch về phía sát thương của người này bao nhiêu. Âm là đang lệch phía kia, người này vào thì mới lệch sang.
+    if (even > 0) add(type, f * even); else add('surplus', f * even, {type, lean: now[type] / (now.magic + now.physical) - (type === 'magic' ? EVEN : 1 - EVEN)});
     if (us.length > 2 && me.near && us.filter(r => r.near).length > 2) add('melee', -1.4 * f);
     if (us.length > 2 && fronts.length > 1 && Math.max(...us.map(bites)) < 0.3 && bites(me) > 0.4) add('steady', 1.4 * f);
     if (us.filter(r => frail(r) && !r.moves.length).length > 2 && frail(me) && !me.moves.length) add('frail', -0.9);

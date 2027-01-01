@@ -110,7 +110,7 @@ test('cân bằng sát thương: đội càng lệch thì người bù càng đ�
   assert.ok(w('Syndra', 'mid', red) > 1.5 && w('Zed', 'mid', red) < -1.5, `${w('Syndra', 'mid', red)} ${w('Zed', 'mid', red)}`);
   assert.ok(w('Syndra', 'mid', red) > w('Syndra', 'mid', even) + 1 && w('Zed', 'mid', even) > w('Zed', 'mid', red) + 1);
   assert.ok(w('Zed', 'mid', ['Garen', 'Amumu', null, 'Ziggs', 'Lux']) > 0, 'đội toàn sát thương phép thì người sát thương vật lý được cộng');
-  assert.equal(ids('Zed', 'mid', red).surplus.slight, false);
+  assert.ok(ids('Zed', 'mid', red).surplus.lean > 0.15, 'đội đã lệch sẵn');
 });
 
 test('tướng đánh gần thứ tư bị trừ; tướng đánh xa vào cùng chỗ đó thì không', () => {

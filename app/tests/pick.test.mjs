@@ -294,3 +294,15 @@ test('câu về đội khớp với điểm: khoản trừ nói điều thiếu,
   }
   assert.ok(seen.has('surplus') && (seen.has('magic') || seen.has('physical')), [...seen].join());
 });
+
+test('câu "đã thiên về" chỉ nói khi đội đang lệch sẵn; người mới vào làm lệch thì nói "sẽ"', () => {
+  const core = coreOf(data), told = {đã: 0, hơi: 0, sẽ: 0};
+  for (let seed = 1; seed <= 400; seed++) {
+    const d = randomDraft(seed, {full: true}), mates = Object.values(d.allies).filter(Boolean), x = scorePick(data, d, d.me).reasons.find(r => r.id === 'surplus');
+    if (!x) continue;
+    const word = x.text.split(' ')[1], magic = / phép/.test(x.text), same = Object.entries(d.allies).filter(([, n]) => n).filter(([l, n]) => role(core, n, l).magic > 0.45 === magic).length;
+    told[word]++;
+    if (word === 'đã') assert.ok(same * 2 >= mates.length, `${seed} ${mates}: ${x.text}`);
+  }
+  assert.ok(Object.values(told).every(Boolean), JSON.stringify(told));
+});
