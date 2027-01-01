@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadData} from '../../app/build.mjs';
-import {unit, factsOf} from '../../lab/unit.js';
-import {strike, grind} from '../../lab/score.js';
-import {equipmentSource} from '../../lab/sources.js';
+import {loadData} from '../../../app/build.mjs';
+import {unit, factsOf} from '../../unit.js';
+import {strike, grind} from '../../score.js';
+import {equipmentSource} from '../../sources.js';
 
 const {core, builds} = loadData();
 test('mỗi món riêng lẻ cho kết quả hữu hạn với mọi bộ ngọc theo đường', () => {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadData} from '../../app/build.mjs';
+import {loadData} from '../../../app/build.mjs';
 import {auditItems} from '../audit-items.mjs';
 
 const {core} = loadData(), audit = auditItems(core, true);

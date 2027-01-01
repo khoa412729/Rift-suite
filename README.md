@@ -14,14 +14,15 @@ Trợ lý lúc cấm chọn cho Tốc Chiến: nên cấm hay chọn ai ở từ
 
 Menu ở góc trên có phần cập nhật dữ liệu (dán patch notes của Riot hoặc bảng tỉ lệ thắng, thêm tướng và trang bị mới), sao lưu ra tệp, mở lại tệp và trận mới.
 
-## Bốn phần của suite
+## Ba phần của suite
 
 | Phần | Vai trò |
 |---|---|
 | [Core](core/README.md) | Đầu vào: dữ kiện của tướng, chiêu, trang bị, ngọc, phép |
-| Lab (`lab/`, `app/src/lab.js`) | Tương tác: cho các dữ kiện tác động lên nhau để rút ra kết luận |
+| Lab (`lab/`, `app/src/lab.js`) | Tương tác: cho các dữ kiện tác động lên nhau để rút ra kết luận. Bộ đề chấm cả suite nằm trong `lab/exam/` |
 | Strat (`app/`) | Đầu ra: file HTML người chơi mở trước trận |
-| Yi Lab (`yi-lab/`) | Đặt Master Yi, Yuumi và 22 cặp tướng mẫu của mọi lối chơi vào nhiều trận, nhiều tình hình giữa trận khác nhau để đo xem cả suite có thích ứng không; từ ngày 27/12/2026 thêm bộ đề của từng tướng theo thứ tự ABC, bắt đầu từ Aatrox: `node yi-lab/run.mjs` |
+
+Bộ đề (trước đây gọi là Yi Lab) đặt từng tướng vào nhiều trận, nhiều tình hình giữa trận khác nhau để đo xem cả suite có thích ứng không: `node lab/exam/run.mjs de`. Bộ đề có phần cho mọi lối chơi, phần trang bị và phần riêng của từng tướng đã làm xong theo thứ tự ABC.
 
 Việc đang làm và thứ tự các chặng: [road map](docs/ROADMAP.md).
 
@@ -42,12 +43,12 @@ Mở phần cập nhật dữ liệu trong menu, mở bài patch notes của Rio
 | Cập nhật tỉ lệ thắng gốc | `node app/tools/update-meta.mjs` |
 | Dựng lại ảnh tướng, đồ, ngọc, phép | `python3 app/tools/update-icons.py THU_MUC_TAM` |
 | Dựng lại file app | `node app/build.mjs` |
-| Kiểm tra | `node --test core/tests/*.test.mjs lab/tests/*.test.mjs yi-lab/tests/*.test.mjs app/tests/*.test.mjs` và `node --test app/tests/ui.browser.mjs app/tests/ai.browser.mjs` (cần Playwright) |
+| Kiểm tra | `node --test core/tests/*.test.mjs lab/tests/*.test.mjs lab/exam/tests/*.test.mjs app/tests/*.test.mjs` và `node --test app/tests/ui.browser.mjs app/tests/ai.browser.mjs` (cần Playwright) |
 
 Tỉ lệ thắng lấy từ bảng công khai của Tencent, máy chủ Trung Quốc, từ Cao Thủ trở lên. Ngày lấy số hiện ngay trong app.
 
 Bảng khắc chế viết tay dựa trên cách hoạt động của từng chiêu; một phần được đối chiếu với tỉ lệ thắng đối đầu do [SeeMeta](https://seemeta.com/en/wild-rift/counters) công bố (máy chủ Trung Quốc, từ Kim Cương trở lên, tháng 12/2026).
 
-[Bản thiết kế](docs/superpowers/specs/2026-12-25-four-page-design.md). Kiến thức của bản trước đã nằm trong `core/`, `lab/` và `yi-lab/`; [bảng đối chiếu](docs/ROADMAP.md#ngoài-chặng-gom-bản-trước-vào-suite-xong-ngày-27122026) ghi rõ phần nào về đâu và phần nào bỏ. File gốc nằm ở nhánh `archive/before-strategist-only`.
+[Bản thiết kế](docs/superpowers/specs/2026-12-25-four-page-design.md). Kiến thức của bản trước đã nằm trong `core/` và `lab/`; [bảng đối chiếu](docs/ROADMAP.md#ngoài-chặng-gom-bản-trước-vào-suite-xong-ngày-27122026) ghi rõ phần nào về đâu và phần nào bỏ. File gốc nằm ở nhánh `archive/before-strategist-only`.
 
 Rift Suite là dự án của người hâm mộ, không được Riot Games xác nhận hay tài trợ. Tên và hình ảnh trong game thuộc Riot Games.

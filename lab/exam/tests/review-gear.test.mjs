@@ -1,7 +1,7 @@
-import {makeBuild} from '../../app/src/build.js';
+import {makeBuild} from '../../../app/src/build.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadData} from '../../app/build.mjs';
+import {loadData} from '../../../app/build.mjs';
 import {draftOf, ENTRIES, WANT} from '../gear.mjs';
 import {checkSwaps, checkBranch, diagnose, scoreProbe, reviewGear, compareGear} from '../review-gear.mjs';
 

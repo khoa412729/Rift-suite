@@ -1,11 +1,11 @@
-// node yi-lab/audit-core.mjs. Chỉ đọc, không cần mạng. Bản sao Git đủ lịch sử thì đối chiếu thêm với ảnh cũ và các sửa đổi của Riot.
+// node lab/exam/audit-core.mjs. Chỉ đọc, không cần mạng. Bản sao Git đủ lịch sử thì đối chiếu thêm với ảnh cũ và các sửa đổi của Riot.
 // Chỉ số khớp với nguồn là một phép so sánh dữ liệu, không phải điểm chính xác của lời khuyên hay kiểm chứng trong game.
 import {execFileSync, spawnSync} from 'node:child_process';
 import {readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {reviewRanks} from './review-ranks.mjs';
-import {loadData} from '../app/build.mjs';
-import {baseOf, manaOf, read} from '../lab/read.js';
+import {loadData} from '../../app/build.mjs';
+import {baseOf, manaOf, read} from '../read.js';
 
 const data = loadData(), {core, builds, meta} = data, {champions, items, shop, map} = core;
 const size = o => Object.keys(o).length, byName = Object.entries(champions), details = process.argv.includes('--details');
@@ -42,13 +42,13 @@ export function hasDuplicateKeys(text) {
 }
 
 function coverage() {
-  const files = ['core', 'app/data'].flatMap(dir => readdirSync(new URL(`../${dir}/`, import.meta.url)).filter(s => s.endsWith('.json')).map(s => `${dir}/${s}`));
+  const files = ['core', 'app/data'].flatMap(dir => readdirSync(new URL(`../../${dir}/`, import.meta.url)).filter(s => s.endsWith('.json')).map(s => `${dir}/${s}`));
   const lanes = Object.entries(builds).flatMap(([n, ls]) => Object.keys(ls).map(l => [n, l]));
   const all = Object.values(builds).flatMap(Object.values).flatMap(b => b.alt ? [b, b.alt] : [b]);
   const inventory = new Set([...all.flatMap(b => [...b.items, ...(b.pool ?? [])]), ...Object.values(data.pools).flat()]);
   const outside = k => Object.keys(core[k]).filter(n => !all.some(b => b[k]?.includes(n)));
   return {
-    jsonFiles: files.length, filesWithDuplicateKeys: files.filter(file => hasDuplicateKeys(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'))),
+    jsonFiles: files.length, filesWithDuplicateKeys: files.filter(file => hasDuplicateKeys(readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8'))),
     patch: data.patches[0].v, patchHistory: data.patches.map(p => p.v), champions: size(champions), mana: byName.filter(([, c]) => c.mana).length,
     tags: Object.values(data.champions).reduce((n, c) => n + c.tags.length, 0), rhythm: size(data.rhythm), duels: data.duels.length,
     active: abilities('QWER'), passive: abilities('P'), counters: data.counters.length, synergies: data.synergies.length,
@@ -68,7 +68,7 @@ function coverage() {
   };
 }
 
-const ref = '64d91ffc93911e1302332afd613bc03d19caf4e1', cwd = fileURLToPath(new URL('../', import.meta.url));
+const ref = '64d91ffc93911e1302332afd613bc03d19caf4e1', cwd = fileURLToPath(new URL('../../', import.meta.url));
 const source = file => execFileSync('git', ['show', `${ref}:${file}`], {cwd, encoding: 'utf8', maxBuffer: 5e6});
 const json = file => JSON.parse(source(file));
 

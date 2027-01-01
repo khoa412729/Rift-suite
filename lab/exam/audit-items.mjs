@@ -1,11 +1,11 @@
 // Kiểm riêng các địa chỉ nguồn, giá, chỉ số và thay đổi trang bị. Không tải mạng, không in nội dung ảnh.
 import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {equipmentSource} from '../lab/sources.js';
-import {read} from '../lab/read.js';
-import {loadData} from '../app/build.mjs';
+import {equipmentSource} from '../sources.js';
+import {read} from '../read.js';
+import {loadData} from '../../app/build.mjs';
 
-const cwd = fileURLToPath(new URL('../', import.meta.url)), ref = '64d91ffc93911e1302332afd613bc03d19caf4e1';
+const cwd = fileURLToPath(new URL('../../', import.meta.url)), ref = '64d91ffc93911e1302332afd613bc03d19caf4e1';
 const normalize = n => n.toLowerCase().replace(/[^a-z0-9]/g, '');
 const itemId = id => normalize(id.slice('item:'.length));
 const source = path => JSON.parse(execFileSync('git', ['show', ref + ':' + path], {cwd, encoding: 'utf8', maxBuffer: 5e6}));

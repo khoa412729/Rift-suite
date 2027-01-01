@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {YUUMI_CASES} from '../yuumi.mjs';
 import {grade} from '../run.mjs';
-import {loadData} from '../../app/build.mjs';
+import {loadData} from '../../../app/build.mjs';
 
 /** Những câu về Yuumi mà Strat hiện chưa trả lời được. Làm được câu nào thì xóa câu đó khỏi đây; không được thêm câu mới vào. */
 const OPEN = [];

@@ -1,8 +1,8 @@
 // Đề trang bị cho mọi kiểu tướng: gặp một đội lệch hẳn về một phía thì bộ trang bị phải có món nào. Viết theo kiến thức phổ thông, trước khi sửa Lab.
-// Chấm: node yi-lab/gear.mjs. Mỗi kiểu lên đồ một dòng; cột nào trống là tình huống đó không có đáp án chung cho kiểu này.
+// Chấm: node lab/exam/gear.mjs. Mỗi kiểu lên đồ một dòng; cột nào trống là tình huống đó không có đáp án chung cho kiểu này.
 import {fileURLToPath} from 'node:url';
-import {loadData} from '../app/build.mjs';
-import {makeBuild} from '../app/src/build.js';
+import {loadData} from '../../app/build.mjs';
+import {makeBuild} from '../../app/src/build.js';
 
 const data = loadData(), LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'], five = (...l) => Object.fromEntries(LANES.map((x, i) => [x, l[i]]));
 /** Mỗi ô có người thứ hai để thay khi chính tướng đang xét nằm trong đội địch. */

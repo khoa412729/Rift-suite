@@ -5,7 +5,7 @@ import {loadData} from '../../app/build.mjs';
 import {gift} from '../aid.js';
 import {unit, most} from '../unit.js';
 import {read} from '../read.js';
-import {draftOf} from '../../yi-lab/gear.mjs';
+import {draftOf} from '../exam/gear.mjs';
 import {makeBuild} from '../../app/src/build.js';
 import {cleansedTime} from '../score.js';
 

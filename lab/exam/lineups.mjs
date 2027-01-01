@@ -1,11 +1,11 @@
-// node yi-lab/lineups.mjs [--rows]. Chạy không cần mạng, không dùng các đội của bộ đề trang bị.
+// node lab/exam/lineups.mjs [--rows]. Chạy không cần mạng, không dùng các đội của bộ đề trang bị.
 // --rows ghi từng trận ra stdout để so hai phiên bản. Tóm tắt ghi ra stderr. Không suy ra tỉ lệ thắng.
-import {LANES, stateOf} from '../app/tests/load.mjs';
-import {loadData} from '../app/build.mjs';
-import {runMatch, field} from '../app/src/match.js';
-import {runLive} from '../app/src/live.js';
-import {LIVE} from '../app/src/state.js';
-import {scorePick, suggestBans, suggestPicks} from '../app/src/pick.js';
+import {LANES, stateOf} from '../../app/tests/load.mjs';
+import {loadData} from '../../app/build.mjs';
+import {runMatch, field} from '../../app/src/match.js';
+import {runLive} from '../../app/src/live.js';
+import {LIVE} from '../../app/src/state.js';
+import {scorePick, suggestBans, suggestPicks} from '../../app/src/pick.js';
 
 const groups = {
   marksmen: ['Jinx', 'Caitlyn', 'Draven', 'Tristana', 'Varus', 'Vayne'],
