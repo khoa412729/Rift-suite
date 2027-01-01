@@ -41,7 +41,7 @@ function oneWay(core, a, b) {
   const rise = kb.find(({f}) => has(f, 'root') && has(f, 'stun') && has(f, 'cond')), bind = x.locks.find(l => l.kind === 'root' && !l.cond);
   // Làm chậm thì gần như tướng nào cũng có: chỉ tính chiêu chắc chắn trúng hoặc làm chậm thật nặng, và đủ một giây để chiêu nối tiếp tới nơi.
   const drag = ka.filter(k => (k.f.effects.slow ?? []).some(e => !e.for || mid(e.for) >= 1) && most(k.f, 'slow') >= (k.key === 'P' || has(k.f, 'aimed') ? 20 : 45)).sort((m, n) => (m.key === 'R') - (n.key === 'R') || most(n.f, 'slow') - most(m.f, 'slow'))[0];
-  if (rise && bind) add('deepen', 2, bind.key, rise.key, 'stun');
+  if (rise && bind) add('deepen', 2, bind.key, rise.key, 'stun', primed(core, a, bind.key));
   else if (rise && drag) add('deepen', drag.key === 'R' ? 0.8 : 1.3, drag.key, rise.key, 'root');
   // Đồng đội sống nhờ đòn đánh.
   const hits = ramp(y.deal.hits / y.deal.all, 0.5, 0.65) * ramp(q.steady, 0.5, 0.8), frail = ramp(0.6 - q.tough, 0, 0.25), shares = ka.find(k => has(k.f, 'share') && k.f.effects.as), speed = ka.find(k => has(k.f, 'ally') && k.f.effects.as), reach = my('reach', 'ally') ?? ka.find(k => has(k.f, 'reach') && has(k.f, 'mend')), proc = my('proc', 'stun');

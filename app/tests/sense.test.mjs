@@ -341,6 +341,17 @@ test('giao tranh: khống chế tầm gần đang giữ cho người áp sát th
   }
   assert.ok(met > 20, `${met}`); assert.deepEqual([...new Set(bad)].slice(0, 6), []);
 });
+test('khống chế chính đã để dành để ngắt một chiêu thì lời dặn giữ chiêu đó phải hiện ra, kể cả khi chiêu cuối của mình và câu né cũng cần chỗ', () => {
+  const kata = match('mid', 'Brand', ['Ornn', 'Vi', null, 'Jinx', 'Soraka'], ['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Nami']);
+  assert.match(seen(kata).fight.join(' '), /Giữ chiêu 3 và chiêu 1 để ngắt chiêu cuối của Katarina/); assert.match(seen(kata).fight.join(' '), /dùng chiêu 2 rồi chiêu cuối của bạn/);
+  const bad = []; let met = 0;
+  for (const me of ['Brand', 'Lux', 'Syndra', 'Ahri', 'Orianna', 'Veigar', 'Zoe']) for (const d of drafts(me, 'mid', 40)) {
+    const p = clashPlan(coreOf(data), d); if (p?.job !== 'cast' || !p.halt || p.halt.by !== p.pin?.key) continue; met++;
+    const {who, key} = p.halt, name = key === 'R' ? 'chiêu cuối' : `chiêu ${'QWE'.indexOf(key) + 1}`;
+    if (!seen(d).all.some(l => l.includes(`ngắt ${name} của ${who}`) || l.includes(`${name} của ${who}`) && /ngắt/.test(l))) bad.push(`${me} ‖ ${who} ${key} ‖ ${seen(d).fight.join(' ')}`);
+  }
+  assert.ok(met > 15, `${met}`); assert.deepEqual(bad.slice(0, 4), []);
+});
 test('khống chế chính đã có việc trong giao tranh thì lời dặn về chỗ khó của lựa chọn không bảo giữ chính chiêu đó để tự vệ', () => {
   const bad = []; let met = 0;
   for (const me of ['Brand', 'Lux']) for (const d of drafts(me, 'mid', 80)) {

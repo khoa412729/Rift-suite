@@ -127,9 +127,9 @@ function farLines(p, heard, live, weak) {
     p.renew && p.renew !== away && thin && !shoot && !weak && (live || p.divers.length > 1) && [1.36, renewLine(p)], p.curb && !heard(p.curb) && [1.25, curbLine(p.curb)], shoot && (divers.length || catcher) && [thin ? 0.9 : 1.35, thin ? p.divers.some(d => d.who === t) ? `Khi ${t} đã lao vào và dùng hết chiêu, dồn sát thương vào ${t}.` : `Đánh tướng đứng gần nhất, chuyển sang ${t} khi ${t} vào tầm.` : 'Địch không có mục tiêu mỏng: đánh tướng đứng gần nhất, không tiến sâu.'],
     !shoot && p.opener && !weak && [1, `Để ${p.opener.who} mở giao tranh bằng ${p.opener.key}, sau đó bạn mới dồn chiêu.`], p.saver && (p.saver.who !== helper || !watch || !divers.length) && [0.95, SAVES[p.saver.kind](p.saver)],
   ]);
-  // Màn hình chỉ hiện ba câu đầu: chiêu cuối đã được giao việc thì câu giao việc phải nằm trong đó.
-  const duty = p.volley ? volleyLine(p.volley, t) : stop ? HOLDS.bow(stop) : p.bomb ? bombLine(bomb) : null, place = more.indexOf(duty);
-  if (place > 1) more.splice(1, 0, ...more.splice(place, 1));
+  // Màn hình chỉ hiện ba câu đầu: chiêu cuối hoặc khống chế chính đã được giao việc thì câu giao việc phải nằm trong đó.
+  const jobs = [save && HOLDS.keep(save), p.volley ? volleyLine(p.volley, t) : stop ? HOLDS.bow(stop) : p.bomb ? bombLine(bomb) : null].filter(l => more.includes(l));
+  if (jobs.some(l => more.indexOf(l) > 1)) { const rest = more.filter(l => !jobs.includes(l)); more.splice(0, more.length, ...rest.slice(0, 2 - jobs.length), ...jobs, ...rest.slice(2 - jobs.length)); }
   // `spent`: chiêu đã có việc (chiêu cuối, hoặc khống chế chính dùng lên mục tiêu hay giữ lại để ngắt) nên không dặn giữ lại để tự vệ; `once`: không câu phối hợp nào giao thêm việc cho chiêu này. Chỉ tính khi câu giao việc thật sự được hiện.
   const group = p.bomb && more.slice(0, 2).includes(bombLine(bomb)) ? bomb : null, once = p.volley?.key ?? stop?.by ?? group?.key ?? null, busy = !shoot && pin && !p.load && !p.stream && !weak && (save || thin && !(divers.length && watch)) ? pin.key : null;
   const spent = [group?.dive ? null : once ?? (p.load && thin && !weak && !(divers.length && watch) && pin.key === p.load.ult ? pin.key : null), busy].filter(Boolean);
