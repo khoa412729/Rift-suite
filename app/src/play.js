@@ -82,7 +82,7 @@ function opening(data, draft, r) {
 
 function watch(data, draft, {has, enemies, me}) {
   if (!enemies.length) return null;
-  const carryish = isSquishyCarry(data, me), melee = !has(me, 'projectile') && !has(me, 'immobile');
+  const carryish = isSquishyCarry(data, me), melee = !has(me, 'ranged');
   const danger = ([lane, n]) => {
     const lost = versus(data, me, draft.lane, {[lane]: n}).filter(x => x.score < 0).reduce((s, x) => s - x.score, 0);
     return lost + (has(n, 'dive') && !melee ? 0.8 : 0) + (has(n, 'cc') && has(n, 'engage') && carryish ? 0.6 : 0) + (has(n, 'burst') ? 0.3 : 0) + (has(n, 'dps') ? 0.3 : 0) + (lane === draft.lane ? 0.4 : 0);
@@ -110,7 +110,7 @@ function goal(data, draft, r, said) {
   const count = (l, t) => l.filter(n => has(n, t)).length, options = [];
   const add = (score, text) => options.push({score, text});
   const divers = enemies.filter(n => has(n, 'dive')), carry = allyCarry(data, draft);
-  const mine = has(me, 'dps') && has(me, 'immobile');
+  const mine = has(me, 'dps') && has(me, 'ranged') && !has(me, 'dashes');
   if (divers.length > 1 && (mine || carry)) {
     add(mine ? 2.5 : has(me, 'peel') ? 3 : 1.5, `Địch có ${join(divers.slice(0, 3))} chuyên áp sát: ${mine ? 'đứng gần đồng đội' : `đi cùng ${carry}`}, tránh đi lẻ.`);
   }
@@ -280,7 +280,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   const across = LANES.filter(l => facing(l, draft.lane)).map(l => draft.enemies[l]).filter(Boolean);
   // Câu phối hợp không nhắc lại chiêu của đồng đội mà phần giao tranh vừa nói, và không giao việc khác cho chiêu đã dặn giữ lại.
   const saved = (lab ?? ride)?.lines.join(' ') ?? '', held = [...lab?.keys ?? [], ...[...saved.matchAll(/(?<!\p{L})giữ (?:([QWER]) và )?([QWER]) để/giu)].flatMap(x => [x[1], x[2]]).filter(Boolean)], keysOf = t => [...t.matchAll(/(?<![\p{L}'])[QWER](?![\p{L}'])/gu)].map(x => x[0]);
-  const pair = (x => x ? bond(x, me, lab ?? {}) : null)(Object.values(draft.allies).flatMap(n => combos(data, me, n, me)).sort((a, b) => b.w - a.w).find(x => !start.includes(x.text) && bond(x, me, lab ?? {}) && !(['guard', 'stay'].includes(lab?.job) && /bạn áp sát/.test(x.text)) && !(lab && /^Bạn ngăn địch áp sát/.test(x.text)) && !(/^Bạn giữ chân/.test(x.text) && keysOf(x.text).some(k => saved.includes(`nối ${k} ngay`))) && !(x.text.startsWith('Bạn ') && keysOf(x.text).some(k => held.includes(k))) && !Object.values(draft.allies).some(n => x.text.startsWith(`${n} `) && keysOf(x.text).some(k => saved.includes(`${k} của ${n}`) || saved.includes(`${n} mở giao tranh bằng ${k}`)))));
+  const pair = (x => x ? bond(x, me, lab ?? {}) : null)(Object.entries(draft.allies).flatMap(([l, n]) => combos(data, me, n, me, facing(l, draft.lane))).sort((a, b) => b.w - a.w).find(x => !start.includes(x.text) && bond(x, me, lab ?? {}) && !(['guard', 'stay'].includes(lab?.job) && /bạn áp sát/.test(x.text)) && !(lab && /^Bạn ngăn địch áp sát/.test(x.text)) && !(/^Bạn giữ chân/.test(x.text) && keysOf(x.text).some(k => saved.includes(`nối ${k} ngay`))) && !(x.text.startsWith('Bạn ') && keysOf(x.text).some(k => held.includes(k))) && !Object.values(draft.allies).some(n => x.text.startsWith(`${n} `) && keysOf(x.text).some(k => saved.includes(`${k} của ${n}`) || saved.includes(`${n} mở giao tranh bằng ${k}`)))));
   const power = powerOf(data, team), foe = powerOf(data, enemies);
 
   const mid = [style ? flank(style.goal) : 'Có mặt trước khi Rồng xuất hiện, không tới sau địch.'];
@@ -306,7 +306,9 @@ export function makePlan(data, draft, {red = null} = {}) {
 /** Thử thế trận có một tướng địch vượt trội: đối phó ra sao, món nào đáp ứng. */
 export function whenFed(data, draft, plan, foe, spells = []) {
   const {tip, text, warn} = plan.threats.find(t => t.name === foe), own = faceLines(data, draft, foe, spells);
-  return {name: foe, lines: own?.length ? own : [tip, unbuy(text), warn].filter(Boolean), ...answerTo(data, draft, foe)};
+  // Đã mạnh rồi thì lời dặn cho đầu trận không còn dùng được; đội có người ngắt chiêu rồi thì không dặn ngắt lần nữa.
+  const now = unbuy(text)?.split(/(?<=\.) /).filter(s => !/đầu trận|sớm|kéo dài/.test(s) && !(tip?.includes('ngắt') && s.includes('ngắt'))).join(' '), said = [tip, now, warn].filter(Boolean);
+  return {name: foe, lines: own?.length ? own : said.length ? said : [`Không đấu tay đôi với ${foe}: chỉ giao tranh khi có đồng đội và ${foe} đã dùng bớt chiêu.`], ...answerTo(data, draft, foe)};
 }
 
 /** Cách chơi ngắn của một tướng khi chưa biết trận: dùng trong phần xem kỹ của gợi ý. */

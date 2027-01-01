@@ -137,14 +137,17 @@ export function openerOf(core, mates) {
   return rows.sort((a, b) => b.w - a.w)[0] ?? null;
 }
 const CARE = [['save', 3], ['guard', 2], ['cleanse', 2], ['immune', 2], ['dodge', 1.6]];
-/** Đồng đội giữ được mạng cho mình bằng chiêu nào. */
-export function saverOf(core, mates) {
-  const rows = mates.flatMap(([, who]) => kitOf(core, who).filter(({key, f}) => key !== 'P' && f.has.has('ally')).flatMap(({key, f}) => CARE.filter(([k]) => f.has.has(k)).map(([kind, w]) => ({who, key, kind, far: f.range > 5000, w: w + Math.min(3, most(f, kind)) / 3}))));
+const BOT = ['dragon', 'support'];
+/** Chiêu này dùng được cho mình không: chiêu chỉ dành cho người đã chọn từ đầu trận (`oath`) thì coi như chọn người đi cùng đường. */
+const mineToo = (f, at, lane) => !f.has.has('oath') || at !== lane && BOT.includes(at) && BOT.includes(lane);
+/** Đồng đội giữ được mạng cho mình bằng chiêu nào. `lane`: đường của mình. */
+export function saverOf(core, mates, lane) {
+  const rows = mates.flatMap(([at, who]) => kitOf(core, who).filter(({key, f}) => key !== 'P' && f.has.has('ally') && mineToo(f, at, lane)).flatMap(({key, f}) => CARE.filter(([k]) => f.has.has(k)).map(([kind, w]) => ({who, key, kind, far: f.range > 5000, w: w + Math.min(3, most(f, kind)) / 3}))));
   return rows.sort((a, b) => b.w - a.w)[0] ?? null;
 }
 
 /** Cách đánh giao tranh của `me` trong trận này. Không có trong Core hoặc chưa biết địch là ai thì trả về null. */
-export function fightPlan(core, {me, allies, enemies, strong = []}) {
+export function fightPlan(core, {me, lane, allies, enemies, strong = []}) {
   const [foes, mates] = [enemies, allies].map(side => Object.entries(side).filter(([, n]) => known(core, n)));
   if (!known(core, me) || !foes.length) return null;
   const all = foes.flatMap(([, n]) => trouble(core, me, n)), first = g => all.filter(x => x.group === g).sort((a, b) => b.w - a.w);
@@ -153,6 +156,6 @@ export function fightPlan(core, {me, allies, enemies, strong = []}) {
     when: wait.length ? 'wait' : 'early', wait: wait.slice(0, 2), locks: wait, reach: reachOf(core, me), target,
     // Hạ xong mục tiêu đầu thì chuyển sang ai.
     second: foes.length > 1 ? targetOf(core, me, foes.filter(([, n]) => n !== target.who), swell(strong)).who : null, front: mates.some(([lane, n]) => isFrontline(core, n, lane)), known: mates.length,
-    opener: openerOf(core, mates), saver: saverOf(core, mates), other: kitOf(core, me).filter(({key, f}) => key !== 'P' && !f.has.has('ally') && most(f, 'ms') >= 30)[0]?.key ?? null, deny: first('deny'), last: first('last').sort((a, b) => (b.kind === 'undying') - (a.kind === 'undying'))[0] ?? null,
+    opener: openerOf(core, mates), saver: saverOf(core, mates, lane), other: kitOf(core, me).filter(({key, f}) => key !== 'P' && !f.has.has('ally') && most(f, 'ms') >= 30)[0]?.key ?? null, deny: first('deny'), last: first('last').sort((a, b) => (b.kind === 'undying') - (a.kind === 'undying'))[0] ?? null,
   };
 }

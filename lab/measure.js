@@ -44,9 +44,9 @@ function dealt(u, kit) {
 export const measure = (now, name, lane) => { const core = moved(now, name, lane) ? now : yard(now); return !known(core, name) ? null : once(core, `measure ${name} ${lane ?? ''}`, () => {
   const u = unit(core, name, (usualOf(core, name, lane)?.items ?? []).slice(0, 3)), kit = kitOf(core, name), own = kit.filter(k => k.key !== 'P'), near = u.range < 400;
   const locks = kit.filter(({key, f}) => key !== 'P' || f.has.has('cond')).flatMap(({key, f}) => Object.keys(LOCK).filter(k => f.has.has(k)).map(kind => {
-    // `grip`: khống chế này bắt được một mục tiêu đang di chuyển tới mức nào.
+    // `grip`: khống chế này bắt được một mục tiêu đang di chuyển tới mức nào. `drag`: vùng kéo dần vào tâm, địch vẫn dùng chiêu được.
     const w = LOCK[kind] * Math.min(2.5, lasts(f, kind)) * lands(f) * (key === 'R' ? 0.8 : Math.min(1.2, 14 / coolOf(f, key))), sure = f.has.has('aimed') ? 1 : ['shot', 'trap', 'delay'].some(x => f.has.has(x)) ? 0.3 : (f.range ?? 400) <= 500 ? 0.85 : 0.55;
-    return {key, kind, w, grip: w * sure, aimed: f.has.has('aimed'), dash: f.has.has('dash'), shove: f.has.has('push') && f.has.has('aimed'), group: f.has.has('group'), cond: f.has.has('cond')};
+    return {key, kind, w, grip: w * sure, aimed: f.has.has('aimed'), dash: f.has.has('dash'), shove: f.has.has('push') && f.has.has('aimed'), group: f.has.has('group'), cond: f.has.has('cond'), time: lasts(f, kind), ...kind === 'pull' && f.over > 1 && {drag: true}};
   }).sort((a, b) => b.w - a.w).slice(0, 1)).sort((a, b) => b.w - a.w);
   const moves = own.filter(({f}) => MOVE.some(w => f.has.has(w))).map(({key, f}) => ({key, range: f.range ?? 450, free: !['aimed', 'needshit', 'unstoppable', 'back'].some(w => f.has.has(w)), firm: f.has.has('unstoppable')}));
   return {

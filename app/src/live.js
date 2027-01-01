@@ -53,7 +53,7 @@ function rideTalk(data, now, ally, gone, leave) {
 function allyTalk(data, draft, ally, prey) {
   const [lane] = Object.entries(draft.allies).find(([, n]) => n === ally), {[lane]: _, ...rest} = draft.allies, p = data.core ? clashPlan(coreOf(data), {me: ally, lane, allies: {...rest, [draft.lane]: draft.me}, enemies: draft.enemies}) : null;
   if (!p) return [];
-  const core = coreOf(data), here = [[lane, ally]], lead = leadOf(core, here), saver = saverOf(core, here), open = lead && `Để ${ally} mở giao tranh bằng ${lead.key}, cả đội vào ngay sau đó.`, save = saver && SAVES[saver.kind](saver), [catcher] = p.grabs;
+  const core = coreOf(data), here = [[lane, ally]], lead = leadOf(core, here), saver = saverOf(core, here, draft.lane), open = lead && `Để ${ally} mở giao tranh bằng ${lead.key}, cả đội vào ngay sau đó.`, save = saver && SAVES[saver.kind](saver), [catcher] = p.grabs;
   if (['guard', 'shield'].includes(p.style)) {
     const [lock] = Object.values(draft.enemies).flatMap(n => trouble(core, n, ally)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), follow = lock && `Đánh ngay mục tiêu trúng ${lock.key} của ${ally}.`;
     return [(p.style === 'guard' ? save ?? open : open ?? save) ?? follow ?? `Chỉ giao tranh khi có ${ally} ở gần.`];
@@ -144,7 +144,7 @@ export function runLive(data, m, live) {
   if (!solo && live.self !== 'even' && (foes || !m.them.length)) add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [heldLine(data, now, mode, prize, live.team === 'behind') ?? moment.states[live.self]]);
   // Đã bảo cùng đội đi bắt người này thì không dặn thêm là đừng đấu tay đôi.
   const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
-  if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !l.startsWith('Không đấu tay đôi')));
+  if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !/^(?:Không đấu tay đôi|Chỉ bắt .+ cùng đồng đội)/.test(l)));
   if (live.ally && mode !== 'take' && !solo) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
   const covered = fed ? fed.lines.join(' ') : '';
   // Đã quyết định chờ thì chỉ nêu cách giữ người và thoát khi bị ép, không mở giao tranh theo đội hình trước trận.

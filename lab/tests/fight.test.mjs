@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {read} from '../read.js';
-import {leansOnAttacks, trouble, bulk, isThin, fightPlan, duelPlan, offers} from '../fight.js';
+import {leansOnAttacks, trouble, bulk, isThin, fightPlan, duelPlan, offers, saverOf} from '../fight.js';
 
 const load = p => JSON.parse(fs.readFileSync(new URL(`../../${p}`, import.meta.url))), core = {champions: load('core/champions.json'), items: load('core/items.json'), builds: load('app/data/builds.json')};
 const YI = 'Master Yi', LANES = ['baron', 'jungle', 'mid', 'dragon', 'support'], five = (...l) => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
@@ -132,4 +132,12 @@ test('nguyên nhân là thật: bỏ tướng phải chờ ra khỏi đội đ�
     n++;
   }
   assert.ok(n > 150, `chỉ có ${n} trận cần chờ`);
+});
+
+test('chiêu cứu chỉ dành cho người đã chọn từ đầu trận: chỉ tính cho người đi cùng đường', () => {
+  const at = (lane, mates) => saverOf(core, mates, lane)?.who ?? null;
+  assert.equal(at('support', [['dragon', 'Kalista']]), 'Kalista');
+  for (const lane of ['baron', 'jungle', 'mid']) assert.equal(at(lane, [['dragon', 'Kalista']]), null, lane);
+  assert.equal(at('support', [['baron', 'Kalista']]), null);
+  assert.equal(at('mid', [['dragon', 'Kalista'], ['support', 'Zilean']]), 'Zilean');
 });

@@ -1,6 +1,7 @@
 // Viết kết luận của lab/lane.js thành câu đi đường: lúc nào dùng chiêu chính, chiêu nào của đối thủ phải né hoặc phải chờ.
 import {brief, coreOf, own} from './tell.js';
 import {STORED, VERB} from './fight.js';
+import {attaches} from '../../lab/aid.js';
 import {botPlan, bowPlan, chainOf, lanePlan, raidPlan, roamPlan} from '../../lab/lane.js';
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
@@ -32,20 +33,30 @@ function loadLines({main: {key: tool, lock}, load: {open, ult, comes, slip}, blo
   return out;
 }
 /** Chiêu chính phải đứng vận: đối thủ ngắt được bằng gì, áp sát bằng gì, có thoát khỏi tầm được không. `fly`: chiêu lướt của mình, chỉ dành để lùi. */
-function streamLines({stream: {key, lure, kind, cut, comes, out: slip}, step: fly, net, still, later}, foe, {wild, live, told}) {
+function streamLines({stream: {key, lure, kind, cut, clear, comes, out: slip}, step: fly, net, block, wall, still, later}, foe, {wild, live, told}) {
   const out = [], add = (k, text) => { if (!told(k)) out.push(text); }, hold = lure ? `dùng ${lure} ${VERB[kind]} ${foe}${kind === 'pull' ? ' lại' : ''} rồi duy trì ${key}` : `duy trì ${key}`;
   if (net && fly) add(net, `Không dùng ${fly} khi ${foe} còn ${net}: chiêu này chặn mọi chiêu lướt ở gần.`);
   else if (comes && fly) add(comes, brief(`Giữ ${mine(fly, comes)} tới khi ${foe} dùng ${comes} áp sát: lùi ra xa rồi duy trì ${mine(key, comes)}.`));
-  if (cut && cut.key !== net && cut.key !== comes) add(cut.key, cut.key === 'R' ? `Từ cấp 5, chỉ duy trì ${key} khi ${foe} đã dùng R: chiêu này ngắt được ${key}.` : `Chờ ${foe} dùng ${cut.key} rồi mới duy trì ${mine(key, cut.key)}: chiêu này ngắt được ${mine(key, cut.key)}.`);
-  if (still && !(live && later)) out.push(brief(`${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát: ${hold}${wild ? '' : ` khi ${foe} tiến lên ăn lính`}.`, `${foe} không có chiêu thoát: ${hold}.`));
+  if (block && lure && !wall) add(block, `Chờ ${foe} dùng ${block} rồi mới dùng ${mine(lure, block)}: chiêu này chặn khống chế.`);
+  if (cut && cut.key !== net && cut.key !== comes) add(cut.key, clear ? `${live ? 'Đ' : 'Từ cấp 5, đ'}ứng ngoài tầm R của ${foe} khi duy trì ${key}: chiêu này ngắt được ${key}.` : cut.key === 'R' ? `Từ cấp 5, chỉ duy trì ${key} khi ${foe} đã dùng R: chiêu này ngắt được ${key}.` : `Chờ ${foe} dùng ${cut.key} rồi mới duy trì ${mine(key, cut.key)}: chiêu này ngắt được ${mine(key, cut.key)}.`);
+  if (still && !(live && later) && !(block && lure && !wall)) out.push(brief(`${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát: ${hold}${wild ? '' : ` khi ${foe} tiến lên ăn lính`}.`, `${foe} không có chiêu thoát: ${hold}.`));
   else if (slip && slip !== comes && slip !== cut?.key) add(slip, lure ? `Chờ ${foe} dùng ${slip} rồi mới dùng ${lure === slip ? `${lure} của bạn` : lure} và ${key === slip ? `${key} của bạn` : key}: ${foe} dùng chiêu này để ra khỏi tầm.` : `Chờ ${foe} dùng ${slip} rồi mới duy trì ${mine(key, slip)}: ${foe} dùng chiêu này để ra khỏi tầm.`);
+  // Trong trận, người chỉ có chiêu cuối để thoát vẫn phải chờ dùng hết chiêu đó.
+  if (!out.length && live && later) return [`Khi ${foe} đã dùng R, ${hold}.`];
   return out.length ? out.slice(0, 2) : [`${upper(hold)}${wild ? '' : ` mỗi khi ${foe} tiến lên ăn lính`}.`];
 }
-/** Tối đa hai câu về đối thủ này. `losing`: đối thủ mạnh hơn ở đầu trận; `heard`: câu đã có, chiêu nhắc trong đó không nói lại; `live`: nói về giao tranh giữa trận, không nhắc chuyện ăn lính; `busy`: chiêu chặn khống chế của mình đã dành cho tướng khác; `fled`: chiêu lùi khi bị áp sát đã dành cho tướng khác. Tướng chưa làm tới, hoặc không có trong Core, thì trả về null. */
-export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', live = false, busy = false, fled = false} = {}) {
+/** Chờ địch hết chiêu áp sát rồi mới tiến lên. Còn chiêu lướt nào thì nói chiêu đó, không nói là đã hết. */
+const chaseLine = ({more, quick, ult}, foe, slip, tool) => {
+  const wait = `Khi ${foe} đã dùng ${[slip, ...more].join(' và ')}, tiến lên dùng ${tool}`;
+  return quick ? `${wait} rồi lùi lại ngay.` : ult ? brief(`${wait} rồi lùi lại: từ cấp 5, ${foe} còn áp sát được bằng R.`, `${wait} rồi lùi lại ngay.`) : `${wait}: ${foe} không còn chiêu để áp sát.`;
+};
+/** Tối đa hai câu về đối thủ này. `losing`: đối thủ mạnh hơn ở đầu trận; `heard`: câu đã có, chiêu nhắc trong đó không nói lại; `live`: nói về giao tranh giữa trận, không nhắc chuyện ăn lính; `guards`: chiêu chặn khống chế của mình còn dùng được cho tướng này không, hoặc chỉ dành cho đúng chiêu nào của họ; `fled`: chiêu lùi khi bị áp sát đã dành cho tướng khác. Tướng chưa làm tới, hoặc không có trong Core, thì trả về null. */
+export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', live = false, guards = true, fled = false} = {}) {
+  // Đang bám vào đồng đội thì không ai chọn làm mục tiêu được.
+  if (own(data, me) && attaches(coreOf(data), foe)) return [`Không nhắm được ${foe} khi ${foe} bám vào đồng đội: đánh người được bám, chỉ dồn chiêu vào ${foe} khi ${foe} rời ra.`];
   const p = own(data, me) ? lanePlan(coreOf(data), me, foe, lane) : null;
   if (!p?.main) return null;
-  const {main: {key: tool, lock, then, stops}, step, block, wall, slip, hop, gone, net, run, hide, later, far, first, plate, sharp, kill, tied, poke, dive} = p, still = p.still && !(live && later), none = `${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát`, wild = live || lane === 'jungle', chain = chainOf(coreOf(data), me), told = k => new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(heard), out = [];
+  const {main: {key: tool, lock, then, stops}, step: hops, rush, block, wall, slip, hop, gone, net, run, hide, later, far, first, plate, sharp, kill, tied, poke, dive} = p, step = hops, still = p.still && !(live && later), none = `${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát`, wild = live || lane === 'jungle', chain = chainOf(coreOf(data), me), told = k => new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(heard), out = [];
   // Chiêu lướt của mình đã có việc trong câu trước, hoặc bị địch chặn, thì không dặn dùng nó để né.
   // Đối thủ có chiêu cuối để thoát: trước trận nói rõ là lúc chưa có chiêu cuối, trong trận thì coi như có chiêu thoát.
   const stuck = `: ${none.replace('Trước', 'trước')}`;
@@ -53,7 +64,7 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
   // `apart`: chiêu mở đầu còn phải chờ một chiêu khác của địch, câu né không bảo ra chiêu ngay.
   const apart = Boolean(then && (block || slip && slip !== top?.key || hop || gone)), again = then && still && !apart;
   // Có chiêu chặn khống chế thì dùng đúng lúc địch ra chiêu; chiêu bay thẳng chỉ gây sát thương thì tung một chiêu lấy lượt lướt để né.
-  const {flow, jab, parry} = p, stand = !busy && parry && parry.vs !== block && !told(parry.vs) && brief(`Dùng ${mine(parry.key, parry.vs)} khi ${parry.vs} của ${foe} sắp trúng bạn để chặn hiệu ứng ${VERB[parry.kind]}, sau đó dùng ${mine(tool, parry.vs)} phản công.`, `Dùng ${mine(parry.key, parry.vs)} khi ${parry.vs} của ${foe} sắp trúng bạn để chặn hiệu ứng ${VERB[parry.kind]}.`), slide = flow && !net && jab && jab !== block && !told(jab) && (!top || top.key === jab || !VERB[top.kind]) && `Dùng ${mine(flow.spend, jab)} rồi lướt sang bên để né ${jab} của ${foe}: chiêu này bay thẳng.`;
+  const {flow, jab, parry} = p, stand = parry && (guards === true || guards === parry.vs) && parry.vs !== block && !told(parry.vs) && brief(`Dùng ${mine(parry.key, parry.vs)} khi ${parry.vs} của ${foe} sắp trúng bạn để chặn hiệu ứng ${VERB[parry.kind]}, sau đó dùng ${mine(tool, parry.vs)} phản công.`, `Dùng ${mine(parry.key, parry.vs)} khi ${parry.vs} của ${foe} sắp trúng bạn để chặn hiệu ứng ${VERB[parry.kind]}.`), slide = flow && !net && jab && jab !== block && !told(jab) && (!top || top.key === jab || !VERB[top.kind]) && `Dùng ${mine(flow.spend, jab)} rồi lướt sang bên để né ${jab} của ${foe}: chiêu này bay thẳng.`;
   const safe = stand || slide || top && !told(top.key) && (top.veil ? brief(`Dùng ${mine(top.veil, top.key)} để né ${top.key} của ${foe}: chiêu này phải chọn được mục tiêu.`) : dodge ? top.swing ? brief(`Dùng ${step} để lùi khi ${foe} dùng ${top.key}${after}.`, `Dùng ${step} để lùi khi ${foe} dùng ${top.key}.`) : brief(`Dùng ${mine(step, top.key === step ? null : top.key)} để né ${top.key} của ${foe}${after}.`, `Dùng ${step} để né ${top.key} của ${foe}, sau đó phản công.`)
     : top.dodge ? heard ? null : top.stops && !wild ? `Đứng sau lính để không trúng ${top.key} của ${foe}${again ? `, bước ra dùng ${mine(tool, top.key)} khi ${foe} vừa dùng xong` : ''}.` : `Giữ khoảng cách tới khi ${foe} đã dùng ${top.key}${apart ? '' : `, sau đó dùng ${mine(tool, top.key)}`}${again ? stuck : ''}.` : `Chỉ giao tranh khi ${foe} đã dùng ${top.key}: chiêu này ${HURT[top.kind] ?? VERB[top.kind]}, không né được.`);
   if (p.load) {
@@ -64,12 +75,12 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
   // Đánh xa mà bị áp sát thì chịu luôn chiêu khống chế nối theo: chiêu áp sát là chiêu phải tránh trước mọi chiêu khác.
   if (p.charge && !told(p.charge.key)) return [brief(`Giữ khoảng cách khi ${foe} còn ${p.charge.key}: chiêu này áp sát rồi ${VERB[p.charge.kind]} ngay bằng ${p.charge.then}.`)];
   // `leap`: chiêu lướt của mình dùng để áp sát người đánh xa thì không còn để né.
-  const leap = Boolean(slip && slip !== top?.key && far && step), escape = slip && (slip !== top?.key || !safe) && slip !== block && !told(slip) ? poke && p.near ? `Khi ${foe} đã dùng ${slip}, tiến lên dùng ${mine(tool, slip)}: ${foe} không còn chiêu để áp sát.` : poke && dive && !net && !wild ? `Khi ${foe} đã dùng ${slip}, dùng ${mine(dive, slip)} áp sát rồi nối tiếp bằng ${mine(tool, slip)}: ${foe} không còn chiêu thoát.` : leap ? `Chờ ${foe} dùng ${slip}, sau đó dùng ${mine(step, slip)} áp sát rồi dùng ${mine(step === tool && then ? then : tool, slip)}.` : `Chờ ${foe} dùng ${slip} rồi mới dùng ${mine(tool, slip)}: ${then ? `chiêu này giúp ${foe} né` : hide ? `${foe} tàng hình để tránh chiêu này` : `${foe} ${run ? 'chạy' : 'lướt'} được ra khỏi chiêu này`}.`
+  const leap = Boolean(slip && slip !== top?.key && far && step), escape = slip && (slip !== top?.key || !safe) && slip !== block && !told(slip) ? poke && p.near ? chaseLine(p.chase, foe, slip, mine(tool, slip)) : poke && dive && !net && !wild ? `Khi ${foe} đã dùng ${slip}, dùng ${mine(dive, slip)} áp sát rồi nối tiếp bằng ${mine(tool, slip)}: ${foe} không còn chiêu thoát.` : p.again && !run && !hide ? `Khi ${foe} dùng ${slip} để thoát, dùng lượt ${tool} thứ hai${tool === slip ? ' của bạn' : ''} bắt lại.` : leap ? `Chờ ${foe} dùng ${slip}, sau đó dùng ${mine(step, slip)} áp sát rồi dùng ${mine(step === tool && then ? then : tool, slip)}.` : `Chờ ${foe} dùng ${slip} rồi mới dùng ${mine(tool, slip)}: ${then ? `chiêu này giúp ${foe} né` : hide ? `${foe} tàng hình để tránh chiêu này` : `${foe} ${run ? 'chạy' : 'lướt'} được ra khỏi chiêu này`}.`
     : hop && !wild && !told(hop) && !heard.includes('lính') ? `Dùng ${tool} khi quanh ${foe} còn ít lính: ${foe} dùng ${hop} lướt qua lính để né.` : gone && !told(gone) ? `Chờ ${foe} dùng ${gone} rồi mới dùng ${mine(tool, gone)}: chiêu này giúp ${foe} né mọi chiêu.` : null;
   if (block && !told(block)) out.push(`Chờ ${foe} dùng ${block} rồi mới dùng ${mine(tool, block)}: chiêu này chặn ${wall ? 'mọi đạn bay tới' : lock ? `được ${VERB[lock]}` : 'được một chiêu'}.`);
   else if (first) out.push(`Nội tại của ${foe} chặn khống chế đầu tiên: ${tool} trúng lần đầu chỉ phá nội tại, chưa ${VERB[lock]} được.`);
   if (net && flow) out.push(net === 'P' ? `Chỉ áp sát khi ${foe} đã dùng nội tại: nội tại này chặn mọi lượt lướt của bạn và làm hoảng sợ.` : `Chỉ áp sát khi ${foe} đã dùng ${net}: chiêu này chặn mọi lượt lướt của bạn.`);
-  else if (net) out.push(net === 'P' ? `Chờ ${foe} dùng nội tại rồi mới dùng ${step}: nội tại này chặn chiêu lướt và làm hoảng sợ.` : `Không dùng ${step} khi ${foe} còn ${net}: chiêu này chặn mọi chiêu lướt ở gần.`);
+  else if (net) out.push(net === 'P' ? `Chờ ${foe} dùng nội tại rồi mới dùng ${step ?? rush}: nội tại này chặn chiêu lướt và làm hoảng sợ.` : `Không dùng ${mine(step ?? rush, net)} khi ${foe} còn ${net}: chiêu này chặn mọi chiêu lướt ở gần.`);
   if (plate && !told(plate)) out.push(p.plateHit ? `Lùi lại khi ${foe} dùng ${plate} để cường hóa đòn đánh.` : `Lùi lại khi ${foe} dùng ${plate}: chiêu này tăng nhiều giáp trong vài giây.`);
   // Chiêu làm chậm rồi lùi dành cho lúc đối thủ lao tới, nên không dặn thêm việc né bằng chính chiêu đó.
   const hold = !fled && poke && p.kick && !net && !told(p.kick.vs) && brief(`Giữ ${mine(p.kick.key, p.kick.vs)} tới khi ${foe} dùng ${p.kick.vs} áp sát: chiêu này làm chậm rồi đưa bạn lùi lại, sau đó dùng ${mine(tool, p.kick.vs)}.`, `Giữ ${mine(p.kick.key, p.kick.vs)} tới khi ${foe} dùng ${p.kick.vs} áp sát: chiêu này làm chậm rồi đưa bạn lùi lại.`);
@@ -80,7 +91,7 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
   // Chiêu cuối hạ được người không có đường thoát: cấp 5 là lúc kèo đấu đổi chiều.
   if (kill && !wild && out.length === 1 && !/cấp 5/.test(out[0])) out.push(`Từ cấp 5, ${tool} trúng ${foe} thì dùng ${kill} để kết liễu${/không có chiêu thoát/.test(out[0]) ? '' : `: ${none}`}.`);
   // Đối thủ không có đường thoát thì luôn nói, vì chiêu mở đầu trúng là dồn được cả bộ.
-  if (then && still && !block && out.length === 1 && !/không có chiêu thoát|bước ra/.test(out[0]) && !told(tool)) out.push(`${none}: dùng ${tool} khi ${stops ? 'không có lính chắn giữa' : `${foe} đứng yên`}, trúng thì dồn mọi chiêu còn lại.`);
+  if (then && still && !block && out.length === 1 && !/không có chiêu thoát|bước ra/.test(out[0]) && !told(tool)) out.push(`${none}: dùng ${tool} khi ${stops ? wild ? 'không có gì chắn giữa' : 'không có lính chắn giữa' : `${foe} đứng yên`}, trúng thì dồn mọi chiêu còn lại.`);
   // Cấu rỉa từ xa, hoặc lướt được sau mỗi chiêu, thì không phải đợi thời điểm, nên người không có đường thoát luôn được nhắc.
   if ((poke || stand || slide) && still && !wild && !block && out.length < 2 && !/không có chiêu thoát/.test(out[0] ?? '') && !told(tool)) out.push(`${none}: dùng ${tool} mỗi khi ${foe} tiến lên ăn lính${losing ? ' rồi lùi lại' : ''}.`);
   // Người gần như không gây sát thương: áp sát chỉ có ích khi nối được khống chế.
@@ -96,7 +107,7 @@ function openerLines(data, draft, {even, heard}) {
   const {go, then, kind, shove, prey, mate, still, slips, guard, stop, rush} = p, who = mate ?? 'đồng đội', slip = slips.find(x => x.who === prey), told = x => heard.includes(`${x.key} của ${x.who}`) || heard.includes(`${x.who} dùng ${x.key}`), into = of => `dùng ${mine(go, of)} áp sát ${prey}, nối ${mine(then, of)} ngay`;
   if (rush && even) {
     const seen = rush.pull ? `${rush.who} kéo được ${who} bằng ${rush.key}` : `${rush.who} dùng ${rush.key} lao vào ${who}`, [key, act] = shove ? [go, `đẩy ${rush.who} ra xa`] : [then, `${VERB[kind]} ${rush.who}`];
-    return [`Khi ${seen}, ${`dùng ${mine(key, rush.key)} ${act}`} ngay.`, brief(`Chưa mở giao tranh khi ${rush.who} còn ${rush.key}: ${who} cần ${mine(key, rush.key)} để thoát.`)];
+    return [`Khi ${seen}, ${`dùng ${mine(key, rush.key)} ${act}`} ngay.`, brief(`Chưa mở giao tranh khi ${rush.who} còn ${rush.key}: ${who} cần ${key} của bạn để thoát.`)];
   }
   const block = stop && !told(stop) ? stop.kind === 'ground' ? `Chờ ${stop.who} dùng ${stop.key} rồi mới dùng ${mine(go, stop.key)} áp sát ${prey}: chiêu này chặn mọi chiêu lướt ở gần.` : brief(`Chờ ${stop.who} dùng ${stop.key} rồi mới ${into(stop.key)}: chiêu này ${VERB[stop.kind]} được bạn giữa đường.`, `Chờ ${stop.who} dùng ${stop.key} rồi mới ${into(stop.key)}.`)
     : null, veil = guard && !told(guard) ? brief(`Chờ ${guard.who} dùng ${guard.key} rồi mới ${into(guard.key)}: chiêu này chặn khống chế.`, `Chờ ${guard.who} dùng ${guard.key} rồi mới ${into(guard.key)}.`) : null;

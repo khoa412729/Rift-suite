@@ -324,7 +324,8 @@ export function adapt(data, draft, spent = null) {
     if (wall.length) add(1.1 * wall.length, `Đòn đánh của bạn bị ${join(wall.map(n => `${label(slots(data, n, DENY)[0] ?? 'chiêu')} của ${n}`).slice(0, 2))} hạn chế.`, 'Đánh mục tiêu khác tới khi hiệu ứng hết.');
   }
   const dives = by(n => is(n, 'dive'));
-  if (is(me, 'immobile') && isSquishyCarry(data, me) && dives.length > 1) {
+  // Có một chiêu để thoát thì hai người áp sát còn xoay được, ba người thì không.
+  if (isSquishyCarry(data, me) && (is(me, 'immobile') ? dives.length > 1 : is(me, 'ranged') && !is(me, 'dashes') && dives.length > 2)) {
     const guard = [draft.allies.support, ...allies].find(n => n && is(n, 'peel'));
     add(0.95 * dives.length, `${join(dives.slice(0, 3))} đều áp sát được bạn.`, guard ? `Luôn đứng cạnh ${guard}${save}.` : `Đội không có tướng bảo vệ: đứng xa hơn, mua trang bị phòng thủ sớm${save}.`);
   }

@@ -8,7 +8,7 @@ const SURE = l => !l.cond && l.key !== 'P';
 
 function oneWay(core, a, b) {
   const x = measure(core, a), y = measure(core, b), p = role(core, a), q = role(core, b), ka = kitOf(core, a), kb = kitOf(core, b), out = [];
-  const add = (id, w, by = null, to = null, how = null) => { if (w >= 0.3) out.push({id, w, who: [a, b], by, to, how}); }, my = (...w) => ka.find(k => w.every(z => has(k.f, z))), its = (...w) => kb.find(k => w.every(z => has(k.f, z)));
+  const add = (id, w, by = null, to = null, how = null, more = {}) => { if (w >= 0.3) out.push({id, w, who: [a, b], by, to, how, ...more}); }, my = (...w) => ka.find(k => w.every(z => has(k.f, z))), its = (...w) => kb.find(k => w.every(z => has(k.f, z)));
   const locks = x.locks.filter(SURE), dash = x.moves.find(m => m.key !== 'R') ?? x.moves[0], comes = x.near && dash ? ramp(Math.max(p.reach, p.open), 0.5, 0.8) : 0, ult = kb[4].f;
   // Một chiêu có thể vừa hất tung vừa choáng. Xét đủ hiệu ứng dù chỉ giữ một loại khi tính thời gian khống chế.
   const needs = its('needsAir');
@@ -22,10 +22,11 @@ function oneWay(core, a, b) {
     if (air) add('air', up ? 3 : 2.4, air.key, needs.key, up ? 'knockup' : 'push');
   }
   // Khống chế cả nhóm, đồng đội nối một chiêu cuối diện rộng. Đẩy lùi thì địch tản ra nên không tính. Chiêu cuối là bẫy phải đặt sẵn (`set`) thì không nối tiếp được.
-  const crowd = locks.filter(l => l.group && l.kind !== 'push' && LOCK[l.kind] >= 0.5).sort((m, n) => (n.key === 'R') - (m.key === 'R') || n.w - m.w)[0], ball = its('ball'), set = has(ult, 'trap') && !has(ult, 'dash');
+  // Khống chế chưa tới nửa giây thì không kịp nối; ngưng đọng và biến mất làm địch không nhận sát thương.
+  const crowd = locks.filter(l => l.group && !['push', 'stasis', 'banish'].includes(l.kind) && LOCK[l.kind] >= 0.5 && l.time >= 0.5).sort((m, n) => (n.key === 'R') - (m.key === 'R') || n.w - m.w)[0], ball = its('ball'), set = has(ult, 'trap') && !has(ult, 'dash');
   const cage = has(ka[4].f, 'trap') && has(ka[4].f, 'dash') && has(ka[4].f, 'group');
   if (ball && comes) add('ball', 3 * comes, dash.key, ball.key);
-  else if (!has(ult, 'needsAir') && !set && crowd && has(ult, 'group') && ult.damage.length) add('follow', 2.6 * ramp(q.flood, 0.5, 0.85) * (crowd.key === 'R' ? 1 : 0.8) * ramp(p.open, 0.35, 0.7), crowd.key, 'R');
+  else if (!has(ult, 'needsAir') && !set && crowd && has(ult, 'group') && ult.damage.length) add('follow', 2.6 * ramp(q.flood, 0.5, 0.85) * (crowd.key === 'R' ? 1 : 0.8) * ramp(p.open, 0.35, 0.7), crowd.key, 'R', has(ka.find(k => k.key === crowd.key).f, 'push') ? 'push' : crowd.kind);
   else if (!has(ult, 'needsAir') && !set && cage && has(ult, 'group') && ult.damage.length) add('follow', 2.4 * ramp(q.flood, 0.5, 0.85), 'R', 'R', 'cage');
   const escort = its('escort', 'ally') ?? (has(ult, 'ally') && has(ult, 'knockup') && !has(ult, 'save') ? kb[4] : null);
   if (escort && comes) add('escort', 2 * comes, dash.key, escort.key, has(escort.f, 'save') ? 'save' : 'join');
@@ -51,15 +52,15 @@ function oneWay(core, a, b) {
   // Hiệu ứng nằm trên mục tiêu làm sát thương phép của cả đội mạnh hơn.
   const open = my('amp', 'exposed');
   if (open) add('expose', 1.6 * ramp(y.deal.m / y.deal.all, 0.5, 0.8) * ramp(q.harm, 0.2, 0.6), open.key);
-  const cover = ka.find(k => k.key !== 'P' && has(k.f, 'ally') && has(k.f, 'guard', 'cleanse', 'immune')), own = kb.some(k => has(k.f, 'guard', 'immune', 'cleanse')), save = my('save', 'ally'), ferry = my('ferry', 'ally');
+  const cover = ka.find(k => k.key !== 'P' && has(k.f, 'ally') && has(k.f, 'guard', 'cleanse', 'immune')), own = kb.some(k => has(k.f, 'immune', 'cleanse') || has(k.f, 'guard') && most(k.f, 'dr') < 80), save = my('save', 'ally'), ferry = my('ferry', 'ally');
   if (cover && y.near && !own) add('cover', 2.5 * ramp(q.reach, 0.5, 0.8), cover.key, null, has(cover.f, 'guard', 'immune') ? 'guard' : 'cleanse');
   if (save && !ferry) add('save', 2 * Math.max(hits, ramp(q.harm, 0.6, 0.9)) * ramp(0.8 - q.tough, 0, 0.25), save.key);
-  if (ferry) ferry.key === 'R' ? add('ferry', 2.5 * ramp(q.open, 0.6, 0.85) * ramp(q.tough, 0.5, 0.75), 'R') : add('fetch', 1.6 * frail * ramp(q.harm, 0.6, 0.9), ferry.key);
+  if (ferry) ferry.key === 'R' ? add('ferry', 2.5 * ramp(q.open, 0.6, 0.85) * ramp(q.tough, 0.5, 0.75), 'R', null, null, has(ferry.f, 'oath') ? {bound: true} : {}) : add('fetch', 1.6 * frail * ramp(q.harm, 0.6, 0.9), ferry.key);
   const shield = ka.find(k => k.key !== 'P' && has(k.f, 'ally', 'mend') && has(k.f, 'shield', 'mend', 'mshield')) ?? ka.find(k => has(k.f, 'wall')) ?? null;
   if (!save && !speed) add('peel', 2 * (shield ? ramp(p.guard, 0.75, 0.95) : ramp(p.guard, 0.85, 1)) * frail * ramp(q.harm, 0.6, 0.9), shield?.key ?? null, null, shield ? has(shield.f, 'wall') ? 'wall' : 'shield' : null);
   // Khống chế chắc để đồng đội áp sát hoặc dồn sát thương.
   if (first && comes) add('hold', 1.6 * ramp(p.grip, 0.5, 0.85) * ramp(q.harm, 0.55, 0.85) * Math.max(ramp(q.burst, 0.4, 0.8), ramp(q.reach, 0.3, 0.7)), first.key, null, q.near && q.reach > q.burst ? 'reach' : 'burst');
   return out;
 }
-/** Những chỗ ăn khớp của hai tướng, mạnh nhất đứng trước. `who[0]` là người tạo điều kiện bằng chiêu `by`, `who[1]` là người hưởng lợi bằng chiêu `to`; `how` nói rõ hơn cách ăn khớp. */
+/** Những chỗ ăn khớp của hai tướng, mạnh nhất đứng trước. `who[0]` là người tạo điều kiện bằng chiêu `by`, `who[1]` là người hưởng lợi bằng chiêu `to`; `how` nói rõ hơn cách ăn khớp; `bound`: chỉ có giữa hai người đi cùng đường, vì chiêu này chỉ dùng được với một đồng đội đã chọn từ đầu trận (`oath`). */
 export const pair = (core, a, b) => !known(core, a) || !known(core, b) || a === b ? [] : once(core, `pair ${[a, b].sort().join('|')}`, () => { const [x, y] = [a, b].sort(); return [...oneWay(core, x, y), ...oneWay(core, y, x)].sort((p, q) => q.w - p.w); });

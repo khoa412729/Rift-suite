@@ -14,7 +14,7 @@ export function targetOrder(core, foes, {prey, near, walls, thin, protect, ward,
     if (near && !protect && (main || walls?.includes(name) || front)) return {kind: 'near', main, front: front || walls?.includes(name), rank: main ? 5 : 4};
     if (front && !(main && thin)) return {kind: 'front', rank: antitank ? 1.6 : 0.4};
     if (!protect && ranged && rush.includes(name) && !main) return {kind: 'diver', rank: 2.4};
-    const check = fixed && core && known(core, name), escape = check ? fleeOf(core, name) : null;
+    const check = core && known(core, name), escape = check ? fleeOf(core, name) : null;
     const stuck = fixed && (!check || !escape && stillOf(core, name));
     const rank = (frail ? 2 : 0) + (stuck ? 1 : 0) + (dps ? 0.6 : 0) + (peel ? 0.7 : 0) + (main ? protect ? 1 : 6 : 0);
     return {kind: frail ? 'frail' : peel ? 'peel' : 'other', rank, main, stuck, escape};

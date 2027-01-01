@@ -85,10 +85,12 @@ export function firstObjectives(core) {
 
 /** Khống chế được nhiều người trong hang và khả năng tiếp cận khi ngụy trang. */
 export function riverThreats(core, foes) {
+  // Làm chậm gần như đứng yên cũng giữ được cả nhóm trong hang; bẫy chỉ làm chậm nhẹ thì không.
+  const power = f => Math.max(0, ...Object.keys(LOCK).filter(w => f.has.has(w)).map(w => LOCK[w] * lasts(f, w)), most(f, 'slow') >= 90 ? 0.5 : 0);
   const list = foes.filter(n => known(core, n)), check = (n, test) => kitOf(core, n).some(test);
-  const catches = ({key, f}) => key === 'R' && f.has.has('group') && !f.has.has('self') && (f.has.has('trap') || Object.keys(LOCK).some(w => f.has.has(w)));
+  const catches = ({key, f}) => key === 'R' && f.has.has('group') && !f.has.has('self') && power(f) > 0;
   return {
-    caught: list.filter(n => check(n, catches)),
+    caught: list.filter(n => check(n, catches)).sort((a, b) => power(kitOf(core, b).at(-1).f) - power(kitOf(core, a).at(-1).f)),
     sneak: list.filter(n => check(n, ({f}) => f.has.has('sneak'))),
   };
 }

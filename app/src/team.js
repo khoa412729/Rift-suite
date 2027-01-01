@@ -109,7 +109,7 @@ const TRUE = {
     : {win: `Cả đội cùng áp sát ${join(u.soft.slice(0, 2))}, hạ gục rồi rút lui.`, ...u.front.length ? {} : {avoid: 'Tránh tiến vào riêng lẻ, chờ cả đội cùng áp sát.'}},
   wombo: t => t.engage.length ? {} : null,
   poke: t => t.ranged.length > 1 ? {} : null,
-  protect: t => t.carry.length && t.peel.length ? {win: `Cả đội bảo vệ ${t.carry[0]} để gây sát thương liên tục.`, avoid: `Tránh truy đuổi và để ${t.carry[0]} lại một mình.`} : null,
+  protect: (t, u, {me}) => t.carry.length && t.peel.length ? {win: `Cả đội bảo vệ ${t.carry[0]} để gây sát thương liên tục.`, avoid: t.carry[0] === me ? 'Tránh truy đuổi một mình, luôn đứng gần đồng đội.' : `Tránh truy đuổi và để ${t.carry[0]} lại một mình.`} : null,
   front: t => t.front.length && t.deals.some(n => !t.front.includes(n)) ? {} : null,
   // Nói rõ ai mạnh sớm và phải kết thúc trước ai. Người đang thua ở đường của mình thì không tính là mạnh sớm trong trận này.
   tempo: (t, u, {me, losing}) => {
@@ -154,7 +154,8 @@ export function readTeam(data, names, others = [], lead = null, seat = {}) {
   const we = {way: seat.facing ?? (others.length > 2 ? wayOf(data, others, names).way : null), early: peak === 'early', late: peak === 'late'};
   if (we.way === 'late') we.late = true;
   Object.assign(we, {near: seat.near, ride: seat.ride});
-  const say = (x, part) => { const own = x?.[seat.ride ? 'ride' : seat.near ? 'near' : '']?.[part]; return typeof own === 'function' ? own(seat.ride) : own ?? x?.[part]; };
+  // Phần việc riêng của người chơi chỉ có ở đội mình và ở cách đối phó; cách thắng của đội kia thì nói về đội kia.
+  const ours = names.includes(seat.me), say = (x, part) => { const own = ours || part === 'beat' ? x?.[seat.ride ? 'ride' : seat.near ? 'near' : '']?.[part] : null; return typeof own === 'function' ? own(seat.ride) : own ?? x?.[part]; };
   const type = oneType(t), hidden = t.stealth;
   const note = hidden.length > 2 ? `Địch có ${join(hidden.slice(0, 3))} tàng hình: giữ chiêu diện rộng cho lúc địch lộ diện.`
     : t.heal.length > 2 ? 'Địch hồi máu nhiều: ít nhất hai người cần mua trang bị giảm hồi máu.'

@@ -109,3 +109,18 @@ test('chiêu cuối là bẫy đặt sẵn thì không phải chiêu nối tiế
   for (const [a, b] of [['Amumu', 'Teemo'], ['Annie', 'Teemo'], ['Amumu', 'Thresh']]) assert.equal(pair(core, a, b).some(x => x.id === 'follow' && x.who[1] === b), false, `${a} và ${b}`);
   has('Annie', 'Miss Fortune', 'follow', 'R', 'R');
 });
+
+test('chiêu chỉ dùng được với một đồng đội đã chọn từ đầu trận thì được đánh dấu, chiêu chở ai cũng được thì không', () => {
+  const ferry = (a, b) => pair(core, a, b).find(x => ['ferry', 'fetch'].includes(x.id) && x.who[0] === a);
+  assert.equal(ferry('Kalista', 'Leona').bound, true);
+  assert.ok(!ferry('Thresh', 'Jinx').bound);
+});
+
+test('nối chiêu cuối: khống chế quá ngắn, hoặc làm địch không nhận sát thương, thì không nối theo được', () => {
+  const follow = (a, b) => pair(core, a, b).find(x => x.id === 'follow' && x.who[0] === a);
+  for (const [a, b] of [['Aatrox', 'Miss Fortune'], ['Aatrox', 'Viktor'], ['Bard', 'Aurora'], ['Bard', 'Miss Fortune'], ['Norra', 'Miss Fortune']]) assert.notEqual(follow(a, b)?.by, {Aatrox: 'Q', Bard: 'R', Norra: 'W'}[a], `${a} và ${b}`);
+  // Nói được cách địch bị giữ lại: kéo vào một chỗ khác với làm choáng.
+  assert.equal(follow('Aurelion Sol', 'Hwei').how, 'pull');
+  assert.equal(follow('Amumu', 'Miss Fortune').how, 'stun');
+  assert.equal(follow('Lillia', 'Aurora').how, 'sleep');
+});

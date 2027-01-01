@@ -30,8 +30,8 @@ export function loadout(data, draft, mode = 'match') {
 const opener = (plan, lane) => { const talk = plan.phases.find(p => p.id === 'gank').lines, own = specific(plan); return lane === 'jungle' && plan.path ? [...own.some(l => /đối đầu với/.test(l)) ? talk.filter(l => !/tránh đối đầu trong rừng/.test(l)) : talk, ...own] : own; };
 /** Diễn biến ba giai đoạn: mỗi dòng có nhãn cho biết nói về việc gì. */
 function timeline(plan, lane) {
-  const of = id => plan.phases.find(p => p.id === id).lines, jungle = lane === 'jungle', at = Object.fromEntries(plan.map.times.map(x => [x.id, x])), rows = (tag, lines) => lines.map((text, i) => ({tag: i ? null : tag, text})), stamp = id => at[id] ? rows(`${at[id].at} · ${at[id].what}`, at[id].lines) : [], [ward, hidden] = plan.map.wards;
-  const early = [...rows(jungle ? 'Đi rừng' : 'Đi đường', opener(plan, lane)), ...stamp('crab'), ...rows('Phối hợp với rừng', jungle ? [] : of('gank')), ...rows('Hướng gank của địch', [plan.map.target].filter(Boolean)), ...rows('Cắm mắt', [ward].filter(Boolean))];
+  const of = id => plan.phases.find(p => p.id === id).lines, jungle = lane === 'jungle', at = Object.fromEntries(plan.map.times.map(x => [x.id, x])), rows = (tag, lines) => lines.map((text, i) => ({tag: i ? null : tag, text})), stamp = id => at[id] ? rows(`${at[id].at} · ${at[id].what}`, at[id].lines) : [], {wards, hidden} = plan.map;
+  const early = [...rows(jungle ? 'Đi rừng' : 'Đi đường', opener(plan, lane)), ...stamp('crab'), ...rows('Phối hợp với rừng', jungle ? [] : of('gank')), ...rows('Hướng gank của địch', [plan.map.target].filter(Boolean)), ...rows('Cắm mắt', wards.filter(l => l !== hidden))];
   const mid = [...stamp('first'), ...rows('Lối đánh', of('mid').slice(0, 1)), ...rows('Đối phó', of('mid').slice(1)), ...rows('Tàng hình', [hidden].filter(Boolean))];
   const late = [...rows('Giao tranh', of('fight')), ...stamp('baron'), ...rows('Địch lấy Rồng hoặc Baron', [plan.map.steal]), ...stamp('elder'), ...rows('Vị trí', of('late'))];
   return [{id: 'early', title: 'Đầu trận', lines: early}, {id: 'mid', title: 'Giữa trận', lines: mid}, {id: 'late', title: 'Cuối trận', lines: late}];
@@ -73,14 +73,14 @@ function endings(plan, team, me) {
   add(win, 'Mục tiêu đầu tiên', first ?? plan.power?.text);
   if (plan.worry) add(lose, 'Rủi ro lớn nhất', `${plan.worry.problem} ${plan.worry.fix}`);
   // Hai đội cùng một cách thắng thì không ghi lại lần nữa.
-  if (plan.theirs && plan.theirs.win.split(': ').at(-1) !== plan.win.split(': ').at(-1)) add(lose, 'Cách thắng của địch', toYou(me, plan.theirs.win.replace(/^Cả đội(?! địch)/, 'Cả đội địch')));
+  if (plan.theirs && plan.theirs.win.split(': ').at(-1) !== plan.win.split(': ').at(-1)) add(lose, 'Cách thắng của địch', toYou(me, plan.theirs.win.replace(/(?<!\p{L})địch(?!\p{L})/gu, 'đội ta').replace(/^Cả đội/, 'Cả đội địch')));
   add(lose, plan.gaps.some(g => g.text === plan.dont) ? 'Điểm yếu đội hình' : 'Lưu ý', plan.dont);
   for (const g of plan.gaps) if (lose.length < 3) add(lose, lose.at(-1)?.title === 'Điểm yếu đội hình' ? 'Điểm yếu khác' : 'Điểm yếu đội hình', g.text);
   const bad = plan.lanes.find(l => l.edge < 0);
   if (bad) add(lose, `Bất lợi ở ${LANE_VN[bad.lane]}`, bad.why);
   // Câu về đối thủ này đã nằm ở phần đi đường thì nói tới người nguy hiểm kế tiếp.
   const said = [...plan.phases.flatMap(p => p.lines), ...plan.map.times.flatMap(t => t.lines)], worst = plan.threats.find(t => freshOf(t, said));
-  if (lose.length < 3 && worst) add(lose, `Mối đe dọa lớn nhất: ${worst.name}`, freshOf(worst, said));
+  if (lose.length < 3 && worst) add(lose, `Mối đe dọa ${worst === plan.threats[0] ? 'lớn nhất' : 'khác'}: ${worst.name}`, freshOf(worst, said));
   return {win: win.slice(0, 4), lose: lose.slice(0, 4)};
 }
 
@@ -101,7 +101,7 @@ export function runMatch(data, s) {
   const all = seats(s), at = resolveRoles(data, s, all), of = side => all.filter(x => x.side === side && x.champion).map(x => ({name: x.champion, id: x.id, mine: x.mine, ...at[x.id]})).sort((a, b) => LANES.indexOf(a.role) - LANES.indexOf(b.role)), us = of('ally'), them = of('enemy');
   const map = l => Object.fromEntries(l.filter(x => !x.mine && x.role).map(x => [x.role, x.name])), draft = {lane: s.playerRole, me, allies: map(us), enemies: map(them), bans: banNames(s), pool: {}, plan: null, metaWeight: s.overrides.meta};
   const plan = makePlan(data, draft, {red: redSide(s)}), names = us.map(x => x.name), foes = them.map(x => x.name), vn = vnOf(data);
-  const mate = draft.allies[{dragon: 'support', support: 'dragon'}[draft.lane]], team = {pairs: pairs(data, names, me).filter(p => !plan.ward || !p.who.includes(me) || p.who.includes(plan.ward) || p.who.includes(mate)).filter(p => plan.kind !== 'peel' || !p.who.includes(me) || !p.text.includes(`${me} áp sát`)).map(p => ({...p, text: bond(p, me, plan)})).filter(p => p.text), foePairs: pairs(data, foes), clashes: clashes(data, names, foes)};
+  const mate = draft.allies[{dragon: 'support', support: 'dragon'}[draft.lane]], team = {pairs: pairs(data, names, me, {...draft.allies, [draft.lane]: me}).filter(p => !plan.ward || !p.who.includes(me) || p.who.includes(plan.ward) || p.who.includes(mate)).filter(p => plan.kind !== 'peel' || !p.who.includes(me) || !p.text.includes(`${me} áp sát`)).map(p => ({...p, text: bond(p, me, plan)})).filter(p => p.text), foePairs: pairs(data, foes, null, draft.enemies), clashes: clashes(data, names, foes)};
   // Hai người cùng đường luôn có cách nối chiêu, kể cả khi không phải cặp nổi bật trong bảng.
   const lane = mate && !team.pairs.some(p => p.who.includes(me) && p.who.includes(mate)) ? laneCombo(data, me, mate) : null;
   if (lane) team.pairs.splice(team.pairs[0]?.w > 2.5 ? 1 : 0, 0, {who: [me, mate], w: 2, text: lane});
@@ -111,7 +111,7 @@ export function runMatch(data, s) {
   const mine = evaluate(data, view(data, s, 'full'), me);
   Object.assign(m, {
     verdict: {title: plan.task.title, why: plan.task.why, fight: plan.bare}, phases: timeline(plan, draft.lane), rivals: rivals(data, draft, plan), endings: endings(plan, team, draft.me), fight, power: plan.power,
-    comps: {us: comp(names, {...draft.allies, [draft.lane]: me}, foes), them: comp(foes, draft.enemies, names)}, fit: {tier: mine.tier, reasons: mine.reasons.filter(r => !['main', 'open'].includes(r.kind) && Math.abs(r.score) >= 0.3).slice(0, 5)}, lanes: plan.lanes,
+    comps: {us: comp(names, {...draft.allies, [draft.lane]: me}, foes), them: comp(foes, draft.enemies, names)}, fit: {tier: mine.tier, reasons: mine.reasons.filter(r => !r.vague && !['main', 'open'].includes(r.kind) && Math.abs(r.score) >= 0.3).slice(0, 5)}, lanes: plan.lanes,
   });
   m.reminder = reminder(data, m);
   m.text = [`${planText(data, draft, plan)}`, `Trang bị: ${m.loadout.items.map(i => vn(i.name)).join(', ')}`, `Ngọc bổ trợ: ${m.loadout.runes.map(vn).join(', ')}`, `Phép bổ trợ: ${m.loadout.spells.map(vn).join(', ')}`].join('\n');

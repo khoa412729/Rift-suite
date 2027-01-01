@@ -258,3 +258,10 @@ test('Claude được báo trước: tướng bám vào đồng đội, phép đ
   assert.match(t, /Mỗi ý chỉ viết một lần/);
   assert.doesNotMatch(factsText(data, yuumi), /: tiếp cận Miss Fortune từ cánh/);
 });
+
+test('dữ kiện cho Claude: chiêu cuối của Kalista chỉ được kể với người đi cùng đường', () => {
+  const at = allies => factsText(data, draft({lane: 'jungle', me: 'Ambessa', allies, enemies: {mid: 'Ahri'}}));
+  assert.match(at({dragon: 'Kalista', support: 'Alistar'}), /Kalista dùng (?:R|chiêu cuối) đưa Alistar/);
+  assert.doesNotMatch(at({baron: 'Kalista', support: 'Alistar'}), /Kalista dùng (?:R|chiêu cuối) đưa/);
+  assert.doesNotMatch(at({dragon: 'Kalista', support: 'Alistar'}), /Kalista dùng (?:R|chiêu cuối) đưa (?:Ambessa|bạn)/);
+});

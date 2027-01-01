@@ -31,7 +31,9 @@ test('đối thủ làm chiêu chính trượt hay mất tác dụng bằng chi�
   assert.equal(vs('Aatrox', 'Malphite').plate, 'W');
   assert.equal(vs('Aatrox', 'Dr. Mundo').first, 'knockup');
   assert.ok(vs('Aatrox', 'Garen').still && !vs('Aatrox', 'Fiora').still);
-  assert.equal(vs('Aatrox', 'Morgana').block, 'E', 'lá chắn phép của Morgana chặn khống chế');
+  assert.equal(vs('Amumu', 'Morgana', 'jungle').block, 'E', 'lá chắn phép của Morgana chặn khống chế');
+  // Trước đây đề đòi Aatrox cũng chờ: hất tung 0,25 giây không đáng để nhịn chiêu gây sát thương chính.
+  assert.equal(vs('Aatrox', 'Morgana').block, null);
   assert.ok(!vs('Aatrox', "Kai'Sa").still, "Kai'Sa tàng hình được bằng E");
   assert.ok(vs('Aatrox', 'Teemo').far && !vs('Aatrox', 'Garen').far);
 });
@@ -234,7 +236,7 @@ test('chiêu cuối bắn từ xa ở đường mình và sang đường khác: 
   assert.equal(bowPlan(core, {...DUO('Jhin', 'Soraka'), me: 'Jinx'}), null);
 });
 test('chiêu chính phải đứng vận: ai có, chiêu nào giữ mục tiêu trong tầm', () => {
-  assert.deepEqual(streamOf(core, 'Aurelion Sol', 'mid'), {key: 'Q', lure: 'E', kind: 'pull'}); assert.deepEqual(streamOf(core, 'Fiddlesticks', 'jungle'), {key: 'W', lure: 'Q', kind: 'fear'});
+  assert.deepEqual(streamOf(core, 'Aurelion Sol', 'mid'), {key: 'Q', lure: 'E', kind: 'pull', range: 848}); assert.deepEqual((({key, lure, kind}) => ({key, lure, kind}))(streamOf(core, 'Fiddlesticks', 'jungle')), {key: 'W', lure: 'Q', kind: 'fear'});
   for (const [n, l] of [['Sion', 'baron'], ['Ahri', 'mid'], ['Annie', 'mid']]) assert.equal(streamOf(core, n, l), null, n);
 });
 test('đứng vận chiêu trước một đối thủ: chiêu nào ngắt được, và họ áp sát bằng gì', () => {

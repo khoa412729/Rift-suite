@@ -2,7 +2,7 @@
 import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
 import {HARD, isThin, offers, strikeOf, trouble} from './fight.js';
-import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, pinOf} from './clash.js';
+import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, menaceOf, pinOf} from './clash.js';
 import {chainOf, flowOf, mainOf} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
@@ -65,10 +65,11 @@ function heldBy(p, foe) {
 export function shieldPlan(core, draft, foe) {
   const {me, enemies} = draft, foes = here(core, enemies), row = foes.find(([, n]) => n === foe), p = row && known(core, me) ? clashPlan(core, draft) : null;
   if (p?.style !== 'shield' || !p.pin) return null;
-  const all = trouble(core, me, foe), lock = all.find(x => x.group === 'lock' && x.w >= FELT) ?? null, free = lock ? answerOf(core, me, foes, [lock]).find(a => a.kind === 'cleanse')?.key ?? null : null;
+  // Chiêu tự giải chỉ có một lượt: giao tranh đã dành cho chiêu nào của ai thì ở đây cũng vậy.
+  const all = trouble(core, me, foe), freed = p.answers.find(a => a.kind === 'cleanse'), mine = freed?.to[0].who === foe ? all.find(x => x.group === 'lock' && x.key === freed.to[0].key) : null, lock = mine ?? all.find(x => x.group === 'lock' && x.w >= FELT) ?? null, free = mine ? freed.key : null;
   const at = p.divers.findIndex(x => x.who === foe), spare = p.spare?.key ?? null, other = p.halt && p.halt.by === spare ? p.halt.who : null, split = p.divers.length > 1 && spare && !p.tools?.save;
   const use = at === 0 ? [p.pin.key, !split && !other && spare].filter(Boolean) : at === 1 && split && !other ? [spare] : [], taken = at < 0 || use.length ? [] : [...new Set([p.divers[0].who, other ?? (split ? p.divers[1].who : null)])].filter(n => n && n !== foe);
-  return {use, taken, held: heldBy(p, foe), open: p.job === 'open', ward: p.ward, pin: p.pin, spare: p.spare, chain: chainOf(core, me), halt: p.halt?.who === foe ? p.halt : null, dives: diversOf(core, [row]).length > 0, last: all.find(x => x.kind === 'undying') ?? null, lock, free, thin: isThin(core, foe, row[0]), flee: fleeOf(core, foe), other: p.divers.map(x => x.who).find(n => n !== foe) ?? null};
+  return {use, taken, held: heldBy(p, foe), open: p.job === 'open', prey: p.job === 'open' && p.target === foe, ward: p.ward, pin: p.pin, spare: p.spare, chain: chainOf(core, me), halt: p.halt?.who === foe ? p.halt : null, dives: diversOf(core, [row]).length > 0, last: all.find(x => x.kind === 'undying') ?? null, lock, free, thin: isThin(core, foe, row[0]), flee: fleeOf(core, foe), other: p.divers.map(x => x.who).find(n => n !== foe) ?? null};
 }
 
 /** Chiêu cuối còn tác dụng một lúc và được làm mới khi hạ gục: hạ được người đầu tiên thì đánh tiếp. */
@@ -81,10 +82,15 @@ export function pressPlan(core, draft) {
   // `fed`: chính mục tiêu đó cũng đang mạnh nên không đi bắt một mình.
   const p = clashPlan(core, draft), fed = n => Boolean(draft.strong?.includes(n)), main = p && mainOf(core, draft.me, draft.lane);
   // Dồn chiêu từ xa: bắt người mỏng bằng chiêu khống chế; không có ai mỏng thì dọn đường bằng chiêu chính.
-  if (main && p.style === 'cast') return {cast: true, target: p.target, thin: p.thin, tool: main.key, pin: p.pin, flee: p.flee, sturdy: p.sturdy, renew: p.renew, second: p.second, fed: fed(p.target)};
+  // `mind`: giao tranh dặn đứng ngoài tầm chiêu này của chính mục tiêu, nên phải chờ dùng xong rồi mới đi bắt. `comes`: mục tiêu tự lao vào mình.
+  const peril = p ? menaceOf(p) : null, mind = peril?.catcher?.who === p?.target && peril?.catcher ? peril.catcher.key : null, comes = Boolean(peril?.divers.some(d => d.who === p.target));
+  if (main && p.style === 'cast') return {cast: true, mind, target: p.target, thin: p.thin, tool: main.key, pin: p.pin, flee: p.flee, sturdy: p.sturdy, renew: p.renew, second: p.second, fed: fed(p.target)};
   // Gây sát thương đều từ xa: vẫn giữ chiêu thoát khi đi bắt người.
-  if (main && p.style === 'shoot') return {shoot: true, target: p.target, thin: p.thin, tool: main.key, away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
+  if (main && p.style === 'shoot') return {shoot: true, mind, comes, target: p.target, thin: p.thin, tool: main.key, away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
   if (!main || !p.melee) return null;
+  // Việc trong giao tranh là ở lại giữ đồng đội thì lúc mạnh cũng không bỏ đi bắt người khác.
+  // Người sẽ tự lao vào đồng đội đang giữ thì chờ họ tới, không bỏ vị trí để đi bắt.
+  if (p.job === 'stay' || p.job === 'guard' && p.pin && p.ward && p.divers.some(d => d.who === p.target)) return {stay: true, ward: p.ward, pin: p.pin, divers: p.divers.slice(0, 2).map(d => d.who)};
   const wall = p.near ? p.walls[0] ?? p.target : null, {target, go, flee} = p, pin = p.pin && p.pin.key !== go?.key ? p.pin : null;
   return {aid: p.style === 'shield', held: p.style === 'shield' ? heldBy(p, wall ?? target) : [], ward: p.ward, target: wall ?? target, wall: Boolean(wall), behind: wall && wall !== target && p.thin ? target : null, tool: main.key, go: go?.key ?? null, pin, flee, lasts: p.lasts, fed: fed(wall ?? target)};
 }
