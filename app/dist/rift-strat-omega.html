@@ -7938,6 +7938,7 @@ const {STORED, VERB} = $src_fight;
 const {attaches} = $lab_aid;
 const {join} = $src_base;
 const {botPlan, bowPlan, chainOf, lanePlan, hookPlan, pinchPlan, raidPlan, roamPlan, shieldLane, tallyOf, tallyPlan} = $lab_lane;
+const {known} = $lab_unit;
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
 const MINE = /(?:^|[:,] |rồi mới |sau đó |ra )dùng [QWER](?![\p{L}'])/iu;
@@ -7998,8 +7999,9 @@ const wait = `Khi ${foe} đã dùng ${[slip, ...more].join(' và ')}, tiến lê
 return quick ? `${wait} rồi lùi lại ngay.` : ult ? brief(`${wait} rồi lùi lại: từ cấp 5, ${foe} còn áp sát được bằng R.`, `${wait} rồi lùi lại ngay.`) : `${wait}: ${foe} không còn chiêu để áp sát.`;
 };
 function laneLines(data, {me, lane}, foe, {losing = false, heard = '', live = false, guards = true, fled = false} = {}) {
-if (own(data, me) && attaches(coreOf(data), foe)) return [`Không nhắm được ${foe} khi ${foe} bám vào đồng đội: đánh người được bám, chỉ dồn chiêu vào ${foe} khi ${foe} rời ra.`];
-const p = own(data, me) ? lanePlan(coreOf(data), me, foe, lane) : null;
+if (!own(data, me) || !known(coreOf(data), foe)) return null;
+if (attaches(coreOf(data), foe)) return [`Không nhắm được ${foe} khi ${foe} bám vào đồng đội: đánh người được bám, chỉ dồn chiêu vào ${foe} khi ${foe} rời ra.`];
+const p = lanePlan(coreOf(data), me, foe, lane);
 if (!p?.main) return null;
 const {main: {key: tool, lock, then, stops, late}, step: hops, rush, block, wall, slip, hop, gone, net, run, hide, later, far, first, plate, sharp, kill, tied, poke, dive} = p, step = hops, still = p.still && !(live && later), none = `${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát`, wild = live || lane === 'jungle', chain = chainOf(coreOf(data), me), told = k => new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(heard), out = [];
 const act = (of, bare = false) => `${cast(p.main, of)}${p.main.prime && !bare ? ` ${VERB[lock]}` : ''}`, wait = of => keep(p.main, of);
@@ -8079,8 +8081,10 @@ const care = save && !parry?.pull ? [save, shield] : [shield, save], rest = othe
 return (even ? [care[0], hit, care[1], rest] : [hit, care[0], ...rest ? [rest] : [care[1]]]).filter(Boolean);
 }
 function duoLines(data, draft, across, said = {}) {
-const lines = own(data, draft.me) ? duoPlan(data, draft, across, said) : null, [x] = across.map(who => ({who, tally: tallyOf(coreOf(data), who)})).filter(x => x.tally);
-if (!x || !lines || [said.heard, ...lines].join(' ').includes(`${x.tally.key} của ${x.who}`)) return lines;
+const lines = own(data, draft.me) ? duoPlan(data, draft, across, said) : null;
+if (!lines) return null;
+const core = coreOf(data), [x] = across.filter(n => known(core, n)).map(who => ({who, tally: tallyOf(core, who)})).filter(x => x.tally);
+if (!x || [said.heard, ...lines].join(' ').includes(`${x.tally.key} của ${x.who}`)) return lines;
 return [...lines.slice(0, 2), `Trúng ${x.tally.key} của ${x.who} thì lùi lại ngay: chịu thêm ${more(x.tally.hits)} đòn nữa là bị ${VERB[x.tally.kind].replace('làm ', '')}.`];
 }
 function duoPlan(data, draft, across, {losing = false, even = losing, heard = ''} = {}) {

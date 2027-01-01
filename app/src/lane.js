@@ -4,6 +4,7 @@ import {STORED, VERB} from './fight.js';
 import {attaches} from '../../lab/aid.js';
 import {join} from './base.js';
 import {botPlan, bowPlan, chainOf, lanePlan, hookPlan, pinchPlan, raidPlan, roamPlan, shieldLane, tallyOf, tallyPlan} from '../../lab/lane.js';
+import {known} from '../../lab/unit.js';
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
 /** Câu bảo mình dùng một chiêu. */
@@ -76,9 +77,11 @@ const chaseLine = ({more, quick, ult}, foe, slip, tool) => {
 };
 /** Tối đa hai câu về đối thủ này. `losing`: đối thủ mạnh hơn ở đầu trận; `heard`: câu đã có, chiêu nhắc trong đó không nói lại; `live`: nói về giao tranh giữa trận, không nhắc chuyện ăn lính; `guards`: chiêu chặn khống chế của mình còn dùng được cho tướng này không, hoặc chỉ dành cho đúng chiêu nào của họ; `fled`: chiêu lùi khi bị áp sát đã dành cho tướng khác. Tướng chưa làm tới, hoặc không có trong Core, thì trả về null. */
 export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', live = false, guards = true, fled = false} = {}) {
+  // Tướng người chơi tự thêm chưa có bộ chiêu trong Core: để lời khuyên viết sẵn lo phần này.
+  if (!own(data, me) || !known(coreOf(data), foe)) return null;
   // Đang bám vào đồng đội thì không ai chọn làm mục tiêu được.
-  if (own(data, me) && attaches(coreOf(data), foe)) return [`Không nhắm được ${foe} khi ${foe} bám vào đồng đội: đánh người được bám, chỉ dồn chiêu vào ${foe} khi ${foe} rời ra.`];
-  const p = own(data, me) ? lanePlan(coreOf(data), me, foe, lane) : null;
+  if (attaches(coreOf(data), foe)) return [`Không nhắm được ${foe} khi ${foe} bám vào đồng đội: đánh người được bám, chỉ dồn chiêu vào ${foe} khi ${foe} rời ra.`];
+  const p = lanePlan(coreOf(data), me, foe, lane);
   if (!p?.main) return null;
   const {main: {key: tool, lock, then, stops, late}, step: hops, rush, block, wall, slip, hop, gone, net, run, hide, later, far, first, plate, sharp, kill, tied, poke, dive} = p, step = hops, still = p.still && !(live && later), none = `${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát`, wild = live || lane === 'jungle', chain = chainOf(coreOf(data), me), told = k => new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(heard), out = [];
   // Khống chế phải mồi trước thì câu nào bảo dùng nó cũng nói cả chiêu mồi.
@@ -181,9 +184,11 @@ function tallyLines(data, draft, {even, heard}) {
 }
 /** Đường hai người: người có chiêu nguy hiểm nhất được nói trước, sau đó tới người còn lại nếu có điều khác đáng nói. */
 export function duoLines(data, draft, across, said = {}) {
-  const lines = own(data, draft.me) ? duoPlan(data, draft, across, said) : null, [x] = across.map(who => ({who, tally: tallyOf(coreOf(data), who)})).filter(x => x.tally);
+  const lines = own(data, draft.me) ? duoPlan(data, draft, across, said) : null;
+  if (!lines) return null;
+  const core = coreOf(data), [x] = across.filter(n => known(core, n)).map(who => ({who, tally: tallyOf(core, who)})).filter(x => x.tally);
   // Gặp tướng làm choáng bằng cách tích đòn: trúng đòn đầu là lúc phải lùi.
-  if (!x || !lines || [said.heard, ...lines].join(' ').includes(`${x.tally.key} của ${x.who}`)) return lines;
+  if (!x || [said.heard, ...lines].join(' ').includes(`${x.tally.key} của ${x.who}`)) return lines;
   return [...lines.slice(0, 2), `Trúng ${x.tally.key} của ${x.who} thì lùi lại ngay: chịu thêm ${more(x.tally.hits)} đòn nữa là bị ${VERB[x.tally.kind].replace('làm ', '')}.`];
 }
 function duoPlan(data, draft, across, {losing = false, even = losing, heard = ''} = {}) {
