@@ -154,6 +154,10 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
   - Chiêu 3 lan sang người đứng gần, chiêu 2 nổ trễ, nội tại nổ thêm 2% máu tối đa mỗi 100 sức mạnh phép thuật.
   - Giả định: chiêu cuối làm chậm 0,25 giây và chỉ Wiki ghi số này. Nội tại giữ 10% ở mọi cấp, vì mức tăng theo cấp cũng chỉ có ở Wiki. Chiêu 1 tốn 50 năng lượng theo ảnh, Wiki ghi 70.
 - `primed` và `prime` cũng ghi cho Ryze (chiêu 3 rồi chiêu 2) và Syndra (chiêu 1 rồi chiêu 3).
+- Braum, bổ sung ngày 01/01/2027. Nguồn: thông báo của Riot [7.3](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/), [trang tướng của Riot](https://wildrift.leagueoflegends.com/en-us/champions/braum/), ảnh trong game 7.3h và [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Braum).
+  - Nội tại cần bốn đòn trong 4 giây, chỉ chiêu 1 hoặc đòn đánh của Braum đặt được đòn đầu (`tally`). Chiêu 3 tăng 15% tốc chạy. Chiêu cuối hất tung trọn thời gian người đầu tiên, người sau 0,25 giây theo ảnh (`tail`); Wiki ghi 0,6 giây.
+  - Giả định: sau khi choáng, mục tiêu không tích thêm trong 8/6/4 giây theo cấp, chỉ Wiki ghi (`rest`).
+  - Chưa diễn tả trong ký hiệu: chiêu 2 còn nhảy được tới lính nhà; chiêu 3 chỉ chắn một hướng và chặn hết sát thương của đòn đầu; khống chế trên viên đạn bị chắn thì Braum chịu thay đồng đội.
 - Kháng phép từ chiêu của Jax, Leona, Nasus, Kennen, Olaf, Gwen, Jayce từng bị bỏ sót, chỉ ghi giáp; bổ sung ngày 29/12/2026 theo [WildRiftFire](https://www.wildriftfire.com/), đối chiếu Jax, Nasus, Kennen với League of Legends Wiki. Phần cộng thêm khi chiêu cuối của Jax trúng nhiều tướng chưa ghi.
 - 168 chiêu có tầm ước lượng và các chỗ có dấu `?` là phán đoán của dự án.
 - 86 chiêu không ghi tầm. 71 chiêu chỉ tác động lên chính mình, đòn đánh của mình hoặc bản đồ nên không cần; 15 chiêu còn lại (lướt, dịch chuyển hoặc tỏa quanh mình) thì ảnh và Wiki đều không ghi số.

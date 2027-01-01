@@ -4,7 +4,7 @@ import {coreOf} from './tell.js';
 import {leadOf} from '../../lab/clash.js';
 
 /** Mỗi lối đánh cộng điểm theo đặc điểm tướng. `rare`: ít tướng có đặc điểm này nên phải hãm bớt.
- *  `near`: câu dành cho người chơi đánh gần trong một đội đánh xa; `ride`: câu dành cho người chơi bám vào đồng đội, nhận người được bám và các chiêu của mình. */
+ *  `near`: câu dành cho người chơi đánh gần trong một đội đánh xa; `post`: như vậy nhưng người chơi chỉ có chiêu nhảy về đồng đội nên đứng chắn; `ride`: câu dành cho người chơi bám vào đồng đội, nhận người được bám và các chiêu của mình. */
 const STYLES = {
   dive: {name: 'Áp sát tuyến sau', tags: {dive: 1.5, engage: 0.4, dashes: 0.3, burst: 0.3, poke: -0.5, peel: -0.3},
     win: 'Cả đội cùng áp sát xạ thủ và pháp sư địch, hạ gục rồi rút lui.', avoid: 'Tránh tiến vào riêng lẻ và giao tranh lâu với tướng đỡ đòn.', goal: 'Tiếp cận từ cánh hoặc phía sau khi địch đang lấy Rồng.', beat: 'Giữ đội hình gần nhau, dành khống chế cho kẻ áp sát đầu tiên.'},
@@ -13,6 +13,7 @@ const STYLES = {
   poke: {name: 'Cấu rỉa tầm xa', tags: {poke: 1.6, engage: -0.3, dive: -0.5, front: -0.1},
     win: 'Cấu rỉa địch xuống nửa máu trước Rồng hoặc trụ rồi mới giao tranh.', avoid: 'Không để địch áp sát, tránh giao tranh trong hang hẹp.', goal: 'Tới sớm, kiểm soát tầm nhìn quanh hang, cấu rỉa mọi mục tiêu tiến vào.', beat: 'Tránh giằng co tầm xa. Tiếp cận từ cánh hoặc áp sát ngay khi địch sai vị trí.',
     near: {win: 'Đồng đội cấu rỉa địch xuống nửa máu trước, bạn chỉ áp sát khi có mục tiêu thấp máu.', goal: 'Tới sớm, kiểm soát tầm nhìn quanh hang: đồng đội cấu rỉa trước, bạn chờ mục tiêu thấp máu rồi mới áp sát.'},
+    post: {win: 'Đồng đội cấu rỉa địch xuống nửa máu trước, bạn đứng chắn phía trước và giữ khống chế cho kẻ áp sát.', goal: 'Tới sớm, kiểm soát tầm nhìn quanh hang: đồng đội cấu rỉa, bạn đứng chắn phía trước.'},
     ride: {win: p => `Cùng đồng đội cấu rỉa địch xuống nửa máu rồi mới giao tranh: bám ${p.host}, dùng ${p.poke} mỗi khi hồi xong.`, goal: p => `Tới sớm cùng ${p.host}, dùng ${p.poke} cấu rỉa mọi mục tiêu tiến vào hang.`, beat: 'Tránh giằng co tầm xa: chỉ giao tranh khi địch sai vị trí, để đồng đội tiếp cận từ cánh.'}},
   pick: {name: 'Bắt lẻ', tags: {pick: 1.5, stealth: 0.5, burst: 0.4, roam: 0.5, front: -0.2},
     win: 'Kiểm soát tầm nhìn, bắt lẻ một mục tiêu rồi lấy Rồng hoặc trụ khi hơn quân số.', avoid: 'Tránh giao tranh 5 đấu 5 khi địch còn đủ máu và chiêu.', goal: 'Kiểm soát tầm nhìn quanh Rồng, phục kích trong bụi.', beat: 'Di chuyển theo cặp, không một mình vào khu vực thiếu tầm nhìn.'},
@@ -93,8 +94,8 @@ const SHAPES = [
     beat: () => 'Địch có nhiều tướng dồn sát thương: luôn đi theo nhóm, giữ khống chế cho kẻ lao vào đầu tiên.',
     win: 'Bắt lẻ liên tục từ sớm, mỗi mạng hạ gục đổi thành trụ hoặc Rồng.', avoid: 'Tránh giao tranh chính diện 5 đấu 5 khi địch còn đủ khống chế.'},
   {id: 'glass', like: 'poke', name: 'Đánh xa, không có đỡ đòn', is: t => t.n > 3 && !t.front.length && t.ranged.length >= most(t),
-    beat: (u, t, we) => we.way === 'poke' ? `Địch ${few(t)} tướng đỡ đòn: ${we.near || we.ride ? 'đồng đội ' : ''}gây sát thương từ xa trước, ${we.ride ? 'cả đội dồn vào' : we.near ? 'bạn áp sát' : 'áp sát'} ngay khi có mục tiêu thấp máu.` : u.reach.length ? `Địch ${few(t)} tướng đỡ đòn: áp sát nhanh từ cánh, không giằng co tầm xa.` : `Địch ${few(t)} tướng đỡ đòn: phục kích trong bụi hoặc sau tường, không giằng co tầm xa.`,
-    near: {win: 'Đồng đội gây sát thương từ xa trước, bạn vào khi địch đã thấp máu hoặc vừa áp sát đồng đội.'}, ride: {win: p => `Đồng đội gây sát thương từ xa: bám ${p.host}, dùng ${p.poke} cùng lúc, chỉ tiến lên khi hơn quân số.`},
+    beat: (u, t, we) => we.way === 'poke' ? `Địch ${few(t)} tướng đỡ đòn: ${we.near || we.ride ? 'đồng đội ' : ''}gây sát thương từ xa trước, ${we.ride || we.post ? 'cả đội dồn vào' : we.near ? 'bạn áp sát' : 'áp sát'} ngay khi có mục tiêu thấp máu.` : u.reach.length ? `Địch ${few(t)} tướng đỡ đòn: áp sát nhanh từ cánh, không giằng co tầm xa.` : `Địch ${few(t)} tướng đỡ đòn: phục kích trong bụi hoặc sau tường, không giằng co tầm xa.`,
+    near: {win: 'Đồng đội gây sát thương từ xa trước, bạn vào khi địch đã thấp máu hoặc vừa áp sát đồng đội.'}, post: {win: 'Đồng đội gây sát thương từ xa, bạn đứng chắn phía trước và giữ khống chế cho kẻ áp sát.'}, ride: {win: p => `Đồng đội gây sát thương từ xa: bám ${p.host}, dùng ${p.poke} cùng lúc, chỉ tiến lên khi hơn quân số.`},
     win: 'Gây sát thương từ xa, lùi dần khi địch áp sát, chỉ tiến lên khi hơn quân số.', avoid: 'Tránh vào khu vực thiếu tầm nhìn, đội không có người đỡ đòn.'},
   {id: 'late', like: 'late', name: 'Mạnh về cuối trận', is: t => t.n > 3 && t.late.length >= most(t),
     beat: (u, t, we) => we.late ? 'Hai đội đều mạnh về cuối trận: không đổi mạng, giành từng mục tiêu, giữ lượng vàng ngang địch.' : 'Địch cần nhiều thời gian để phát triển: ép giao tranh, lấy Rồng và trụ từ sớm.',
@@ -147,15 +148,15 @@ function wayOf(data, names, others, lead = null, {me = null, losing = []} = {}) 
 }
 
 /** Đọc đội `names` khi gặp đội `others`: nghiêng về đâu (`name`), nên đánh lối nào trong trận này (`plan`), thắng bằng cách nào, đội kia nên đối phó ra sao và cần lưu ý gì. `lead`: người cả đội dồn sự bảo vệ vào, khi đã biết; `seat.me`: người đang chơi, được gọi là "bạn"; `seat.losing`: những người yếu hơn ở đường của mình; `seat.facing`: lối đánh đội kia đã chọn, để hai phía không nói trái nhau;
- *  `seat.near`: người chơi đánh gần; `seat.ride`: người chơi bám vào đồng đội (kết quả của `rideLines`). */
+ *  `seat.near`: người chơi đánh gần; `seat.post`: đánh gần nhưng không có chiêu nào đưa tới địch, chỉ có chiêu nhảy về đồng đội; `seat.ride`: người chơi bám vào đồng đội (kết quả của `rideLines`). */
 export function readTeam(data, names, others = [], lead = null, seat = {}) {
   if (names.length < 3) return null;
   const {t, shape, top, style, plan, way} = wayOf(data, names, others, lead, seat), u = tally(data, others), peak = peakOf(data, others, names);
   const we = {way: seat.facing ?? (others.length > 2 ? wayOf(data, others, names).way : null), early: peak === 'early', late: peak === 'late'};
   if (we.way === 'late') we.late = true;
-  Object.assign(we, {near: seat.near, ride: seat.ride});
+  Object.assign(we, {near: seat.near, ride: seat.ride, post: seat.post});
   // Phần việc riêng của người chơi chỉ có ở đội mình và ở cách đối phó; cách thắng của đội kia thì nói về đội kia.
-  const ours = names.includes(seat.me), say = (x, part) => { const own = ours || part === 'beat' ? x?.[seat.ride ? 'ride' : seat.near ? 'near' : '']?.[part] : null; return typeof own === 'function' ? own(seat.ride) : own ?? x?.[part]; };
+  const ours = names.includes(seat.me), say = (x, part) => { const own = ours || part === 'beat' ? (seat.post ? x?.post?.[part] : null) ?? x?.[seat.ride ? 'ride' : seat.near ? 'near' : '']?.[part] : null; return typeof own === 'function' ? own(seat.ride) : own ?? x?.[part]; };
   const type = oneType(t), hidden = t.stealth;
   const note = hidden.length > 2 ? `Địch có ${join(hidden.slice(0, 3))} tàng hình: giữ chiêu diện rộng cho lúc địch lộ diện.`
     : t.heal.length > 2 ? 'Địch hồi máu nhiều: ít nhất hai người cần mua trang bị giảm hồi máu.'

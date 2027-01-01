@@ -58,6 +58,8 @@ test('nối chiêu cuối chỉ khi cả nhóm địch bị giữ lại: đẩy 
   for (const a of ['Vi', 'Viego']) assert.ok(!follow(a, 'Ziggs'), a);
   assert.equal(pair(core, 'Maokai', 'Ziggs').find(x => x.id === 'follow').by, 'R');
   for (const a of ['Amumu', 'Leona', 'Malphite']) assert.ok(follow(a, 'Ziggs'), a);
+  // Chiêu cuối của Braum chỉ hất tung lâu người đầu tiên, nhưng vùng làm chậm mạnh giữ cả nhóm lại: vẫn nối được, kém chắc hơn.
+  const braum = pair(core, 'Braum', 'Ziggs').find(x => x.id === 'follow'); assert.deepEqual([braum.by, braum.how], ['R', 'slow']);
 });
 
 test('phối hợp nhờ chiêu của người này làm chiêu của người kia mạnh hơn', () => {

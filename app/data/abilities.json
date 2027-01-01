@@ -13,7 +13,7 @@
   "Bard": {"Q": "stun shot cond", "R": "stasis group long"},
   "Blitzcrank": {"Q": "pull shot", "E": "knockup hit", "R": "silence group"},
   "Brand": {"Q": "stun shot cond long", "R": "shot follow"},
-  "Braum": {"P": "stun hit cond proc", "Q": "shot", "W": "dash", "E": "wall", "R": "knockup group"},
+  "Braum": {"P": "stun hit cond proc", "Q": "shot", "W": "dash ally", "E": "wall", "R": "knockup group shot"},
   "Caitlyn": {"Q": "shot", "W": "root link long", "E": "shot dash", "R": "shot"},
   "Camille": {"E": "stun dash", "R": "trap aimed dash lock"},
   "Cho'Gath": {"Q": "knockup group", "W": "silence group", "R": "finish"},
