@@ -5,7 +5,7 @@ import {nextBuys, answerTo} from './build.js';
 import {handle, how, wave, stages, stageText, stageSpan, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt, lags} from './lab.js';
 import {WHERE, junglePath, jungleTalk, mapPlan, firstMinute} from './map.js';
 import {readTeam, peakOf, powerOf, rolesOf, gapsOf, ableToOpen, dutyOf, keptOf, goalAt} from './team.js';
-import {bond, combos} from './why.js';
+import {bond, combos, doable, withDeed} from './why.js';
 import {laneLine, pairLines, jungleReason, supportLine, untilOver, rideLines, rideLane, kitOffers, coreOf, splits, done} from './tell.js';
 import {diversOf} from '../../lab/clash.js';
 import {facePlan} from '../../lab/now.js';
@@ -325,8 +325,8 @@ export function makePlan(data, draft, {red = null} = {}) {
 export function whenFed(data, draft, plan, foe, spells = []) {
   const {tip, text, warn} = plan.threats.find(t => t.name === foe), own = faceLines(data, draft, foe, spells);
   // Đã mạnh rồi thì lời dặn cho đầu trận không còn dùng được; đội có người ngắt chiêu rồi thì không dặn ngắt lần nữa.
-  const now = unbuy(text)?.split(/(?<=\.) /).filter(s => !/đầu trận|sớm|kéo dài/.test(s) && !(tip?.includes('ngắt') && s.includes('ngắt'))).join(' '), said = [tip, now, warn].filter(Boolean);
-  return {name: foe, lines: own?.length ? own : said.length ? said : [`Không đấu tay đôi với ${foe}: chỉ giao tranh khi có đồng đội và ${foe} đã dùng bớt chiêu.`], ...answerTo(data, draft, foe)};
+  const now = unbuy(doable(data, draft, foe, text))?.split(/(?<=\.) /).filter(s => !/đầu trận|sớm|kéo dài/.test(s) && !(tip?.includes('ngắt') && s.includes('ngắt'))).join(' '), said = [tip, now, warn].filter(Boolean);
+  return {name: foe, lines: withDeed(data, draft, foe, own?.length ? own : said), ...answerTo(data, draft, foe)};
 }
 
 /** Cách chơi ngắn của một tướng khi chưa biết trận: dùng trong phần xem kỹ của gợi ý. */
