@@ -69,7 +69,8 @@ function invade(data, draft, path, edges, red) {
   const side = thirsty && mark(red) >= 0 ? red : ['dragon', 'baron'].find(l => mark(l) > 0) ?? path.gank, lane = on(draft.allies, side), go = `xâm nhập rừng địch phía ${WHERE[side]}`;
   const pushed = lane.length ? [` khi ${join(lane)} đã đẩy lính`, ` khi ${LANE_VN[side]} đã đẩy lính`] : [''];
   if (!red) return short(pushed.map(x => `Bạn mạnh hơn ${foe} ở cấp 3–4: ${go}${x}.`));
-  return short(pushed.map(x => `Từ phút ${refill(data)}, ${go} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: ${thirsty && side === red ? `${foe} cần bùa này` : lurkOf(coreOf(data), foe) ? `trước cấp 5, ${foe} chưa tàng hình được` : `bạn mạnh hơn ${foe}`}.`));
+  const why = thirsty && side === red ? [`${foe} cần bùa này`] : lurkOf(coreOf(data), foe) ? [`trước cấp 5, ${foe} chưa tàng hình được`, `${foe} chưa tàng hình được`] : [`bạn mạnh hơn ${foe}`];
+  return short(pushed.flatMap(x => why.map(y => `Từ phút ${refill(data)}, ${go} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: ${y}.`)));
 }
 
 /** Rừng nhà tới gank: gọi lúc nào, ai khống chế trước. Không ai trong hai người có khống chế hay làm chậm thì trả về null. `said`: phần đi đường đã nói gì. */
