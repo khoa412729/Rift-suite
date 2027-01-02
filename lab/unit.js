@@ -45,6 +45,8 @@ export const factsOf = (core, name) => core.items[name] ?? core.shop?.parts[name
 /** Phần mở đầu bằng "=" là hiệu ứng viết thẳng bằng ký hiệu của Core, như những gì đồng đội trao cho. */
 const partOf = (core, name) => once(core, `part ${name}`, () => read(name[0] === '=' ? name.slice(1) : factsOf(core, name)));
 /** Bộ trang bị thường dùng ở đường đó. */
+/** Địch phải đứng vận và mình nhìn thấy lúc đó nên ngắt được. Chiêu vận ở chỗ khuất rồi mới tới nơi thì khi lộ diện đã vận xong: không ngắt được nữa. */
+export const stalls = f => f.has.has('channel') && !(f.has.has('windup') && f.has.has('unseen'));
 export const usualOf = (core, name, lane) => core.builds[name]?.[lane] ?? Object.values(core.builds[name] ?? {})[0] ?? null;
 
 /** Tướng này, kể cả bộ trang bị và ngọc thường dùng, có bị bản cập nhật chỉnh không. */

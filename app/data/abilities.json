@@ -25,7 +25,7 @@
   "Ekko": {"Q": "shot", "W": "stun group long cond", "E": "dash", "R": "untouchable"},
   "Evelynn": {"P": "invis sneak", "W": "charm aimed cond long", "E": "dash aimed cond", "R": "untouchable blink"},
   "Ezreal": {"Q": "shot", "E": "blink", "R": "shot"},
-  "Fiddlesticks": {"Q": "fear aimed lock", "W": "channel", "E": "silence", "R": "blink follow"},
+  "Fiddlesticks": {"Q": "fear aimed lock", "W": "channel", "E": "silence", "R": "blink fear follow"},
   "Fiora": {"Q": "dash", "W": "guard"},
   "Fizz": {"Q": "dash", "E": "untouchable dash", "R": "knockup shot"},
   "Galio": {"W": "taunt group", "E": "knockup dash", "R": "knockup group escort"},

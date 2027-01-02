@@ -648,7 +648,9 @@ Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng 
 
 **Chữ D (chủ dự án bảo làm ngày 01/01/2027):** Darius, Diana, Dr. Mundo, Draven, cùng cách làm với chữ C, trừ trang bị. Đã xong cả bốn.
 
-**Chữ E (chủ dự án bảo làm ngày 02/01/2027):** Ekko, Evelynn, Ezreal, cùng cách làm với chữ D, trừ trang bị. Elise chưa có trong Tốc Chiến. Từ chữ F trở đi thì chờ chủ dự án bảo.
+**Chữ E (chủ dự án bảo làm ngày 02/01/2027):** Ekko, Evelynn, Ezreal, cùng cách làm với chữ D, trừ trang bị. Elise chưa có trong Tốc Chiến.
+
+**Chữ F (chủ dự án bảo làm ngày 02/01/2027):** Fiddlesticks, Fiora, Fizz, cùng cách làm với chữ E, trừ trang bị. Xong ba tướng này thì dừng để cập nhật bản 8.0. Từ chữ G trở đi thì chờ chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `lab/exam/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -685,6 +687,7 @@ Cách làm cho mỗi tướng:
 | Ekko (giữa, rừng) | 50/50 | 27/27 | Đề riêng, lần chấm đầu: 19/35 và 5/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Evelynn (rừng) | 46/46 | 26/26 | Đề riêng, lần chấm đầu: 17/28 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Ezreal (Rồng, giữa) | 40/40 | 26/26 | Đề riêng, lần chấm đầu: 17/30 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Fiddlesticks (rừng) | 45/45 | 26/26 | Đề riêng, lần chấm đầu: 10/28 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -1129,3 +1132,17 @@ Ba đề được sửa. Đề 18 lúc đầu hỏi cả Malzahar, tướng chư
 - Đã có câu dạy riêng cho một đối thủ thì chiêu kéo của người còn lại (Blitzcrank, Thresh, Nautilus) vẫn được nhắc: đứng sau lính.
 
 Một đề được sửa: đề 28 lúc đầu để Lulu ở cả hai đội, nay hỗ trợ địch là Nami.
+
+**Fiddlesticks đã làm đổi những gì cho cả suite:**
+
+- Chiêu dùng lúc địch chưa nhìn thấy mình thì làm hoảng sợ (`duskOf`, từ `unseen` trong Core). Gank thì mở bằng chiêu 3 từ bụi cỏ, từ cấp 5 thì vận chiêu cuối ở chỗ khuất rồi dịch chuyển vào, và app nói rõ ai trong đường đó sẽ hoảng sợ. Trước đây app coi chiêu cuối của Fiddlesticks là chiêu gây sát thương phải đứng vận, dễ bị ngắt.
+- Trong giao tranh, chiêu cuối đó có đúng một việc (`duskJob`): vào cùng lúc đồng đội mở giao tranh, tự mở khi đội không có ai mở được, hoặc nấp cạnh người mà nhiều tướng địch sẽ lao vào rồi phản công. Địch có chiêu soi được bụi cỏ thì dặn đổi chỗ nấp.
+- Chiêu cuối đã vận xong từ chỗ khuất thì không ngắt được nữa (`stalls`). Các tướng khác gặp Fiddlesticks không còn được dặn giữ khống chế để ngắt, mà được dặn cắm mắt các bụi cỏ quanh đội.
+- Phần lớn đội địch ngắt được chiêu chính (`cutters`) thì app chỉ cho duy trì chiêu đó ngay sau khi cả nhóm hoảng sợ, thay vì bảo chờ từng người. Áp dụng cho mọi tướng phải đứng vận chiêu chính.
+- Tướng phải đứng vận chiêu chính dành khống chế còn rảnh để ngắt chiêu cuối của địch (`idleOf`), và không bị dặn giữ chính chiêu đang dùng để giữ mục tiêu lại.
+- Đối thủ né được mọi chiêu (chiêu 1 của Master Yi, chiêu 2 của Maokai) thì chờ dùng xong rồi mới đứng vận. Aurelion Sol cũng được dặn như vậy.
+- Lối chơi: Fiddlesticks nay được tính là tướng mở giao tranh được khi chọn tướng và khi đọc đội hình, không còn được khen là bảo vệ đồng đội.
+
+Ba đề được sửa, một đề bỏ. Đề 7 lúc đầu hỏi cả một người đi đường giữa không ở đường đang gank, nay là Xin Zhao đi rừng. Đề 26 lúc đầu tính cả chiêu cuối là chiêu bị ngắt, và có một trận để Ahri ở cả hai đội; nay chỉ tính chiêu 2. Đề 28 nhận thêm mốc "phút 3" là đầu trận. Đề 21 (giữ sát thương chờ chiêu cuối của Zilean, Kayle) bỏ vì Fiddlesticks gây sát thương cả nhóm, không kết liễu một người.
+
+Năm đề của tướng khác cũng được sửa (Alistar 20, Bard 15, Blitzcrank 21, Brand 23, Braum 21): các đề này dạy giữ khống chế để ngắt chiêu cuối của Fiddlesticks, điều nay biết là không làm được. Chúng hỏi Nunu & Willump thay vào.

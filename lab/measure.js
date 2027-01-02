@@ -1,6 +1,6 @@
 // Số liệu của một tướng ở giữa trận: gây sát thương kiểu gì, bền tới đâu, khống chế và di chuyển bằng chiêu nào.
 // Mọi con số đều tính từ chiêu, chỉ số gốc và ba trang bị đầu của bộ thường dùng. Không có nhãn nào được gán tay ở đây.
-import {activeStats, once, known, kitOf, most, mid, perHit, speedBonus, unit, damageValue, usualOf, moved, yard} from './unit.js';
+import {activeStats, once, known, kitOf, most, mid, stalls, perHit, speedBonus, unit, damageValue, usualOf, moved, yard} from './unit.js';
 import {PRIMED} from './fight.js';
 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
@@ -32,7 +32,7 @@ function dealt(u, kit) {
     if (onHit || when === 'n') { out.hits += v; continue; }
     if (key === 'P') continue;
     if (f.has.has('bolt')) out.bolt += v;
-    if (f.has.has('channel')) out.channel += v;
+    if (stalls(f)) out.channel += v;
     if (f.range >= FAR) out.far += v;
     if (f.has.has('dash') || f.has.has('blink')) out.move += v;
   }

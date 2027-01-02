@@ -494,7 +494,8 @@ test('mỗi chiêu khống chế một việc: mục Dành chiêu cho ai ngắt 
   const cho = match('baron', "Cho'Gath", team('-,Amumu,Syndra,Jinx,Nami'), team('Garen,Rammus,Ahri,Miss Fortune,Soraka')), all = whole(cho);
   assert.match(all, /Giữ chiêu 2 để ngắt chiêu cuối của Miss Fortune/); assert.doesNotMatch(all, /Giữ chiêu 1 để ngắt/);
   assert.deepEqual(stops(match('support', 'Braum', team('Urgot,Rek\'Sai,Kassadin,Zeri,-'), team('Garen,Amumu,Fiddlesticks,Kalista,Lulu'))), []);
-  for (const me of ['Braum', 'Bard']) { const said = whole(match('support', me, team('Ornn,Vi,Lux,Jinx,-'), team('Garen,Fiddlesticks,Ziggs,Ashe,Soraka'))); assert.doesNotMatch(said, /chiêu cuối để ngắt chiêu 2 của Fiddlesticks/, me); if (me === 'Bard') assert.match(said, /ngắt chiêu cuối của Fiddlesticks/); }
+  for (const me of ['Braum', 'Bard']) { const said = whole(match('support', me, team('Ornn,Vi,Lux,Jinx,-'), team('Garen,Fiddlesticks,Ziggs,Ashe,Soraka'))); assert.doesNotMatch(said, /chiêu cuối để ngắt chiêu 2 của Fiddlesticks|ngắt chiêu cuối của Fiddlesticks/, me); }
+  assert.match(whole(match('support', 'Bard', team('Ornn,Vi,Lux,Jinx,-'), team('Garen,Nunu & Willump,Ziggs,Ashe,Soraka'))), /ngắt chiêu cuối của Nunu & Willump/);
   assert.deepEqual(stops(match('support', 'Bard', team('Ornn,Vi,Lux,Jinx,-'), team('Garen,Rammus,Aurelion Sol,Ashe,Soraka'))), []);
   assert.deepEqual(stops(camille('-,Vi,Orianna,Jinx,Lulu', 'Garen,Lee Sin,Ahri,Samira,Nami')), []);
   const bad = [];
@@ -506,7 +507,7 @@ test('mỗi chiêu khống chế một việc: mục Dành chiêu cho ai ngắt 
 });
 test('chiêu móc đang giữ để ngắt thì không câu nào bảo kéo người khác', () => {
   const bad = []; let met = 0;
-  for (const d of [match('support', 'Blitzcrank', team('Ornn,Vi,Orianna,Miss Fortune,-'), team('Garen,Fiddlesticks,Ziggs,Kalista,Lulu')), ...drafts('Blitzcrank', 'support', 60)]) {
+  for (const d of [match('support', 'Blitzcrank', team('Ornn,Vi,Orianna,Miss Fortune,-'), team('Garen,Nunu & Willump,Ziggs,Kalista,Lulu')), ...drafts('Blitzcrank', 'support', 130)]) {
     const p = plan(d); if (!p.halt || p.halt.by !== p.reel.key || p.job === 'open') continue;
     met++; for (const l of matchOf(d).plan.phases.find(x => x.id === 'fight').lines) if (/[Kk]éo trúng|kéo \S+ (?:về|khi|ngay)/.test(l)) bad.push(l);
   }
@@ -1081,4 +1082,26 @@ test('chiêu cuối đã giữ cho người áp sát thì không dặn cách dù
     n++; const other = /Chỉ dùng R lên (.+?) khi/.exec(fight)?.[1]; if (other) assert.match(fight, new RegExp(`giữ R để làm choáng[^.]*${other}`), x.id);
   }
   assert.ok(n > 0);
+});
+test('Fiddlesticks: chiêu cuối đi từ chỗ khuất, không bao giờ bị giữ để ngắt chiêu hay để né', () => {
+  let lead = 0, turn = 0, wait = 0;
+  for (const x of drafts('Fiddlesticks', 'jungle', 60)) {
+    const text = ready(x);
+    assert.doesNotMatch(text, /(?:^|[.,:;] |bạn )[Gg]iữ chiêu cuối (?:của bạn )?để|dùng chiêu cuối (?:của bạn )?để né/m, x.id);
+    // Chiêu 1 mở đường cho chiêu 2, chiêu 3 còn rảnh để ngắt: không dặn giữ cả chiêu 1 để ngắt ai.
+    assert.doesNotMatch(text, /(?:^|[.,:;] |bạn )[Gg]iữ chiêu 1 để ngắt/m, x.id);
+    if (/^Nấp cạnh/m.test(text)) { turn++; assert.doesNotMatch(text, /giữ khoảng cách tối đa|Giữ khoảng cách với/, x.id); }
+    if (/Mở giao tranh bằng chiêu cuối từ chỗ khuất, nhắm vào/.test(text)) { lead++; assert.doesNotMatch(text, /giữ khoảng cách tối đa/, x.id); }
+    // Vận chiêu cuối để vào cùng người mở thì không kịp đứng duy trì chiêu 2 đúng lúc đó.
+    const opener = /Khi ([^,.]+?) mở giao tranh[^,.]*, vận chiêu cuối/.exec(text); if (opener) { wait++; assert.ok(!text.includes(`Duy trì chiêu 2 ngay khi ${opener[1]}`), `${x.id}: ${opener[1]}`); }
+  }
+  assert.ok(lead > 3 && turn > 3 && wait > 3, `${lead} ${turn} ${wait}`);
+});
+test('gặp Fiddlesticks: cắm mắt chỗ khuất, không dặn ngắt hay né chiêu cuối đã vận xong từ xa', () => {
+  let n = 0;
+  for (const me of ['Ahri', 'Ashe', 'Darius']) for (const x of drafts(me, me === 'Ahri' ? 'mid' : me === 'Ashe' ? 'dragon' : 'baron', 40)) {
+    const d = {...x, enemies: {...x.enemies, jungle: 'Fiddlesticks'}}; if (Object.values(x.allies).includes('Fiddlesticks') || Object.entries(x.enemies).some(([l, f]) => l !== 'jungle' && f === 'Fiddlesticks')) continue;
+    const text = ready(d); assert.doesNotMatch(text, /ngắt chiêu cuối của Fiddlesticks|né chiêu cuối của Fiddlesticks|Đứng ngoài tầm chiêu cuối của Fiddlesticks/, x.id); if (/Fiddlesticks.*chỗ khuất|[Cc]ắm mắt.*Fiddlesticks/.test(text)) n++;
+  }
+  assert.ok(n > 20, String(n));
 });

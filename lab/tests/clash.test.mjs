@@ -348,7 +348,9 @@ test('không có chiêu áp sát mà chiêu cuối khống chế bay xa: mở gi
 });
 test('khống chế chính là chiêu cuối vẫn dùng để ngắt chiêu cuối phải đứng vận, trừ khi có người áp sát nguy hiểm hơn', () => {
   const at = l => plan('support', put('support', 'Braum'), l).halt, k = at(['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']);
-  assert.deepEqual([k.who, k.key, k.by], ['Katarina', 'R', 'R']); assert.deepEqual([at(['Garen', 'Nunu & Willump', 'Ahri', "Kai'Sa", 'Nami']).by, at(['Garen', 'Fiddlesticks', 'Ahri', "Kai'Sa", 'Nami']).by], ['R', 'R']);
+  assert.deepEqual([k.who, k.key, k.by], ['Katarina', 'R', 'R']); assert.equal(at(['Garen', 'Nunu & Willump', 'Ahri', "Kai'Sa", 'Nami']).by, 'R');
+  // Fiddlesticks vận chiêu cuối ở chỗ khuất, lộ diện là đã vận xong: không giữ chiêu cuối của mình để ngắt được.
+  assert.equal(at(['Garen', 'Fiddlesticks', 'Ahri', "Kai'Sa", 'Nami']), null);
   assert.equal(at(['Camille', "Kha'Zix", 'Zed', 'Miss Fortune', 'Nami']), null);
 });
 test('tích đủ đòn mới choáng: đặt đòn đầu lên ai, xong thì chuyển sang ai', () => {
@@ -438,4 +440,19 @@ test('dấu phải chờ vài giây không dùng để ngắt hay mở giao tran
   const p = plan('jungle', put('jungle', 'Evelynn'), ['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Nami']); assert.equal(p.pin.zone.hex, true); assert.equal(p.halt, null); assert.notEqual(p.job, 'open'); assert.equal(p.reap.away, true); assert.equal(p.lurk, true);
   assert.ok(!p.answers.some(a => a.key === 'R')); assert.equal(canOpen(core, 'Evelynn', 'jungle'), false);
   const locks = catchOf(core, trouble(core, 'Evelynn', 'Malphite')); assert.ok(!answerOf(core, 'Evelynn', [], locks).some(a => a.key === 'R')); assert.ok(answerOf(core, 'Evelynn', [], locks, true).some(a => a.key === 'R'));
+});
+test('chiêu cuối vận ở chỗ khuất tầm nhìn: vào cùng người mở, tự mở khi không ai mở được, nấp chờ khi nhiều người địch tự lao vào', () => {
+  const at = (us, them) => plan('jungle', put('jungle', 'Fiddlesticks', us), them), p = at(US, FOES);
+  assert.deepEqual([p.dusk.key, p.dusk.by.who, p.dusk.lead, p.dusk.turn], ['R', 'Ornn', false, null]); assert.ok(p.dusk.next && p.dusk.next !== p.dusk.on, 'chiêu này trúng cả nhóm');
+  const own = at(['Kayle', 'Vi', 'Orianna', 'Jinx', 'Soraka'], FOES).dusk; assert.deepEqual([own.lead, own.by], [true, null]);
+  const wait = at(['Ornn', 'Vi', 'Orianna', 'Jinx', 'Soraka'], DIVE).dusk.turn; assert.equal(wait.ward, 'Jinx'); assert.equal(wait.on.length, 2); for (const n of wait.on) assert.ok(DIVE.includes(n), n);
+  // Chiêu soi được chỗ nấp thì phải đổi chỗ trước khi vận.
+  assert.deepEqual(p.dusk.seen, {who: 'Ashe', key: 'E'}); assert.equal(at(US, ['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami']).dusk.seen, null);
+  // Mọi người ngắt được chiêu chính từ trong tầm, nguy hiểm nhất đứng trước.
+  assert.equal(p.stream.cutters[0], p.stream.cut.who); assert.ok(p.stream.cutters.length > 2); assert.equal(plan('mid', put('mid', 'Ahri'), FOES).dusk, null);
+});
+test('chiêu cuối vận ở chỗ khuất thì không ngắt được lúc vận, và tới quá muộn để ngắt chiêu của người khác', () => {
+  const stop = them => plan('jungle', put('jungle', 'Fiddlesticks'), them).halt, k = stop(['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']);
+  // Chiêu 1 giữ mục tiêu lại để đứng vận chiêu 2, nên việc ngắt dành cho chiêu câm lặng.
+  assert.deepEqual([k.who, k.key, k.by], ['Katarina', 'R', 'E']); assert.equal(stop(['Garen', 'Lee Sin', 'Ahri', "Kai'Sa", 'Nami']), null);
 });

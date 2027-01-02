@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {facePlan} from '../now.js';
-import {lanceOn, latchOf, lurkOf, rewindOf, setOf, zoneOf, baitPlan, bowPlan, juggleOf, jugglePlan, lanceOf, rallyPlan, rushOn, stallPlan, braceOf, dragOf, surgeOf, spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {duskOf, lanceOn, latchOf, lurkOf, rewindOf, setOf, zoneOf, baitPlan, bowPlan, juggleOf, jugglePlan, lanceOf, rallyPlan, rushOn, stallPlan, braceOf, dragOf, surgeOf, spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -484,4 +484,11 @@ test('chiêu dính lên mục tiêu rồi mới nổ luôn đi trước chiêu c
   const shot = (me, dragon, support) => lanceOn(core, {me, lane: 'dragon', enemies: {dragon, support}}); assert.deepEqual(shot('Ezreal', 'Jhin', 'Soraka'), {key: 'R', who: 'Jhin'});
   // Một trong hai người chắn được đạn thì chiêu cuối không tới nơi.
   assert.equal(shot('Ezreal', 'Jhin', 'Braum'), null); assert.equal(shot('Corki', 'Jhin', 'Soraka'), null);
+});
+test('ra chiêu lúc địch chưa nhìn thấy mình thì làm hoảng sợ: gank mở bằng chiêu với xa nhất, chiêu cuối trúng cả đường', () => {
+  assert.deepEqual(Object.keys(core.champions).filter(n => duskOf(core, n)), ['Fiddlesticks']); assert.deepEqual(duskOf(core, 'Fiddlesticks'), {by: 'E', wide: true, kind: 'fear', ult: 'R'});
+  const raid = (side, enemies, allies) => raidPlan(core, {me: 'Fiddlesticks', lane: 'jungle', allies, enemies}, side).dusk;
+  assert.deepEqual(raid('dragon', {dragon: "Kai'Sa", support: 'Nami'}, {dragon: 'Jinx'}).on, ["Kai'Sa", 'Nami']); assert.equal(raid('mid', {mid: 'Ahri'}, {mid: 'Orianna'}).stream, 'W');
+  // Yuumi bám vào đồng đội nên không đứng ở đó một mình; tướng khác thì không có gì để nói.
+  assert.deepEqual(raid('dragon', {dragon: 'Jinx', support: 'Yuumi'}, {dragon: 'Ashe'}).on, ['Jinx']); assert.equal(raidPlan(core, {me: 'Amumu', lane: 'jungle', allies: {mid: 'Annie'}, enemies: {mid: 'Ahri'}}, 'mid').dusk, undefined);
 });

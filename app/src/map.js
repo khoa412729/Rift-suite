@@ -5,13 +5,13 @@ import {makeBuild} from './build.js';
 import {rhythm} from './lab.js';
 import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
-import {gankPlan, lurkOf, reapOf, trapOf, zoneOf} from '../../lab/lane.js';
+import {duskOf, gankPlan, lurkOf, reapOf, trapOf, zoneOf} from '../../lab/lane.js';
 import {clashPlan} from '../../lab/clash.js';
 import {DRIFT} from '../../lab/fight.js';
 import {known} from '../../lab/unit.js';
 import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats, scoutOf} from '../../lab/epic.js';
 import {brief, cast, kitOffers} from './tell.js';
-import {raidLine, reachLine, roamLine} from './lane.js';
+import {duskLine, raidLine, reachLine, roamLine} from './lane.js';
 import {STORED, VERB, plant} from './fight.js';
 
 export const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
@@ -99,10 +99,10 @@ export function jungleTalk(data, draft, path, edges, red, said = '') {
   const {me, allies, enemies} = draft, foe = enemies.jungle, mate = allies.jungle;
   if (path) {
     const m = duelOf(data, draft, edges), raid = raidLine(data, draft, path.gank);
-    return [path.text, raid, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? invade(data, draft, path, edges, red) : raid ? null : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
+    return [path.text, duskLine(data, draft, path.gank), raid, foe && (m < 0 ? `${foe} mạnh hơn ở đầu trận: tránh đối đầu trong rừng, dọn phía đối diện.` : m > 0 ? invade(data, draft, path, edges, red) : raid ? null : `Theo dõi ${foe} ở phía đối diện, lấy rừng bên này khi địch lộ diện.`)].filter(Boolean);
   }
   // Có bẫy đặt sẵn được thì bẫy canh bụi sông, không phải chờ mắt.
-  const able = kitOffers(data, me), trap = foe && data.core ? trapOf(coreOf(data), me) : null, wait = foe && (trap ? {gank: `${foe} thường gank từ cấp 3: đặt sẵn bẫy ${trap.key} ở bụi sông, lùi lại khi chưa rõ vị trí.`, clear: `Đặt sẵn bẫy ${trap.key} ở bụi sông, không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, sau đó đặt sẵn bẫy ${trap.key} ở bụi sông.`} : {gank: `${foe} thường gank từ cấp 3: ${rides(data, me) ? `cùng ${draft.allies.dragon ?? 'đồng đội'} ` : ''}cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`})[rhythm(data, foe).clear];
+  const able = kitOffers(data, me), trap = foe && data.core ? trapOf(coreOf(data), me) : null, wait = foe && (trap ? {gank: `${foe} thường gank từ cấp 3: đặt sẵn bẫy ${trap.key} ở bụi sông, lùi lại khi chưa rõ vị trí.`, clear: `Đặt sẵn bẫy ${trap.key} ở bụi sông, không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, sau đó đặt sẵn bẫy ${trap.key} ở bụi sông.`} : {gank: `${foe} thường gank từ cấp 3: ${rides(data, me) ? `cùng ${draft.allies.dragon ?? 'đồng đội'} ` : ''}cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: data.core && duskOf(coreOf(data), foe)?.ult ? `${foe} dọn rừng tới cấp 5: tận dụng vài phút đầu, sau đó ${rides(data, me) ? `cùng ${draft.allies.dragon ?? 'đồng đội'} cắm mắt bụi cỏ` : 'cắm mắt bụi cỏ gần đường'} để thấy trước R.` : `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`})[rhythm(data, foe).clear];
   // Người đánh xa đã để dành chiêu lướt để thoát người áp sát thì không giữ nó cho lúc gank.
   const flees = data.core && known(coreOf(data), me) ? clashPlan(coreOf(data), draft)?.away : null, call = mate && (gankCall(data, draft, mate, said) ?? (!flees && (!able || able.move) ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : `Phối hợp ngay khi ${mate} tới gank.`));
   const lines = [wait, call, reachLine(data, draft), draft.lane === 'support' ? roamLine(data, draft) : null].filter(Boolean);

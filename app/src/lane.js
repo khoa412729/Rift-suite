@@ -35,12 +35,16 @@ function loadLines({main: {key: tool, lock}, load: {open, ult, comes, slip}, blo
   return out;
 }
 /** Chiêu chính phải đứng vận: đối thủ ngắt được bằng gì, áp sát bằng gì, có thoát khỏi tầm được không. `fly`: chiêu lướt của mình, chỉ dành để lùi. */
-function streamLines({stream: {key, lure, kind, cut, clear, comes, out: slip}, step: fly, net, block, wall, still, later}, foe, {wild, live, told}) {
+function streamLines({stream: {key, lure, kind, cut, clear, comes, out: slip}, step: fly, net, block, wall, gone, still, later}, foe, {wild, live, told}) {
+  const meet = comes && !fly && lure && kind !== 'pull';
   const out = [], add = (k, text) => { if (!told(k)) out.push(text); }, hold = lure ? `dùng ${lure} ${VERB[kind]} ${foe}${kind === 'pull' ? ' lại' : ''} rồi duy trì ${key}` : `duy trì ${key}`;
   if (net && fly) add(net, `Không dùng ${fly} khi ${foe} còn ${net}: chiêu này chặn mọi chiêu lướt ở gần.`);
   else if (comes && fly) add(comes, brief(`Giữ ${mine(fly, comes)} tới khi ${foe} dùng ${comes} áp sát: lùi ra xa rồi duy trì ${mine(key, comes)}.`));
+  if (gone && gone !== block) add(gone, `Chờ ${foe} dùng ${gone} rồi mới ${lure ? `dùng ${mine(lure, gone)} và ` : ''}duy trì ${mine(key, gone)}: chiêu này giúp ${foe} né mọi chiêu.`);
   if (block && lure && !wall) add(block, `Chờ ${foe} dùng ${block} rồi mới dùng ${mine(lure, block)}: chiêu này chặn khống chế.`);
-  if (cut && cut.key !== net && cut.key !== comes) add(cut.key, clear ? `${live ? 'Đ' : 'Từ cấp 5, đ'}ứng ngoài tầm R của ${foe} khi duy trì ${key}: chiêu này ngắt được ${key}.` : cut.key === 'R' ? `Từ cấp 5, chỉ duy trì ${key} khi ${foe} đã dùng R: chiêu này ngắt được ${key}.` : `Chờ ${foe} dùng ${cut.key} rồi mới duy trì ${mine(key, cut.key)}: chiêu này ngắt được ${mine(key, cut.key)}.`);
+  // Không có chiêu lướt để lùi thì đợi đối thủ lao tới rồi giữ họ lại ngay tại chỗ.
+  if (meet) add(comes, brief(...cut?.key === comes ? [`${comes} của ${foe} ngắt được ${mine(key, comes)}: chờ ${foe} áp sát, dùng ${mine(lure, comes === lure ? null : comes)} ${VERB[kind]} rồi mới duy trì ${key}.`] : [], `Giữ ${mine(lure, comes)} tới khi ${foe} dùng ${comes} áp sát, ${VERB[kind]} rồi duy trì ${mine(key, comes)}.`));
+  if (cut && cut.key !== net && !(cut.key === comes && (fly || meet))) add(cut.key, clear ? `${live ? 'Đ' : 'Từ cấp 5, đ'}ứng ngoài tầm R của ${foe} khi duy trì ${key}: chiêu này ngắt được ${key}.` : cut.key === 'R' ? `Từ cấp 5, chỉ duy trì ${key} khi ${foe} đã dùng R: chiêu này ngắt được ${key}.` : `Chờ ${foe} dùng ${cut.key} rồi mới duy trì ${mine(key, cut.key)}: chiêu này ngắt được ${mine(key, cut.key)}.`);
   if (still && !(live && later) && !(block && lure && !wall)) out.push(brief(`${later ? 'Trước cấp 5, ' : ''}${foe} không có chiêu thoát: ${hold}${wild ? '' : ` khi ${foe} tiến lên ăn lính`}.`, `${foe} không có chiêu thoát: ${hold}.`));
   else if (slip && slip !== comes && slip !== cut?.key) add(slip, lure ? `Chờ ${foe} dùng ${slip} rồi mới dùng ${lure === slip ? `${lure} của bạn` : lure} và ${key === slip ? `${key} của bạn` : key}: ${foe} dùng chiêu này để ra khỏi tầm.` : `Chờ ${foe} dùng ${slip} rồi mới duy trì ${mine(key, slip)}: ${foe} dùng chiêu này để ra khỏi tầm.`);
   // Trong trận, người chỉ có chiêu cuối để thoát vẫn phải chờ dùng hết chiêu đó.
@@ -354,6 +358,16 @@ const zoneRaid = ({key, kind, zone: {go}, prey, slip, stop, mate, lead}) => {
   if (slip) return brief(`Khi gank, chờ ${prey} dùng ${slip} rồi mới ${set(slip).replace(` ${prey}`, '')}, vùng hiện ra thì ${enter}.`, `Khi gank, chờ ${prey} dùng ${slip} rồi mới ${set(slip).replace(` ${prey}`, '')} và ${enter}.`);
   return brief(`Khi gank, ${set(null)} trước, vùng hiện ra thì ${enter}${mate ? ` rồi dồn sát thương cùng ${mate}` : ''}.`, `Khi gank, ${set(null)} trước, vùng hiện ra thì ${enter}.`);
 };
+/** Gank từ bụi cỏ: địch chưa thấy mình thì chiêu thường cũng làm hoảng sợ, đã lộ diện thì dùng khống chế chính. */
+const duskRaid = ({key, kind, prey, slip, dusk: {by, stream}}) => {
+  const then = stream ? `duy trì ${stream}` : 'dồn sát thương', scared = `${prey} ${VERB[kind].replace('làm ', '')}`, hide = you => `dùng ${by} từ bụi cỏ lúc địch chưa thấy${you}`;
+  return slip ? brief(...['', ' bạn'].reverse().map(you => `Khi gank, ${hide(you)}, chờ ${prey} dùng ${slip} rồi mới dùng ${keep({key}, slip)} và ${then}.`), `Khi gank, chờ ${prey} dùng ${slip} rồi mới dùng ${keep({key}, slip)} và ${then}.`) : `Khi gank, dùng ${by} từ bụi cỏ, hoặc ${key} nếu đã lộ diện: ${scared} thì ${then}.`;
+};
+/** Chiêu cuối vận ở chỗ khuất tầm nhìn gần đường định gank: từ cấp 5 mới có. */
+export function duskLine(data, draft, side) {
+  const dusk = own(data, draft.me) ? raidPlan(coreOf(data), draft, side)?.dusk : null;
+  return dusk?.ult ? brief(...[' tầm nhìn', ''].map(place => `Từ cấp 5, vận ${dusk.ult} ở chỗ khuất${place} gần ${SIDE[side]} rồi dịch chuyển vào: ${dusk.on.length > 1 ? `cả ${dusk.on.join(' và ')} đều` : dusk.on[0]} hoảng sợ.`)) : null;
+}
 /** Người đi rừng tới đường đã chọn thì dùng chiêu nào lên ai, chờ chiêu gì. Tướng chưa làm tới hoặc không có khống chế cứng thì trả về null. */
 export function raidLine(data, draft, side) {
   const p = own(data, draft.me) ? raidPlan(coreOf(data), draft, side) : null;
@@ -361,6 +375,7 @@ export function raidLine(data, draft, side) {
   const {key, kind, prey, slip, again, stop, mate, lead, load, spur, hush} = p;
   if (spur) return spurRaid(p);
   if (p.zone) return p.zone.hex ? hexRaid(p, lurkOf(coreOf(data), draft.me)) : zoneRaid(p);
+  if (p.dusk?.by && !stop) return duskRaid(p);
   const act = `${load ? 'tích sẵn nội tại rồi ' : ''}dùng ${cast(p)} ${VERB[kind]} ${prey}`, hold = of => `${keep(p, of)} ${VERB[kind]} ${prey}`;
   if (stop) return brief(`Khi gank, chờ ${stop.who} dùng ${stop.key} rồi mới dùng ${keep(p, stop.key)} lên ${prey}: ${BLOCK[stop.kind]}.`, `Khi gank, chờ ${stop.who} dùng ${stop.key} rồi mới dùng ${keep(p, stop.key)}: ${BLOCK[stop.kind]}.`);
   if (slip && again) return `Khi gank, ${act}, giữ lượt ${key} thứ hai để bắt lại sau khi ${prey} dùng ${slip}.`;
