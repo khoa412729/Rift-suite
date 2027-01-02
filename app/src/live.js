@@ -56,7 +56,7 @@ function allyTalk(data, draft, ally, prey) {
   if (!p) return [];
   const core = coreOf(data), here = [[lane, ally]], lead = leadOf(core, here), saver = saverOf(core, here, draft.lane), open = lead && `Để ${ally} mở giao tranh bằng ${lead.key}, cả đội vào ngay sau đó.`, save = saver && SAVES[saver.kind](saver), [catcher] = p.grabs;
   if (['guard', 'shield'].includes(p.style)) {
-    const [lock] = Object.values(draft.enemies).flatMap(n => trouble(core, n, ally)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), follow = lock && (['stasis', 'banish'].includes(lock.kind) ? `Dồn sát thương ngay khi địch hết ${lock.kind === 'stasis' ? 'ngưng đọng' : 'bị tách khỏi giao tranh'} do ${lock.key} của ${ally}.` : `Đánh ngay mục tiêu trúng ${lock.key} của ${ally}.`);
+    const [lock] = Object.values(draft.enemies).flatMap(n => trouble(core, n, ally, lane)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), follow = lock && (['stasis', 'banish'].includes(lock.kind) ? `Dồn sát thương ngay khi địch hết ${lock.kind === 'stasis' ? 'ngưng đọng' : 'bị tách khỏi giao tranh'} do ${lock.key} của ${ally}.` : `Đánh ngay mục tiêu trúng ${lock.key} của ${ally}.`);
     return [(p.style === 'guard' ? save ?? open : open ?? save) ?? follow ?? (attaches(core, ally) ? `Chỉ giao tranh khi ${ally} đang bám bạn.` : `Chỉ giao tranh khi có ${ally} ở gần.`)];
   }
   if (p.melee) return [open && p.tough ? open : p.near ? `Vào giao tranh cùng ${ally}, dồn sát thương vào tướng đứng gần nhất.` : `Vào giao tranh cùng ${ally}, dồn sát thương vào ${p.target}.`, p.wait.length && `Nguy hiểm nhất với ${ally} là ${p.wait[0].key} của ${p.wait[0].who}: buộc địch dùng chiêu này trước.`];

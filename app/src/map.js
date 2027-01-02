@@ -159,7 +159,7 @@ const rob = (top, jungler) => { const say = `Cân nhắc Baron khi ${top} còn �
 function baronTalk(data, {me, lane, allies, enemies}) {
   const team = {...allies, [lane]: me}, foes = Object.values(enemies), name = n => n === me ? 'bạn' : n;
   if (Object.keys(team).length < 4 || foes.length < 3) return [];
-  const core = coreOf(data), {par, top} = baronOf(core, team), {caught} = riverThreats(core, foes), reap = known(core, me) ? reapOf(core, me) : null;
+  const core = coreOf(data), {par, top} = baronOf(core, team), {caught} = riverThreats(core, foes, enemies), reap = known(core, me) ? reapOf(core, me) : null;
   return [top.length < 5 || par === null ? null : par >= FAST ? `Đội ta hạ Baron nhanh nhờ ${join(top.slice(0, 2).map(x => name(x.who)))}: cân nhắc lấy khi địch mất hai người.` : par >= SLOW ? rob(name(top[0].who), enemies.jungle) : 'Đội ta hạ Baron chậm: dùng Baron để buộc địch tới giao tranh, chỉ lấy khi địch mất ba người.',
     reap?.beast && ['jungle', 'baron'].includes(lane) ? (head => brief(...enemies.jungle ? [`${head}: chiêu này gây sát thương chuẩn lớn lên quái to, ${enemies.jungle} khó cướp.`, `${head}: sát thương chuẩn lớn lên quái to, ${enemies.jungle} khó cướp.`] : [], `${head}: chiêu này gây sát thương chuẩn lớn lên quái to.`))(lane === 'jungle' ? 'Từ cấp 5, dùng R kết liễu Rồng, Sứ Giả và Baron' : 'Vào hang cùng đội thì dùng R kết liễu Sứ Giả và Baron') : null,
     caught.length ? `Không tụ trong hang: R của ${join(caught.slice(0, 2))} khống chế được cả nhóm.` : null].filter(Boolean);

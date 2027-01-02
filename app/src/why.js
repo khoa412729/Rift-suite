@@ -102,7 +102,7 @@ const sworn = (x, a, seats) => !x.oath || !seats || (l => !l || BOT.includes(l))
 export const combos = (data, a, b, you = null, near = true) => { const seats = Array.isArray(near) ? near : null, close = seats ? Boolean(seats[0]) && facing(...seats) : near; return data.core ? pair(coreOf(data), a, b).filter(x => close || !x.bound && sworn(x, a, seats)).map(x => ({...x, ...x.id === 'peel' && x.by && ripe(data, x.who[0], x.by)})).map(x => { const flung = close && x.oath && !x.bound, say = y => upper((flung ? thrown : WITH[x.id])(y.prime && y.by ? {...y, by: cast({key: y.by, prime: y.prime})} : y, ...x.who.map(n => n === you ? 'bạn' : n))); return {id: x.id, w: x.w, who: x.who, by: x.by, how: flung ? 'thrown' : x.how, ...x.ripe && {ripe: x.ripe}, text: say(x), ...x.far && !x.hook && !x.still && {long: say({...x, long: true})}, ...x.hook && {alone: say({...x, by: null})}}; }) : []; };
 /** `long`: câu đầy đủ hơn, chỉ dùng ở phần giao tranh, nói thêm trúng bẫy rồi thì được gì. */
 /** Câu phối hợp có mình (`me`), khi đã biết việc của từng chiêu trong giao tranh: chiêu có việc riêng (`once`) thì không nối theo đồng đội nữa, trả về null; khống chế tầm gần đang giữ cho người áp sát (`kept`) thì không nối sau chiêu móc; người phải đứng vận chiêu (`stream`) thì tận dụng lúc đồng đội khống chế cả nhóm. */
-export function bond({id, who, by, how, text, alone, long, ripe}, me, {once = null, stream = null, kept = false, lead = null, keep = null, ward = null} = {}) {
+export function bond({id, who, by, to, how, text, alone, long, ripe}, me, {once = null, stream = null, kept = false, lead = null, openBy = null, keep = null, ward = null} = {}) {
   // Chiêu phải đặt sẵn từ trước thì trong giao tranh dành cho người đang được giữ.
   if (ripe && who[0] === me && (keep ?? ward ?? who[1]) !== who[1]) return null;
   if (kept && alone && who[0] === me) return alone;
@@ -110,6 +110,8 @@ export function bond({id, who, by, how, text, alone, long, ripe}, me, {once = nu
   if (id === 'plant' && who[1] === me) return null;
   // Phần giao tranh đã bảo để đồng đội đó mở giao tranh trước (`lead`) thì không nói ngược lại là mình áp sát trước cho họ bay theo.
   if (lead && id === 'escort' && how === 'join' && who[0] === me && who[1] === lead) return null;
+  // Chiêu đồng đội dùng để mở giao tranh đi trước chiêu của mình, không nối theo sau.
+  if (lead && openBy && to === openBy && who[0] === me && who[1] === lead) return by ? `${lead} mở giao tranh bằng ${to}, bạn nối ${by} ngay sau đó.` : null;
   // Sát thương đánh thức mục tiêu đang ngủ; đẩy lùi thì địch ra khỏi tầm.
   if (stream && id === 'follow' && who[1] === me) return ['sleep', 'push'].includes(how) ? null : how === 'thrown' ? `Duy trì ${stream} ngay khi ${who[0]} dùng ${by} đưa bạn vào hất tung địch: lúc đó địch khó ngắt được chiêu.` : how === 'cage' ? `Duy trì ${stream} ngay khi ${who[0]} giam địch bằng ${by}: lúc đó địch khó ra khỏi tầm.` : ['root', 'pull', 'slow'].includes(how) ? `Duy trì ${stream} ngay khi ${who[0]} ${how === 'root' ? 'trói cả nhóm' : how === 'slow' ? 'làm chậm mạnh cả nhóm' : 'kéo địch vào một chỗ'} bằng ${by}: lúc đó địch khó ra khỏi tầm.` : `Duy trì ${stream} ngay khi ${who[0]} khống chế cả nhóm bằng ${by}: lúc đó địch khó ngắt được chiêu.`;
   const word = w => new RegExp(`(?<![\\p{L}'])${w}(?![\\p{L}'])`, 'u'), mine = text.split(', ').filter(s => /bạn/i.test(s) || word(me).test(s)).join(' ');

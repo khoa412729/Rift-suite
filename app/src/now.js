@@ -2,7 +2,8 @@
 import {join} from './base.js';
 import {coreOf, rideLines, isReady, own, brief, cast, keep, fightLines as chase, heardIn, LANE} from './tell.js';
 import {HOLDS, NEXT, SPOIL, STORED, VERB, catches, doing, melt, parryText, plant} from './fight.js';
-import {laneLines} from './lane.js';
+import {laneLines, rideLine} from './lane.js';
+import {attaches} from '../../lab/aid.js';
 import {clashPlan} from '../../lab/clash.js';
 import {leavePlan, facePlan, openPlan, shieldPlan, carePlan, cutFor, peelFor, exitFor, chains, helpOf, pressPlan} from '../../lab/now.js';
 
@@ -85,6 +86,8 @@ export function faceLines(data, draft, foe, spells = [], lead = '', busy = false
     return [p.key ? `Giữ ${p.shield} để tạo lá chắn cho ${p.host} khi ${foe} dùng ${p.key}.` : p.dives ? `Giữ ${p.shield} để tạo lá chắn cho ${p.host} khi ${foe} áp sát.` : `Giữ ${p.shield} để tạo lá chắn cho ${p.host} khi ${foe} tấn công.`,
       spells.includes('Exhaust') && p.harm >= 0.5 ? `Dùng Kiệt Sức lên ${foe} ngay khi ${foe} ${near}.` : out];
   }
+  // Đang bám vào đồng đội thì không ai chọn làm mục tiêu được: không bảo bắt hay ngắt chiêu của người đó.
+  if (own(data, draft.me) && !draft.leave && attaches(core, foe)) return [rideLine(foe)];
   const aid = own(data, draft.me) && !draft.leave ? shieldPlan(core, draft, foe) : null;
   if (aid) return shieldLines(aid, foe, busy);
   const {deny, last, evade, faint, flee, lock, ends, snipes, cover} = p;

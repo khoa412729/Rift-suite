@@ -846,7 +846,8 @@ const CAMILLE = [
   {id: 'Camille 28', group: 'Camille ở đội địch', say: 'Xạ thủ gặp Camille: nhắc R nhốt hoặc E lao tới', d: bow({baron: 'Camille', dragon: 'Jhin', support: 'Soraka'}), want: o => names(o.brief, 'Camille', 'ER')},
 ];
 const CAMILLE_LIVE = [
-  {id: 'Camille 40', group: 'Camille, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: steel(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(o.now, 'Malphite', 'R')},
+  // Chiêu cuối của Camille nhảy vào đúng lúc Malphite dùng chiêu cuối để né luôn, nên lời nhắc nằm ở khối giao tranh: khối "đang mạnh" bảo chờ chiêu đó qua rồi mới đánh thì lại trái với nó.
+  {id: 'Camille 40', group: 'Camille, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: steel(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(`${o.now} ${o.fight}`, 'Malphite', 'R')},
   {id: 'Camille 41', group: 'Camille, trong trận', say: 'Jax mạnh: chờ E né đòn', d: hinge('Jax'), live: {foe: 'Jax'}, want: o => names(o.now, 'Jax', 'E')},
   {id: 'Camille 42', group: 'Camille, trong trận', say: 'Poppy mạnh: chờ W cấm lướt', d: hinge('Poppy'), live: {foe: 'Poppy'}, want: o => names(o.now, 'Poppy', 'W')},
   {id: 'Camille 43', group: 'Camille, trong trận', say: "Kai'Sa mạnh: dùng R của mình nhốt lại, hoặc nhắc đúng chiêu của Kai'Sa", d: steel({}), live: {foe: "Kai'Sa"}, want: o => names(o.now, "Kai'Sa", 'ER') || says(o.now, key('R'), CAGE)},

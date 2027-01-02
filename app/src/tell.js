@@ -119,7 +119,7 @@ export function rideLines(data, draft) {
     host, next, hits: p.hits, shield, ult, poke: p.poke, why: next ? RIDE[p.why](p) : null, // Lá chắn chỉ dành được cho một, hai người: danh sách mục tiêu phải nêu đúng những người mà câu giao tranh nhắc tới.
     guard: {act: `Giữ ${shield} chờ sẵn`, who: [...new Set([star, ...p.when === 'dive' ? two : p.when === 'lock' ? [danger.who] : []])].filter(Boolean).slice(0, 2), rush: p.when === 'dive' ? p.rush : [], why: p.when === 'lock' ? `Có khống chế nguy hiểm nhất với ${host}: ${danger.key}.` : null},
     // Người được bám bị bắt từ xa thì cả hai cùng gục, nên cuối trận phải biết những người đó ở đâu.
-    lasts: hostLine(host, catchOf(coreOf(data), Object.values(draft.enemies).flatMap(n => trouble(coreOf(data), host, n)).filter(x => x.group === 'lock'))),
+    lasts: hostLine(host, catchOf(coreOf(data), Object.entries(draft.enemies).flatMap(([l, n]) => trouble(coreOf(data), host, n, l)).filter(x => x.group === 'lock'))),
     lines: [first, p.when !== 'dive' && follow && `Dùng ${ult} ngay sau ${follow.key} của ${follow.who}, khi địch còn bị khống chế.`, next && `Khi ${host} bị hạ gục, chuyển sang ${next} ngay.`].filter(Boolean),
   };
 }

@@ -129,7 +129,7 @@ const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P'
 export const swell = strong => n => strong.includes(n) ? 1.6 : 1;
 export function targetOf(core, me, foes, skew = () => 1) {
   const rows = foes.map(([lane, who]) => {
-    const stuck = trouble(core, me, who), deny = Math.max(0, ...stuck.filter(x => x.group === 'deny').map(x => x.w)), last = stuck.some(x => x.kind === 'undying'), still = !escapes(core, who);
+    const stuck = trouble(core, me, who, lane), deny = Math.max(0, ...stuck.filter(x => x.group === 'deny').map(x => x.w)), last = stuck.some(x => x.kind === 'undying'), still = !escapes(core, who);
     return {who, bulk: bulk(core, who, lane), damage: damageOf(core, who, lane), still, thin: isThin(core, who, lane), w: damageOf(core, who, lane) ** 0.6 / bulk(core, who, lane) * (still ? 1.25 : 1) / (1 + deny * 0.5) * (last ? 0.6 : 1) * skew(who)};
   }).sort((a, b) => b.w - a.w), soft = rows.find(r => r.thin), top = r => rows.every(x => x.damage <= r.damage);
   // Người không mỏng chỉ đáng đánh trước người mỏng khi gây nhiều sát thương hơn hẳn.
@@ -157,7 +157,7 @@ export function saverOf(core, mates, lane) {
 export function fightPlan(core, {me, lane, allies, enemies, strong = []}) {
   const [foes, mates] = [enemies, allies].map(side => Object.entries(side).filter(([, n]) => known(core, n)));
   if (!known(core, me) || !foes.length) return null;
-  const all = foes.flatMap(([, n]) => trouble(core, me, n)), first = g => all.filter(x => x.group === g).sort((a, b) => b.w - a.w);
+  const all = foes.flatMap(([l, n]) => trouble(core, me, n, l)), first = g => all.filter(x => x.group === g).sort((a, b) => b.w - a.w);
   const target = targetOf(core, me, foes, swell(strong)), wait = first('lock').filter((x, i, l) => x.w >= 0.6 && l.findIndex(y => y.who === x.who) === i);
   return {
     when: wait.length ? 'wait' : 'early', wait: wait.slice(0, 2), locks: wait, reach: reachOf(core, me), target,

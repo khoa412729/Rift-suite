@@ -243,7 +243,7 @@ test('Lab: khống chế đến từ nội tại cũng tính khi địch miễn 
     const x = find(a, b, id);
     assert.deepEqual([x?.by, x?.vs], [[by], ['P']], `${a} gặp ${b}`);
   }
-  assert.match(handle(data, 'Annie', [], 'Alistar').warn, /Alistar đã dùng R/);
+  assert.match(handle(data, 'Annie', [], 'Alistar').warn, /Alistar (?:đã )?dùng R/);
   assert.match(handle(data, 'Annie', [], 'Olaf').warn, /R của Olaf/);
 });
 

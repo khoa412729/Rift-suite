@@ -170,7 +170,7 @@ test('bảng mục tiêu và khu dành chiêu dùng đúng chiêu mà câu giao 
       const [, key, rest] = line.match(/(?:giữ|dành) ([QWER]) (.+)/i) ?? [], who = key && foes.filter(n => rest.includes(n));
       if (!who?.length || line.startsWith(`${d.me} `)) continue;
       held++;
-      if (/áp sát|dồn sát thương/.test(rest)) for (const n of who) (given[n] ??= []).push(key);
+      if (/áp sát|dồn sát thương|^để ngắt/.test(rest)) for (const n of who) (given[n] ??= []).push(key);
       for (const t of p.threats) if (!who.includes(t.name) && new RegExp(`^Giữ ${key} `).test(t.tip ?? '')) bad.push(`#${i} ${d.me}: ${line} | ${t.tip}`);
     }
     // Một người có thể nhận hai chiêu (khống chế và cứu mạng): bảng ghi một trong hai là đủ.

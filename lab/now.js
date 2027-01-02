@@ -22,7 +22,7 @@ export function leavePlan(core, draft) {
     return p?.host ? {host: p.host, shield: p.shield, slow} : {alone: true};
   }
   // Tướng địch đang mạnh đuổi theo là nguy hiểm nhất nên chiêu giữ lại dành cho người đó trước.
-  const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, {...draft, leave: true}, star) : null, [usual = null] = catchOf(core, foes.flatMap(([, n]) => trouble(core, me, n)).filter(x => x.group === 'lock')), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab], true).find(a => a.kind !== 'dodge') ?? null : null;
+  const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, {...draft, leave: true}, star) : null, [usual = null] = catchOf(core, foes.flatMap(([l, n]) => trouble(core, me, n, l)).filter(x => x.group === 'lock')), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab], true).find(a => a.kind !== 'dodge') ?? null : null;
   // Chiêu cuối và chiêu lướt phải trúng địch là để lao vào, không phải để chạy.
   const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), flow = flowOf(core, me), tunnel = own(kitOf(core, me)).find(({f}) => f.has.has('roam'))?.key, run = tunnel ? {key: tunnel, tunnel: true} : away && flee !== answer?.key ? {key: flee, fast: false} : flow && flow.spend !== answer?.key ? {key: flow.spend, fast: false, flow: true, drag: flow.drag} : (key => key && {key, fast: true, ...kitOf(core, me).find(k => k.key === key).f.has.has('tire') && {tire: true}})(rushOf(core, me, [answer?.key])) ?? (answer?.key !== 'R' && reapOf(core, me)?.away ? {key: 'R', fast: false, far: true} : null), pin = loadPin(core, me, false) ?? pinOf(core, me);
   const stop = pin && !pin.zone && !pin.dash && !pin.ally && (HARD.includes(pin.kind) || ['root', 'push', 'stasis'].includes(pin.kind)) && ![answer?.key, run?.key].includes(pin.key) ? pin : null, {slow} = offers(core, me);
@@ -41,11 +41,11 @@ export function facePlan(core, draft, foe) {
   if (attaches(core, me)) {
     const p = ridePlan(core, draft);
     if (!p?.host) return null;
-    const locks = trouble(core, p.host, foe).filter(x => x.group === 'lock' && x.w >= FELT), key = strikeOf(core, foe) ?? locks[0]?.key ?? null, near = dives || threat.near;
+    const locks = trouble(core, p.host, foe, lane).filter(x => x.group === 'lock' && x.w >= FELT), key = strikeOf(core, foe) ?? locks[0]?.key ?? null, near = dives || threat.near;
     // Rời ra thì người này làm gì được mình: hạ gục ngay (`kills`), hay bắt được bằng một chiêu (`leave`).
     return {host: p.host, shield: p.shield, key, dives, near, harm: threat.harm, kills: dives || threat.burst >= (threat.near ? DEADLY : BLAST) || threat.near && threat.harm >= DEADLY && threat.reach >= 0.5, leave: leaveOf(core, me, [foe]), calm: !key && !dives && threat.harm < HARMLESS, other: [...p.rush, p.danger?.who].find(n => n && n !== foe) ?? null};
   }
-  const all = trouble(core, me, foe), deny = all.find(x => x.group === 'deny' && x.w > 1) ?? null, last = all.find(x => x.kind === 'undying') ?? null, evade = own(kitOf(core, me)).find(({key, f}) => key !== 'R' && f.has.has('untouchable') && !f.has.has('ally') && !(draft.leave && lunges(f)))?.key ?? null;
+  const all = trouble(core, me, foe, lane), deny = all.find(x => x.group === 'deny' && x.w > 1) ?? null, last = all.find(x => x.kind === 'undying') ?? null, evade = own(kitOf(core, me)).find(({key, f}) => key !== 'R' && f.has.has('untouchable') && !f.has.has('ally') && !(draft.leave && lunges(f)))?.key ?? null;
   const lock = all.find(x => x.group === 'lock' && x.w >= 0.35 && x.key !== deny?.key) ?? null, hit = strikeOf(core, foe);
   return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe), snipes: snipesOf(core, foe), cover: here(core, allies).find(([l, n]) => isFrontline(core, n, l))?.[1] ?? null};
 }
@@ -69,7 +69,7 @@ export function shieldPlan(core, draft, foe) {
   const {me, enemies} = draft, foes = here(core, enemies), row = foes.find(([, n]) => n === foe), p = row && known(core, me) ? clashPlan(core, draft) : null;
   if (p?.style !== 'shield' || !p.pin) return null;
   // Chiêu tự giải chỉ có một lượt: giao tranh đã dành cho chiêu nào của ai thì ở đây cũng vậy.
-  const all = trouble(core, me, foe), freed = p.answers.find(a => a.kind === 'cleanse'), mine = freed?.to[0].who === foe ? all.find(x => x.group === 'lock' && x.key === freed.to[0].key) : null, lock = mine ?? all.find(x => x.group === 'lock' && x.w >= FELT) ?? null, free = mine ? freed.key : null;
+  const all = trouble(core, me, foe, row[0]), freed = p.answers.find(a => a.kind === 'cleanse'), mine = freed?.to[0].who === foe ? all.find(x => x.group === 'lock' && x.key === freed.to[0].key) : null, lock = mine ?? all.find(x => x.group === 'lock' && x.w >= FELT) ?? null, free = mine ? freed.key : null;
   const at = p.divers.findIndex(x => x.who === foe), spare = p.spare?.key ?? null, other = p.halt && p.halt.by === spare ? p.halt.who : null, split = p.divers.length > 1 && spare && !p.tools?.save;
   const use = at === 0 ? [p.pin.key, !split && !other && spare].filter(Boolean) : at === 1 && split && !other ? [spare] : [], taken = at < 0 || use.length ? [] : [...new Set([p.divers[0].who, other ?? (split ? p.divers[1].who : null)])].filter(n => n && n !== foe);
   // `parry`: khiên hay tường đang giữ cho một chiêu của chính người này; `jump`: chiêu nhảy về cạnh đồng đội dành cho người này.
