@@ -1,5 +1,5 @@
 // Các tướng đã được làm trọn mọi bước (`DONE` trong tell.js): những luật phải đúng trong mọi trận, tướng làm thêm sau này tự được kiểm tra.
-// Chia làm hai tệp `own-first.test.mjs` và `own-second.test.mjs`, mỗi tệp một nửa số tướng, để các phần của CI chạy song song.
+// Chia làm bốn tệp `own-first`, `own-second`, `own-third` và `own-fourth.test.mjs`, mỗi tệp một phần tư số tướng, để các phần của CI chạy song song và không phần nào chạm giới hạn 10 phút.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data, LANES, randomDraft, stateOf} from './load.mjs';
@@ -31,7 +31,7 @@ const shown = m => [
 ].filter(Boolean);
 
 /** Kiểm mọi luật cho một nửa số tướng: `part` 0 hoặc 1, lấy xen kẽ để hai nửa luôn gần bằng nhau. */
-export const rules = part => { for (const me of DONE.filter((_, i) => i % 2 === part)) {
+export const rules = part => { for (const me of DONE.filter((_, i) => i % 4 === part)) {
   const all = matches(me, 90), core = coreOf(data), rides = attaches(core, me), melee = unit(core, me, []).range < 380;
   // Người gây sát thương đều từ xa, và người đẩy lẻ đánh gần như Camille, có hơn nửa sát thương từ đòn đánh (tính cả đòn cường hóa), nên lời dặn ngừng đánh thường vẫn đúng với họ. Người đặt cộng dồn chảy máu bằng đòn đánh (Darius) cũng vậy.
   const hits = Object.keys(data.builds[me]).some(l => LANES.includes(l) && styleOf(core, me, l) === 'shoot') || leansOnAttacks(core, me) || LANES.some(l => data.builds[me][l] && sides(core, me, l)) || Boolean(bleedOf(core, me));
