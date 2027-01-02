@@ -11,6 +11,7 @@ import {coreOf} from '../src/tell.js';
 import {makePlay} from '../src/play.js';
 import {clashPlan, fleeOf} from '../../lab/clash.js';
 import {riverThreats} from '../../lab/epic.js';
+import {meet, against} from '../../lab/meet.js';
 import {exits} from '../../lab/lane.js';
 import {kitOf} from '../../lab/unit.js';
 
@@ -404,4 +405,33 @@ test('hỗ trợ đỡ đòn đang mạnh: khống chế đã giữ cho người
     met++; if (l && p.job !== 'open' && p.divers.length && !l.includes(p.divers[0].who)) bad.push(`${me}: ${l} ‖ ${x.clash?.lines?.[0]}`);
   }
   assert.ok(met > 60); assert.deepEqual(bad.slice(0, 4), []);
+});
+
+/** Mọi câu trước trận, kèm các cặp phối hợp và lý do chọn. */
+const whole = d => { const m = matchOf(d); return [...seen(d).all, ...m.team.pairs.map(x => x.text), ...m.fit.reasons.map(r => r.text)].join('\n'); };
+test('tướng đang bám vào đồng đội không thể bị nhắm tới: không lý do nào nói ngắt, giữ chân hay áp sát được người đó', () => {
+  const core = coreOf(data), names = Object.keys(data.champions), met = id => names.filter(n => meet(core, n, 'Yuumi').gain.some(x => x.id === id));
+  for (const id of ['stop', 'grab', 'dive']) assert.deepEqual(met(id), [], id);
+  const bard = foe => whole(match('support', 'Bard', ['Ornn', 'Vi', 'Lux', 'Jinx', null], ['Darius', 'Rammus', 'Ahri', ...foe]));
+  assert.doesNotMatch(bard(['Ashe', 'Yuumi']), /ngắt được chiêu cuối của Yuumi/); assert.match(bard(['Miss Fortune', 'Nami']), /ngắt được chiêu cuối của Miss Fortune/);
+  assert.doesNotMatch(whole(match('support', 'Yuumi', ['Ornn', 'Lee Sin', 'Ahri', 'Corki', null], ['Garen', 'Amumu', 'Lux', 'Jinx', 'Rakan'])), /dễ bị [^.]*(?:ngắt|giữ chân|áp sát)/i);
+});
+test('chiêu lướt chỉ tới được đồng đội không phải chiêu lao vào địch trong lý do chọn và cấm', () => {
+  const core = coreOf(data), names = Object.keys(data.champions), foes = l => l.map(name => ({name, near: 1}));
+  assert.deepEqual(names.filter(n => meet(core, 'Braum', n).gain.some(x => x.id === 'dive') || meet(core, n, 'Braum').gain.some(x => x.id === 'repel')), []);
+  assert.ok(!against(core, 'Braum', foes(['Garen', 'Vi', 'Ahri', 'Ashe', 'Nami'])).some(x => ['dive', 'repel'].includes(x.id) && x.mine === (x.id === 'dive')));
+  // Rakan có một chiêu nhảy về đồng đội và một chiêu lao vào địch: chỉ chiêu sau được nêu.
+  for (const n of ['Jinx', 'Ashe', 'Lux']) assert.deepEqual(meet(core, 'Rakan', n).gain.find(x => x.id === 'dive')?.by, ['W'], n);
+  for (const n of ['Leona', 'Nautilus']) assert.ok(meet(core, 'Janna', n).gain.some(x => x.id === 'repel'), n);
+});
+test('địch ít chiêu cản áp sát và khó áp sát tuyến sau là hai điều ngược nhau: không nêu cả hai', () => {
+  const core = coreOf(data), bad = [];
+  for (let i = 0; i < 400; i++) { const {me, enemies} = randomDraft(i, {full: true}), l = against(core, me, Object.values(enemies).map(name => ({name, near: 1}))).filter(x => !x.faint && !x.foes.length && (x.id === 'repel' && !x.mine || x.id === 'dive' && x.mine)); if (l.length > 1) bad.push(me); }
+  assert.deepEqual(bad, []);
+});
+test('người có chiêu móc chạm khiên bằng chiêu móc trước, không phải bằng khống chế nối theo sau', () => {
+  const d = match('support', 'Blitzcrank', ['Ornn', 'Vi', 'Lux', 'Jinx', null], ['Dr. Mundo', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']), by = (a, b) => meet(coreOf(data), a, b).gain.find(x => x.id === 'shrug')?.vs;
+  assert.doesNotMatch(whole(d), /Chiêu 3 bị nội tại của Dr\. Mundo chặn/); assert.deepEqual(by('Dr. Mundo', 'Blitzcrank'), ['Q']);
+  // Không có chiêu móc thì vẫn là khống chế nặng nhất.
+  assert.deepEqual(by('Dr. Mundo', 'Lux'), ['Q']); assert.deepEqual(by('Dr. Mundo', 'Ashe'), ['R']);
 });

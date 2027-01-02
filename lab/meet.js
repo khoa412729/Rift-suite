@@ -4,11 +4,16 @@ import {once, known, most, slowed, moved, yard, from} from './unit.js';
 import {isFrontline, lands} from './fight.js';
 import {measure} from './measure.js';
 import {hookOf} from './lane.js';
+import {attaches} from './aid.js';
 
 const has = (k, w) => k.f.has.has(w), of = (m, ...words) => m.kit.filter(k => words.some(w => has(k, w))), keys = l => l.map(k => k.key), sum = (l, f) => l.reduce((s, x) => s + f(x), 0), top = (l, f) => Math.max(0, ...l.map(f));
 const HARD = l => l.kind !== 'root' && !l.drag, NOCLEAR = ['knockup', 'push', 'pull', 'suppress'], DENY = {dodge: 1.6, blind: 1.3, thorns: 1.8}, DEEP = 0.12;
 /** Tướng cận chiến có chiêu lao tới. Chỉ tính quãng vượt quá tầm đánh: lao ngắn hơn thế thì vẫn phải đi bộ tới. */
 const comes = m => m.near ? Math.min(1, Math.max(0, m.gap - m.range) / 325) : 0;
+/** Chiêu lướt tới được địch, xa nhất đứng trước: chiêu chỉ nhảy về đồng đội thì không tính. */
+const leaps = m => m.moves.filter(x => !x.ally).sort((x, y) => y.range - x.range);
+/** Chiêu móc chạm trước, khống chế tầm gần chỉ nối theo sau: chiêu thật sự phải trúng là chiêu móc. */
+const firstHit = (core, m, key) => { const hook = hookOf(core, m.name); return hook?.then?.key === key ? hook.key : key; };
 /** Khống chế dùng được ngay khi địch lao tới: không cần lao theo, hoặc húc thẳng vào người vừa tới để đẩy ra. */
 const stopping = m => m.locks.filter(l => HARD(l) && l.key !== 'P' && (!l.dash || l.shove));
 const taken = {p: m => 100 / (100 + m.armor), m: m => 100 / (100 + m.mr), t: () => 1}, TYPES = Object.keys(taken);
@@ -17,10 +22,10 @@ const mix = now => { const core = yard(now); return once(core, 'usual mix', () =
 /** `a` có gì trước `b`. Trả về [mức, chiêu của a, chiêu của b, kiểu] hoặc null. */
 const FACETS = {
   // Khống chế của b bị chặn, bị miễn hoặc được giải. Khiên giảm gần hết sát thương thì chỉ chặn sát thương, không chặn khống chế (`deny`).
-  shrug(a, b) {
+  shrug(a, b, core) {
     const locks = b.locks.filter(l => l.key !== 'P');
     if (!locks.length) return null;
-    const rows = [...of(a, 'guard').filter(k => most(k.f, 'dr') < 80).map(k => ['guard', k, locks[0].w * (k.key === 'P' ? 0.6 : 1), [locks[0].key]]), ...of(a, 'immune').map(k => ['immune', k, sum(b.locks, l => l.w) * (k.key === 'R' ? 0.6 : 1), locks.map(l => l.key)]),
+    const rows = [...of(a, 'guard').filter(k => most(k.f, 'dr') < 80).map(k => ['guard', k, locks[0].w * (k.key === 'P' ? 0.6 : 1), [firstHit(core, b, locks[0].key)]]), ...of(a, 'immune').map(k => ['immune', k, sum(b.locks, l => l.w) * (k.key === 'R' ? 0.6 : 1), locks.map(l => l.key)]),
       ...of(a, 'cleanse').map(k => { const l = locks.find(x => !NOCLEAR.includes(x.kind)); return ['cleanse', k, l ? l.w * 0.6 : 0, l ? [l.key] : []]; })].filter(r => r[2] > 0).sort((x, y) => y[2] - x[2]);
     return rows.length ? [rows[0][2], [rows[0][1].key], rows[0][3], rows[0][0]] : null;
   },
@@ -30,7 +35,8 @@ const FACETS = {
     const rows = a.kit.map(k => { const how = Object.keys(DENY).find(w => has(k, w)) ?? (has(k, 'guard') && most(k.f, 'dr') >= 80 ? 'guard' : has(k, 'weaken') ? 'weaken' : has(k, 'drattack') ? 'drattack' : null); return how && {key: k.key, how, w: DENY[how] ?? (how === 'weaken' ? slowed(k.f) * lands(k.f) / 30 : how === 'guard' ? 1 : 0.5)}; }).filter(Boolean).sort((x, y) => y.w - x.w), part = b.deal.hits / b.deal.all;
     return rows.length && part > 0.45 ? [sum(rows, r => r.w) * (part - 0.45) * 2, [rows[0].key], [], rows[0].how] : null;
   },
-  stop(a, b) { const k = of(b, 'channel').filter(k => k.key !== 'P'), l = a.locks.filter(l => HARD(l) && !l.cond); return k.length && l.length ? [Math.min(1, sum(l, x => x.w)) * Math.min(1, 0.25 + b.deal.channel / b.deal.all), [l[0].key], keys(k)] : null; },
+  // Người đang bám vào đồng đội không thể bị nhắm tới: không ngắt, giữ chân hay áp sát được.
+  stop(a, b, core) { const k = of(b, 'channel').filter(k => k.key !== 'P'), l = a.locks.filter(l => HARD(l) && !l.cond); return k.length && l.length && !attaches(core, b.name) ? [Math.min(1, sum(l, x => x.w)) * Math.min(1, 0.25 + b.deal.channel / b.deal.all), [l[0].key], keys(k)] : null; },
   // Chặn đạn, hoặc không chịu sát thương từ ngoài một vòng tròn.
   wall(a, b) {
     const k = of(a, 'wall', 'reflect'), [ring] = of(a, 'guardfar', 'untargetfar'), shots = keys(of(b, 'bolt')).filter(x => x !== 'P').slice(0, 2);
@@ -48,10 +54,9 @@ const FACETS = {
     const u = mix(core), dot = (x, y) => TYPES.reduce((s, _, i) => s + x[i] * y[i], 0), deal = TYPES.map(k => a.deal[k] / a.deal.all), hurt = TYPES.map(k => taken[k](b));
     return [Math.log(dot(deal, hurt) * dot(u.deal, u.taken) / dot(deal, u.taken) / dot(u.deal, hurt)), [], [], a.deal.m > a.deal.p ? 'm' : 'p'];
   },
-  repel(a, b) { const l = stopping(a), w = comes(b) * sum(l, x => x.grip * (['push', 'knockup', 'polymorph'].includes(x.kind) ? 1.4 : 1)); return w ? [w, [l.sort((x, y) => y.grip - x.grip)[0].key], b.moves.map(m => m.key)] : null; },
-  // Người có chiêu móc bắt người bằng chiêu móc; khống chế tầm gần chỉ nối theo sau.
-  grab(a, b, core) { const l = a.locks.filter(HARD), hook = hookOf(core, a.name); return l.length ? [sum(l, x => x.w) * (b.stays ? 1 : 0.2) * (b.near ? 0.3 : 1), [hook?.then?.key === l[0].key ? hook.key : l[0].key], []] : null; },
-  dive: (a, b) => b.near || !comes(a) ? null : [comes(a) * (b.stays ? 1 : 0.35) * 5500 / b.bulk * Math.max(0.2, 1 - sum(stopping(b), l => l.grip) * 0.4), [[...a.moves].sort((x, y) => y.range - x.range)[0].key], []],
+  repel(a, b) { const l = stopping(a), w = comes(b) * sum(l, x => x.grip * (['push', 'knockup', 'polymorph'].includes(x.kind) ? 1.4 : 1)); return w ? [w, [l.sort((x, y) => y.grip - x.grip)[0].key], leaps(b).map(m => m.key)] : null; },
+  grab(a, b, core) { const l = a.locks.filter(HARD); return l.length && !attaches(core, b.name) ? [sum(l, x => x.w) * (b.stays ? 1 : 0.2) * (b.near ? 0.3 : 1), [firstHit(core, a, l[0].key)], []] : null; },
+  dive: (a, b, core) => b.near || !comes(a) || attaches(core, b.name) ? null : [comes(a) * (b.stays ? 1 : 0.35) * 5500 / b.bulk * Math.max(0.2, 1 - sum(stopping(b), l => l.grip) * 0.4), [leaps(a)[0].key], []],
 };
 export const FACET_IDS = Object.keys(FACETS);
 
@@ -59,7 +64,7 @@ export const FACET_IDS = Object.keys(FACETS);
 export const facets = (core, a, b) => compare(core, measure(core, a), measure(core, b));
 const compare = (core, x, y) => FACET_IDS.map(id => FACETS[id](x, y, core));
 /** Đơn vị: logit. Chép từ kết quả của lab/fit.mjs; đổi cách tính một điều ở trên thì phải khớp lại. */
-const WEIGHTS = {shrug: 1.22, evade: 0.34, ground: 1.98, deny: 2.03, stop: 1.66, wall: 1.96, steal: 0.75, silence: 1.31, outrange: 0.24, tank: 1.30, mshield: 1.25, suits: 5.53, repel: 0.64, grab: 0.08, dive: 0.16};
+const WEIGHTS = {shrug: 1.24, evade: 0.36, ground: 1.97, deny: 2.04, stop: 1.53, wall: 1.94, steal: 0.80, silence: 1.33, outrange: 0.24, tank: 1.31, mshield: 1.25, suits: 5.61, repel: 0.72, grab: 0.07, dive: 0.18};
 const SCALES = FACET_IDS.map(id => WEIGHTS[id]);
 const weigh = rows => { const out = []; rows.forEach((x, i) => { const w = x ? x[0] * SCALES[i] : 0; if (w) out.push({id: FACET_IDS[i], w, by: x[1], vs: x[2], how: x[3] ?? null}); }); return out; };
 const gains = (now, a, b) => { const core = from(now, a, b); return once(core, `gains ${a} ${b}`, () => weigh(facets(core, a, b))); };
@@ -106,6 +111,7 @@ const spare = (x, id, {by = [], how}) => how === 'true' || ['stop', 'repel'].inc
  * `faint`: chỉ đáng tính điểm, không đáng nêu thành lý do: chiêu cản đòn đánh khi `a` gây sát thương chủ yếu bằng chiêu, hoặc chiêu ngăn áp sát khi `a` cũng muốn đánh gần.
  * Địch thiếu thứ để trị mà chiêu dùng để trị vẫn có việc khác thì cũng vậy (`spare`).
  * Sát thương của `a` kém hợp mà không địch nào có giáp hay kháng phép cao thì cũng là `faint`.
+ * Địch ít chiêu cản áp sát mà tuyến sau vẫn khó áp sát là hai điều ngược nhau: điều nhẹ hơn cũng là `faint`.
  * `high`: giáp hoặc kháng phép của `a` cao thật, chỉ có ở điều về loại sát thương.
  * `skip`: các cặp "a|b" đã được ghi tay là a khắc b nên không tính lại.
  */
@@ -125,5 +131,7 @@ export function against(core, a, foes, skip = new Set()) {
       else if (list.length >= TEAM && holders(core, a, met, mine, id, base[id]) < 2) out.push({id, mine, w: w * sign, foes: [], partial: met.length < 5, how: base[id].how, by: base[id].by ?? [], ...mine && (id === 'repel' && x.near || spare(x, id, base[id])) ? {faint: true} : {}, none: !met.some(f => gains(core, ...mine ? [a, f.name] : [f.name, a]).some(g => g.id === id && g.w > 0))});
     }
   }
+  const [free, far] = [['repel', false], ['dive', true]].map(([id, mine]) => out.find(x => x.id === id && x.mine === mine && !x.foes.length));
+  if (free && far) (Math.abs(free.w) < Math.abs(far.w) ? free : far).faint = true;
   return out;
 }
