@@ -3,7 +3,7 @@ import {brief, cast, coreOf, keep, own} from './tell.js';
 import {COUNT, STORED, VERB, plant, spurred, zoneLine} from './fight.js';
 import {attaches} from '../../lab/aid.js';
 import {join} from './base.js';
-import {baitPlan, botPlan, bowPlan, chainOf, lanceOn, lanePlan, hookPlan, jugglePlan, lurkOf, pinchPlan, raidPlan, rallyPlan, rewindOf, roamPlan, shieldLane, stallPlan, tallyOf, tallyPlan} from '../../lab/lane.js';
+import {baitPlan, botPlan, bowPlan, chainOf, lanceOf, lanceOn, lanePlan, hookPlan, jugglePlan, lurkOf, pinchPlan, raidPlan, rallyPlan, rewindOf, roamPlan, shieldLane, stallPlan, tallyOf, tallyPlan} from '../../lab/lane.js';
 import {known} from '../../lab/unit.js';
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
@@ -273,7 +273,7 @@ function duoPlan(data, draft, across, {losing = false, even = losing, heard = ''
 /** Từ cấp 5, chiêu cuối khống chế bắn từ xa ở đường mình: nhắm ai, chờ chiêu gì, ai nối tiếp. */
 export function bowLine(data, draft, heard = '') {
   const p = own(data, draft.me) ? bowPlan(coreOf(data), draft, ['dragon', 'support'].includes(draft.lane) ? 'dragon' : draft.lane) : null;
-  if (!p) return lanceLine(data, draft, heard);
+  if (!p) return null;
   // Câu dạy riêng đã giao việc cho chiêu này thì thôi.
   if (new RegExp(`(?<!\\p{L})${p.key}(?!\\p{L})`, 'u').test(heard)) return null;
   const {key, kind, prey, slip, stop, mate} = p, act = `bắn ${key} ${VERB[kind]} ${prey}`, along = mate ? ` cùng ${mate}` : '';
@@ -282,10 +282,12 @@ export function bowLine(data, draft, heard = '') {
   return `Từ cấp 5, ${act} rồi dồn sát thương${along}.`;
 }
 /** Chiêu cuối chỉ gây sát thương mà bay khắp bản đồ: không có đường nào khác đáng giúp thì để dành kết liễu đối thủ của mình lúc họ chạy về trụ. */
-function lanceLine(data, draft, heard) {
+export function lanceLine(data, draft, heard) {
   const prey = own(data, draft.me) && !bowPlan(coreOf(data), draft) ? lanceOn(coreOf(data), draft) : null;
   return prey && !new RegExp(`(?<!\\p{L})${prey.key}(?!\\p{L})`, 'u').test(heard.replace(/\p{Lu}[\p{L}']*(?: đã| vừa)? (?:dùng|còn) [QWER](?!\p{L})|[QWER] của \p{Lu}[\p{L}']*/gu, '')) ? `Từ cấp 5, bắn ${prey.key} kết liễu ${prey.who} khi ${prey.who} thấp máu chạy về trụ: chiêu này bay xuyên qua lính.` : null;
 }
+/** Chiêu cuối đó đã dành để giúp đường khác thì không nối theo hỗ trợ nữa. */
+export const lanced = (data, draft) => Boolean(own(data, draft.me) && lanceOf(coreOf(data), draft.me) && bowPlan(coreOf(data), draft));
 /** Chiêu để rơi rìu phải bắt lại: bắt lúc nào, bỏ lúc nào. Ở chiều ngược lại thì nhắm chiêu vào chỗ rìu rơi. */
 export function juggleLine(data, draft, across, heard = '') {
   if (!own(data, draft.me)) return null;
