@@ -326,4 +326,8 @@ test('chiêu dính rồi mới nổ: câu nào bảo dùng cũng nối chiêu ch
   // Chiêu chạy nhanh hay tàng hình thì lúc vừa dùng là lúc khó trúng nhất.
   const say = (foe, heard = '') => laneLines(data, {me: 'Ezreal', lane: 'dragon'}, foe, {heard}).join(' ');
   assert.match(say("Kai'Sa"), /để dành W tới khi E của Kai'Sa đã hết/); assert.match(say("Kai'Sa", 'cấu rỉa bằng Q từ xa'), /Chỉ dùng W rồi Q khi E của Kai'Sa đã hết/); assert.match(say('Zeri'), /khi Zeri vừa dùng E thì dùng W rồi Q/);
+  // Còn chiêu lướt khác thì chờ cả hai, và không khẳng định là đã hết chiêu lướt.
+  assert.match(say('Aurora', 'cấu rỉa bằng Q từ xa'), /^Khi Aurora vừa dùng E và W, dùng W rồi Q của bạn: lúc đó Aurora khó né nhất\.$/); assert.match(say('Zeri', 'cấu rỉa bằng Q từ xa'), /^Khi Zeri vừa dùng E, dùng W rồi Q/);
+  // Chiêu nào cũng kích nổ được dấu của Ezreal: lính chỉ chắn chiêu chính.
+  assert.match(laneLines(data, {me: 'Ahri', lane: 'mid'}, 'Ezreal').join(' '), /lính chỉ chắn được Q/);
 });

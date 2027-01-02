@@ -98,7 +98,7 @@ function tradeLine({main, beat, rim, cage, slip, bulky, near, mute, reap, bleed,
   if (reap?.ripe) { const end = `Từ cấp 5, dùng ${reap.key} kết liễu ${foe} khi đủ ${COUNT[reap.ripe]} cộng dồn chảy máu`; return brief(...bulky && reap.pure ? [`${end}: chiêu này gây sát thương chuẩn, giáp không cản được.`] : [], `${end}.`); }
   if (reap) return bulky && reap.pure ? `Từ cấp 5, để dành ${reap.key} kết liễu ${foe}: chiêu này gây sát thương chuẩn, giáp của ${foe} không cản được.` : reap.grow ? `Từ cấp 5, để dành ${reap.key} kết liễu ${foe}: hạ gục bằng chiêu này thì bạn tăng máu vĩnh viễn.` : `Từ cấp 5, để dành ${reap.key} kết liễu ${foe} khi thấp máu.`;
   if (drips && !/chảy máu/.test(said)) return `Trao đổi ngắn rồi lùi lại: chịu đủ ${COUNT[drips.hits]} cộng dồn chảy máu thì ${foe} mạnh hẳn lên${drips.ult ? ` và ${drips.ult} kết liễu rất đau` : ''}.`;
-  if (stuck && !told(stuck.by)) return `Trúng ${stuck.by} của ${foe} thì lùi ra sau lính: chiêu này chỉ nổ khi bạn trúng thêm ${stuck.then} hoặc đòn đánh thường.`;
+  if (stuck && !told(stuck.by)) return `Trúng ${stuck.by} của ${foe} thì lùi ra sau lính ngay: trúng thêm một đòn là nổ, lính chỉ chắn được ${stuck.then}.`;
   if (!key) return null;
   return bulky && pure ? `Đánh đòn ${key} đầu, chờ một nhịp rồi đánh đòn thứ hai: đòn này gây sát thương chuẩn, giáp của ${foe} không cản được.` : `Trao đổi bằng ${key}: đánh đòn đầu, chờ một nhịp rồi đánh đòn thứ hai${pure ? ' gây sát thương chuẩn' : ''}, sau đó lùi lại.`;
 }
@@ -172,11 +172,12 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
 }
 
 /** Chiêu chính bay thẳng, hồi nhanh, lính chắn được thì cứ bắn mỗi khi trống; chiêu dính hồi lâu hơn thì để dành cho lúc đối thủ vừa hết chiêu lướt. */
-function openShot({main, latch, run, hide}, foe, slip, heard) {
-  const pair = cast({key: main.key, prime: latch}, slip), said = new RegExp(`(?<!\\p{L})${main.key}(?![\\p{L}'])(?! của \\p{Lu})`, 'u').test(heard.replace(/\p{Lu}[\p{L}']*(?: đã| vừa)? (?:dùng|còn) [QWER](?!\p{L})/gu, '')), free = `Dùng ${mine(main.key, slip)} mỗi khi không có lính chắn giữa`;
+function openShot({main, latch, run, hide, chase}, foe, slip, heard) {
+  // Còn chiêu lướt khác thì phải chờ cả chiêu đó.
+  const gone = [slip, ...chase.more], clash = gone.find(k => [main.key, latch].includes(k)), all = join(gone), pair = cast({key: main.key, prime: latch}, clash), said = new RegExp(`(?<!\\p{L})${main.key}(?![\\p{L}'])(?! của \\p{Lu})`, 'u').test(heard.replace(/\p{Lu}[\p{L}']*(?: đã| vừa)? (?:dùng|còn) [QWER](?!\p{L})/gu, '')), free = `Dùng ${mine(main.key, clash)} mỗi khi không có lính chắn giữa`;
   // Chạy nhanh hay tàng hình kéo dài vài giây: lúc vừa dùng là lúc khó trúng nhất, phải chờ hết.
   if (run || hide) return said ? `Chỉ dùng ${pair} khi ${slip} của ${foe} đã hết: chiêu này giúp ${foe} ${hide ? 'tàng hình' : 'chạy rất nhanh'}.` : `${free}, để dành ${latch} tới khi ${slip} của ${foe} đã hết.`;
-  return said ? `Khi ${foe} vừa dùng ${slip}, dùng ${pair}: ${foe} không còn chiêu lướt để né.` : brief(`${free}, khi ${foe} vừa dùng ${slip} thì dùng ${pair}.`, `${free}, để dành ${mine(latch, slip)} cho lúc ${foe} vừa dùng ${slip}.`);
+  return said ? `Khi ${foe} vừa dùng ${all}, dùng ${pair}: lúc đó ${foe} khó né nhất.` : brief(`${free}, khi ${foe} vừa dùng ${all} thì dùng ${pair}.`, `${free}, để dành ${mine(latch, clash)} cho lúc ${foe} vừa dùng ${all}.`);
 }
 /** Người đánh gần có chiêu ném làm chậm hồi rất nhanh (`lob`): cấu rỉa bằng nó cả buổi đi đường nên không phải đợi đối thủ hết chiêu lướt, chỉ phải tránh lính chắn và chiêu chặn. `brace`: chiêu bật quanh mình để hồi lại sát thương vừa chịu, `soak`: khống chế mà nội tại của mình chặn được. */
 function lobLines({lob, brace, soak, block, wall, slip}, foe, {heard, told, safe, duo, trade}) {
