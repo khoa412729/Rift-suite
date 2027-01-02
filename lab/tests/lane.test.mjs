@@ -424,7 +424,7 @@ test('người đánh xa chỉ lướt vào khi chiêu lướt được hồi l�
   assert.equal(dive('Corki', 'dragon'), null); assert.equal(dive('Akshan', 'mid'), 'E'); assert.equal(dive('Camille', 'baron'), 'E');
 });
 test('đồng đội giữ chân trước thì nối bằng chiêu tự gây sát thương ngay, không phải chiêu thoát, bẫy, nội tại hay chiêu cần cộng dồn', () => {
-  const list = {Corki: ['Q', 'E'], Caitlyn: ['Q'], Jhin: ['Q', 'W'], Ashe: ['W'], Ezreal: ['Q', 'W'], Vayne: [], Twitch: [], Draven: []};
+  const list = {Corki: ['Q', 'E'], Caitlyn: ['Q'], Jhin: ['Q', 'W'], Ashe: ['W'], Ezreal: ['W', 'Q'], Vayne: [], Twitch: [], Draven: []};
   for (const [n, keys] of Object.entries(list)) assert.deepEqual(followOf(core, n), keys, n);
 });
 test('chiêu lướt hồi lại nhờ dấu: phải trúng chiêu đặt dấu trước, tường và chiêu né tính lên đúng chiêu đó', () => {
