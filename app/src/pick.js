@@ -55,7 +55,7 @@ export function versus(data, name, lane, enemies) {
     else out.push({score: -w, text: `Bị ${c.by} khắc chế: ${why}.`, kind: 'countered', names: [c.by]});
     direct.add(`${c.by}|${c.vs}`);
   }
-  const core = coreOf(data), met = against(core, name, foes.map(([l, n]) => ({name: n, near: facing(l, lane) ? 1.5 : 1})), direct), pierced = new Set(met.filter(x => x.id === 'tank' && !x.mine && x.w < 0).flatMap(x => x.foes.map(f => f.name)));
+  const core = coreOf(data), met = against(core, name, foes.map(([l, n]) => ({name: n, lane: l, near: facing(l, lane) ? 1.5 : 1})), direct), pierced = new Set(met.filter(x => x.id === 'tank' && !x.mine && x.w < 0).flatMap(x => x.foes.map(f => f.name)));
   for (const found of met) {
     const x = clear(data, core, name, foes, found, pierced);
     const score = SCALE * Math.max(-MOST, cap(x.w, MOST));
@@ -73,7 +73,7 @@ function together(data, name, lane, allies, enemies) {
     if (at && (!s.bound || facing(at, lane))) { add(s.power * (facing(at, lane) ? 0.7 : 0.5), sentence(s.why), 'synergy'); known.add(other); }
   }
   // Cặp chưa có trong bảng thì Lab xét bộ chiêu của hai tướng; cặp sau chỉ tính một nửa cặp trước.
-  Object.entries(allies).filter(([, n]) => n && !known.has(n)).map(([l, n]) => ({l, x: combos(data, name, n, null, facing(l, lane))[0]})).filter(c => c.x)
+  Object.entries(allies).filter(([, n]) => n && !known.has(n)).map(([l, n]) => ({l, x: combos(data, name, n, null, [lane, l])[0]})).filter(c => c.x)
     .map(({l, x}) => ({score: x.w * (facing(l, lane) ? 0.6 : 0.4), text: x.text})).sort((a, b) => b.score - a.score).forEach((c, i) => add(c.score * 0.5 ** i, c.text, 'synergy'));
   for (const x of joins(coreOf(data), seats({[lane]: name})[0], seats(allies), seats(enemies))) { const [kind, text] = joinText[x.id](x); out.push({id: x.id, score: x.w, text, kind, part: x.part, ...x.id === 'melt' ? {fronts: x.who} : x.id === 'guard' ? {whom: x.whom, who: x.who} : {}, ...x.id === 'open' && !x.opens ? {locks: true} : {}}); }
   // Không mở được giao tranh thì phần đó chỉ là khống chế, đã có lý do khống chế thì gộp làm một.

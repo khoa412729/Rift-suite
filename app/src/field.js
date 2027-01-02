@@ -16,7 +16,8 @@ export const rushers = (data, plan) => [...new Set([...plan.guard?.rush ?? [], .
 /** Còn chiêu khống chế nào chưa có việc không: chiêu đã dặn giữ cho người áp sát khác thì không dùng trước lên người này được. */
 function spare(data, {guard, locks}, me) {
   if (locks === false) return false;
-  if (!data.core) return true;
+  // Tướng người chơi tự thêm chưa có bộ chiêu trong Core thì coi như còn chiêu.
+  if (!data.core?.champions[me]) return true;
   const used = [guard?.act, ...Object.values(guard?.acts ?? {}), ...guard?.keys ?? []].join(' ');
   return kitOf(coreOf(data), me).some(({key, f}) => key !== 'P' && Object.keys(LOCK).some(w => f.has.has(w)) && !new RegExp(`\\b${key}\\b`).test(used));
 }

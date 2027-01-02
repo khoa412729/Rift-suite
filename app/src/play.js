@@ -5,7 +5,7 @@ import {nextBuys, answerTo} from './build.js';
 import {handle, how, wave, stages, stageText, stageSpan, edgeOf, rhythm, botLane, laneCombo, offLane, outranged, adapt, lags} from './lab.js';
 import {WHERE, junglePath, jungleTalk, mapPlan, firstMinute} from './map.js';
 import {readTeam, peakOf, powerOf, rolesOf, gapsOf, ableToOpen, dutyOf, keptOf, goalAt} from './team.js';
-import {bond, combos, doable, withDeed} from './why.js';
+import {bond, combos, doable, withDeed, opensFirst} from './why.js';
 import {laneLine, pairLines, jungleReason, supportLine, untilOver, rideLines, rideLane, kitOffers, coreOf, splits, done} from './tell.js';
 import {diversOf} from '../../lab/clash.js';
 import {facePlan} from '../../lab/now.js';
@@ -308,7 +308,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   const across = LANES.filter(l => facing(l, draft.lane)).map(l => draft.enemies[l]).filter(Boolean);
   // Câu phối hợp không nhắc lại chiêu của đồng đội mà phần giao tranh vừa nói, và không giao việc khác cho chiêu đã dặn giữ lại.
   const saved = (lab ?? ride)?.lines.join(' ') ?? '', held = [...lab?.keys ?? [], ...[...saved.matchAll(/(?<!\p{L})giữ (?:([QWER]) và )?([QWER]) để/giu)].flatMap(x => [x[1], x[2]]).filter(Boolean)], keysOf = t => [...t.matchAll(/(?<![\p{L}'])[QWER](?![\p{L}'])/gu)].map(x => x[0]);
-  const pair = (x => x ? bond(x, me, lab ?? {}) : null)(Object.entries(draft.allies).flatMap(([l, n]) => combos(data, me, n, me, facing(l, draft.lane))).sort((a, b) => b.w - a.w).find(x => !start.includes(x.text) && !(x.id === 'proc' && start.some(l => /đòn để/.test(l))) && bond(x, me, lab ?? {}) && !(lab?.lead && x.who[0] === me && x.who[1] === lab.lead && x.to === lab.openBy) && !(['guard', 'stay'].includes(lab?.job) && /bạn áp sát/.test(x.text)) && !((lab?.nova || lab?.lance) && /bạn nối R/.test(bond(x, me, lab))) && !(lab && /^Bạn ngăn địch áp sát/.test(x.text)) && !(/^Bạn giữ chân/.test(x.text) && keysOf(x.text).some(k => saved.includes(`nối ${k} ngay`))) && !(x.text.startsWith('Bạn ') && keysOf(x.text).some(k => held.includes(k))) && !Object.values(draft.allies).some(n => x.text.startsWith(`${n} `) && keysOf(x.text).some(k => saved.includes(`${k} của ${n}`) || saved.includes(`${n} mở giao tranh bằng ${k}`)))));
+  const pair = (x => x ? bond(x, me, lab ?? {}) : null)(Object.entries(draft.allies).flatMap(([l, n]) => combos(data, me, n, me, [draft.lane, l])).sort((a, b) => b.w - a.w).find(x => !start.includes(x.text) && !(x.id === 'proc' && start.some(l => /đòn để/.test(l))) && bond(x, me, lab ?? {}) && !opensFirst(x, me, lab ?? {}) && !(['guard', 'stay'].includes(lab?.job) && /bạn áp sát/.test(x.text)) && !((lab?.nova || lab?.lance) && /bạn nối R/.test(bond(x, me, lab))) && !(lab && /^Bạn ngăn địch áp sát/.test(x.text)) && !(/^Bạn giữ chân/.test(x.text) && keysOf(x.text).some(k => saved.includes(`nối ${k} ngay`))) && !(x.text.startsWith('Bạn ') && keysOf(x.text).some(k => held.includes(k))) && !Object.values(draft.allies).some(n => x.text.startsWith(`${n} `) && keysOf(x.text).some(k => saved.includes(`${k} của ${n}`) || saved.includes(`${n} mở giao tranh bằng ${k}`)))));
   const power = powerOf(data, team), foe = powerOf(data, enemies);
 
   const mid = [style ? flank(style.goal) : 'Có mặt trước khi Rồng xuất hiện, không tới sau địch.'];

@@ -7,6 +7,7 @@ import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
 import {gankPlan, lurkOf, reapOf, trapOf, zoneOf} from '../../lab/lane.js';
 import {clashPlan} from '../../lab/clash.js';
+import {DRIFT} from '../../lab/fight.js';
 import {known} from '../../lab/unit.js';
 import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats, scoutOf} from '../../lab/epic.js';
 import {brief, cast, kitOffers} from './tell.js';
@@ -88,7 +89,7 @@ function gankCall(data, {me, lane, enemies}, mate, said) {
   if (theirs?.zone) return short([...mine && mine.kind !== 'push' ? [`${when}: ${mate} đặt ${theirs.key} trước, bạn ${mine.then ? `dùng ${mine.key} kéo mục tiêu vào vùng` : `dùng ${cast(mine)} giữ mục tiêu trong vùng`}.`] : [], `${when}: ${mate} đặt ${theirs.key} trước, bạn dồn sát thương ngay khi mục tiêu bị ${VERB[theirs.kind].replace('làm ', '')}.`, `${when}: ${mate} đặt ${theirs.key} trước, bạn nối tiếp.`]);
   // Khống chế tầm gần của người có chiêu móc chỉ với tới sau khi đã kéo.
   const pull = mine?.then && `kéo bằng ${mine.key} rồi nối ${mine.then.key}`;
-  if (lead === 'mate') return short((mine?.set ? [`đặt bẫy ${mine.key} ngay dưới chân mục tiêu`, `đặt bẫy ${mine.key} nối tiếp`] : [mine ? pull ? pull : mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${cast(mine)} nối tiếp` : 'dồn sát thương ngay sau đó']).map(act => `${when}: ${mate} dùng ${cast(theirs)} trước, bạn ${act}.`));
+  if (lead === 'mate') return short((mine?.set ? [...DRIFT.includes(theirs.kind) ? [`đặt bẫy ${mine.key} ngay trên hướng mục tiêu đang đi`, `đặt bẫy ${mine.key} chặn hướng đi`] : [`đặt bẫy ${mine.key} ngay dưới chân mục tiêu`], `đặt bẫy ${mine.key} nối tiếp`] : [mine ? pull ? pull : mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${cast(mine)} nối tiếp` : 'dồn sát thương ngay sau đó']).map(act => `${when}: ${mate} dùng ${cast(theirs)} trước, bạn ${act}.`));
   const acts = hush ? [`dùng ${hush} câm lặng ${foe} rồi dùng ${cast(mine)}`, `dùng ${hush} câm lặng rồi dùng ${cast(mine)}`] : pull ? [pull, `kéo bằng ${mine.key}`] : mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [mine.set ? `đặt bẫy ${mine.key}` : `dùng ${cast(mine)}`], ends = [theirs ? `dùng ${cast(theirs)} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
   return short(ends.flatMap(end => acts.map(act => `${when}: bạn ${act}${pull ? '' : ' trước'}, ${mate} ${end}.`)));
 }

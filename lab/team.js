@@ -18,7 +18,7 @@ const EVEN = 0.45, USUAL = 0.86, skew = (magic, physical) => 43 * (magic / (magi
 const damage = l => ({magic: sum(l, r => deal(r) * r.magic), physical: sum(l, r => deal(r) * (1 - r.magic))});
 
 /** Có chiêu khống chế cả nhóm. */
-const gathers = (core, name) => kitOf(core, name).some(({f}) => f.has.has('group') && !f.has.has('cond') && Object.keys(LOCK).some(w => f.has.has(w)));
+const gathers = (core, name) => known(core, name) && kitOf(core, name).some(({f}) => f.has.has('group') && !f.has.has('cond') && Object.keys(LOCK).some(w => f.has.has(w)));
 /** Hạ được tướng đỡ đòn: sát thương đều lên người bền, hoặc có chiêu giảm giáp, kháng phép. */
 export const melts = (core, name, lane) => known(core, name) && (bites(role(core, name, lane)) > 0.2 || kitOf(core, name).some(({f}) => f.has.has('shred') || f.has.has('mshred')));
 /** Giáp (`p`) hoặc kháng phép (`m`) của tướng này thấp hơn mức thường của các tướng. */

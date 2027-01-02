@@ -63,7 +63,7 @@ export function factsText(data, draft, {red = null} = {}) {
   for (const at of [us, them]) for (const s of data.synergies) if (names(at).includes(s.a) && names(at).includes(s.b) && (!s.bound || facing(...[s.a, s.b].map(n => LANES.find(l => at[l] === n))))) vs.push(`- ${at === us ? 'Đội ta' : 'Đội địch'}: ${s.why}.`);
   if (me) {
     for (const l of LANES) if (facing(l, lane) && them[l]) { const tip = data.duels.find(([a, b]) => a === me && b === them[l])?.[2]; vs.push(`- Đấu đường với ${them[l]}: ${tip ?? duel(data, me, them[l], lane)}`); }
-    for (const l of LANES) if (draft.allies[l]) { const n = draft.allies[l], [best] = combos(data, me, n, null, facing(l, lane)); if (best) vs.push(`- Phối hợp với ${n}: ${best.text}`); }
+    for (const l of LANES) if (draft.allies[l]) { const n = draft.allies[l], [best] = combos(data, me, n, null, [lane, l]); if (best) vs.push(`- Phối hợp với ${n}: ${best.text}`); }
   }
   out.push(box('TƯƠNG TÁC', [...new Set(vs)]));
 

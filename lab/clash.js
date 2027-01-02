@@ -37,7 +37,7 @@ export function goOf(core, me) {
 }
 /** Chiêu giúp một tướng thoát khỏi người đang áp sát: chiêu thường dùng được trước, chiêu phải đủ điều kiện mới lướt xét sau, chiêu cuối xét cuối. */
 export function fleeOf(core, who) {
-  const rows = own(kitOf(core, who)).filter(({f}) => exits(f)).map(({key, f}) => ({key, w: (key === 'R' ? 100 : 0) + (has(f, 'cond') ? 50 : 0) + coolOf(f)}));
+  const rows = own(kitOf(core, who)).filter(({f}) => exits(f) && !has(f, 'transform')).map(({key, f}) => ({key, w: (key === 'R' ? 100 : 0) + (has(f, 'cond') ? 50 : 0) + coolOf(f)}));
   return rows.sort((a, b) => a.w - b.w)[0]?.key ?? null;
 }
 

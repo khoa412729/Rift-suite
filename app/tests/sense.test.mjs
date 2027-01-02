@@ -1011,3 +1011,41 @@ test('bẫy đặt dưới đất không mở đầu cho đồng đội: đồng
   // Chiêu bắn ra thì vẫn mở đầu được.
   assert.match(say('Ashe'), /Bạn khống chế bằng chiêu cuối, Swain dùng chiêu 3 trói nối tiếp/);
 });
+test('chiêu đồng đội dùng để mở giao tranh thì đi trước chiêu của mình, không nối theo sau và không giữ cho người khác', () => {
+  const d = {...[...Array(200).keys()].map(i => randomDraft(i + 516, {full: true})).find(x => x.lane === 'jungle'), me: "Cho'Gath"}, said = every(d);
+  assert.match(said, /Để Sion mở giao tranh bằng chiêu cuối/); assert.match(said, /Sion mở giao tranh bằng chiêu cuối, bạn nối chiêu 1 ngay sau đó/); assert.doesNotMatch(said, /Cho'Gath khống chế cả nhóm bằng chiêu 1, Sion nối chiêu cuối|bạn khống chế[^.]*Sion nối chiêu cuối/i);
+  for (const me of ["Cho'Gath", 'Camille']) for (const x of drafts(me, 'baron', 40)) {
+    const text = every(x), [, who, key] = text.match(/Để (\p{Lu}[^.]*?) mở giao tranh bằng (chiêu (?:\d|cuối)), sau đó/u) ?? [];
+    if (who) assert.doesNotMatch(text, new RegExp(`(?:${me}|[Bb]ạn) [^.]*, ${who} nối ${key}|Để ${who} dùng ${key} giữ chân`), x.id);
+  }
+});
+test('Kalista đi đường Baron không có ai để kéo: không chờ chiêu cuối của Kalista, không tính là khống chế cả nhóm trong hang', () => {
+  const at = foes => every(match('baron', 'Camille', team('-,Vi,Orianna,Jinx,Lulu'), team(foes))), bound = /Kalista(?: [^.]*)? dùng chiêu cuối|Kalista đã dùng chiêu cuối|Không tụ trong hang: [^.]*Kalista/;
+  assert.doesNotMatch(at('Kalista,Lee Sin,Ahri,Ashe,Nami'), bound); assert.match(at('Garen,Lee Sin,Ahri,Kalista,Leona'), bound);
+});
+test('hỗ trợ gặp Yuumi: không bảo bắt người đang bám vào đồng đội', () => {
+  for (const me of ['Braum', 'Blitzcrank', 'Bard', 'Alistar', 'Amumu']) { const t = every(match('support', me, team('Ornn,Poppy,Orianna,Jinx,-'), team('Garen,Warwick,Ahri,Ashe,Yuumi'))); assert.doesNotMatch(t, /[Bb]ắt Yuumi|ngắt được chiêu cuối của Yuumi|Yuumi áp sát/, me); assert.match(t, /Không nhắm được Yuumi khi Yuumi bám vào đồng đội/, me); }
+});
+test('tăng được tốc độ đánh cho Master Yi thì vẫn theo sau Master Yi, không bảo đứng cạnh người tự lao vào', () => {
+  const lulu = every(match('support', 'Lulu', team('Ornn,Master Yi,Orianna,Jhin,-'), team("Garen,Lee Sin,Ahri,Kai'Sa,Nami")));
+  assert.match(lulu, /Bảo vệ Master Yi/); assert.match(lulu, /Đi ngay sau Master Yi/); assert.doesNotMatch(lulu, /Đứng cạnh Master Yi/);
+});
+test('Olaf ở cùng đường: nói rõ chiêu nào sẽ phí khi Olaf miễn khống chế, không chen câu đó vào giao tranh nhắm người khác', () => {
+  const camille = match('baron', 'Camille', team('-,Vi,Orianna,Jinx,Lulu'), team("Olaf,Lee Sin,Ahri,Kai'Sa,Nami"));
+  assert.match(ready(camille), /Từ cấp 5, không dùng chiêu 3 lên Olaf khi Olaf dùng chiêu cuối: chiêu này miễn khống chế/);
+  assert.equal(ready(camille).match(/miễn khống chế/g).length, 1);
+});
+test('chiêu ngắt chiêu cuối chỉ có một việc: câu đầu trận về người khác không dùng chiêu đó', () => {
+  for (const d of Array.from({length: 120}, (_, i) => ({...randomDraft(i, {full: true}), id: i}))) {
+    const p = makePlan(data, d), fight = p.phases.find(x => x.id === 'fight').lines.join(' '), [, key, who] = fight.match(/[Gg]iữ ([QWER]) để ngắt R của ([^.,]+)/u) ?? [];
+    if (who) for (const t of p.threats) if (t.name !== who) assert.ok(!new RegExp(`^(?:Giữ|Dùng) ${key} để `).test(t.tip ?? ''), `#${d.id} ${d.me}: ${t.tip}`);
+  }
+});
+test('bẫy nối theo khống chế: mục tiêu còn di chuyển thì đặt trước hướng đi, đứng yên thì đặt dưới chân', () => {
+  const at = (jungle, support) => every(match('dragon', 'Caitlyn', ['Garen', jungle, 'Lux', null, support], ['Darius', 'Lee Sin', 'Ahri', 'Jinx', 'Nami']));
+  assert.match(at('Vi', 'Lulu'), /Lulu khống chế bằng chiêu 2, (?:bạn|Caitlyn) đặt bẫy chiêu 2 ngay trên hướng địch đang đi/); assert.match(at('Warwick', 'Nautilus'), /Warwick dùng chiêu 3 trước, bạn đặt bẫy chiêu 2 chặn hướng đi/);
+  assert.match(at('Vi', 'Morgana'), /Morgana khống chế bằng chiêu 1, (?:bạn|Caitlyn) đặt bẫy chiêu 2 nối tiếp/); assert.doesNotMatch(at('Fiddlesticks', 'Lulu'), /Fiddlesticks dùng chiêu 1 trước, bạn đặt bẫy chiêu 2 (?:ngay dưới chân|nối tiếp)/);
+});
+test('Yunara biến hình rồi mới lướt được: không bảo chờ chiêu cuối của Yunara rồi mới khống chế', () => {
+  for (const [me, lane] of [['Brand', 'mid'], ['Ahri', 'mid'], ['Camille', 'baron'], ['Blitzcrank', 'support']]) assert.doesNotMatch(every(match(lane, me, team('Ornn,Vi,Orianna,Jinx,Nami').map((n, i) => LANES[i] === lane ? null : n), team('Garen,Lee Sin,Syndra,Yunara,Lulu'))), /(?:khi|[Cc]hờ) Yunara (?:đã )?dùng chiêu cuối/, me);
+});

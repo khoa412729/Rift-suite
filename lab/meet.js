@@ -1,7 +1,7 @@
 // Hai tướng ở hai đội gặp nhau: ai có lợi, nhờ chiêu nào. Mỗi điều dưới đây là một câu hỏi về dữ kiện chiêu của cả hai bên,
 // trả lời bằng một con số kèm tên chiêu gây ra. Trọng số của từng điều được khớp với các cặp khắc chế đã đối chiếu (lab/fit.mjs).
-import {once, known, most, slowed, moved, yard, from} from './unit.js';
-import {isFrontline, lands} from './fight.js';
+import {once, known, kitOf, most, slowed, moved, yard, from} from './unit.js';
+import {isFrontline, lands, sworn} from './fight.js';
 import {measure} from './measure.js';
 import {hookOf} from './lane.js';
 import {attaches} from './aid.js';
@@ -104,6 +104,8 @@ const plated = (core, a, type) => taken[type](measure(core, a)) < mix(core).take
 const hard = (core, side) => { const l = side.filter(f => plated(core, f.name, f.how)); return l.length ? {foes: l, how: l[0].how} : {faint: true}; };
 /** Địch thiếu thứ `id` để mình trị, nhưng thứ dùng để trị vẫn có giá trị như thường: khống chế mạnh dùng được lên mọi người, sát thương chuẩn cũng đau với người mỏng. */
 const spare = (x, id, {by = [], how}) => how === 'true' || ['stop', 'repel'].includes(id) && by.length > 0 && by.every(k => x.locks.some(l => l.key === k && HARD(l)));
+/** Chiêu cần đồng đội đã kết ước (`oath`) mà người dùng không đi đường Rồng hay hỗ trợ thì không có ai để dùng cùng. `f.lane` chỉ có khi đã biết đường. */
+const idle = (core, f, keys) => [keys].flat().some(key => key && kitOf(core, f.name).some(k => k.key === key && !sworn(k.f, f.lane)));
 /**
  * `a` gặp cả đội `foes` ([{name, near}], `near` là mức tiếp xúc: cùng đường thì lớn hơn). Mỗi kết quả là một điều `a` có trước địch (`mine`) hoặc địch có trước `a`,
  * `w` dương là có lợi cho `a`, tính phần hơn kém so với gặp một đội bình thường. `foes` là những địch gây ra; để trống nghĩa là địch thiếu thứ đó:
@@ -122,7 +124,7 @@ export function against(core, a, foes, skip = new Set()) {
     // Loại sát thương hợp hay không là một điều nhìn từ hai phía: cặp đã ghi tay ở phía nào thì cũng thôi nhắc ở phía kia.
     const told = (id, f) => id === 'suits' && skip.has(mine ? `${f.name}|${a}` : `${a}|${f.name}`);
     const list = met.filter(f => !skip.has(mine ? `${a}|${f.name}` : `${f.name}|${a}`)), rows = {}, base = usual(core, a)[mine], reach = l => sum(l, f => f.near), sign = mine ? 1 : -1;
-    for (const f of list) for (const g of gains(core, ...mine ? [a, f.name] : [f.name, a])) if (!told(g.id, f)) (rows[g.id] ??= []).push({name: f.name, w: g.w * f.near, by: g.by, vs: g.vs, how: g.how});
+    for (const f of list) for (const g of gains(core, ...mine ? [a, f.name] : [f.name, a])) if (!told(g.id, f) && !idle(core, f, mine ? g.vs : g.by)) (rows[g.id] ??= []).push({name: f.name, w: g.w * f.near, by: g.by, vs: g.vs, how: g.how});
     for (const id of FACET_IDS) {
       const l = (rows[id] ?? []).sort((x, y) => y.w - x.w), w = sum(l, x => x.w) - (base[id]?.w ?? 0) * reach(list.filter(f => !told(id, f))), side = l.filter(x => x.w * w > 0 && Math.abs(x.w) > Math.abs(l[w > 0 ? 0 : l.length - 1].w) * 0.25);
       if (Math.abs(w) < 0.02 || !list.length) continue;

@@ -5,6 +5,8 @@ import {activeStats, once, known, kitOf, most, mid, perHit, speedBonus, slowed, 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
 export const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
 /** Mất hẳn quyền điều khiển: ngắt được cả lượt lao vào. */
+/** Bị khống chế mà vẫn di chuyển: bỏ chạy, đi về phía người dùng chiêu, hoặc tự đi. Chưa nguồn nào của Tốc Chiến ghi bẫy mất bao lâu mới kích hoạt, nên bẫy đặt trước hướng đi: nhanh hay chậm đều trúng. */
+export const DRIFT = ['fear', 'charm', 'polymorph'];
 export const HARD = ['suppress', 'stun', 'knockup', 'charm', 'fear', 'taunt', 'sleep', 'polymorph'];
 /** Chiêu làm đòn đánh mất tác dụng. Chỉ đáng kể với tướng sống nhờ đòn đánh. */
 const DENY = {dodge: 1.6, blind: 1.3, thorns: 1.5, weaken: 0.8, guard: 1.3};
