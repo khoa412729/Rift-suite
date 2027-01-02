@@ -1144,3 +1144,5 @@ Một đề được sửa: đề 28 lúc đầu để Lulu ở cả hai đội,
 - Lối chơi: Fiddlesticks nay được tính là tướng mở giao tranh được khi chọn tướng và khi đọc đội hình, không còn được khen là bảo vệ đồng đội.
 
 Ba đề được sửa, một đề bỏ. Đề 7 lúc đầu hỏi cả một người đi đường giữa không ở đường đang gank, nay là Xin Zhao đi rừng. Đề 26 lúc đầu tính cả chiêu cuối là chiêu bị ngắt, và có một trận để Ahri ở cả hai đội; nay chỉ tính chiêu 2. Đề 28 nhận thêm mốc "phút 3" là đầu trận. Đề 21 (giữ sát thương chờ chiêu cuối của Zilean, Kayle) bỏ vì Fiddlesticks gây sát thương cả nhóm, không kết liễu một người.
+
+Năm đề của tướng khác cũng được sửa (Alistar 20, Bard 15, Blitzcrank 21, Brand 23, Braum 21): các đề này dạy giữ khống chế để ngắt chiêu cuối của Fiddlesticks, điều nay biết là không làm được. Chúng hỏi Nunu & Willump thay vào.

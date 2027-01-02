@@ -494,7 +494,8 @@ test('mỗi chiêu khống chế một việc: mục Dành chiêu cho ai ngắt 
   const cho = match('baron', "Cho'Gath", team('-,Amumu,Syndra,Jinx,Nami'), team('Garen,Rammus,Ahri,Miss Fortune,Soraka')), all = whole(cho);
   assert.match(all, /Giữ chiêu 2 để ngắt chiêu cuối của Miss Fortune/); assert.doesNotMatch(all, /Giữ chiêu 1 để ngắt/);
   assert.deepEqual(stops(match('support', 'Braum', team('Urgot,Rek\'Sai,Kassadin,Zeri,-'), team('Garen,Amumu,Fiddlesticks,Kalista,Lulu'))), []);
-  for (const me of ['Braum', 'Bard']) { const said = whole(match('support', me, team('Ornn,Vi,Lux,Jinx,-'), team('Garen,Fiddlesticks,Ziggs,Ashe,Soraka'))); assert.doesNotMatch(said, /chiêu cuối để ngắt chiêu 2 của Fiddlesticks/, me); if (me === 'Bard') assert.match(said, /ngắt chiêu cuối của Fiddlesticks/); }
+  for (const me of ['Braum', 'Bard']) { const said = whole(match('support', me, team('Ornn,Vi,Lux,Jinx,-'), team('Garen,Fiddlesticks,Ziggs,Ashe,Soraka'))); assert.doesNotMatch(said, /chiêu cuối để ngắt chiêu 2 của Fiddlesticks|ngắt chiêu cuối của Fiddlesticks/, me); }
+  assert.match(whole(match('support', 'Bard', team('Ornn,Vi,Lux,Jinx,-'), team('Garen,Nunu & Willump,Ziggs,Ashe,Soraka'))), /ngắt chiêu cuối của Nunu & Willump/);
   assert.deepEqual(stops(match('support', 'Bard', team('Ornn,Vi,Lux,Jinx,-'), team('Garen,Rammus,Aurelion Sol,Ashe,Soraka'))), []);
   assert.deepEqual(stops(camille('-,Vi,Orianna,Jinx,Lulu', 'Garen,Lee Sin,Ahri,Samira,Nami')), []);
   const bad = [];
@@ -506,7 +507,7 @@ test('mỗi chiêu khống chế một việc: mục Dành chiêu cho ai ngắt 
 });
 test('chiêu móc đang giữ để ngắt thì không câu nào bảo kéo người khác', () => {
   const bad = []; let met = 0;
-  for (const d of [match('support', 'Blitzcrank', team('Ornn,Vi,Orianna,Miss Fortune,-'), team('Garen,Fiddlesticks,Ziggs,Kalista,Lulu')), ...drafts('Blitzcrank', 'support', 60)]) {
+  for (const d of [match('support', 'Blitzcrank', team('Ornn,Vi,Orianna,Miss Fortune,-'), team('Garen,Nunu & Willump,Ziggs,Kalista,Lulu')), ...drafts('Blitzcrank', 'support', 130)]) {
     const p = plan(d); if (!p.halt || p.halt.by !== p.reel.key || p.job === 'open') continue;
     met++; for (const l of matchOf(d).plan.phases.find(x => x.id === 'fight').lines) if (/[Kk]éo trúng|kéo \S+ (?:về|khi|ngay)/.test(l)) bad.push(l);
   }
