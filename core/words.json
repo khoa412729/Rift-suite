@@ -282,6 +282,7 @@
  "rewind": "đưa mình về đúng chỗ đã đứng số giây này trước đó, hồi thêm theo phần máu vừa mất; sát thương nổ ở chỗ quay về",
  "brew": "đánh dấu trước từ xa; chỉ đòn hay chiêu trúng sau từng này giây mới khống chế, trúng sớm hơn thì chỉ làm chậm",
  "ambush": "chỉ lướt tới mục tiêu khi dùng lúc đang tàng hình",
+ "latch": "dính lên tướng trúng đầu tiên trong số giây này, tự nó chưa gây sát thương: chính mình đánh trúng người đó thêm một lần thì mới nổ",
  "recoil": "lướt ngược hướng nhắm: chỉ để giữ khoảng cách, không áp sát được",
  "recall": "có lượt hai do mình bấm, kéo chiêu quay về trúng thêm lần nữa, mạnh hơn khi mục tiêu ít máu",
  "anyhit": "chiêu và đòn đánh thường đều được tính là một đòn",

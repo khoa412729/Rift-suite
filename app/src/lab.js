@@ -6,7 +6,7 @@ import {combos} from './why.js';
 import {armed, cast, coreOf, keep} from './tell.js';
 import {known} from '../../lab/unit.js';
 import {swings} from '../../lab/role.js';
-import {hookOf, followOf, setOf, zoneOf} from '../../lab/lane.js';
+import {hookOf, followOf, latchOf, setOf, zoneOf} from '../../lab/lane.js';
 
 /** Khống chế làm mất hoàn toàn quyền điều khiển, ngắt được chiêu đang vận. Trói và giam thì không ngắt được. */
 const STOPS = ['suppress', 'stasis', 'banish', 'knockup', 'stun', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'pull', 'push'];
@@ -299,7 +299,7 @@ export function botLane(data, me, lane, mate, foes, marks) {
 export function laneCombo(data, me, mate, kept = false, skip = []) {
   const [best] = combos(data, me, mate, me).filter(x => !skip.includes(x.id)), lock = n => top(locksOf(data, n, {not: ['cond', 'push']}).filter(([s]) => s !== 'R'), 1)[0], hook = n => data.core?.champions[n] ? (x => x?.then && {key: x.key, then: x.then.key})(hookOf(coreOf(data), n)) : null, mine = lock(me), theirs = lock(mate), pull = hook(me), follow = known(data.core ? coreOf(data) : null, me) ? followOf(coreOf(data), me) : [];
   if (best && kept && best.alone && best.who[0] === me) return best.alone;
-  const after = `bạn ${follow.length ? `dùng ${follow.join(' và ')}` : 'dồn sát thương'} ngay sau đó.`;
+  const after = `bạn ${follow.length ? `dùng ${follow.join(follow[0] === latchOf(coreOf(data), me) ? ' rồi ' : ' và ')}` : 'dồn sát thương'} ngay sau đó.`;
   // Đồng đội giữ chân trước: nói rõ bạn nối bằng chiêu nào.
   const line = best?.id === 'hold' && follow.length ? best.text.replace(/ để bạn dồn sát thương\.$/, `, ${after}`) : best?.text;
   // Ở đường, cặp chiêu cần chiêu cuối chỉ dùng được từ cấp 5.
