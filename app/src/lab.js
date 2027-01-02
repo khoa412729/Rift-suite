@@ -6,7 +6,7 @@ import {combos} from './why.js';
 import {armed, cast, coreOf, keep} from './tell.js';
 import {known} from '../../lab/unit.js';
 import {swings} from '../../lab/role.js';
-import {hookOf, followOf, latchOf, setOf, zoneOf} from '../../lab/lane.js';
+import {cageOf, hookOf, followOf, latchOf, setOf, trapOf, zoneOf} from '../../lab/lane.js';
 
 /** Khống chế làm mất hoàn toàn quyền điều khiển, ngắt được chiêu đang vận. Trói và giam thì không ngắt được. */
 const STOPS = ['suppress', 'stasis', 'banish', 'knockup', 'stun', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'pull', 'push'];
@@ -65,6 +65,10 @@ const plantOf = (data, n) => data.core && known(coreOf(data), n) ? zoneOf(coreOf
 /** Những khống chế gỡ được. Hất tung thì chỉ tự gỡ được cho mình. */
 const FREED = ['stun', 'root', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'suppress'];
 /** Mỗi luật: `by` là chiêu của mình, `vs` là chiêu của họ mà nó xử lý được; `w` là trọng số khi tính gợi ý. */
+/** Chiêu cuối nhốt người thì không phải đợi người đó dùng chiêu né; bẫy đặt sẵn cũng vậy. */
+const jail = (data, n) => data.core ? cageOf(coreOf(data), n) : null;
+/** Bẫy đặt dưới đất: đặt sẵn từ trước, không phải chiêu khống chế bắn ra khi cần. */
+const laid = (data, n) => data.core?.champions[n] ? trapOf(coreOf(data), n)?.key ?? null : null;
 // Chiêu thường của địch thì ngắt bằng chiêu thường, giữ chiêu cuối cho việc lớn hơn. Vùng phải đặt trước vài giây thì không kịp ngắt.
 const RULES = [
   {id: 'stop', w: 0.5, by: (d, a, b) => { const rows = [...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))].filter(([s]) => s !== plantOf(d, a)), cheap = slots(d, b, ['channel']).includes('R') ? [] : rows.filter(([s, f]) => s !== 'R' && !f.has('cond')); return top(cheap.length ? cheap : rows, 1); }, vs: (d, b) => slots(d, b, ['channel'])},
@@ -74,7 +78,7 @@ const RULES = [
   {id: 'wall', w: 0.4, by: (d, a) => slots(d, a, ['wall']), vs: shotsOf},
   {id: 'immune', w: 0.6, by: (d, a) => slots(d, a, ['immune']), vs: (d, b) => orPassive(d, b, top(locksOf(d, b, {not: []})))},
   {id: 'cleanse', w: 0.6, by: (d, a) => slots(d, a, ['cleanse']), vs: (d, b, a) => orPassive(d, b, top(locksOf(d, b, {not: ['push', 'pull', ...slots(d, a, ['ally']).length ? ['knockup'] : []], kinds: FREED})), FREED)},
-  {id: 'evade', w: 0.35, by: (d, a) => kit(d, a).filter(([s, f]) => f.has('untouchable') && !(s === 'R' && f.has('dash'))).map(([s]) => s).slice(0, 1), vs: (d, b) => top(locksOf(d, b), 1)},
+  {id: 'evade', w: 0.35, by: (d, a) => kit(d, a).filter(([s, f]) => f.has('untouchable') && !(s === 'R' && f.has('dash'))).map(([s]) => s).slice(0, 1), vs: (d, b) => top(locksOf(d, b).filter(([s, f]) => !f.has('trap') && ![jail(d, b), laid(d, b)].includes(s)), 1)},
   {id: 'hold', w: 0.5, by: (d, a) => slots(d, a, ['lock']), vs: () => [], ok: (d, a, b) => flying(d, b)},
   {id: 'outlast', w: 0.5, by: (d, a) => slots(d, a, ['undying']), vs: (d, b) => slots(d, b, ['finish'])},
   {id: 'far', w: 0.4, by: (d, a) => slots(d, a, ['far']), vs: () => [], ok: (d, a, b) => has(d, b, 'ranged') && (has(d, b, 'dps') || has(d, b, 'burst') || has(d, b, 'poke'))},
@@ -116,8 +120,8 @@ export function tipFor(x, a, b, who) {
   const its = passive ? `nội tại của ${a}` : `${by} của ${a}`;
   return {
     stop: () => `${upper(vs)} của bạn dễ bị ${its} ngắt.`, guard: () => `${upper(vs)} của bạn bị ${its} chặn.`, wall: () => `${upper(vs)} của bạn bị ${its} chặn.`, ground: () => `${upper(vs)} của bạn bị ${its} chặn.`,
-    deny: () => x.how === 'weaken' ? `Đòn đánh của bạn yếu đi khi trúng ${its}.` : x.how === 'blind' ? `Đòn đánh của bạn trượt khi trúng ${its}.` : `Ngừng đánh thường khi ${its} đang hoạt động.`,
-    immune: () => passive ? `${upper(its)} chặn khống chế đầu tiên của bạn.` : `Khống chế không có tác dụng khi ${its} hoạt động.`, cleanse: () => `Giữ thêm một khống chế cho lúc ${a} đã dùng ${by}.`, evade: () => `Chờ ${a} dùng ${by} rồi mới ${x.plant ? 'đặt' : 'dùng'} ${vs} của bạn.`,
+    deny: () => x.how === 'weaken' ? `Bạn đánh chậm lại khi trúng ${its}.` : x.how === 'blind' ? `Đòn đánh của bạn trượt khi trúng ${its}.` : `Ngừng đánh thường khi ${its} đang hoạt động.`,
+    immune: () => passive ? `${upper(its)} chặn khống chế đầu tiên của bạn.` : `Khống chế không có tác dụng khi ${its} hoạt động.`, cleanse: () => x.few ? `Chờ ${a} dùng ${by} rồi mới khống chế: chiêu này xóa khống chế.` : `Giữ thêm một khống chế cho lúc ${a} đã dùng ${by}.`, evade: () => `Chờ ${a} dùng ${by} rồi mới ${x.plant ? 'đặt' : 'dùng'} ${vs} của bạn.`,
     hold: () => `Khó thoát khỏi ${its}: không đứng một mình.`, save: () => `Chờ ${its} hết hiệu lực rồi mới dồn sát thương.`, outlast: () => `Không dùng ${vs} khi ${its} còn hiệu lực: không kết liễu được.`,
     far: () => `Đợi ${its} kết thúc: đánh từ ngoài vùng vô hiệu.`, steal: () => `R của bạn có thể bị ${a} đánh cắp.`,
   }[x.id]?.() ?? null;
@@ -125,22 +129,24 @@ export function tipFor(x, a, b, who) {
 
 const ORDER = ['stop', 'outlast', 'guard', 'evade', 'wall', 'far', 'ground', 'cleanse', 'deny', 'immune', 'hold', 'save', 'steal', 'see'];
 const rank = x => ORDER.indexOf(x.id);
+/** Chiêu cuối chỉ đáng giữ để ngắt một chiêu cuối khác. */
+const aimHigh = x => x.id !== 'stop' || !x.by.includes('R') ? x : x.vs.includes('R') ? {...x, vs: ['R']} : null;
 /** Một địch, gọn trong hai câu: đội ta xử lý chiêu nào của họ, và chiêu nào của mình bị họ khắc. `alone`: đang đấu đường một mình; `spent`: các chiêu của mình đã dành cho địch khác. Trả về thêm `own`: các chiêu của mình được nhắc tới; `plain`: câu né tránh chung, chỉ dùng khi không có lời khuyên viết riêng. `team`: việc của mình đã nói ở chỗ khác, chỉ nêu việc của đồng đội và chiêu nào của mình ngắt được chiêu của họ. */
-export function handle(data, me, allies, foe, {soft = isSquishyCarry(data, me), alone = false, spent = [], team = false} = {}) {
-  const best = l => l.sort((x, y) => rank(x) - rank(y))[0], mine = best(answers(data, me, foe).filter(x => (!team || x.id === 'stop') && !x.by.some(s => spent.includes(s)))), known = kit(data, foe).length > 0;
+export function handle(data, me, allies, foe, {soft = isSquishyCarry(data, me), alone = false, spent = [], team = false, beside = null} = {}) {
+  const best = l => l.sort((x, y) => rank(x) - rank(y))[0], mine = best(answers(data, me, foe).map(aimHigh).filter(x => x && (!team || x.id === 'stop') && !x.by.some(s => spent.includes(s)))), known = kit(data, foe).length > 0;
   let tip = mine ? tipFor(mine, me, foe, 'me') : null, own = mine?.by ?? null;
   if (!tip && !alone) {
     const mates = allies.map(a => ({a, x: best(answers(data, a, foe).filter(x => x.helps && tipFor(x, a, foe, 'ally') && !x.by.some(s => spent.includes(`${a} ${s}`))))})).filter(m => m.x).sort((p, q) => rank(p.x) - rank(q.x));
     if (mates[0]) { const [{a, x}] = mates; tip = tipFor(x, a, foe, 'ally'); own = x.by.map(s => `${a} ${s}`); }
   }
   let plain = false;
-  if (!tip && known) { ({tip, own} = dodge(data, me, allies, foe, {soft, alone, spent})); plain = !own; if (team && own) { tip = null; own = null; } }
+  if (!tip && known) { ({tip, own} = dodge(data, me, allies, foe, {soft, alone, spent, beside})); plain = !own; if (team && own) { tip = null; own = null; } }
   const back = best(answers(data, foe, me).filter(x => (x.id !== 'hold' || soft) && (x.id !== 'steal' || has(data, me, 'bigUlt')) && x.id !== 'see'));
-  return {tip, warn: back ? tipFor(back, foe, me, 'foe') : null, own, plain};
+  return {tip, warn: back ? tipFor({...back, few: locksOf(data, me, {kinds: STOPS}).filter(([s]) => s !== jail(data, me)).length < 2}, foe, me, 'foe') : null, own, plain};
 }
 
 /** Không chiêu nào của đội xử lý riêng được thì nói chiêu cần tránh và cách tránh. */
-function dodge(data, me, allies, foe, {soft, alone, spent}) {
+function dodge(data, me, allies, foe, {soft, alone, spent, beside}) {
   const far = has(data, me, 'ranged'), all = kit(data, foe).filter(([, f]) => some(f, LOCKS)), rows = locksOf(data, foe).filter(([, f]) => !f.has('link')), say = (tip, own = null) => ({tip, own});
   const line = rows.length ? rows : locksOf(data, foe, {not: ['link']}), [s] = top(line, 1), f = line.find(r => r[0] === s)?.[1], [move] = slots(data, foe, ['dash', 'blink'], ['unstoppable', ...NEEDS_FOE]).filter(x => x !== 'P' && x !== 'R');
   if (soft && has(data, foe, 'dive') && !slots(data, foe, ['unstoppable']).length) {
@@ -162,7 +168,7 @@ function dodge(data, me, allies, foe, {soft, alone, spent}) {
   if (f.has('aimed')) return say(`${s} của ${foe} không né được: ${alone ? `chỉ vào tầm khi ${foe} đã dùng ${s}` : `tránh đứng một mình trong tầm của ${foe}`}.`);
   if (flee && !(f.has('group') && s === 'R')) return say(`Giữ ${flee} để né ${s} của ${foe}.`, [flee]);
   if (f.has('shot')) return say(`Không đứng thẳng hàng với ${foe} khi ${foe} còn ${s}.`);
-  return say(f.has('group') && s === 'R' && !alone ? `Tránh đứng gần đồng đội khi ${foe} còn R.` : `Giữ khoảng cách khi ${foe} còn ${s}.`);
+  return say(f.has('group') && s === 'R' && !alone ? beside && beside !== foe ? `Khi ${foe} còn R, chỉ đứng cạnh ${beside}, không tụ thêm người.` : `Tránh đứng gần đồng đội khi ${foe} còn R.` : `Giữ khoảng cách khi ${foe} còn ${s}.`);
 }
 
 const tempo = (data, n) => (has(data, n, 'early') ? 1 : 0) - (has(data, n, 'late') ? 1 : 0);
@@ -324,7 +330,7 @@ export function adapt(data, draft, spent = null) {
   const {me, lane} = draft, foes = Object.values(draft.enemies), allies = Object.values(draft.allies), is = (n, t) => has(data, n, t), out = [];
   if (foes.length < 3 || !me) return null;
   const by = f => foes.filter(f), hitters = by(n => is(n, 'attacks')), dealt = t => by(n => data.champions[n].dmg === t && damageShare(data, n) > 0.2), ap = dealt('ap'), ad = dealt('ad');
-  const [deny] = slots(data, me, DENY), cc = top(locksOf(data, me).filter(([s]) => ![spent].flat().includes(s)), 1)[0], [flee] = spent ? slots(data, me, ['dash', 'blink'], NEEDS_FOE).filter(s => s !== 'P' && s !== 'R') : [], save = flee ? `, giữ ${flee} để thoát` : cc ? `, giữ ${keep(armed(data, me, cc))} để tự vệ` : '', killer = by(n => is(n, 'dive') && is(n, 'burst'))[0] ?? by(n => is(n, 'dive'))[0], add = (w, problem, fix) => out.push({w, problem, fix});
+  const [deny] = slots(data, me, DENY), cc = top(locksOf(data, me).filter(([s]) => s !== laid(data, me) && ![spent].flat().includes(s)), 1)[0], lay = laid(data, me), [flee] = spent || !cc ? slots(data, me, ['dash', 'blink'], NEEDS_FOE).filter(s => s !== 'P' && s !== 'R') : [], save = flee ? `, giữ ${flee} để thoát` : cc ? `, giữ ${keep(armed(data, me, cc))} để tự vệ` : lay ? `, đặt sẵn bẫy ${lay} dưới chân` : '', killer = by(n => is(n, 'dive') && is(n, 'burst'))[0] ?? by(n => is(n, 'dive'))[0], add = (w, problem, fix) => out.push({w, problem, fix});
   if (deny && is(me, 'front') && hitters.length < 2 && ap.length > 2) {
     const next = killer ? is(me, 'engage') ? `, mở giao tranh xong thì quay lại chặn ${killer}` : cc ? `, dành ${cc} cho ${killer}` : '' : cc ? `, đóng góp bằng ${cc} thay vì đứng đỡ đòn đánh` : '';
     add(2 + ap.length / 2, `Địch chủ yếu gây sát thương phép nên ${slots(data, me, ['thorns']).length ? 'khả năng phản đòn của ' : ''}${label(deny)} ít tác dụng.`, `Ưu tiên kháng phép${next}.`);
