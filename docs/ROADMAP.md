@@ -1096,4 +1096,4 @@ Một đề được sửa: đề 34 lúc đầu hỏi Darius ở trận có Kai
 - Đội có lối chơi bắt lẻ thì câu về cách thắng và câu về Rồng nói rõ bắt ai, trước đây giống nhau ở mọi trận. Áp dụng cho cả 144 tướng.
 - Phần giao tranh đã bảo để Galio mở giao tranh thì không câu nào nói ngược lại là bạn áp sát trước cho Galio bay theo.
 
-Một đề được sửa: đề 18 lúc đầu hỏi cả Malzahar, tướng chưa có trong Tốc Chiến.
+Ba đề được sửa. Đề 18 lúc đầu hỏi cả Malzahar, tướng chưa có trong Tốc Chiến. Đề 25 và 26 lúc đầu để Ahri ở cả hai đội, nay người đi đường giữa của địch là Veigar.
