@@ -261,8 +261,8 @@ const BLOCK = {shield: 'chiêu này chặn khống chế', guard: 'chiêu này c
 const spurRaid = ({key, prime, prey, slip, stop, lead}) => {
   const go = other => `dùng ${prime === other ? `${prime} của bạn` : prime} lên ${prey} trước, trúng rồi mới lao tới bằng ${key === other ? `${key} của bạn` : key}`;
   if (stop && ['ground', 'wall'].includes(stop.kind)) return brief(`Khi gank, chờ ${stop.who} dùng ${stop.key}, sau đó ${go(stop.key)}: ${BLOCK[stop.kind]}.`, `Khi gank, chờ ${stop.who} dùng ${stop.key}, sau đó ${go(stop.key)}.`);
-  if (lead) return brief(`Khi gank, để ${lead.who} dùng ${lead.key} lên ${prey} trước, sau đó ${go(lead.key)}.`);
-  return slip ? brief(`Khi gank, ${go(null)}: ${prey} thoát bằng ${slip} thì lao tới lần nữa.`, `Khi gank, ${go(null)}.`) : brief(`Khi gank, ${go(null)}: ${key} hồi lại ngay nên ${prey} khó chạy thoát.`);
+  if (lead) { const then = `bạn nối ${prime}, trúng rồi mới lao tới bằng ${key}.`; return brief(`Khi gank, để ${lead.who} dùng ${lead.key} lên ${prey} trước, ${then}`, `Khi gank, để ${lead.who} dùng ${lead.key} trước, ${then}`); }
+  return slip ? brief(`Khi gank, ${go(null)}: ${prey} thoát bằng ${slip} thì lao tới lần nữa.`, `Khi gank, ${go(null)}.`) : brief(`Khi gank, ${go(null)}: ${key} hồi lại ngay nên khó chạy thoát.`, `Khi gank, ${go(null)}.`);
 };
 /** Người đi rừng tới đường đã chọn thì dùng chiêu nào lên ai, chờ chiêu gì. Tướng chưa làm tới hoặc không có khống chế cứng thì trả về null. */
 export function raidLine(data, draft, side) {

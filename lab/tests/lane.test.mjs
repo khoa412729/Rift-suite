@@ -430,5 +430,7 @@ test('chiêu lướt hồi lại nhờ dấu: phải trúng chiêu đặt dấu 
   const of = foe => lanePlan(core, 'Diana', foe, 'mid'), p = of('Annie'); assert.deepEqual([p.main.key, p.main.then, p.kill], ['Q', 'E', 'R']);
   assert.equal(of('Yasuo').block, 'W'); assert.equal(of('Fizz').slip ?? of('Fizz').gone, 'E'); assert.equal(of('Zed').slip, 'W'); assert.equal(lanePlan(core, 'Ahri', 'Diana', 'mid').spurs.by, 'Q'); assert.equal(p.spurs, null);
   const raid = enemies => raidPlan(core, {me: 'Diana', allies: {mid: 'Lux'}, enemies}, 'mid'), lux = raid({mid: 'Lux'}); assert.deepEqual([lux.prime, lux.key, lux.spur, lux.stop], ['Q', 'E', true, null]);
+  // Lá chắn chống khống chế không cản được cú lướt, nên không được che mất tường chắn chiêu đặt dấu.
+  const pair = raidPlan(core, {me: 'Diana', allies: {dragon: 'Jinx', support: 'Lulu'}, enemies: {dragon: 'Yasuo', support: 'Morgana'}}, 'dragon'); assert.deepEqual([pair.stop.who, pair.stop.key, pair.stop.kind], ['Yasuo', 'W', 'wall']);
   assert.deepEqual(raid({mid: 'Yasuo'}).stop, {who: 'Yasuo', key: 'W', kind: 'wall'}); assert.deepEqual([gankPlan(core, 'Diana', 'Vi', 'Annie').mine.prime, gankPlan(core, 'Diana', 'Vi', 'Annie').mine.key], ['Q', 'E']);
 });
