@@ -117,8 +117,10 @@ export function offers(core, me) {
 /** Chiêu đưa mình tới thẳng một mục tiêu đã chọn. */
 const reachOf = (core, me) => kitOf(core, me).find(({key, f}) => key !== 'P' && key !== 'R' && f.has.has('aimed') && ['dash', 'blink', 'untouchable'].some(w => f.has.has(w)))?.key ?? null;
 
-const mobile = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)));
-const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)) && !f.has.has('aimed') && !f.has.has('needshit') && !f.has.has('back'));
+/** Chiêu làm chạy nhanh hẳn lên cũng đưa được mình ra khỏi chỗ nguy hiểm: cả phần đi đường lẫn phần chọn mục tiêu dùng chung mức này. */
+export const sprints = f => most(f, 'ms') >= 60;
+const mobile = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && (MOVES.some(w => f.has.has(w)) || key !== 'R' && sprints(f)));
+const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && (MOVES.some(w => f.has.has(w)) || key !== 'R' && sprints(f)) && !f.has.has('aimed') && !f.has.has('needshit') && !f.has.has('back'));
 /** Đáng đánh trước hay không: gây nhiều sát thương, nhanh hạ, khó thoát, và không có chiêu làm mình phí sát thương. `skew` là phần cân thêm của từng lối đánh, như tường chặn đạn với người bắn từ xa. Kèm những lý do nổi bật so với cả đội địch; `thin` cho biết đội địch có ai mỏng không. */
 /** Tướng đang mạnh hơn hẳn phần còn lại, tức hơn khoảng hai món trang bị: đáng hạ hơn, đáng đề phòng hơn và đáng bảo vệ hơn chừng này. */
 export const swell = strong => n => strong.includes(n) ? 1.6 : 1;
