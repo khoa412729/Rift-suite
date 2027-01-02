@@ -89,12 +89,12 @@ export function carePlan(core, draft, foe) {
 export const cutFor = (core, draft) => { const p = known(core, draft.me) ? clashPlan(core, draft) : null; return p?.melee && !['shield', 'guard'].includes(p.style) && p.halt && p.halt.by !== p.pin?.key && p.halt.by !== 'R' && !(p.go?.again && p.halt.by === p.go.key) ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null; };
 
 const BOT = ['dragon', 'support'];
-/** Người đứng xa giữ chiêu lướt để thoát những ai áp sát: với tướng khác thì không dùng chiêu đó để né nữa. Còn khống chế để chặn người áp sát thì chiêu lướt vẫn rảnh. Trước trận, đối thủ cùng đường còn gặp riêng ở đầu trận nên không tính. */
+/** Người đứng xa giữ chiêu lướt (`key`) để thoát những ai áp sát: với tướng khác thì không dùng chiêu đó để né nữa, với chính người áp sát thì chỉ dùng để né cú lao của họ (`lets`). Còn khống chế để chặn người áp sát thì chiêu lướt vẫn rảnh. Trước trận, đối thủ cùng đường còn gặp riêng ở đầu trận nên không tính. */
 export const exitFor = (core, draft, foe) => {
   const across = (BOT.includes(draft.lane) ? BOT : [draft.lane]).map(l => draft.enemies[l]);
   if (!draft.live && across.includes(foe)) return null;
   const p = known(core, draft.me) ? clashPlan(core, draft) : null, divers = p && !p.melee && p.away && !p.load ? menaceOf(p).divers.slice(0, 2).map(d => d.who) : [];
-  return divers.length && !divers.includes(foe) && !(p.pin && !['root', 'pull'].includes(p.pin.soft)) ? p.away : null;
+  return divers.length && !(p.pin && !['root', 'pull'].includes(p.pin.soft)) ? {key: p.away, lets: divers.includes(foe) ? kitOf(core, foe).filter(({key, f}) => key !== 'P' && (f.has.has('dash') || f.has.has('blink'))).map(k => k.key) : []} : null;
 };
 
 /** Chiêu cuối còn tác dụng một lúc và được làm mới khi hạ gục: hạ được người đầu tiên thì đánh tiếp. */
