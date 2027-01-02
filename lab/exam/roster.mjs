@@ -438,7 +438,7 @@ const ASHE_LIVE = [
 ];
 
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], Aurora: ['mid'], Bard: ['support'], Blitzcrank: ['support'], Brand: ['mid', 'jungle', 'support'], Braum: ['support'], Caitlyn: ['dragon'], Camille: ['baron'], "Cho'Gath": ['baron', 'jungle'], Corki: ['dragon'], Darius: ['baron', 'jungle'], Diana: ['jungle', 'mid'], 'Dr. Mundo': ['baron', 'jungle'], Draven: ['dragon'], Ekko: ['mid', 'jungle'], Evelynn: ['jungle'], Ezreal: ['dragon', 'mid'], Fiddlesticks: ['jungle'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], Aurora: ['mid'], Bard: ['support'], Blitzcrank: ['support'], Brand: ['mid', 'jungle', 'support'], Braum: ['support'], Caitlyn: ['dragon'], Camille: ['baron'], "Cho'Gath": ['baron', 'jungle'], Corki: ['dragon'], Darius: ['baron', 'jungle'], Diana: ['jungle', 'mid'], 'Dr. Mundo': ['baron', 'jungle'], Draven: ['dragon'], Ekko: ['mid', 'jungle'], Evelynn: ['jungle'], Ezreal: ['dragon', 'mid'], Fiddlesticks: ['jungle'], Fiora: ['baron'], Fizz: ['mid', 'jungle'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
 // Aurelion Sol phun Q liên tục hơn ba giây: bị khống chế là mất chiêu, dừng ở người đầu tiên nên lính cũng chắn. W bay xa, vừa để thoát vừa để giữ Q không hết giờ. E hút địch vào giữa, R choáng cả nhóm. Bụi Sao tích suốt trận nên đầu trận yếu, càng về cuối càng mạnh. Trang bị để tới sau bản 8.0.
 const star = (foe, mates) => clash('Aurelion Sol', 'mid', {mid: foe}, mates), sky = (t, mates) => clash('Aurelion Sol', 'mid', t, mates);
@@ -1397,4 +1397,63 @@ const FIDDLE_LIVE = [
   {id: 'Fiddlesticks 47', group: 'Fiddlesticks, trong trận', say: 'Kém hai người: rút bằng Q hoặc E lên người đuổi, không đứng hút W, không vận R, không mở giao tranh', d: crow({}), live: {away: ['Orianna', 'Ornn']}, want: o => acts(o.fight, /(?<![\p{L}'])[QE](?![\p{L}'])/u, /rút|thoát|né|lùi|chạy|đuổi/) && !/[Mm]ở giao tranh/.test(o.now) && !/(?:[Dd]ùng|[Hh]út|[Vv]ận|bằng) [WR](?![\p{L}'])/u.test(ours(o.fight))},
 ];
 
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...AURORA, ...BARD, ...BLITZ, ...BRAND, ...BRAUM, ...CAITLYN, ...CAMILLE, ...CHO, ...CORKI, ...DARIUS, ...DIANA, ...MUNDO, ...DRAVEN, ...EKKO, ...EVE, ...EZ, ...FIDDLE, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...AURORA_LIVE, ...BARD_LIVE, ...BLITZ_LIVE, ...BRAND_LIVE, ...BRAUM_LIVE, ...CAITLYN_LIVE, ...CAMILLE_LIVE, ...CHO_LIVE, ...CORKI_LIVE, ...DARIUS_LIVE, ...DIANA_LIVE, ...MUNDO_LIVE, ...DRAVEN_LIVE, ...EKKO_LIVE, ...EVE_LIVE, ...EZ_LIVE, ...FIDDLE_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+
+// Fiora: nội tại đánh điểm yếu theo phần trăm máu tối đa, chiêu 1 lướt gây hiệu ứng đòn đánh, chiêu 2 chặn đòn và phản choáng khi chặn khống chế; chiêu cuối đánh bốn điểm yếu, không phải kết liễu.
+const fencer = (foe = {}, mates = {}) => clash('Fiora', 'baron', foe, mates);
+const FIORA = [
+  {id:'Fiora 1',group:'Fiora, đi đường',say:'Jax né đòn đánh bằng E; chờ hoặc né E, không dồn sát thương trong lúc né đòn',d:fencer({baron:'Jax'}),want:o=>names(o.early,'Jax','E')},
+  {id:'Fiora 2',group:'Fiora, đi đường',say:'Teemo gây mù bằng Q; nhắc chiêu và tránh đánh thường lúc mù',d:fencer({baron:'Teemo'}),want:o=>names(o.early,'Teemo','Q')},
+  {id:'Fiora 3',group:'Fiora, đi đường',say:'Malphite R là khống chế mạnh có thể dùng W chặn',d:fencer({baron:'Malphite'}),want:o=>names(o.brief,'Malphite','R')},
+  {id:'Fiora 4',group:'Fiora, đi đường',say:'Darius phải tránh cộng dồn chảy máu',d:fencer({baron:'Darius'}),want:o=>says(o.early,/Darius/,/chảy máu|cộng dồn/)},
+  {id:'Fiora 5',group:'Fiora, đi đường',say:'Tấn công điểm yếu đối thủ bằng Q, không chỉ nói là chiêu lướt',d:fencer({baron:'Garen'}),want:o=>says(o.early,key('Q'),/điểm yếu/)},
+  {id:'Fiora 6',group:'Fiora, đi đường',say:'Chiêu cuối đặt điểm yếu quanh đối thủ từ cấp 5',d:fencer({baron:'Garen'}),want:o=>says(o.early,key('R'),/cấp 5/,/điểm yếu/)},
+  {id:'Fiora 7',group:'Fiora, nhiệm vụ',say:'Có thể đẩy đường xa nếu đội địch dễ đấu tay đôi',d:fencer({}),want:o=>/Đẩy đường xa/.test(o.title)},
+  {id:'Fiora 8',group:'Fiora, giao tranh',say:'Tank nhiều giáp vẫn chịu sát thương chuẩn của điểm yếu',d:fencer(TEAMS.tanks),want:o=>says(o.brief,/điểm yếu/,/sát thương chuẩn/)},
+  {id:'Fiora 9',group:'Fiora, giao tranh',say:'R không phải chiêu kết liễu theo máu đã mất',each:[fencer({}),fencer(TEAMS.tanks),fencer(TEAMS.control)],want:o=>!says(ours(o.fight),key('R'),/kết liễu/)},
+  {id:'Fiora 10',group:'Fiora, giao tranh',say:'Địch ít chiêu thoát và nhóm khống chế lớn cần hai kế hoạch khác nhau',d:fencer(STILL),other:fencer(TEAMS.control),want:(o,p)=>o.frame!==p.frame},
+  {id:'Fiora 11',group:'Fiora, giao tranh',say:'Nêu cách dùng một chiêu phòng thủ theo mối nguy',d:fencer(TEAMS.control),want:o=>says(o.brief,key('W'),/chặn|đỡ|giữ/)},
+  {id:'Fiora 12',group:'Fiora, giao tranh',say:'Không gọi người chơi bằng tên tướng',each:[fencer({}),fencer(TEAMS.control)],want:o=>!/Fiora/.test(o.brief.replace(/Fiora, (đường|đi) /,''))},
+  {id:'Fiora 13',group:'Fiora ở đội địch',say:'Fiora có thể chặn một khống chế bằng W, cần nói rõ cho đấu sĩ',d:clash('Aatrox','baron',{baron:'Fiora'}),want:o=>names(o.early,'Fiora','W')},
+  {id:'Fiora 14',group:'Fiora ở đội địch',say:'Fiora có W; không được khuyên dùng ngay khống chế trước khi chiêu hết',d:clash('Darius','baron',{baron:'Fiora'}),want:o=>names(o.brief,'Fiora','W')},
+  {id:'Fiora 15',group:'Fiora, đi đường',say:'Cách trao đổi khác nhau khi gặp Jax và Darius',d:fencer({baron:'Jax'}),other:fencer({baron:'Darius'}),want:(o,p)=>o.early!==p.early},
+  {id:'Fiora 16',group:'Fiora, giao tranh',say:'Không có nhiệm vụ dành R để thoát chạy',each:[fencer({}),fencer(TEAMS.control)],want:o=>!says(ours(o.fight),key('R'),/thoát|rút lui/)},
+];
+const FIORA_LIVE = [
+  {id:'Fiora 40',group:'Fiora, trong trận',say:'Malphite mạnh: nhắc R',d:fencer(TEAMS.control),live:{foe:'Malphite'},want:o=>names(o.now,'Malphite','R')},
+  {id:'Fiora 41',group:'Fiora, trong trận',say:'Kai’Sa mạnh: nhắc đúng chiêu',d:fencer({}),live:{foe:"Kai'Sa"},want:o=>names(o.now,"Kai'Sa",'ER')},
+  {id:'Fiora 42',group:'Fiora, trong trận',say:'Đang yếu: không mở giao tranh trước và có cách điều chỉnh',d:fencer({}),live:{self:'behind'},want:o=>!/Mở giao tranh/.test(o.now)&&/Garen|Lee Sin|Ahri|Kai'Sa/.test(o.now)},
+  {id:'Fiora 43',group:'Fiora, trong trận',say:'Đang mạnh: có chiêu cụ thể',d:fencer({}),live:{self:'ahead'},want:o=>/[QWER](?![\p{L}])/u.test(ours(o.now))},
+  {id:'Fiora 44',group:'Fiora, trong trận',say:'Kế hoạch khi hơn đối với hai đội khác nhau',d:fencer(STILL),other:fencer(TEAMS.tanks),live:{self:'ahead'},want:(o,p)=>o.now!==p.now},
+  {id:'Fiora 45',group:'Fiora, trong trận',say:'Kém người: không mở giao tranh',d:fencer({}),live:{away:['Orianna','Vi']},want:o=>!/Mở giao tranh/.test(o.now)},
+];
+
+// Fizz: Q cần chọn đích, W cường hóa đòn, E không thể bị chọn khi nhảy và gây sát thương/khống chế, R ném cá trước khi áp sát.
+const fish = (foe = {}, mates = {}, lane = 'mid') => clash('Fizz', lane, foe, mates);
+const FIZZ = [
+  {id:'Fizz 1',group:'Fizz, đi đường',say:'Ahri E có thể né bằng E',d:fish({mid:'Ahri'}),want:o=>names(o.early,'Ahri','E')},
+  {id:'Fizz 2',group:'Fizz, đi đường',say:'Annie có nội tại choáng: không tốn E sớm',d:fish({mid:'Annie'}),want:o=>says(o.brief,key('E'),/choáng|khống chế|né|giữ/)},
+  {id:'Fizz 3',group:'Fizz, đi đường',say:'Lướt Q cần chọn mục tiêu, không dùng như chiêu né tự do',d:fish({mid:'Lux'}),want:o=>!dodges(o.early,'Lux','Q')},
+  {id:'Fizz 4',group:'Fizz, đi đường',say:'Yasuo W chắn được cá của R',d:fish({mid:'Yasuo'}),want:o=>names(o.brief,'Yasuo','W')},
+  {id:'Fizz 5',group:'Fizz, đi đường',say:'Zed có bóng để thoát; lời khuyên nhắc W hoặc R',d:fish({mid:'Zed'}),want:o=>names(o.early,'Zed','WR')},
+  {id:'Fizz 6',group:'Fizz, đi đường',say:'Từ cấp 5 mở bằng R đối với người không có đường thoát',d:fish({mid:'Veigar'}),want:o=>says(o.early,key('R'),/cấp 5/)},
+  {id:'Fizz 7',group:'Fizz, đi đường',say:'Lời dặn khác giữa Lux và Zed',d:fish({mid:'Lux'}),other:fish({mid:'Zed'}),want:(o,p)=>o.early!==p.early},
+  {id:'Fizz 8',group:'Fizz, đi rừng',say:'Có cách gank cụ thể khi đi rừng',d:fish({}, {}, 'jungle'),want:o=>says(o.early,/gank/,/(?<![\p{L}'])[QWER](?![\p{L}'])/u)},
+  {id:'Fizz 9',group:'Fizz, giao tranh',say:'R ném cá phải được dùng để mở dồn sát thương, không phải để chạy',d:fish(STILL),want:o=>key('R').test(ours(o.fight))&&!says(ours(o.fight),key('R'),/thoát|rút lui/)},
+  {id:'Fizz 10',group:'Fizz, giao tranh',say:'Không chọn người đỡ đòn cả đội để kết liễu tuyến sau',d:fish(TEAMS.tanks),want:o=>!/Kết liễu/.test(o.title)},
+  {id:'Fizz 11',group:'Fizz, giao tranh',say:'Đội hình nhiều khóa chân khác với dễ bắt',d:fish(TEAMS.control),other:fish(STILL),want:(o,p)=>o.frame!==p.frame},
+  {id:'Fizz 12',group:'Fizz, giao tranh',say:'E giữ để né khi có khống chế nguy hiểm',d:fish(TEAMS.control),want:o=>says(o.brief,key('E'),/né|giữ|thoát/)},
+  {id:'Fizz 13',group:'Fizz, giao tranh',say:'Không gọi người chơi bằng tên Fizz',each:[fish({}),fish(TEAMS.control)],want:o=>!/Fizz/.test(o.brief.replace(/Fizz, (đường|đi) /,''))},
+  {id:'Fizz 14',group:'Fizz ở đội địch',say:'Ahri chờ Fizz dùng E rồi mới dồn chiêu',d:clash('Ahri','mid',{mid:'Fizz'}),want:o=>names(o.early,'Fizz','E')},
+  {id:'Fizz 15',group:'Fizz ở đội địch',say:'Xạ thủ phải đề phòng Fizz áp sát bằng R hoặc E',d:clash('Ashe','dragon',{mid:'Fizz'}),want:o=>names(o.brief,'Fizz','ER')},
+  {id:'Fizz 16',group:'Fizz, giao tranh',say:'Không dùng R để né hay thoát',each:[fish({}),fish(TEAMS.control)],want:o=>!says(ours(o.fight),key('R'),/thoát|rút lui|né(?![\p{L}])/u)},
+];
+const FIZZ_LIVE = [
+  {id:'Fizz 40',group:'Fizz, trong trận',say:'Malphite mạnh: nhắc R',d:fish(TEAMS.control),live:{foe:'Malphite'},want:o=>names(o.now,'Malphite','R')},
+  {id:'Fizz 41',group:'Fizz, trong trận',say:'Kai’Sa mạnh: nhắc đúng chiêu',d:fish({}),live:{foe:"Kai'Sa"},want:o=>names(o.now,"Kai'Sa",'ER')},
+  {id:'Fizz 42',group:'Fizz, trong trận',say:'Đang yếu: tránh mở giao tranh',d:fish({}),live:{self:'behind'},want:o=>!/Mở giao tranh/.test(o.now)&&/Lee Sin|Ahri|Kai'Sa/.test(o.now)},
+  {id:'Fizz 43',group:'Fizz, trong trận',say:'Đang mạnh: có chiêu cụ thể',d:fish({}),live:{self:'ahead'},want:o=>/[QWER](?![\p{L}])/u.test(ours(o.now))},
+  {id:'Fizz 44',group:'Fizz, trong trận',say:'Hai đội khác nhau, cách đánh khi hơn phải khác',d:fish(STILL),other:fish(TEAMS.tanks),live:{self:'ahead'},want:(o,p)=>o.now!==p.now},
+  {id:'Fizz 45',group:'Fizz, trong trận',say:'Kém người: không mở giao tranh',d:fish({}),live:{away:['Ornn','Vi']},want:o=>!/Mở giao tranh/.test(o.now)},
+];
+
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...AURORA, ...BARD, ...BLITZ, ...BRAND, ...BRAUM, ...CAITLYN, ...CAMILLE, ...CHO, ...CORKI, ...DARIUS, ...DIANA, ...MUNDO, ...DRAVEN, ...EKKO, ...EVE, ...EZ, ...FIDDLE, ...FIORA, ...FIZZ, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...AURORA_LIVE, ...BARD_LIVE, ...BLITZ_LIVE, ...BRAND_LIVE, ...BRAUM_LIVE, ...CAITLYN_LIVE, ...CAMILLE_LIVE, ...CHO_LIVE, ...CORKI_LIVE, ...DARIUS_LIVE, ...DIANA_LIVE, ...MUNDO_LIVE, ...DRAVEN_LIVE, ...EKKO_LIVE, ...EVE_LIVE, ...EZ_LIVE, ...FIDDLE_LIVE, ...FIORA_LIVE, ...FIZZ_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

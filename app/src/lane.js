@@ -94,7 +94,7 @@ function rewindLine({key, ends, sharp, chase, still, slip}, foe, told) {
   return `Từ cấp 5, ${go}: ${still ? `${foe} không có chiêu lướt để đuổi theo` : slip && told(slip) ? `${foe} không còn ${slip} để đuổi theo` : 'chiêu này hồi lại phần máu vừa mất'}.`;
 }
 /** Cách trao đổi riêng của người đánh gần: hai đòn cường hóa phải chờ nhịp, chiêu chỉ mạnh ở nửa ngoài, chiêu cuối nhốt được người còn chiêu lướt. Chọn điều hợp nhất với đối thủ này. */
-function tradeLine({main, beat, rim, cage, slip, bulky, near, mute, reap, bleed, drips, stuck, hex, rewind, sharp, chase, still, run, hide, saved}, foe, said, told) {
+function tradeLine({main, beat, rim, cage, slip, bulky, near, mute, reap, bleed, drips, stuck, hex, rewind, sharp, chase, still, run, hide, saved, delayedMark}, foe, said, told) {
   const {key, pure, foil} = beat ?? {};
   if (bleed?.foil && !told(bleed.foil.key)) return bleed.foil.kind === 'blind' ? `Chờ ${foe} dùng ${bleed.foil.key} và bạn hết mù rồi mới đánh dài: đòn đánh lúc mù không đặt được cộng dồn chảy máu.` : `Chờ ${foe} dùng ${bleed.foil.key} và hết né đòn rồi mới đánh dài: đòn đánh trượt thì không đặt được cộng dồn chảy máu.`;
   if (foil && !told(foil.key) && !said.includes(`${foe} đã dùng ${foil.key}`)) return foil.kind === 'blind' ? `Chờ ${foe} dùng ${foil.key} và bạn hết mù rồi mới đánh hai đòn ${mine(key, foil.key)}: đang mù thì đòn đánh trượt.` : `Chờ ${foe} dùng ${foil.key} và hết né đòn rồi mới đánh hai đòn ${mine(key, foil.key)}.`;
@@ -103,6 +103,10 @@ function tradeLine({main, beat, rim, cage, slip, bulky, near, mute, reap, bleed,
   if (mute?.bites && !/câm lặng/.test(said)) return `${main.key} trúng ${foe} thì dùng ${mute.key} câm lặng ngay: ${foe} không kịp dùng chiêu trả đòn.`;
   if (rewind) return rewindLine({...rewind, sharp, chase, still, slip: run || hide ? null : slip}, foe, k => told(k) || new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(said));
   if (hex) return brief(...plant({...hex, zone: hex}, foe).slice(0, 2).map(x => `Từ cấp 5, ${x}${reap ? `, thấp máu thì kết liễu bằng ${reap.key}` : ''}.`), `Từ cấp 5, ${plant({...hex, zone: hex}, foe)[1]}.`);
+  if (delayedMark) {
+    const {key, go, wall, slip} = delayedMark, wait = wall ?? slip;
+    return wait ? brief(`Từ cấp 5, chờ ${foe} dùng ${wait}, ném ${mine(key, wait)} trúng rồi áp sát${go ? ` bằng ${go}` : ''}.`) : `Từ cấp 5, dùng ${key} trúng ${foe} trước, chờ cá bám rồi mới áp sát${go ? ` bằng ${go}` : ''}.`;
+  }
   if (reap && saved) return `Từ cấp 5, chờ ${foe} dùng R rồi mới dùng ${mine(reap.key, 'R')} kết liễu: chiêu cuối đó giữ mạng cho ${foe}.`;
   if (reap?.ripe) { const end = `Từ cấp 5, dùng ${reap.key} kết liễu ${foe} khi đủ ${COUNT[reap.ripe]} cộng dồn chảy máu`; return brief(...bulky && reap.pure ? [`${end}: chiêu này gây sát thương chuẩn, giáp không cản được.`] : [], `${end}.`); }
   if (reap) return bulky && reap.pure ? `Từ cấp 5, để dành ${reap.key} kết liễu ${foe}: chiêu này gây sát thương chuẩn, giáp của ${foe} không cản được.` : reap.grow ? `Từ cấp 5, để dành ${reap.key} kết liễu ${foe}: hạ gục bằng chiêu này thì bạn tăng máu vĩnh viễn.` : `Từ cấp 5, để dành ${reap.key} kết liễu ${foe} khi thấp máu.`;
@@ -178,6 +182,15 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
   if ((poke || stand || slide) && still && !wild && !block && !first && out.length < 2 && !/không có chiêu thoát/.test(out[0] ?? '') && !told(tool)) out.push(`${none}: dùng ${act()}${p.spray && !losing ? ` rồi xả ${p.spray}` : ''} mỗi khi ${p.screen ? 'không có lính chắn giữa' : `${foe} tiến lên ăn lính`}${losing ? p.screen ? ', sau đó lùi lại' : ' rồi lùi lại' : ''}.`);
   // Người gần như không gây sát thương: áp sát chỉ có ích khi nối được khống chế.
   if (chain && !wild && !out.some(l => MINE.test(l))) out.splice(1, 1, `Dùng ${chain.go} áp sát ${foe}, nối ${chain.then} ngay khi ${foe} tiến lên ăn lính.`);
+  if (p.vital && !wild && (!heard || taught) && !/điểm yếu/.test([heard, ...out].join(' '))) {
+    const {go, ult, count, foil} = p.vital;
+    const vitals = ult && count > 1 ? `Từ cấp 5, dùng ${ult} lên ${foe}, lướt ${go} đánh lần lượt ${COUNT[count]} điểm yếu.` : `Dùng ${go} tới phía có điểm yếu của ${foe}, rồi lùi lại.`;
+    // Keep the matchup-specific warning as the first line, not a second competing movement command.
+    if (foil) out.splice(0, out.length, `Chờ ${foe} dùng ${foil.key} và hết ${foil.kind === 'blind' ? 'mù' : 'né đòn'} rồi mới đánh điểm yếu bằng ${go}.`);
+    else if (p.drips) out.splice(0, out.length, p.parry ? `Dùng ${p.parry.key} chặn ${p.parry.vs} của ${foe}, trao đổi ngắn rồi lùi để tránh cộng dồn chảy máu.` : `Trao đổi ngắn rồi lùi khỏi ${foe} trước khi đủ cộng dồn chảy máu.`);
+    else if (out.length >= 2) out.pop();
+    out.push(vitals);
+  }
   const trade = !wild && (!heard || taught) && out.length < 2 && tradeLine(p, foe, [heard, ...out].join(' ').trim(), told);
   // Câu chung "dùng chiêu này lúc địch ăn lính" nhường chỗ cho câu nói rõ cách dùng chính chiêu đó.
   if (trade) out.splice(/đứng lại kết liễu lính/.test(out[0] ?? '') && p.beat?.key === then ? 0 : out.length, 1, trade);
@@ -371,6 +384,10 @@ export function duskLine(data, draft, side) {
 /** Người đi rừng tới đường đã chọn thì dùng chiêu nào lên ai, chờ chiêu gì. Tướng chưa làm tới hoặc không có khống chế cứng thì trả về null. */
 export function raidLine(data, draft, side) {
   const p = own(data, draft.me) ? raidPlan(coreOf(data), draft, side) : null;
+  if (p?.delayedMark) {
+    const {key, go} = p.delayedMark, wait = p.stop ?? (p.slip ? {who:p.prey,key:p.slip} : null), act = `ném ${mine(key, wait?.key)} trúng ${p.prey} rồi áp sát${go ? ` bằng ${go}` : ''}`;
+    return wait ? brief(`Từ cấp 5, khi gank, chờ ${wait.who} dùng ${wait.key} rồi ${act}.`) : `Từ cấp 5, khi gank, ${act}.`;
+  }
   if (!p) return null;
   const {key, kind, prey, slip, again, stop, mate, lead, load, spur, hush} = p;
   if (spur) return spurRaid(p);

@@ -650,7 +650,7 @@ Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng 
 
 **Chữ E (chủ dự án bảo làm ngày 02/01/2027):** Ekko, Evelynn, Ezreal, cùng cách làm với chữ D, trừ trang bị. Elise chưa có trong Tốc Chiến.
 
-**Chữ F (chủ dự án bảo làm ngày 02/01/2027):** Fiddlesticks, Fiora, Fizz, cùng cách làm với chữ E, trừ trang bị. Xong ba tướng này thì dừng để cập nhật bản 8.0. Từ chữ G trở đi thì chờ chủ dự án bảo.
+**Chữ F (chủ dự án bảo làm ngày 02/01/2027):** Fiddlesticks, Fiora, Fizz, cùng cách làm với chữ E, trừ trang bị. Đã làm xong lời khuyên cho ba tướng chữ F, qua bộ đề riêng và chung. Dừng để cập nhật bản 8.0; từ chữ G trở đi chờ chủ dự án bảo. Các kiểm CI còn phải qua trước khi gộp.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `lab/exam/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -688,8 +688,15 @@ Cách làm cho mỗi tướng:
 | Evelynn (rừng) | 46/46 | 26/26 | Đề riêng, lần chấm đầu: 17/28 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Ezreal (Rồng, giữa) | 40/40 | 26/26 | Đề riêng, lần chấm đầu: 17/30 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Fiddlesticks (rừng) | 45/45 | 26/26 | Đề riêng, lần chấm đầu: 10/28 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Fiora (Baron) | 33/33 | 24/24 | Đề riêng viết trước, 16 trước trận và 6 trong trận; chưa làm trang bị. |
+| Fizz (giữa, rừng) | 31/31 | 24/24 | Đề riêng viết trước, 16 trước trận và 6 trong trận; chưa làm trang bị. |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
+
+**Chữ F: Fiora và Fizz (02/01/2027).** Bộ đề viết từ Core và mô tả chính thức của Riot, chấm trước khi chỉnh: còn 11 câu trượt (Fiora) và 14 (Fizz), tính cả đề chung. Sau sửa đạt theo bảng trên. Một biểu thức kiểm tra Fizz phải phân biệt tiếng Việt **ném** với **né**, không thay kỳ vọng không dùng chiêu cuối để thoát. Các cơ chế mới:
+- Điểm yếu có hướng, chiêu cuối mở bốn điểm; nhắc tránh né đòn của Jax, mù của Teemo, tích chảy máu của Darius. Khống chế khi phản đòn chỉ xảy ra nếu đỡ được khống chế, nên không giao cho người chơi choáng chủ động hay bảo vệ đồng đội như một khống chế chắc chắn.
+- Chiêu ném đánh dấu rồi mới khống chế: ném trước, chờ trúng rồi áp sát; dành chiêu lướt không thể bị chọn làm mục tiêu cho né đòn, không hứa ngắt chiêu ngay bằng dấu trễ; đi rừng có gank từ cấp 5.
+- Không đổi mục tiêu nghiên cứu CSE, không đổi trọng số hay trang bị. Chạy lại bench giữ nguyên 366/500, 77/111 và thứ hạng phối hợp 0,748378; khớp thử 0,737 thứ hạng, 0,771 đúng chiều, không thay trọng số đã chốt. Không coi đây là kiểm định mới hay bằng chứng 8.0.
 
 Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Yi: 77/79 trước trận, 58/59 trong trận; thêm đề "bạn đang yếu" thì 65/68. Bộ luật chung trong `own.mjs` khi áp cho cả bốn tướng hỏng 14 luật ở lần đầu.
 
