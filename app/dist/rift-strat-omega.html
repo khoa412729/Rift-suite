@@ -9278,7 +9278,7 @@ const {laneLine, pairLines, jungleReason, supportLine, untilOver, rideLines, rid
 const {diversOf} = $lab_clash;
 const {facePlan} = $lab_now;
 const {leaveOf} = $lab_aid;
-const {outreaches} = $lab_lane;
+const {outreaches, vitalOf} = $lab_lane;
 const {role} = $lab_role;
 const {fightLines} = $src_fight;
 const {faceLines, selfLines, unbuy} = $src_now;
@@ -9527,7 +9527,7 @@ const splitter = kindOf(data, draft, roles) === 'split', duty = {...seat, ...rid
 const style = readTeam(data, team, enemies, lead ?? keep, {...duty, post: duty.post || seat.post, losing: behind(-1)}), theirs = readTeam(data, enemies, team, null, {...duty, post: duty.post || seat.post, losing: behind(1), facing: style?.way}), gaps = gapsOf(data, team, enemies, duty);
 const flank = flanker(data, draft);
 if (theirs) theirs.beat = flank(theirs.beat);
-const matchSide = kind === 'split' && done(data, me) ? edges.find(l => l.lane === draft.lane) : null, sideFoe = matchSide?.them[0];
+const matchSide = kind === 'split' && done(data, me) && vitalOf(coreOf(data), me) ? edges.find(l => l.lane === draft.lane) : null, sideFoe = matchSide?.them[0];
 const splitJob = sideFoe ? matchSide.edge > 0 ? `Đẩy đường xa buộc ${sideFoe} quay về giữ trụ, hội quân khi đội giao tranh.` : matchSide.edge < 0 ? `Chỉ đẩy đường xa khi rõ vị trí ${sideFoe}, hội quân trước khi đội giao tranh.` : `Buộc ${sideFoe} giữ đường xa, quay về khi đội tập hợp.` : 'Kéo địch sang đường xa, hội quân ngay khi đội giao tranh.';
 const job = kind !== 'split' && lab?.deed ? lab.deed : {
 open: `Mở giao tranh khi đồng đội ở gần, ưu tiên ${prey}.`, hold: `Đứng trước đỡ đòn cho ${carry}${diver ? `, chặn ${diver}` : ''}.`, carry: lab?.steady ?? 'Gây sát thương chính. Sống sót tới cuối giao tranh quan trọng hơn hạ gục nhanh.',

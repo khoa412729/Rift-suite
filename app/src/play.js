@@ -10,7 +10,7 @@ import {laneLine, pairLines, jungleReason, supportLine, untilOver, rideLines, ri
 import {diversOf} from '../../lab/clash.js';
 import {facePlan} from '../../lab/now.js';
 import {leaveOf} from '../../lab/aid.js';
-import {outreaches} from '../../lab/lane.js';
+import {outreaches, vitalOf} from '../../lab/lane.js';
 import {role} from '../../lab/role.js';
 import {fightLines} from './fight.js';
 import {faceLines, selfLines, unbuy} from './now.js';
@@ -298,8 +298,8 @@ export function makePlan(data, draft, {red = null} = {}) {
   const style = readTeam(data, team, enemies, lead ?? keep, {...duty, post: duty.post || seat.post, losing: behind(-1)}), theirs = readTeam(data, enemies, team, null, {...duty, post: duty.post || seat.post, losing: behind(1), facing: style?.way}), gaps = gapsOf(data, team, enemies, duty);
   const flank = flanker(data, draft);
   if (theirs) theirs.beat = flank(theirs.beat);
-  // Tướng đẩy lẻ đã làm trọn: câu nhiệm vụ phải xét đấu thủ và tương quan đường, không lặp một khẩu hiệu ở mọi trận.
-  const matchSide = kind === 'split' && done(data, me) ? edges.find(l => l.lane === draft.lane) : null, sideFoe = matchSide?.them[0];
+  // Người đẩy lẻ đánh điểm yếu theo hướng: kèo đấu tay đôi quyết định việc có thể rời đội hay không. Giữ kế hoạch riêng của các lối đánh hiện có.
+  const matchSide = kind === 'split' && done(data, me) && vitalOf(coreOf(data), me) ? edges.find(l => l.lane === draft.lane) : null, sideFoe = matchSide?.them[0];
   const splitJob = sideFoe ? matchSide.edge > 0 ? `Đẩy đường xa buộc ${sideFoe} quay về giữ trụ, hội quân khi đội giao tranh.` : matchSide.edge < 0 ? `Chỉ đẩy đường xa khi rõ vị trí ${sideFoe}, hội quân trước khi đội giao tranh.` : `Buộc ${sideFoe} giữ đường xa, quay về khi đội tập hợp.` : 'Kéo địch sang đường xa, hội quân ngay khi đội giao tranh.';
   const job = kind !== 'split' && lab?.deed ? lab.deed : {
     open: `Mở giao tranh khi đồng đội ở gần, ưu tiên ${prey}.`, hold: `Đứng trước đỡ đòn cho ${carry}${diver ? `, chặn ${diver}` : ''}.`, carry: lab?.steady ?? 'Gây sát thương chính. Sống sót tới cuối giao tranh quan trọng hơn hạ gục nhanh.',
