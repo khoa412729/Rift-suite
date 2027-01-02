@@ -6,6 +6,8 @@ import {rhythm} from './lab.js';
 import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
 import {gankPlan, lurkOf, reapOf, trapOf, zoneOf} from '../../lab/lane.js';
+import {clashPlan} from '../../lab/clash.js';
+import {DRIFT} from '../../lab/fight.js';
 import {known} from '../../lab/unit.js';
 import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats, scoutOf} from '../../lab/epic.js';
 import {brief, cast, kitOffers} from './tell.js';
@@ -75,9 +77,9 @@ function invade(data, draft, path, edges, red) {
 
 /** Rừng nhà tới gank: gọi lúc nào, ai khống chế trước. Không ai trong hai người có khống chế hay làm chậm thì trả về null. `said`: phần đi đường đã nói gì. */
 function gankCall(data, {me, lane, enemies}, mate, said) {
-  const foe = at(lane).map(l => enemies[l]).find(Boolean) ?? null, p = data.core ? gankPlan(coreOf(data), me, mate, foe) : null;
+  const [foe = null, ...beside] = at(lane).map(l => enemies[l]).filter(Boolean), p = data.core ? gankPlan(coreOf(data), me, mate, foe, beside) : null;
   if (!p?.lead) return null;
-  const {mine, theirs, lead, slip, still, later} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : later ? `Gọi ${mate} gank trước khi ${foe} có R` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
+  const {mine, theirs, lead, slip, still, later, stop, hush} = p, when = stop ? `Gọi ${mate} gank khi ${stop.who} đã dùng ${stop.key}` : hush ? `Khi ${mate} tới gank` : slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : later ? `Gọi ${mate} gank trước khi ${foe} có R` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
   // Vùng phải đặt trước vài giây: người có vùng luôn ra chiêu đầu tiên, người kia giữ mục tiêu lại trong vùng.
   // Hai người đều phải chuẩn bị trước: người đánh dấu đi trước, vùng đặt ngay chỗ người bị đánh dấu.
   if (mine?.zone && theirs?.zone) { const [hex, step, who] = mine.zone.hex ? [mine, theirs, mate] : [theirs, mine, 'bạn'], lead = mine.zone.hex ? '' : `${mate} `; return short([`${when}: ${lead}dùng ${hex.key} lên mục tiêu trước, ${who} đặt ${step.key} ngay chỗ đó rồi bước vào.`, `${when}: ${lead}dùng ${hex.key} trước, ${who} đặt ${step.key} ngay chỗ đó.`]); }
@@ -87,8 +89,8 @@ function gankCall(data, {me, lane, enemies}, mate, said) {
   if (theirs?.zone) return short([...mine && mine.kind !== 'push' ? [`${when}: ${mate} đặt ${theirs.key} trước, bạn ${mine.then ? `dùng ${mine.key} kéo mục tiêu vào vùng` : `dùng ${cast(mine)} giữ mục tiêu trong vùng`}.`] : [], `${when}: ${mate} đặt ${theirs.key} trước, bạn dồn sát thương ngay khi mục tiêu bị ${VERB[theirs.kind].replace('làm ', '')}.`, `${when}: ${mate} đặt ${theirs.key} trước, bạn nối tiếp.`]);
   // Khống chế tầm gần của người có chiêu móc chỉ với tới sau khi đã kéo.
   const pull = mine?.then && `kéo bằng ${mine.key} rồi nối ${mine.then.key}`;
-  if (lead === 'mate') return short((mine?.set ? [`đặt bẫy ${mine.key} ngay dưới chân mục tiêu`, `đặt bẫy ${mine.key} nối tiếp`] : [mine ? pull ? pull : mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${cast(mine)} nối tiếp` : 'dồn sát thương ngay sau đó']).map(act => `${when}: ${mate} dùng ${cast(theirs)} trước, bạn ${act}.`));
-  const acts = pull ? [pull, `kéo bằng ${mine.key}`] : mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [mine.set ? `đặt bẫy ${mine.key}` : `dùng ${cast(mine)}`], ends = [theirs ? `dùng ${cast(theirs)} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
+  if (lead === 'mate') return short((mine?.set ? [...DRIFT.includes(theirs.kind) ? [`đặt bẫy ${mine.key} ngay trên hướng mục tiêu đang đi`, `đặt bẫy ${mine.key} chặn hướng đi`] : [`đặt bẫy ${mine.key} ngay dưới chân mục tiêu`], `đặt bẫy ${mine.key} nối tiếp`] : [mine ? pull ? pull : mine.load ? `nối ${STORED[mine.kind]}` : `dùng ${cast(mine)} nối tiếp` : 'dồn sát thương ngay sau đó']).map(act => `${when}: ${mate} dùng ${cast(theirs)} trước, bạn ${act}.`));
+  const acts = hush ? [`dùng ${hush} câm lặng ${foe} rồi dùng ${cast(mine)}`, `dùng ${hush} câm lặng rồi dùng ${cast(mine)}`] : pull ? [pull, `kéo bằng ${mine.key}`] : mine.load ? [`tích sẵn nội tại, dùng ${mine.key} ${VERB[mine.kind]}`, `${VERB[mine.kind]} bằng ${mine.key}`] : [mine.set ? `đặt bẫy ${mine.key}` : `dùng ${cast(mine)}`], ends = [theirs ? `dùng ${cast(theirs)} nối tiếp` : 'dồn sát thương ngay sau đó', 'nối tiếp'];
   return short(ends.flatMap(end => acts.map(act => `${when}: bạn ${act}${pull ? '' : ' trước'}, ${mate} ${end}.`)));
 }
 
@@ -101,7 +103,8 @@ export function jungleTalk(data, draft, path, edges, red, said = '') {
   }
   // Có bẫy đặt sẵn được thì bẫy canh bụi sông, không phải chờ mắt.
   const able = kitOffers(data, me), trap = foe && data.core ? trapOf(coreOf(data), me) : null, wait = foe && (trap ? {gank: `${foe} thường gank từ cấp 3: đặt sẵn bẫy ${trap.key} ở bụi sông, lùi lại khi chưa rõ vị trí.`, clear: `Đặt sẵn bẫy ${trap.key} ở bụi sông, không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, sau đó đặt sẵn bẫy ${trap.key} ở bụi sông.`} : {gank: `${foe} thường gank từ cấp 3: ${rides(data, me) ? `cùng ${draft.allies.dragon ?? 'đồng đội'} ` : ''}cắm mắt bụi sông sớm, lùi lại khi chưa rõ vị trí.`, clear: `Không đẩy lính quá sông khi chưa rõ vị trí ${foe}.`, five: `${foe} cần dọn rừng tới cấp 5: tận dụng vài phút đầu, đề phòng gank sau đó.`})[rhythm(data, foe).clear];
-  const call = mate && (gankCall(data, draft, mate, said) ?? (!able || able.move ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : `Phối hợp ngay khi ${mate} tới gank.`));
+  // Người đánh xa đã để dành chiêu lướt để thoát người áp sát thì không giữ nó cho lúc gank.
+  const flees = data.core && known(coreOf(data), me) ? clashPlan(coreOf(data), draft)?.away : null, call = mate && (gankCall(data, draft, mate, said) ?? (!flees && (!able || able.move) ? `Phối hợp ngay khi ${mate} tới gank, giữ chiêu cơ động cho thời điểm đó.` : `Phối hợp ngay khi ${mate} tới gank.`));
   const lines = [wait, call, reachLine(data, draft), draft.lane === 'support' ? roamLine(data, draft) : null].filter(Boolean);
   return lines.length ? lines : ['Cắm mắt bụi sông trước khi đẩy lính, lùi lại khi chưa rõ vị trí rừng địch.'];
 }
@@ -157,7 +160,7 @@ const rob = (top, jungler) => { const say = `Cân nhắc Baron khi ${top} còn �
 function baronTalk(data, {me, lane, allies, enemies}) {
   const team = {...allies, [lane]: me}, foes = Object.values(enemies), name = n => n === me ? 'bạn' : n;
   if (Object.keys(team).length < 4 || foes.length < 3) return [];
-  const core = coreOf(data), {par, top} = baronOf(core, team), {caught} = riverThreats(core, foes), reap = known(core, me) ? reapOf(core, me) : null;
+  const core = coreOf(data), {par, top} = baronOf(core, team), {caught} = riverThreats(core, foes, enemies), reap = known(core, me) ? reapOf(core, me) : null;
   return [top.length < 5 || par === null ? null : par >= FAST ? `Đội ta hạ Baron nhanh nhờ ${join(top.slice(0, 2).map(x => name(x.who)))}: cân nhắc lấy khi địch mất hai người.` : par >= SLOW ? rob(name(top[0].who), enemies.jungle) : 'Đội ta hạ Baron chậm: dùng Baron để buộc địch tới giao tranh, chỉ lấy khi địch mất ba người.',
     reap?.beast && ['jungle', 'baron'].includes(lane) ? (head => brief(...enemies.jungle ? [`${head}: chiêu này gây sát thương chuẩn lớn lên quái to, ${enemies.jungle} khó cướp.`, `${head}: sát thương chuẩn lớn lên quái to, ${enemies.jungle} khó cướp.`] : [], `${head}: chiêu này gây sát thương chuẩn lớn lên quái to.`))(lane === 'jungle' ? 'Từ cấp 5, dùng R kết liễu Rồng, Sứ Giả và Baron' : 'Vào hang cùng đội thì dùng R kết liễu Sứ Giả và Baron') : null,
     caught.length ? `Không tụ trong hang: R của ${join(caught.slice(0, 2))} khống chế được cả nhóm.` : null].filter(Boolean);
@@ -214,8 +217,8 @@ function wards(data, draft, {side, target, path, ride}) {
     support: () => ride ? side === 'dragon' ? `Cùng ${ride} cắm mắt hai lối từ rừng địch tới hang Rồng trước phút ${firstMinute(data)}.` : side ? `Cùng ${ride} cắm mắt trong hang Rồng trước phút ${firstMinute(data)} để biết địch lấy lúc nào.` : `Cắm mắt bụi sông và lối vào hang Rồng trong lúc bám ${ride}.` : side === 'dragon' ? `Trước phút ${firstMinute(data)}, cắm mắt hai lối từ rừng địch tới hang Rồng để biết ${foe ?? 'rừng địch'} tới lúc nào.` : side ? `Trước phút ${firstMinute(data)}, cắm mắt trong hang Rồng để biết địch lấy lúc nào.` : 'Cắm mắt bụi sông và lối vào hang Rồng, đi cùng đồng đội khi cắm sâu.',
   }[lane]();
   const eye = lane === 'jungle' ? null : scoutOf(coreOf(data), draft.me), look = eye && `Trước phút ${firstMinute(data)}, dùng ${eye} soi ${side ? `lối từ rừng địch tới hang ${WHERE[side]}` : 'bụi sông'} để biết ${foe ?? 'rừng địch'} ở đâu.`;
-  // Người tàng hình có chiêu đánh dấu trước: dấu hiện lên là lúc còn kịp rời đi.
-  const hex = sneak.slice(0, 2).map(who => ({who, x: zoneOf(coreOf(data), who)})).find(({x}) => x?.hex), near = join(sneak.slice(0, 2)), hidden = hex ? brief(...[` bằng ${hex.x.key}`, ''].map(by => `Đặt Mắt Kiểm Soát ở sông, đề phòng ${near} tàng hình. Bị ${hex.who} đánh dấu${by} thì lùi về trụ ngay.`)) : sneak.length ? `Đặt Mắt Kiểm Soát ở lối vào sông, đề phòng ${near} tàng hình tới gank.` : null;
+  // Người đang đứng cùng đường thì không "tới gank" đường đó. Người tàng hình có chiêu đánh dấu trước: dấu hiện lên là lúc còn kịp rời đi.
+  const comes = lane === 'jungle' ? sneak : sneak.filter(n => !on(enemies, lane).includes(n)), hex = comes.slice(0, 2).map(who => ({who, x: zoneOf(coreOf(data), who)})).find(({x}) => x?.hex), near = join(comes.slice(0, 2)), hidden = hex ? brief(...[` bằng ${hex.x.key}`, ''].map(by => `Đặt Mắt Kiểm Soát ở sông, đề phòng ${near} tàng hình. Bị ${hex.who} đánh dấu${by} thì lùi về trụ ngay.`)) : comes.length ? `Đặt Mắt Kiểm Soát ở lối vào sông, đề phòng ${near} tàng hình tới gank.` : null;
   return {wards: [look, first, hidden].filter(Boolean), hidden};
 }
 

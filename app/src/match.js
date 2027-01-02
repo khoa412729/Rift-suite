@@ -10,7 +10,7 @@ import {rates, seats, resolveRoles, view, evaluate, pairs, clashes, damageProfil
 import {formation, rushers, targets} from './field.js';
 import {banNames, mineOf, redSide, slotOf} from './state.js';
 import {laneReason} from './lane.js';
-import {bond} from './why.js';
+import {bond, doable} from './why.js';
 import {speak} from './speak.js';
 
 const vnOf = data => n => data.items[n]?.vn ?? data.runes[n]?.vn ?? data.spells[n] ?? n;
@@ -58,7 +58,7 @@ export function enemyCard(data, m, name) {
   const own = b.items.find(i => i.note?.includes(name)), swap = b.swaps.find(x => x.when.includes(name)), aim = m.targets.find(x => x.name === name);
   if (own) add('Trang bị', `${vn(own.name)} đã có trong bộ: ${own.note}.`); else if (swap) add('Trang bị', `${swap.when} Mua ${vn(swap.item)} thay ${vn(swap.out)}.`);
   if (aim) add('Giao tranh', `${aim.act}. ${aim.why}`);
-  return speak({name, lane: t.lane, role: data.champions[name].role, dmg: PHYSIC[data.champions[name].dmg], rush: rushers(data, plan).includes(name), threat: t.met?.length ? about(t.text) : t.text, lines: out, traits: traits(data, name)});
+  return speak({name, lane: t.lane, role: data.champions[name].role, dmg: PHYSIC[data.champions[name].dmg], rush: rushers(data, plan).includes(name), threat: t.met?.length ? about(t.text) : doable(data, draft, name, t.text), lines: out, traits: traits(data, name)});
 }
 
 /** Chiêu nào của `foe` được nhắc trong các câu này. */
@@ -80,7 +80,9 @@ function endings(plan, team, me) {
   if (bad) add(lose, `Bất lợi ở ${LANE_VN[bad.lane]}`, bad.why);
   // Câu về đối thủ này đã nằm ở phần đi đường thì nói tới người nguy hiểm kế tiếp.
   const said = [...plan.phases.flatMap(p => p.lines), ...plan.map.times.flatMap(t => t.lines)], worst = plan.threats.find(t => freshOf(t, said));
-  if (lose.length < 3 && worst) add(lose, `Mối đe dọa ${worst === plan.threats[0] ? 'lớn nhất' : 'khác'}: ${worst.name}`, freshOf(worst, said));
+  // Nhiệm vụ đã nêu người phải đề phòng nhất thì người khác chỉ là mối đe dọa khác.
+  const other = worst && /^(?:Giữ khoảng cách với|Tránh) /.test(plan.task.title) && !`${plan.task.title} ${plan.bare}`.includes(worst.name);
+  if (lose.length < 3 && worst) add(lose, `Mối đe dọa ${worst === plan.threats[0] && !other ? 'lớn nhất' : 'khác'}: ${worst.name}`, freshOf(worst, said));
   return {win: win.slice(0, 4), lose: lose.slice(0, 4)};
 }
 
@@ -94,6 +96,14 @@ function reminder(data, m) {
   return out.join(' ');
 }
 
+/** Câu viết từ phía đội địch, người đọc là đội ta: "địch" của họ là đội ta. */
+const toThem = text => text.replace(/(?<!\p{L})địch(?!\p{L})/gu, 'đội ta').replace(/(?<!\p{L})Địch(?!\p{L})/gu, 'Đội ta');
+/** Lý do chọn nêu đúng người mà kế hoạch bảo vệ, và không khen bảo vệ trước người mà thẻ dặn đồng đội phải tự giữ khoảng cách. */
+function guardWhy(data, plan, me, r) {
+  const main = [plan.keep, plan.roles.carry].find(n => n && n !== me && ['dps', 'burst', 'poke'].some(t => data.champions[n].tags.includes(t))) ?? r.whom, who = r.who.filter(n => !plan.threats.find(t => t.name === n)?.met?.some(l => l.includes(`phải tự giữ khoảng cách với ${n}`)));
+  return who.length ? {...r, text: `Bảo vệ được ${main} trước ${join(who.slice(0, 3))}.`} : null;
+}
+
 /** Toàn bộ bước sẵn sàng. Chỉ cần có tướng của bạn; đội hình chưa đủ thì phần nào thiếu dữ kiện sẽ để trống. */
 export function runMatch(data, s) {
   const me = mineOf(s);
@@ -101,17 +111,17 @@ export function runMatch(data, s) {
   const all = seats(s), at = resolveRoles(data, s, all), of = side => all.filter(x => x.side === side && x.champion).map(x => ({name: x.champion, id: x.id, mine: x.mine, ...at[x.id]})).sort((a, b) => LANES.indexOf(a.role) - LANES.indexOf(b.role)), us = of('ally'), them = of('enemy');
   const map = l => Object.fromEntries(l.filter(x => !x.mine && x.role).map(x => [x.role, x.name])), draft = {lane: s.playerRole, me, allies: map(us), enemies: map(them), bans: banNames(s), pool: {}, plan: null, metaWeight: s.overrides.meta};
   const plan = makePlan(data, draft, {red: redSide(s)}), names = us.map(x => x.name), foes = them.map(x => x.name), vn = vnOf(data);
-  const mate = draft.allies[{dragon: 'support', support: 'dragon'}[draft.lane]], team = {pairs: pairs(data, names, me, {...draft.allies, [draft.lane]: me}).filter(p => !plan.ward || !p.who.includes(me) || p.who.includes(plan.ward) || p.who.includes(mate)).filter(p => plan.kind !== 'peel' || !p.who.includes(me) || !p.text.includes(`${me} áp sát`)).map(p => ({...p, text: bond(p, me, plan)})).filter(p => p.text), foePairs: pairs(data, foes, null, draft.enemies), clashes: clashes(data, names, foes)};
+  const mate = draft.allies[{dragon: 'support', support: 'dragon'}[draft.lane]], team = {pairs: pairs(data, names, me, {...draft.allies, [draft.lane]: me}).filter(p => !plan.ward || !p.who.includes(me) || p.who.includes(plan.ward) || p.who.includes(mate)).filter(p => plan.kind !== 'peel' || !p.who.includes(me) || !p.text.includes(`${me} áp sát`)).map(p => ({...p, text: bond(p, me, plan)})).filter(p => p.text), foePairs: pairs(data, foes, null, draft.enemies).map(p => ({...p, text: toThem(p.text)})), clashes: clashes(data, names, foes, {...draft.allies, [draft.lane]: me}, draft.enemies)};
   // Hai người cùng đường luôn có cách nối chiêu, kể cả khi không phải cặp nổi bật trong bảng.
   const lane = mate && !team.pairs.some(p => p.who.includes(me) && p.who.includes(mate)) ? laneCombo(data, me, mate, Boolean(plan.kept)) : null;
   if (lane) team.pairs.splice(team.pairs[0]?.w > 2.5 ? 1 : 0, 0, {who: [me, mate], w: 2, text: lane});
-  const comp = (l, lanes, others) => { const c = readComp(data, l, lanes, others); return {names: l, style: c.style?.name ?? null, plan: c.style?.plan ?? null, note: c.style?.note ?? null, gap: c.gaps[0]?.text ?? null, damage: damageProfile(data, l)}; };
+  const comp = (l, lanes, others) => { const c = readComp(data, l, lanes, others); return {names: l, style: c.style?.name ?? null, plan: c.style?.plan ?? null, note: c.style?.note ?? null, gap: c.gaps[0]?.text ?? null, damage: damageProfile(data, l, lanes)}; };
   const m = {me, draft, slot: s.sideGuessed ? null : slotOf(s), full: us.length + them.length === 10, us, them, plan, team, wrong: wrongLane(data, me, draft.lane), loadout: loadout(data, draft), targets: targets(data, draft, plan)};
   const fight = {roles: [['Mở giao tranh', plan.roles.engage], ['Sát thương chính', plan.roles.carry], ['Bảo vệ', plan.roles.peel]].filter(r => r[1]).map(([title, name]) => ({title, name})), saves: plan.threats.filter(t => t.tip).map(t => ({name: t.name, text: t.tip}))};
-  const mine = evaluate(data, view(data, s, 'full'), me);
+  const mine = evaluate(data, view(data, s, 'full'), me), reasons = mine.reasons.map(r => r.id === 'guard' ? guardWhy(data, plan, me, r) : r).filter(Boolean);
   Object.assign(m, {
     verdict: {title: plan.task.title, why: plan.task.why, fight: plan.bare}, phases: timeline(plan, draft.lane), rivals: rivals(data, draft, plan), endings: endings(plan, team, draft.me), fight, power: plan.power,
-    comps: {us: comp(names, {...draft.allies, [draft.lane]: me}, foes), them: comp(foes, draft.enemies, names)}, fit: {tier: mine.tier, reasons: mine.reasons.filter(r => !r.vague && !['main', 'open'].includes(r.kind) && Math.abs(r.score) >= 0.3).slice(0, 5)}, lanes: plan.lanes,
+    comps: {us: {...comp(names, {...draft.allies, [draft.lane]: me}, foes), ...names.length > 2 && {plan: plan.style, gap: plan.gaps[0]?.text ?? null}}, them: comp(foes, draft.enemies, names)}, fit: {tier: mine.tier, reasons: reasons.filter(r => !r.vague && !['main', 'open'].includes(r.kind) && Math.abs(r.score) >= 0.3).slice(0, 5)}, lanes: plan.lanes,
   });
   m.reminder = reminder(data, m);
   m.text = [`${planText(data, draft, plan)}`, `Trang bị: ${m.loadout.items.map(i => vn(i.name)).join(', ')}`, `Ngọc bổ trợ: ${m.loadout.runes.map(vn).join(', ')}`, `Phép bổ trợ: ${m.loadout.spells.map(vn).join(', ')}`].join('\n');

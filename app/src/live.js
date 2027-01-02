@@ -8,13 +8,14 @@ import {coreOf, earlyPart, rideLines, SAVES} from './tell.js';
 import {upgradeOf} from '../../lab/shop.js';
 import {recordedItems} from './shop.js';
 import {heldLine, leaveLines, takeLines} from './now.js';
-import {targets} from './field.js';
+import {rushes, targets} from './field.js';
 import {numbersPlan, dragonCall} from '../../lab/now.js';
 import {dragonTalk, stamp} from './map.js';
 import {peakOf} from './team.js';
 import {speak} from './speak.js';
 import {clashPlan, leadOf} from '../../lab/clash.js';
 import {isFrontline, offers, saverOf, trouble} from '../../lab/fight.js';
+import {attaches} from '../../lab/aid.js';
 import {role} from '../../lab/role.js';
 
 /** Đồng đội đang mạnh mà gây sát thương từ mức này trở lên thì cả đội chuyển sang bảo vệ người đó; tướng đỡ đòn và hỗ trợ thì không. */
@@ -55,14 +56,15 @@ function allyTalk(data, draft, ally, prey) {
   if (!p) return [];
   const core = coreOf(data), here = [[lane, ally]], lead = leadOf(core, here), saver = saverOf(core, here, draft.lane), open = lead && `Để ${ally} mở giao tranh bằng ${lead.key}, cả đội vào ngay sau đó.`, save = saver && SAVES[saver.kind](saver), [catcher] = p.grabs;
   if (['guard', 'shield'].includes(p.style)) {
-    const [lock] = Object.values(draft.enemies).flatMap(n => trouble(core, n, ally)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), follow = lock && `Đánh ngay mục tiêu trúng ${lock.key} của ${ally}.`;
-    return [(p.style === 'guard' ? save ?? open : open ?? save) ?? follow ?? `Chỉ giao tranh khi có ${ally} ở gần.`];
+    const [lock] = Object.values(draft.enemies).flatMap(n => trouble(core, n, ally, lane)).filter(x => x.group === 'lock').sort((a, b) => b.w - a.w), follow = lock && (['stasis', 'banish'].includes(lock.kind) ? `Dồn sát thương ngay khi địch hết ${lock.kind === 'stasis' ? 'ngưng đọng' : 'bị tách khỏi giao tranh'} do ${lock.key} của ${ally}.` : `Đánh ngay mục tiêu trúng ${lock.key} của ${ally}.`);
+    return [(p.style === 'guard' ? save ?? open : open ?? save) ?? follow ?? (attaches(core, ally) ? `Chỉ giao tranh khi ${ally} đang bám bạn.` : `Chỉ giao tranh khi có ${ally} ở gần.`)];
   }
   if (p.melee) return [open && p.tough ? open : p.near ? `Vào giao tranh cùng ${ally}, dồn sát thương vào tướng đứng gần nhất.` : `Vào giao tranh cùng ${ally}, dồn sát thương vào ${p.target}.`, p.wait.length && `Nguy hiểm nhất với ${ally} là ${p.wait[0].key} của ${p.wait[0].who}: buộc địch dùng chiêu này trước.`];
   // Không có khống chế thì cách duy nhất giữ kẻ áp sát lại là hạ người đó.
-  const [first, second] = p.divers.map(x => x.who), who = [first, second].filter(Boolean).join(' hoặc '), holds = offers(core, draft.me).lock, shield = isFrontline(core, draft.me, draft.lane);
-  return [!first ? `Địch khó áp sát ${ally}: đi cùng ${ally}, ép trụ và mục tiêu liên tục.` : holds ? `Đi cùng ${ally}, không để ${who} áp sát.` : first === prey || !prey ? `Đi cùng ${ally}, hạ ${first} ngay khi ${first} áp sát ${ally}.` : `Hạ ${first} trước nếu ${first} áp sát ${ally}, sau đó mới tới ${prey}.`,
-    shield && catcher?.stops && !who.includes(catcher.who) && `Nguy hiểm nhất với ${ally} là ${catcher.key} của ${catcher.who}: đứng chắn phía trước ${ally}.`];
+  const [first, second] = p.divers.length ? p.divers.map(x => x.who) : p.comers, who = [first, second].filter(Boolean).join(' hoặc '), holds = offers(core, draft.me).lock, shield = isFrontline(core, draft.me, draft.lane);
+  // Bảng mục tiêu và câu này cùng một kết luận: còn ai lao vào hay bắt được từ xa thì không nói là khó áp sát.
+  return [!first ? catcher ? `Đi cùng ${ally}, đề phòng ${catcher.key} của ${catcher.who}.` : Object.values(draft.enemies).some(n => rushes(data, n)) ? `Đi cùng ${ally}, ép trụ và mục tiêu liên tục.` : `Địch khó áp sát ${ally}: đi cùng ${ally}, ép trụ và mục tiêu liên tục.` : holds ? `Đi cùng ${ally}, không để ${who} áp sát.` : first === prey || !prey ? `Đi cùng ${ally}, hạ ${first} ngay khi ${first} áp sát ${ally}.` : `Hạ ${first} trước nếu ${first} áp sát ${ally}, sau đó mới tới ${prey}.`,
+    shield && first && catcher?.stops && !who.includes(catcher.who) && `Nguy hiểm nhất với ${ally} là ${catcher.key} của ${catcher.who}: đứng chắn phía trước ${ally}.`];
 }
 
 /** Diễn đạt đúng nguyên nhân Lab chọn giao tranh, lùi hoặc lấy mục tiêu. */
@@ -143,7 +145,7 @@ export function runLive(data, m, live) {
   if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), ['leave', 'take', 'wait'].includes(mode)).filter(Boolean).forEach((x, i) => add(!i && ['leave', 'wait', 'take'].includes(mode) ? 'Khi đủ người trở lại' : x.tag, null, [x.text]));
   if (!solo && live.self !== 'even' && (foes || !m.them.length)) add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [heldLine(data, now, mode, prize, live.team === 'behind') ?? moment.states[live.self]]);
   // Đã bảo cùng đội đi bắt người này thì không dặn thêm là đừng đấu tay đôi.
-  const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
+  const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || x.text.includes(`bạn vào bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
   if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !/^(?:Không đấu tay đôi|Chỉ bắt .+ cùng đồng đội)/.test(l)));
   if (live.ally && mode !== 'take' && !solo) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
   const covered = fed ? fed.lines.join(' ') : '';

@@ -5,6 +5,8 @@ import {activeStats, once, known, kitOf, most, mid, perHit, speedBonus, slowed, 
 /** Khống chế, theo mức làm mất quyền điều khiển trong một giây. */
 export const LOCK = {suppress: 1.2, stun: 1, knockup: 1, charm: 1, fear: 1, taunt: 1, sleep: 1, polymorph: 1, stasis: 0.8, banish: 0.8, push: 0.6, pull: 0.6, root: 0.5};
 /** Mất hẳn quyền điều khiển: ngắt được cả lượt lao vào. */
+/** Bị khống chế mà vẫn di chuyển: bỏ chạy, đi về phía người dùng chiêu, hoặc tự đi. Chưa nguồn nào của Tốc Chiến ghi bẫy mất bao lâu mới kích hoạt, nên bẫy đặt trước hướng đi: nhanh hay chậm đều trúng. */
+export const DRIFT = ['fear', 'charm', 'polymorph'];
 export const HARD = ['suppress', 'stun', 'knockup', 'charm', 'fear', 'taunt', 'sleep', 'polymorph'];
 /** Chiêu làm đòn đánh mất tác dụng. Chỉ đáng kể với tướng sống nhờ đòn đánh. */
 const DENY = {dodge: 1.6, blind: 1.3, thorns: 1.5, weaken: 0.8, guard: 1.3};
@@ -50,10 +52,13 @@ export const PRIMED = 0.5;
 export const lands = f => (f.has.has('aimed') ? 1 : f.has.has('shot') ? f.has.has('first') ? 0.7 : 0.8 : f.has.has('trap') ? 0.6 : 0.85) * (f.has.has('cond') || f.has.has('proc') || f.has.has('needsAir') ? 0.4 : f.has.has('primed') ? PRIMED : 1);
 export const lasts = (f, kind) => Math.max(0, ...(f.effects[kind] ?? []).map(e => e.terms.length ? mid(e.terms[0].v) : 0)) || (kind === 'push' || kind === 'pull' ? 0.8 : 1);
 
-/** Chiêu của `foe` cản trở `me`, nặng nhất đứng trước. `group`: lock là khống chế, deny là làm đòn đánh mất tác dụng, last là không thể hạ gục. */
-export function trouble(core, me, foe) {
+/** Chiêu chỉ dùng được với đồng đội đã kết ước (`oath`) cần có người đi cùng đường Rồng: đi đường khác thì coi như không có ai để dùng. Chưa biết đường thì vẫn tính. */
+export const sworn = (f, lane) => !f.has.has('oath') || !lane || BOT.includes(lane);
+/** Chiêu của `foe` cản trở `me`, nặng nhất đứng trước. `group`: lock là khống chế, deny là làm đòn đánh mất tác dụng, last là không thể hạ gục. `lane`: đường của `foe`. */
+export function trouble(core, me, foe, lane = null) {
   if (!known(core, me) || !known(core, foe)) return [];
-  return obstacles(core, foe, leansOnAttacks(core, me));
+  const kit = kitOf(core, foe);
+  return obstacles(core, foe, leansOnAttacks(core, me)).filter(x => sworn(kit.find(k => k.key === x.key).f, lane));
 }
 
 // Khống chế do bộ chiêu của địch quyết định. Chỉ nhóm chặn đòn đánh phụ thuộc vào lối đánh của mình.
@@ -117,14 +122,16 @@ export function offers(core, me) {
 /** Chiêu đưa mình tới thẳng một mục tiêu đã chọn. */
 const reachOf = (core, me) => kitOf(core, me).find(({key, f}) => key !== 'P' && key !== 'R' && f.has.has('aimed') && ['dash', 'blink', 'untouchable'].some(w => f.has.has(w)))?.key ?? null;
 
-const mobile = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)));
-const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && MOVES.some(w => f.has.has(w)) && !f.has.has('aimed') && !f.has.has('needshit') && !f.has.has('back'));
+/** Chiêu làm chạy nhanh hẳn lên cũng đưa được mình ra khỏi chỗ nguy hiểm: cả phần đi đường lẫn phần chọn mục tiêu dùng chung mức này. */
+export const sprints = f => most(f, 'ms') >= 60;
+const mobile = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && (MOVES.some(w => f.has.has(w)) || key !== 'R' && sprints(f)));
+const escapes = (core, name) => kitOf(core, name).some(({key, f}) => key !== 'P' && (MOVES.some(w => f.has.has(w)) || key !== 'R' && sprints(f)) && !f.has.has('aimed') && !f.has.has('needshit') && !f.has.has('back'));
 /** Đáng đánh trước hay không: gây nhiều sát thương, nhanh hạ, khó thoát, và không có chiêu làm mình phí sát thương. `skew` là phần cân thêm của từng lối đánh, như tường chặn đạn với người bắn từ xa. Kèm những lý do nổi bật so với cả đội địch; `thin` cho biết đội địch có ai mỏng không. */
 /** Tướng đang mạnh hơn hẳn phần còn lại, tức hơn khoảng hai món trang bị: đáng hạ hơn, đáng đề phòng hơn và đáng bảo vệ hơn chừng này. */
 export const swell = strong => n => strong.includes(n) ? 1.6 : 1;
 export function targetOf(core, me, foes, skew = () => 1) {
   const rows = foes.map(([lane, who]) => {
-    const stuck = trouble(core, me, who), deny = Math.max(0, ...stuck.filter(x => x.group === 'deny').map(x => x.w)), last = stuck.some(x => x.kind === 'undying'), still = !escapes(core, who);
+    const stuck = trouble(core, me, who, lane), deny = Math.max(0, ...stuck.filter(x => x.group === 'deny').map(x => x.w)), last = stuck.some(x => x.kind === 'undying'), still = !escapes(core, who);
     return {who, bulk: bulk(core, who, lane), damage: damageOf(core, who, lane), still, thin: isThin(core, who, lane), w: damageOf(core, who, lane) ** 0.6 / bulk(core, who, lane) * (still ? 1.25 : 1) / (1 + deny * 0.5) * (last ? 0.6 : 1) * skew(who)};
   }).sort((a, b) => b.w - a.w), soft = rows.find(r => r.thin), top = r => rows.every(x => x.damage <= r.damage);
   // Người không mỏng chỉ đáng đánh trước người mỏng khi gây nhiều sát thương hơn hẳn.
@@ -152,7 +159,7 @@ export function saverOf(core, mates, lane) {
 export function fightPlan(core, {me, lane, allies, enemies, strong = []}) {
   const [foes, mates] = [enemies, allies].map(side => Object.entries(side).filter(([, n]) => known(core, n)));
   if (!known(core, me) || !foes.length) return null;
-  const all = foes.flatMap(([, n]) => trouble(core, me, n)), first = g => all.filter(x => x.group === g).sort((a, b) => b.w - a.w);
+  const all = foes.flatMap(([l, n]) => trouble(core, me, n, l)), first = g => all.filter(x => x.group === g).sort((a, b) => b.w - a.w);
   const target = targetOf(core, me, foes, swell(strong)), wait = first('lock').filter((x, i, l) => x.w >= 0.6 && l.findIndex(y => y.who === x.who) === i);
   return {
     when: wait.length ? 'wait' : 'early', wait: wait.slice(0, 2), locks: wait, reach: reachOf(core, me), target,

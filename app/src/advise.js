@@ -1,6 +1,7 @@
 // Bước cấm và bước chọn: ai ngồi ghế nào, thông tin nào đã có ở lượt của người chơi, nên cấm ai, nên chọn ai.
 // Điểm và lý do lấy từ pick.js và Lab; file này chỉ ghép lại theo từng ô của màn hình.
-import {LANES, cap, join, facing, damageOf, lanesOf} from './base.js';
+import {LANES, cap, join, facing, lanesOf, offLane} from './base.js';
+import {harmOf} from './team.js';
 import {versus, scorePick, suggestBans, suggestPairs, suggestPicks, suggestTurn, assignLanes, strongAt} from './pick.js';
 import {combos} from './why.js';
 import {patchEffect} from './patch.js';
@@ -157,16 +158,16 @@ export function pairs(data, names, first = null, lanes = {}) {
   for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
     const [a, b] = [names[i], names[j]], bonus = first && [a, b].includes(first) ? 1 : 0, near = Boolean(at(a)) && facing(at(a), at(b)), row = data.synergies.find(x => (near || !x.bound) && (x.a === a && x.b === b || x.a === b && x.b === a));
     if (row) out.push({who: [row.a, row.b], w: row.power + bonus, text: `${upper(row.why)}.`});
-    else { const [x] = combos(data, a, b, null, near); if (x) out.push({...x.alone && {alone: x.alone}, id: x.id, by: x.by, how: x.how, who: x.who, w: x.w * 0.9 + bonus, text: x.text}); }
+    else { const [x] = combos(data, a, b, null, at(a) && at(b) ? [at(a), at(b)] : near); if (x) out.push({...x.alone && {alone: x.alone}, ...x.ripe && {ripe: x.ripe}, id: x.id, by: x.by, to: x.to, how: x.how, who: x.who, w: x.w * 0.9 + bonus, text: x.text}); }
   }
   return out.sort((a, b) => b.w - a.w);
 }
 /** Các cặp khắc chế trực tiếp giữa hai đội. */
-export function clashes(data, us, them) {
-  const side = n => us.includes(n) ? 'ally' : them.includes(n) ? 'enemy' : null;
-  return data.counters.filter(c => side(c.by) && side(c.vs) && side(c.by) !== side(c.vs)).map(c => ({by: c.by, vs: c.vs, power: c.power, why: `${upper(c.why)}.`, side: side(c.by)})).sort((a, b) => b.power - a.power);
+export function clashes(data, us, them, ours = {}, theirs = {}) {
+  const at = n => LANES.find(l => ours[l] === n || theirs[l] === n), meets = c => Boolean(at(c.by)) && facing(at(c.by), at(c.vs)), side = n => us.includes(n) ? 'ally' : them.includes(n) ? 'enemy' : null;
+  return data.counters.filter(c => side(c.by) && side(c.vs) && side(c.by) !== side(c.vs)).map(c => ({by: c.by, vs: c.vs, power: c.power, why: `${upper(meets(c) ? c.why : offLane(c.why))}.`, side: side(c.by)})).sort((a, b) => b.power - a.power);
 }
-export function damageProfile(data, names) {
-  const {ad, ap} = damageOf(data, names), sum = ad + ap;
+export function damageProfile(data, names, lanes = null) {
+  const {ad, ap} = harmOf(data, names, lanes), sum = ad + ap;
   return sum ? {ad: Math.round(ad / sum * 100), ap: 100 - Math.round(ad / sum * 100)} : null;
 }

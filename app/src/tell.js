@@ -51,7 +51,8 @@ export const because = why => why.length < 2 && why[0] === 'thin' ? 'mục tiêu
 /** Câu đầu tiên trong các cách viết, từ đủ nhất tới gọn nhất, còn nằm trong giới hạn chữ. */
 export const brief = (...l) => l.find(s => wordCount(speak(s)) <= MAX) ?? l.at(-1);
 /** Hai tướng cùng một ô chiêu thì gộp lại: "Malphite và Leona dùng R". */
-export const uses = l => new Set(l.map(x => x.key)).size === 1 ? `${join(l.map(x => x.who))} dùng ${l[0].key}` : join(l.map(x => `${x.who} dùng ${x.key}`));
+/** Một tướng hai chiêu cũng gộp: "Poppy dùng W và R". Khống chế ở nội tại thì gọi là nội tại. */
+export const uses = l => { const key = x => x.key === 'P' ? 'nội tại' : x.key; return new Set(l.map(key)).size === 1 ? `${join(l.map(x => x.who))} dùng ${key(l[0])}` : new Set(l.map(x => x.who)).size === 1 ? `${l[0].who} dùng ${join(l.map(key))}` : join(l.map(x => `${x.who} dùng ${key(x)}`)); };
 
 /** Điều phải làm khi địch có chiêu làm đòn đánh mất tác dụng, nói trong giao tranh. */
 export const HALT = {
@@ -118,7 +119,7 @@ export function rideLines(data, draft) {
     host, next, hits: p.hits, shield, ult, poke: p.poke, why: next ? RIDE[p.why](p) : null, // Lá chắn chỉ dành được cho một, hai người: danh sách mục tiêu phải nêu đúng những người mà câu giao tranh nhắc tới.
     guard: {act: `Giữ ${shield} chờ sẵn`, who: [...new Set([star, ...p.when === 'dive' ? two : p.when === 'lock' ? [danger.who] : []])].filter(Boolean).slice(0, 2), rush: p.when === 'dive' ? p.rush : [], why: p.when === 'lock' ? `Có khống chế nguy hiểm nhất với ${host}: ${danger.key}.` : null},
     // Người được bám bị bắt từ xa thì cả hai cùng gục, nên cuối trận phải biết những người đó ở đâu.
-    lasts: hostLine(host, catchOf(coreOf(data), Object.values(draft.enemies).flatMap(n => trouble(coreOf(data), host, n)).filter(x => x.group === 'lock'))),
+    lasts: hostLine(host, catchOf(coreOf(data), Object.entries(draft.enemies).flatMap(([l, n]) => trouble(coreOf(data), host, n, l)).filter(x => x.group === 'lock'))),
     lines: [first, p.when !== 'dive' && follow && `Dùng ${ult} ngay sau ${follow.key} của ${follow.who}, khi địch còn bị khống chế.`, next && `Khi ${host} bị hạ gục, chuyển sang ${next} ngay.`].filter(Boolean),
   };
 }

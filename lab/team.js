@@ -1,16 +1,28 @@
 // Thêm một tướng vào đội thì đội được gì, mất gì, khi biết địch là ai. Chỉ so các mức trong lab/role.js; không viết câu nào ở đây.
-import {once, known, yard} from './unit.js';
+import {once, known, kitOf, yard} from './unit.js';
+import {LOCK} from './fight.js';
 import {role} from './role.js';
+import {canOpen} from './clash.js';
+import {measure} from './measure.js';
 
 const sum = (l, f) => l.reduce((s, x) => s + f(x), 0), ramp = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a))), top = (l, k) => Math.max(0, ...l.map(x => x[k]));
 /** Mức coi là có rõ và không có của từng việc. Đỡ đòn bắt đầu từ đúng mức tuyến trước (`isFrontline`): dưới mức đó thì không tính là bù được cho đội thiếu tướng đỡ đòn. */
 const FRONT = [0.65, 0.8], OPEN = [0.55, 0.8], MUCH = 0.75;
+/** Đủ bền để đứng chắn cho đội, cùng mức với phần giao tranh (`tough` trong lab/clash.js): dưới mức này thì không gọi là tướng đỡ đòn. */
+export const solid = r => Boolean(r?.near) && r.tough >= 0.75;
 const firm = r => ramp(r.entry, ...FRONT), frail = r => r.tough < 0.5, dives = r => r.harm > 0.2 ? ramp(r.reach, 0.55, 0.8) : 0, guards = r => r.guard >= MUCH, bites = r => r.grind < 0.6 ? 0 : (ramp(r.grind, 0.6, 0.95) + ramp(r.pierce, 0.4, 0.9)) / 2, comes = r => r.reach >= MUCH || r.near && r.open >= MUCH;
 /** Phần góp vào sát thương của đội, tướng gây sát thương chính là 1. */
 const deal = r => Math.min(1, r.force / 3000);
 /** Đội có tỉ lệ sát thương phép lệch khỏi mức cân bằng thì mất chừng này điểm phần trăm thắng. Dạng đường cong và hệ số đo trên kết quả trận; hệ số lấy theo mức mà hai bộ trận độc lập xác nhận (docs/ROADMAP.md, CSE). */
 const EVEN = 0.45, USUAL = 0.86, skew = (magic, physical) => 43 * (magic / (magic + physical) - EVEN) ** 2;
 const damage = l => ({magic: sum(l, r => deal(r) * r.magic), physical: sum(l, r => deal(r) * (1 - r.magic))});
+
+/** Có chiêu khống chế cả nhóm. */
+const gathers = (core, name) => known(core, name) && kitOf(core, name).some(({f}) => f.has.has('group') && !f.has.has('cond') && Object.keys(LOCK).some(w => f.has.has(w)));
+/** Hạ được tướng đỡ đòn: sát thương đều lên người bền, hoặc có chiêu giảm giáp, kháng phép. */
+export const melts = (core, name, lane) => known(core, name) && (bites(role(core, name, lane)) > 0.2 || kitOf(core, name).some(({f}) => f.has.has('shred') || f.has.has('mshred')));
+/** Giáp (`p`) hoặc kháng phép (`m`) của tướng này thấp hơn mức thường của các tướng. */
+export const bare = (core, name, type) => { const key = type === 'p' ? 'armor' : 'mr', now = yard(core), cut = m => 100 / (100 + m[key]), usual = once(now, `usual ${key}`, () => { const l = Object.keys(now.champions).map(n => cut(measure(now, n))); return sum(l, x => x) / l.length; }); return cut(measure(core, name)) > usual; };
 
 /** Các lối đánh, mỗi lối là một mức ghép từ những việc tạo nên nó. */
 const WAYS = {reach: r => r.reach, far: r => r.far, clash: r => (r.open + r.wide) / 2, protect: r => r.guard, line: r => (r.tough + r.steady) / 2};
@@ -45,9 +57,11 @@ export function joins(core, who, mates, foes) {
     const {way, by} = lean(core, us), fit = above(core, way, me);
     if (by > 0.9 && fit > 0.7) add('style', Math.min(1.2, 0.35 * by * Math.min(fit, 1.6)), {way});
     const noFront = 1 - Math.max(0, ...us.map(firm)), noOpen = 1 - ramp(top(us, 'open'), ...OPEN), front = noFront > 0.5 ? 2 * f * noFront * firm(me) : 0, open = noOpen > 0.5 ? f * noOpen * ramp(me.open, ...OPEN) : 0;
-    if (front > 0.2 && open > 0.2) add('frontopen', front + open);
-    else if (front > 0.2) add('front', front);
-    else if (open > 0.2) add('open', open);
+    // Điểm tính theo mức; có gọi là tướng đỡ đòn, tướng mở giao tranh hay không thì theo đúng phép thử của phần giao tranh, để lý do chọn không trái với kế hoạch trận.
+    const able = {solid: solid(me), opens: canOpen(core, me.name, me.lane), group: gathers(core, me.name)};
+    if (front > 0.2 && open > 0.2) add('frontopen', front + open, able);
+    else if (front > 0.2) add('front', front, able);
+    else if (open > 0.2) add('open', open, able);
     if (us.length > 3 && noFront > 0.8 && firm(me) < 0.2) add('nofront', -0.8);
     // Địch chỉ cần lên một loại kháng khi cả đội gây cùng loại sát thương. So với một người gây đủ hai loại, người này kéo đội gần hay xa mức cân bằng. Đồng đội chưa chọn được tính như người trung bình (`USUAL`, `EVEN`), để hai người đầu cùng loại sát thương chưa bị coi là cả đội đã lệch.
     const now = damage(us), mine = deal(me), rest = USUAL * (4 - us.length), even = [EVEN, me.magic].map(m => skew(now.magic + rest * EVEN + mine * m, now.physical + rest * (1 - EVEN) + mine * (1 - m))).reduce((a, b) => a - b), type = me.magic > EVEN ? 'magic' : 'physical';

@@ -154,7 +154,7 @@ export function ridePlan(core, {me, lane, allies, enemies, strong = [], live = f
   const skip = [me, ...bans, ...Object.values(mates)], teams = full ? [foes] : usual.flatMap((_, i) => i % STEP ? [] : [fillTeam(usual, i, foes, skip, core)]).filter(t => LANES.some(l => t[l]));
   if (!teams.length) return null;
   const all = teams.map(t => hosts(core, u, mates, t, foes)), of = (who, k) => mean(all.map(l => Number(l.find(x => x.who === who)[k]))), names = Object.values(mates).sort((x, y) => strong.includes(y) - strong.includes(x) || of(y, 'gain') - of(x, 'gain')), [host = null, next = null] = names, [top = null] = [...names].sort((x, y) => of(y, 'lift') - of(x, 'lift'));
-  const up = swell(strong), near = Object.values(foes), locks = near.flatMap(n => trouble(core, host ?? me, n)).filter(x => x.group === 'lock').sort((x, y) => y.w * up(y.who) - x.w * up(x.who)), team = near.length && host ? teamOf(core, host, foes, foes) : null;
+  const up = swell(strong), near = Object.values(foes), locks = Object.entries(foes).flatMap(([l, n]) => trouble(core, host ?? me, n, l)).filter(x => x.group === 'lock').sort((x, y) => y.w * up(y.who) - x.w * up(x.who)), team = near.length && host ? teamOf(core, host, foes, foes) : null;
   const rush = team ? team.foes.filter(f => f.dives).sort((x, y) => y.force * up(y.u.name) - x.force * up(x.u.name)).map(f => f.u.name) : [], [danger] = locks, across = BOT.map(l => foes[l]).filter(Boolean);
   return {
     host, next, hits: Boolean(host) && leansOnAttacks(core, host), why: !host ? null : strong.includes(host) ? 'strong' : top !== host && of(top, 'near') && !of(host, 'near') ? 'safe' : leansOnAttacks(core, host) ? 'attacks' : top === host ? 'damage' : 'lasts', than: top,
