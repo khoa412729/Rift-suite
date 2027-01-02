@@ -6,7 +6,7 @@ import {combos} from './why.js';
 import {armed, cast, coreOf, keep} from './tell.js';
 import {known} from '../../lab/unit.js';
 import {swings} from '../../lab/role.js';
-import {hookOf, followOf} from '../../lab/lane.js';
+import {hookOf, followOf, zoneOf} from '../../lab/lane.js';
 
 /** Khống chế làm mất hoàn toàn quyền điều khiển, ngắt được chiêu đang vận. Trói và giam thì không ngắt được. */
 const STOPS = ['suppress', 'stasis', 'banish', 'knockup', 'stun', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'pull', 'push'];
@@ -60,12 +60,14 @@ const orPassive = (data, b, l, kinds = LOCKS) => l.length ? l : slots(data, b, k
 const hitter = (data, n) => has(data, n, 'attacks') || Boolean(data.core) && known(coreOf(data), n) && swings(coreOf(data), n);
 const flying = (data, n) => (has(data, n, 'dashes') || kit(data, n).some(([s, f]) => s !== 'P' && s !== 'R' && f.has('blink'))) && !has(data, n, 'front') && (has(data, n, 'dps') || has(data, n, 'burst'));
 
+/** Chiêu khống chế phải đặt thành vùng từ trước rồi tự bước vào. */
+const plantOf = (data, n) => data.core && known(coreOf(data), n) ? zoneOf(coreOf(data), n)?.key ?? null : null;
 /** Những khống chế gỡ được. Hất tung thì chỉ tự gỡ được cho mình. */
 const FREED = ['stun', 'root', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'suppress'];
 /** Mỗi luật: `by` là chiêu của mình, `vs` là chiêu của họ mà nó xử lý được; `w` là trọng số khi tính gợi ý. */
-// Chiêu thường của địch thì ngắt bằng chiêu thường, giữ chiêu cuối cho việc lớn hơn.
+// Chiêu thường của địch thì ngắt bằng chiêu thường, giữ chiêu cuối cho việc lớn hơn. Vùng phải đặt trước vài giây thì không kịp ngắt.
 const RULES = [
-  {id: 'stop', w: 0.5, by: (d, a, b) => { const rows = [...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))], cheap = slots(d, b, ['channel']).includes('R') ? [] : rows.filter(([s, f]) => s !== 'R' && !f.has('cond')); return top(cheap.length ? cheap : rows, 1); }, vs: (d, b) => slots(d, b, ['channel'])},
+  {id: 'stop', w: 0.5, by: (d, a, b) => { const rows = [...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))].filter(([s]) => s !== plantOf(d, a)), cheap = slots(d, b, ['channel']).includes('R') ? [] : rows.filter(([s, f]) => s !== 'R' && !f.has('cond')); return top(cheap.length ? cheap : rows, 1); }, vs: (d, b) => slots(d, b, ['channel'])},
   {id: 'guard', w: 0.6, by: (d, a) => slots(d, a, ['guard']), vs: (d, b) => top(locksOf(d, b))},
   {id: 'ground', w: 0.7, by: (d, a) => slots(d, a, ['ground'], ['cond']), vs: (d, b) => slots(d, b, ['dash'], ['unstoppable', 'untouchable']).filter(s => s !== 'P').slice(0, 2)},
   {id: 'deny', w: 0.8, by: (d, a) => slots(d, a, DENY), vs: () => [], ok: (d, a, b) => hitter(d, b)},
@@ -91,7 +93,7 @@ export function answers(data, a, b) {
     const by = r.by(data, a, b), vs = by.length ? r.vs(data, b, a) : [];
     if (!by.length || LINKED.has(r.id) && !vs.length) continue;
     const how = r.id === 'deny' ? DENY.find(x => slots(data, a, [x]).length) : null;
-    out.push({id: r.id, ...r.id === 'stop' && {prime: armed(data, a, by[0]).prime}, by: r.id === 'deny' ? slots(data, a, [how]) : by, vs, how, w: how === 'weaken' && !has(data, a, 'stopsAttacks') ? 0.5 : r.w, self: !slots(data, a, ['ally']).some(s => by.includes(s)), helps: slots(data, a, ['ally']).some(s => by.includes(s)) || ['stop', 'ground', 'wall', 'hold', 'see'].includes(r.id) || how === 'blind'});
+    out.push({id: r.id, ...r.id === 'stop' && {prime: armed(data, a, by[0]).prime}, by: r.id === 'deny' ? slots(data, a, [how]) : by, vs, how, ...r.id === 'evade' && vs[0] === plantOf(data, b) && {plant: true}, w: how === 'weaken' && !has(data, a, 'stopsAttacks') ? 0.5 : r.w, self: !slots(data, a, ['ally']).some(s => by.includes(s)), helps: slots(data, a, ['ally']).some(s => by.includes(s)) || ['stop', 'ground', 'wall', 'hold', 'see'].includes(r.id) || how === 'blind'});
   }
   return out;
 }
@@ -115,7 +117,7 @@ export function tipFor(x, a, b, who) {
   return {
     stop: () => `${upper(vs)} của bạn dễ bị ${its} ngắt.`, guard: () => `${upper(vs)} của bạn bị ${its} chặn.`, wall: () => `${upper(vs)} của bạn bị ${its} chặn.`, ground: () => `${upper(vs)} của bạn bị ${its} chặn.`,
     deny: () => x.how === 'weaken' ? `Đòn đánh của bạn yếu đi khi trúng ${its}.` : x.how === 'blind' ? `Đòn đánh của bạn trượt khi trúng ${its}.` : `Ngừng đánh thường khi ${its} đang hoạt động.`,
-    immune: () => passive ? `${upper(its)} chặn khống chế đầu tiên của bạn.` : `Khống chế không có tác dụng khi ${its} hoạt động.`, cleanse: () => `Giữ thêm một khống chế cho lúc ${a} đã dùng ${by}.`, evade: () => `Chờ ${a} dùng ${by} rồi mới dùng ${vs} của bạn.`,
+    immune: () => passive ? `${upper(its)} chặn khống chế đầu tiên của bạn.` : `Khống chế không có tác dụng khi ${its} hoạt động.`, cleanse: () => `Giữ thêm một khống chế cho lúc ${a} đã dùng ${by}.`, evade: () => `Chờ ${a} dùng ${by} rồi mới ${x.plant ? 'đặt' : 'dùng'} ${vs} của bạn.`,
     hold: () => `Khó thoát khỏi ${its}: không đứng một mình.`, save: () => `Chờ ${its} hết hiệu lực rồi mới dồn sát thương.`, outlast: () => `Không dùng ${vs} khi ${its} còn hiệu lực: không kết liễu được.`,
     far: () => `Đợi ${its} kết thúc: đánh từ ngoài vùng vô hiệu.`, steal: () => `R của bạn có thể bị ${a} đánh cắp.`,
   }[x.id]?.() ?? null;

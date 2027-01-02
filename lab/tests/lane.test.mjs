@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {facePlan} from '../now.js';
-import {baitPlan, bowPlan, juggleOf, jugglePlan, lanceOf, rallyPlan, rushOn, stallPlan, braceOf, dragOf, surgeOf, spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {rewindOf, zoneOf, baitPlan, bowPlan, juggleOf, jugglePlan, lanceOf, rallyPlan, rushOn, stallPlan, braceOf, dragOf, surgeOf, spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -457,4 +457,14 @@ test('chiêu cuối sát thương bay khắp bản đồ, chiêu tăng tốc n�
   // Chiêu của Lulu còn dùng lên đồng đội nên đã có việc khác.
   assert.equal(rally('Lulu'), null);
   assert.deepEqual(stallPlan(core, 'Draven', 'dragon', ['Miss Fortune', 'Nami']), {who: 'Miss Fortune', key: 'R', by: 'E', wall: null}); assert.equal(stallPlan(core, 'Draven', 'dragon', ['Samira', 'Nami']).wall, 'W'); assert.equal(stallPlan(core, 'Draven', 'dragon', ['Jinx', 'Yuumi']), null);
+});
+
+test('vùng khống chế phải đặt trước rồi tự bước vào, chiêu cuối quay về chỗ cũ', () => {
+  const all = Object.keys(core.champions); assert.deepEqual(all.filter(n => zoneOf(core, n)), ['Ekko']); assert.deepEqual(zoneOf(core, 'Ekko'), {key: 'W', kind: 'stun', go: 'E'}); assert.deepEqual(all.filter(n => rewindOf(core, n)), ['Ekko']);
+  // Vùng hiện ra quá chậm nên không phải chiêu nối ngay sau đồng đội.
+  assert.deepEqual(followOf(core, 'Ekko'), ['Q', 'E']);
+  const mid = foe => lanePlan(core, 'Ekko', foe, 'mid'); assert.deepEqual(mid('Annie').trio, {key: 'Q', link: 'E', back: true}); assert.equal(mid('Annie').rewind.ends, null); assert.equal(mid('Veigar').rewind.ends, 'R');
+  assert.equal(lanePlan(core, 'Ahri', 'Ekko', 'mid').sharp.find(x => x.key === 'W').zone, true);
+  const at = mid => ({me: 'Ekko', allies: {mid: 'Orianna'}, enemies: {mid}}), raid = foe => raidPlan(core, at(foe), 'mid'); assert.equal(raid('Annie').zone.go, 'E'); assert.deepEqual(raidPlan(core, {me: 'Ekko', allies: {baron: 'Ornn'}, enemies: {baron: 'Poppy'}}, 'baron').stop, {who: 'Poppy', key: 'W', kind: 'ground'});
+  assert.equal(gankPlan(core, 'Ekko', 'Vi', 'Annie').mine.zone.key, 'W'); assert.equal(gankPlan(core, 'Ahri', 'Ekko', 'Annie').theirs.zone.key, 'W');
 });

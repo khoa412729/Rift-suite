@@ -422,3 +422,13 @@ test('xạ thủ có chiêu đẩy lùi: giữ cho người áp sát hoặc đ�
   const alone = ['Shen', 'Vi', 'Orianna', 'Draven', 'Thresh'], calm = of(['Garen', 'Amumu', 'Veigar', 'Jhin', 'Soraka'], alone); assert.equal(calm.lance.key, 'R'); assert.ok(calm.lance.by || calm.lance.on);
   assert.deepEqual(of(['Garen', 'Lee Sin', 'Mel', 'Jhin', 'Soraka']).lance.mirror, {who: 'Mel', key: 'W'}); assert.equal(of(['Garen', 'Lee Sin', 'Veigar', 'Jhin', 'Soraka'], put('dragon', 'Jinx')).lance, null);
 });
+
+test('vùng khống chế phải đặt trước không dùng để ngắt, chặn hay mở giao tranh, chiêu quay về không tốn để né', () => {
+  const of = (foes, us = put('mid', 'Ekko')) => plan('mid', us, foes), p = of(['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']);
+  assert.equal(p.pin.zone.go, 'E'); assert.equal(p.halt, null); assert.ok(!p.answers.some(a => a.key === 'R'));
+  for (const foes of [FOES, DIVE]) assert.ok(!['open', 'stay', 'guard'].includes(of(foes, ['Teemo', 'Graves', 'Ekko', 'Jinx', 'Soraka']).job));
+  assert.equal(canOpen(core, 'Ekko', 'mid'), false); assert.equal(catchOf(core, trouble(core, 'Jinx', 'Ekko')).find(x => x.key === 'W').zone, true);
+  // Rút trước người kết liễu, không có thì trước khống chế nặng nhất.
+  assert.equal(of(['Darius', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).rewind.ends.who, 'Darius'); const {ends, next, home} = of(FOES).rewind; assert.equal(ends, null); assert.ok(next.length > 1); assert.equal(home, 'Ornn');
+  assert.deepEqual(plan('mid', US, ['Ornn', 'Ekko', 'Galio', "Cho'Gath", 'Braum']).undo, {who: 'Ekko', key: 'R'});
+});

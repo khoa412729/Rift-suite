@@ -126,7 +126,8 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
 - Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Cả bốn tướng đã xong.
-- Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Cả bốn đã xong, chữ E chờ chủ dự án bảo.
+- Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Cả bốn đã xong.
+- Ngày 02/01/2027 chủ dự án bảo bắt đầu chữ E (Ekko, Evelynn, Ezreal), cũng trừ trang bị. Ekko đã xong, kế tiếp là Evelynn.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -644,7 +645,9 @@ Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng 
 
 **Chữ C (chủ dự án bảo làm ngày 01/01/2027):** Caitlyn, Camille, Cho'Gath, Corki, cùng cách làm với chữ B. Đã xong cả bốn, trừ trang bị. Cassiopeia chưa có trong Tốc Chiến.
 
-**Chữ D (chủ dự án bảo làm ngày 01/01/2027):** Darius, Diana, Dr. Mundo, Draven, cùng cách làm với chữ C, trừ trang bị. Từ chữ E trở đi thì chờ chủ dự án bảo.
+**Chữ D (chủ dự án bảo làm ngày 01/01/2027):** Darius, Diana, Dr. Mundo, Draven, cùng cách làm với chữ C, trừ trang bị. Đã xong cả bốn.
+
+**Chữ E (chủ dự án bảo làm ngày 02/01/2027):** Ekko, Evelynn, Ezreal, cùng cách làm với chữ D, trừ trang bị. Elise chưa có trong Tốc Chiến. Từ chữ F trở đi thì chờ chủ dự án bảo.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `lab/exam/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -678,6 +681,7 @@ Cách làm cho mỗi tướng:
 | Diana (rừng, giữa) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 23/34 và 4/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Dr. Mundo (Baron, rừng) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 19/33 và 4/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Draven (Rồng) | 42/42 | 27/27 | Đề riêng, lần chấm đầu: 14/29 và 6/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Ekko (giữa, rừng) | 50/50 | 27/27 | Đề riêng, lần chấm đầu: 19/35 và 5/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -1072,3 +1076,12 @@ Một đề được sửa cho đúng: đề đầu tiên đòi Orianna đặt q
 - Chiêu đẩy lùi duy nhất đã giữ cho người áp sát thì câu đi bắt người lúc đang mạnh và câu đối phó tướng khác không bảo dùng chiêu đó nữa (`peelFor`).
 
 Một đề được sửa: đề 29 lúc đầu hỏi Morgana và Leona, hai tướng chưa làm trọn, nên thay bằng Ashe, Blitzcrank và Brand.
+
+**Ekko đã làm đổi những gì cho cả suite:**
+
+- Vùng khống chế phải đặt trước vài giây rồi tự bước vào (`zoneOf`, từ `stepin` trong Core): mọi câu đều nói đặt vùng trước, không câu nào bảo giữ chiêu đó để ngắt, để chặn người áp sát hay để chạy trốn. Khi gank, vùng đặt sau lưng mục tiêu và đồng đội giữ người đó lại trong lúc chờ. Đồng đội của Ekko cũng được dặn theo thứ tự ấy, trước đây câu gọi gank bảo Ekko làm choáng nối tiếp.
+- Gặp vùng đó ở đội địch thì rời khỏi vùng ngay khi nó hiện ra, vì Ekko phải bước vào mới làm choáng được. Trước đây lời khuyên là đứng ngoài tầm 1.600.
+- Chiêu cuối đưa mình về chỗ cũ (`rewindOf`, từ `rewind` trong Core) là đường rút sau khi dồn chiêu: dùng trước chiêu kết liễu hoặc trước khống chế nặng nhất chưa nhắc tới, không có thì quay về cạnh người đỡ đòn. Chiêu này không còn bị tốn để né một chiêu hay nối theo đồng đội. Ở đội địch, đối thủ cùng đường và người đang nhắm Ekko được dặn để lại một chiêu tới khi Ekko đã dùng nó.
+- Nội tại đủ ba đòn tính cả lượt chiêu tự bay về (`trioOf`).
+
+Một đề được sửa: đề 34 lúc đầu hỏi Darius ở trận có Kai'Sa là mục tiêu, tức không phải hạ Ekko. Nay đội địch là bốn tướng đỡ đòn cùng Ekko.

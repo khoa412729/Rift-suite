@@ -25,7 +25,7 @@ export function leavePlan(core, draft) {
   const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, draft, star) : null, [usual = null] = catchOf(core, foes.flatMap(([, n]) => trouble(core, me, n)).filter(x => x.group === 'lock')), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab]).find(a => a.kind !== 'dodge') ?? null : null;
   // Chiêu cuối và chiêu lướt phải trúng địch là để lao vào, không phải để chạy.
   const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), flow = flowOf(core, me), tunnel = own(kitOf(core, me)).find(({f}) => f.has.has('roam'))?.key, run = tunnel ? {key: tunnel, tunnel: true} : away && flee !== answer?.key ? {key: flee, fast: false} : flow && flow.spend !== answer?.key ? {key: flow.spend, fast: false, flow: true, drag: flow.drag} : (key => key && {key, fast: true, ...kitOf(core, me).find(k => k.key === key).f.has.has('tire') && {tire: true}})(rushOf(core, me, [answer?.key])), pin = loadPin(core, me, false) ?? pinOf(core, me);
-  const stop = pin && !pin.dash && !pin.ally && (HARD.includes(pin.kind) || ['root', 'push', 'stasis'].includes(pin.kind)) && ![answer?.key, run?.key].includes(pin.key) ? pin : null, {slow} = offers(core, me);
+  const stop = pin && !pin.zone && !pin.dash && !pin.ally && (HARD.includes(pin.kind) || ['root', 'push', 'stasis'].includes(pin.kind)) && ![answer?.key, run?.key].includes(pin.key) ? pin : null, {slow} = offers(core, me);
   return {grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
 }
 

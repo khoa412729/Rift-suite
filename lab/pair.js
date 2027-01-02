@@ -2,7 +2,7 @@
 import {once, known, kitOf, mid, most} from './unit.js';
 import {LOCK, measure} from './measure.js';
 import {role} from './role.js';
-import {farHit, hookOf, primed, tallyOf} from './lane.js';
+import {farHit, hookOf, primed, tallyOf, zoneOf} from './lane.js';
 
 const has = (f, ...w) => w.some(x => f.has.has(x)), ramp = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a)));
 const SURE = l => !l.cond && l.key !== 'P';
@@ -30,13 +30,16 @@ function oneWay(core, a, b) {
     const far = l => l.dash || (ka.find(k => k.key === l.key).f.range ?? 0) >= 600, [tag] = x.locks.filter(l => l.key !== 'P' && !l.drag && !['stasis', 'banish'].includes(l.kind)).sort((m, n) => far(n) - far(m) || n.w - m.w);
     if (tag) add('mark', 2 * ramp(p.open, 0.5, 0.85), tag.key, 'R', null, primed(core, a, tag.key));
   }
-  // Khống chế cả nhóm, đồng đội nối một chiêu cuối diện rộng. Đẩy lùi thì địch tản ra nên không tính. Chiêu cuối là bẫy phải đặt sẵn (`set`) thì không nối tiếp được.
+  // Khống chế cả nhóm, đồng đội nối một chiêu cuối diện rộng. Đẩy lùi thì địch tản ra nên không tính. Chiêu cuối là bẫy phải đặt sẵn hoặc là đường rút của chính người đó (`set`) thì không nối tiếp được.
   // Chiêu chỉ khống chế lâu người đầu tiên (`tail`) thì những người khác chỉ bị làm chậm: phải chậm mạnh mới giữ được cả nhóm. Khống chế chưa tới nửa giây thì không kịp nối; ngưng đọng và biến mất làm địch không nhận sát thương.
-  const brief = l => has(ka.find(k => k.key === l.key).f, 'tail'), crowd = locks.filter(l => l.group && (!brief(l) || most(ka.find(k => k.key === l.key).f, 'slow') >= 40) && !['push', 'stasis', 'banish'].includes(l.kind) && LOCK[l.kind] >= 0.5 && l.time >= 0.5).sort((m, n) => (n.key === 'R') - (m.key === 'R') || n.w - m.w)[0], ball = its('ball'), set = has(ult, 'trap') && !has(ult, 'dash');
+  const brief = l => has(ka.find(k => k.key === l.key).f, 'tail'), crowd = locks.filter(l => l.group && (!brief(l) || most(ka.find(k => k.key === l.key).f, 'slow') >= 40) && !['push', 'stasis', 'banish'].includes(l.kind) && LOCK[l.kind] >= 0.5 && l.time >= 0.5).sort((m, n) => (n.key === 'R') - (m.key === 'R') || n.w - m.w)[0], ball = its('ball'), set = has(ult, 'trap') && !has(ult, 'dash') || has(ult, 'rewind');
   const cage = has(ka[4].f, 'trap') && has(ka[4].f, 'dash') && has(ka[4].f, 'group');
   if (ball && comes) add('ball', 3 * comes, dash.key, ball.key);
   else if (!has(ult, 'needsAir') && !set && crowd && has(ult, 'group') && ult.damage.length) add('follow', 2.6 * ramp(q.flood, 0.5, 0.85) * (crowd.key === 'R' && !brief(crowd) ? 1 : 0.8) * ramp(p.open, 0.35, 0.7), crowd.key, 'R', brief(crowd) ? 'slow' : has(ka.find(k => k.key === crowd.key).f, 'push') ? 'push' : crowd.kind, primed(core, a, crowd.key));
   else if (!has(ult, 'needsAir') && !set && cage && has(ult, 'group') && ult.damage.length) add('follow', 2.4 * ramp(q.flood, 0.5, 0.85), 'R', 'R', 'cage');
+  // Vùng khống chế phải đặt trước vài giây: đồng đội giữ cả nhóm lại là lúc chắc chắn có người còn đứng trong vùng.
+  const zone = zoneOf(core, b);
+  if (zone && crowd) add('plant', 2 * ramp(p.open, 0.35, 0.7) * (crowd.key === 'R' && !brief(crowd) ? 1 : 0.8), crowd.key, zone.key, zone.kind, primed(core, a, crowd.key));
   const escort = its('escort', 'ally') ?? (has(ult, 'ally') && has(ult, 'knockup') && !has(ult, 'save') ? kb[4] : null);
   if (escort && comes) add('escort', 2 * comes, dash.key, escort.key, has(escort.f, 'save') ? 'save' : 'join');
   // Giữ chân trước để chiêu giữ chân khó trúng của đồng đội chắc chắn trúng.
@@ -46,7 +49,7 @@ function oneWay(core, a, b) {
   const hook = hookOf(core, a), via = l => hook?.then?.key === l.key ? {hook: hook.key} : primed(core, a, l.key);
   // Khống chế chắc duy nhất là chiêu cuối mà có chiêu móc thì nối ngay theo chiêu móc: dùng được từ đầu trận, người bị kéo cũng không né được.
   const reel = maybe?.key === 'R' && hook && !hook.then;
-  if (maybe && chain) add('chain', 2.5 * Math.min(1, 0.5 + maybe.w / 2) * (first ? 1 : 0.6) * (has(chain.f, 'trap') ? 1 : 0.65), reel ? null : maybe.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root', reel ? {hook: hook.key} : {...maybe.kind === 'stasis' && {still: true}, ...farHit(core, b, chain.key) && {far: true}, ...via(maybe)});
+  if (maybe && chain) add('chain', 2.5 * Math.min(1, 0.5 + maybe.w / 2) * (first ? 1 : 0.6) * (has(chain.f, 'trap') ? 1 : 0.65), reel ? null : maybe.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root', reel ? {hook: hook.key} : {...zoneOf(core, a)?.key === maybe.key && {zone: true}, ...maybe.kind === 'stasis' && {still: true}, ...farHit(core, b, chain.key) && {far: true}, ...via(maybe)});
   // Chiêu mạnh lên khi mục tiêu đang bị làm chậm hoặc đang bị trói: chậm thành trói, trói thành choáng.
   const rise = kb.find(({f}) => has(f, 'root') && has(f, 'stun') && has(f, 'cond')), bind = x.locks.find(l => l.kind === 'root' && !l.cond);
   // Làm chậm thì gần như tướng nào cũng có: chỉ tính chiêu chắc chắn trúng hoặc làm chậm thật nặng, và đủ một giây để chiêu nối tiếp tới nơi.

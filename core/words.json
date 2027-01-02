@@ -278,6 +278,8 @@
  "returns": "chiêu tự bay về chỗ người dùng và gây sát thương thêm một lượt trên đường về",
  "catch": "đòn cường hóa bật rìu khỏi mục tiêu, rơi xuống sau số giây này; cả hai đội thấy chỗ rơi, bắt được thì đòn sau lại được cường hóa",
  "caught": "hồi lại ngay khi bắt được rìu",
+ "stepin": "đặt vùng từ xa, vùng hiện ra sau số giây này; chính mình bước vào thì vùng mới khống chế",
+ "rewind": "đưa mình về đúng chỗ đã đứng số giây này trước đó, hồi thêm theo phần máu vừa mất; sát thương nổ ở chỗ quay về",
  "recoil": "lướt ngược hướng nhắm: chỉ để giữ khoảng cách, không áp sát được",
  "recall": "có lượt hai do mình bấm, kéo chiêu quay về trúng thêm lần nữa, mạnh hơn khi mục tiêu ít máu",
  "anyhit": "chiêu và đòn đánh thường đều được tính là một đòn",
