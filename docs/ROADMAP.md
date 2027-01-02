@@ -128,6 +128,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Cả bốn tướng đã xong.
 - Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Cả bốn đã xong.
 - Ngày 02/01/2027 chủ dự án bảo bắt đầu chữ E (Ekko, Evelynn, Ezreal), cũng trừ trang bị. Cả ba đã xong, chữ F chờ chủ dự án bảo.
+- Cùng ngày chủ dự án bảo soát nốt 8 tướng chữ B và C, trừ trang bị. Kết quả ở cuối phần chặng 8.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -831,6 +832,25 @@ Năm đề được sửa vì chấm nhầm. Đề 12 và 13 đạt nhầm nhờ
 - Kết ước của Kalista (`oath` trong Core) chỉ tính cho người đi cùng đường, ở cả hai đội. Giảm sát thương một hướng của Pantheon không còn tính là chặn khống chế.
 - Aurelion Sol, Teemo và Ziggs có chiêu lướt nên bỏ thẻ "không có chiêu cơ động".
 - Hang hẹp chỉ tính chiêu cuối khống chế thật, mạnh nhất đứng trước. "Khó đẩy lính" chỉ nói khi đối thủ dọn lính nhanh hơn. "Mối đe dọa lớn nhất" chỉ dùng cho đúng người đó. Tướng mạnh về cuối trận mà đã mạnh thì không còn lời dặn gây áp lực từ đầu trận. Tướng có chiêu soi bản đồ vẫn được nhắc Mắt Kiểm Soát.
+
+**Soát lại 8 tướng chữ B và C (ngày 02/01/2027).** Cùng cách với lần soát chữ A, cho Bard, Blitzcrank, Brand, Braum, Caitlyn, Camille, Cho'Gath và Corki, cũng trừ trang bị. Ghi được 149 lỗi thật: 148 lỗi sửa ở đây, 1 lỗi (Darius đi gank mở bằng chiêu 2 thay vì chiêu kéo) đã hết nhờ phần chữ D. Mỗi lỗi có đề trong `app/tests/sense.test.mjs`. Hầu hết là luật chung nên lời khuyên của các tướng khác cũng đổi.
+
+- Một chiêu một việc, xét cả trận chứ không riêng từng khối. Chiêu dùng để mở giao tranh thì không còn được giữ để ngắt; chiêu giữ để ngắt thì câu đầu trận, thẻ địch và tab Trong trận không dùng lên người khác (`spent` trong `play.js`, `cutFor` trong `lab/now.js`); chiêu cuối đã giữ cho người áp sát thì không dặn cách dùng lên người khác. Chiêu đồng đội dùng để mở giao tranh thì đi trước chiêu của mình (`opensFirst`).
+- Một người cần giữ ở mọi chỗ. Nhiệm vụ, cách thắng, bảng mục tiêu, câu vị trí và dòng "Khi bị tấn công" cùng nêu một người (`keptOf` trong `team.js`). Người tự lao vào thì đi cùng, không "đứng cạnh"; riêng hỗ trợ tăng tốc độ đánh vẫn theo sau Master Yi.
+- Lối đánh và cách thắng khớp với nhiệm vụ: đội đánh xa không hứa áp sát, người mở giao tranh không chờ mục tiêu thấp máu, tướng đỡ đòn không bị gọi là "mỏng". Nhãn trong bảng mục tiêu lấy từ Lab.
+- Người áp sát: chiêu chỉ dùng để kết liễu (Darius) không tính là áp sát; chiêu chỉ lướt khi đủ điều kiện (chiêu 1 của Yone) cũng không; chiêu chỉ nhảy về đồng đội (Braum) không phải chiêu lao vào. "Địch khó áp sát" chỉ nói khi bảng mục tiêu cũng không ghi ai áp sát được.
+- Chờ đúng chiêu: chiêu chặn khống chế, tường chắn đạn, phản đạn, chiêu né, chiêu bất tử và chiêu cứu mạng (Kayle) đều được chờ hoặc nhắc. Chiêu không cản được chiêu của mình thì không phải chờ (chiêu 3 của Thresh trước chiêu kéo).
+- Yuumi đang bám thì không nhắm được: không bảo bắt, ngắt hay chờ Yuumi áp sát, chỉ nói đánh người được bám (`rideLine`).
+- Chiêu cuối của Kalista chỉ tính cho người đi cùng đường Rồng. Kalista đi đường khác thì chiêu này không là khống chế, không cứu ai và không phối hợp với ai (`sworn`). Người đi cùng được nói rõ là chính mình bị kéo về rồi đưa vào địch.
+- Bẫy đặt dưới đất không mở đầu cho đồng đội. Hai điểm còn bỏ ngỏ nay chốt: mục tiêu đứng yên thì đặt bẫy ngay dưới chân, mục tiêu còn di chuyển (hoảng sợ, mê hoặc, biến hình) thì đặt trước hướng đi (`DRIFT`); chiêu cuối của Yunara bật biến hình 15 giây rồi mới lướt được nên không phải chiêu thoát để chờ. Cả hai ghi là giả định trong `core/README.md`.
+- Olaf ở cùng đường: từ cấp 5 nêu rõ chiêu nào phí khi Olaf miễn khống chế (`numbLine`).
+- Lý do chọn, khắc chế và phối hợp chỉ nói điều đúng với đường đang đi: lý do về đi đường không hiện cho hai tướng khác đường, lời về Trừng Phạt không hiện cho người không đi rừng. Đội địch phối hợp thì câu chữ gọi đúng "đội ta".
+- Thẻ viết sẵn chỉ dặn việc bộ chiêu đang chơi làm được (`doable`, `withDeed` trong `why.js`).
+- Tướng người dùng tự thêm, chưa có trong Core, không còn làm hỏng bước Sẵn sàng.
+
+Trọng số của `meet.js` tính lại sau khi luật đổi, đo trên cặp khắc chế và phối hợp đã biết (`lab/bench.mjs`): xếp hạng khắc chế 0,704 giữ nguyên, điểm app hiện 0,727 thành 0,728, số cặp đúng chiều 387 thành 386 trên 500, phối hợp 0,742 thành 0,743. Các thay đổi này nhỏ hơn khoảng tin cậy.
+
+Chín đề cũ bị hỏng vì các bản sửa lẻ, mỗi bản chưa chạy toàn bộ đề; tám đề đạt lại sau khi sửa luật. Một đề (Camille 40) chấp nhận thêm lời chờ chiêu cuối của Malphite nằm ở phần cuối trận. Hai luật chung trong `app/tests/own.mjs` nới cho đúng nghĩa: chờ Sivir dùng chiêu chặn không có nghĩa là Sivir còn đường thoát, và "Đồng đội cấu rỉa từ xa trước, bạn vào bắt …" là đi cùng đội.
 
 Luật "cả đội đánh từ xa" trong `app/tests/own.mjs` cũng được sửa: mục "Cách thắng của địch" kể việc của địch nên không tính là lời dặn cho người chơi. Trước đây luật đạt chỉ vì mục đó nói nhầm vai.
 
