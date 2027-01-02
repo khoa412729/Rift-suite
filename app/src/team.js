@@ -110,6 +110,8 @@ const TRUE = {
     : {win: `Cả đội cùng áp sát ${join(u.soft.slice(0, 2))}, hạ gục rồi rút lui.`, ...u.front.length ? {} : {avoid: 'Tránh tiến vào riêng lẻ, chờ cả đội cùng áp sát.'}},
   wombo: t => t.engage.length ? {} : null,
   poke: t => t.ranged.length > 1 ? {} : null,
+  // Bắt lẻ thì nói rõ bắt ai: người mỏng, ưu tiên người không có chiêu cơ động.
+  pick: (t, u) => u.n < 3 || !u.soft.length ? {} : {win: `Kiểm soát tầm nhìn, bắt lẻ ${u.soft.slice(0, 2).join(' hoặc ')} rồi lấy Rồng hoặc trụ khi hơn quân số.`, goal: `Kiểm soát tầm nhìn quanh Rồng, phục kích ${u.soft[0]} trong bụi.`},
   protect: (t, u, {me}) => t.carry.length && t.peel.length ? {win: `Cả đội bảo vệ ${t.carry[0]} để gây sát thương liên tục.`, avoid: t.carry[0] === me ? 'Tránh truy đuổi một mình, luôn đứng gần đồng đội.' : `Tránh truy đuổi và để ${t.carry[0]} lại một mình.`} : null,
   front: t => t.front.length && t.deals.some(n => !t.front.includes(n)) ? {} : null,
   // Nói rõ ai mạnh sớm và phải kết thúc trước ai. Người đang thua ở đường của mình thì không tính là mạnh sớm trong trận này.

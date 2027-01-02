@@ -297,3 +297,16 @@ test('vùng phải đặt trước rồi bước vào: không câu nào bảo d�
     assert.ok(x.fight.some(t => /chiêu cuối/.test(t) && /quay về/.test(t)), x.fight.join(' | '));
   }
 });
+test('dấu phải chờ vài giây: câu nào bảo dùng cũng nói dùng trước rồi chờ, chiêu cuối chỉ có việc kết liễu', () => {
+  const FOE = /\p{Lu}[\p{L}'.]*(?: \p{Lu}[\p{L}'.]*| &)*(?: đã| kịp)? dùng chiêu 2/gu, MINE = /(?:[Dd]ùng|[Nn]ối|[Bb]ằng|[Gg]iữ) chiêu 2(?![\p{L}'])(?! (?:của \p{Lu}))/u, OTHERS = /\p{Lu}[\p{L}'.]*(?: \p{Lu}[\p{L}'.]*)* (?:khống chế|giữ chân|bảo vệ|mở giao tranh|trói|làm chậm|nối)[^,.]*/gu;
+  for (let i = 0; i < 60; i++) {
+    const r = randomDraft(i * 7 + 3, {full: true}); if ([...Object.values(r.allies), ...Object.values(r.enemies)].includes('Evelynn')) continue;
+    const {jungle: gone, ...allies} = {...r.allies, [r.lane]: r.me}, x = seen({...r, lane: 'jungle', me: 'Evelynn', allies});
+    for (const t of x.all.flatMap(t => t.split(/(?<=[.!?]) /))) {
+      assert.ok(wordCount(t.replace(/chiêu (?:\d|cuối)/gu, 'chiêu')) <= 25, t);
+      if (MINE.test(t.replace(FOE, '').replace(OTHERS, ''))) assert.ok(/trước|[Cc]hờ|giây|^(?:Không|Chỉ) dùng/u.test(t), t);
+      assert.doesNotMatch(t, /(?:[Gg]iữ|[Dd]ùng) chiêu cuối (?:để|đúng lúc [^.]*) né/u, t);
+    }
+    assert.ok(x.fight.some(t => /Để dành chiêu cuối kết liễu/.test(t)), x.fight.join(' | '));
+  }
+});

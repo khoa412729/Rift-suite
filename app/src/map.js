@@ -5,12 +5,12 @@ import {makeBuild} from './build.js';
 import {rhythm} from './lab.js';
 import {coreOf, splits, rides} from './tell.js';
 import {needsBlue} from '../../lab/clear.js';
-import {gankPlan, reapOf, trapOf} from '../../lab/lane.js';
+import {gankPlan, lurkOf, reapOf, trapOf, zoneOf} from '../../lab/lane.js';
 import {known} from '../../lab/unit.js';
 import {baronOf, dragonOf, groundOf, baronLosses, SLOW_BARON, firstObjectives, riverThreats, scoutOf} from '../../lab/epic.js';
 import {brief, cast, kitOffers} from './tell.js';
 import {raidLine, reachLine, roamLine} from './lane.js';
-import {STORED, VERB} from './fight.js';
+import {STORED, VERB, plant} from './fight.js';
 
 export const WHERE = {baron: 'Baron', mid: 'giữa', dragon: 'Rồng'};
 const at = lane => BOT.includes(lane) ? BOT : [lane];
@@ -69,7 +69,8 @@ function invade(data, draft, path, edges, red) {
   const side = thirsty && mark(red) >= 0 ? red : ['dragon', 'baron'].find(l => mark(l) > 0) ?? path.gank, lane = on(draft.allies, side), go = `xâm nhập rừng địch phía ${WHERE[side]}`;
   const pushed = lane.length ? [` khi ${join(lane)} đã đẩy lính`, ` khi ${LANE_VN[side]} đã đẩy lính`] : [''];
   if (!red) return short(pushed.map(x => `Bạn mạnh hơn ${foe} ở cấp 3–4: ${go}${x}.`));
-  return short(pushed.map(x => `Từ phút ${refill(data)}, ${go} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: ${thirsty && side === red ? `${foe} cần bùa này` : `bạn mạnh hơn ${foe}`}.`));
+  const why = thirsty && side === red ? [`${foe} cần bùa này`] : lurkOf(coreOf(data), foe) ? [`trước cấp 5, ${foe} chưa tàng hình được`, `${foe} tới cấp 5 mới tàng hình`] : [`bạn mạnh hơn ${foe}`];
+  return short(pushed.flatMap(x => why.map(y => `Từ phút ${refill(data)}, ${go} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: ${y}.`)));
 }
 
 /** Rừng nhà tới gank: gọi lúc nào, ai khống chế trước. Không ai trong hai người có khống chế hay làm chậm thì trả về null. `said`: phần đi đường đã nói gì. */
@@ -78,6 +79,10 @@ function gankCall(data, {me, lane, enemies}, mate, said) {
   if (!p?.lead) return null;
   const {mine, theirs, lead, slip, still, later} = p, when = slip ? `Gọi ${mate} gank khi ${foe} đã dùng ${slip}` : later ? `Gọi ${mate} gank trước khi ${foe} có R` : still ? said.includes(`${foe} không có chiêu thoát`) ? `Gọi ${mate} gank sớm` : `${foe} không có chiêu thoát, gọi ${mate} gank sớm` : `Khi ${mate} tới gank`;
   // Vùng phải đặt trước vài giây: người có vùng luôn ra chiêu đầu tiên, người kia giữ mục tiêu lại trong vùng.
+  // Hai người đều phải chuẩn bị trước: người đánh dấu đi trước, vùng đặt ngay chỗ người bị đánh dấu.
+  if (mine?.zone && theirs?.zone) { const [hex, step, who] = mine.zone.hex ? [mine, theirs, mate] : [theirs, mine, 'bạn'], lead = mine.zone.hex ? '' : `${mate} `; return short([`${when}: ${lead}dùng ${hex.key} lên mục tiêu trước, ${who} đặt ${step.key} ngay chỗ đó rồi bước vào.`, `${when}: ${lead}dùng ${hex.key} trước, ${who} đặt ${step.key} ngay chỗ đó.`]); }
+  if (mine?.zone?.hex) return short([...theirs ? [`${when}: dùng ${mine.key} lên mục tiêu trước, ${mate} dùng ${cast(theirs)} giữ lại rồi bạn mới đánh.`, `${when}: dùng ${mine.key} trước, ${mate} dùng ${cast(theirs)} rồi bạn mới đánh.`] : [], ...plant(mine, 'mục tiêu').map(x => `${when}: ${x}.`), `${when}: dùng ${mine.key} lên mục tiêu trước.`]);
+  if (theirs?.zone?.hex) return short([...mine && mine.kind !== 'push' && (mine.kind || mine.w > 0) ? [`${when}: ${mate} dùng ${theirs.key} lên mục tiêu trước, bạn ${mine.then ? `kéo bằng ${mine.key}` : `dùng ${cast(mine)} ${mine.kind ? 'giữ lại' : 'làm chậm'}`} chờ ${mate} đánh.`, `${when}: ${mate} dùng ${theirs.key} trước, bạn nối ${cast(mine)} chờ ${mate} đánh.`] : [], `${when}: ${mate} dùng ${theirs.key} lên mục tiêu trước, bạn dồn sát thương khi mục tiêu bị ${VERB[theirs.kind].replace('làm ', '')}.`, `${when}: ${mate} dùng ${theirs.key} trước, bạn nối tiếp.`]);
   if (mine?.zone) { const set = `${when}: đặt ${mine.key} sau lưng mục tiêu trước`, enter = `${mine.zone.go ? `dùng ${mine.zone.go} ` : ''}bước vào vùng`; return short([...theirs ? [`${set}, ${mate} dùng ${cast(theirs)} giữ lại rồi bạn ${enter}.`, `${when}: đặt ${mine.key} trước, ${mate} dùng ${cast(theirs)} giữ lại rồi bạn ${enter}.`, `${when}: đặt ${mine.key} trước, ${mate} dùng ${cast(theirs)} rồi bạn bước vào vùng.`] : [], `${set} rồi ${enter} để ${VERB[mine.kind]}.`, `${when}: đặt ${mine.key} trước rồi ${enter}.`]); }
   if (theirs?.zone) return short([...mine && mine.kind !== 'push' ? [`${when}: ${mate} đặt ${theirs.key} trước, bạn ${mine.then ? `dùng ${mine.key} kéo mục tiêu vào vùng` : `dùng ${cast(mine)} giữ mục tiêu trong vùng`}.`] : [], `${when}: ${mate} đặt ${theirs.key} trước, bạn dồn sát thương ngay khi mục tiêu bị ${VERB[theirs.kind].replace('làm ', '')}.`, `${when}: ${mate} đặt ${theirs.key} trước, bạn nối tiếp.`]);
   // Khống chế tầm gần của người có chiêu móc chỉ với tới sau khi đã kéo.
@@ -209,7 +214,8 @@ function wards(data, draft, {side, target, path, ride}) {
     support: () => ride ? side === 'dragon' ? `Cùng ${ride} cắm mắt hai lối từ rừng địch tới hang Rồng trước phút ${firstMinute(data)}.` : side ? `Cùng ${ride} cắm mắt trong hang Rồng trước phút ${firstMinute(data)} để biết địch lấy lúc nào.` : `Cắm mắt bụi sông và lối vào hang Rồng trong lúc bám ${ride}.` : side === 'dragon' ? `Trước phút ${firstMinute(data)}, cắm mắt hai lối từ rừng địch tới hang Rồng để biết ${foe ?? 'rừng địch'} tới lúc nào.` : side ? `Trước phút ${firstMinute(data)}, cắm mắt trong hang Rồng để biết địch lấy lúc nào.` : 'Cắm mắt bụi sông và lối vào hang Rồng, đi cùng đồng đội khi cắm sâu.',
   }[lane]();
   const eye = lane === 'jungle' ? null : scoutOf(coreOf(data), draft.me), look = eye && `Trước phút ${firstMinute(data)}, dùng ${eye} soi ${side ? `lối từ rừng địch tới hang ${WHERE[side]}` : 'bụi sông'} để biết ${foe ?? 'rừng địch'} ở đâu.`;
-  const hidden = sneak.length ? `Đặt Mắt Kiểm Soát ở lối vào sông, đề phòng ${join(sneak.slice(0, 2))} tàng hình tới gank.` : null;
+  // Người tàng hình có chiêu đánh dấu trước: dấu hiện lên là lúc còn kịp rời đi.
+  const hex = sneak.slice(0, 2).map(who => ({who, x: zoneOf(coreOf(data), who)})).find(({x}) => x?.hex), near = join(sneak.slice(0, 2)), hidden = hex ? brief(...[` bằng ${hex.x.key}`, ''].map(by => `Đặt Mắt Kiểm Soát ở sông, đề phòng ${near} tàng hình. Bị ${hex.who} đánh dấu${by} thì lùi về trụ ngay.`)) : sneak.length ? `Đặt Mắt Kiểm Soát ở lối vào sông, đề phòng ${near} tàng hình tới gank.` : null;
   return {wards: [look, first, hidden].filter(Boolean), hidden};
 }
 

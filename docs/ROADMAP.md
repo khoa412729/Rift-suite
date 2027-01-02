@@ -127,7 +127,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
 - Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Cả bốn tướng đã xong.
 - Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Cả bốn đã xong.
-- Ngày 02/01/2027 chủ dự án bảo bắt đầu chữ E (Ekko, Evelynn, Ezreal), cũng trừ trang bị. Ekko đã xong, kế tiếp là Evelynn.
+- Ngày 02/01/2027 chủ dự án bảo bắt đầu chữ E (Ekko, Evelynn, Ezreal), cũng trừ trang bị. Ekko và Evelynn đã xong, kế tiếp là Ezreal.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -682,6 +682,7 @@ Cách làm cho mỗi tướng:
 | Dr. Mundo (Baron, rừng) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 19/33 và 4/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Draven (Rồng) | 42/42 | 27/27 | Đề riêng, lần chấm đầu: 14/29 và 6/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Ekko (giữa, rừng) | 50/50 | 27/27 | Đề riêng, lần chấm đầu: 19/35 và 5/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Evelynn (rừng) | 46/46 | 26/26 | Đề riêng, lần chấm đầu: 17/28 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -1085,3 +1086,14 @@ Một đề được sửa: đề 29 lúc đầu hỏi Morgana và Leona, hai t�
 - Nội tại đủ ba đòn tính cả lượt chiêu tự bay về (`trioOf`).
 
 Một đề được sửa: đề 34 lúc đầu hỏi Darius ở trận có Kai'Sa là mục tiêu, tức không phải hạ Ekko. Nay đội địch là bốn tướng đỡ đòn cùng Ekko.
+
+**Evelynn đã làm đổi những gì cho cả suite:**
+
+- Khống chế đánh dấu trước rồi chờ vài giây mới đánh (`hex` trong `zoneOf`, từ `brew` trong Core) luôn đi đầu: gank, giao tranh và lúc đi bắt người đều nói dùng lên ai, chờ bao lâu, rồi lao tới bằng gì. Trước đây app bảo áp sát rồi mới mê hoặc, tức là dấu chưa kịp có tác dụng. Chiêu này không còn bị giữ để ngắt, để cản người áp sát hay để chạy trốn. Người đi đường có Evelynn ở rừng nhà được dặn giữ mục tiêu lại trong lúc chờ.
+- Gặp dấu đó ở đội địch thì lùi về phía đồng đội ngay. Câu về Mắt Kiểm Soát cũng nhắc thêm điều này. Không câu nào còn bảo chờ địch dùng chiêu đó rồi mới vận chiêu, vì lúc ấy mới là lúc sắp bị ngắt.
+- Chiêu cuối mạnh hơn gấp đôi lên người ít máu rồi đưa mình ra xa (`away` trong `reapOf`) chỉ có một việc là kết liễu, trừ khi đang rút vì kém người. Người sắp bị kết liễu cũng được tính tới chiêu này.
+- Nội tại tàng hình (`lurkOf`): hạ xong một người thì rời giao tranh vài giây để tàng hình lại. Tướng đi rừng khác được nói rõ trước cấp 5 người này chưa tàng hình được.
+- Đội có lối chơi bắt lẻ thì câu về cách thắng và câu về Rồng nói rõ bắt ai, trước đây giống nhau ở mọi trận. Áp dụng cho cả 144 tướng.
+- Phần giao tranh đã bảo để Galio mở giao tranh thì không câu nào nói ngược lại là bạn áp sát trước cho Galio bay theo.
+
+Ba đề được sửa. Đề 18 lúc đầu hỏi cả Malzahar, tướng chưa có trong Tốc Chiến. Đề 25 và 26 lúc đầu để Ahri ở cả hai đội, nay người đi đường giữa của địch là Veigar.

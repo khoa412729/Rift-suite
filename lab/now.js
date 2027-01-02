@@ -3,14 +3,14 @@ import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
 import {HARD, isFrontline, isThin, offers, strikeOf, trouble} from './fight.js';
 import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, menaceOf, pinOf, isAfar} from './clash.js';
-import {chainOf, endsOf, flowOf, hookOf, mainOf, rushOn} from './lane.js';
+import {chainOf, endsOf, flowOf, hookOf, lurkOf, mainOf, reapOf, rushOn} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
 
 const own = kit => kit.filter(k => k.key !== 'P'), here = (core, side) => Object.entries(side).filter(([, n]) => known(core, n));
-/** Chiêu tăng tốc cho chính mình, nhanh nhất đứng trước. Chiêu dùng được cho đồng đội thì cũng dùng được cho mình. */
+/** Chiêu tăng tốc cho chính mình, nhanh nhất đứng trước. Chiêu phải lao vào địch mới tăng tốc thì không dùng để chạy. Chiêu dùng được cho đồng đội thì cũng dùng được cho mình. */
 const FAST = 20;
-export const rushOf = (core, me, but = []) => own(kitOf(core, me)).filter(({key, f}) => !but.includes(key) && most(f, 'ms') >= FAST).sort((a, b) => most(b.f, 'ms') - most(a.f, 'ms'))[0]?.key ?? null;
+export const rushOf = (core, me, but = []) => own(kitOf(core, me)).filter(({key, f}) => !but.includes(key) && most(f, 'ms') >= FAST && !(f.has.has('dash') && f.has.has('aimed'))).sort((a, b) => most(b.f, 'ms') - most(a.f, 'ms'))[0]?.key ?? null;
 
 /** Rút khi kém người: chiêu nào của địch dễ bắt được mình nhất (`grab`), mình hóa giải bằng gì (`answer`), chạy bằng gì (`run`), giữ chân kẻ đuổi theo bằng gì (`stop`).
  *  Tướng bám vào đồng đội thì giúp người được bám rút (`host`), còn lại một mình thì `alone`. */
@@ -22,11 +22,11 @@ export function leavePlan(core, draft) {
     return p?.host ? {host: p.host, shield: p.shield, slow} : {alone: true};
   }
   // Tướng địch đang mạnh đuổi theo là nguy hiểm nhất nên chiêu giữ lại dành cho người đó trước.
-  const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, draft, star) : null, [usual = null] = catchOf(core, foes.flatMap(([, n]) => trouble(core, me, n)).filter(x => x.group === 'lock')), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab]).find(a => a.kind !== 'dodge') ?? null : null;
+  const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, draft, star) : null, [usual = null] = catchOf(core, foes.flatMap(([, n]) => trouble(core, me, n)).filter(x => x.group === 'lock')), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab], true).find(a => a.kind !== 'dodge') ?? null : null;
   // Chiêu cuối và chiêu lướt phải trúng địch là để lao vào, không phải để chạy.
-  const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), flow = flowOf(core, me), tunnel = own(kitOf(core, me)).find(({f}) => f.has.has('roam'))?.key, run = tunnel ? {key: tunnel, tunnel: true} : away && flee !== answer?.key ? {key: flee, fast: false} : flow && flow.spend !== answer?.key ? {key: flow.spend, fast: false, flow: true, drag: flow.drag} : (key => key && {key, fast: true, ...kitOf(core, me).find(k => k.key === key).f.has.has('tire') && {tire: true}})(rushOf(core, me, [answer?.key])), pin = loadPin(core, me, false) ?? pinOf(core, me);
+  const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), flow = flowOf(core, me), tunnel = own(kitOf(core, me)).find(({f}) => f.has.has('roam'))?.key, run = tunnel ? {key: tunnel, tunnel: true} : away && flee !== answer?.key ? {key: flee, fast: false} : flow && flow.spend !== answer?.key ? {key: flow.spend, fast: false, flow: true, drag: flow.drag} : (key => key && {key, fast: true, ...kitOf(core, me).find(k => k.key === key).f.has.has('tire') && {tire: true}})(rushOf(core, me, [answer?.key])) ?? (answer?.key !== 'R' && reapOf(core, me)?.away ? {key: 'R', fast: false, far: true} : null), pin = loadPin(core, me, false) ?? pinOf(core, me);
   const stop = pin && !pin.zone && !pin.dash && !pin.ally && (HARD.includes(pin.kind) || ['root', 'push', 'stasis'].includes(pin.kind)) && ![answer?.key, run?.key].includes(pin.key) ? pin : null, {slow} = offers(core, me);
-  return {grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key].includes(slow) ? slow : null};
+  return {grab, answer, run, stop, slow: !stop && slow && ![answer?.key, run?.key, pin?.zone?.key].includes(slow) ? slow : null, lurk: lurkOf(core, me)};
 }
 
 /** Chiêu cuối khóa một người từ rất xa để kết liễu, nhưng người đứng chắn giữa sẽ đỡ thay. */
