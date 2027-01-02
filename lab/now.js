@@ -121,7 +121,7 @@ export function pressPlan(core, draft) {
   // Gây sát thương đều từ xa: vẫn giữ chiêu thoát khi đi bắt người.
   // Chiêu chính đã giữ cho người khác thì đi bắt bằng chiêu tăng tốc, vây trụ bằng chiêu cường hóa đòn đánh.
   const busy = main && p.style === 'shoot' && peelFor(core, {...draft, live: true}, p.target), dash = busy && p.thin ? rushOn(core, draft.me) : null;
-  if (main && p.style === 'shoot') return {shoot: true, mind, comes, target: p.target, thin: p.thin, run: Boolean(dash), tool: dash ?? (busy && p.juggle?.key || main.key), away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
+  if (main && p.style === 'shoot') return {shoot: true, latch: !dash && p.latch?.key === (busy && p.juggle?.key || main.key) ? p.latch.prime : null, mind, comes, target: p.target, thin: p.thin, run: Boolean(dash), tool: dash ?? (busy && p.juggle?.key || main.key), away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
   // Hỗ trợ bảo vệ: đi bắt người cùng đồng đội, mở lối tắt nếu có.
   if (main && p.style === 'guard' && p.pin) return {care: true, target: p.target, thin: p.thin, tool: main.key, turn: p.turn, pin: p.pin, flee: p.flee, mate: p.opener?.who ?? null, ward: p.ward, tunnel: own(kitOf(core, draft.me)).find(({f}) => f.has.has('roam'))?.key ?? null, fed: fed(p.target)};
   if (!main || !p.melee) return null;

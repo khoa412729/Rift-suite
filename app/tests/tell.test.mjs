@@ -9,6 +9,7 @@ import {field} from '../src/match.js';
 import {fightLines as clashLines} from '../src/fight.js';
 import {faceLines, heldLine, selfLines} from '../src/now.js';
 import {laneCombo} from '../src/lab.js';
+import {laneLines} from '../src/lane.js';
 
 const YI = 'Master Yi', five = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
 const US = ['Ornn', null, 'Orianna', 'Jinx', 'Nami'], yi = (them, us = US, lane = 'jungle') => draft({lane, me: YI, allies: five(us), enemies: five(them)});
@@ -309,4 +310,24 @@ test('dấu phải chờ vài giây: câu nào bảo dùng cũng nói dùng trư
     }
     assert.ok(x.fight.some(t => /Để dành chiêu cuối kết liễu/.test(t)), x.fight.join(' | '));
   }
+});
+test('chiêu dính rồi mới nổ: câu nào bảo dùng cũng nối chiêu chính ngay sau, không bao giờ hứa khống chế hay lao vào bằng chiêu thoát', () => {
+  const FOE = /\p{Lu}[\p{L}'.]*(?: \p{Lu}[\p{L}'.]*| &)*(?: đã| vừa| kịp)? dùng chiêu \d|chiêu \d của \p{Lu}[\p{L}']*/gu, OTHERS = /\p{Lu}[\p{L}'.]*(?: \p{Lu}[\p{L}'.]*)* (?:khống chế|giữ chân|bảo vệ|mở giao tranh|trói|làm chậm|nối)[^,.]*/gu;
+  for (let i = 0; i < 60; i++) {
+    const r = randomDraft(i * 7 + 3, {full: true}); if ([...Object.values(r.allies), ...Object.values(r.enemies)].includes('Ezreal')) continue;
+    const {dragon: gone, ...allies} = {...r.allies, [r.lane]: r.me}, x = seen({...r, lane: 'dragon', me: 'Ezreal', allies});
+    for (const t of x.all.flatMap(t => t.split(/(?<=[.!?]) /))) {
+      assert.ok(wordCount(t.replace(/chiêu (?:\d|cuối)/gu, 'chiêu')) <= 25, t);
+      const own = t.replace(FOE, '').replace(OTHERS, '');
+      if (/(?:[Dd]ùng|[Nn]ối|để dành) chiêu 2(?!\d)/u.test(own)) assert.match(own, /chiêu 2(?: của bạn)? (?:rồi|và) chiêu 1|^Dùng chiêu 1 .*để dành chiêu 2/u, t);
+      assert.doesNotMatch(own, /(?<!không dùng )chiêu 3 (?:áp sát|để áp sát|lao vào|tiến lên)|bạn (?:khống chế|giữ chân|trói)/u, t);
+    }
+  }
+  // Chiêu chạy nhanh hay tàng hình thì lúc vừa dùng là lúc khó trúng nhất.
+  const say = (foe, heard = '') => laneLines(data, {me: 'Ezreal', lane: 'dragon'}, foe, {heard}).join(' ');
+  assert.match(say("Kai'Sa"), /để dành W tới khi E của Kai'Sa đã hết/); assert.match(say("Kai'Sa", 'cấu rỉa bằng Q từ xa'), /Chỉ dùng W rồi Q khi E của Kai'Sa đã hết/); assert.match(say('Zeri'), /khi Zeri vừa dùng E thì dùng W rồi Q/);
+  // Còn chiêu lướt khác thì chờ cả hai, và không khẳng định là đã hết chiêu lướt.
+  assert.match(say('Aurora', 'cấu rỉa bằng Q từ xa'), /^Khi Aurora vừa dùng E và W, dùng W rồi Q của bạn: lúc đó Aurora khó né nhất\.$/); assert.match(say('Zeri', 'cấu rỉa bằng Q từ xa'), /^Khi Zeri vừa dùng E, dùng W rồi Q/);
+  // Chiêu nào cũng kích nổ được dấu của Ezreal: lính chỉ chắn chiêu chính.
+  assert.match(laneLines(data, {me: 'Ahri', lane: 'mid'}, 'Ezreal').join(' '), /lính chỉ chắn được Q/);
 });

@@ -115,9 +115,9 @@ function castLine({target: t, thin, tool, pin, flee, mind, comes, sturdy, renew,
   return brief(`${start}: ${how}, sau đó lấy trụ hoặc Rồng.`, `${start}: ${how}.`);
 }
 /** Đang mạnh với bộ chiêu gây sát thương đều từ xa: vẫn phải giữ chiêu thoát. */
-function shootLine({target: t, thin, tool, run, away, flee, mind, comes, sturdy, fed}, trail) {
-  const safe = away && away !== tool ? `, giữ ${away} để thoát` : '', how = `dùng ${tool} ${run && !comes ? 'tiến lên ' : ''}rồi đánh liên tục${safe}`;
-  if (!thin) return trail ? `Dọn lính dưới trụ bằng ${tool}, chỉ đánh ${t} khi ${t} tiến quá sâu${safe}.` : brief(`Vây trụ cùng đội từ sau ${sturdy ?? 'đồng đội'}, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính${safe}.`, `Vây trụ cùng đội, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính.`);
+function shootLine({target: t, thin, tool, latch, run, away, flee, mind, comes, sturdy, fed}, trail) {
+  const safe = away && away !== tool ? `, giữ ${away} để thoát` : '', act = of => cast({key: tool, prime: latch}, of), how = `dùng ${act(flee)}${latch ? ', ' : ` ${run && !comes ? 'tiến lên ' : ''}rồi `}đánh liên tục${safe}`;
+  if (!thin) return trail ? `Dọn lính dưới trụ bằng ${tool}, chỉ đánh ${t} khi ${t} tiến quá sâu${safe}.` : brief(`Vây trụ cùng đội từ sau ${sturdy ?? 'đồng đội'}, dùng ${act()} lên ${t} mỗi khi ${t} ra dọn lính${safe}.`, `Vây trụ cùng đội, dùng ${act()} lên ${t} mỗi khi ${t} ra dọn lính.`);
   if (trail) return brief(`${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${how}.`, `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu.`);
   const lead = fed ? hunt(t, fed) : `Chủ động bắt ${t}`, when = past(t, flee, mind);
   if (comes) return brief(`Không cần đuổi theo ${t}: chờ ${t} lao vào, ${how}, sau đó lấy trụ hoặc Rồng.`, `Không cần đuổi theo ${t}: chờ ${t} lao vào, ${how}.`, `Không cần đuổi theo ${t}: chờ ${t} lao vào rồi dùng ${tool} và đánh liên tục.`);

@@ -127,7 +127,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
 - Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Cả bốn tướng đã xong.
 - Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Cả bốn đã xong.
-- Ngày 02/01/2027 chủ dự án bảo bắt đầu chữ E (Ekko, Evelynn, Ezreal), cũng trừ trang bị. Ekko và Evelynn đã xong, kế tiếp là Ezreal.
+- Ngày 02/01/2027 chủ dự án bảo bắt đầu chữ E (Ekko, Evelynn, Ezreal), cũng trừ trang bị. Cả ba đã xong, chữ F chờ chủ dự án bảo.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -683,6 +683,7 @@ Cách làm cho mỗi tướng:
 | Draven (Rồng) | 42/42 | 27/27 | Đề riêng, lần chấm đầu: 14/29 và 6/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Ekko (giữa, rừng) | 50/50 | 27/27 | Đề riêng, lần chấm đầu: 19/35 và 5/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Evelynn (rừng) | 46/46 | 26/26 | Đề riêng, lần chấm đầu: 17/28 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Ezreal (Rồng, giữa) | 40/40 | 26/26 | Đề riêng, lần chấm đầu: 17/30 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -1097,3 +1098,13 @@ Một đề được sửa: đề 34 lúc đầu hỏi Darius ở trận có Kai
 - Phần giao tranh đã bảo để Galio mở giao tranh thì không câu nào nói ngược lại là bạn áp sát trước cho Galio bay theo.
 
 Ba đề được sửa. Đề 18 lúc đầu hỏi cả Malzahar, tướng chưa có trong Tốc Chiến. Đề 25 và 26 lúc đầu để Ahri ở cả hai đội, nay người đi đường giữa của địch là Veigar.
+
+**Ezreal đã làm đổi những gì cho cả suite:**
+
+- Chiêu dính lên mục tiêu rồi phải đánh trúng thêm một lần mới nổ (`latchOf`, từ `latch` trong Core) luôn đi trước chiêu chính: đi đường, nối theo đồng đội, giao tranh và lúc đang mạnh đều nói "chiêu 2 rồi chiêu 1". Trước đây app chỉ nói chiêu 1, hoặc đặt chiêu 1 trước. Gặp chiêu đó ở đội địch thì lùi ra sau lính.
+- Chiêu chính bay thẳng, bị lính chắn và hồi nhanh thì bắn mỗi khi không có lính chắn giữa, không phải chờ đối thủ hết chiêu lướt. Chỉ chiêu dính mới để dành cho lúc đó (`openShot`).
+- Chiêu cuối bay khắp bản đồ mà chưa có đường nào đáng giúp thì để dành kết liễu đối thủ chạy về trụ (`lanceOn`). Đã có việc đó thì phần đi đường không bảo nối chiêu này theo hỗ trợ nữa.
+- Hỗ trợ có khống chế thường thì câu phối hợp ở đường nói cách nối từ cấp 1, không chỉ nói chiêu cuối từ cấp 5.
+- Đã có câu dạy riêng cho một đối thủ thì chiêu kéo của người còn lại (Blitzcrank, Thresh, Nautilus) vẫn được nhắc: đứng sau lính.
+
+Một đề được sửa: đề 28 lúc đầu để Lulu ở cả hai đội, nay hỗ trợ địch là Nami.

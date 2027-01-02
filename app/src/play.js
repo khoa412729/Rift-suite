@@ -14,7 +14,7 @@ import {outreaches} from '../../lab/lane.js';
 import {role} from '../../lab/role.js';
 import {fightLines} from './fight.js';
 import {faceLines, selfLines, unbuy} from './now.js';
-import {juggleLine, rallyLine, stallLine, bowLine, duoLines, holds, laneLines, roamLine, tallied, undoLine} from './lane.js';
+import {juggleLine, rallyLine, stallLine, bowLine, duoLines, holds, lanced, lanceLine, laneLines, roamLine, tallied, undoLine} from './lane.js';
 
 const MAX_WORDS = 25;
 const words = s => s.split(/\s+/).length;
@@ -49,7 +49,7 @@ const MINE = /(?:^|[:,] |rồi mới |sau đó )(?:dùng|giữ) [QWER](?![\p{L}'
 /** Đầu trận: trao đổi với đúng đối thủ ra sao, xử lý đợt lính thế nào, chiêu nào khắc chiêu nào, rồi mới tới cách dùng bộ chiêu. */
 function opening(data, draft, r) {
   const {lane, me} = draft, {has, self} = r, own = ownLine(data, draft, self), bot = BOT.includes(lane), mate = bot ? draft.allies[lane === 'dragon' ? 'support' : 'dragon'] : null;
-  const {across, taught, edge, said} = rival(data, draft), pairing = mate ? laneCombo(data, me, mate, holds(data, draft), tallied(data, draft) ? ['proc'] : []) : null, tip = said.plain ? null : said.tip ?? null;
+  const {across, taught, edge, said} = rival(data, draft), combo = spent => mate ? laneCombo(data, me, mate, holds(data, draft), [tallied(data, draft) && 'proc', spent && 'follow'].filter(Boolean)) : null, pairing = combo(lanced(data, draft)), tip = said.plain ? null : said.tip ?? null;
   if (lane === 'jungle') {
     const foe = draft.enemies.jungle, reason = foe ? jungleReason(data, me, foe) : null;
     // Lab đã so hai bộ chiêu thì nói đúng chiêu cần chờ hoặc cần né khi gặp nhau, thay cho lời nhắc chung.
@@ -67,7 +67,7 @@ function opening(data, draft, r) {
   // Chiêu của đối thủ làm mình mất tác dụng quan trọng hơn cách trao đổi chung; ở đường Rồng thì nói thêm sau nhịp hai đấu hai.
   const plan = bot ? null : laneLines(data, draft, across[0], {losing: marks[0] + marks[1] < 0 || edge?.vs === me, heard: taught ?? '', taught: true});
   // Hai bên cân sức mà đã có hai câu riêng cho đối thủ thì câu về tốc độ dọn lính là thừa.
-  if (plan) return [taught, ...plan, undoLine(data, across), juggleLine(data, draft, across, plan.join(' ')), roamLine(data, draft), plan.length > 1 && marks.every(x => !x) || /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? '') ? null : wave(data, us, across, marks, lane)].filter(Boolean).slice(0, 3);
+  if (plan) return [taught, ...plan, undoLine(data, across), juggleLine(data, draft, across, plan.join(' ')), roamLine(data, draft), plan.length < 2 ? lanceLine(data, draft, [taught, ...plan].join(' ')) : null, plan.length > 1 && marks.every(x => !x) || /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? '') ? null : wave(data, us, across, marks, lane)].filter(Boolean).slice(0, 3);
   const lack = lane === 'support' ? supportLine(data, me, mate, across) : null, duo = !bot ? null : duoLines(data, draft, across, {losing: marks[0] + marks[1] < 0, even: marks[0] + marks[1] <= 0, heard: taught ?? ''}) ?? pairLines(data, me, across);
   // Tướng đã làm trọn: phần mở đầu nói dùng chiêu nào của mình trước ai, sau khi nói rõ mình thiếu gì cho đồng đội.
   // Người có chiêu nguy hiểm nhất được nói trước, kể cả khi câu đó chưa giao việc cho chiêu nào của mình.
@@ -76,10 +76,12 @@ function opening(data, draft, r) {
   if (duo) {
     const juggle = juggleLine(data, draft, across, duo.join(' ')), stall = stallLine(data, draft, across), rally = rallyLine(data, draft), room = Math.max(1, 3 - [juggle, stall, rally].filter(Boolean).length);
     const own = [taught, lack, ...(lack ? [pick] : taught ? [...new Set([duo[0], pick])] : duo.slice(0, room)), stall, rally, juggle, bowLine(data, draft, taught ?? ''), far].filter(Boolean);
+    // Chiêu cuối bay khắp bản đồ chưa có việc nào khác thì để dành kết liễu đối thủ: khi đó không nối nó theo hỗ trợ.
+    const shot = own.length < 3 ? lanceLine(data, draft, taught ?? '') : null, join2 = shot ? combo(true) : pairing;
     // Đòn đánh được cường hóa liên tục mà đầu trận đã mạnh hơn thì giành đợt lính đầu đáng nói hơn chiêu hỗ trợ của đồng đội.
     const press = lane === 'dragon' && Boolean(juggle) && marks[0] > 0;
     // Chỉ còn một chỗ thì cách hai người nối chiêu cho nhau đáng nói hơn tốc độ dọn lính.
-    return [...own, far || pairing && !rally && !press && own.length > 2 ? null : wave(data, us, across, marks, lane, {calm: true, hands: lane === 'support' ? mate ?? 'đồng đội' : null}), rally || press ? null : pairing].filter(Boolean).slice(0, 4);
+    return [...own, shot, far || join2 && !rally && !press && own.length + (shot ? 1 : 0) > 2 ? null : wave(data, us, across, marks, lane, {calm: true, hands: lane === 'support' ? mate ?? 'đồng đội' : null}), rally || press ? null : join2].filter(Boolean).slice(0, 4);
   }
   const blocked = across.find(n => jungleReason(data, me, n)), extra = bot && !lack && blocked && !usual.includes(blocked + ' đã') ? laneLine(data, me, blocked) : null, first = taught ?? lack ?? (bot ? null : laneLine(data, me, across[0], usual)) ?? usual;
   // Tướng bám được vào đồng đội: lúc nào rời ra quan trọng hơn mọi câu khác về đường này.
