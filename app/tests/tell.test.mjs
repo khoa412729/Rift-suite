@@ -6,6 +6,8 @@ import {fightLines, laneLine, coreOf} from '../src/tell.js';
 import {makeBuild} from '../src/build.js';
 import {makePlan} from '../src/play.js';
 import {field} from '../src/match.js';
+import {fightLines as clashLines} from '../src/fight.js';
+import {faceLines, heldLine, selfLines} from '../src/now.js';
 import {laneCombo} from '../src/lab.js';
 
 const YI = 'Master Yi', five = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
@@ -272,4 +274,13 @@ test('chiêu ném hồi nhanh và chiêu cuối hồi máu: nói lúc nào bật
   // Nội tại lo một chiêu thì không câu nào ở bước sẵn sàng còn bảo chờ chiêu đó.
   const {all} = seen({...draft({lane: 'baron', me: 'Dr. Mundo', allies: {jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Malphite', jungle: 'Rammus', mid: 'Lissandra', dragon: 'Ashe', support: 'Leona'}})});
   assert.ok(all.some(t => /không phải chờ thêm .* của Lissandra/.test(t))); assert.ok(!all.some(t => /Chờ [^.]*Lissandra/.test(t)), all.filter(t => /Lissandra/.test(t)).join(' | '));
+});
+test('đường Rồng của người bắt rìu: câu ngắn, chiêu đẩy lùi chỉ có một việc khi trận đang diễn ra', () => {
+  const at = (dragon, support, mate = 'Leona') => seen(draft({lane: 'dragon', me: 'Draven', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', support: mate}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Zed', dragon, support}}));
+  for (const [a, b] of [['Miss Fortune', 'Lux'], ['Aphelios', 'Seraphine'], ['Samira', 'Nautilus'], ["Kai'Sa", 'Blitzcrank'], ['Caitlyn', 'Alistar'], ['Jhin', 'Soraka']]) for (const t of at(a, b).all.flatMap(t => t.split(/(?<=[.!?]) /))) assert.ok(wordCount(t) <= 25, t);
+  assert.ok(at('Jhin', 'Lux').early.some(t => /^Bỏ rìu của chiêu 1 khi Lux còn chiêu 1/.test(t))); assert.ok(at('Jhin', 'Soraka').early.some(t => /Leona làm choáng được địch bằng .*dùng chiêu 2 tiến lên/.test(t)));
+  const live = self => ({...draft({lane: 'dragon', me: 'Draven', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', support: 'Lulu'}, enemies: {baron: 'Garen', jungle: 'Jax', mid: 'Veigar', dragon: 'Jhin', support: 'Soraka'}}), live: true, ...self});
+  assert.ok(clashLines(data, live({})).lines[0].includes('E để đẩy lùi Jax'));
+  for (const foe of ['Jhin', 'Veigar', 'Soraka']) assert.ok(!faceLines(data, live({strong: [foe]}), foe).some(t => /(?:dùng|sau đó dùng) E(?! của \p{Lu})/u.test(t) && !/chỉ dùng lên/.test(t)), foe);
+  const press = [selfLines(data, live({}))[1], heldLine(data, live({}), 'take', 'Rồng', false)]; for (const t of press) { assert.match(t, /dùng W tiến lên/); assert.doesNotMatch(t, /dùng E/); }
 });

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {facePlan} from '../now.js';
-import {braceOf, dragOf, surgeOf, spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {baitPlan, bowPlan, juggleOf, jugglePlan, lanceOf, rallyPlan, rushOn, stallPlan, braceOf, dragOf, surgeOf, spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -440,4 +440,21 @@ test('người đánh gần ném chiêu làm chậm từ xa: gank bằng chiêu 
   const of = foe => lanePlan(core, 'Dr. Mundo', foe, 'baron'); assert.deepEqual([of('Renekton').lob.key, of('Renekton').brace, of('Renekton').soak.key], ['Q', 'W', 'W']); assert.equal(of('Vayne').brace, null); assert.equal(of('Teemo').soak, null); assert.equal(of('Yasuo').block, 'W');
   const raid = enemies => raidPlan(core, {me: 'Dr. Mundo', allies: {dragon: 'Jinx', support: 'Lulu'}, enemies}, 'dragon'); assert.deepEqual([raid({dragon: 'Ashe', support: 'Soraka'}).key, raid({dragon: 'Ashe', support: 'Soraka'}).kind], ['Q', 'slow']);
   assert.equal(raid({dragon: 'Ashe', support: 'Morgana'}).stop, null); assert.equal(raid({dragon: 'Ashe', support: 'Braum'}).stop.kind, 'wall');
+});
+test('rìu phải bắt lại: chiêu nào của địch nhắm được vào chỗ rơi, và ở đội kia thì nhắm chiêu nào vào đó', () => {
+  const all = Object.keys(core.champions); assert.deepEqual(all.filter(n => juggleOf(core, n)), ['Draven']); assert.deepEqual(juggleOf(core, 'Draven'), {key: 'Q', fuel: 'W'});
+  const risk = (...foes) => jugglePlan(core, 'Draven', foes).risk; assert.deepEqual(risk('Jhin', 'Morgana'), {who: 'Morgana', key: 'Q', trap: false}); assert.deepEqual(risk('Caitlyn', 'Soraka'), {who: 'Caitlyn', key: 'W', trap: true});
+  assert.equal(risk('Jhin', 'Soraka'), null); assert.equal(jugglePlan(core, 'Jinx', ['Jhin', 'Morgana']), null);
+  // Chiêu đã được câu trước nhắc thì ưu tiên chiêu khác.
+  assert.equal(jugglePlan(core, 'Draven', ['Caitlyn', 'Nami'], x => x.who === 'Nami').risk.who, 'Caitlyn');
+  const bait = (me, lane, ...foes) => baitPlan(core, me, lane, foes); assert.deepEqual(bait('Blitzcrank', 'support', 'Draven', 'Nami'), {who: 'Draven', key: 'Q', by: 'Q'}); assert.equal(bait('Ashe', 'dragon', 'Draven', 'Nami').by, 'W'); assert.equal(bait('Ashe', 'dragon', 'Jinx', 'Nami'), null);
+});
+test('chiêu cuối sát thương bay khắp bản đồ, chiêu tăng tốc nối sau hỗ trợ, đẩy lùi ngắt chiêu cuối ở đường', () => {
+  assert.deepEqual(lanceOf(core, 'Draven'), {key: 'R', twice: true, bolt: true}); for (const n of ['Ashe', 'Caitlyn', 'Corki', 'Jinx']) assert.equal(lanceOf(core, n), null, n);
+  const reach = mid => bowPlan(core, {me: 'Draven', lane: 'dragon', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', support: 'Thresh'}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid, dragon: 'Jhin', support: 'Soraka'}});
+  assert.deepEqual([reach('Veigar').to, reach('Veigar').prey, reach('Veigar').kind], ['mid', 'Veigar', null]); assert.equal(reach('Yasuo'), null);
+  const rally = support => rallyPlan(core, {me: 'Draven', lane: 'dragon', allies: {support}}); assert.equal(rushOn(core, 'Draven'), 'W'); assert.deepEqual([rally('Leona').key, rally('Leona').by, rally('Thresh').key], ['Q', 'W', 'Q']);
+  // Chiêu của Lulu còn dùng lên đồng đội nên đã có việc khác.
+  assert.equal(rally('Lulu'), null);
+  assert.deepEqual(stallPlan(core, 'Draven', 'dragon', ['Miss Fortune', 'Nami']), {who: 'Miss Fortune', key: 'R', by: 'E', wall: null}); assert.equal(stallPlan(core, 'Draven', 'dragon', ['Samira', 'Nami']).wall, 'W'); assert.equal(stallPlan(core, 'Draven', 'dragon', ['Jinx', 'Yuumi']), null);
 });

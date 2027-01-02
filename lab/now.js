@@ -3,7 +3,7 @@ import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
 import {HARD, isFrontline, isThin, offers, strikeOf, trouble} from './fight.js';
 import {answerOf, catchOf, clashPlan, diversOf, fleeOf, leadOf, loadPin, menaceOf, pinOf, isAfar} from './clash.js';
-import {chainOf, endsOf, flowOf, hookOf, mainOf} from './lane.js';
+import {chainOf, endsOf, flowOf, hookOf, mainOf, rushOn} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
 
@@ -85,6 +85,13 @@ export function carePlan(core, draft, foe) {
   return {ward: p.ward, pin: p.pin, use, held, halt: z?.halt?.who === foe ? z.halt : null, pair: z && !z.dive && !z.halt && z.on.includes(foe) ? z.on.find(n => n !== foe) : null, taken: at >= 0 && !use && z?.halt?.who !== foe ? (z?.on.length ? z.on : [p.divers[0].who]) : []};
 }
 
+/** Chiêu chính của người bắn từ xa cũng là chiêu duy nhất đẩy được địch ra: giao tranh đã giữ nó cho ai (`who`). Trước trận thì đối thủ cùng đường vẫn gặp riêng nhau nên không tính. */
+export function peelFor(core, draft, foe = null) {
+  const p = known(core, draft.me) ? clashPlan(core, draft) : null, on = p?.style === 'shoot' && p.pin && p.pin.key !== 'R' && p.pin.key === mainOf(core, draft.me, draft.lane)?.key;
+  if (!on || !draft.live && foe && ['dragon', 'support'].some(l => draft.enemies[l] === foe)) return null;
+  const to = p.halt?.by === p.pin.key ? [p.halt.who] : menaceOf(p).divers.slice(0, 2).map(d => d.who);
+  return to.length && !to.includes(foe) ? {key: p.pin.key, who: to[0]} : null;
+}
 /** Người đánh gần giữ khống chế thứ hai, hay câm lặng, để ngắt chiêu cuối của ai: chiêu đó không còn để dùng lên người khác. Chiêu có hai lượt thì chỉ giữ lượt sau, lượt đầu vẫn dùng bình thường. */
 export const cutFor = (core, draft) => { const p = known(core, draft.me) ? clashPlan(core, draft) : null; return p?.melee && !['shield', 'guard'].includes(p.style) && p.halt && (p.halt.by !== p.pin?.key || p.held) && p.halt.by !== 'R' && !(p.go?.again && p.halt.by === p.go.key) ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null; };
 
@@ -111,7 +118,9 @@ export function pressPlan(core, draft) {
   const peril = p ? menaceOf(p) : null, mind = peril?.catcher?.who === p?.target && peril?.catcher ? peril.catcher.key : null, comes = Boolean(peril?.divers.some(d => d.who === p.target));
   if (main && p.style === 'cast') return {cast: true, mind, comes, target: p.target, thin: p.thin, tool: main.key, pin: p.halt && p.halt.by === p.pin?.key ? null : p.pin, flee: p.flee, sturdy: p.sturdy, renew: p.renew, second: p.second, fed: fed(p.target)};
   // Gây sát thương đều từ xa: vẫn giữ chiêu thoát khi đi bắt người.
-  if (main && p.style === 'shoot') return {shoot: true, mind, comes, target: p.target, thin: p.thin, tool: main.key, away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
+  // Chiêu chính đã giữ cho người khác thì đi bắt bằng chiêu tăng tốc, vây trụ bằng chiêu cường hóa đòn đánh.
+  const busy = main && p.style === 'shoot' && peelFor(core, {...draft, live: true}, p.target), dash = busy && p.thin ? rushOn(core, draft.me) : null;
+  if (main && p.style === 'shoot') return {shoot: true, mind, comes, target: p.target, thin: p.thin, run: Boolean(dash), tool: dash ?? (busy && p.juggle?.key || main.key), away: p.away, flee: p.flee, sturdy: p.sturdy, fed: fed(p.target)};
   // Hỗ trợ bảo vệ: đi bắt người cùng đồng đội, mở lối tắt nếu có.
   if (main && p.style === 'guard' && p.pin) return {care: true, target: p.target, thin: p.thin, tool: main.key, turn: p.turn, pin: p.pin, flee: p.flee, mate: p.opener?.who ?? null, ward: p.ward, tunnel: own(kitOf(core, draft.me)).find(({f}) => f.has.has('roam'))?.key ?? null, fed: fed(p.target)};
   if (!main || !p.melee) return null;

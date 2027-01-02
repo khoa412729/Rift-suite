@@ -14,7 +14,7 @@ import {outreaches} from '../../lab/lane.js';
 import {role} from '../../lab/role.js';
 import {fightLines} from './fight.js';
 import {faceLines, selfLines, unbuy} from './now.js';
-import {bowLine, duoLines, holds, laneLines, roamLine, tallied} from './lane.js';
+import {juggleLine, rallyLine, stallLine, bowLine, duoLines, holds, laneLines, roamLine, tallied} from './lane.js';
 
 const MAX_WORDS = 25;
 const words = s => s.split(/\s+/).length;
@@ -67,16 +67,19 @@ function opening(data, draft, r) {
   // Chiêu của đối thủ làm mình mất tác dụng quan trọng hơn cách trao đổi chung; ở đường Rồng thì nói thêm sau nhịp hai đấu hai.
   const plan = bot ? null : laneLines(data, draft, across[0], {losing: marks[0] + marks[1] < 0 || edge?.vs === me, heard: taught ?? '', taught: true});
   // Hai bên cân sức mà đã có hai câu riêng cho đối thủ thì câu về tốc độ dọn lính là thừa.
-  if (plan) return [taught, ...plan, roamLine(data, draft), plan.length > 1 && marks.every(x => !x) || /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? '') ? null : wave(data, us, across, marks, lane)].filter(Boolean).slice(0, 3);
+  if (plan) return [taught, ...plan, juggleLine(data, draft, across, plan.join(' ')), roamLine(data, draft), plan.length > 1 && marks.every(x => !x) || /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? '') ? null : wave(data, us, across, marks, lane)].filter(Boolean).slice(0, 3);
   const lack = lane === 'support' ? supportLine(data, me, mate, across) : null, duo = !bot ? null : duoLines(data, draft, across, {losing: marks[0] + marks[1] < 0, even: marks[0] + marks[1] <= 0, heard: taught ?? ''}) ?? pairLines(data, me, across);
   // Tướng đã làm trọn: phần mở đầu nói dùng chiêu nào của mình trước ai, sau khi nói rõ mình thiếu gì cho đồng đội.
   // Người có chiêu nguy hiểm nhất được nói trước, kể cả khi câu đó chưa giao việc cho chiêu nào của mình.
   // Đánh thường xa hơn hẳn xạ thủ địch thì đó là lợi thế phải dùng, cụ thể hơn câu về tốc độ dọn lính.
   const pick = duo?.find(l => MINE.test(l)) ?? duo?.[0], far = duo && lane === 'dragon' && data.core && draft.enemies.dragon && outreaches(coreOf(data), me, draft.enemies.dragon) && !/tầm (?:đánh|bắn)/.test(taught ?? '') ? `Tầm đánh của bạn xa hơn hẳn ${draft.enemies.dragon}: đánh thường mỗi khi ${draft.enemies.dragon} tiến lên ăn lính rồi lùi lại.` : null;
   if (duo) {
-    const own = [taught, lack, ...(lack ? [pick] : taught ? [...new Set([duo[0], pick])] : duo.slice(0, 3)), bowLine(data, draft, taught ?? ''), far].filter(Boolean);
+    const juggle = juggleLine(data, draft, across, duo.join(' ')), stall = stallLine(data, draft, across), rally = rallyLine(data, draft), room = Math.max(1, 3 - [juggle, stall, rally].filter(Boolean).length);
+    const own = [taught, lack, ...(lack ? [pick] : taught ? [...new Set([duo[0], pick])] : duo.slice(0, room)), stall, rally, juggle, bowLine(data, draft, taught ?? ''), far].filter(Boolean);
+    // Đòn đánh được cường hóa liên tục mà đầu trận đã mạnh hơn thì giành đợt lính đầu đáng nói hơn chiêu hỗ trợ của đồng đội.
+    const press = lane === 'dragon' && Boolean(juggle) && marks[0] > 0;
     // Chỉ còn một chỗ thì cách hai người nối chiêu cho nhau đáng nói hơn tốc độ dọn lính.
-    return [...own, far || pairing && own.length > 2 ? null : wave(data, us, across, marks, lane, {calm: true, hands: lane === 'support' ? mate ?? 'đồng đội' : null}), pairing].filter(Boolean).slice(0, 4);
+    return [...own, far || pairing && !rally && !press && own.length > 2 ? null : wave(data, us, across, marks, lane, {calm: true, hands: lane === 'support' ? mate ?? 'đồng đội' : null}), rally || press ? null : pairing].filter(Boolean).slice(0, 4);
   }
   const blocked = across.find(n => jungleReason(data, me, n)), extra = bot && !lack && blocked && !usual.includes(blocked + ' đã') ? laneLine(data, me, blocked) : null, first = taught ?? lack ?? (bot ? null : laneLine(data, me, across[0], usual)) ?? usual;
   // Tướng bám được vào đồng đội: lúc nào rời ra quan trọng hơn mọi câu khác về đường này.
@@ -291,7 +294,7 @@ export function makePlan(data, draft, {red = null} = {}) {
   const across = LANES.filter(l => facing(l, draft.lane)).map(l => draft.enemies[l]).filter(Boolean);
   // Câu phối hợp không nhắc lại chiêu của đồng đội mà phần giao tranh vừa nói, và không giao việc khác cho chiêu đã dặn giữ lại.
   const saved = (lab ?? ride)?.lines.join(' ') ?? '', held = [...lab?.keys ?? [], ...[...saved.matchAll(/(?<!\p{L})giữ (?:([QWER]) và )?([QWER]) để/giu)].flatMap(x => [x[1], x[2]]).filter(Boolean)], keysOf = t => [...t.matchAll(/(?<![\p{L}'])[QWER](?![\p{L}'])/gu)].map(x => x[0]);
-  const pair = (x => x ? bond(x, me, lab ?? {}) : null)(Object.entries(draft.allies).flatMap(([l, n]) => combos(data, me, n, me, facing(l, draft.lane))).sort((a, b) => b.w - a.w).find(x => !start.includes(x.text) && !(x.id === 'proc' && start.some(l => /đòn để/.test(l))) && bond(x, me, lab ?? {}) && !(['guard', 'stay'].includes(lab?.job) && /bạn áp sát/.test(x.text)) && !(lab?.nova && /bạn nối R/.test(bond(x, me, lab))) && !(lab && /^Bạn ngăn địch áp sát/.test(x.text)) && !(/^Bạn giữ chân/.test(x.text) && keysOf(x.text).some(k => saved.includes(`nối ${k} ngay`))) && !(x.text.startsWith('Bạn ') && keysOf(x.text).some(k => held.includes(k))) && !Object.values(draft.allies).some(n => x.text.startsWith(`${n} `) && keysOf(x.text).some(k => saved.includes(`${k} của ${n}`) || saved.includes(`${n} mở giao tranh bằng ${k}`)))));
+  const pair = (x => x ? bond(x, me, lab ?? {}) : null)(Object.entries(draft.allies).flatMap(([l, n]) => combos(data, me, n, me, facing(l, draft.lane))).sort((a, b) => b.w - a.w).find(x => !start.includes(x.text) && !(x.id === 'proc' && start.some(l => /đòn để/.test(l))) && bond(x, me, lab ?? {}) && !(['guard', 'stay'].includes(lab?.job) && /bạn áp sát/.test(x.text)) && !((lab?.nova || lab?.lance) && /bạn nối R/.test(bond(x, me, lab))) && !(lab && /^Bạn ngăn địch áp sát/.test(x.text)) && !(/^Bạn giữ chân/.test(x.text) && keysOf(x.text).some(k => saved.includes(`nối ${k} ngay`))) && !(x.text.startsWith('Bạn ') && keysOf(x.text).some(k => held.includes(k))) && !Object.values(draft.allies).some(n => x.text.startsWith(`${n} `) && keysOf(x.text).some(k => saved.includes(`${k} của ${n}`) || saved.includes(`${n} mở giao tranh bằng ${k}`)))));
   const power = powerOf(data, team), foe = powerOf(data, enemies);
 
   const mid = [style ? flank(style.goal) : 'Có mặt trước khi Rồng xuất hiện, không tới sau địch.'];

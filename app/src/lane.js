@@ -3,7 +3,7 @@ import {brief, cast, coreOf, keep, own} from './tell.js';
 import {COUNT, STORED, VERB, spurred} from './fight.js';
 import {attaches} from '../../lab/aid.js';
 import {join} from './base.js';
-import {botPlan, bowPlan, chainOf, lanePlan, hookPlan, pinchPlan, raidPlan, roamPlan, shieldLane, tallyOf, tallyPlan} from '../../lab/lane.js';
+import {baitPlan, botPlan, bowPlan, chainOf, lanePlan, hookPlan, jugglePlan, pinchPlan, raidPlan, rallyPlan, roamPlan, shieldLane, stallPlan, tallyOf, tallyPlan} from '../../lab/lane.js';
 import {known} from '../../lab/unit.js';
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
@@ -264,10 +264,29 @@ export function bowLine(data, draft, heard = '') {
   if (slip) return brief(`Từ cấp 5, ${act} khi ${prey} đã dùng ${slip}, sau đó dồn sát thương${along}.`, `Từ cấp 5, ${act} khi ${prey} đã dùng ${slip}.`);
   return `Từ cấp 5, ${act} rồi dồn sát thương${along}.`;
 }
+/** Chiêu để rơi rìu phải bắt lại: bắt lúc nào, bỏ lúc nào. Ở chiều ngược lại thì nhắm chiêu vào chỗ rìu rơi. */
+export function juggleLine(data, draft, across, heard = '') {
+  if (!own(data, draft.me)) return null;
+  const core = coreOf(data), p = jugglePlan(core, draft.me, across, x => heard.includes(`${x.key} của ${x.who}`) || new RegExp(`${x.who}[^.,]*(?<!\\p{L})${x.key}(?!\\p{L})`, 'u').test(heard)), bait = p ? null : baitPlan(core, draft.me, draft.lane, across);
+  if (bait) return `Nhắm ${mine(bait.by, bait.key)} vào chỗ rìu của ${bait.who} sắp rơi: ${bait.who} phải tới đó để bắt.`;
+  if (!p) return null;
+  const {risk, fuel, key} = p;
+  return risk?.trap ? `Nhìn chỗ rìu rơi trước khi bắt: ${risk.who} hay đặt bẫy ${risk.key} ngay ở đó.` : risk ? `Bỏ rìu của ${key} khi ${risk.who} còn ${risk.key}: địch cũng thấy chỗ rìu rơi và nhắm sẵn vào đó.` : brief(`Bắt rìu để đòn sau vẫn mang ${key}${fuel ? ` và ${fuel} hồi lại ngay` : ''}, bỏ rìu rơi sát ${join(across)}.`, `Bắt rìu để đòn sau vẫn mang ${key}${fuel ? ` và ${fuel} hồi lại ngay` : ''}, bỏ rìu rơi sát ${across[0]}.`);
+}
+/** Hỗ trợ của mình giữ chân được địch: bật chiêu tăng tốc độ đánh đúng lúc đó. */
+export function rallyLine(data, draft) {
+  const p = own(data, draft.me) ? rallyPlan(coreOf(data), draft) : null;
+  return p && brief(`Khi ${p.who} ${VERB[p.kind]} được địch bằng ${p.key}, dùng ${mine(p.by, p.key)} tiến lên rồi đánh liên tục.`);
+}
+/** Đối thủ cùng đường có chiêu cuối bị ngắt khi trúng khống chế. */
+export function stallLine(data, draft, across) {
+  const p = own(data, draft.me) ? stallPlan(coreOf(data), draft.me, draft.lane, across) : null;
+  return p && `Từ cấp 5, dùng ${p.by} ngắt ${p.key} của ${p.who} ${p.wall ? `khi ${p.who} đã dùng ${p.wall}: chiêu này chặn mọi đạn bay tới` : `ngay khi ${p.who} vừa dùng chiêu này`}.`;
+}
 /** Chiêu cuối tới được khắp bản đồ: giúp đường nào, bắn ai. */
 export function reachLine(data, draft) {
   const p = own(data, draft.me) ? bowPlan(coreOf(data), draft) : null, jungler = draft.allies.jungle;
-  return p && brief(`Từ cấp 5, khi ${jungler ?? 'rừng nhà'} gank ${REACH[p.to]}, bắn ${p.key} từ xa ${VERB[p.kind]} ${p.prey}${p.still ? `: ${p.prey} không có chiêu thoát` : ''}.`, `Từ cấp 5, khi ${jungler ?? 'rừng nhà'} gank ${REACH[p.to]}, bắn ${p.key} từ xa ${VERB[p.kind]} ${p.prey}.`);
+  return p && brief(`Từ cấp 5, khi ${jungler ?? 'rừng nhà'} gank ${REACH[p.to]}, bắn ${p.key} từ xa ${p.kind ? VERB[p.kind] : 'kết liễu'} ${p.prey}${p.still ? `: ${p.prey} không có chiêu thoát` : ''}.`, `Từ cấp 5, khi ${jungler ?? 'rừng nhà'} gank ${REACH[p.to]}, bắn ${p.key} từ xa ${p.kind ? VERB[p.kind] : 'kết liễu'} ${p.prey}.`);
 }
 const REACH = {baron: 'đường Baron', mid: 'đường giữa', dragon: 'đường Rồng'};
 
