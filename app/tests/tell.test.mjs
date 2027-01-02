@@ -283,4 +283,7 @@ test('đường Rồng của người bắt rìu: câu ngắn, chiêu đẩy lù
   assert.ok(clashLines(data, live({})).lines[0].includes('E để đẩy lùi Jax'));
   for (const foe of ['Jhin', 'Veigar', 'Soraka']) assert.ok(!faceLines(data, live({strong: [foe]}), foe).some(t => /(?:^|sau đó |mới |[:,] )dùng E(?! của \p{Lu})/iu.test(t) && !/chỉ dùng lên/.test(t)), foe);
   const press = [selfLines(data, live({}))[1], heldLine(data, live({}), 'take', 'Rồng', false)]; for (const t of press) { assert.match(t, /dùng W tiến lên/); assert.doesNotMatch(t, /dùng E/); }
+  // Chiêu đã giữ để ngắt chiêu cuối của Katarina thì gặp chính Katarina cũng không được dùng sớm.
+  const cat = {...draft({lane: 'dragon', me: 'Draven', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', support: 'Lulu'}, enemies: {baron: 'Garen', jungle: 'Amumu', mid: 'Katarina', dragon: 'Ashe', support: 'Soraka'}}), live: true, strong: ['Katarina']};
+  const told = [...faceLines(data, cat, 'Katarina'), selfLines(data, cat)[1]]; assert.ok(told.some(t => /^Giữ E để ngắt R của Katarina/.test(t)), told.join(' | ')); assert.ok(!told.some(t => /(?:^|sau đó |mới |[:,] )dùng E(?! của \p{Lu})/iu.test(t)), told.join(' | '));
 });

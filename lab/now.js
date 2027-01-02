@@ -85,11 +85,12 @@ export function carePlan(core, draft, foe) {
   return {ward: p.ward, pin: p.pin, use, held, halt: z?.halt?.who === foe ? z.halt : null, pair: z && !z.dive && !z.halt && z.on.includes(foe) ? z.on.find(n => n !== foe) : null, taken: at >= 0 && !use && z?.halt?.who !== foe ? (z?.on.length ? z.on : [p.divers[0].who]) : []};
 }
 
-/** Chiêu chính của người bắn từ xa cũng là chiêu duy nhất đẩy được địch ra: giao tranh đã giữ nó cho ai (`who`). Trước trận thì đối thủ cùng đường vẫn gặp riêng nhau nên không tính. */
+/** Chiêu chính của người bắn từ xa cũng là chiêu duy nhất đẩy được địch ra: giao tranh đã giữ nó cho ai (`who`). Giữ để ngắt chiêu cuối (`vs`) thì gặp chính người đó cũng không được dùng sớm. Trước trận thì đối thủ cùng đường vẫn gặp riêng nhau nên không tính. */
 export function peelFor(core, draft, foe = null) {
   const p = known(core, draft.me) ? clashPlan(core, draft) : null, on = p?.style === 'shoot' && p.pin && p.pin.key !== 'R' && p.pin.key === mainOf(core, draft.me, draft.lane)?.key;
   if (!on || !draft.live && foe && ['dragon', 'support'].some(l => draft.enemies[l] === foe)) return null;
-  const to = p.halt?.by === p.pin.key ? [p.halt.who] : menaceOf(p).divers.slice(0, 2).map(d => d.who);
+  if (p.halt?.by === p.pin.key) return {key: p.pin.key, who: p.halt.who, vs: p.halt.key};
+  const to = menaceOf(p).divers.slice(0, 2).map(d => d.who);
   return to.length && !to.includes(foe) ? {key: p.pin.key, who: to[0]} : null;
 }
 /** Người đánh gần giữ khống chế thứ hai, hay câm lặng, để ngắt chiêu cuối của ai: chiêu đó không còn để dùng lên người khác. Chiêu có hai lượt thì chỉ giữ lượt sau, lượt đầu vẫn dùng bình thường. */

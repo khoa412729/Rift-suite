@@ -85,7 +85,7 @@ export function faceLines(data, draft, foe, spells = [], lead = '', busy = false
   const {deny, last, evade, faint, flee, lock, ends, snipes, cover} = p;
   // Chiêu cuối của người này đáng chờ nhất; sau đó là chiêu nào làm hỏng chiêu chính của mình, chiêu nào né được.
   if (own(data, draft.me) && !draft.leave) {
-    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), cut = cutFor(core, draft), peel = care ? null : peelFor(core, draft, foe), held = care?.held ?? cut ?? peel, all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled, kept: cut?.key, exit: exitFor(core, draft, foe)}) ?? [], met = held ? all.map(l => spared(l, held, foe)).filter(Boolean) : all;
+    const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), kept = care ? null : peelFor(core, draft, foe), cut = cutFor(core, draft) ?? (kept?.vs ? kept : null), peel = kept?.vs ? null : kept, held = care?.held ?? cut ?? peel, all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled, kept: cut?.key, exit: exitFor(core, draft, foe)}) ?? [], met = held ? all.map(l => spared(l, held, foe)).filter(Boolean) : all;
     const said = care && careLine(care, foe);
     const other = care?.held ?? peel;
     if (other && !said && !met.length) met.push(`Giữ ${other.key} để đối phó ${other.who} trước, chỉ dùng lên ${foe} khi ${other.who} còn ở xa.`);
@@ -115,7 +115,7 @@ function castLine({target: t, thin, tool, pin, flee, mind, comes, sturdy, renew,
 }
 /** Đang mạnh với bộ chiêu gây sát thương đều từ xa: vẫn phải giữ chiêu thoát. */
 function shootLine({target: t, thin, tool, run, away, flee, mind, comes, sturdy, fed}, trail) {
-  const safe = away && away !== tool ? `, giữ ${away} để thoát` : '', how = `dùng ${tool} ${run ? 'tiến lên ' : ''}rồi đánh liên tục${safe}`;
+  const safe = away && away !== tool ? `, giữ ${away} để thoát` : '', how = `dùng ${tool} ${run && !comes ? 'tiến lên ' : ''}rồi đánh liên tục${safe}`;
   if (!thin) return trail ? `Dọn lính dưới trụ bằng ${tool}, chỉ đánh ${t} khi ${t} tiến quá sâu${safe}.` : brief(`Vây trụ cùng đội từ sau ${sturdy ?? 'đồng đội'}, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính${safe}.`, `Vây trụ cùng đội, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính.`);
   if (trail) return brief(`${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${how}.`, `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu.`);
   const lead = fed ? hunt(t, fed) : `Chủ động bắt ${t}`, when = past(t, flee, mind);

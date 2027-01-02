@@ -5968,7 +5968,8 @@ return {ward: p.ward, pin: p.pin, use, held, halt: z?.halt?.who === foe ? z.halt
 function peelFor(core, draft, foe = null) {
 const p = known(core, draft.me) ? clashPlan(core, draft) : null, on = p?.style === 'shoot' && p.pin && p.pin.key !== 'R' && p.pin.key === mainOf(core, draft.me, draft.lane)?.key;
 if (!on || !draft.live && foe && ['dragon', 'support'].some(l => draft.enemies[l] === foe)) return null;
-const to = p.halt?.by === p.pin.key ? [p.halt.who] : menaceOf(p).divers.slice(0, 2).map(d => d.who);
+if (p.halt?.by === p.pin.key) return {key: p.pin.key, who: p.halt.who, vs: p.halt.key};
+const to = menaceOf(p).divers.slice(0, 2).map(d => d.who);
 return to.length && !to.includes(foe) ? {key: p.pin.key, who: to[0]} : null;
 }
 const cutFor = (core, draft) => { const p = known(core, draft.me) ? clashPlan(core, draft) : null; return p?.melee && !['shield', 'guard'].includes(p.style) && p.halt && (p.halt.by !== p.pin?.key || p.held) && p.halt.by !== 'R' && !(p.go?.again && p.halt.by === p.go.key) ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null; };
@@ -8815,7 +8816,7 @@ const aid = own(data, draft.me) && !draft.leave ? shieldPlan(core, draft, foe) :
 if (aid) return shieldLines(aid, foe, busy);
 const {deny, last, evade, faint, flee, lock, ends, snipes, cover} = p;
 if (own(data, draft.me) && !draft.leave) {
-const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), cut = cutFor(core, draft), peel = care ? null : peelFor(core, draft, foe), held = care?.held ?? cut ?? peel, all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled, kept: cut?.key, exit: exitFor(core, draft, foe)}) ?? [], met = held ? all.map(l => spared(l, held, foe)).filter(Boolean) : all;
+const wait = lock?.key === 'R' && lock.kind && lock.w >= 0.8 ? `Chỉ giao tranh khi ${foe} đã dùng R.` : null, care = carePlan(core, draft, foe), kept = care ? null : peelFor(core, draft, foe), cut = cutFor(core, draft) ?? (kept?.vs ? kept : null), peel = kept?.vs ? null : kept, held = care?.held ?? cut ?? peel, all = laneLines(data, draft, foe, {live: true, heard: wait ?? '', guards: guards(core, draft, foe), fled, kept: cut?.key, exit: exitFor(core, draft, foe)}) ?? [], met = held ? all.map(l => spared(l, held, foe)).filter(Boolean) : all;
 const said = care && careLine(care, foe);
 const other = care?.held ?? peel;
 if (other && !said && !met.length) met.push(`Giữ ${other.key} để đối phó ${other.who} trước, chỉ dùng lên ${foe} khi ${other.who} còn ở xa.`);
@@ -8838,7 +8839,7 @@ if (renew && second) return brief(`${start}: ${how}, hạ gục xong ${renew} h�
 return brief(`${start}: ${how}, sau đó lấy trụ hoặc Rồng.`, `${start}: ${how}.`);
 }
 function shootLine({target: t, thin, tool, run, away, flee, mind, comes, sturdy, fed}, trail) {
-const safe = away && away !== tool ? `, giữ ${away} để thoát` : '', how = `dùng ${tool} ${run ? 'tiến lên ' : ''}rồi đánh liên tục${safe}`;
+const safe = away && away !== tool ? `, giữ ${away} để thoát` : '', how = `dùng ${tool} ${run && !comes ? 'tiến lên ' : ''}rồi đánh liên tục${safe}`;
 if (!thin) return trail ? `Dọn lính dưới trụ bằng ${tool}, chỉ đánh ${t} khi ${t} tiến quá sâu${safe}.` : brief(`Vây trụ cùng đội từ sau ${sturdy ?? 'đồng đội'}, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính${safe}.`, `Vây trụ cùng đội, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính.`);
 if (trail) return brief(`${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${how}.`, `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu.`);
 const lead = fed ? hunt(t, fed) : `Chủ động bắt ${t}`, when = past(t, flee, mind);
@@ -9204,8 +9205,10 @@ if (who.length > 1) out.push(`Vai trò: ${who.join(', ')}.`);
 if (p.worry) out.push(`Điều chỉnh: ${p.worry.problem} ${p.worry.fix}`);
 const first = p.map.times.find(t => t.id === 'first');
 if (first) out.push(`Phút ${firstMinute(data)}: ${first.lines[0]}`);
-if (p.threats.length) out.push(`Đề phòng: ${(p.threats[0].met?.length ? p.threats[0].met : [p.threats[0].tip, p.threats[0].text]).filter(Boolean).join(' ')}`);
-for (const x of p.phases) { const l = [x.id === 'early' ? p.beat?.text : null, ...x.id === 'early' ? specific(p) : x.lines].filter(Boolean); if (l.length) out.push(`${x.title}: ${l.join(' ')}`); }
+const steps = p.phases.map(x => [x.title, [x.id === 'early' ? p.beat?.text : null, ...x.id === 'early' ? specific(p) : x.lines].filter(Boolean)]), below = steps.flatMap(x => x[1]).join(' ');
+const t = p.threats[0], watch = t ? (t.met?.length ? t.met : [t.tip, t.text]).filter(x => x && !below.includes(x)) : [];
+if (watch.length) out.push(`Đề phòng: ${watch.join(' ')}`);
+for (const [title, l] of steps) if (l.length) out.push(`${title}: ${l.join(' ')}`);
 return out.join('\n');
 }
 

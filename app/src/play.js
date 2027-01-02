@@ -342,7 +342,10 @@ export function planText(data, draft, p) {
   if (p.worry) out.push(`Điều chỉnh: ${p.worry.problem} ${p.worry.fix}`);
   const first = p.map.times.find(t => t.id === 'first');
   if (first) out.push(`Phút ${firstMinute(data)}: ${first.lines[0]}`);
-  if (p.threats.length) out.push(`Đề phòng: ${(p.threats[0].met?.length ? p.threats[0].met : [p.threats[0].tip, p.threats[0].text]).filter(Boolean).join(' ')}`);
-  for (const x of p.phases) { const l = [x.id === 'early' ? p.beat?.text : null, ...x.id === 'early' ? specific(p) : x.lines].filter(Boolean); if (l.length) out.push(`${x.title}: ${l.join(' ')}`); }
+  // Câu đã có ở một chặng bên dưới thì mục Đề phòng không nhắc lại.
+  const steps = p.phases.map(x => [x.title, [x.id === 'early' ? p.beat?.text : null, ...x.id === 'early' ? specific(p) : x.lines].filter(Boolean)]), below = steps.flatMap(x => x[1]).join(' ');
+  const t = p.threats[0], watch = t ? (t.met?.length ? t.met : [t.tip, t.text]).filter(x => x && !below.includes(x)) : [];
+  if (watch.length) out.push(`Đề phòng: ${watch.join(' ')}`);
+  for (const [title, l] of steps) if (l.length) out.push(`${title}: ${l.join(' ')}`);
   return out.join('\n');
 }
