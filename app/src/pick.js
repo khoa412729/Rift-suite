@@ -1,9 +1,9 @@
 // Nên chọn ai, nên cấm ai. Hàm thuần: đưa dữ liệu và đội hình vào, nhận gợi ý kèm lý do ra.
 // Điểm chỉ để so các lựa chọn với nhau, không phải tỉ lệ thắng: đo trên kết quả trận, một điểm ở phần khắc chế và phối hợp ứng với chưa tới một điểm phần trăm thắng (docs/ROADMAP.md, CSE). Mỗi khoản cộng trừ đều mang theo câu lý do của chính nó.
 
-import {LANES, LANE_VN, has, wordCount, cap, join, facing, lanesOf} from './base.js';
+import {LANES, LANE_VN, has, wordCount, cap, join, facing, lanesOf, offLane} from './base.js';
 import {against} from '../../lab/meet.js';
-import {joins} from '../../lab/team.js';
+import {bare, joins} from '../../lab/team.js';
 import {amounts, role} from '../../lab/role.js';
 import {avenges, volleys} from '../../lab/clash.js';
 import {hookOf} from '../../lab/lane.js';
@@ -36,20 +36,30 @@ export function chores(data) {
 const taken = d => new Set([d.me, ...Object.values(d.allies), ...Object.values(d.enemies), ...d.bans].filter(Boolean));
 const shrunk = ([win, pick]) => (win - 50) * pick / (pick + 3);
 
+/** Chữ của một kết luận phải đúng với tướng này và không trái với kết luận khác trong cùng danh sách; điểm giữ nguyên.
+ *  `sound`: giáp (kháng phép) không hề thấp, chỉ là địch có sát thương chuẩn hoặc xuyên qua. `pierced`: những địch đã được nêu là làm độ bền kém tác dụng, nên không nêu tên họ ở câu "chịu được". */
+function clear(data, core, name, foes, x, pierced) {
+  if (x.id === 'suits' && !x.mine && x.w < 0 && !bare(core, name, x.how)) return {...x, sound: true, dull: x.foes.every(f => pierced.has(f.name))};
+  if (x.id === 'suits' && !x.mine && x.w > 0 && x.foes.some(f => pierced.has(f.name))) { const left = x.foes.filter(f => !pierced.has(f.name)); return left.length ? {...x, foes: left} : {...x, drained: true, dull: true}; }
+  // "Ít tướng bền" phải đếm như chỗ nói địch nhiều tướng đỡ đòn.
+  return x.id === 'tank' && x.mine && !x.foes.length && foes.filter(([, n]) => has(data, n, 'front')).length > 1 ? {...x, blunt: true, dull: true} : x;
+}
 /** Tướng `name` ở đường `lane` gặp các tướng địch `enemies` thì lời lỗ chỗ nào: cặp đã đối chiếu lấy từ bảng khắc chế, còn lại do Lab cho chiêu gặp chiêu. */
 export function versus(data, name, lane, enemies) {
   const foes = Object.entries(enemies), out = [], direct = new Set();
   for (const c of data.counters) {
     const foe = foes.find(([, n]) => n === (c.by === name ? c.vs : c.by));
     if (!foe || (c.by !== name && c.vs !== name)) continue;
-    const w = c.power * (facing(foe[0], lane) ? 1 : 0.55);
-    if (c.by === name) out.push({score: w, text: `Khắc chế ${c.vs}: ${c.why}.`, kind: 'counter', names: [c.vs]});
-    else out.push({score: -w, text: `Bị ${c.by} khắc chế: ${c.why}.`, kind: 'countered', names: [c.by]});
+    const meets = facing(foe[0], lane), w = c.power * (meets ? 1 : 0.55), why = meets ? c.why : offLane(c.why);
+    if (c.by === name) out.push({score: w, text: `Khắc chế ${c.vs}: ${why}.`, kind: 'counter', names: [c.vs]});
+    else out.push({score: -w, text: `Bị ${c.by} khắc chế: ${why}.`, kind: 'countered', names: [c.by]});
     direct.add(`${c.by}|${c.vs}`);
   }
-  for (const x of against(coreOf(data), name, foes.map(([l, n]) => ({name: n, near: facing(l, lane) ? 1.5 : 1})), direct)) {
+  const core = coreOf(data), met = against(core, name, foes.map(([l, n]) => ({name: n, near: facing(l, lane) ? 1.5 : 1})), direct), pierced = new Set(met.filter(x => x.id === 'tank' && !x.mine && x.w < 0).flatMap(x => x.foes.map(f => f.name)));
+  for (const found of met) {
+    const x = clear(data, core, name, foes, found, pierced);
     const score = SCALE * Math.max(-MOST, cap(x.w, MOST));
-    if (Math.abs(score) >= SMALL) out.push({id: x.id, mine: x.mine, score, text: faceText(x), ...x.how ? {how: x.how} : {}, kind: score > 0 ? 'plus' : 'minus', ...x.id === 'outrange' && !x.foes.length || x.id === 'suits' && !x.mine && !x.high || x.faint ? {vague: true} : {}, ...x.foes.length ? {names: x.foes.map(f => f.name)} : {}});
+    if (Math.abs(score) >= SMALL) out.push({id: x.id, mine: x.mine, score, text: faceText(x), ...x.how ? {how: x.how} : {}, kind: score > 0 ? 'plus' : 'minus', ...x.id === 'outrange' && !x.foes.length || x.id === 'suits' && !x.mine && !x.high || x.faint || x.dull ? {vague: true} : {}, ...x.foes.length ? {names: x.foes.map(f => f.name)} : {}});
   }
   return out;
 }
@@ -65,7 +75,10 @@ function together(data, name, lane, allies, enemies) {
   // Cặp chưa có trong bảng thì Lab xét bộ chiêu của hai tướng; cặp sau chỉ tính một nửa cặp trước.
   Object.entries(allies).filter(([, n]) => n && !known.has(n)).map(([l, n]) => ({l, x: combos(data, name, n, null, facing(l, lane))[0]})).filter(c => c.x)
     .map(({l, x}) => ({score: x.w * (facing(l, lane) ? 0.6 : 0.4), text: x.text})).sort((a, b) => b.score - a.score).forEach((c, i) => add(c.score * 0.5 ** i, c.text, 'synergy'));
-  for (const x of joins(coreOf(data), seats({[lane]: name})[0], seats(allies), seats(enemies))) { const [kind, text] = joinText[x.id](x); out.push({id: x.id, score: x.w, text, kind, part: x.part, ...x.id === 'melt' ? {fronts: x.who} : {}}); }
+  for (const x of joins(coreOf(data), seats({[lane]: name})[0], seats(allies), seats(enemies))) { const [kind, text] = joinText[x.id](x); out.push({id: x.id, score: x.w, text, kind, part: x.part, ...x.id === 'melt' ? {fronts: x.who} : x.id === 'guard' ? {whom: x.whom, who: x.who} : {}, ...x.id === 'open' && !x.opens ? {locks: true} : {}}); }
+  // Không mở được giao tranh thì phần đó chỉ là khống chế, đã có lý do khống chế thì gộp làm một.
+  const [lock, grip] = [out.find(r => r.id === 'lock'), out.find(r => r.locks)];
+  if (lock && grip) { grip.score += lock.score; out.splice(out.indexOf(lock), 1); }
   return out;
 }
 

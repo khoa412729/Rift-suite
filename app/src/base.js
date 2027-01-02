@@ -9,6 +9,9 @@ export const namesFor = me => l => (s => s[0].toUpperCase() + s.slice(1))(join([
 export const wordCount = s => s.trim().split(/\s+/).length;
 export const cap = (x, max) => Math.min(x, max);
 export const join = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} và ${l.at(-1)}`;
+const LANING = /ăn lính|đi đường|ép đường|(?:đẩy|dọn) lính/;
+/** Lý do khắc chế viết cho hai người gặp nhau ở đường. Không cùng đường thì bỏ các vế nói về đi đường. */
+export const offLane = why => why.split(', ').map(s => s.replace(/ (?:khi|ở giai đoạn) đi đường|(?:đẩy|dọn) lính và | và (?:đẩy|dọn) lính/, '')).filter(s => !LANING.test(s)).join(', ') || why;
 export const facing = (a, b) => a === b || BOT.includes(a) && BOT.includes(b);
 /** Chữ thường, không dấu, để so tên và tìm kiếm. */
 export const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[’'.]/g, '').trim();

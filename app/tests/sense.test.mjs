@@ -5,16 +5,19 @@ import {data, draft, randomDraft, randomMatch, seen, stateOf, LANES} from './loa
 import {runMatch, enemyCard} from '../src/match.js';
 import {runLive} from '../src/live.js';
 import {readTeam} from '../src/team.js';
-import {suggestBans, suggestPicks} from '../src/pick.js';
+import {suggestBans, suggestPicks, versus} from '../src/pick.js';
 import {rhythm} from '../src/lab.js';
 import {speak as speakOf} from '../src/speak.js';
 import {coreOf} from '../src/tell.js';
-import {makePlay} from '../src/play.js';
 import {laneReason, raidLine} from '../src/lane.js';
 import {clashPlan, diversOf, fleeOf} from '../../lab/clash.js';
+import {makePlan, makePlay, whenFed} from '../src/play.js';
+import {lanesOf} from '../src/base.js';
 import {riverThreats} from '../../lab/epic.js';
 import {exits} from '../../lab/lane.js';
 import {kitOf} from '../../lab/unit.js';
+import {isThin} from '../../lab/fight.js';
+import {measure} from '../../lab/measure.js';
 
 const EVEN = {team: 'even', self: 'even', foe: null, ally: null, away: [], bought: []};
 const match = (lane, me, us, them) => { const at = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(([, n]) => n)); return {lane, me, allies: at(us), enemies: at(them), bans: []}; };
@@ -743,4 +746,209 @@ test('câu mô tả tướng địch nói phải đứng gần thì chiêu đư�
 test('chiêu lướt duy nhất đã để dành để thoát thì không bảo giữ cho lúc đồng đội tới gank', () => {
   const gank = (me, lane, jungle) => ready(match(lane, me, LANES.map((l, i) => l === lane ? null : ['Ornn', jungle, 'Ahri', 'Jinx', 'Nami'][i]), ['Garen', 'Amumu', 'Lux', 'Jhin', 'Lulu']));
   const corki = gank('Corki', 'dragon', 'Gwen'); assert.match(corki, /Phối hợp ngay khi Gwen tới gank\./); assert.doesNotMatch(corki, /giữ chiêu cơ động/); assert.match(gank('Master Yi', 'baron', 'Gwen'), /giữ chiêu cơ động/, 'chiêu lướt để áp sát thì vẫn giữ cho lúc gank');
+});
+
+/** Như `drafts`, nhưng các đề bên dưới dùng chung một danh sách để khỏi tính lại. */
+const pools = new Map(), some = (me, lane, n) => { const k = `${me}|${lane}`; if ((pools.get(k)?.length ?? 0) < n) { const old = pools.get(k) ?? []; pools.set(k, [...old, ...drafts(me, lane, n).slice(old.length)]); } return pools.get(k).slice(0, n); };
+/** Đội hình ngẫu nhiên số `i`, người chơi là `me`; vị trí do số đó quyết định. */
+const numbered = (me, i) => ({...randomDraft(i, {full: true}), me, id: `${me} ${i}`});
+const wins = d => matchOf(d).endings.win.find(x => x.title === 'Cách thắng của đội')?.text ?? '', styleLine = d => seen(d).of('Lối đánh').join(' '), why = d => matchOf(d).fit.reasons.map(r => r.text), board = (d, n) => matchOf(d).targets.find(t => t.name === n);
+const LOW = /chỉ áp sát khi có mục tiêu thấp máu|khi địch đã thấp máu/;
+
+test('đội cấu rỉa: người mở giao tranh, có chiêu móc hoặc đỡ đòn không bị dặn chờ mục tiêu thấp máu; sát thủ giữ lời dặn đó', () => {
+  const poke = (me, lane = 'baron') => match(lane, me, lane === 'baron' ? [null, 'Nidalee', 'Ziggs', 'Caitlyn', 'Lux'] : ['Jayce', 'Nidalee', null, 'Caitlyn', 'Lux'], ['Garen', 'Vi', 'Ahri', 'Jinx', 'Leona']);
+  for (const me of ["Cho'Gath", 'Garen', 'Malphite']) { assert.match(ready(poke(me)), /đứng chắn phía trước/, me); assert.doesNotMatch(ready(poke(me)), LOW, me); }
+  for (const i of [9098, 9105, 9180]) assert.doesNotMatch(ready(numbered('Blitzcrank', i)), LOW, `${i}`);
+  for (const me of ['Zed', 'Fizz', 'Diana']) assert.match(ready(poke(me, 'mid')), LOW, me);
+});
+test('nhiệm vụ là bắt một người: cách thắng của đội không bảo tránh giao tranh, không thêm điều kiện thấp máu, không gộp bạn vào việc bảo vệ chủ lực', () => {
+  const caits = match('baron', 'Camille', [null, 'Lee Sin', 'Ahri', 'Ezreal', 'Milio'], ['Garen', 'Vi', 'Heimerdinger', 'Caitlyn', 'Lulu']);
+  assert.match(matchOf(caits).verdict.title, /^Kết liễu/); assert.doesNotMatch(ready(caits), /tránh giao tranh|Một tướng đẩy đường xa/);
+  const glass = match('baron', 'Camille', [null, 'Nidalee', 'Ziggs', 'Ezreal', 'Lux'], ['Garen', 'Vi', 'Ahri', 'Jinx', 'Leona']);
+  assert.match(matchOf(glass).verdict.title, /^Kết liễu/); assert.doesNotMatch(ready(glass), LOW);
+  const keep = match('baron', 'Camille', [null, 'Maokai', 'Heimerdinger', 'Yunara', 'Braum'], ['Garen', 'Lee Sin', 'Ahri', 'Jinx', 'Nami']);
+  assert.match(wins(keep), /Yunara/); assert.doesNotMatch(wins(keep), /^Cả đội bảo vệ/);
+  for (const d of some('Camille', 'baron', 30)) { const m = matchOf(d); if (/^(Kết liễu|Bắt)/.test(m.verdict.title)) assert.doesNotMatch(`${wins(d)} ${styleLine(d)}`, /tránh giao tranh|Cả đội bảo vệ|thấp máu/, d.id); else if (m.verdict.title === 'Đẩy đường xa') assert.doesNotMatch(wins(d), /bạn đẩy đường trước/i); }
+});
+test('đội áp sát: người đánh từ xa không bị gộp vào "cả đội cùng áp sát", câu nêu ai áp sát và việc của bạn', () => {
+  let met = 0;
+  for (const [me, lane, n] of [['Brand', 'support', 20], ['Brand', 'mid', 25], ['Caitlyn', 'dragon', 30], ['Bard', 'support', 30]]) for (const d of some(me, lane, n)) { assert.doesNotMatch(ready(d), /Cả đội cùng áp sát|chờ cả đội cùng áp sát/, d.id); if (/ áp sát .+, bạn /.test(wins(d))) met++; }
+  assert.ok(met > 2, `${met}`); assert.doesNotMatch(ready(numbered('Brand', 505)), /Cả đội cùng áp sát/);
+  let near = 0; for (const d of some('Diana', 'mid', 30)) if (/Cả đội cùng áp sát/.test(wins(d))) near++;
+  assert.ok(near > 0);
+});
+test('người mở giao tranh là bạn thì cách thắng gọi là "bạn", là đồng đội thì nêu tên', () => {
+  const d = match('support', 'Braum', ['Kennen', 'Diana', 'Teemo', "Kog'Maw", null], ['Garen', 'Kindred', 'Kayle', 'Varus', 'Yuumi']);
+  assert.doesNotMatch(ready(d), /khi tướng mở giao tranh chưa có chiêu cuối|một tướng mở giao tranh rồi/);
+  let mine = 0, mate = 0;
+  for (const me of ['Braum', 'Amumu', 'Lux']) for (const lane of ['support', 'jungle']) for (const x of some(me, lane, 20)) { const w = wins(x), who = matchOf(x).plan.roles.engage; if (!/^Chờ đủ chiêu cuối/.test(w) || !who) continue; assert.ok(w.includes(who === me ? 'bạn mở giao tranh' : `${who} mở giao tranh`), `${x.id}: ${w}`); who === me ? mine++ : mate++; }
+  assert.ok(mine && mate, `${mine} ${mate}`);
+});
+test('đã chọn Sứ Giả thì lối đánh cùng mốc không kéo cả đội tới Rồng', () => {
+  let met = 0;
+  for (let i = 0; i < 160; i++) {
+    const d = numbered('Blitzcrank', 9000 + i); if (d.lane !== 'support' && i % 3) continue;
+    const m = matchOf(d); if (m.plan.map.side !== 'baron') continue;
+    met++; assert.doesNotMatch(styleLine(d), /Rồng|cửa hang/, d.id);
+  }
+  assert.ok(met > 20, `${met}`);
+  const side = s => { for (let i = 0; i < 300; i++) { const d = numbered('Ahri', i); if (matchOf(d).plan.map.side === s && /Rồng/.test(styleLine(d))) return true; } return false; };
+  assert.ok(side('dragon'), 'chọn Rồng thì vẫn nói Rồng');
+});
+
+test('cả trận chỉ bảo vệ một người: nhiệm vụ, cách thắng, lý do chọn và câu cuối trận nêu cùng một tên', () => {
+  const bad = []; let met = 0, told = 0;
+  const check = d => {
+    const m = matchOf(d), text = [m.verdict.title, ...seen(d).all, ...[m.reminder].flat(), ...why(d)].join('\n'), names = [...d.allies && Object.values(d.allies)], own = names.find(n => new RegExp(`(?:^Bảo vệ|Đứng cạnh|quay lại giữ|quay về cạnh) ${n.replace('.', '\\.')}`, 'm').test(text));
+    if (!own || !['dps', 'burst'].some(t => data.champions[own].tags.includes(t))) return;
+    met++;
+    for (const n of names) if (n !== own && (text.includes(`Cả đội bảo vệ ${n} `) || text.includes(`để ${n} lại một mình`) || text.includes(`Bảo vệ được ${n} trước`))) bad.push(`${d.id}: ${own} / ${n}`);
+    if (text.includes(`Bảo vệ được ${own} trước`)) told++;
+  };
+  check(match('support', 'Bard', ['Shen', 'Vi', 'Fizz', 'Xayah', null], ['Aatrox', 'Yone', 'Ekko', "Kog'Maw", 'Soraka']));
+  check(match('support', 'Braum', ['Kayle', 'Gragas', 'Yone', 'Twitch', null], ['Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Lulu']));
+  for (const [me, i] of [['Bard', 5176], ['Bard', 5333], ['Bard', 5261], ["Cho'Gath", 508], ["Cho'Gath", 9514], ['Braum', 9080]]) check(numbered(me, i));
+  for (const [me, lane] of [['Bard', 'support'], ['Lulu', 'support'], ['Braum', 'support'], ["Cho'Gath", 'jungle']]) some(me, lane, 25).forEach(check);
+  assert.ok(met > 60 && told > 5, `${met} ${told}`); assert.deepEqual(bad.slice(0, 6), []);
+});
+test('lý do chọn không khen bảo vệ trước người mà thẻ bảo đồng đội phải tự giữ khoảng cách', () => {
+  const bad = [];
+  for (const d of [numbered('Blitzcrank', 525), ...some('Blitzcrank', 'support', 40)]) { const l = why(d).find(x => /^Bảo vệ được/.test(x)); if (l) for (const foe of Object.values(d.enemies)) if (l.split(' trước ')[1].includes(foe) && card(d, foe).includes(`phải tự giữ khoảng cách với ${foe}`)) bad.push(`${d.id}: ${l}`); }
+  assert.deepEqual(bad.slice(0, 4), []);
+});
+
+test('bảng mục tiêu: "Mỏng" theo độ bền thật, "Chống chịu cao" không dành cho tướng mỏng, mục tiêu chính luôn là "Ưu tiên hạ gục"', () => {
+  const core = coreOf(data), lane = (d, n) => LANES.find(l => d.enemies[l] === n);
+  const olaf = match('support', 'Bard', ['Ornn', 'Vi', 'Lux', 'Jinx', null], ['Olaf', 'Rammus', 'Ahri', 'Ashe', 'Soraka']);
+  assert.doesNotMatch(board(olaf, 'Olaf').why, /Mỏng/); assert.match(board(olaf, 'Ahri').why, /^Mỏng/);
+  const sera = match('baron', 'Camille', [null, 'Diana', 'Fizz', 'Ashe', 'Braum'], ['Sion', 'Kayn', 'Galio', 'Seraphine', 'Sett']);
+  assert.equal(matchOf(sera).verdict.title, 'Kết liễu Seraphine'); assert.equal(board(sera, 'Seraphine').act, 'Ưu tiên hạ gục');
+  for (const [me, l] of [['Brand', 'support'], ['Corki', 'dragon'], ['Camille', 'baron'], ['Blitzcrank', 'support']]) for (const d of some(me, l, 8)) {
+    const m = matchOf(d);
+    for (const foe of [null, ...Object.values(d.enemies)]) {
+      const x = foe ? runLive(data, m, {...EVEN, foe}) : null, list = x ? x.clash?.targets ?? [] : m.targets, goal = / (?:Kết liễu|vào) (.+)$/.exec(` ${x ? x.task?.title ?? '' : m.verdict.title}`)?.[1];
+      for (const t of list) {
+        if (/^Mỏng/.test(t.why)) assert.ok(isThin(core, t.name, lane(d, t.name)), `${d.id} ${t.name}: ${t.why}`);
+        if (/Chống chịu cao/.test(t.why)) assert.ok(!isThin(core, t.name, lane(d, t.name)), `${d.id} ${t.name}: ${t.why}`);
+        if (t.name === goal || t.name === foe) assert.doesNotMatch(t.name === goal ? t.act : '', /Hạ khi tiện|Không dồn chiêu|Buộc dùng hết/, `${d.id} ${foe} mạnh: ${t.name}`);
+      }
+    }
+  }
+});
+test('"buộc dùng hết chiêu bảo vệ" chỉ dành cho người có chiêu giúp được đồng đội', () => {
+  let met = 0;
+  for (const d of [numbered('Corki', 9030), numbered('Corki', 9158), ...some('Corki', 'dragon', 30), ...some('Camille', 'baron', 30)]) for (const foe of [null, 'Gragas', 'Blitzcrank']) {
+    if (foe && !Object.values(d.enemies).includes(foe)) continue;
+    for (const t of foe ? runLive(data, matchOf(d), {...EVEN, foe}).clash?.targets ?? [] : matchOf(d).targets) if (/chiêu bảo vệ/.test(t.act)) { met++; assert.ok(kitOf(coreOf(data), t.name).some(({f}) => ['mend', 'wall'].some(w => f.has.has(w)) || f.has.has('ally') && ['shield', 'save', 'guard', 'mshield', 'cleanse', 'untouchable', 'stasis', 'immune'].some(w => f.has.has(w))), `${d.id}: ${t.name}`); }
+  }
+  assert.ok(met > 5, `${met}`);
+});
+test('đã khen hạ được tướng đỡ đòn nào, hoặc dặn hạ tướng gần nhất, thì bảng không bảo đừng dồn chiêu vào đúng người đó', () => {
+  const bad = []; let met = 0;
+  for (const d of [match('dragon', 'Corki', ['Dr. Mundo', 'Viego', 'Zed', null, 'Karma'], ['Nautilus', 'Volibear', 'Sion', 'Caitlyn', 'Jarvan IV']), ...some('Corki', 'dragon', 30), ...some('Brand', 'mid', 25), ...some('Braum', 'support', 25)]) {
+    const l = why(d).find(x => /^Hạ được tướng đỡ đòn/.test(x)) ?? '', near = /hạ lần lượt tướng gần nhất/i.test(seen(d).of('Đối phó').join(' ')), off = matchOf(d).targets.filter(t => t.act === 'Không dồn chiêu').map(t => t.name);
+    if (l) met++;
+    for (const n of off) if (l.includes(n)) bad.push(`${d.id}: ${l}`);
+    if (near && off.length) bad.push(`${d.id}: hạ lần lượt / ${off}`);
+  }
+  assert.ok(met > 10, `${met}`); assert.deepEqual(bad.slice(0, 5), []);
+  const lone = match('support', 'Braum', ['Garen', 'Vi', 'Annie', 'Jinx', null], ['Mordekaiser', 'Volibear', 'Galio', 'Draven', 'Leona']);
+  assert.match(seen(lone).of('Đối phó').join(' '), /Draven/); assert.doesNotMatch(ready(lone), /hạ lần lượt tướng gần nhất/);
+});
+test('giữ chủ lực: người đánh xa không tới được tuyến sau thì không ghi "Có thể áp sát"; khống chế đã dành hết thì không ghi "Khống chế trước"', () => {
+  const ashe = foe => match('support', 'Bard', ['Volibear', 'Vi', 'Lux', 'Ashe', null], ['Garen', 'Rammus', foe, 'Lucian', 'Soraka']);
+  assert.doesNotMatch(`${board(ashe('Nasus'), 'Lucian').act} ${board(ashe('Nasus'), 'Lucian').why}`, /áp sát|Khống chế trước/); assert.match(board(ashe('Zed'), 'Zed').why, /áp sát|Đe dọa/);
+  const full = match('support', 'Bard', ['Ornn', 'Vi', 'Lux', 'Jinx', null], ['Darius', 'Zed', 'Tristana', 'Yasuo', 'Soraka']);
+  assert.notEqual(board(full, 'Tristana').act, 'Khống chế trước');
+  let free = 0;
+  for (const me of ['Lulu', 'Leona', 'Nami', 'Thresh', 'Alistar']) for (const d of some(me, 'support', 15)) if (matchOf(d).targets.some(t => t.act === 'Khống chế trước')) free++;
+  assert.ok(free > 0, 'còn khống chế rảnh thì vẫn được nhắc');
+});
+
+test('thiếu tướng bảo vệ: chỉ người đang được nhắc tới mới nhận lời giữ khoảng cách', () => {
+  const d = match('dragon', 'Corki', ['Ornn', 'Lee Sin', 'Zyra', null, 'Brand'], ['Garen', 'Amumu', 'Lux', 'Jinx', 'Lulu']), gap = x => matchOf(x).plan.gaps.find(g => g.id === 'peel')?.text ?? '';
+  assert.match(gap(d), /Zyra và Brand/); assert.doesNotMatch(gap(d), /giữ khoảng cách xa hơn/);
+  assert.doesNotMatch(gap(match('dragon', 'Caitlyn', ['Darius', 'Warwick', 'Ekko', null, 'Zyra'], ['Nasus', 'Fizz', 'Yone', 'Zeri', 'Leona'])), /giữ khoảng cách xa hơn/);
+  let own = 0; for (const me of ['Jinx', 'Ashe']) for (const x of some(me, 'dragon', 25)) { const g = gap(x); if (g) { own++; assert.match(g, /bảo vệ bạn[^.]*giữ khoảng cách xa hơn/, x.id); } }
+  assert.ok(own > 3, `${own}`);
+});
+test('"gần như chỉ có sát thương vật lý" tính theo bộ chiêu ở đúng đường, không theo nhãn', () => {
+  const only = d => matchOf(d).plan.gaps.some(g => g.id === 'ap');
+  for (const i of [9001, 527]) assert.equal(only(numbered('Blitzcrank', i)), false, `${i}`);
+  assert.equal(only(match('support', 'Blitzcrank', ['Wukong', 'Lee Sin', 'Zed', 'Lucian', null], ['Garen', 'Vi', 'Ahri', 'Jinx', 'Leona'])), true);
+});
+test('thiếu sát thương liên tục: địch không có tướng đỡ đòn thì không nói khó hạ tướng đỡ đòn', () => {
+  const gap = i => matchOf(numbered('Blitzcrank', i)).plan.gaps.find(g => g.id === 'dps')?.text;
+  assert.doesNotMatch(gap(513), /tướng đỡ đòn/); assert.match(gap(9517), /khó hạ tướng đỡ đòn/);
+});
+test('lý do chọn và kế hoạch dùng chung một cách đếm: tướng đỡ đòn, tướng mở giao tranh, tướng bền', () => {
+  const nida = me => match('baron', me, [null, 'Nidalee', 'Ziggs', 'Ezreal', 'Lux'], ['Garen', 'Vi', 'Ahri', 'Jinx', 'Leona']);
+  assert.match(why(nida('Ornn')).join(' '), /Bổ sung tướng đỡ đòn/); assert.doesNotMatch(why(nida('Camille')).join(' '), /Bổ sung tướng đỡ đòn/);
+  const bard = match('support', 'Bard', ['Garen', 'Dr. Mundo', 'Ahri', 'Jinx', null], ['Darius', 'Rammus', 'Lux', 'Ashe', 'Soraka']);
+  assert.doesNotMatch(why(bard).join(' '), /mở giao tranh/);
+  const bad = [];
+  for (const [me, l] of [['Camille', 'baron'], ['Jax', 'baron'], ['Renekton', 'baron'], ['Bard', 'support'], ['Seraphine', 'support'], ['Lux', 'mid'], ['Brand', 'mid'], ['Brand', 'jungle'], ['Vayne', 'dragon']]) for (const d of some(me, l, 20)) {
+    const r = why(d).join(' '), all = `${ready(d)} ${matchOf(d).plan.gaps.map(g => g.text).join(' ')}`;
+    if (/Bổ sung tướng (?:đỡ đòn|đỡ đòn và mở giao tranh) cho/.test(r) && /(?:Đội không|Không) có tướng đỡ đòn/.test(all)) bad.push(`${d.id}: đỡ đòn`);
+    if (/Bổ sung tướng (?:đỡ đòn và )?mở giao tranh/.test(r) && /[Tt]hiếu tướng mở giao tranh/.test(all)) bad.push(`${d.id}: mở giao tranh`);
+    if (/Địch ít tướng bền/.test(r) && (/Địch[^.]*(?:nhiều|toàn) tướng đỡ đòn/.test(all) || matchOf(d).targets.filter(t => /Chống chịu cao/.test(t.why)).length > 1)) bad.push(`${d.id}: tướng bền`);
+  }
+  assert.deepEqual(bad.slice(0, 6), []);
+});
+
+test('"Giáp thấp", "Kháng phép thấp" chỉ nói với tướng có chỉ số đó thấp hơn mức thường', () => {
+  const core = coreOf(data), names = Object.keys(data.champions), all = names.map(n => measure(core, n)), mean = k => all.reduce((s, m) => s + 100 / (100 + m[k]), 0) / all.length, usual = {armor: mean('armor'), mr: mean('mr')}, bad = []; let low = 0;
+  for (const me of names) for (const foe of ['Darius', 'Garen', 'Sett', "Kog'Maw", 'Zoe', 'Brand', 'Vayne', 'Lux']) if (me !== foe) for (const r of versus(data, me, lanesOf(data, me)[0], {baron: foe})) {
+    const k = /^Giáp thấp/.test(r.text) ? 'armor' : /^Kháng phép thấp/.test(r.text) ? 'mr' : null;
+    if (k) { low++; if (100 / (100 + measure(core, me)[k]) < usual[k]) bad.push(`${me}: ${r.text}`); }
+  }
+  assert.ok(low > 50, `${low}`); assert.deepEqual(bad.slice(0, 5), []);
+  assert.doesNotMatch(why(numbered('Blitzcrank', 505)).join(' '), /Giáp thấp/);
+});
+test('một tên không vừa nằm trong câu "chịu được" vừa nằm trong câu "độ bền kém tác dụng"', () => {
+  const bad = [];
+  for (const d of [numbered("Cho'Gath", 509), ...some("Cho'Gath", 'jungle', 25), ...some('Ornn', 'baron', 25)]) { const l = why(d), weak = l.find(x => /kém tác dụng/.test(x)) ?? '', firm = l.find(x => /^(Giáp|Kháng phép) (cao|khá cao)|^Ít sợ sát thương/.test(x)) ?? ''; for (const n of Object.values(d.enemies)) if (weak.includes(n) && firm.includes(n)) bad.push(`${d.id}: ${firm} ‖ ${weak}`); }
+  assert.deepEqual(bad.slice(0, 4), []);
+});
+test('phối hợp của đội địch không gọi đội ta là "địch"', () => {
+  let met = 0;
+  for (let i = 0; i < 120; i++) for (const p of runMatch(data, randomMatch(i)).team.foePairs) { assert.doesNotMatch(p.text, /(?<!\p{L})địch(?!\p{L})/iu, `${i}: ${p.text}`); if (/đội ta/i.test(p.text)) met++; }
+  assert.ok(met > 30, `${met}`);
+  for (let i = 0; i < 60; i++) for (const p of runMatch(data, randomMatch(i)).team.pairs) assert.doesNotMatch(p.text, /đội ta/, p.text);
+});
+test('lý do khắc chế về ăn lính, đi đường chỉ nói khi hai tướng gặp nhau ở đường', () => {
+  const LANE = /ăn lính|đi đường|ép đường|(?:đẩy|dọn) lính/, apart = match('baron', 'Corki', [null, 'Lee Sin', 'Ahri', 'Jinx', 'Nami'], ['Garen', 'Amumu', 'Lux', 'Caitlyn', 'Lulu']), face = match('dragon', 'Corki', ['Garen', 'Lee Sin', 'Ahri', null, 'Nami'], ['Ornn', 'Amumu', 'Lux', 'Caitlyn', 'Lulu']);
+  const said = d => [...why(d), ...matchOf(d).team.clashes.map(c => c.why)].join(' ');
+  assert.match(said(apart), /tầm bắn xa hơn/i); assert.doesNotMatch(said(apart), LANE); assert.match(said(face), /cản trở (?:Corki|bạn) ăn lính/);
+  for (const c of data.counters) for (const lane of ['baron', 'mid', 'dragon']) for (const r of versus(data, c.vs, lane, {jungle: c.by})) if (r.kind === 'countered') { assert.doesNotMatch(r.text, LANE); assert.match(r.text, /khắc chế: .{4,}\.$/); }
+});
+test('"bảo vệ qua giai đoạn đầu" chỉ nói với hai người cùng đường', () => {
+  const us = smolder => smolder === 'baron' ? ['Smolder', 'Vi', 'Orianna', 'Jinx', null] : ['Garen', 'Vi', 'Orianna', 'Smolder', null], all = lane => { const m = matchOf(match('support', 'Braum', us(lane), ['Ornn', 'Lee Sin', 'Ahri', 'Ashe', 'Lulu'])); return [...m.team.pairs.map(p => p.text), ...m.fit.reasons.map(r => r.text)].join(' '); };
+  assert.doesNotMatch(all('baron'), /qua giai đoạn đầu/); assert.match(all('dragon'), /qua giai đoạn đầu/);
+});
+test('chiêu hồi máu phải đặt sẵn: câu phối hợp nói cách đặt, ở giao tranh chỉ nêu người đang được giữ', () => {
+  const d = match('support', 'Bard', ['Vayne', 'Vi', 'Lux', 'Miss Fortune', null], ['Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Soraka']), text = x => [...seen(x).all, ...matchOf(x).team.pairs.map(p => p.text)].join('\n'), OLD = /(?:Bạn|Bard) bảo vệ [^.]* bằng chiêu 2/;
+  assert.doesNotMatch(text(d), OLD); let met = 0;
+  for (const x of some('Bard', 'support', 30)) { assert.doesNotMatch(text(x), OLD, x.id); const {plan} = matchOf(x), fight = seen(x).fight.join(' '), who = /đặt sẵn chiêu 2 sau lưng (.+?): cần/i.exec(fight)?.[1]; if (who) { met++; assert.equal(who, plan.keep, x.id); } }
+  assert.ok(met > 3, `${met}`);
+});
+
+test('thẻ địch: lời khuyên viết sẵn chỉ hiện khi bộ chiêu đang chơi làm được', () => {
+  const threat = (me, lane, foe) => { const them = ['Garen', 'Amumu', 'Lux', 'Jinx', 'Braum'], at = lanesOf(data, foe)[0], i = LANES.indexOf(at), us = ['Ornn', 'Vi', 'Orianna', 'Ashe', 'Lulu']; them[i] = foe; us[LANES.indexOf(lane)] = null; return enemyCard(data, runMatch(data, stateOf(match(lane, me, us, them))), foe).threat; };
+  for (const me of ['Caitlyn', 'Corki', 'Varus', 'Jhin']) for (const foe of ["Kog'Maw", 'Corki', 'Senna']) if (me !== foe) assert.doesNotMatch(threat(me, 'dragon', foe), /[Áá]p sát (?:trực tiếp|nhanh|sớm)/, `${me} gặp ${foe}`);
+  assert.match(threat('Vi', 'jungle', "Kog'Maw"), /Áp sát trực tiếp/);
+  assert.doesNotMatch(threat("Cho'Gath", 'baron', 'Vex'), /Tránh dùng chiêu lướt/); assert.match(threat('Yone', 'baron', 'Vex'), /Tránh dùng chiêu lướt/);
+  for (const me of ["Cho'Gath", 'Camille']) for (const foe of ['Samira', 'Olaf', 'Yasuo']) assert.doesNotMatch(threat(me, me === 'Camille' && foe === 'Olaf' ? 'baron' : 'baron', foe), /ngừng bắn|thả diều|Buộc Yasuo dùng chiêu 2/, `${me} gặp ${foe}`);
+});
+test('một địch đang mạnh: luôn có ít nhất một câu bảo bạn làm gì, không chỉ tả chiêu của người đó', () => {
+  const us = ['Garen', 'Lee Sin', 'Ahri', null, 'Lulu'], DO = /[Tt]ránh|[Cc]hỉ|[Kk]hông|[Gg]iữ|[Dd]ùng|[Đđ]ánh từ|[Đđ]ứng|[Ll]ùi|[Cc]hờ|[Nn]é|[Dd]i chuyển|[Dd]ồn|[Ưư]u tiên|[Đđ]i |[Bb]uộc|[Áá]p sát|[Ll]uôn|[Mm]ua|[Kk]hống chế|[Ll]àm|[Pp]há|[Tt]ấn công/, bad = [];
+  for (const foe of Object.keys(data.champions)) { if (foe === 'Caitlyn' || us.includes(foe)) continue; const at = lanesOf(data, foe)[0], them = ['Ornn', 'Amumu', 'Lux', 'Jinx', 'Braum']; them[LANES.indexOf(at)] = foe; const d = match('dragon', 'Caitlyn', us, them), l = whenFed(data, d, makePlan(data, d), foe).lines; if (!l.some(x => x.split(/(?<=\.) /).some(s => DO.test(s.replace(new RegExp(`^${foe.replace('.', '\\.')} `), `${foe}|`).replace(/^[^|]*\|(?:dùng|giữ|chặn|né|làm|phá|áp sát)[^.]*\.$/, ''))))) bad.push(`${foe}: ${l.join(' ')}`); }
+  assert.deepEqual(bad.slice(0, 8), []);
+  const nasus = match('dragon', 'Caitlyn', us, ['Nasus', 'Amumu', 'Lux', 'Jinx', 'Braum']);
+  assert.match(whenFed(data, nasus, makePlan(data, nasus), 'Nasus').lines.join(' '), /ngoài tầm|[Kk]hông đấu tay đôi/);
+});
+test('nhiệm vụ đã nêu người phải đề phòng thì người khác không được gọi là mối đe dọa lớn nhất', () => {
+  let met = 0;
+  for (const me of ['Caitlyn', 'Jinx']) for (const d of some(me, 'dragon', 40)) { const m = matchOf(d), {title, fight} = m.verdict; if (!/^(Giữ khoảng cách với|Tránh) /.test(title)) continue; met++; for (const e of m.endings.lose) if (/^Mối đe dọa lớn nhất: /.test(e.title)) { const who = e.title.split(': ')[1]; assert.ok(title.includes(who) || fight.includes(who), `${d.id}: ${title} ‖ ${e.title}`); } }
+  assert.ok(met > 20, `${met}`);
 });
