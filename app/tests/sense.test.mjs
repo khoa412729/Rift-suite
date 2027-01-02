@@ -7,9 +7,10 @@ import {runLive} from '../src/live.js';
 import {readTeam} from '../src/team.js';
 import {suggestBans, suggestPicks} from '../src/pick.js';
 import {rhythm} from '../src/lab.js';
+import {speak as speakOf} from '../src/speak.js';
 import {coreOf} from '../src/tell.js';
 import {makePlay} from '../src/play.js';
-import {clashPlan, fleeOf} from '../../lab/clash.js';
+import {clashPlan, diversOf, fleeOf} from '../../lab/clash.js';
 import {riverThreats} from '../../lab/epic.js';
 import {exits} from '../../lab/lane.js';
 import {kitOf} from '../../lab/unit.js';
@@ -404,4 +405,217 @@ test('hỗ trợ đỡ đòn đang mạnh: khống chế đã giữ cho người
     met++; if (l && p.job !== 'open' && p.divers.length && !l.includes(p.divers[0].who)) bad.push(`${me}: ${l} ‖ ${x.clash?.lines?.[0]}`);
   }
   assert.ok(met > 60); assert.deepEqual(bad.slice(0, 4), []);
+});
+
+const camille = (us, them, me = 'Camille') => match('baron', me, us.split(',').map(n => n === '-' ? null : n), them.split(','));
+test('chiêu cuối nhốt người: khống chế nặng nhất của địch vẫn phải chờ, trừ chiêu cuối mà bạn nhảy vào đúng lúc đó để né', () => {
+  const heavy = ready(camille('-,Ekko,Brand,Sivir,Maokai', 'Smolder,Vi,Tristana,Draven,Nautilus'));
+  assert.match(heavy, /Chờ [^.]*Nautilus[^.]*dùng chiêu cuối[^.]*, sau đó móc chiêu 3/);
+  const d = camille('-,Vi,Orianna,Jinx,Lulu', 'Garen,Lee Sin,Ahri,Kalista,Leona'), over = ready(d);
+  assert.match(over, /nhốt Kalista đúng lúc Leona dùng chiêu cuối/); assert.doesNotMatch(over, /Chờ [^.]*Leona[^.]*dùng chiêu cuối/); assert.doesNotMatch(card(d, 'Leona'), /Chỉ giao tranh khi Leona đã dùng chiêu cuối/);
+});
+test('lao vào bằng chiêu lướt: chiêu chặn lướt của địch đứng đầu danh sách phải chờ, và câu riêng kể đủ các chiêu lướt dùng để vào', () => {
+  const poppy = ready(camille('-,Olaf,Orianna,Jinx,Leona', 'Poppy,Amumu,Syndra,Ashe,Thresh')), taliyah = ready(camille('-,Olaf,Orianna,Jinx,Leona', 'Garen,Amumu,Taliyah,Ashe,Thresh'));
+  assert.match(poppy, /Chờ Poppy dùng chiêu 2 và [^.]+, sau đó móc chiêu 3/); assert.match(taliyah, /Chờ Taliyah dùng chiêu 3 và [^.]+, sau đó móc chiêu 3/);
+  assert.match([poppy, ...live(camille('-,Olaf,Orianna,Jinx,Leona', 'Poppy,Amumu,Syndra,Ashe,Thresh'), {})].join('\n'), /chiêu 3 và chiêu cuối(?: của bạn)? khi Poppy còn chiêu 2/);
+  assert.match(ready(camille('-,Olaf,Orianna,Jinx,Leona', 'Garen,Amumu,Syndra,Ashe,Thresh')), /Chờ \S+ [^.]*, sau đó móc chiêu 3/);
+});
+test('chiêu cuối nhốt người còn chiêu thoát: không đòi choáng trúng trước, và không câu nào bảo chờ chiêu cuối của người đó', () => {
+  const d = camille('-,Viego,Vel\'Koz,Seraphine,Morgana', 'Maokai,Fiddlesticks,Teemo,Ezreal,Brand'), all = ready(d);
+  assert.doesNotMatch(all, /Làm choáng Ezreal xong thì nhốt/); assert.match(all, /tới gần Ezreal rồi nhốt lại bằng chiêu cuối ngay: Ezreal còn chiêu 3 cũng không ra được/);
+  assert.match(ready(camille('-,Vi,Orianna,Jinx,Lulu', 'Garen,Lee Sin,Ahri,Ashe,Nami')), /Làm choáng Ashe xong thì nhốt lại bằng chiêu cuối ngay/);
+  const x = camille('-,Vi,Orianna,Jinx,Lulu', 'Garen,Lee Sin,Ahri,Xayah,Nami'), said = [ready(x), card(x, 'Xayah'), ...live(x, {foe: 'Xayah'})].join('\n');
+  assert.doesNotMatch(said, /rồi mới dùng chiêu cuối của bạn/); assert.match(said, /nhốt lại bằng chiêu cuối/);
+});
+test('đang mạnh mà đi bắt người bằng chiêu áp sát: vẫn chờ khống chế của chính người đó và chiêu chặn lướt của địch', () => {
+  const l = live(camille('-,Vi,Orianna,Jinx,Lulu', 'Garen,Poppy,Ahri,Varus,Nami'), {self: 'ahead'}).filter(t => /^Chủ động bắt Varus/.test(t));
+  assert.ok(l.length > 0); for (const t of l) assert.match(t, /Varus đã dùng chiêu cuối|Poppy đã dùng chiêu 2/);
+});
+test('lúc rút không giữ chiêu phải chọn một tướng địch để lao tới mà né', () => {
+  const away = ['Ahri', 'Janna'], d = camille('-,Ahri,Brand,Ashe,Janna', 'Renekton,Lee Sin,Orianna,Jinx,Leona'), l = live(d, {away}).join('\n');
+  assert.doesNotMatch(l, /Giữ chiêu cuối để né/); assert.match(l, /Dành chiêu 3 để thoát thân/);
+  const other = (lane, me, us) => live(match(lane, me, us, ['Renekton', 'Lee Sin', 'Orianna', 'Jinx', 'Leona']), {away}).join('\n');
+  assert.doesNotMatch(other('support', 'Maokai', ['Garen', 'Ahri', 'Janna', 'Ashe', null]), /Giữ chiêu 2 để né/);
+  assert.match(other('mid', 'Fizz', ['Garen', 'Ahri', null, 'Ashe', 'Janna']), /Giữ chiêu 3 để né/);
+});
+test('đội không có tướng đỡ đòn: người mỏng đánh lâu có lợi vẫn không được dặn ở lại tới cùng', () => {
+  const stay = /ở lại tới cùng|không rút giữa chừng/, bare = ready(camille('-,Ahri,Brand,Ashe,Janna', 'Renekton,Lee Sin,Orianna,Jinx,Leona'));
+  assert.match(bare, /rút ra ngay|tránh kéo dài/); assert.doesNotMatch(bare, stay); assert.match(ready(camille('-,Ahri,Brand,Ashe,Leona', 'Renekton,Lee Sin,Orianna,Jinx,Leona')), stay);
+});
+test('lao vào một người: chiêu địch chỉ tự che cho mình không chen vào câu giao tranh khi người đó không phải mục tiêu', () => {
+  const d = camille('-,Vi,Orianna,Jinx,Lulu', 'Fiora,Lee Sin,Ahri,Ashe,Nami'), clash = d => matchOf(d).plan.phases.find(p => p.id === 'fight').lines.join('\n');
+  assert.doesNotMatch(clash(d), /lên Fiora/); assert.match(live(camille('-,Vi,Orianna,Jinx,Lulu', 'Garen,Lee Sin,Ahri,Sivir,Nami'), {foe: 'Sivir'}).join('\n'), /Chờ Sivir dùng chiêu 3|lên Sivir/);
+});
+test('đồng đội dùng một chiêu để mở giao tranh thì chiêu đó không được giao thêm việc giữ chân người khác', () => {
+  const all = ready(camille('-,Ekko,Brand,Sivir,Maokai', 'Garen,Vi,Tristana,Draven,Nautilus'));
+  assert.match(all, /Để Maokai mở giao tranh bằng chiêu 2/); assert.doesNotMatch(all, /Để Maokai dùng chiêu 2 giữ chân/);
+});
+
+const team = s => s.split(',').map(n => n === '-' ? null : n);
+/** Mọi câu trước trận và ở mọi trạng thái của bước Trong trận. */
+const whole = d => [ready(d), ...(matchOf(d).fight?.saves ?? []).map(x => x.text), ...Object.values(d.enemies).map(n => card(d, n)), ...live(d, {}), ...live(d, {self: 'ahead'}), ...live(d, {self: 'behind'}), ...Object.values(d.allies).flatMap(ally => live(d, {ally})), ...Object.values(d.enemies).flatMap(foe => live(d, {foe}))].join('\n');
+test('chỉ nói địch khó áp sát một người khi không ai bên địch tới được người đó, kể cả tướng gây ít sát thương', () => {
+  const cho = match('baron', "Cho'Gath", team('-,Amumu,Syndra,Jinx,Nami'), team('Garen,Nocturne,Ahri,Caitlyn,Malphite')), said = whole(cho);
+  assert.doesNotMatch(said, /không có ai áp sát được Jinx|Địch khó áp sát Jinx/); assert.match(said, /quay lại giữ Jinx khi (?:Nocturne|Malphite) áp sát/);
+  assert.match(whole(match('baron', "Cho'Gath", team('-,Amumu,Syndra,Jinx,Nami'), team('Nasus,Graves,Ziggs,Ashe,Soraka'))), /Địch không có ai áp sát được Jinx/);
+  assert.doesNotMatch(whole(match('dragon', 'Corki', team('Ornn,Lee Sin,Zyra,-,Nami'), team('Riven,Ekko,Lux,Jinx,Lulu'))), /Địch khó áp sát (?:Zyra|bạn)/);
+  for (const l of ['Orianna', 'Yasuo']) assert.doesNotMatch(whole(match('support', 'Braum', team(`Ornn,Poppy,${l},Jinx,-`), team('Garen,Warwick,Ahri,Ashe,Lulu'))), /Địch khó áp sát Jinx/);
+  assert.match(live(match('dragon', 'Caitlyn', team('Ornn,Lee Sin,Zyra,-,Nami'), team('Garen,Graves,Lux,Jinx,Thresh')), {ally: 'Zyra'}).join('\n'), /Đi cùng Zyra, đề phòng chiêu 1 của Thresh/);
+});
+test('hỗ trợ đỡ đòn: đã dặn giữ khống chế cho người áp sát thì không dùng chính chiêu đó nối tiếp đồng đội, và không đứng ngoài tầm khi phải đi trước', () => {
+  const d = match('support', 'Braum', team('Ornn,Poppy,Yasuo,Jinx,-'), team('Garen,Warwick,Ahri,Ashe,Lulu')), all = ready(d), weak = live(d, {self: 'behind'}).join('\n');
+  assert.ok(!(/giữ khống chế cho Warwick/.test(all) && /[Dd]ùng chiêu cuối nối tiếp/.test(all)), all); assert.doesNotMatch(weak, /[Dd]ùng chiêu cuối nối tiếp/);
+  for (const t of [all, weak, ...Object.values(d.allies).map(ally => live(d, {ally}).join('\n'))]) assert.ok(!(/[Đđ]ứng ngoài tầm/.test(t) && /(?:Đi trước|Đứng cạnh) Jinx/.test(t)), t);
+});
+test('tướng địch khống chế hay tiếp cận thẳng được đồng đội thì không bị coi là khó đe dọa', () => {
+  const about = (me, foes, foe) => { const d = match('support', me, team('Ornn,Vi,Jax,Kog\'Maw,-'), team(foes)); return card(d, foe) + live(d, {foe}).join('\n'); };
+  assert.doesNotMatch(about('Braum', 'Garen,Lee Sin,Ahri,Ashe,Jarvan IV', 'Jarvan IV'), /khó đe dọa/); assert.doesNotMatch(about('Braum', 'Mordekaiser,Lee Sin,Ahri,Ashe,Lulu', 'Mordekaiser'), /khó đe dọa/); assert.doesNotMatch(about('Blitzcrank', 'Olaf,Lee Sin,Ahri,Ashe,Lulu', 'Olaf'), /khó đe dọa/);
+  assert.match(about('Braum', 'Garen,Lee Sin,Ahri,Ashe,Lulu', 'Garen'), /Garen khó đe dọa/);
+});
+test('chiêu lướt duy nhất là chiêu cuối kết liễu thì không phải người áp sát tuyến sau', () => {
+  const core = coreOf(data), names = l => diversOf(core, l.map(n => ['baron', n])).map(x => x.who);
+  assert.deepEqual(names(['Darius']), []); assert.deepEqual(names(['Yone', 'Camille', 'Tryndamere', 'Pyke']).sort(), ['Camille', 'Pyke', 'Tryndamere', 'Yone']);
+});
+test('ở lại giữ đồng đội: chỉ rời đi khi người áp sát đã bị hạ gục hoặc đã rút, không phải khi họ vừa lao vào', () => {
+  const l = live(match('baron', "Cho'Gath", team('-,Amumu,Ziggs,Jinx,Nami'), team('Camille,Vi,Ahri,Caitlyn,Soraka')), {ally: 'Jinx'}).filter(t => /^Chỉ rời Jinx/.test(t));
+  assert.ok(l.length > 0); for (const t of l) { assert.doesNotMatch(t, /đã lao vào/); assert.match(t, /đã bị hạ gục hoặc đã rút lui/); }
+});
+/** Những câu "Giữ … để ngắt …" ở mục Dành chiêu cho ai. */
+const stops = d => (matchOf(d).fight?.saves ?? []).map(x => x.text).filter(t => /^Giữ .*để ngắt/.test(t)), plan = d => clashPlan(coreOf(data), d);
+test('mỗi chiêu khống chế một việc: mục Dành chiêu cho ai ngắt đúng chiêu mà giao tranh đã chọn, bằng đúng chiêu đã chọn', () => {
+  const cho = match('baron', "Cho'Gath", team('-,Amumu,Syndra,Jinx,Nami'), team('Garen,Rammus,Ahri,Miss Fortune,Soraka')), all = whole(cho);
+  assert.match(all, /Giữ chiêu 2 để ngắt chiêu cuối của Miss Fortune/); assert.doesNotMatch(all, /Giữ chiêu 1 để ngắt/);
+  assert.deepEqual(stops(match('support', 'Braum', team('Urgot,Rek\'Sai,Kassadin,Zeri,-'), team('Garen,Amumu,Fiddlesticks,Kalista,Lulu'))), []);
+  for (const me of ['Braum', 'Bard']) { const said = whole(match('support', me, team('Ornn,Vi,Lux,Jinx,-'), team('Garen,Fiddlesticks,Ziggs,Ashe,Soraka'))); assert.doesNotMatch(said, /chiêu cuối để ngắt chiêu 2 của Fiddlesticks/, me); if (me === 'Bard') assert.match(said, /ngắt chiêu cuối của Fiddlesticks/); }
+  assert.deepEqual(stops(match('support', 'Bard', team('Ornn,Vi,Lux,Jinx,-'), team('Garen,Rammus,Aurelion Sol,Ashe,Soraka'))), []);
+  assert.deepEqual(stops(camille('-,Vi,Orianna,Jinx,Lulu', 'Garen,Lee Sin,Ahri,Samira,Nami')), []);
+  const bad = [];
+  for (const [me, lane] of [['Brand', 'mid'], ['Lux', 'mid'], ['Syndra', 'mid'], ['Blitzcrank', 'support'], ['Braum', 'support'], ['Bard', 'support'], ["Cho'Gath", 'baron'], ['Camille', 'baron'], ['Thresh', 'support']]) for (const d of drafts(me, lane, 14)) {
+    const p = plan(d), busy = [p.job === 'open' || p.job === 'enter' ? p.go?.key : null, p.pin?.key, p.reel?.key, p.hush?.key].filter(Boolean);
+    for (const t of stops(d)) { const same = p.halt && t.toLowerCase().includes(speakOf(`${p.halt.key} của ${p.halt.who}`).toLowerCase()); if (!same && busy.some(k => speakOf(t).startsWith(speakOf(`Giữ ${k} `)))) bad.push(`${d.id}: ${t}`); }
+  }
+  assert.deepEqual(bad.slice(0, 5), []);
+});
+test('chiêu móc đang giữ để ngắt thì không câu nào bảo kéo người khác', () => {
+  const bad = []; let met = 0;
+  for (const d of [match('support', 'Blitzcrank', team('Ornn,Vi,Orianna,Miss Fortune,-'), team('Garen,Fiddlesticks,Ziggs,Kalista,Lulu')), ...drafts('Blitzcrank', 'support', 60)]) {
+    const p = plan(d); if (!p.halt || p.halt.by !== p.reel.key || p.job === 'open') continue;
+    met++; for (const l of matchOf(d).plan.phases.find(x => x.id === 'fight').lines) if (/[Kk]éo trúng|kéo \S+ (?:về|khi|ngay)/.test(l)) bad.push(l);
+  }
+  assert.ok(met > 3, `${met}`); assert.deepEqual(bad.slice(0, 4), []);
+});
+test('dồn chiêu từ xa: khống chế đang giữ cho người áp sát hoặc để ngắt thì không câu nào bảo dùng nó đi bắt người khác', () => {
+  const bad = [];
+  for (const me of ['Brand', 'Lux', 'Syndra']) for (const lane of ['mid', 'support']) for (const d of drafts(me, lane, 25)) {
+    const strong = live(d, {self: 'ahead'}), hold = strong.find(t => /giữ (?:chiêu [\dcuối]+(?: và chiêu [\dcuối]+)?|.*) để \S+ .* khi áp sát/.test(t)), go = strong.find(t => /^Chủ động bắt /.test(t)), name = go?.match(/^Chủ động bắt (.+?)(?: khi|:)/)?.[1];
+    if (hold && go && !hold.includes(name) && /làm choáng|trói|giữ chân|hất tung|ru ngủ/.test(go)) bad.push(`${d.id}: ${go} ‖ ${hold}`);
+    const f = matchOf(d).plan.phases.find(x => x.id === 'fight').lines, keep = f.find(l => /không dùng sớm hơn/.test(l)); if (keep && f.some(l => /^Dồn chiêu vào \S+ ngay khi/.test(l))) bad.push(`${d.id}: ${f.join(' | ')}`);
+  }
+  assert.deepEqual(bad.slice(0, 4), []);
+});
+test('khống chế hay chiêu móc nhắm vào người có chiêu chặn, phản hoặc né được: câu nào bảo dùng cũng phải chờ chiêu đó', () => {
+  const braum = whole(match('support', 'Braum', team("Urgot,Rek'Sai,Kassadin,Zeri,-"), team('Rumble,Brand,Sylas,Samira,Alistar')));
+  for (const l of braum.split('\n')) if (/(?:bắn|dùng) chiêu cuối .*(?:hất tung|kéo).* Samira|Bắt Samira cùng đồng đội/.test(l)) assert.match(l, /đã dùng chiêu 2/, l);
+  const bad = [];
+  for (const d of drafts('Blitzcrank', 'support', 60)) for (const l of whole(d).split('\n')) { const who = l.match(/(?:kéo|[Bb]ắt) (Samira|Sivir|Mel|Yasuo|Braum|Nocturne|Morgana)(?= về| khi| cùng|:|,| rồi)/)?.[1]; if (who && !new RegExp(`${who} (?:đã )?dùng|Không kéo|không kéo ${who}`).test(l)) bad.push(l); }
+  assert.deepEqual([...new Set(bad)].slice(0, 5), []);
+  const yi = match('mid', 'Brand', team('Garen,Vi,-,Jinx,Lulu'), team('Ornn,Master Yi,Galio,Ashe,Nautilus')), p = plan(yi); if (p.target === 'Master Yi') assert.match(matchOf(yi).plan.bare, /đã dùng Q/);
+});
+test('chiêu cuối nảy giữa hai người: nhắc chờ chiêu chặn hoặc phản đạn của người trong cặp', () => {
+  const bad = []; let met = 0;
+  for (const lane of ['mid', 'support']) for (const d of drafts('Brand', lane, 120)) for (const l of matchOf(d).plan.phases.find(x => x.id === 'fight').lines) if (/nảy qua lại/.test(l)) { const who = ['Mel', 'Samira', 'Yasuo', 'Braum'].find(n => Object.values(d.enemies).includes(n) && l.includes(n)); if (!who) continue; met++; if (!new RegExp(`${who} đã dùng`).test(l)) bad.push(l); }
+  assert.ok(met > 2, `${met}`); assert.deepEqual(bad.slice(0, 4), []);
+});
+test('câm lặng sau khi kéo: không nhắm người đang phải chặn khỏi đồng đội, không vừa chờ chiêu thoát vừa câm lặng để chặn chiêu đó', () => {
+  const bad = [];
+  for (const d of drafts('Blitzcrank', 'support', 70)) {
+    const p = plan(d), l = matchOf(d).plan.phases.find(x => x.id === 'fight').lines;
+    if (p.job === 'guard' && p.hush && p.divers.some(x => x.who === p.hush.who)) bad.push(`${d.id}: ${p.hush.who}`);
+    for (const t of l) if (/đã dùng [QWE][^.]*câm lặng ngay|tới nơi thì/.test(t)) bad.push(t);
+    if (/Kalista không có chiêu thoát/.test(whole(d))) bad.push(`${d.id}: Kalista`);
+  }
+  assert.deepEqual(bad.slice(0, 5), []);
+});
+test('người mở giao tranh: cả trận chờ nhiều nhất một chiêu, không chờ chiêu của chính mục tiêu, và đứng yên kéo thì không có chiêu nào chặn giữa đường', () => {
+  const bad = [];
+  for (const foes of ['Garen,Brand,Annie,Ashe,Alistar', 'Garen,Brand,Annie,Kalista,Alistar']) { const d = match('support', 'Braum', team("Urgot,Rek'Sai,Kassadin,Zeri,-"), team(foes)), t = plan(d).target, said = [...Object.values(d.enemies).map(n => card(d, n)), ready(d)].join('\n'); assert.doesNotMatch(said, /Chỉ giao tranh khi Alistar đã dùng chiêu 1/); assert.ok(!said.includes(`Chỉ giao tranh khi ${t}`), said); assert.ok(new Set(said.match(/Chỉ giao tranh khi [^.]*/g)).size < 2, said); }
+  for (const d of drafts('Blitzcrank', 'support', 60)) if (/giữa đường/.test(ready(d))) bad.push(d.id);
+  assert.deepEqual(bad.slice(0, 3), []);
+  assert.ok(drafts('Nautilus', 'support', 60).some(d => /giữa đường/.test(ready(d))));
+});
+test('câm lặng không cản được người không thể bị hạ gục; người luôn tàng hình không phải mục tiêu để kéo', () => {
+  const bad = [];
+  for (const d of drafts('Blitzcrank', 'support', 100)) { const foes = Object.values(d.enemies); for (const n of ['Tryndamere', 'Evelynn']) if (foes.includes(n)) { const t = card(d, n) + '\n' + live(d, {foe: n}).join('\n'); if (/dùng chiêu cuối câm lặng\./.test(t) && n === 'Tryndamere' || /Kéo Evelynn để mở|khi Evelynn ở xa|thẳng vào Evelynn/.test(t)) bad.push(`${d.id}: ${t}`); } }
+  assert.deepEqual(bad.slice(0, 2), []);
+});
+test('dồn chiêu từ xa: thẻ của chính mục tiêu không bảo chờ chiêu cuối của người đó khi nhiệm vụ không có điều kiện ấy', () => {
+  const bad = [];
+  for (const me of ['Brand', 'Syndra']) for (const d of drafts(me, 'mid', 45)) { const p = plan(d); if (!p.near && card(d, p.target).includes(`Chỉ giao tranh khi ${p.target} đã dùng`)) bad.push(`${d.id}: ${card(d, p.target)}`); }
+  assert.deepEqual(bad.slice(0, 2), []);
+});
+test('giữ khống chế cho người áp sát mà người đó có chiêu né hoặc chặn riêng: phải nói chờ chiêu đó', () => {
+  // Brand khống chế bằng đạn nên tường gió của Yasuo chặn được; chiêu lao vào của Fizz không phải chiêu né.
+  for (const [foe, key, foes] of [['Fizz', 'E', 'Camille,Vi,Fizz,Jinx,Lulu'], ['Fizz', 'E', 'Ornn,Yone,Fizz,Jinx,Lulu'], ['Yasuo', 'W', 'Camille,Vi,Yasuo,Jinx,Lulu'], ['Yasuo', 'W', 'Ornn,Yone,Yasuo,Jinx,Lulu']]) {
+    const l = matchOf(match('mid', 'Brand', team('Ornn,Lee Sin,-,Ashe,Nami'), team(foes))).plan.bare;
+    if (l.includes(foe)) assert.match(l, new RegExp(`${foe} (?:áp sát và đã dùng|thì chờ dùng xong) ${key}`));
+  }
+  assert.match(matchOf(match('mid', 'Brand', team('Ornn,Lee Sin,-,Ashe,Nami'), team('Camille,Vi,Yone,Jinx,Lulu'))).plan.bare, /khi áp sát[,.]/);
+});
+test('chiêu cuối khóa mục tiêu từ rất xa: chờ khiên hoặc chiêu né của chính mục tiêu', () => {
+  const cait = foe => { const d = match('dragon', 'Caitlyn', team('Camille,Dr. Mundo,Brand,-,Galio'), team(`Jarvan IV,Rammus,Ziggs,${foe},Maokai`)); return [ready(d), ...live(d, {foe})].join('\n').split('\n').filter(l => new RegExp(`kết liễu ${foe}|lên ${foe} khi`).test(l)).join('\n'); };
+  assert.match(cait('Sivir'), /đã dùng chiêu 3/); assert.match(cait('Xayah'), /đã dùng chiêu cuối/); assert.doesNotMatch(cait('Jinx'), /Jinx đã dùng/);
+});
+test('địch tự lao vào mà không bị chọn làm mục tiêu trong lúc đó: chờ hết chiêu đó rồi mới đánh', () => {
+  const l = live(match('dragon', 'Corki', team('Ornn,Lee Sin,Ahri,-,Nami'), team('Garen,Amumu,Fizz,Sion,Braum')), {self: 'ahead'}).filter(t => /Fizz lao vào/.test(t));
+  assert.ok(l.length); for (const t of l) assert.match(t, /chiêu 3/);
+});
+test('đồng đội đang mạnh mà tự lao vào được thì vào cùng, không đứng cạnh giữ; đồng đội đứng xa thì vẫn đi cùng', () => {
+  const d = match('baron', "Cho'Gath", team('-,Ekko,Syndra,Jinx,Nami'), team('Garen,Vi,Ahri,Caitlyn,Soraka'));
+  assert.doesNotMatch(live(d, {ally: 'Ekko'}).join('\n'), /Đứng cạnh Ekko/); assert.match(live(d, {ally: 'Jinx'}).join('\n'), /(?:Đứng cạnh|Đi cùng) Jinx/);
+  const bard = match('support', 'Bard', team('Shen,Vi,Fizz,Xayah,-'), team("Aatrox,Yone,Ekko,Kog'Maw,Soraka")), said = ready(bard);
+  assert.doesNotMatch(said, /(?:Đứng cạnh|Không rời) Fizz/); assert.match(said, /Đứng cạnh Xayah/);
+  for (const t of live(match('support', 'Bard', team('Ornn,Jarvan IV,Lux,Jinx,-'), team('Garen,Vi,Heimerdinger,Caitlyn,Soraka')), {ally: 'Jarvan IV'})) assert.doesNotMatch(t, /Đứng cạnh Jarvan IV/);
+});
+test('ngưng đọng cả nhóm: đội đánh xa thì kịp vào tầm chứ không kịp áp sát; đồng đội không thể bị hạ gục thì không cứu lúc sắp bị hạ gục', () => {
+  assert.doesNotMatch(whole(match('support', 'Bard', team('Vayne,Graves,Ziggs,Jinx,-'), team('Garen,Rammus,Ahri,Ashe,Soraka'))), /(?:cả đội|đồng đội) kịp áp sát/);
+  assert.match(ready(match('support', 'Bard', team('Ornn,Graves,Ziggs,Jinx,-'), team('Garen,Rammus,Ahri,Ashe,Soraka'))), /Ornn kịp áp sát/);
+  assert.doesNotMatch(live(match('support', 'Bard', team('Tryndamere,Viego,Veigar,Varus,-'), team('Gnar,Yone,Akshan,Samira,Pantheon')), {ally: 'Tryndamere'}).join('\n'), /khi Tryndamere sắp bị hạ gục/);
+});
+test('để lại một chiêu để kết liễu chỉ khi có từ hai chiêu gây sát thương', () => {
+  assert.doesNotMatch(whole(match('baron', 'Bard', team('-,Vi,Lux,Jinx,Nami'), team('Garen,Rammus,Ahri,Caitlyn,Lulu'))), /Để lại một chiêu để kết liễu/);
+  assert.match(whole(match('mid', 'Lux', team('Ornn,Vi,-,Jinx,Nami'), team('Garen,Rammus,Ahri,Caitlyn,Lulu'))), /Để lại một chiêu để kết liễu/);
+});
+test('đồng đội bám vào người khác không phải chỗ để đứng cạnh', () => {
+  const at = s => match('dragon', 'Caitlyn', team(`Aatrox,Lillia,Orianna,-,${s}`), team('Volibear,Fizz,Veigar,Zeri,Seraphine')), said = whole(at('Yuumi'));
+  assert.doesNotMatch(said, /(?:gần|cạnh) Yuumi|Yuumi ở gần/); assert.match(said, /[Đđ]ứng sau Aatrox/); assert.match(whole(at('Lulu')), /[Đđ]ứng gần Lulu/);
+});
+test('đã giao đứng cạnh một người thì thẻ tướng địch không bảo tránh đứng gần đồng đội', () => {
+  const said = whole(match('dragon', 'Caitlyn', team('Garen,Gragas,Ahri,-,Lulu'), team('Nautilus,Tryndamere,Orianna,Smolder,Braum')));
+  assert.match(said, /[Đđ]ứng gần Lulu/); assert.doesNotMatch(said, /Tránh đứng gần đồng đội/);
+});
+test('bẫy đặt dưới đất không phải chiêu giữ trong tay để tự vệ', () => {
+  for (const s of ['Alistar', 'Lulu']) assert.doesNotMatch(whole(match('dragon', 'Caitlyn', team(`Garen,Graves,Lux,-,${s}`), team('Camille,Vi,Fizz,Jinx,Leona'))), /giữ chiêu 2 để tự vệ/);
+});
+test('đồng đội làm địch ngưng đọng thì chờ hết ngưng đọng rồi mới dồn sát thương', () => {
+  const at = s => live(match('dragon', 'Caitlyn', team(`Nautilus,Cho'Gath,Lux,-,${s}`), team('Gwen,Vi,Tristana,Jinx,Maokai')), {ally: s}).join('\n');
+  assert.doesNotMatch(at('Bard'), /Đánh ngay mục tiêu trúng/); assert.match(at('Bard'), /hết ngưng đọng/); assert.match(at('Nami'), /Đánh ngay mục tiêu trúng chiêu 1 của Nami/);
+});
+test('chiêu chắn đạn dành cho đúng chiêu nguy hiểm nhất với đồng đội đang mạnh', () => {
+  const l = live(match('support', 'Braum', team('Irelia,Diana,Veigar,Draven,-'), team('Darius,Warwick,Zoe,Jinx,Sona')), {ally: 'Irelia'}), worst = l.find(t => /^Nguy hiểm nhất/.test(t))?.match(/là (chiêu \S+ của \S+):/)?.[1], kept = l.join('\n').match(/[Gg]iữ chiêu 3 để chặn (chiêu \S+ của [^\s,]+)/)?.[1];
+  assert.ok(kept, l.join('\n')); assert.equal(kept, worst);
+});
+test('chiêu cuối chỉ cứu người đã kết ước: không chờ chiêu đó khi kết liễu người khác hay chính người dùng', () => {
+  const at = s => whole(match('baron', "Cho'Gath", team('-,Amumu,Syndra,Jinx,Nami'), team(s)));
+  assert.doesNotMatch(at('Garen,Lee Sin,Ahri,Kalista,Leona'), /chờ Kalista dùng chiêu cuối/); assert.match(at('Garen,Lee Sin,Ahri,Ashe,Lulu'), /chờ Lulu dùng chiêu cuối/);
+});
+test('tướng địch bám vào đồng đội, kể cả khi đang mạnh, không phải mục tiêu', () => {
+  for (const [me, lane] of [['Brand', 'mid'], ['Syndra', 'mid'], ['Caitlyn', 'dragon'], ['Camille', 'baron']]) assert.doesNotMatch(live(match(lane, me, team('Ornn,Lee Sin,Ahri,Jinx,Nami').map((n, i) => ['baron', 'jungle', 'mid', 'dragon', 'support'][i] === lane ? null : n), team('Kayle,Amumu,Galio,Sivir,Yuumi')), {foe: 'Yuumi'}).join('\n'), /(?:Kết liễu|bắt|giữa|lên) Yuumi|vào Yuumi (?!khi Yuumi rời)/, me);
+});
+test('chiêu cuối đánh quanh một quả cầu: tránh quả cầu, không phải đứng xa người điều khiển', () => {
+  const said = whole(match('dragon', 'Corki', team('Ornn,Lee Sin,Ahri,-,Nami'), team('Garen,Maokai,Orianna,Jinx,Lulu')));
+  assert.doesNotMatch(said, /ngoài tầm chiêu cuối của Orianna|khi Orianna vào tầm/); assert.match(said, /quả cầu/);
+});
+test('chỉ có một khống chế thì không dặn giữ thêm một khống chế', () => {
+  const at = (me, foes) => { const d = match('baron', me, team('-,Vi,Orianna,Jinx,Lulu'), team(foes)); return [card(d, 'Rengar'), ready(d)].join('\n'); };
+  assert.doesNotMatch(at('Camille', 'Yasuo,Rengar,Ahri,Samira,Nami'), /Giữ thêm một khống chế/);
 });

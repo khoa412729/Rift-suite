@@ -5,7 +5,8 @@ import {has, isSquishyCarry, softTarget, carryOf} from './base.js';
 
 const is = (data, n, ...t) => t.some(x => has(data, n, x));
 /** Những ai bên địch lao vào được tuyến sau, nguy hiểm với bạn nhất đứng trước. */
-export const rushers = (data, plan) => [...new Set([...plan.guard?.rush ?? [], ...plan.threats.map(t => t.name).filter(n => is(data, n, 'dive') || is(data, n, 'burst') && is(data, n, 'leap', 'dashes', 'stealth'))])];
+export const rushes = (data, n) => is(data, n, 'dive') || is(data, n, 'burst') && is(data, n, 'leap', 'dashes', 'stealth');
+export const rushers = (data, plan) => [...new Set([...plan.guard?.rush ?? [], ...plan.threats.map(t => t.name).filter(n => rushes(data, n))])];
 
 /** Thứ tự nên hạ, và vì sao. `lab` là mục tiêu do phần giao tranh của Lab chọn, nếu tướng đang chơi đã dùng Lab. */
 export function targets(data, draft, plan) {

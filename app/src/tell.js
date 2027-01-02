@@ -51,7 +51,8 @@ export const because = why => why.length < 2 && why[0] === 'thin' ? 'mục tiêu
 /** Câu đầu tiên trong các cách viết, từ đủ nhất tới gọn nhất, còn nằm trong giới hạn chữ. */
 export const brief = (...l) => l.find(s => wordCount(speak(s)) <= MAX) ?? l.at(-1);
 /** Hai tướng cùng một ô chiêu thì gộp lại: "Malphite và Leona dùng R". */
-export const uses = l => new Set(l.map(x => x.key)).size === 1 ? `${join(l.map(x => x.who))} dùng ${l[0].key}` : join(l.map(x => `${x.who} dùng ${x.key}`));
+/** Một tướng hai chiêu cũng gộp: "Poppy dùng W và R". Khống chế ở nội tại thì gọi là nội tại. */
+export const uses = l => { const key = x => x.key === 'P' ? 'nội tại' : x.key; return new Set(l.map(key)).size === 1 ? `${join(l.map(x => x.who))} dùng ${key(l[0])}` : new Set(l.map(x => x.who)).size === 1 ? `${l[0].who} dùng ${join(l.map(key))}` : join(l.map(x => `${x.who} dùng ${key(x)}`)); };
 
 /** Điều phải làm khi địch có chiêu làm đòn đánh mất tác dụng, nói trong giao tranh. */
 export const HALT = {
