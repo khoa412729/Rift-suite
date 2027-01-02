@@ -363,3 +363,8 @@ Mỗi tên trong `itemSources.items` dẫn tới một hay nhiều ghi chép c�
 
 - I3/61 ghi 2% máu tối đa mỗi giây trong 3 giây. [Riot 7.2](https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-2/) ghi hệ số 2% nhưng không nói rõ nhịp. [Wiki WR](https://wiki.leagueoflegends.com/en-us/WR:Liandry%27s_Torment) có cách diễn đạt khác về tổng trong 3 giây. Giữ cách đọc từ ảnh. Phép tính trực tiếp dùng máu đã nhập. Riêng dự báo Baron khi chưa có trần trên quái, dùng cùng máu mẫu của phép so như các công thức theo máu chưa rõ trần khác. Không dùng kết quả này làm thời gian hạ Baron thực đo.
 - Với Yun Tal, tính phần tăng vĩnh viễn từ những đòn trước trong cửa sổ đánh quái. Không cấp tốc đánh cần trúng tướng. Phép so theo đội tính phần của người trao Lư Hương hoặc Trượng Lưu Thủy khi giúp đồng đội, cùng tỷ lệ duy trì ước lượng như phần người nhận. Giảm kháng từ chiêu áp dụng cho cả người gây ra trong đội và trong mẫu tham chiếu. Rìu Đen vẫn chỉ hạ giáp tướng.
+
+### Cơ chế điểm yếu và dấu khống chế trễ (chữ F, 02/01/2027)
+
+- `vital`: mục tiêu có điểm yếu theo một hướng; chiêu cuối mở bốn điểm yếu. [Riot — Fiora](https://wildrift.leagueoflegends.com/en-us/champions/fiora/) xác nhận hướng và điều kiện mở/hồi máu; giữ nguyên số sát thương, tầm và hồi chiêu đã có trong Core. `guard cond` trên chiêu 2 không được xem là một choáng chủ động chắc chắn.
+- `delayedmark`: chiêu ném bám vào tướng, sau một khoảng trễ mới hất tung. [Riot — Fizz](https://wildrift.leagueoflegends.com/en-us/champions/fizz/) xác nhận thứ tự, không đặt một độ trễ mới khi chưa có nguồn số. Không xem là khống chế tức thời để ngắt chiêu.

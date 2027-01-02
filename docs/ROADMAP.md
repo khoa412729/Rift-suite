@@ -650,7 +650,7 @@ Chủ dự án chọn làm xong hẳn từng tướng rồi mới sang tướng 
 
 **Chữ E (chủ dự án bảo làm ngày 02/01/2027):** Ekko, Evelynn, Ezreal, cùng cách làm với chữ D, trừ trang bị. Elise chưa có trong Tốc Chiến.
 
-**Chữ F (chủ dự án bảo làm ngày 02/01/2027):** Fiddlesticks, Fiora, Fizz, cùng cách làm với chữ E, trừ trang bị. Xong ba tướng này thì dừng để cập nhật bản 8.0. Từ chữ G trở đi thì chờ chủ dự án bảo.
+**Chữ F (chủ dự án bảo làm ngày 02/01/2027):** Fiddlesticks, Fiora, Fizz, cùng cách làm với chữ E, trừ trang bị. Đã làm xong lời khuyên cho ba tướng chữ F, qua bộ đề riêng và chung. Dừng để cập nhật bản 8.0; từ chữ G trở đi chờ chủ dự án bảo. Các kiểm CI còn phải qua trước khi gộp.
 
 Cách làm cho mỗi tướng:
 1. Viết bộ đề của tướng đó vào `lab/exam/roster.mjs`: gặp ai thì đi đường, lên đồ, giao tranh ra sao; đang mạnh, đang yếu thì đổi gì.
@@ -688,8 +688,15 @@ Cách làm cho mỗi tướng:
 | Evelynn (rừng) | 46/46 | 26/26 | Đề riêng, lần chấm đầu: 17/28 và 4/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Ezreal (Rồng, giữa) | 40/40 | 26/26 | Đề riêng, lần chấm đầu: 17/30 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Fiddlesticks (rừng) | 45/45 | 26/26 | Đề riêng, lần chấm đầu: 10/28 và 6/8. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Fiora (Baron) | 33/33 | 24/24 | Đề riêng viết trước, 16 trước trận và 6 trong trận; chưa làm trang bị. |
+| Fizz (giữa, rừng) | 31/31 | 24/24 | Đề riêng viết trước, 16 trước trận và 6 trong trận; chưa làm trang bị. |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
+
+**Chữ F: Fiora và Fizz (02/01/2027).** Bộ đề viết từ Core và mô tả chính thức của Riot, chấm trước khi chỉnh: còn 11 câu trượt (Fiora) và 14 (Fizz), tính cả đề chung. Sau sửa đạt theo bảng trên. Một biểu thức kiểm tra Fizz phải phân biệt tiếng Việt **ném** với **né**, không thay kỳ vọng không dùng chiêu cuối để thoát. Các cơ chế mới:
+- Điểm yếu có hướng, chiêu cuối mở bốn điểm; nhắc tránh né đòn của Jax, mù của Teemo, tích chảy máu của Darius. Khống chế khi phản đòn chỉ xảy ra nếu đỡ được khống chế, nên không giao cho người chơi choáng chủ động hay bảo vệ đồng đội như một khống chế chắc chắn.
+- Chiêu ném đánh dấu rồi mới khống chế: ném trước, chờ trúng rồi áp sát; dành chiêu lướt không thể bị chọn làm mục tiêu cho né đòn, không hứa ngắt chiêu ngay bằng dấu trễ; đi rừng có gank từ cấp 5.
+- Không đổi mục tiêu nghiên cứu CSE, không đổi trọng số hay trang bị. Chạy lại bench giữ nguyên 366/500, 77/111 và thứ hạng phối hợp 0,748378; khớp thử 0,737 thứ hạng, 0,771 đúng chiều, không thay trọng số đã chốt. Không coi đây là kiểm định mới hay bằng chứng 8.0. Kiểm ngẫu nhiên lần đầu phát hiện câu nhiệm vụ đẩy đường xa lặp ở 76/88 trận Fiora, Fizz bị nhắc ngừng đánh thường dù chủ yếu gây sát thương bằng chiêu, và câu bắt mục tiêu mạnh thiếu đồng đội; đã sửa các cơ chế; 34/34 luật ngẫu nhiên của Fiora và Fizz đạt. CI lần hai phát hiện câu nhiệm vụ đẩy lẻ mới làm lệch kế hoạch Yi; thu hẹp thay đổi về đúng cơ chế điểm yếu theo hướng, chạy lại 800 trận Yi đạt. Giữ mọi sàn kiểm thử.
 
 Lần chấm đầu của bộ đề chung, trên ba tướng Aatrox, Ahri và Yi: 77/79 trước trận, 58/59 trong trận; thêm đề "bạn đang yếu" thì 65/68. Bộ luật chung trong `own.mjs` khi áp cho cả bốn tướng hỏng 14 luật ở lần đầu.
 
@@ -941,6 +948,13 @@ Chủ dự án giao ngày 01/01/2027: nghiên cứu, sửa và kiểm định ph
 - Chưa đọc mẫu WRstats. Một trang có khoảng 11 cặp, trung vị 222 trận. Muốn thấy được hiệu ứng cỡ 0,3 điểm phần trăm cần khoảng 800 cặp, tức hơn 70 trang, mà điều khoản của họ cấm thu thập tự động hàng loạt. Đọc vài trang thì không kết luận được gì.
 
 **Tiếp theo cho CSE:** cần số liệu cặp tướng của chính Tốc Chiến, kèm số trận (xin WRstats một bản xuất qua trang liên hệ của họ là cách rõ nhất). Chưa có nguồn đó thì không khớp lại phần khắc chế.
+
+#### CSE II, P0/P1 (02/01/2027)
+
+- **P0 — dữ liệu:** [#116](https://github.com/khoa412729/Rift-suite/pull/116) đã gộp (`6086a2b`, CI 10/10). Kiểm kê 26 bảng hiện có và 20 đầu mối nguồn; bảng Tencent có 185 dòng/139 tướng nhưng không có mẫu số, không đủ làm bộ kiểm độc lập về cặp tướng. [Danh mục nguồn](../lab/research/SOURCES.md), [công cụ nhập](../lab/research/acquire.mjs) và [kiểm kê](../lab/research/inventory.mjs) hỗ trợ nhập CSV/JSON được phép, kiểm schema, khử trùng, ghi xuất xứ và snapshot; 11 kiểm thử. Tách quyền sử dụng và tập kiểm định độc lập. Chưa thu được dữ liệu cặp tướng có mẫu số và quyền dùng mới. Cần nhà cung cấp như WRstats cấp bản xuất hợp lệ; chưa liên hệ, không thu thập tự động.
+- **P1 — CSE Research II:** [#117](https://github.com/khoa412729/Rift-suite/pull/117) đã gộp (`df2d136`, CI 10/10); [báo cáo thí nghiệm](../lab/research/CSE2-2027-01-02.md), [thử chuẩn hóa](../lab/research/normalization.mjs), [audit theo bối cảnh](../lab/research/context-audit.mjs), 7 kiểm thử. Tái hiện baseline: 366/500 đúng chiều, thứ hạng 0,704501; 77/111, 0,666620; điểm app hiện 385/500 và 75/111; phối hợp 0,748378. Trên 389 cặp phát triển raw 0,7995 so với edge 0,7429, half-shrink 0,7969, nhưng khoảng tin cậy đối chứng còn chứa 0. Không thay mô hình production.
+- Audit 207 hồ sơ theo đường; khi che chiêu cuối 57/500 cặp đổi chiều hoặc hòa, 25/108 cặp phối hợp có trùng mã setup (giả thuyết về cơ chế/trùng đóng góp, chưa là lỗi đã chứng minh); thử 300 draft tổng hợp. Các nhãn cũ và trận PC đã mở chỉ dùng hồi quy/khám phá, không có ground truth Tốc Chiến độc lập mới hoặc bằng chứng cải thiện thực chiến. Chưa tái khớp production.
+
 
 ## Luật giữ hướng
 

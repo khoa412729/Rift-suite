@@ -92,6 +92,8 @@
  "groupcut": "giảm hiệu quả lá chắn theo phần trăm khi dùng chiêu diện rộng",
  "groupcap": "mức giảm lá chắn tối đa khi dùng chiêu diện rộng",
  "grow": "mạnh dần suốt trận; có số là mỗi lần tăng bấy nhiêu",
+ "vital": "điểm yếu xuất hiện ở một phía của mục tiêu; trúng từ phía đó thì gây sát thương chuẩn",
+ "delayedmark": "chiêu bay trúng tướng rồi bám theo và khống chế sau một khoảng trễ",
  "guard": "chặn một chiêu hoặc một hiệu ứng",
  "guardfar": "miễn sát thương từ tướng đứng xa",
  "halfmiss": "chỉ hồi một nửa nếu không trúng tướng hoặc quái lớn",
