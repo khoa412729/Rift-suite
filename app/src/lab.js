@@ -3,10 +3,12 @@
 // Hàm thuần, chỉ nói điều suy ra được từ bộ chiêu của cả hai bên. Tướng chưa có chi tiết chiêu thì không kết luận.
 import {has, join, cap, facing, isSquishyCarry, damageShare} from './base.js';
 import {combos} from './why.js';
-import {armed, cast, coreOf, keep} from './tell.js';
-import {known} from '../../lab/unit.js';
-import {swings} from '../../lab/role.js';
-import {cageOf, duskOf, hookOf, followOf, latchOf, setOf, streamOf, trapOf, zoneOf} from '../../lab/lane.js';
+import {armed, cast, coreOf, done, keep} from './tell.js';
+import {known, kitOf} from '../../lab/unit.js';
+import {leansOnAttacks} from '../../lab/fight.js';
+import {styleOf} from '../../lab/clash.js';
+import {sides, swings} from '../../lab/role.js';
+import {bleedOf, cageOf, delayedMarkOf, duskOf, hookOf, followOf, latchOf, setOf, streamOf, trapOf, zoneOf} from '../../lab/lane.js';
 
 /** Khống chế làm mất hoàn toàn quyền điều khiển, ngắt được chiêu đang vận. Trói và giam thì không ngắt được. */
 const STOPS = ['suppress', 'stasis', 'banish', 'knockup', 'stun', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'pull', 'push'];
@@ -65,6 +67,11 @@ const flying = (data, n) => (has(data, n, 'dashes') || kit(data, n).some(([s, f]
 const duskKey = (data, n) => data.core && known(coreOf(data), n) ? duskOf(coreOf(data), n)?.ult ?? null : null;
 /** Chiêu giữ mục tiêu trong tầm để đứng vận chiêu chính: còn chiêu khác ngắt được thì để dành chiêu này. */
 const lureKey = (data, n) => data.core && known(coreOf(data), n) ? streamOf(coreOf(data), n, Object.keys(data.builds[n] ?? {})[0])?.lure ?? null : null;
+const lateStop = (data, n, key) => {
+  if (!data.core || !known(coreOf(data), n)) return false;
+  const f = kitOf(coreOf(data), n).find(k => k.key === key)?.f;
+  return delayedMarkOf(coreOf(data), n)?.key === key || Boolean(f?.has.has('guard') && f.has.has('cond'));
+};
 const plantOf = (data, n) => data.core && known(coreOf(data), n) ? zoneOf(coreOf(data), n)?.key ?? null : null;
 /** Những khống chế gỡ được. Hất tung thì chỉ tự gỡ được cho mình. */
 const FREED = ['stun', 'root', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'suppress'];
@@ -75,7 +82,7 @@ const jail = (data, n) => data.core ? cageOf(coreOf(data), n) : null;
 const laid = (data, n) => data.core?.champions[n] ? trapOf(coreOf(data), n)?.key ?? null : null;
 // Chiêu thường của địch thì ngắt bằng chiêu thường, giữ chiêu cuối cho việc lớn hơn. Vùng phải đặt trước vài giây thì không kịp ngắt.
 const RULES = [
-  {id: 'stop', w: 0.5, by: (d, a, b) => { const rows = [...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))].filter(([s]) => s !== plantOf(d, a) && s !== duskKey(d, a)).filter(([s], _, l) => l.length < 2 || s !== lureKey(d, a)), cheap = slots(d, b, ['channel']).includes('R') ? [] : rows.filter(([s, f]) => s !== 'R' && !f.has('cond')); return top(cheap.length ? cheap : rows, 1); }, vs: (d, b) => slots(d, b, ['channel'])},
+  {id: 'stop', w: 0.5, by: (d, a, b) => { const rows = [...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))].filter(([s]) => s !== plantOf(d, a) && s !== duskKey(d, a) && !lateStop(d, a, s)).filter(([s], _, l) => l.length < 2 || s !== lureKey(d, a)), cheap = slots(d, b, ['channel']).includes('R') ? [] : rows.filter(([s, f]) => s !== 'R' && !f.has('cond')); return top(cheap.length ? cheap : rows, 1); }, vs: (d, b) => slots(d, b, ['channel'])},
   {id: 'guard', w: 0.6, by: (d, a) => slots(d, a, ['guard']), vs: (d, b) => top(locksOf(d, b))},
   {id: 'ground', w: 0.7, by: (d, a) => slots(d, a, ['ground'], ['cond']), vs: (d, b) => slots(d, b, ['dash'], ['unstoppable', 'untouchable']).filter(s => s !== 'P').slice(0, 2)},
   {id: 'deny', w: 0.8, by: (d, a) => slots(d, a, DENY), vs: () => [], ok: (d, a, b) => hitter(d, b)},
@@ -145,7 +152,9 @@ export function handle(data, me, allies, foe, {soft = isSquishyCarry(data, me), 
   }
   let plain = false;
   if (!tip && known) { ({tip, own} = dodge(data, me, allies, foe, {soft, alone, spent, beside})); plain = !own; if (team && own) { tip = null; own = null; } }
-  const back = best(answers(data, foe, me).filter(x => (x.id !== 'hold' || soft) && (x.id !== 'steal' || has(data, me, 'bigUlt')) && x.id !== 'see'));
+  // A finished spell-based champion can still land a basic attack, but must not be told to stop attacking solely because of that.
+  const attackDependent = !done(data, me) || !data.core?.champions[me] || leansOnAttacks(coreOf(data), me) || Boolean(bleedOf(coreOf(data), me)) || Object.keys(data.builds[me] ?? {}).some(l => ['baron','jungle','mid','dragon','support'].includes(l) && (sides(coreOf(data), me, l) || styleOf(coreOf(data), me, l) === 'shoot'));
+  const back = best(answers(data, foe, me).filter(x => (x.id !== 'deny' || attackDependent) && (x.id !== 'hold' || soft) && (x.id !== 'steal' || has(data, me, 'bigUlt')) && x.id !== 'see'));
   return {tip, warn: back ? tipFor({...back, few: locksOf(data, me, {kinds: STOPS}).filter(([s]) => s !== jail(data, me)).length < 2}, foe, me, 'foe') : null, own, plain};
 }
 

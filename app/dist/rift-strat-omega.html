@@ -7629,10 +7629,12 @@ return {Fit, Reasons, Pick};
 const $src_lab = (() => {
 const {has, join, cap, facing, isSquishyCarry, damageShare} = $src_base;
 const {combos} = $src_why;
-const {armed, cast, coreOf, keep} = $src_tell;
-const {known} = $lab_unit;
-const {swings} = $lab_role;
-const {cageOf, duskOf, hookOf, followOf, latchOf, setOf, streamOf, trapOf, zoneOf} = $lab_lane;
+const {armed, cast, coreOf, done, keep} = $src_tell;
+const {known, kitOf} = $lab_unit;
+const {leansOnAttacks} = $lab_fight;
+const {styleOf} = $lab_clash;
+const {sides, swings} = $lab_role;
+const {bleedOf, cageOf, delayedMarkOf, duskOf, hookOf, followOf, latchOf, setOf, streamOf, trapOf, zoneOf} = $lab_lane;
 
 const STOPS = ['suppress', 'stasis', 'banish', 'knockup', 'stun', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'pull', 'push'];
 const LOCKS = [...STOPS, 'root', 'trap'], AIR = ['knockup', 'push', 'pull'], DENY = ['dodge', 'blind', 'thorns', 'weaken'];
@@ -7678,12 +7680,17 @@ const flying = (data, n) => (has(data, n, 'dashes') || kit(data, n).some(([s, f]
 
 const duskKey = (data, n) => data.core && known(coreOf(data), n) ? duskOf(coreOf(data), n)?.ult ?? null : null;
 const lureKey = (data, n) => data.core && known(coreOf(data), n) ? streamOf(coreOf(data), n, Object.keys(data.builds[n] ?? {})[0])?.lure ?? null : null;
+const lateStop = (data, n, key) => {
+if (!data.core || !known(coreOf(data), n)) return false;
+const f = kitOf(coreOf(data), n).find(k => k.key === key)?.f;
+return delayedMarkOf(coreOf(data), n)?.key === key || Boolean(f?.has.has('guard') && f.has.has('cond'));
+};
 const plantOf = (data, n) => data.core && known(coreOf(data), n) ? zoneOf(coreOf(data), n)?.key ?? null : null;
 const FREED = ['stun', 'root', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'suppress'];
 const jail = (data, n) => data.core ? cageOf(coreOf(data), n) : null;
 const laid = (data, n) => data.core?.champions[n] ? trapOf(coreOf(data), n)?.key ?? null : null;
 const RULES = [
-{id: 'stop', w: 0.5, by: (d, a, b) => { const rows = [...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))].filter(([s]) => s !== plantOf(d, a) && s !== duskKey(d, a)).filter(([s], _, l) => l.length < 2 || s !== lureKey(d, a)), cheap = slots(d, b, ['channel']).includes('R') ? [] : rows.filter(([s, f]) => s !== 'R' && !f.has('cond')); return top(cheap.length ? cheap : rows, 1); }, vs: (d, b) => slots(d, b, ['channel'])},
+{id: 'stop', w: 0.5, by: (d, a, b) => { const rows = [...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))].filter(([s]) => s !== plantOf(d, a) && s !== duskKey(d, a) && !lateStop(d, a, s)).filter(([s], _, l) => l.length < 2 || s !== lureKey(d, a)), cheap = slots(d, b, ['channel']).includes('R') ? [] : rows.filter(([s, f]) => s !== 'R' && !f.has('cond')); return top(cheap.length ? cheap : rows, 1); }, vs: (d, b) => slots(d, b, ['channel'])},
 {id: 'guard', w: 0.6, by: (d, a) => slots(d, a, ['guard']), vs: (d, b) => top(locksOf(d, b))},
 {id: 'ground', w: 0.7, by: (d, a) => slots(d, a, ['ground'], ['cond']), vs: (d, b) => slots(d, b, ['dash'], ['unstoppable', 'untouchable']).filter(s => s !== 'P').slice(0, 2)},
 {id: 'deny', w: 0.8, by: (d, a) => slots(d, a, DENY), vs: () => [], ok: (d, a, b) => hitter(d, b)},
@@ -7749,7 +7756,8 @@ if (mates[0]) { const [{a, x}] = mates; tip = tipFor(x, a, foe, 'ally'); own = x
 }
 let plain = false;
 if (!tip && known) { ({tip, own} = dodge(data, me, allies, foe, {soft, alone, spent, beside})); plain = !own; if (team && own) { tip = null; own = null; } }
-const back = best(answers(data, foe, me).filter(x => (x.id !== 'hold' || soft) && (x.id !== 'steal' || has(data, me, 'bigUlt')) && x.id !== 'see'));
+const attackDependent = !done(data, me) || !data.core?.champions[me] || leansOnAttacks(coreOf(data), me) || Boolean(bleedOf(coreOf(data), me)) || Object.keys(data.builds[me] ?? {}).some(l => ['baron','jungle','mid','dragon','support'].includes(l) && (sides(coreOf(data), me, l) || styleOf(coreOf(data), me, l) === 'shoot'));
+const back = best(answers(data, foe, me).filter(x => (x.id !== 'deny' || attackDependent) && (x.id !== 'hold' || soft) && (x.id !== 'steal' || has(data, me, 'bigUlt')) && x.id !== 'see'));
 return {tip, warn: back ? tipFor({...back, few: locksOf(data, me, {kinds: STOPS}).filter(([s]) => s !== jail(data, me)).length < 2}, foe, me, 'foe') : null, own, plain};
 }
 
@@ -9219,8 +9227,8 @@ if (p.aid) return aidLine(p, trail);
 if (p.stay) return `Đi cùng ${p.ward} ép trụ và mục tiêu: giữ ${p.pin.key} cho lúc ${p.divers.join(' hoặc ')} áp sát, sau đó phản công.`;
 const {target: t, wall, behind, tool, pin, flee, fed, save, mind, net} = p, go = p.go && !pin?.zone && cast({key: p.go, prime: p.prime}), way = pin?.zone ? plant(pin, t, flee)[1] : 'tiến tới', hold = pin?.zone ? '' : save ? `, giữ ${save.by} để ngắt ${save.key} của ${save.who}` : pin ? ` rồi ${VERB[pin.kind]} bằng ${pin.key}` : '';
 if (p.delayedMark && !wall) {
-const {key, go: leap} = p.delayedMark, start = trail ? `Bắt ${t} khi tiến quá sâu` : `Chủ động bắt ${t}${past(t,flee,mind)}`;
-return brief(`${start}: ném ${yours(key,[flee,mind])} trúng rồi áp sát${leap ? ` bằng ${leap}` : ''}.`, `Bắt ${t}: ném ${key} trúng rồi áp sát${leap ? ` bằng ${leap}` : ''}.`);
+const {key, go: leap} = p.delayedMark, start = trail ? `${hunt(t,fed)} khi tiến quá sâu` : `${fed ? hunt(t,fed) : `Chủ động bắt ${t}`}${past(t,flee,mind)}`;
+return brief(`${start}: ném ${yours(key,[flee,mind])} trúng rồi áp sát${leap ? ` bằng ${leap}` : ''}.`, `${hunt(t,fed)}: ném ${key} trúng rồi áp sát${leap ? ` bằng ${leap}` : ''}.`);
 }
 if (trail) return wall ? `Khi địch tiến tới trụ, dùng ${tool} hạ ${t} trước, sau đó phản công lấy trụ hoặc Rồng.` : brief(`${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu: ${go ? `dùng ${go} áp sát` : way}${hold}, sau đó lấy trụ hoặc Rồng.`, `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu${go ? `: dùng ${go} áp sát` : ''}.`);
 if (wall) return brief(`Chủ động giao tranh cùng đội: dùng ${tool} hạ ${t}, buộc ${behind ?? 'tuyến sau'} lùi lại, sau đó lấy trụ hoặc Rồng.`, `Dùng ${tool} hạ ${t} trước, sau đó lấy trụ hoặc Rồng.`);
@@ -9519,11 +9527,13 @@ const splitter = kindOf(data, draft, roles) === 'split', duty = {...seat, ...rid
 const style = readTeam(data, team, enemies, lead ?? keep, {...duty, post: duty.post || seat.post, losing: behind(-1)}), theirs = readTeam(data, enemies, team, null, {...duty, post: duty.post || seat.post, losing: behind(1), facing: style?.way}), gaps = gapsOf(data, team, enemies, duty);
 const flank = flanker(data, draft);
 if (theirs) theirs.beat = flank(theirs.beat);
+const matchSide = kind === 'split' && done(data, me) ? edges.find(l => l.lane === draft.lane) : null, sideFoe = matchSide?.them[0];
+const splitJob = sideFoe ? matchSide.edge > 0 ? `Đẩy đường xa buộc ${sideFoe} quay về giữ trụ, hội quân khi đội giao tranh.` : matchSide.edge < 0 ? `Chỉ đẩy đường xa khi rõ vị trí ${sideFoe}, hội quân trước khi đội giao tranh.` : `Buộc ${sideFoe} giữ đường xa, quay về khi đội tập hợp.` : 'Kéo địch sang đường xa, hội quân ngay khi đội giao tranh.';
 const job = kind !== 'split' && lab?.deed ? lab.deed : {
 open: `Mở giao tranh khi đồng đội ở gần, ưu tiên ${prey}.`, hold: `Đứng trước đỡ đòn cho ${carry}${diver ? `, chặn ${diver}` : ''}.`, carry: lab?.steady ?? 'Gây sát thương chính. Sống sót tới cuối giao tranh quan trọng hơn hạ gục nhanh.',
 burst: thin && lab?.lone && lab.kind === 'cast' && locks ? `Giữ chân ${prey} cho đồng đội hạ gục.` : thin ? `Kết liễu ${prey}, hạ gục một mục tiêu rồi rút lui.` : lab?.soft ? `Giao tranh cùng đội, hạ ${prey} trước rồi mới tới tuyến sau.` : `Địch không có mục tiêu mỏng: giao tranh cùng đội, dồn sát thương vào ${prey}.`, peel: ride ? `Giữ ${carry} sống sót tới cuối giao tranh.` : `Bảo vệ ${carry}${diver ? `, giữ ${locks ? 'khống chế' : 'chiêu'} cho ${diver}` : ''}.`,
 brawl: thin ? `Áp sát ${prey} cùng đồng đội, ${lab?.lasts ? 'đánh liên tục' : 'giữ chân'} tới khi hạ gục.` : `Dồn sát thương vào ${prey} cùng đội, không đuổi theo sâu.`,
-split: 'Kéo địch sang đường xa, hội quân ngay khi đội giao tranh.', poke: `Cấu rỉa từ xa, làm suy yếu ${prey} trước khi đội áp sát.`,
+split: splitJob, poke: `Cấu rỉa từ xa, làm suy yếu ${prey} trước khi đội áp sát.`,
 }[kind];
 
 const across = LANES.filter(l => facing(l, draft.lane)).map(l => draft.enemies[l]).filter(Boolean);

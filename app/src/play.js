@@ -298,11 +298,14 @@ export function makePlan(data, draft, {red = null} = {}) {
   const style = readTeam(data, team, enemies, lead ?? keep, {...duty, post: duty.post || seat.post, losing: behind(-1)}), theirs = readTeam(data, enemies, team, null, {...duty, post: duty.post || seat.post, losing: behind(1), facing: style?.way}), gaps = gapsOf(data, team, enemies, duty);
   const flank = flanker(data, draft);
   if (theirs) theirs.beat = flank(theirs.beat);
+  // Tướng đẩy lẻ đã làm trọn: câu nhiệm vụ phải xét đấu thủ và tương quan đường, không lặp một khẩu hiệu ở mọi trận.
+  const matchSide = kind === 'split' && done(data, me) ? edges.find(l => l.lane === draft.lane) : null, sideFoe = matchSide?.them[0];
+  const splitJob = sideFoe ? matchSide.edge > 0 ? `Đẩy đường xa buộc ${sideFoe} quay về giữ trụ, hội quân khi đội giao tranh.` : matchSide.edge < 0 ? `Chỉ đẩy đường xa khi rõ vị trí ${sideFoe}, hội quân trước khi đội giao tranh.` : `Buộc ${sideFoe} giữ đường xa, quay về khi đội tập hợp.` : 'Kéo địch sang đường xa, hội quân ngay khi đội giao tranh.';
   const job = kind !== 'split' && lab?.deed ? lab.deed : {
     open: `Mở giao tranh khi đồng đội ở gần, ưu tiên ${prey}.`, hold: `Đứng trước đỡ đòn cho ${carry}${diver ? `, chặn ${diver}` : ''}.`, carry: lab?.steady ?? 'Gây sát thương chính. Sống sót tới cuối giao tranh quan trọng hơn hạ gục nhanh.',
     burst: thin && lab?.lone && lab.kind === 'cast' && locks ? `Giữ chân ${prey} cho đồng đội hạ gục.` : thin ? `Kết liễu ${prey}, hạ gục một mục tiêu rồi rút lui.` : lab?.soft ? `Giao tranh cùng đội, hạ ${prey} trước rồi mới tới tuyến sau.` : `Địch không có mục tiêu mỏng: giao tranh cùng đội, dồn sát thương vào ${prey}.`, peel: ride ? `Giữ ${carry} sống sót tới cuối giao tranh.` : `Bảo vệ ${carry}${diver ? `, giữ ${locks ? 'khống chế' : 'chiêu'} cho ${diver}` : ''}.`,
     brawl: thin ? `Áp sát ${prey} cùng đồng đội, ${lab?.lasts ? 'đánh liên tục' : 'giữ chân'} tới khi hạ gục.` : `Dồn sát thương vào ${prey} cùng đội, không đuổi theo sâu.`,
-    split: 'Kéo địch sang đường xa, hội quân ngay khi đội giao tranh.', poke: `Cấu rỉa từ xa, làm suy yếu ${prey} trước khi đội áp sát.`,
+    split: splitJob, poke: `Cấu rỉa từ xa, làm suy yếu ${prey} trước khi đội áp sát.`,
   }[kind];
 
   const across = LANES.filter(l => facing(l, draft.lane)).map(l => draft.enemies[l]).filter(Boolean);
