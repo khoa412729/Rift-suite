@@ -416,3 +416,9 @@ test('khống chế mà nội tại chặn được thì không còn nằm trong
   const at = weak => clashPlan(core, {me: 'Dr. Mundo', lane: 'baron', allies: {jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Malphite', jungle: 'Rammus', mid: 'Lissandra', dragon: 'Ashe', support: 'Leona'}, weak}), p = at(false);
   assert.ok(p.soak); assert.equal(p.wait.length, 1); assert.ok(!p.wait.some(x => x.who === p.soak.who)); assert.deepEqual([at(true).soak, at(true).wait.length], [null, 2]);
 });
+test('xạ thủ có chiêu đẩy lùi: giữ cho người áp sát hoặc để ngắt chiêu cuối, chiêu cuối cả hàng nối sau đồng đội', () => {
+  const of = (foes, us = put('dragon', 'Draven')) => plan('dragon', us, foes), cat = of(['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Nami']);
+  assert.deepEqual(cat.halt, {who: 'Katarina', key: 'R', by: 'E'}); assert.equal(of(['Garen', 'Lee Sin', 'Ahri', 'Miss Fortune', 'Nami']).halt, null, 'người áp sát là người khác nên không giữ để ngắt');
+  const alone = ['Shen', 'Vi', 'Orianna', 'Draven', 'Thresh'], calm = of(['Garen', 'Amumu', 'Veigar', 'Jhin', 'Soraka'], alone); assert.equal(calm.lance.key, 'R'); assert.ok(calm.lance.by || calm.lance.on);
+  assert.deepEqual(of(['Garen', 'Lee Sin', 'Mel', 'Jhin', 'Soraka']).lance.mirror, {who: 'Mel', key: 'W'}); assert.equal(of(['Garen', 'Lee Sin', 'Veigar', 'Jhin', 'Soraka'], put('dragon', 'Jinx')).lance, null);
+});

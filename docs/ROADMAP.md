@@ -126,7 +126,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
 - Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Cả bốn tướng đã xong.
-- Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Darius, Diana và Dr. Mundo đã xong, kế tiếp là Draven.
+- Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Cả bốn đã xong, chữ E chờ chủ dự án bảo.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -677,6 +677,7 @@ Cách làm cho mỗi tướng:
 | Darius (Baron, rừng) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 19/33 và 7/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Diana (rừng, giữa) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 23/34 và 4/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Dr. Mundo (Baron, rừng) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 19/33 và 4/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Draven (Rồng) | 42/42 | 27/27 | Đề riêng, lần chấm đầu: 14/29 và 6/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -1061,3 +1062,13 @@ Một đề được sửa cho đúng bộ chiêu: chiêu cuối của Diana cũ
 - Câu tranh Rồng khi đường Baron yếu hơn nay nêu tên tướng địch mạnh hơn ở đường đó.
 
 Một đề được sửa cho đúng: đề đầu tiên đòi Orianna đặt quả cầu lên Dr. Mundo, nhưng tướng này không lướt vào được nên để Vi mở giao tranh.
+
+**Draven đã làm đổi những gì cho cả suite:**
+
+- Đòn cường hóa để rơi rìu phải bắt lại (`juggleOf`): đi đường nói bỏ rìu khi địch còn chiêu khống chế hay bẫy nhắm được vào chỗ rơi, giao tranh nói bắt ở phía nào. Ở đội kia, người có chiêu bay thẳng được dặn nhắm vào chỗ rìu rơi, người đánh gần được dặn áp sát lúc đối thủ đi bắt rìu.
+- Chiêu cuối chỉ gây sát thương nhưng bay khắp bản đồ (`lanceOf`): nối sau đồng đội khống chế cả nhóm, không có thì kết liễu mục tiêu mỏng. Từ cấp 5 còn giúp được đường khác khi rừng nhà gank ở đó.
+- Chiêu đẩy lùi của xạ thủ cũng ngắt được chiêu cuối phải vận (`brakeOf`, `stallPlan`).
+- Chiêu vừa tăng tốc độ đánh vừa tăng tốc chạy được dặn bật đúng lúc hỗ trợ giữ chân được địch (`rallyPlan`).
+- Chiêu đẩy lùi duy nhất đã giữ cho người áp sát thì câu đi bắt người lúc đang mạnh và câu đối phó tướng khác không bảo dùng chiêu đó nữa (`peelFor`).
+
+Một đề được sửa: đề 29 lúc đầu hỏi Morgana và Leona, hai tướng chưa làm trọn, nên thay bằng Ashe, Blitzcrank và Brand.
