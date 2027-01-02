@@ -13,7 +13,7 @@ import {attaches, leaveOf} from '../../lab/aid.js';
 import {role, sides} from '../../lab/role.js';
 import {styleOf} from '../../lab/clash.js';
 import {bleedOf} from '../../lab/lane.js';
-import {unit} from '../../lab/unit.js';
+import {kitOf, unit} from '../../lab/unit.js';
 
 /** Những chiêu của `foe` được nhắc trong một đoạn chữ. */
 const keysIn = (text, foe) => ['chiêu 1', 'chiêu 2', 'chiêu 3', 'chiêu cuối'].filter(k => text.split(/(?<=[.!?]) /).some(s => s.includes(`${k} của ${foe}`) || new RegExp(`${foe}(?: đã)? dùng ${k}`).test(s)));
@@ -151,7 +151,9 @@ export const rules = part => { for (const me of DONE.filter((_, i) => i % 4 === 
       const said = [...m.phases.flatMap(p => p.lines.map(l => l.text)), m.plan.task.why ?? '', ...[...m.endings.win, ...m.endings.lose].map(l => l.text)];
       // Câu "Trước cấp 5" chỉ nói về lúc địch chưa có chiêu cuối, nên không trái với câu dặn chờ chiêu cuối.
       for (const {name} of m.them) if (said.some(l => !/[Tt]rước cấp 5, /.test(l) && l.includes(`${name} không có chiêu`) || l.includes('tướng này không có chiêu') && l.includes(name))) {
-        const other = said.find(l => new RegExp(`${name} dùng chiêu \\S+ lướt qua lính`).test(l) || new RegExp(`${name} còn chiêu \\S+ để thoát`).test(l) || new RegExp(`${name} khi ${name} đã dùng chiêu \\S+\\.$|: ${name} (?:lướt|chạy) được ra khỏi`).test(l));
+        // Chờ chiêu chặn khống chế (chiêu 3 của Sivir) không có nghĩa là tướng đó còn đường thoát.
+        const veils = l => { const k = new RegExp(`${name} đã dùng chiêu (\\S+?)\\.$`).exec(l)?.[1]; return Boolean(k) && kitOf(core, name).some(x => x.key === ({1: 'Q', 2: 'W', 3: 'E'})[k] && x.f.has.has('guard')); };
+        const other = said.filter(l => !veils(l)).find(l => new RegExp(`${name} dùng chiêu \\S+ lướt qua lính`).test(l) || new RegExp(`${name} còn chiêu \\S+ để thoát`).test(l) || new RegExp(`${name} khi ${name} đã dùng chiêu \\S+\\.$|: ${name} (?:lướt|chạy) được ra khỏi`).test(l));
         assert.ok(!other, `${name}: ${other}`);
       }
     }

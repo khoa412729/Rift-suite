@@ -1028,7 +1028,7 @@ test('hỗ trợ gặp Yuumi: không bảo bắt người đang bám vào đồn
 });
 test('tăng được tốc độ đánh cho Master Yi thì vẫn theo sau Master Yi, không bảo đứng cạnh người tự lao vào', () => {
   const lulu = every(match('support', 'Lulu', team('Ornn,Master Yi,Orianna,Jhin,-'), team("Garen,Lee Sin,Ahri,Kai'Sa,Nami")));
-  assert.match(lulu, /Bảo vệ Master Yi/); assert.match(lulu, /Đi ngay sau Master Yi/); assert.doesNotMatch(lulu, /Đứng cạnh Master Yi/);
+  assert.match(lulu, /Bảo vệ Master Yi/); assert.match(lulu, /Đi sau Master Yi/); assert.doesNotMatch(lulu, /Đứng cạnh Master Yi/);
 });
 test('Olaf ở cùng đường: nói rõ chiêu nào sẽ phí khi Olaf miễn khống chế, không chen câu đó vào giao tranh nhắm người khác', () => {
   const camille = match('baron', 'Camille', team('-,Vi,Orianna,Jinx,Lulu'), team("Olaf,Lee Sin,Ahri,Kai'Sa,Nami"));
@@ -1048,4 +1048,32 @@ test('bẫy nối theo khống chế: mục tiêu còn di chuyển thì đặt t
 });
 test('Yunara biến hình rồi mới lướt được: không bảo chờ chiêu cuối của Yunara rồi mới khống chế', () => {
   for (const [me, lane] of [['Brand', 'mid'], ['Ahri', 'mid'], ['Camille', 'baron'], ['Blitzcrank', 'support']]) assert.doesNotMatch(every(match(lane, me, team('Ornn,Vi,Orianna,Jinx,Nami').map((n, i) => LANES[i] === lane ? null : n), team('Garen,Lee Sin,Syndra,Yunara,Lulu'))), /(?:khi|[Cc]hờ) Yunara (?:đã )?dùng chiêu cuối/, me);
+});
+test('mở giao tranh bằng chiêu nào thì không còn giữ chiêu đó để ngắt chiêu cuối', () => {
+  for (const me of ['Alistar', 'Leona', 'Amumu', 'Camille']) for (const x of drafts(me, me === 'Camille' ? 'baron' : me === 'Amumu' ? 'jungle' : 'support', 40)) {
+    const fight = makePlan(data, x).phases.find(y => y.id === 'fight').lines, open = fight.find(l => /^Mở giao tranh/.test(l)), kept = fight.map(l => /^Giữ ([QWER]) để ngắt/.exec(l)?.[1]).find(Boolean);
+    if (open && kept) assert.doesNotMatch(open, new RegExp(`(?:dùng|nối|bắn) ${kept}\\b`), `${x.id}: ${fight.join(' ')}`);
+  }
+});
+test('Annie: lượt chiêu cuối thứ hai giữ để ngắt thì choáng của nội tại dùng chiêu khác', () => {
+  let n = 0;
+  for (const x of drafts('Annie', 'mid', 60)) {
+    const fight = makePlan(data, x).phases.find(y => y.id === 'fight').lines.join(' ');
+    if (/Giữ lượt R thứ hai để ngắt/.test(fight)) { n++; assert.match(fight, /lượt này hất tung, không cần nội tại/, x.id); }
+  }
+  assert.ok(n > 0);
+});
+test('người dồn chiêu từ xa giữ khống chế để ngắt chiêu cuối thì thẻ tướng đang mạnh không dùng chiêu đó lên người khác', () => {
+  for (const me of ['Ahri', 'Brand', 'Annie']) for (const x of drafts(me, 'mid', 20)) {
+    const key = /Giữ chiêu (\d) để ngắt chiêu cuối của ([^,.:]+)/.exec(ready(x)); if (!key) continue;
+    for (const foe of Object.values(x.enemies).filter(f => f !== key[2])) for (const l of live(x, {foe}).filter(y => y.includes(foe))) assert.doesNotMatch(l, new RegExp(`sau đó (?:dùng|bắn) chiêu ${key[1]}(?! của)`), `${x.id} ${foe}: ${l}`);
+  }
+});
+test('chiêu cuối đã giữ cho người áp sát thì không dặn cách dùng lên người khác', () => {
+  let n = 0;
+  for (const x of drafts('Ashe', 'dragon', 60)) {
+    const fight = makePlan(data, x).phases.find(y => y.id === 'fight').lines.join(' '); if (!/giữ R để làm choáng/.test(fight)) continue;
+    n++; const other = /Chỉ dùng R lên (.+?) khi/.exec(fight)?.[1]; if (other) assert.match(fight, new RegExp(`giữ R để làm choáng[^.]*${other}`), x.id);
+  }
+  assert.ok(n > 0);
 });
