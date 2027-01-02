@@ -177,7 +177,7 @@ function openShot({main, latch, run, hide, chase}, foe, slip, heard) {
   const gone = [slip, ...chase.more], clash = gone.find(k => [main.key, latch].includes(k)), all = join(gone), pair = cast({key: main.key, prime: latch}, clash), said = new RegExp(`(?<!\\p{L})${main.key}(?![\\p{L}'])(?! của \\p{Lu})`, 'u').test(heard.replace(/\p{Lu}[\p{L}']*(?: đã| vừa)? (?:dùng|còn) [QWER](?!\p{L})/gu, '')), free = `Dùng ${mine(main.key, clash)} mỗi khi không có lính chắn giữa`;
   // Chạy nhanh hay tàng hình kéo dài vài giây: lúc vừa dùng là lúc khó trúng nhất, phải chờ hết.
   if (run || hide) return said ? `Chỉ dùng ${pair} khi ${slip} của ${foe} đã hết: chiêu này giúp ${foe} ${hide ? 'tàng hình' : 'chạy rất nhanh'}.` : `${free}, để dành ${latch} tới khi ${slip} của ${foe} đã hết.`;
-  return said ? `Khi ${foe} vừa dùng ${all}, dùng ${pair}: lúc đó ${foe} khó né nhất.` : brief(`${free}, khi ${foe} vừa dùng ${all} thì dùng ${pair}.`, `${free}, để dành ${mine(latch, clash)} cho lúc ${foe} vừa dùng ${all}.`);
+  return said ? `Khi ${foe} vừa dùng ${all}, dùng ${pair}: lúc đó ${foe} khó né nhất.` : brief(`${free}, khi ${foe} vừa dùng ${all} thì dùng ${pair}.`, ...[free, free.replace('mỗi khi', 'khi')].map(x => `${x}, để dành ${mine(latch, clash)} cho lúc ${foe} vừa dùng ${all}.`));
 }
 /** Người đánh gần có chiêu ném làm chậm hồi rất nhanh (`lob`): cấu rỉa bằng nó cả buổi đi đường nên không phải đợi đối thủ hết chiêu lướt, chỉ phải tránh lính chắn và chiêu chặn. `brace`: chiêu bật quanh mình để hồi lại sát thương vừa chịu, `soak`: khống chế mà nội tại của mình chặn được. */
 function lobLines({lob, brace, soak, block, wall, slip}, foe, {heard, told, safe, duo, trade}) {
