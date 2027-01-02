@@ -69,7 +69,8 @@ function invade(data, draft, path, edges, red) {
   const side = thirsty && mark(red) >= 0 ? red : ['dragon', 'baron'].find(l => mark(l) > 0) ?? path.gank, lane = on(draft.allies, side), go = `xâm nhập rừng địch phía ${WHERE[side]}`;
   const pushed = lane.length ? [` khi ${join(lane)} đã đẩy lính`, ` khi ${LANE_VN[side]} đã đẩy lính`] : [''];
   if (!red) return short(pushed.map(x => `Bạn mạnh hơn ${foe} ở cấp 3–4: ${go}${x}.`));
-  return short(pushed.map(x => `Từ phút ${refill(data)}, ${go} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: ${thirsty && side === red ? `${foe} cần bùa này` : lurkOf(coreOf(data), foe) ? `trước cấp 5, ${foe} chưa tàng hình được` : `bạn mạnh hơn ${foe}`}.`));
+  const why = thirsty && side === red ? [`${foe} cần bùa này`] : lurkOf(coreOf(data), foe) ? [`trước cấp 5, ${foe} chưa tàng hình được`, `${foe} tới cấp 5 mới tàng hình`] : [`bạn mạnh hơn ${foe}`];
+  return short(pushed.flatMap(x => why.map(y => `Từ phút ${refill(data)}, ${go} lấy Bùa ${side === red ? 'Xanh' : 'Đỏ'}${x}: ${y}.`)));
 }
 
 /** Rừng nhà tới gank: gọi lúc nào, ai khống chế trước. Không ai trong hai người có khống chế hay làm chậm thì trả về null. `said`: phần đi đường đã nói gì. */
@@ -214,7 +215,7 @@ function wards(data, draft, {side, target, path, ride}) {
   }[lane]();
   const eye = lane === 'jungle' ? null : scoutOf(coreOf(data), draft.me), look = eye && `Trước phút ${firstMinute(data)}, dùng ${eye} soi ${side ? `lối từ rừng địch tới hang ${WHERE[side]}` : 'bụi sông'} để biết ${foe ?? 'rừng địch'} ở đâu.`;
   // Người tàng hình có chiêu đánh dấu trước: dấu hiện lên là lúc còn kịp rời đi.
-  const hex = sneak.slice(0, 2).map(who => ({who, x: zoneOf(coreOf(data), who)})).find(({x}) => x?.hex), hidden = sneak.length ? `Đặt Mắt Kiểm Soát ở lối vào sông, đề phòng ${join(sneak.slice(0, 2))} tàng hình tới gank.${hex ? ` Bị ${hex.who} đánh dấu bằng ${hex.x.key} thì lùi về trụ ngay.` : ''}` : null;
+  const hex = sneak.slice(0, 2).map(who => ({who, x: zoneOf(coreOf(data), who)})).find(({x}) => x?.hex), near = join(sneak.slice(0, 2)), hidden = hex ? brief(...[` bằng ${hex.x.key}`, ''].map(by => `Đặt Mắt Kiểm Soát ở sông, đề phòng ${near} tàng hình. Bị ${hex.who} đánh dấu${by} thì lùi về trụ ngay.`)) : sneak.length ? `Đặt Mắt Kiểm Soát ở lối vào sông, đề phòng ${near} tàng hình tới gank.` : null;
   return {wards: [look, first, hidden].filter(Boolean), hidden};
 }
 
