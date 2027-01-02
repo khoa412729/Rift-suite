@@ -6,7 +6,7 @@ import {combos} from './why.js';
 import {armed, cast, coreOf, keep} from './tell.js';
 import {known} from '../../lab/unit.js';
 import {swings} from '../../lab/role.js';
-import {hookOf, followOf, zoneOf} from '../../lab/lane.js';
+import {hookOf, followOf, setOf, zoneOf} from '../../lab/lane.js';
 
 /** Khống chế làm mất hoàn toàn quyền điều khiển, ngắt được chiêu đang vận. Trói và giam thì không ngắt được. */
 const STOPS = ['suppress', 'stasis', 'banish', 'knockup', 'stun', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'pull', 'push'];
@@ -60,7 +60,7 @@ const orPassive = (data, b, l, kinds = LOCKS) => l.length ? l : slots(data, b, k
 const hitter = (data, n) => has(data, n, 'attacks') || Boolean(data.core) && known(coreOf(data), n) && swings(coreOf(data), n);
 const flying = (data, n) => (has(data, n, 'dashes') || kit(data, n).some(([s, f]) => s !== 'P' && s !== 'R' && f.has('blink'))) && !has(data, n, 'front') && (has(data, n, 'dps') || has(data, n, 'burst'));
 
-/** Chiêu khống chế phải đặt thành vùng từ trước rồi tự bước vào. */
+/** Chiêu khống chế phải chuẩn bị trước vài giây: đặt thành vùng, hay đánh dấu rồi chờ. */
 const plantOf = (data, n) => data.core && known(coreOf(data), n) ? zoneOf(coreOf(data), n)?.key ?? null : null;
 /** Những khống chế gỡ được. Hất tung thì chỉ tự gỡ được cho mình. */
 const FREED = ['stun', 'root', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'suppress'];
@@ -93,7 +93,7 @@ export function answers(data, a, b) {
     const by = r.by(data, a, b), vs = by.length ? r.vs(data, b, a) : [];
     if (!by.length || LINKED.has(r.id) && !vs.length) continue;
     const how = r.id === 'deny' ? DENY.find(x => slots(data, a, [x]).length) : null;
-    out.push({id: r.id, ...r.id === 'stop' && {prime: armed(data, a, by[0]).prime}, by: r.id === 'deny' ? slots(data, a, [how]) : by, vs, how, ...r.id === 'evade' && vs[0] === plantOf(data, b) && {plant: true}, w: how === 'weaken' && !has(data, a, 'stopsAttacks') ? 0.5 : r.w, self: !slots(data, a, ['ally']).some(s => by.includes(s)), helps: slots(data, a, ['ally']).some(s => by.includes(s)) || ['stop', 'ground', 'wall', 'hold', 'see'].includes(r.id) || how === 'blind'});
+    out.push({id: r.id, ...r.id === 'stop' && {prime: armed(data, a, by[0]).prime}, by: r.id === 'deny' ? slots(data, a, [how]) : by, vs, how, ...r.id === 'evade' && vs[0] === plantOf(data, b) && setOf(coreOf(data), b, vs[0]) === 'step' && {plant: true}, w: how === 'weaken' && !has(data, a, 'stopsAttacks') ? 0.5 : r.w, self: !slots(data, a, ['ally']).some(s => by.includes(s)), helps: slots(data, a, ['ally']).some(s => by.includes(s)) || ['stop', 'ground', 'wall', 'hold', 'see'].includes(r.id) || how === 'blind'});
   }
   return out;
 }

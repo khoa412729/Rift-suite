@@ -427,8 +427,13 @@ test('vùng khống chế phải đặt trước không dùng để ngắt, ch�
   const of = (foes, us = put('mid', 'Ekko')) => plan('mid', us, foes), p = of(['Garen', 'Lee Sin', 'Katarina', "Kai'Sa", 'Nami']);
   assert.equal(p.pin.zone.go, 'E'); assert.equal(p.halt, null); assert.ok(!p.answers.some(a => a.key === 'R'));
   for (const foes of [FOES, DIVE]) assert.ok(!['open', 'stay', 'guard'].includes(of(foes, ['Teemo', 'Graves', 'Ekko', 'Jinx', 'Soraka']).job));
-  assert.equal(canOpen(core, 'Ekko', 'mid'), false); assert.equal(catchOf(core, trouble(core, 'Jinx', 'Ekko')).find(x => x.key === 'W').zone, true);
+  assert.equal(canOpen(core, 'Ekko', 'mid'), false); assert.equal(catchOf(core, trouble(core, 'Jinx', 'Ekko')).find(x => x.key === 'W').zone, 'step');
   // Rút trước người kết liễu, không có thì trước khống chế nặng nhất.
   assert.equal(of(['Darius', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).rewind.ends.who, 'Darius'); const {ends, next, home} = of(FOES).rewind; assert.equal(ends, null); assert.ok(next.length > 1); assert.equal(home, 'Ornn');
   assert.deepEqual(plan('mid', US, ['Ornn', 'Ekko', 'Galio', "Cho'Gath", 'Braum']).undo, {who: 'Ekko', key: 'R'});
+});
+test('dấu phải chờ vài giây không dùng để ngắt hay mở giao tranh; chiêu cuối kết liễu rồi lùi ra xa không tốn để né, trừ lúc rút', () => {
+  const p = plan('jungle', put('jungle', 'Evelynn'), ['Garen', 'Lee Sin', 'Katarina', 'Ashe', 'Nami']); assert.equal(p.pin.zone.hex, true); assert.equal(p.halt, null); assert.notEqual(p.job, 'open'); assert.equal(p.reap.away, true); assert.equal(p.lurk, true);
+  assert.ok(!p.answers.some(a => a.key === 'R')); assert.equal(canOpen(core, 'Evelynn', 'jungle'), false);
+  const locks = catchOf(core, trouble(core, 'Evelynn', 'Malphite')); assert.ok(!answerOf(core, 'Evelynn', [], locks).some(a => a.key === 'R')); assert.ok(answerOf(core, 'Evelynn', [], locks, true).some(a => a.key === 'R'));
 });

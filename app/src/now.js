@@ -16,10 +16,11 @@ export function leaveLines(data, draft) {
   if (!p) return null;
   if (p.alone) return {title: 'Ở lại căn cứ', lines: ['Không còn ai để bám: ở lại căn cứ, bám ngay người đầu tiên trở lại.']};
   if (p.host) return {title: `Giúp ${p.host} rút lui`, lines: [`Bám ${p.host}, dùng ${p.shield} để chặn sát thương trong lúc ${p.host} rút về trụ.`, p.slow && `Địch đuổi theo thì dùng ${p.slow} để làm chậm cả nhóm, không dùng để mở giao tranh.`].filter(Boolean)};
-  const {grab: g, answer: a, run, stop, slow} = p;
+  const {grab: g, answer: a, run, stop, slow, lurk} = p;
   return {title: 'Rút về trụ', lines: [
     g && (a ? a.kind === 'immune' ? `Giữ ${a.key} để không bị ${g.key} của ${g.who} khống chế trong lúc rút.` : `Giữ ${a.key} để ${ANSWER[a.kind]} ${g.key} của ${g.who} trong lúc rút.` : `Rút trước khi ${g.who} vào tầm: ${g.key} của ${g.who} ${catches(g.kind, 'người đang rút')}.`),
-    run && (run.tunnel ? `Dùng ${run.key} mở lối tắt xuyên tường để cả đội rút về trụ: địch đi theo thì chậm hơn.` : run.flow ? `Dùng ${run.key} vào người đuổi theo rồi lướt về phía trụ${run.drag ? ': chiêu này làm chậm mạnh' : ''}.` : run.tire ? `Chỉ dùng ${run.key} khi một lượt chạy đủ về tới trụ: hết tăng tốc thì chính bạn bị làm chậm.` : run.fast ? `Dùng ${run.key} để tăng tốc và rút về trụ.` : `Dành ${run.key} để thoát thân, không dùng để lao vào địch.`),
+    run && (run.far ? `Dùng ${run.key} để rút: chiêu này đưa bạn ra xa và không ai chọn bạn làm mục tiêu được.` : run.tunnel ? `Dùng ${run.key} mở lối tắt xuyên tường để cả đội rút về trụ: địch đi theo thì chậm hơn.` : run.flow ? `Dùng ${run.key} vào người đuổi theo rồi lướt về phía trụ${run.drag ? ': chiêu này làm chậm mạnh' : ''}.` : run.tire ? `Chỉ dùng ${run.key} khi một lượt chạy đủ về tới trụ: hết tăng tốc thì chính bạn bị làm chậm.` : run.fast ? `Dùng ${run.key} để tăng tốc và rút về trụ.` : `Dành ${run.key} để thoát thân, không dùng để lao vào địch.`),
+    lurk && 'Rời giao tranh được vài giây thì bạn tàng hình lại: đổi hướng rồi mới về trụ.',
     stop ? stop.load ? `Giữ sẵn nội tại để ${VERB[stop.kind]} người đuổi theo gần nhất bằng ${stop.key}.` : `Dùng ${stop.soft === stop.kind ? cast(stop) : stop.key} ${VERB[stop.soft]} người đuổi theo gần nhất.` : slow && `Dùng ${slow} làm chậm người đuổi theo gần nhất.`,
   ].filter(Boolean).slice(0, 3)};
 }

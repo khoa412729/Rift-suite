@@ -5,13 +5,13 @@ import {HARD, LOCK, isFrontline, isThin, lands, lasts, leansOnAttacks, openerOf,
 import {role} from './role.js';
 import {measure} from './measure.js';
 import {attaches, gives, hosts} from './aid.js';
-import {bowOf, braceOf, cageOf, cutOf, dragOf, exits, flowOf, hookOf, juggleOf, lanceOf, leapOf, loadOf, lureOf, mainOf, muteOf, outranged, parryOf, primed, primeOf, reapOf, rewindOf, slipOf, spurOf, stillOf, streamOf, surgeOf, tallyOf, trapOf, tugOf, twiceOf, zoneOf} from './lane.js';
+import {bowOf, braceOf, cageOf, cutOf, dragOf, exits, flowOf, hookOf, juggleOf, lanceOf, leapOf, loadOf, lureOf, lurkOf, mainOf, muteOf, outranged, parryOf, primed, primeOf, reapOf, rewindOf, setOf, slipOf, spurOf, stillOf, streamOf, surgeOf, tallyOf, trapOf, tugOf, twiceOf, zoneOf} from './lane.js';
 
 const has = (f, ...words) => words.some(w => f.has.has(w)), own = kit => kit.filter(k => k.key !== 'P'), coolOf = f => f.cd ? mid(f.cd) : 10;
 /** Đòn đánh kế tiếp mang theo hiệu ứng: né được, và trượt khi bị mù. */
 const byHit = f => has(f, 'hit') || f.damage.some(d => d.when[0] === 'n');
 
-/** Khống chế chắc nhất của một tướng, không tính loại phải đủ điều kiện. Chỉ có loại đó thì đành dùng. `zone`: vùng phải đặt trước rồi tự bước vào, nên không ngắt hay chặn được ai. */
+/** Khống chế chắc nhất của một tướng, không tính loại phải đủ điều kiện. Chỉ có loại đó thì đành dùng. `zone`: khống chế phải chuẩn bị trước vài giây, nên không ngắt hay chặn được ai. */
 export function pinOf(core, me) {
   const rows = own(kitOf(core, me)).filter(({f}) => !has(f, 'needsAir')).flatMap(({key, f}) => { const [kind] = Object.keys(LOCK).filter(k => has(f, k)).sort((a, b) => LOCK[b] - LOCK[a]); return kind ? [{key, kind, hit: byHit(f), bolt: has(f, 'bolt'), ...has(f, 'shot') && !has(f, 'first') && {shot: true}, group: has(f, 'group'), dash: has(f, 'dash', 'blink'), soft: has(f, 'push') && has(f, 'cond', 'primed') ? 'push' : kind, ...primed(core, me, key), ...zoneOf(core, me)?.key === key && {zone: zoneOf(core, me)}, sure: has(f, 'aimed') && has(f, 'dash', 'blink'), range: f.range ?? 300, ally: has(f, 'ally'), w: LOCK[kind] * Math.min(2, lasts(f, kind)) * lands(f) * (key === 'R' ? 0.9 : Math.min(1.2, 14 / coolOf(f)))}] : []; });
   return rows.sort((a, b) => b.w - a.w)[0] ?? null;
@@ -65,9 +65,10 @@ const AIR = ['knockup', 'push', 'pull', 'banish', 'stasis'];
 /** Mỗi tướng địch chỉ lấy chiêu nặng nhất. */
 const byFoe = l => l.filter((x, i) => l.findIndex(y => y.who === x.who) === i);
 /** Chiêu của mình hóa giải được chiêu của địch: miễn khống chế, chặn một chiêu, chắn đạn, biến mất, hay né đòn đánh. */
-export function answerOf(core, me, foes, locks) {
+export function answerOf(core, me, foes, locks, leaving = false) {
   // Chiêu cuối đưa mình về chỗ cũ là đường rút sau khi dồn chiêu (`rewindJob`), không tốn để né một chiêu.
-  const kit = own(kitOf(core, me)).filter(({f}) => !has(f, 'ally', 'rewind')), top = byFoe(locks.filter(x => x.w >= 0.6)).slice(0, 2), shots = locks.filter(x => x.w >= 0.6 && has(kitOf(core, x.who).find(k => k.key === x.key).f, 'bolt'));
+  // Chiêu cuối để kết liễu rồi lùi ra xa cũng vậy, trừ lúc đang rút.
+  const kit = own(kitOf(core, me)).filter(({key, f}) => !has(f, 'ally', 'rewind') && !(key === 'R' && !leaving && reapOf(core, me)?.away)), top = byFoe(locks.filter(x => x.w >= 0.6)).slice(0, 2), shots = locks.filter(x => x.w >= 0.6 && has(kitOf(core, x.who).find(k => k.key === x.key).f, 'bolt'));
   const key = ok => kit.find(k => ok(k.f, k.key))?.key, out = [], add = (kind, k, to) => k && to.length && out.push({kind, key: k, to});
   add('immune', key(f => has(f, 'immune')), top);
   if (!out.length) add('guard', key(f => has(f, 'guard') && most(f, 'dr') < 80), top.slice(0, 1));
@@ -91,7 +92,7 @@ function treasureOf(core, mates, divers) {
 export const diversOf = (core, foes) => foes.map(([lane, who]) => ({who, r: role(core, who, lane)})).filter(({r}) => r.near && r.reach >= 0.6 && r.harm >= 0.3).map(({who, r}) => ({who, w: r.harm * 0.6 + r.burst + r.reach * 0.5})).sort((a, b) => b.w - a.w);
 /** Chiêu bắt được người đứng ở tuyến sau: lướt tới, kéo đi, hoặc bắn từ xa. Bị kéo vào giữa đội địch là nặng nhất. */
 export function catchOf(core, locks) {
-  const rows = locks.map(x => ({...x, f: kitOf(core, x.who).find(k => k.key === x.key).f})).filter(({f}) => f.range >= 600 || has(f, 'dash', 'pull')).map(({f, ...x}) => ({...x, range: f.range ?? 1000, bolt: has(f, 'bolt'), ...zoneOf(core, x.who)?.key === x.key && {zone: true}, stops: has(f, 'first', 'firstc') && !(has(f, 'group') && has(f, 'dash')), w: x.w * (has(f, 'pull') ? x.kind === 'pull' ? 4 : 1.5 : 1) * (has(f, 'dash', 'pull') ? 1.3 : 1)}));
+  const rows = locks.map(x => ({...x, f: kitOf(core, x.who).find(k => k.key === x.key).f})).filter(({f}) => f.range >= 600 || has(f, 'dash', 'pull')).map(({f, ...x}) => ({...x, range: f.range ?? 1000, bolt: has(f, 'bolt'), ...setOf(core, x.who, x.key) && {zone: setOf(core, x.who, x.key)}, stops: has(f, 'first', 'firstc') && !(has(f, 'group') && has(f, 'dash')), w: x.w * (has(f, 'pull') ? x.kind === 'pull' ? 4 : 1.5 : 1) * (has(f, 'dash', 'pull') ? 1.3 : 1)}));
   return byFoe(rows.filter(x => x.w >= 0.7).sort((a, b) => b.w - a.w));
 }
 
@@ -380,7 +381,7 @@ export function clashPlan(core, {me, lane, allies, enemies, strong = [], weak = 
   // Chiêu cuối nhốt được một người thì dành để bắt mục tiêu. Địch mở giao tranh bằng chiêu cuối thì nhảy vào đúng lúc đó để né luôn (`over`); chiêu khác không đáng để giữ.
   const cage = melee ? cageOf(core, me) : null, starter = cage ? leadOf(core, foes.filter(([, n]) => n !== target)) : null, over = starter?.key === 'R' && answerOf(core, me, [], locks.filter(x => x.who === starter.who && x.key === 'R')).some(a => a.key === cage) ? starter.who : null, free = cage ? answers.filter(a => !(a.kind === 'gone' && a.key === cage)) : answers;
   return {
-    job, style, pin, go, renew: renewOf(core, me), target, thin: aim.thin, why: aim.why, near: !aim.thin || stuck && !afar, afar, walls: stuck && !afar ? walls : [], flee: pin?.sure || pin?.swift || cage || mute ? null : fleeOf(core, target), mute, reap: reap && {...reap, stop: keeper && {who: keeper.who, key: keeper.key, others: has(kitOf(core, keeper.who).find(k => k.key === keeper.key).f, 'escort')}}, spurs: melee ? null : foes.flatMap(([, who]) => { const x = spurOf(core, who); return x ? [{who, ...x}] : []; })[0] ?? null, doom: melee ? null : foes.find(([, n]) => reapOf(core, n))?.[1] ?? null, cage: cage && {key: cage, slip: fleeOf(core, target), alone: has(kitOf(core, me).at(-1).f, 'scatter'), over}, ample: mates.length + 1 - foes.length > 1, wait, divers, ward, helper, sturdy, answers: parry ? [...answers.filter(a => a.key !== parry.key), {kind: 'guard', key: parry.key, to: [{who: parry.who, key: parry.vs, w: parry.w}]}] : free, parry, jump, lift, tally: tallyJob(core, me, foes, {divers, target, job}), burst: bursts, lasts: melee && !bursts && mine.steady >= 0.5, melee, locks: byFoe(locks.filter(x => x.w >= 0.6)),
+    job, style, pin, go, lurk: lurkOf(core, me), renew: renewOf(core, me), target, thin: aim.thin, why: aim.why, near: !aim.thin || stuck && !afar, afar, walls: stuck && !afar ? walls : [], flee: pin?.sure || pin?.swift || cage || mute ? null : fleeOf(core, target), mute, reap: reap && {...reap, stop: keeper && {who: keeper.who, key: keeper.key, others: has(kitOf(core, keeper.who).find(k => k.key === keeper.key).f, 'escort')}}, spurs: melee ? null : foes.flatMap(([, who]) => { const x = spurOf(core, who); return x ? [{who, ...x}] : []; })[0] ?? null, doom: melee ? null : foes.find(([, n]) => reapOf(core, n))?.[1] ?? null, cage: cage && {key: cage, slip: fleeOf(core, target), alone: has(kitOf(core, me).at(-1).f, 'scatter'), over}, ample: mates.length + 1 - foes.length > 1, wait, divers, ward, helper, sturdy, answers: parry ? [...answers.filter(a => a.key !== parry.key), {kind: 'guard', key: parry.key, to: [{who: parry.who, key: parry.vs, w: parry.w}]}] : free, parry, jump, lift, tally: tallyJob(core, me, foes, {divers, target, job}), burst: bursts, lasts: melee && !bursts && mine.steady >= 0.5, melee, locks: byFoe(locks.filter(x => x.w >= 0.6)),
     // `held`: khống chế chính đã giữ để ngắt một chiêu cuối nên không còn để mở loạt chiêu của mình.
     surge: melee ? surgeJob(core, me, foes, up) : null, soak, rewind: rewindJob(core, me, foes, {locks, home: sturdy ?? helper ?? ward, up}), undo: rewindOf(core, target) ? {who: target, key: rewindOf(core, target)} : null,
     nova: melee ? novaOf(core, me, {foes, mates, target, walls: !aim.thin || stuck && !afar ? walls : []}) : null, held: Boolean(tug && cuts === tug), spoil: spoilOf(core, foes, target, pin, melee ? go : null, style === 'shoot'), deny: of('deny'), last: stuns.find(x => x.kind === 'undying') ?? null, rescue: stuns.find(x => x.kind === 'save' && x.who !== target && !(has(kitOf(core, x.who).find(k => k.key === x.key).f, 'oath') && target !== pairOf(foes, x.who)) && !['guard', 'shield'].includes(style)) ?? null,

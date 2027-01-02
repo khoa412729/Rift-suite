@@ -1,9 +1,9 @@
 // Viết kết luận của lab/lane.js thành câu đi đường: lúc nào dùng chiêu chính, chiêu nào của đối thủ phải né hoặc phải chờ.
 import {brief, cast, coreOf, keep, own} from './tell.js';
-import {COUNT, STORED, VERB, spurred, zoneLine} from './fight.js';
+import {COUNT, STORED, VERB, plant, spurred, zoneLine} from './fight.js';
 import {attaches} from '../../lab/aid.js';
 import {join} from './base.js';
-import {baitPlan, botPlan, bowPlan, chainOf, lanePlan, hookPlan, jugglePlan, pinchPlan, raidPlan, rallyPlan, rewindOf, roamPlan, shieldLane, stallPlan, tallyOf, tallyPlan} from '../../lab/lane.js';
+import {baitPlan, botPlan, bowPlan, chainOf, lanePlan, hookPlan, jugglePlan, lurkOf, pinchPlan, raidPlan, rallyPlan, rewindOf, roamPlan, shieldLane, stallPlan, tallyOf, tallyPlan} from '../../lab/lane.js';
 import {known} from '../../lab/unit.js';
 
 const upper = s => s[0].toUpperCase() + s.slice(1);
@@ -86,7 +86,7 @@ function rewindLine({key, ends, sharp, chase, still, slip}, foe, told) {
   return `Từ cấp 5, ${go}: ${still ? `${foe} không có chiêu lướt để đuổi theo` : slip && told(slip) ? `${foe} không còn ${slip} để đuổi theo` : 'chiêu này hồi lại phần máu vừa mất'}.`;
 }
 /** Cách trao đổi riêng của người đánh gần: hai đòn cường hóa phải chờ nhịp, chiêu chỉ mạnh ở nửa ngoài, chiêu cuối nhốt được người còn chiêu lướt. Chọn điều hợp nhất với đối thủ này. */
-function tradeLine({main, beat, rim, cage, slip, bulky, near, mute, reap, bleed, drips, rewind, sharp, chase, still, run, hide}, foe, said, told) {
+function tradeLine({main, beat, rim, cage, slip, bulky, near, mute, reap, bleed, drips, hex, rewind, sharp, chase, still, run, hide}, foe, said, told) {
   const {key, pure, foil} = beat ?? {};
   if (bleed?.foil && !told(bleed.foil.key)) return bleed.foil.kind === 'blind' ? `Chờ ${foe} dùng ${bleed.foil.key} và bạn hết mù rồi mới đánh dài: đòn đánh lúc mù không đặt được cộng dồn chảy máu.` : `Chờ ${foe} dùng ${bleed.foil.key} và hết né đòn rồi mới đánh dài: đòn đánh trượt thì không đặt được cộng dồn chảy máu.`;
   if (foil && !told(foil.key) && !said.includes(`${foe} đã dùng ${foil.key}`)) return foil.kind === 'blind' ? `Chờ ${foe} dùng ${foil.key} và bạn hết mù rồi mới đánh hai đòn ${mine(key, foil.key)}: đang mù thì đòn đánh trượt.` : `Chờ ${foe} dùng ${foil.key} và hết né đòn rồi mới đánh hai đòn ${mine(key, foil.key)}.`;
@@ -94,6 +94,7 @@ function tradeLine({main, beat, rim, cage, slip, bulky, near, mute, reap, bleed,
   if (cage && slip) return brief(`Từ cấp 5, nhốt ${foe} bằng ${cage} rồi mới dồn chiêu: ${foe} còn ${slip} cũng không ra được.`);
   if (mute?.bites && !/câm lặng/.test(said)) return `${main.key} trúng ${foe} thì dùng ${mute.key} câm lặng ngay: ${foe} không kịp dùng chiêu trả đòn.`;
   if (rewind) return rewindLine({...rewind, sharp, chase, still, slip: run || hide ? null : slip}, foe, k => told(k) || new RegExp(`(?<!\\p{L})${k} của ${foe}|${foe}[^.,]*(?<!\\p{L})${k}(?!\\p{L})`, 'u').test(said));
+  if (hex) return brief(...plant({...hex, zone: hex}, foe).slice(0, 2).map(x => `Từ cấp 5, ${x}${reap ? `, thấp máu thì kết liễu bằng ${reap.key}` : ''}.`), `Từ cấp 5, ${plant({...hex, zone: hex}, foe)[1]}.`);
   if (reap?.ripe) { const end = `Từ cấp 5, dùng ${reap.key} kết liễu ${foe} khi đủ ${COUNT[reap.ripe]} cộng dồn chảy máu`; return brief(...bulky && reap.pure ? [`${end}: chiêu này gây sát thương chuẩn, giáp không cản được.`] : [], `${end}.`); }
   if (reap) return bulky && reap.pure ? `Từ cấp 5, để dành ${reap.key} kết liễu ${foe}: chiêu này gây sát thương chuẩn, giáp của ${foe} không cản được.` : reap.grow ? `Từ cấp 5, để dành ${reap.key} kết liễu ${foe}: hạ gục bằng chiêu này thì bạn tăng máu vĩnh viễn.` : `Từ cấp 5, để dành ${reap.key} kết liễu ${foe} khi thấp máu.`;
   if (drips && !/chảy máu/.test(said)) return `Trao đổi ngắn rồi lùi lại: chịu đủ ${COUNT[drips.hits]} cộng dồn chảy máu thì ${foe} mạnh hẳn lên${drips.ult ? ` và ${drips.ult} kết liễu rất đau` : ''}.`;
@@ -309,6 +310,12 @@ const spurRaid = ({key, prime, prey, slip, stop, lead}) => {
   if (lead) { const then = `bạn nối ${prime}, trúng rồi mới lao tới bằng ${key}.`; return brief(`Khi gank, để ${lead.who} dùng ${lead.key} lên ${prey} trước, ${then}`, `Khi gank, để ${lead.who} dùng ${lead.key} trước, ${then}`); }
   return slip ? brief(`Khi gank, ${go(null)}: ${prey} thoát bằng ${slip} thì lao tới lần nữa.`, `Khi gank, ${go(null)}.`) : brief(`Khi gank, ${go(null)}: ${key} hồi lại ngay nên khó chạy thoát.`, `Khi gank, ${go(null)}.`);
 };
+/** Gank bằng khống chế đánh dấu trước: dùng lên ai, chờ bao lâu rồi mới đánh. `lurk`: tới gần bằng tàng hình. */
+const hexRaid = ({key, kind, zone, prey, slip, stop}, lurk) => {
+  const wait = other => plant({key, kind, zone}, prey, other), near = lurk ? 'tàng hình tới gần, ' : '';
+  if (stop) return brief(...wait(stop.key).flatMap(x => [`Khi gank, chờ ${stop.who} dùng ${stop.key} rồi mới ${x}: ${BLOCK[stop.kind]}.`, `Khi gank, chờ ${stop.who} dùng ${stop.key} rồi mới ${x}.`]));
+  return slip ? brief(...wait(slip).map(x => `Khi gank, chờ ${prey} dùng ${slip} rồi mới ${x}.`)) : brief(...wait(null).map(x => `Khi gank, ${near}${x}.`));
+};
 /** Gank bằng vùng phải đặt trước rồi bước vào: đặt sau lưng mục tiêu vì đó là đường lùi, đồng đội giữ mục tiêu lại trong lúc chờ vùng hiện ra. */
 const zoneRaid = ({key, kind, zone: {go}, prey, slip, stop, mate, lead}) => {
   const set = other => `đặt ${mine(key, other)} sau lưng ${prey}`, enter = `${go ? `dùng ${go} ` : ''}bước vào ${VERB[kind]}`;
@@ -323,7 +330,7 @@ export function raidLine(data, draft, side) {
   if (!p) return null;
   const {key, kind, prey, slip, again, stop, mate, lead, load, spur} = p;
   if (spur) return spurRaid(p);
-  if (p.zone) return zoneRaid(p);
+  if (p.zone) return p.zone.hex ? hexRaid(p, lurkOf(coreOf(data), draft.me)) : zoneRaid(p);
   const act = `${load ? 'tích sẵn nội tại rồi ' : ''}dùng ${cast(p)} ${VERB[kind]} ${prey}`, hold = of => `${keep(p, of)} ${VERB[kind]} ${prey}`;
   if (stop) return brief(`Khi gank, chờ ${stop.who} dùng ${stop.key} rồi mới dùng ${keep(p, stop.key)} lên ${prey}: ${BLOCK[stop.kind]}.`, `Khi gank, chờ ${stop.who} dùng ${stop.key} rồi mới dùng ${keep(p, stop.key)}: ${BLOCK[stop.kind]}.`);
   if (slip && again) return `Khi gank, ${act}, giữ lượt ${key} thứ hai để bắt lại sau khi ${prey} dùng ${slip}.`;
