@@ -180,6 +180,8 @@ export const flowOf = (core, me) => once(core, `flow ${me}`, () => {
 
 /** Không có cách nào rời chỗ bằng chiêu thường, kể cả lướt qua lính hay qua tướng khác. */
 export const stillOf = (core, who) => !slipOf(core, who) && !leaves(kitOf(core, who));
+/** Chiêu cuối đổi dạng rồi mới lướt được (Yunara): không có chiêu nào để chờ dùng xong, nhưng cũng không được nói là không có chiêu thoát. */
+export const morphs = (core, who) => { if (!known(core, who)) return false; const {f} = kitOf(core, who).at(-1); return has(f, 'transform') && exits(f); };
 
 // Giáp từ nội tại không mất khi chiêu hết tác dụng. Chỉ dặn lùi nếu chiêu vẫn cường hóa đòn đánh.
 function plateOf(kit) {
@@ -319,7 +321,7 @@ export function botPlan(core, {me, lane, allies, enemies}) {
     const f = x.group === 'lock' && !['P', 'R'].includes(x.key) && kitOf(core, x.who).find(k => k.key === x.key).f;
     return f && HARD.includes(x.kind) && x.w >= STOP && !has(f, 'hit', 'cond', 'pull');
   }).sort((a, b) => b.w - a.w)[0], rush = foes.map(([, n]) => rushOf(core, n)).filter(Boolean).sort((a, b) => b.pull - a.pull)[0] ?? null;
-  return {...chain, prey, mate: allies[lane === 'support' ? 'dragon' : 'support'] ?? null, still: stillOf(core, prey), slips, guard: shield ?? own(prey), stop: ground ?? (block ? {who: block.who, key: block.key, kind: block.kind} : null), rush};
+  return {...chain, prey, mate: allies[lane === 'support' ? 'dragon' : 'support'] ?? null, still: stillOf(core, prey) && !morphs(core, prey), slips, guard: shield ?? own(prey), stop: ground ?? (block ? {who: block.who, key: block.key, kind: block.kind} : null), rush};
 }
 
 /** Đường hai người của tướng có khống chế chỉ thành công khi trúng tiếp tường hoặc người đứng phía sau (`back`): nhắm ai (`prey`), đứng cùng ai (`other`), ai chặn được cho mục tiêu (`guard`, `wall`: chỉ chặn đạn bay), chiêu nào của địch phải tránh trước (`risk`), và chiêu đặt sẵn cho đồng đội khi đường bị cấu rỉa (`stock`). */

@@ -5,6 +5,7 @@ import {HOLDS, NEXT, SPOIL, STORED, VERB, catches, doing, melt, parryText, plant
 import {laneLines, rideLine} from './lane.js';
 import {attaches} from '../../lab/aid.js';
 import {clashPlan} from '../../lab/clash.js';
+import {morphs} from '../../lab/lane.js';
 import {leavePlan, facePlan, openPlan, shieldPlan, carePlan, cutFor, peelFor, exitFor, chains, helpOf, pressPlan} from '../../lab/now.js';
 
 const inCore = (data, me) => Boolean(data.core?.champions[me]);
@@ -104,7 +105,7 @@ export function faceLines(data, draft, foe, spells = [], lead = '', busy = false
   }
   // Phần giao tranh đã dặn chờ chiêu này thì chiêu né phải còn để vào ngay sau đó.
   const waited = lock && !draft.leave && (busy || lock.kind && heardIn(lead)(lock));
-  if (!deny && !last && !lock && !draft.leave) return [faint && LANE[faint.kind] ? LANE[faint.kind](faint) : flee ? `${foe} khó giữ chân bạn nhưng còn ${flee} để thoát: chờ ${foe} dùng chiêu này rồi mới đuổi theo.` : `${foe} khó giữ chân bạn và không có chiêu thoát: ${evade ? `dùng ${evade} tới ${foe}` : `áp sát ${foe}`} ngay khi có cơ hội.`, p.rival && draft.live && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean);
+  if (!deny && !last && !lock && !draft.leave) return [faint && LANE[faint.kind] ? LANE[faint.kind](faint) : flee ? `${foe} khó giữ chân bạn nhưng còn ${flee} để thoát: chờ ${foe} dùng chiêu này rồi mới đuổi theo.` : `${foe} khó giữ chân bạn${morphs(core, foe) ? '' : ' và không có chiêu thoát'}: ${evade ? `dùng ${evade} tới ${foe}` : `áp sát ${foe}`} ngay khi có cơ hội.`, p.rival && draft.live && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean);
   return [deny && LANE[deny.kind]?.(deny), last && LANE.undying(last), waited ? lock.kind ? `Chỉ giao tranh khi ${foe} đã dùng ${lock.key}: chiêu này ${catches(lock.kind, 'bạn')}.` : `Lùi khỏi tầm của ${foe} khi máu xuống thấp: ${lock.key} của ${foe} gây rất nhiều sát thương.` : lock && busy ? `Tránh xa ${foe} trong lúc rút khi ${foe} còn ${lock.key}.` : lock && (evade ? `Giữ ${evade} để né ${lock.key} của ${foe}${draft.leave ? ' trong lúc rút' : ', sau đó phản công'}.` : `Chỉ giao tranh khi ${foe} đã dùng ${lock.key}.`), p.rival && `Không đấu tay đôi với ${foe}, chỉ giao tranh khi có đồng đội.`].filter(Boolean).slice(0, 2);
 }
 

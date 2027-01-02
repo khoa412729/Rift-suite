@@ -1046,7 +1046,8 @@ test('bẫy nối theo khống chế: mục tiêu còn di chuyển thì đặt t
   assert.match(at('Vi', 'Lulu'), /Lulu khống chế bằng chiêu 2, (?:bạn|Caitlyn) đặt bẫy chiêu 2 ngay trên hướng địch đang đi/); assert.match(at('Warwick', 'Nautilus'), /Warwick dùng chiêu 3 trước, bạn đặt bẫy chiêu 2 chặn hướng đi/);
   assert.match(at('Vi', 'Morgana'), /Morgana khống chế bằng chiêu 1, (?:bạn|Caitlyn) đặt bẫy chiêu 2 nối tiếp/); assert.doesNotMatch(at('Fiddlesticks', 'Lulu'), /Fiddlesticks dùng chiêu 1 trước, bạn đặt bẫy chiêu 2 (?:ngay dưới chân|nối tiếp)/);
 });
-test('Yunara biến hình rồi mới lướt được: không bảo chờ chiêu cuối của Yunara rồi mới khống chế', () => {
+test('Yunara biến hình rồi mới lướt được: không bảo chờ chiêu cuối của Yunara rồi mới khống chế, cũng không nói Yunara không có chiêu thoát', () => {
+  for (const [me, lane] of [['Aatrox', 'baron'], ['Alistar', 'support'], ['Blitzcrank', 'support'], ['Master Yi', 'jungle']]) { const d = match(lane, me, team('Ornn,Vi,Orianna,Jinx,Nami').map((n, i) => LANES[i] === lane ? null : n), team('Yunara,Sett,Lux,Ashe,Leona')), d2 = {...d, enemies: {...d.enemies, baron: 'Garen', dragon: 'Yunara'}}; for (const x of [d, d2]) for (const l of [...every(x).split('\n'), ...live(x, {foe: 'Yunara'})]) if (!/[Tt]rước cấp 5/.test(l)) assert.doesNotMatch(l, /Yunara[^.]*(?:không|hết) (?:có )?chiêu (?:thoát|cơ động)|Nhắm Yunara trước: tướng này không có/, `${me}: ${l}`); }
   for (const [me, lane] of [['Brand', 'mid'], ['Ahri', 'mid'], ['Camille', 'baron'], ['Blitzcrank', 'support']]) assert.doesNotMatch(every(match(lane, me, team('Ornn,Vi,Orianna,Jinx,Nami').map((n, i) => LANES[i] === lane ? null : n), team('Garen,Lee Sin,Syndra,Yunara,Lulu'))), /(?:khi|[Cc]hờ) Yunara (?:đã )?dùng chiêu cuối/, me);
 });
 test('mở giao tranh bằng chiêu nào thì không còn giữ chiêu đó để ngắt chiêu cuối', () => {

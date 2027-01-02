@@ -5,7 +5,7 @@ import {HARD, LOCK, isFrontline, isThin, lands, lasts, leansOnAttacks, openerOf,
 import {role} from './role.js';
 import {measure} from './measure.js';
 import {attaches, gives, hosts} from './aid.js';
-import {bowOf, braceOf, cageOf, cutOf, dragOf, exits, flowOf, hookOf, juggleOf, lanceOf, latchOf, leapOf, loadOf, lureOf, lurkOf, mainOf, muteOf, outranged, parryOf, primed, primeOf, reapOf, rewindOf, setOf, slipOf, spurOf, stillOf, streamOf, surgeOf, tallyOf, trapOf, tugOf, twiceOf, zoneOf} from './lane.js';
+import {bowOf, braceOf, cageOf, cutOf, dragOf, exits, flowOf, hookOf, juggleOf, lanceOf, latchOf, leapOf, loadOf, lureOf, lurkOf, mainOf, muteOf, outranged, parryOf, primed, primeOf, reapOf, rewindOf, setOf, slipOf, spurOf, stillOf, streamOf, surgeOf, tallyOf, trapOf, tugOf, twiceOf, zoneOf, morphs} from './lane.js';
 
 const has = (f, ...words) => words.some(w => f.has.has(w)), own = kit => kit.filter(k => k.key !== 'P'), coolOf = f => f.cd ? mid(f.cd) : 10;
 /** Đòn đánh kế tiếp mang theo hiệu ứng: né được, và trượt khi bị mù. */
@@ -310,7 +310,7 @@ function aimOf(core, me, lane, foes) {
   const main = mainOf(core, me, lane);
   if (!main?.loose) return null;
   const near = ([l, n]) => { const r = role(core, n, l); return (r.near ? 1 : 0) + r.harm; };
-  return {key: main.key, stuck: foes.filter(([, n]) => stillOf(core, n) && !fleeOf(core, n)).sort((a, b) => near(b) - near(a)).map(([, n]) => n)};
+  return {key: main.key, stuck: foes.filter(([, n]) => stillOf(core, n) && !fleeOf(core, n) && !exits(kitOf(core, n).at(-1).f)).sort((a, b) => near(b) - near(a)).map(([, n]) => n)};
 }
 
 /** Chiêu hồi sinh đồng đội khi hạ được kẻ vừa hạ gục họ. */
@@ -419,7 +419,7 @@ export function clashPlan(core, {me, lane, allies, enemies, strong = [], weak = 
   const spoil = spoilOf(core, foes, target, pin, melee ? go : null, style === 'shoot'), net = spoil.find(x => x.kind === 'ground') ?? null, leaps = net ? [...new Set([go.key, ...own(kitOf(core, me)).filter(({key, f}) => key === 'R' && has(f, 'dash') && has(f, 'aimed') && !has(f, 'ally', 'finish', 'reset')).map(k => k.key)])] : [];
   return {
     job, style, pin, go, lurk: lurkOf(core, me), latch: (by => by && turn && by !== turn.key ? {key: turn.key, prime: by} : null)(latchOf(core, me)), renew: renewOf(core, me), target, thin: aim.thin, why: aim.why, near: !aim.thin || stuck && !afar, afar, walls: stuck && !afar ? walls : [], flee: pin?.sure || pin?.swift || cage || mute ? null : fleeOf(core, target), mute, reap: reap && {...reap, stop: keeper && {who: keeper.who, key: keeper.key, others: has(kitOf(core, keeper.who).find(k => k.key === keeper.key).f, 'escort')}}, spurs: melee ? null : foes.flatMap(([, who]) => { const x = spurOf(core, who); return x ? [{who, ...x}] : []; })[0] ?? null, ...(who => ({doom: who, sweep: Boolean(who && reapOf(core, who).away)}))(melee ? null : foes.find(([, n]) => reapOf(core, n))?.[1] ?? null), cage: cage && {key: cage, slip: fleeOf(core, target), loose: !pin?.sure, hook: go?.key === pin?.key && Boolean(go?.anchor), alone: has(kitOf(core, me).at(-1).f, 'scatter'), over}, ample: mates.length + 1 - foes.length > 1, wait, parts: pin && !pin.zone ? divers.slice(0, 2).map(d => ({who: d.who, key: dodgeOf(core, d.who, pin)})).filter(x => x.key) : [], divers, comers: comersOf(core, foes).sort((a, b) => up(b) - up(a)), ward, helper, sturdy, answers: parry ? [...answers.filter(a => a.key !== parry.key), {kind: 'guard', key: parry.key, to: [{who: parry.who, key: parry.vs, w: parry.w}]}] : free, parry, jump, lift, tally: tallyJob(core, me, foes, {divers, target, job}), burst: bursts, lasts: melee && !bursts && mine.steady >= 0.5, melee, locks: byFoe(locks.filter(x => x.w >= 0.6)),
-    bar: hook ? barOf(core, target, hook) : pin && !cage ? barOf(core, target, pin) : null, heed: job === 'open' ? heed : null, still: stillOf(core, target),
+    bar: hook ? barOf(core, target, hook) : pin && !cage ? barOf(core, target, pin) : null, heed: job === 'open' ? heed : null, still: stillOf(core, target) && !morphs(core, target),
     // `trails`: người cần giữ tự lao vào địch nên đi theo sau, không phải đứng cạnh.
     trails: mates.some(([l, n]) => n === ward && plunges(core, l, n)),
     // `held`: khống chế chính đã giữ để ngắt một chiêu cuối nên không còn để mở loạt chiêu của mình.
