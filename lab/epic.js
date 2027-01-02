@@ -1,6 +1,6 @@
 // Mục tiêu lớn: đội này hạ Baron nhanh hay chậm, mỗi loại Rồng có lợi cho đội nào hơn, và địa hình mới giúp chiêu nào.
 import {once, known, kitOf, mid, most, unit, usualOf, yard} from './unit.js';
-import {HARD, LOCK, isFrontline, lands, lasts} from './fight.js';
+import {HARD, LOCK, isFrontline, lands, lasts, sworn} from './fight.js';
 import {read} from './read.js';
 import {role} from './role.js';
 import {LANES, effort, grind, mean, score, teamOf} from './score.js';
@@ -41,7 +41,7 @@ export function baronOf(core, team) {
 const SIDE = 0.59, GAP = 0.006, OPEN = 0.9, LEAST = 3;
 /** Địa hình của từng loại Rồng giúp loại chiêu nào: hang hẹp giúp khống chế cả nhóm, bụi cỏ giúp phục kích, hang rộng thêm lối cho người áp sát. */
 const GROUND = {
-  Mountain: (core, team) => team.flatMap(([, who]) => kitOf(core, who).filter(({key, f}) => key !== 'P' && f.has.has('group')).flatMap(({key, f}) => HARD.filter(k => f.has.has(k)).map(k => ({who, key, w: LOCK[k] * lasts(f, k) * lands(f)})))),
+  Mountain: (core, team) => team.flatMap(([lane, who]) => kitOf(core, who).filter(({key, f}) => key !== 'P' && f.has.has('group') && sworn(f, lane)).flatMap(({key, f}) => HARD.filter(k => f.has.has(k)).map(k => ({who, key, w: LOCK[k] * lasts(f, k) * lands(f)})))),
   Ocean: (core, team) => team.flatMap(([, who]) => kitOf(core, who).filter(({f}) => f.has.has('sneak') || f.has.has('pull') && f.has.has('shot')).map(({key, f}) => ({who, key: f.has.has('pull') ? key : null, w: f.has.has('pull') ? 2 * lands(f) : 1}))),
   Infernal: (core, team) => diversOf(core, team).map(({who, w}) => ({who, key: null, w: w * 1.5})),
 };
@@ -83,14 +83,14 @@ export function firstObjectives(core) {
   return {dragon, herald, first, together: dragon === herald, prepare: Math.max(0, first - 60)};
 }
 
-/** Khống chế được nhiều người trong hang và khả năng tiếp cận khi ngụy trang. */
-export function riverThreats(core, foes) {
+/** Khống chế được nhiều người trong hang và khả năng tiếp cận khi ngụy trang. `seats`: đường của từng người địch, khi đã biết. */
+export function riverThreats(core, foes, seats = {}) {
   // Làm chậm gần như đứng yên cũng giữ được cả nhóm trong hang; bẫy chỉ làm chậm nhẹ thì không.
   const power = f => Math.max(0, ...Object.keys(LOCK).filter(w => f.has.has(w)).map(w => LOCK[w] * lasts(f, w)), most(f, 'slow') >= 90 ? 0.5 : 0);
-  const list = foes.filter(n => known(core, n)), check = (n, test) => kitOf(core, n).some(test);
+  const list = foes.filter(n => known(core, n)), check = (n, test) => kitOf(core, n).some(test), laneOf = n => Object.keys(seats).find(l => seats[l] === n);
   const catches = ({key, f}) => key === 'R' && f.has.has('group') && !f.has.has('self') && power(f) > 0;
   return {
-    caught: list.filter(n => check(n, catches)).sort((a, b) => power(kitOf(core, b).at(-1).f) - power(kitOf(core, a).at(-1).f)),
+    caught: list.filter(n => check(n, k => catches(k) && sworn(k.f, laneOf(n)))).sort((a, b) => power(kitOf(core, b).at(-1).f) - power(kitOf(core, a).at(-1).f)),
     sneak: list.filter(n => check(n, ({f}) => f.has.has('sneak'))),
   };
 }
