@@ -1092,7 +1092,8 @@ test('Fiddlesticks: chiêu cuối đi từ chỗ khuất, không bao giờ bị 
     assert.doesNotMatch(text, /(?:^|[.,:;] |bạn )[Gg]iữ chiêu 1 để ngắt/m, x.id);
     if (/^Nấp cạnh/m.test(text)) { turn++; assert.doesNotMatch(text, /giữ khoảng cách tối đa|Giữ khoảng cách với/, x.id); }
     if (/Mở giao tranh bằng chiêu cuối từ chỗ khuất, nhắm vào/.test(text)) { lead++; assert.doesNotMatch(text, /giữ khoảng cách tối đa/, x.id); }
-    if (/Khi [^,.]+ mở giao tranh[^,.]*, vận chiêu cuối/.test(text)) wait++;
+    // Vận chiêu cuối để vào cùng người mở thì không kịp đứng duy trì chiêu 2 đúng lúc đó.
+    const opener = /Khi ([^,.]+?) mở giao tranh[^,.]*, vận chiêu cuối/.exec(text); if (opener) { wait++; assert.ok(!text.includes(`Duy trì chiêu 2 ngay khi ${opener[1]}`), `${x.id}: ${opener[1]}`); }
   }
   assert.ok(lead > 3 && turn > 3 && wait > 3, `${lead} ${turn} ${wait}`);
 });

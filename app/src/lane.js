@@ -360,8 +360,8 @@ const zoneRaid = ({key, kind, zone: {go}, prey, slip, stop, mate, lead}) => {
 };
 /** Gank từ bụi cỏ: địch chưa thấy mình thì chiêu thường cũng làm hoảng sợ, đã lộ diện thì dùng khống chế chính. */
 const duskRaid = ({key, kind, prey, slip, dusk: {by, stream}}) => {
-  const then = stream ? `duy trì ${stream}` : 'dồn sát thương', scared = `${prey} ${VERB[kind].replace('làm ', '')}`, hide = (you = ' bạn') => `dùng ${by} từ bụi cỏ lúc địch chưa thấy${you}`;
-  return slip ? brief(...['', ' bạn'].reverse().map(you => `Khi gank, ${hide(you)}, chờ ${prey} dùng ${slip} rồi mới dùng ${keep({key}, slip)} và ${then}.`), `Khi gank, chờ ${prey} dùng ${slip} rồi mới dùng ${keep({key}, slip)} và ${then}.`) : brief(...[' bạn', ''].map(you => `Khi gank, ${hide(you)}, hoặc ${key} nếu đã lộ diện: ${scared} thì ${then}.`));
+  const then = stream ? `duy trì ${stream}` : 'dồn sát thương', scared = `${prey} ${VERB[kind].replace('làm ', '')}`, hide = you => `dùng ${by} từ bụi cỏ lúc địch chưa thấy${you}`;
+  return slip ? brief(...['', ' bạn'].reverse().map(you => `Khi gank, ${hide(you)}, chờ ${prey} dùng ${slip} rồi mới dùng ${keep({key}, slip)} và ${then}.`), `Khi gank, chờ ${prey} dùng ${slip} rồi mới dùng ${keep({key}, slip)} và ${then}.`) : `Khi gank, dùng ${by} từ bụi cỏ, hoặc ${key} nếu đã lộ diện: ${scared} thì ${then}.`;
 };
 /** Chiêu cuối vận ở chỗ khuất tầm nhìn gần đường định gank: từ cấp 5 mới có. */
 export function duskLine(data, draft, side) {

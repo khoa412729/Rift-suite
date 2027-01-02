@@ -8815,8 +8815,8 @@ if (slip) return brief(`Khi gank, chờ ${prey} dùng ${slip} rồi mới ${set(
 return brief(`Khi gank, ${set(null)} trước, vùng hiện ra thì ${enter}${mate ? ` rồi dồn sát thương cùng ${mate}` : ''}.`, `Khi gank, ${set(null)} trước, vùng hiện ra thì ${enter}.`);
 };
 const duskRaid = ({key, kind, prey, slip, dusk: {by, stream}}) => {
-const then = stream ? `duy trì ${stream}` : 'dồn sát thương', scared = `${prey} ${VERB[kind].replace('làm ', '')}`, hide = (you = ' bạn') => `dùng ${by} từ bụi cỏ lúc địch chưa thấy${you}`;
-return slip ? brief(...['', ' bạn'].reverse().map(you => `Khi gank, ${hide(you)}, chờ ${prey} dùng ${slip} rồi mới dùng ${keep({key}, slip)} và ${then}.`), `Khi gank, chờ ${prey} dùng ${slip} rồi mới dùng ${keep({key}, slip)} và ${then}.`) : brief(...[' bạn', ''].map(you => `Khi gank, ${hide(you)}, hoặc ${key} nếu đã lộ diện: ${scared} thì ${then}.`));
+const then = stream ? `duy trì ${stream}` : 'dồn sát thương', scared = `${prey} ${VERB[kind].replace('làm ', '')}`, hide = you => `dùng ${by} từ bụi cỏ lúc địch chưa thấy${you}`;
+return slip ? brief(...['', ' bạn'].reverse().map(you => `Khi gank, ${hide(you)}, chờ ${prey} dùng ${slip} rồi mới dùng ${keep({key}, slip)} và ${then}.`), `Khi gank, chờ ${prey} dùng ${slip} rồi mới dùng ${keep({key}, slip)} và ${then}.`) : `Khi gank, dùng ${by} từ bụi cỏ, hoặc ${key} nếu đã lộ diện: ${scared} thì ${then}.`;
 };
 function duskLine(data, draft, side) {
 const dusk = own(data, draft.me) ? raidPlan(coreOf(data), draft, side)?.dusk : null;
@@ -9504,7 +9504,7 @@ mid[0] = goalAt(mid[0], map.side, draft.lane);
 const [weak, strong] = selfLines(data, draft), [usualWeak, usualStrong] = ride ? RIDE.states(ride, threats.filter(t => facePlan(coreOf(data), draft, t.name)?.kills).map(t => t.name), leaveOf(coreOf(data), draft.me, enemies), prey) : kind === 'carry' && LANELESS[draft.lane] ? [LANELESS[draft.lane], STATES.carry[1]] : STATES[kind], mine = edges.find(l => l.lane === (draft.lane === 'support' ? 'dragon' : draft.lane)), beat = mine ? {marks: mine.marks, text: stageText(mine.marks, join(mine.them))} : null;
 return {
 ...base, bare: lab?.bare ?? base.fight, also: (lab ?? ride)?.lines[1] ?? null, ward: ride?.host ?? null, poke: ride?.poke ?? null, keep: lab?.ward ?? null, near: lab?.near ?? false, walls: lab?.walls ?? [], guard: ride?.guard ?? lab?.guard ?? null, locks, task: taskOf(data, {draft, kind, prey, thin, lab, ride, threats, carry, edges}), kind, win: style?.win ?? 'Giành lợi thế ở đường rồi chuyển thành lợi thế tại Rồng.', job, dont: (style?.shape ? style.avoid : gaps[0]?.text) ?? style?.avoid ?? 'Tránh đổi mạng khi chưa rõ vị trí rừng địch.',
-style: style?.plan ?? null, theirs, roles, gaps, phases, path, map, power: foe && team.length > 1 ? {us: power, them: foe, text: word} : null, threats, lanes: edges, beat, own: ownLine(data, draft, r.self), prey: enemies.length ? prey : null, thin, preyWhy: lab?.why ? `${upper(lab.why)}.` : null, states: {behind: weak ?? usualWeak, ahead: strong ?? usualStrong}, worry, pair, once: lab?.once ?? null, kept: lab?.kept ?? false, lead: lab?.lead ?? null, openBy: lab?.openBy ?? null, stream: lab?.stream ?? null, buys: {behind: nextBuys(data, draft, 'behind'), ahead: nextBuys(data, draft, 'ahead')},
+style: style?.plan ?? null, theirs, roles, gaps, phases, path, map, power: foe && team.length > 1 ? {us: power, them: foe, text: word} : null, threats, lanes: edges, beat, own: ownLine(data, draft, r.self), prey: enemies.length ? prey : null, thin, preyWhy: lab?.why ? `${upper(lab.why)}.` : null, states: {behind: weak ?? usualWeak, ahead: strong ?? usualStrong}, worry, pair, once: lab?.once ?? null, kept: lab?.kept ?? false, lead: lab?.lead ?? null, openBy: lab?.openBy ?? null, stream: lab?.stream ?? null, dusk: lab?.dusk ?? null, buys: {behind: nextBuys(data, draft, 'behind'), ahead: nextBuys(data, draft, 'ahead')},
 };
 }
 
