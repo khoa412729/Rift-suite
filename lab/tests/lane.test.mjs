@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {facePlan} from '../now.js';
-import {spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {braceOf, dragOf, surgeOf, spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -433,4 +433,11 @@ test('chiêu lướt hồi lại nhờ dấu: phải trúng chiêu đặt dấu 
   // Lá chắn chống khống chế không cản được cú lướt, nên không được che mất tường chắn chiêu đặt dấu.
   const pair = raidPlan(core, {me: 'Diana', allies: {dragon: 'Jinx', support: 'Lulu'}, enemies: {dragon: 'Yasuo', support: 'Morgana'}}, 'dragon'); assert.deepEqual([pair.stop.who, pair.stop.key, pair.stop.kind], ['Yasuo', 'W', 'wall']);
   assert.deepEqual(raid({mid: 'Yasuo'}).stop, {who: 'Yasuo', key: 'W', kind: 'wall'}); assert.deepEqual([gankPlan(core, 'Diana', 'Vi', 'Annie').mine.prime, gankPlan(core, 'Diana', 'Vi', 'Annie').mine.key], ['Q', 'E']);
+});
+test('người đánh gần ném chiêu làm chậm từ xa: gank bằng chiêu đó, cấu rỉa không phải chờ chiêu lướt, chỉ tường mới cản được', () => {
+  const names = Object.keys(core.champions); assert.deepEqual(names.filter(n => surgeOf(core, n)), ['Dr. Mundo']); assert.deepEqual(names.filter(n => braceOf(core, n)), ['Dr. Mundo']);
+  const d = dragOf(core, 'Dr. Mundo'); assert.deepEqual([d.key, d.kind, d.bolt, d.often], ['Q', 'slow', true, true]); for (const n of ['Garen', 'Diana', 'Ashe', 'Vi']) assert.equal(dragOf(core, n), null);
+  const of = foe => lanePlan(core, 'Dr. Mundo', foe, 'baron'); assert.deepEqual([of('Renekton').lob.key, of('Renekton').brace, of('Renekton').soak.key], ['Q', 'W', 'W']); assert.equal(of('Vayne').brace, null); assert.equal(of('Teemo').soak, null); assert.equal(of('Yasuo').block, 'W');
+  const raid = enemies => raidPlan(core, {me: 'Dr. Mundo', allies: {dragon: 'Jinx', support: 'Lulu'}, enemies}, 'dragon'); assert.deepEqual([raid({dragon: 'Ashe', support: 'Soraka'}).key, raid({dragon: 'Ashe', support: 'Soraka'}).kind], ['Q', 'slow']);
+  assert.equal(raid({dragon: 'Ashe', support: 'Morgana'}).stop, null); assert.equal(raid({dragon: 'Ashe', support: 'Braum'}).stop.kind, 'wall');
 });

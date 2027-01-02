@@ -126,7 +126,7 @@ Yi hợp làm chuột thí nghiệm vì lời khuyên cho Yi phải đổi rất
 - Ngày 01/01/2027 soát lại lời khuyên của cả 11 tướng chữ A, trừ trang bị. Kết quả ở cuối phần chặng 8.
 - Cùng ngày chủ dự án bảo làm tiếp chữ B (Bard, Blitzcrank, Brand, Braum), cũng trừ trang bị. Cả bốn tướng đã xong.
 - Cùng ngày chủ dự án bảo bắt đầu chữ C (Caitlyn, Camille, Cho'Gath, Corki), cũng trừ trang bị. Cả bốn tướng đã xong.
-- Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Darius và Diana đã xong, kế tiếp là Dr. Mundo.
+- Cùng ngày chủ dự án bảo làm chữ D (Darius, Diana, Dr. Mundo, Draven), cũng trừ trang bị. Darius, Diana và Dr. Mundo đã xong, kế tiếp là Draven.
 
 #### Kiểm từng câu trang bị còn lệch sau #75
 
@@ -676,6 +676,7 @@ Cách làm cho mỗi tướng:
 | Corki (Rồng) | 40/40 | 27/27 | Đề riêng, lần chấm đầu: 13/27 và 5/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Darius (Baron, rừng) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 19/33 và 7/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Diana (rừng, giữa) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 23/34 và 4/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
+| Dr. Mundo (Baron, rừng) | 49/49 | 27/27 | Đề riêng, lần chấm đầu: 19/33 và 4/9. Chưa có đề trang bị riêng, làm sau bản 8.0 |
 | Master Yi (rừng) | 42/42 và 18/18 | 33/33 và 18/18 | Đề riêng và đề chung |
 | Yuumi (hỗ trợ) | 28/28 | 29/29 | Đề riêng |
 
@@ -1050,3 +1051,13 @@ Hai câu dạy riêng cho Garen và Nasus được viết lại để không l�
 - Chiêu cuối chỉ nổ quanh mình (`novaOf`) có một việc trong mỗi trận: nối ngay sau đồng đội khống chế cả nhóm, không có ai như vậy thì chờ hai địch đứng gần. Câu phối hợp không giao thêm việc khác cho chiêu này.
 
 Một đề được sửa cho đúng bộ chiêu: chiêu cuối của Diana cũng đặt dấu, nên câu lao vào sau khi chiêu cuối trúng không phải nhắc chiêu 1.
+
+**Dr. Mundo đã làm đổi những gì cho cả suite:**
+
+- Người đánh gần không có khống chế cứng nhưng ném được chiêu làm chậm từ xa (`dragOf`): có câu gank và câu vào giao tranh riêng bằng chính chiêu đó. Khiên chặn khống chế không cản được chiêu làm chậm, chỉ tường chắn đạn mới cản.
+- Chiêu ném hồi trong sáu giây trở lại (`lob`): cấu rỉa cả buổi đi đường, không dặn chờ đối thủ hết chiêu lướt, chỉ dặn tránh lính chắn.
+- Chiêu hồi lại sát thương vừa chịu (`braceOf`) được dặn bật khi đối thủ áp sát. Nội tại chặn khống chế đầu tiên (`soak`) được nêu cùng đúng chiêu mà nó chặn.
+- Chiêu cuối hồi theo phần máu đã mất (`surgeOf`): dùng khi còn khoảng nửa máu, sớm hơn khi địch có chiêu cuối kết liễu. Người đánh theo máu tối đa ở tuyến sau được nêu tên.
+- Câu tranh Rồng khi đường Baron yếu hơn nay nêu tên tướng địch mạnh hơn ở đường đó.
+
+Một đề được sửa cho đúng: đề đầu tiên đòi Orianna đặt quả cầu lên Dr. Mundo, nhưng tướng này không lướt vào được nên để Vi mở giao tranh.

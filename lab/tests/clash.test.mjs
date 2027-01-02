@@ -406,3 +406,13 @@ test('chiêu cuối chỉ nổ quanh mình: nối sau đồng đội khống ch�
   const plain = moon('Garen', 'Master Yi', 'Ezreal', 'Soraka'), held = moon('Malphite', 'Master Yi', 'Ezreal', 'Soraka');
   assert.deepEqual([plain.nova.key, plain.nova.spur, plain.nova.on.length, plain.nova.by, plain.go.prime], ['R', 'E', 2, null, 'Q']); assert.deepEqual(held.nova.by, {who: 'Malphite', key: 'R'});
 });
+test('chiêu cuối hồi theo máu đã mất: nêu người kết liễu được mình và người đánh theo máu tối đa; làm chậm thay cho khống chế cứng', () => {
+  const tough = foes => plan('baron', put('baron', 'Dr. Mundo'), foes), p = tough(['Garen', 'Lee Sin', 'Ahri', 'Vayne', 'Nami']);
+  assert.deepEqual([p.surge.key, p.surge.brace, p.surge.ends.who, p.surge.gnaw.who, p.pin.kind], ['R', 'W', 'Garen', 'Vayne', 'slow']);
+  const calm = tough(['Teemo', 'Lee Sin', 'Ahri', 'Ashe', 'Morgana']); assert.equal(calm.surge.ends, null); assert.ok(!calm.spoil.some(x => x.kind === 'shield'));
+  assert.ok(tough(['Teemo', 'Lee Sin', 'Yasuo', 'Ashe', 'Nami']).spoil.some(x => x.kind === 'wall' && x.who === 'Yasuo')); assert.equal(plan('baron', put('baron', 'Garen'), ['Teemo', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).surge, null);
+});
+test('khống chế mà nội tại chặn được thì không còn nằm trong danh sách phải chờ', () => {
+  const at = weak => clashPlan(core, {me: 'Dr. Mundo', lane: 'baron', allies: {jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Malphite', jungle: 'Rammus', mid: 'Lissandra', dragon: 'Ashe', support: 'Leona'}, weak}), p = at(false);
+  assert.ok(p.soak); assert.equal(p.wait.length, 1); assert.ok(!p.wait.some(x => x.who === p.soak.who)); assert.deepEqual([at(true).soak, at(true).wait.length], [null, 2]);
+});
