@@ -302,6 +302,8 @@ export function laneCombo(data, me, mate, kept = false, skip = []) {
   const after = `bạn ${follow.length ? `dùng ${follow.join(follow[0] === latchOf(coreOf(data), me) ? ' rồi ' : ' và ')}` : 'dồn sát thương'} ngay sau đó.`;
   // Đồng đội giữ chân trước: nói rõ bạn nối bằng chiêu nào.
   const line = best?.id === 'hold' && follow.length ? best.text.replace(/ để bạn dồn sát thương\.$/, `, ${after}`) : best?.text;
+  // Hai người mạnh nhất khi nối chiêu cuối, nhưng đồng đội có khống chế thường thì từ đầu trận đã nối được: phần giao tranh đã nói về chiêu cuối.
+  if (best?.id === 'follow' && best.who[1] === me && theirs && follow.length && isSquishyCarry(data, me)) return `${mate} khống chế bằng ${cast(armed(data, mate, theirs))}, ${after}`;
   // Ở đường, cặp chiêu cần chiêu cuối chỉ dùng được từ cấp 5.
   if (line) return /(?<![\p{L}'])R(?![\p{L}'])/u.test(line) ? `Từ cấp 5, ${line.replace(/^Bạn /, 'bạn ')}` : line;
   if (pull && isSquishyCarry(data, mate)) return `Bạn kéo địch bằng ${pull.key}${kept ? '' : ` rồi nối ${pull.then}`}, ${mate} dồn sát thương ngay sau đó.`;

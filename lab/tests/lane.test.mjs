@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {facePlan} from '../now.js';
-import {lurkOf, rewindOf, setOf, zoneOf, baitPlan, bowPlan, juggleOf, jugglePlan, lanceOf, rallyPlan, rushOn, stallPlan, braceOf, dragOf, surgeOf, spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {lanceOn, latchOf, lurkOf, rewindOf, setOf, zoneOf, baitPlan, bowPlan, juggleOf, jugglePlan, lanceOf, rallyPlan, rushOn, stallPlan, braceOf, dragOf, surgeOf, spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -475,4 +475,13 @@ test('dấu phải chờ vài giây mới khống chế: luôn đi trước, kh�
   assert.ok(!followOf(core, 'Evelynn').includes('W')); assert.equal(lanePlan(core, 'Evelynn', 'Annie', 'mid').hex.key, 'W'); assert.equal(lanePlan(core, 'Ahri', 'Evelynn', 'mid').sharp.find(x => x.key === 'W').zone, 'hex');
   const raid = raidPlan(core, {me: 'Evelynn', allies: {mid: 'Lissandra'}, enemies: {mid: 'Annie'}}, 'mid'); assert.equal(raid.zone.hex, true); assert.equal(raid.lead, null, 'dấu chọn thẳng mục tiêu nên không cần ai giữ trước');
   assert.equal(gankPlan(core, 'Ahri', 'Evelynn', 'Annie').theirs.zone.hex, true);
+});
+test('chiêu dính lên mục tiêu rồi mới nổ luôn đi trước chiêu chính, chiêu chính hồi nhanh thì không phải chờ', () => {
+  const latched = Object.keys(core.champions).filter(n => latchOf(core, n)); assert.deepEqual(latched, ['Ezreal']); assert.deepEqual(followOf(core, 'Ezreal'), ['W', 'Q']);
+  const p = lanePlan(core, 'Ezreal', 'Corki', 'dragon'); assert.deepEqual([p.main.key, p.latch, p.screen, p.brisk, p.slip], ['Q', 'W', true, true, 'W']);
+  // Ở chiều ngược lại: chiêu dính chỉ nổ khi trúng thêm, mà chiêu chính bị lính chắn.
+  assert.deepEqual(lanePlan(core, 'Ahri', 'Ezreal', 'mid').stuck, {by: 'W', then: 'Q'}); assert.equal(lanePlan(core, 'Ahri', 'Annie', 'mid').stuck, null); assert.equal(lanePlan(core, 'Corki', 'Ezreal', 'dragon').latch, null);
+  const shot = (me, dragon, support) => lanceOn(core, {me, lane: 'dragon', enemies: {dragon, support}}); assert.deepEqual(shot('Ezreal', 'Jhin', 'Soraka'), {key: 'R', who: 'Jhin'});
+  // Một trong hai người chắn được đạn thì chiêu cuối không tới nơi.
+  assert.equal(shot('Ezreal', 'Jhin', 'Braum'), null); assert.equal(shot('Corki', 'Jhin', 'Soraka'), null);
 });
