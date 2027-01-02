@@ -172,8 +172,10 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
 }
 
 /** Chiêu chính bay thẳng, hồi nhanh, lính chắn được thì cứ bắn mỗi khi trống; chiêu dính hồi lâu hơn thì để dành cho lúc đối thủ vừa hết chiêu lướt. */
-function openShot({main, latch}, foe, slip, heard) {
+function openShot({main, latch, run, hide}, foe, slip, heard) {
   const pair = cast({key: main.key, prime: latch}, slip), said = new RegExp(`(?<!\\p{L})${main.key}(?![\\p{L}'])(?! của \\p{Lu})`, 'u').test(heard.replace(/\p{Lu}[\p{L}']*(?: đã| vừa)? (?:dùng|còn) [QWER](?!\p{L})/gu, '')), free = `Dùng ${mine(main.key, slip)} mỗi khi không có lính chắn giữa`;
+  // Chạy nhanh hay tàng hình kéo dài vài giây: lúc vừa dùng là lúc khó trúng nhất, phải chờ hết.
+  if (run || hide) return said ? `Chỉ dùng ${pair} khi ${slip} của ${foe} đã hết: chiêu này giúp ${foe} ${hide ? 'tàng hình' : 'chạy rất nhanh'}.` : `${free}, để dành ${latch} tới khi ${slip} của ${foe} đã hết.`;
   return said ? `Khi ${foe} vừa dùng ${slip}, dùng ${pair}: ${foe} không còn chiêu lướt để né.` : brief(`${free}, khi ${foe} vừa dùng ${slip} thì dùng ${pair}.`, `${free}, để dành ${mine(latch, slip)} cho lúc ${foe} vừa dùng ${slip}.`);
 }
 /** Người đánh gần có chiêu ném làm chậm hồi rất nhanh (`lob`): cấu rỉa bằng nó cả buổi đi đường nên không phải đợi đối thủ hết chiêu lướt, chỉ phải tránh lính chắn và chiêu chặn. `brace`: chiêu bật quanh mình để hồi lại sát thương vừa chịu, `soak`: khống chế mà nội tại của mình chặn được. */

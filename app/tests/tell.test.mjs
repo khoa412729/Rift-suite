@@ -9,6 +9,7 @@ import {field} from '../src/match.js';
 import {fightLines as clashLines} from '../src/fight.js';
 import {faceLines, heldLine, selfLines} from '../src/now.js';
 import {laneCombo} from '../src/lab.js';
+import {laneLines} from '../src/lane.js';
 
 const YI = 'Master Yi', five = l => Object.fromEntries(LANES.map((x, i) => [x, l[i]]).filter(x => x[1]));
 const US = ['Ornn', null, 'Orianna', 'Jinx', 'Nami'], yi = (them, us = US, lane = 'jungle') => draft({lane, me: YI, allies: five(us), enemies: five(them)});
@@ -322,4 +323,7 @@ test('chiêu dính rồi mới nổ: câu nào bảo dùng cũng nối chiêu ch
       assert.doesNotMatch(own, /(?<!không dùng )chiêu 3 (?:áp sát|để áp sát|lao vào|tiến lên)|bạn (?:khống chế|giữ chân|trói)/u, t);
     }
   }
+  // Chiêu chạy nhanh hay tàng hình thì lúc vừa dùng là lúc khó trúng nhất.
+  const say = (foe, heard = '') => laneLines(data, {me: 'Ezreal', lane: 'dragon'}, foe, {heard}).join(' ');
+  assert.match(say("Kai'Sa"), /để dành W tới khi E của Kai'Sa đã hết/); assert.match(say("Kai'Sa", 'cấu rỉa bằng Q từ xa'), /Chỉ dùng W rồi Q khi E của Kai'Sa đã hết/); assert.match(say('Zeri'), /khi Zeri vừa dùng E thì dùng W rồi Q/);
 });

@@ -8277,8 +8277,9 @@ if (trade) out.splice(/đứng lại kết liễu lính/.test(out[0] ?? '') && p
 return out.slice(0, 2).map(l => chain?.shove && l.endsWith(`dùng ${chain.go}.`) ? brief(l.replace(/\.$/, ` áp sát, nối ${chain.then} ngay.`), l) : l);
 }
 
-function openShot({main, latch}, foe, slip, heard) {
+function openShot({main, latch, run, hide}, foe, slip, heard) {
 const pair = cast({key: main.key, prime: latch}, slip), said = new RegExp(`(?<!\\p{L})${main.key}(?![\\p{L}'])(?! của \\p{Lu})`, 'u').test(heard.replace(/\p{Lu}[\p{L}']*(?: đã| vừa)? (?:dùng|còn) [QWER](?!\p{L})/gu, '')), free = `Dùng ${mine(main.key, slip)} mỗi khi không có lính chắn giữa`;
+if (run || hide) return said ? `Chỉ dùng ${pair} khi ${slip} của ${foe} đã hết: chiêu này giúp ${foe} ${hide ? 'tàng hình' : 'chạy rất nhanh'}.` : `${free}, để dành ${latch} tới khi ${slip} của ${foe} đã hết.`;
 return said ? `Khi ${foe} vừa dùng ${slip}, dùng ${pair}: ${foe} không còn chiêu lướt để né.` : brief(`${free}, khi ${foe} vừa dùng ${slip} thì dùng ${pair}.`, `${free}, để dành ${mine(latch, slip)} cho lúc ${foe} vừa dùng ${slip}.`);
 }
 function lobLines({lob, brace, soak, block, wall, slip}, foe, {heard, told, safe, duo, trade}) {
