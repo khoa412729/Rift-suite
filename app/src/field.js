@@ -1,11 +1,24 @@
 // Lab: sơ đồ giao tranh. Ai đứng đâu, ai đe dọa ai, hạ ai trước. Trả về kết luận kèm nguyên nhân, màn hình chỉ vẽ lại.
 import {targetOrder} from '../../lab/target.js';
+import {LOCK, isThin} from '../../lab/fight.js';
+import {role} from '../../lab/role.js';
+import {melts} from '../../lab/team.js';
+import {kitOf} from '../../lab/unit.js';
 import {coreOf} from './tell.js';
 import {has, isSquishyCarry, softTarget, carryOf} from './base.js';
 
 const is = (data, n, ...t) => t.some(x => has(data, n, x));
+/** Người đánh xa có chiêu lướt chưa chắc áp sát được tuyến sau: hỏi Lab người này tới gần tới mức nào. */
+const comes = (data, n, lane) => { const r = data.core && role(coreOf(data), n, lane); return !r || r.near || r.reach >= 0.6; };
 /** Những ai bên địch lao vào được tuyến sau, nguy hiểm với bạn nhất đứng trước. */
-export const rushers = (data, plan) => [...new Set([...plan.guard?.rush ?? [], ...plan.threats.map(t => t.name).filter(n => is(data, n, 'dive') || is(data, n, 'burst') && is(data, n, 'leap', 'dashes', 'stealth'))])];
+export const rushers = (data, plan) => [...new Set([...plan.guard?.rush ?? [], ...plan.threats.filter(({name: n, lane}) => (is(data, n, 'dive') || is(data, n, 'burst') && is(data, n, 'leap', 'dashes', 'stealth')) && comes(data, n, lane)).map(t => t.name)])];
+/** Còn chiêu khống chế nào chưa có việc không: chiêu đã dặn giữ cho người áp sát khác thì không dùng trước lên người này được. */
+function spare(data, {guard, locks}, me) {
+  if (locks === false) return false;
+  if (!data.core) return true;
+  const used = [guard?.act, ...Object.values(guard?.acts ?? {}), ...guard?.keys ?? []].join(' ');
+  return kitOf(coreOf(data), me).some(({key, f}) => key !== 'P' && Object.keys(LOCK).some(w => f.has.has(w)) && !new RegExp(`\\b${key}\\b`).test(used));
+}
 
 /** Thứ tự nên hạ, và vì sao. `lab` là mục tiêu do phần giao tranh của Lab chọn, nếu tướng đang chơi đã dùng Lab. */
 export function targets(data, draft, plan) {
@@ -16,6 +29,8 @@ export function targets(data, draft, plan) {
     name, frail: isSquishyCarry(data, name), fixed: is(data, name, 'immobile'),
     front: is(data, name, 'front'), dps: is(data, name, 'dps'), peel: is(data, name, 'peel'),
   }));
+  // "Mỏng" và "Chống chịu cao" theo độ bền Lab tính, không theo nhãn. Đã khen mình hạ được tướng đỡ đòn hoặc đã dặn hạ người gần nhất thì không bảo đừng dồn chiêu vào họ.
+  const core = data.core && coreOf(data), lanes = Object.fromEntries(Object.entries(draft.enemies).map(([l, n]) => [n, l])), slight = n => core && core.champions[n] ? isThin(core, n, lanes[n]) : isSquishyCarry(data, n), grinds = core && melts(core, me, draft.lane) || /hạ lần lượt tướng gần nhất/i.test(plan.theirs?.beat ?? ''), free = spare(data, plan, me);
   const antitank = is(data, me, 'antitank'), order = targetOrder(data.core && coreOf(data), rows, {
     prey, near: plan.near, walls: plan.walls, thin: plan.thin, protect: guard, ward, held, rush,
     ranged: is(data, me, 'ranged') && isSquishyCarry(data, me), antitank,
@@ -23,15 +38,16 @@ export function targets(data, draft, plan) {
   const label = t => {
     switch (t.kind) {
       case 'protect': return {
-        act: t.held ? plan.guard.acts?.[t.name] ?? plan.guard.act : plan.locks === false ? 'Đề phòng' : 'Khống chế trước',
+        act: t.held ? plan.guard.acts?.[t.name] ?? plan.guard.act : free ? 'Khống chế trước' : 'Đề phòng',
         why: t.held && plan.guard.why ? plan.guard.why : t.first ? `Đe dọa ${ward} nhiều nhất.` : `Có thể áp sát ${ward}.`,
       };
       case 'near': return {act: 'Hạ khi đứng gần nhất', why: t.front ? 'Đứng ở tuyến trước, tới được ngay.' : 'Đánh người trong tầm, không đuổi sâu.'};
-      case 'front': return {act: antitank ? 'Hạ khi đứng gần nhất' : 'Không dồn chiêu', why: 'Chống chịu cao, hạ gục lâu.'};
+      case 'main': return {act: tell('Ưu tiên hạ gục', 'vào người này trước'), why: plan.preyWhy ?? 'Mục tiêu dễ tới gần nhất.'};
+      case 'front': return slight(t.name) ? {act: 'Hạ khi tiện', why: 'Đứng ở tuyến trước, không phải nguồn sát thương chính.'} : {act: antitank || grinds ? 'Hạ khi đứng gần nhất' : 'Không dồn chiêu', why: 'Chống chịu cao, hạ gục lâu.'};
       case 'diver': return {act: 'Hạ khi lao vào', why: 'Tự tiến vào tầm của bạn, đồng đội khống chế là hạ được.'};
       case 'frail': return {
         act: t.main ? tell('Ưu tiên hạ gục', 'vào người này trước') : tell('Mục tiêu kế tiếp', 'khi người này lộ diện'),
-        why: t.main && plan.preyWhy ? plan.preyWhy : t.stuck ? 'Mỏng và không có chiêu cơ động.' : t.escape ? `Mỏng, có ${t.escape} để tự vệ.` : 'Mỏng, gây nhiều sát thương.',
+        why: t.main && plan.preyWhy ? plan.preyWhy : !slight(t.name) ? t.stuck ? 'Gây nhiều sát thương, không có chiêu cơ động.' : t.escape ? `Gây nhiều sát thương, có ${t.escape} để tự vệ.` : 'Gây nhiều sát thương.' : t.stuck ? 'Mỏng và không có chiêu cơ động.' : t.escape ? `Mỏng, có ${t.escape} để tự vệ.` : 'Mỏng, gây nhiều sát thương.',
       };
       case 'peel': return {act: 'Buộc dùng hết chiêu bảo vệ', why: 'Còn chiêu bảo vệ thì khó hạ chủ lực địch.'};
       default: return {act: tell('Hạ khi tiện', 'khi không còn ai mỏng hơn'), why: 'Không phải nguồn sát thương chính.'};
