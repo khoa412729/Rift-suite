@@ -3,7 +3,7 @@ import {baronLosses} from './epic.js';
 import {known, kitOf, most} from './unit.js';
 import {HARD, isFrontline, isThin, offers, strikeOf, trouble} from './fight.js';
 import {answerOf, barOf, isHidden, lunges, catchOf, clashPlan, diversOf, isCalm, fleeOf, leadOf, loadPin, menaceOf, pinOf, isAfar} from './clash.js';
-import {chainOf, endsOf, flowOf, hookOf, lurkOf, mainOf, reapOf, rushOn} from './lane.js';
+import {chainOf, duskOf, endsOf, flowOf, hookOf, lurkOf, mainOf, reapOf, rushOn} from './lane.js';
 import {attaches, leaveOf, ridePlan} from './aid.js';
 import {role} from './role.js';
 
@@ -22,7 +22,7 @@ export function leavePlan(core, draft) {
     return p?.host ? {host: p.host, shield: p.shield, slow} : {alone: true};
   }
   // Tướng địch đang mạnh đuổi theo là nguy hiểm nhất nên chiêu giữ lại dành cho người đó trước.
-  const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, {...draft, leave: true}, star) : null, [usual = null] = catchOf(core, foes.flatMap(([l, n]) => trouble(core, me, n, l)).filter(x => x.group === 'lock')), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab], true).find(a => a.kind !== 'dodge') ?? null : null;
+  const star = foes.map(([, n]) => n).find(n => draft.strong?.includes(n)), hunt = star ? facePlan(core, {...draft, leave: true}, star) : null, [usual = null] = catchOf(core, foes.flatMap(([l, n]) => trouble(core, me, n, l)).filter(x => x.group === 'lock')).filter(x => !x.hide), grab = hunt?.evade && hunt.lock ? hunt.lock : usual, answer = hunt?.evade && hunt.lock ? {kind: 'gone', key: hunt.evade} : grab ? answerOf(core, me, foes, [grab], true).find(a => a.kind !== 'dodge') ?? null : null;
   // Chiêu cuối và chiêu lướt phải trúng địch là để lao vào, không phải để chạy.
   const flee = fleeOf(core, me), away = flee && flee !== 'R' && !kitOf(core, me).find(k => k.key === flee).f.has.has('shot'), flow = flowOf(core, me), tunnel = own(kitOf(core, me)).find(({f}) => f.has.has('roam'))?.key, run = tunnel ? {key: tunnel, tunnel: true} : away && flee !== answer?.key ? {key: flee, fast: false} : flow && flow.spend !== answer?.key ? {key: flow.spend, fast: false, flow: true, drag: flow.drag} : (key => key && {key, fast: true, ...kitOf(core, me).find(k => k.key === key).f.has.has('tire') && {tire: true}})(rushOf(core, me, [answer?.key])) ?? (answer?.key !== 'R' && reapOf(core, me)?.away ? {key: 'R', fast: false, far: true} : null), pin = loadPin(core, me, false) ?? pinOf(core, me);
   const stop = pin && !pin.zone && !pin.dash && !pin.ally && (HARD.includes(pin.kind) || ['root', 'push', 'stasis'].includes(pin.kind)) && ![answer?.key, run?.key].includes(pin.key) ? pin : null, {slow} = offers(core, me);
@@ -46,14 +46,15 @@ export function facePlan(core, draft, foe) {
     return {host: p.host, shield: p.shield, key, dives, near, harm: threat.harm, kills: dives || threat.burst >= (threat.near ? DEADLY : BLAST) || threat.near && threat.harm >= DEADLY && threat.reach >= 0.5, leave: leaveOf(core, me, [foe]), calm: !key && !dives && threat.harm < HARMLESS, other: [...p.rush, p.danger?.who].find(n => n && n !== foe) ?? null};
   }
   const all = trouble(core, me, foe, lane), deny = all.find(x => x.group === 'deny' && x.w > 1) ?? null, last = all.find(x => x.kind === 'undying') ?? null, evade = own(kitOf(core, me)).find(({key, f}) => key !== 'R' && f.has.has('untouchable') && !f.has.has('ally') && !(draft.leave && lunges(f)))?.key ?? null;
-  const lock = all.find(x => x.group === 'lock' && x.w >= 0.35 && x.key !== deny?.key) ?? null, hit = strikeOf(core, foe);
+  // Chiêu cuối tới từ chỗ khuất thì không kịp né lúc nó tới.
+  const lock = all.find(x => x.group === 'lock' && x.w >= 0.35 && x.key !== deny?.key && x.key !== duskOf(core, foe)?.ult) ?? null, hit = strikeOf(core, foe);
   return {deny, last, evade, faint: deny ? null : all.find(x => x.group === 'deny') ?? null, flee: fleeOf(core, foe), lock: hit && (!lock || lock.key !== 'R' && lock.w < FELT) ? {who: foe, key: hit} : lock, rival: lane === draft.lane, harm: threat.harm, ends: endsOf(core, foe), snipes: snipesOf(core, foe), cover: here(core, allies).find(([l, n]) => isFrontline(core, n, l))?.[1] ?? null};
 }
 
 /** Người mở giao tranh, người có khống chế tích sẵn, hoặc người phải giữ mục tiêu lại để đứng vận chiêu, trước một tướng địch: giữ lượt sau để ngắt chiêu của người này (`halt`) hay chiêu nào của người này làm khống chế mất tác dụng (`bar`). Không thuộc các loại này thì trả về null. */
 export function openPlan(core, draft, foe) {
   const p = known(core, draft.me) && known(core, foe) ? clashPlan(core, draft) : null;
-  return p?.pin && (p.job === 'open' && p.style !== 'shield' || p.load || p.stream?.lure) ? {pin: p.pin, halt: p.halt?.who === foe ? p.halt : null, bar: p.spoil.find(x => x.who === foe && x.kind === 'immune') ?? null} : null;
+  return p?.pin && (p.job === 'open' && p.style !== 'shield' || p.load || p.stream?.lure) ? {pin: p.pin, halt: p.halt?.who === foe ? p.halt : null, again: Boolean(p.go?.again) && p.halt?.by === p.go.key, bar: p.spoil.find(x => x.who === foe && x.kind === 'immune') ?? null} : null;
 }
 
 /** Hai chiêu khống chế của hỗ trợ đỡ đòn đang dành cho ai, trừ `foe`: người áp sát và người có chiêu phải ngắt, hoặc mục tiêu khi được giao mở giao tranh. */
@@ -126,7 +127,9 @@ export function pressPlan(core, draft) {
   const peril = p ? menaceOf(p) : null, mind = peril?.catcher?.who === p?.target && peril?.catcher ? peril.catcher.key : null, comes = Boolean(peril?.divers.some(d => d.who === p.target));
   // `bar`: chiêu mà chính mục tiêu dùng để chặn hoặc né chiêu của mình. `gone`: mục tiêu tự lao vào mà không bị chọn làm mục tiêu trong lúc đó thì phải chờ hết chiêu này.
   const gone = comes ? own(kitOf(core, p.target)).find(({key, f}) => key !== 'R' && f.has.has('untouchable') && !f.has.has('ally'))?.key ?? null : null, bar = p ? p.bar ?? (main && !p.melee ? barOf(core, p.target, {bolt: kitOf(core, draft.me).find(k => k.key === main.key).f.has.has('bolt')}) : null) : null;
-  if (main && p.style === 'cast') return {cast: true, mind, bar, gone, comes, target: p.target, thin: p.thin, tool: main.key, pin: p.halt && p.halt.by === p.pin?.key || p.crowd && !p.away && !comes && peril.divers.length ? null : p.pin, flee: p.flee, sturdy: p.sturdy, renew: p.renew, second: p.second, fed: fed(p.target)};
+  // Chiêu chính phải đứng duy trì thì vây trụ bằng chiêu bắn được từ chỗ khuất, và đi bắt người cũng từ chỗ khuất (`dusk`).
+  const dusk = p?.dusk ? duskOf(core, draft.me) : null;
+  if (main && p.style === 'cast') return {cast: true, mind, bar, gone, comes, target: p.target, thin: p.thin, dusk: dusk?.by && {by: dusk.by, stream: main.key}, tool: dusk?.by ?? main.key, pin: p.halt && p.halt.by === p.pin?.key || p.crowd && !p.away && !comes && peril.divers.length ? null : p.pin, flee: p.flee, sturdy: p.sturdy, renew: p.renew, second: p.second, fed: fed(p.target)};
   // Gây sát thương đều từ xa: vẫn giữ chiêu thoát khi đi bắt người.
   // Chiêu chính đã giữ cho người khác thì đi bắt bằng chiêu tăng tốc, vây trụ bằng chiêu cường hóa đòn đánh.
   const busy = main && p.style === 'shoot' && peelFor(core, {...draft, live: true}, p.target), dash = busy && p.thin ? rushOn(core, draft.me) : null;

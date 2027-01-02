@@ -278,7 +278,7 @@
   {"by": "Jarvan IV", "vs": "Ekko", "power": 3, "why": "đầu trận mạnh hơn hẳn, nhiều khống chế", "early": true},
   {"by": "Galio", "vs": "Ekko", "power": 3, "why": "kháng phép cao, nhiều khống chế"},
   {"by": "Lissandra", "vs": "Ekko", "power": 3, "why": "R khóa Ekko ngay khi lao vào"},
-  {"by": "Lee Sin", "vs": "Fiddlesticks", "power": 3, "why": "xâm nhập rừng sớm, Fiddlesticks không có chiêu lướt", "early": true},
+  {"by": "Lee Sin", "vs": "Fiddlesticks", "power": 3, "why": "Lee Sin xâm nhập rừng sớm, Fiddlesticks không có chiêu lướt", "early": true},
   {"by": "Olaf", "vs": "Fiddlesticks", "power": 3, "why": "R miễn khống chế, áp sát ngay"},
   {"by": "Xin Zhao", "vs": "Fiddlesticks", "power": 3, "why": "Q hất tung ngắt W hút máu"},
   {"by": "Malphite", "vs": "Gnar", "power": 3, "why": "E giảm tốc đánh, giáp cao"},

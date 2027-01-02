@@ -104,7 +104,11 @@ export const combos = (data, a, b, you = null, near = true) => { const seats = A
 export const opensFirst = ({id, to, who}, me, {lead = null, openBy = null} = {}) => Boolean(lead && openBy) && who[0] === me && who[1] === lead && (to ?? (id === 'follow' ? 'R' : null)) === openBy;
 /** `long`: câu đầy đủ hơn, chỉ dùng ở phần giao tranh, nói thêm trúng bẫy rồi thì được gì. */
 /** Câu phối hợp có mình (`me`), khi đã biết việc của từng chiêu trong giao tranh: chiêu có việc riêng (`once`) thì không nối theo đồng đội nữa, trả về null; khống chế tầm gần đang giữ cho người áp sát (`kept`) thì không nối sau chiêu móc; người phải đứng vận chiêu (`stream`) thì tận dụng lúc đồng đội khống chế cả nhóm. */
-export function bond({id, who, by, to, how, text, alone, long, ripe}, me, {once = null, stream = null, kept = false, lead = null, openBy = null, keep = null, ward = null} = {}) {
+export function bond({id, who, by, to, how, text, alone, long, ripe}, me, {once = null, stream = null, kept = false, lead = null, openBy = null, keep = null, ward = null, dusk = null} = {}) {
+  // Đúng lúc đồng đội mở giao tranh thì đã bận vận chiêu cuối ở chỗ khuất, không duy trì chiêu thường lúc đó.
+  if (dusk && stream && id === 'follow' && who[0] === dusk.who && who[1] === me) return null;
+  // Chiêu cuối đó vốn để làm cả nhóm hoảng sợ: đồng đội nối theo là cùng một việc.
+  if (dusk && id === 'follow' && who[0] === me && by === dusk.key) return text;
   // Chiêu phải đặt sẵn từ trước thì trong giao tranh dành cho người đang được giữ.
   if (ripe && who[0] === me && (keep ?? ward ?? who[1]) !== who[1]) return null;
   if (kept && alone && who[0] === me) return alone;

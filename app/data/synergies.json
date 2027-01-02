@@ -85,7 +85,7 @@
   {"a": "Vi", "b": "Galio", "power": 3, "why": "Vi áp sát bằng R, Galio dùng R bay theo"},
   {"a": "Vi", "b": "Orianna", "power": 3, "why": "Orianna đặt quả cầu lên Vi, dùng R khi Vi áp sát"},
   {"a": "Diana", "b": "Orianna", "power": 3, "why": "Orianna đặt quả cầu lên Diana, dùng R khi Diana áp sát"},
-  {"a": "Fiddlesticks", "b": "Miss Fortune", "power": 2, "why": "cùng gây sát thương diện rộng"},
+  {"a": "Fiddlesticks", "b": "Miss Fortune", "power": 2, "why": "Fiddlesticks làm cả nhóm hoảng sợ bằng R, Miss Fortune nối R"},
   {"a": "Fiddlesticks", "b": "Galio", "power": 3, "why": "Fiddlesticks mở giao tranh, Galio dùng R bay theo"},
   {"a": "Zed", "b": "Shen", "power": 2, "why": "Shen dùng R bảo vệ Zed khi áp sát"},
   {"a": "Skarner", "b": "Yasuo", "power": 1, "why": "Skarner giữ chân mục tiêu cho Yasuo"},

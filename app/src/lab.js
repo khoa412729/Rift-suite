@@ -6,7 +6,7 @@ import {combos} from './why.js';
 import {armed, cast, coreOf, keep} from './tell.js';
 import {known} from '../../lab/unit.js';
 import {swings} from '../../lab/role.js';
-import {cageOf, hookOf, followOf, latchOf, setOf, trapOf, zoneOf} from '../../lab/lane.js';
+import {cageOf, duskOf, hookOf, followOf, latchOf, setOf, streamOf, trapOf, zoneOf} from '../../lab/lane.js';
 
 /** Khống chế làm mất hoàn toàn quyền điều khiển, ngắt được chiêu đang vận. Trói và giam thì không ngắt được. */
 const STOPS = ['suppress', 'stasis', 'banish', 'knockup', 'stun', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'pull', 'push'];
@@ -61,6 +61,10 @@ const hitter = (data, n) => has(data, n, 'attacks') || Boolean(data.core) && kno
 const flying = (data, n) => (has(data, n, 'dashes') || kit(data, n).some(([s, f]) => s !== 'P' && s !== 'R' && f.has('blink'))) && !has(data, n, 'front') && (has(data, n, 'dps') || has(data, n, 'burst'));
 
 /** Chiêu khống chế phải chuẩn bị trước vài giây: đặt thành vùng, hay đánh dấu rồi chờ. */
+/** Chiêu phải vận ở chỗ khuất rồi mới khống chế được thì tới muộn, không dùng để ngắt chiêu (Fiddlesticks). */
+const duskKey = (data, n) => data.core && known(coreOf(data), n) ? duskOf(coreOf(data), n)?.ult ?? null : null;
+/** Chiêu giữ mục tiêu trong tầm để đứng vận chiêu chính: còn chiêu khác ngắt được thì để dành chiêu này. */
+const lureKey = (data, n) => data.core && known(coreOf(data), n) ? streamOf(coreOf(data), n, Object.keys(data.builds[n] ?? {})[0])?.lure ?? null : null;
 const plantOf = (data, n) => data.core && known(coreOf(data), n) ? zoneOf(coreOf(data), n)?.key ?? null : null;
 /** Những khống chế gỡ được. Hất tung thì chỉ tự gỡ được cho mình. */
 const FREED = ['stun', 'root', 'charm', 'fear', 'taunt', 'sleep', 'polymorph', 'suppress'];
@@ -71,14 +75,14 @@ const jail = (data, n) => data.core ? cageOf(coreOf(data), n) : null;
 const laid = (data, n) => data.core?.champions[n] ? trapOf(coreOf(data), n)?.key ?? null : null;
 // Chiêu thường của địch thì ngắt bằng chiêu thường, giữ chiêu cuối cho việc lớn hơn. Vùng phải đặt trước vài giây thì không kịp ngắt.
 const RULES = [
-  {id: 'stop', w: 0.5, by: (d, a, b) => { const rows = [...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))].filter(([s]) => s !== plantOf(d, a)), cheap = slots(d, b, ['channel']).includes('R') ? [] : rows.filter(([s, f]) => s !== 'R' && !f.has('cond')); return top(cheap.length ? cheap : rows, 1); }, vs: (d, b) => slots(d, b, ['channel'])},
+  {id: 'stop', w: 0.5, by: (d, a, b) => { const rows = [...locksOf(d, a, {kinds: [...STOPS, 'silence'], not: ['cond']}), ...locksOf(d, a, {kinds: STOPS, not: ['hit']}).filter(([, f]) => f.has('cond'))].filter(([s]) => s !== plantOf(d, a) && s !== duskKey(d, a)).filter(([s], _, l) => l.length < 2 || s !== lureKey(d, a)), cheap = slots(d, b, ['channel']).includes('R') ? [] : rows.filter(([s, f]) => s !== 'R' && !f.has('cond')); return top(cheap.length ? cheap : rows, 1); }, vs: (d, b) => slots(d, b, ['channel'])},
   {id: 'guard', w: 0.6, by: (d, a) => slots(d, a, ['guard']), vs: (d, b) => top(locksOf(d, b))},
   {id: 'ground', w: 0.7, by: (d, a) => slots(d, a, ['ground'], ['cond']), vs: (d, b) => slots(d, b, ['dash'], ['unstoppable', 'untouchable']).filter(s => s !== 'P').slice(0, 2)},
   {id: 'deny', w: 0.8, by: (d, a) => slots(d, a, DENY), vs: () => [], ok: (d, a, b) => hitter(d, b)},
   {id: 'wall', w: 0.4, by: (d, a) => slots(d, a, ['wall']), vs: shotsOf},
   {id: 'immune', w: 0.6, by: (d, a) => slots(d, a, ['immune']), vs: (d, b) => orPassive(d, b, top(locksOf(d, b, {not: []})))},
   {id: 'cleanse', w: 0.6, by: (d, a) => slots(d, a, ['cleanse']), vs: (d, b, a) => orPassive(d, b, top(locksOf(d, b, {not: ['push', 'pull', ...slots(d, a, ['ally']).length ? ['knockup'] : []], kinds: FREED})), FREED)},
-  {id: 'evade', w: 0.35, by: (d, a) => kit(d, a).filter(([s, f]) => f.has('untouchable') && !(s === 'R' && f.has('dash'))).map(([s]) => s).slice(0, 1), vs: (d, b) => top(locksOf(d, b).filter(([s, f]) => !f.has('trap') && ![jail(d, b), laid(d, b)].includes(s)), 1)},
+  {id: 'evade', w: 0.35, by: (d, a) => kit(d, a).filter(([s, f]) => f.has('untouchable') && !(s === 'R' && f.has('dash'))).map(([s]) => s).slice(0, 1), vs: (d, b) => top(locksOf(d, b).filter(([s, f]) => !f.has('trap') && ![jail(d, b), laid(d, b), duskKey(d, b)].includes(s)), 1)},
   {id: 'hold', w: 0.5, by: (d, a) => slots(d, a, ['lock']), vs: () => [], ok: (d, a, b) => flying(d, b)},
   {id: 'outlast', w: 0.5, by: (d, a) => slots(d, a, ['undying']), vs: (d, b) => slots(d, b, ['finish'])},
   {id: 'far', w: 0.4, by: (d, a) => slots(d, a, ['far']), vs: () => [], ok: (d, a, b) => has(d, b, 'ranged') && (has(d, b, 'dps') || has(d, b, 'burst') || has(d, b, 'poke'))},

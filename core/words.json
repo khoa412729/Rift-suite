@@ -298,6 +298,7 @@
  "netted": "trúng chiêu này thì nội tại có `farhit` bắn được ngay từ xa gấp đôi",
  "slam": "khống chế chỉ có khi đẩy mục tiêu trúng tường",
  "both": "trúng cả đồng đội lẫn địch",
+ "unseen": "ra chiêu lúc địch chưa nhìn thấy mình thì chiêu này làm hoảng sợ chừng này giây",
  "tire": "hết tác dụng thì chính mình bị làm chậm: chỉ dùng khi một lượt chạy đủ tới nơi",
  "primed": "khống chế chỉ có khi mục tiêu vừa dính một chiêu khác của chính mình, là chiêu có `prime`",
  "prime": "chiêu mồi: trúng mục tiêu, hoặc đặt sẵn, thì chiêu có `primed` mới khống chế",

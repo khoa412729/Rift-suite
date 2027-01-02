@@ -71,7 +71,7 @@ const guards = (core, draft, foe) => { const to = clashPlan(core, draft)?.answer
 function openerFace(core, draft, foe) {
   const p = openPlan(core, draft, foe);
   if (!p) return [];
-  return [p.halt && (p.halt.bow ? HOLDS.bow(p.halt) : p.halt.by === 'R' ? HOLDS.recast(p.halt) : HOLDS.halt(p.halt)), p.bar && SPOIL.immune(p.bar, p.pin.load ? STORED[p.pin.kind] : p.pin.key)].filter(Boolean);
+  return [p.halt && (p.halt.bow ? HOLDS.bow(p.halt) : p.halt.by === 'R' ? HOLDS.recast(p.halt) : HOLDS[p.again ? 'halt' : 'keep'](p.halt)), p.bar && SPOIL.immune(p.bar, p.pin.load ? STORED[p.pin.kind] : p.pin.key)].filter(Boolean);
 }
 /** Rời người đang bám để đánh một đòn: tướng địch này cho phép lúc nào. */
 const outLine = (p, foe) => p.kills ? `Không rời ${p.host} khi ${foe} ở gần: ${foe} hạ gục bạn rất nhanh.` : p.leave ? `Chỉ rời ${p.host} khi ${foe} đã dùng ${p.leave.key}.` : `${foe} khó bắt được bạn: có thể rời ${p.host} đánh một đòn khi chỉ có ${foe} ở gần.`;
@@ -116,7 +116,7 @@ const yours = (key, said) => said.includes(key) ? `${key} của bạn` : key;
 /** Chờ địch dùng xong những chiêu nào. */
 const past = (t, ...keys) => { const l = [...new Set(keys.filter(Boolean))]; return l.length ? ` khi ${t} đã dùng ${l.join(' và ')}` : ''; };
 /** Đang mạnh với bộ chiêu dồn sát thương từ xa. */
-function castLine({target: t, thin, tool, pin, flee, mind, bar, gone, comes, sturdy, renew, second, fed}, trail) {
+function castLine({target: t, thin, tool, dusk, pin, flee, mind, bar, gone, comes, sturdy, renew, second, fed}, trail) {
   const how = pin ? `${pin.load ? 'tích sẵn nội tại, ' : ''}dùng ${cast(pin)} ${VERB[pin.kind]}${NEXT(pin.kind, pin.prime)}` : 'dồn chiêu ngay khi vào tầm';
   if (!thin) return trail ? `Dọn lính dưới trụ bằng ${tool}, dồn chiêu vào ${t} khi ${t} tiến quá sâu.` : `Vây trụ cùng đội, dùng ${tool} lên ${t} mỗi khi ${t} ra dọn lính${sturdy ? `, không đứng trước ${sturdy}` : ''}.`;
   // Giao tranh dặn giữ khống chế chờ chính người này lao vào thì không bảo đi bắt.
@@ -124,6 +124,7 @@ function castLine({target: t, thin, tool, pin, flee, mind, bar, gone, comes, stu
   if (comes && pin && !trail && !renew) return brief(`Không cần đuổi theo ${t}: chờ ${t} lao vào${late}, ${how}, sau đó lấy trụ hoặc Rồng.`, `Không cần đuổi theo ${t}: chờ ${t} lao vào${late}, ${how}.`, `Không cần đuổi theo ${t}: chờ ${t} lao vào${late} rồi mới dồn chiêu.`);
   const start = trail ? `${hunt(t, fed)} khi ${t} đi lẻ hoặc tiến quá sâu` : `${fed ? hunt(t, fed) : `Chủ động bắt ${t}`}${past(t, bar ?? flee, mind)}`;
   if (renew && second) return brief(`${start}: ${how}, hạ gục xong ${renew} hồi lại ngay, dùng ${renew} chuyển sang ${second}.`, `${start}, hạ gục xong ${renew} hồi lại ngay, dùng ${renew} chuyển sang ${second}.`);
+  if (dusk) return brief(`${start}: nấp ở bụi cỏ, dùng ${yours(dusk.by, [bar ?? flee, mind])} lúc ${t} chưa thấy bạn rồi duy trì ${yours(dusk.stream, [bar ?? flee, mind])}.`, `${start}: dùng ${yours(dusk.by, [bar ?? flee, mind])} từ bụi cỏ rồi duy trì ${yours(dusk.stream, [bar ?? flee, mind])}.`, `${start}: ${how}.`);
   return brief(`${start}: ${how}, sau đó lấy trụ hoặc Rồng.`, `${start}: ${how}.`);
 }
 /** Đang mạnh với bộ chiêu gây sát thương đều từ xa: vẫn phải giữ chiêu thoát. */

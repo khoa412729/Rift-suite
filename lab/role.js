@@ -60,7 +60,7 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
   const sure = f => some(f, 'unstoppable') ? 1.15 : 1, leaps = [{far: own.some(({f}) => most(f, 'ms') >= 40) ? 550 : 0, safe: 1}, ...kit.filter(({f}) => goes(f) && !some(f, 'ally') || some(f, 'unstoppable')).map(({f}) => ({far: Math.min(1100, f.range ?? 450), safe: sure(f)}))];
   const arrive = Math.max(0, ...own.filter(({key, f}) => (goes(f) || some(f, 'untouchable')) && !(key === 'R' && some(f, 'ally'))).map(({key, f}) => Math.min(1000, f.range ?? 450) * (key === 'R' ? 0.8 : 1) * (some(f, 'aimed', 'unstoppable', 'blink') ? 1.2 : 1)));
   // Tướng đánh gần gây nhiều sát thương, không có chiêu nào cho đồng đội: khống chế dùng để hạ mục tiêu, ít khi giữ lại cho người khác.
-  const lone = m.near && harm > CARRY && !own.some(({f}) => some(f, 'ally', 'mend'));
+  const brave = clamp(entry / STURDY, 0.55, 1.4), lone = m.near && harm > CARRY && !own.some(({f}) => some(f, 'ally', 'mend'));
   return {
     // Sát thương lên tướng đỡ đòn đã đủ giáp, và phần giữ được so với khi đánh mục tiêu mỏng: cao nhờ sát thương chuẩn, theo máu hoặc xuyên giáp.
     grind: (hard.p + hard.m + hard.t) * (m.near ? 0.85 : 1), pierce: (hard.p + hard.m + hard.t) / harm,
@@ -71,11 +71,12 @@ export const amounts = (now, name, lane) => { const core = moved(now, name, lane
     // Khống chế cần kết liễu không có ở đầu giao tranh, dù sát thương trang bị thay đổi.
     open: Math.max(0, ...own.filter(({f}) => !some(f, 'needsAir', 'proc') && !(some(f, 'finish') && some(f, 'cond'))).map(k => {
       const {key, f} = k, self = Math.min(1300, f.range ?? 300);
-      return opens(kit, k) * (some(f, 'group') ? 1.4 : 1) * (key === 'R' ? 1.25 : 1) * Math.max(self * sure(f), ...leaps.map(l => Math.min(1200, l.far + self * 0.4) * Math.max(l.safe, sure(f))));
-    })) * clamp(entry / STURDY, 0.55, 1.4),
+      // Ra chiêu từ chỗ địch chưa nhìn thấy thì không phải hứng đòn trên đường vào.
+      return opens(kit, k) * (some(f, 'group') ? 1.4 : 1) * (key === 'R' ? 1.25 : 1) * Math.max(self * sure(f), ...leaps.map(l => Math.min(1200, l.far + self * 0.4) * Math.max(l.safe, sure(f)))) * (some(f, 'unseen') ? Math.max(1, brave) : brave);
+    })),
     guard: own.reduce((s, {key, f}) => {
       const aid = some(f, 'ally') ? 0.1 + (some(f, 'save') ? 1.5 : 0) + (some(f, 'guard', 'cleanse', 'immune') ? 1 : 0) + (some(f, 'shield', 'mshield') ? 0.8 : 0) + (some(f, 'mend') ? 0.6 : 0) + (some(f, 'untouchable', 'stasis') ? 0.8 : 0) : some(f, 'mend') ? 0.6 : 0;
-      const stop = some(f, ...HARD, 'push') ? (some(f, 'aimed', 'group') ? 0.5 : 0.35) * Math.min(1.3, 14 / coolOf(f, key)) : some(f, 'root', 'pull', 'ground') ? 0.3 : 0;
+      const stop = some(f, 'unseen') ? 0 : some(f, ...HARD, 'push') ? (some(f, 'aimed', 'group') ? 0.5 : 0.35) * Math.min(1.3, 14 / coolOf(f, key)) : some(f, 'root', 'pull', 'ground') ? 0.3 : 0;
       return s + aid * (key === 'R' ? 0.8 : 1) + (some(f, 'wall') ? 0.8 : 0) + stop * (some(f, 'cond') ? 0.4 : 1) * (lone ? 0.6 : 1);
     }, 0) - (rush > CARRY * 0.75 ? 0.6 : 0),
     grip: m.locks.reduce((s, l) => s + l.w, 0),

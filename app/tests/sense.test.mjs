@@ -1082,3 +1082,24 @@ test('chiêu cuối đã giữ cho người áp sát thì không dặn cách dù
   }
   assert.ok(n > 0);
 });
+test('Fiddlesticks: chiêu cuối đi từ chỗ khuất, không bao giờ bị giữ để ngắt chiêu hay để né', () => {
+  let lead = 0, turn = 0, wait = 0;
+  for (const x of drafts('Fiddlesticks', 'jungle', 60)) {
+    const text = ready(x);
+    assert.doesNotMatch(text, /(?:^|[.,:;] |bạn )[Gg]iữ chiêu cuối (?:của bạn )?để|dùng chiêu cuối (?:của bạn )?để né/m, x.id);
+    // Chiêu 1 mở đường cho chiêu 2, chiêu 3 còn rảnh để ngắt: không dặn giữ cả chiêu 1 để ngắt ai.
+    assert.doesNotMatch(text, /(?:^|[.,:;] |bạn )[Gg]iữ chiêu 1 để ngắt/m, x.id);
+    if (/^Nấp cạnh/m.test(text)) { turn++; assert.doesNotMatch(text, /giữ khoảng cách tối đa|Giữ khoảng cách với/, x.id); }
+    if (/Mở giao tranh bằng chiêu cuối từ chỗ khuất, nhắm vào/.test(text)) { lead++; assert.doesNotMatch(text, /giữ khoảng cách tối đa/, x.id); }
+    if (/Khi [^,.]+ mở giao tranh[^,.]*, vận chiêu cuối/.test(text)) wait++;
+  }
+  assert.ok(lead > 3 && turn > 3 && wait > 3, `${lead} ${turn} ${wait}`);
+});
+test('gặp Fiddlesticks: cắm mắt chỗ khuất, không dặn ngắt hay né chiêu cuối đã vận xong từ xa', () => {
+  let n = 0;
+  for (const me of ['Ahri', 'Ashe', 'Darius']) for (const x of drafts(me, me === 'Ahri' ? 'mid' : me === 'Ashe' ? 'dragon' : 'baron', 40)) {
+    const d = {...x, enemies: {...x.enemies, jungle: 'Fiddlesticks'}}; if (Object.values(x.allies).includes('Fiddlesticks') || Object.entries(x.enemies).some(([l, f]) => l !== 'jungle' && f === 'Fiddlesticks')) continue;
+    const text = ready(d); assert.doesNotMatch(text, /ngắt chiêu cuối của Fiddlesticks|né chiêu cuối của Fiddlesticks|Đứng ngoài tầm chiêu cuối của Fiddlesticks/, x.id); if (/Fiddlesticks.*chỗ khuất|[Cc]ắm mắt.*Fiddlesticks/.test(text)) n++;
+  }
+  assert.ok(n > 20, String(n));
+});

@@ -1,7 +1,7 @@
 // Đấu một với một ở đường hoặc trong rừng: chiêu chính của mình là gì, địch làm chiêu đó trượt hay mất tác dụng bằng chiêu nào,
 // chiêu nào của địch đáng tránh nhất và mình né được không. Trả về kết luận kèm nguyên nhân, không viết câu.
 import {attaches} from './aid.js';
-import {once, known, kitOf, most, mid, unit, damageValue, usualOf} from './unit.js';
+import {once, known, kitOf, most, mid, stalls, unit, damageValue, usualOf} from './unit.js';
 import {role} from './role.js';
 import {HARD, LOCK, PRIMED, isFrontline, isThin, lands, lasts, leansOnAttacks, sprints, trouble} from './fight.js';
 
@@ -119,7 +119,7 @@ export function rallyPlan(core, {me, lane, allies}) {
 /** Đẩy lùi hay khống chế bắn từ xa của xạ thủ ngắt được chiêu cuối mà đối thủ cùng đường phải đứng yên để dùng. */
 export function stallPlan(core, me, lane, across) {
   const pin = known(core, me) && unit(core, me, []).range >= FAR && role(core, me, lane).magic < 0.5 ? basic(kitOf(core, me)).find(({f}) => has(f, 'push', ...HARD) && has(f, 'shot') && !has(f, 'cond', 'trap', 'first', 'primed')) : null;
-  const who = pin && across.find(n => known(core, n) && !attaches(core, n) && (f => has(f, 'channel') && has(f, 'group') && f.damage.length && !most(f, 'ms'))(kitOf(core, n).at(-1).f));
+  const who = pin && across.find(n => known(core, n) && !attaches(core, n) && (f => stalls(f) && has(f, 'group') && f.damage.length && !most(f, 'ms'))(kitOf(core, n).at(-1).f));
   return who ? {who, key: 'R', by: pin.key, wall: has(pin.f, 'bolt') ? basic(kitOf(core, who)).find(({f}) => has(f, 'wall', 'reflect'))?.key ?? null : null} : null;
 }
 /** Chiêu thường đưa một tướng ra khỏi chỗ đang đứng mà không cần trúng ai: lướt, biến mất, tàng hình, hoặc chạy nhanh hẳn lên. `self`: hỏi cho chính mình, khi đó chiêu chỉ tới được chỗ đồng đội không tính, vì không phải lúc nào cũng có đồng đội đứng đúng chỗ. Tàng hình phải đủ điều kiện mới có (`cond`) thì chỉ còn trông vào phần chạy nhanh. */
@@ -393,10 +393,19 @@ const holdOf = (core, who) => basic(kitOf(core, who)).filter(({f}) => !has(f, 'n
   const kind = Object.keys(LOCK).filter(k => has(f, k)).sort((a, b) => LOCK[b] - LOCK[a])[0] ?? null, long = (f.effects.slow ?? []).some(e => !e.for || mid(e.for) >= 1), sure = (has(f, 'aimed') ? 1 : key === tugOf(core, who) ? 0.85 : has(f, 'dash') && !has(f, 'recoil') ? 0.9 : has(f, 'shot', 'trap') ? 0.6 : 0.7) * (has(f, 'cond') ? 0.4 : has(f, 'primed') ? PRIMED : 1);
   return {key, kind, ...primed(core, who, key), w: kind ? LOCK[kind] * Math.min(1.5, lasts(f, kind)) * sure : has(f, 'ally') || !long ? 0 : most(f, 'slow') / 100 * sure * 0.6 * (f.damage.some(d => d.when[0] === 'n') ? TOUCH : 1)};
 }).filter(x => x.w >= 0.1).sort((a, b) => b.w - a.w)[0] ?? null;
+/** Ra chiêu lúc địch chưa nhìn thấy mình thì làm hoảng sợ: mở đầu bằng chiêu thường nào với xa nhất (`by`, `wide`: trúng cả nhóm), và chiêu cuối vận ở chỗ khuất rồi mới tới nơi (`ult`). */
+export const duskOf = (core, me) => once(core, `dusk ${me}`, () => {
+  const kit = known(core, me) ? kitOf(core, me).filter(({f}) => has(f, 'unseen')) : [], [by] = basic(kit).filter(({f}) => !has(f, 'channel')).sort((a, b) => (b.f.range ?? 0) - (a.f.range ?? 0));
+  return kit.length ? {by: by?.key ?? null, wide: Boolean(by) && has(by.f, 'group'), kind: 'fear', ult: kit.find(({key, f}) => key === 'R' && has(f, 'windup'))?.key ?? null} : null;
+});
 /** Khống chế để gank: có loại tích sẵn ở nội tại thì đó là loại chắc nhất. */
 const gripOf = (core, who) => { const load = loadOf(core, who); return load ? {key: load.sure, kind: load.kind, load: true, w: LOCK[load.kind] * lasts(kitOf(core, who)[0].f, load.kind)} : holdOf(core, who); };
 /** Mình đi rừng và tới gank đường `side`: khống chế ai (`prey`), bằng chiêu nào, chiêu nào của địch phải chờ (`stop`: khiên hay tường của người chặn được, `slip`: chiêu thoát của mục tiêu), còn lượt sau hay không (`again`), ai trong đường đó gây sát thương nối tiếp (`mate`), ai có khống chế chắc trúng để dùng trước chiêu phải bắn trúng của mình (`lead`), chiêu câm lặng của mình dùng trước để khỏi chờ chiêu thoát (`hush`). Không có khống chế cứng thì trả về null. */
-export const raidPlan = (core, draft, side) => raidOf(core, draft, side, known(core, draft.me) ? (x => x?.kind ? x : spurGrip(core, draft.me) ?? dragOf(core, draft.me) ?? x)(gripOf(core, draft.me)) : null);
+export function raidPlan(core, draft, side) {
+  const plan = raidOf(core, draft, side, known(core, draft.me) ? (x => x?.kind ? x : spurGrip(core, draft.me) ?? dragOf(core, draft.me) ?? x)(gripOf(core, draft.me)) : null), dusk = plan && duskOf(core, draft.me);
+  // Gank từ chỗ khuất tầm nhìn: những ai trong đường đó cùng hoảng sợ, và chiêu chính phải đứng duy trì ngay sau đó.
+  return dusk ? {...plan, dusk: {...dusk, on: (side === 'dragon' ? ['dragon', 'support'] : [side]).map(l => draft.enemies[l]).filter(n => n && known(core, n) && !attaches(core, n)), stream: streamOf(core, draft.me, draft.lane)?.key ?? null}} : plan;
+}
 /** Không khống chế được ai nhưng có chiêu lướt hồi lại nhờ dấu: gank bằng chiêu đặt dấu rồi lướt tới. */
 const spurGrip = (core, me) => { const x = spurOf(core, me); return x && {key: x.go, prime: x.by, kind: null, spur: true}; };
 function raidOf(core, {me, allies, enemies}, side, hold) {
