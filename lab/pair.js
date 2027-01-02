@@ -9,7 +9,7 @@ const SURE = l => !l.cond && l.key !== 'P';
 
 function oneWay(core, a, b) {
   const x = measure(core, a), y = measure(core, b), p = role(core, a), q = role(core, b), ka = kitOf(core, a), kb = kitOf(core, b), out = [];
-  const add = (id, w, by = null, to = null, how = null, more = {}) => { if (w >= 0.3) out.push({id, w, who: [a, b], by, to, how, ...more}); }, my = (...w) => ka.find(k => w.every(z => has(k.f, z))), its = (...w) => kb.find(k => w.every(z => has(k.f, z)));
+  const oath = key => Boolean(key) && has(ka.find(k => k.key === key).f, 'oath'), add = (id, w, by = null, to = null, how = null, more = {}) => { if (w >= 0.3) out.push({id, w, who: [a, b], by, to, how, ...oath(by) && {oath: true}, ...more}); }, my = (...w) => ka.find(k => w.every(z => has(k.f, z))), its = (...w) => kb.find(k => w.every(z => has(k.f, z)));
   // Chiêu chỉ nhảy về đồng đội (`ally`) không đưa mình tới gần địch.
   const locks = x.locks.filter(SURE), ways = x.moves.filter(m => !m.ally), dash = ways.find(m => m.key !== 'R') ?? ways[0], comes = x.near && dash ? ramp(Math.max(p.reach, p.open), 0.5, 0.8) : 0, ult = kb[4].f;
   // Một chiêu có thể vừa hất tung vừa choáng. Xét đủ hiệu ứng dù chỉ giữ một loại khi tính thời gian khống chế.
@@ -42,16 +42,16 @@ function oneWay(core, a, b) {
   if (zone && !zone.hex && crowd) add('plant', 2 * ramp(p.open, 0.35, 0.7) * (crowd.key === 'R' && !brief(crowd) ? 1 : 0.8), crowd.key, zone.key, zone.kind, primed(core, a, crowd.key));
   const escort = its('escort', 'ally') ?? (has(ult, 'ally') && has(ult, 'knockup') && !has(ult, 'save') ? kb[4] : null);
   if (escort && comes) add('escort', 2 * comes, dash.key, escort.key, has(escort.f, 'save') ? 'save' : 'join');
-  // Giữ chân trước để chiêu giữ chân khó trúng của đồng đội chắc chắn trúng.
+  // Giữ chân trước để chiêu giữ chân khó trúng của đồng đội chắc chắn trúng. Bẫy thường phải đặt sẵn (`laid`) nên chỉ nối theo, không mở đầu.
   // Không có chiêu chắc tay thì khống chế phải đủ điều kiện mới có vẫn tính khi đủ dài, nhưng kém hơn.
-  const chain = kb.find(({key, f}) => key !== 'P' && has(f, 'root') && has(f, 'trap', 'shot') && has(f, 'trap', 'cond')), first = locks.filter(l => l.kind !== 'push').sort((m, n) => n.w - m.w)[0], maybe = first ?? x.locks.filter(l => l.kind !== 'push' && l.w >= 0.35).sort((m, n) => n.w - m.w)[0];
+  const laid = l => l.key !== 'R' && has(ka.find(k => k.key === l.key).f, 'trap'), chain = kb.find(({key, f}) => key !== 'P' && has(f, 'root') && has(f, 'trap', 'shot') && has(f, 'trap', 'cond')), first = locks.filter(l => l.kind !== 'push' && !laid(l)).sort((m, n) => n.w - m.w)[0], maybe = first ?? x.locks.filter(l => l.kind !== 'push' && l.w >= 0.35 && !laid(l)).sort((m, n) => n.w - m.w)[0];
   // Khống chế tầm gần của người có chiêu móc chỉ với tới sau khi đã kéo.
   const hook = hookOf(core, a), via = l => hook?.then?.key === l.key ? {hook: hook.key} : primed(core, a, l.key);
   // Khống chế chắc duy nhất là chiêu cuối mà có chiêu móc thì nối ngay theo chiêu móc: dùng được từ đầu trận, người bị kéo cũng không né được.
   const reel = maybe?.key === 'R' && hook && !hook.then;
   if (maybe && chain) add('chain', 2.5 * Math.min(1, 0.5 + maybe.w / 2) * (first ? 1 : 0.6) * (has(chain.f, 'trap') ? 1 : 0.65), reel ? null : maybe.key, chain.key, has(chain.f, 'trap') ? 'trap' : 'root', reel ? {hook: hook.key} : {...setOf(core, a, maybe.key) && {zone: setOf(core, a, maybe.key)}, ...maybe.kind === 'stasis' && {still: true}, ...farHit(core, b, chain.key) && {far: true}, ...via(maybe)});
   // Chiêu mạnh lên khi mục tiêu đang bị làm chậm hoặc đang bị trói: chậm thành trói, trói thành choáng.
-  const rise = kb.find(({f}) => has(f, 'root') && has(f, 'stun') && has(f, 'cond')), bind = x.locks.find(l => l.kind === 'root' && !l.cond);
+  const rise = kb.find(({f}) => has(f, 'root') && has(f, 'stun') && has(f, 'cond')), bind = x.locks.find(l => l.kind === 'root' && !l.cond && !laid(l));
   // Làm chậm thì gần như tướng nào cũng có: chỉ tính chiêu chắc chắn trúng hoặc làm chậm thật nặng, và đủ một giây để chiêu nối tiếp tới nơi.
   const drag = ka.filter(k => (k.f.effects.slow ?? []).some(e => !e.for || mid(e.for) >= 1) && most(k.f, 'slow') >= (k.key === 'P' || has(k.f, 'aimed') ? 20 : 45)).sort((m, n) => (m.key === 'R') - (n.key === 'R') || most(n.f, 'slow') - most(m.f, 'slow'))[0];
   if (rise && bind) add('deepen', 2, bind.key, rise.key, 'stun', primed(core, a, bind.key));
@@ -79,5 +79,5 @@ function oneWay(core, a, b) {
   if (first && first.kind !== 'stasis' && comes) add('hold', 1.6 * ramp(p.grip, 0.5, 0.85) * ramp(q.harm, 0.55, 0.85) * Math.max(ramp(q.burst, 0.4, 0.8), ramp(q.reach, 0.3, 0.7)), first.key, null, q.near && q.reach > q.burst ? 'reach' : 'burst', via(first));
   return out;
 }
-/** Những chỗ ăn khớp của hai tướng, mạnh nhất đứng trước. `who[0]` là người tạo điều kiện bằng chiêu `by`, `who[1]` là người hưởng lợi bằng chiêu `to`; `how` nói rõ hơn cách ăn khớp; `bound`: chỉ có giữa hai người đi cùng đường, vì chiêu này chỉ dùng được với một đồng đội đã chọn từ đầu trận (`oath`). */
+/** Những chỗ ăn khớp của hai tướng, mạnh nhất đứng trước. `who[0]` là người tạo điều kiện bằng chiêu `by`, `who[1]` là người hưởng lợi bằng chiêu `to`; `how` nói rõ hơn cách ăn khớp; `bound`: chỉ có giữa hai người đi cùng đường, vì chiêu này chỉ dùng được với một đồng đội đã chọn từ đầu trận (`oath`). `oath`: `by` là chiêu như vậy, người đi cùng đường chính là người được đưa vào địch. */
 export const pair = (core, a, b) => !known(core, a) || !known(core, b) || a === b ? [] : once(core, `pair ${[a, b].sort().join('|')}`, () => { const [x, y] = [a, b].sort(); return [...oneWay(core, x, y), ...oneWay(core, y, x)].sort((p, q) => q.w - p.w); });

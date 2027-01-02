@@ -50,10 +50,13 @@ export const PRIMED = 0.5;
 export const lands = f => (f.has.has('aimed') ? 1 : f.has.has('shot') ? f.has.has('first') ? 0.7 : 0.8 : f.has.has('trap') ? 0.6 : 0.85) * (f.has.has('cond') || f.has.has('proc') || f.has.has('needsAir') ? 0.4 : f.has.has('primed') ? PRIMED : 1);
 export const lasts = (f, kind) => Math.max(0, ...(f.effects[kind] ?? []).map(e => e.terms.length ? mid(e.terms[0].v) : 0)) || (kind === 'push' || kind === 'pull' ? 0.8 : 1);
 
-/** Chiêu của `foe` cản trở `me`, nặng nhất đứng trước. `group`: lock là khống chế, deny là làm đòn đánh mất tác dụng, last là không thể hạ gục. */
-export function trouble(core, me, foe) {
+/** Chiêu chỉ dùng được với đồng đội đã kết ước (`oath`) cần có người đi cùng đường Rồng: đi đường khác thì coi như không có ai để dùng. Chưa biết đường thì vẫn tính. */
+export const sworn = (f, lane) => !f.has.has('oath') || !lane || BOT.includes(lane);
+/** Chiêu của `foe` cản trở `me`, nặng nhất đứng trước. `group`: lock là khống chế, deny là làm đòn đánh mất tác dụng, last là không thể hạ gục. `lane`: đường của `foe`. */
+export function trouble(core, me, foe, lane = null) {
   if (!known(core, me) || !known(core, foe)) return [];
-  return obstacles(core, foe, leansOnAttacks(core, me));
+  const kit = kitOf(core, foe);
+  return obstacles(core, foe, leansOnAttacks(core, me)).filter(x => sworn(kit.find(k => k.key === x.key).f, lane));
 }
 
 // Khống chế do bộ chiêu của địch quyết định. Chỉ nhóm chặn đòn đánh phụ thuộc vào lối đánh của mình.

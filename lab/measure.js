@@ -52,6 +52,7 @@ export const measure = (now, name, lane) => { const core = moved(now, name, lane
   const moves = own.filter(({f}) => MOVE.some(w => f.has.has(w))).map(({key, f}) => ({key, range: f.range ?? 450, free: !['aimed', 'needshit', 'unstoppable', 'back'].some(w => f.has.has(w)), firm: f.has.has('unstoppable'), ...f.has.has('ally') && {ally: true}}));
   return {
     name, kit, near, range: u.range, armor: u.armor, mr: u.mr, bulk: u.hp * (1 + (u.armor + u.mr) / 200), deal: dealt(activeStats(core, u), kit), locks, moves,
-    gap: near ? Math.max(0, ...moves.map(m => m.range)) : 0, slow: Math.max(0, ...kit.map(k => most(k.f, 'slow'))), stays: !moves.some(m => m.free),
+    // Chiêu chỉ nhảy về đồng đội (`ally`) không đưa mình tới gần địch.
+    gap: near ? Math.max(0, ...moves.filter(m => !m.ally).map(m => m.range)) : 0, slow: Math.max(0, ...kit.map(k => most(k.f, 'slow'))), stays: !moves.some(m => m.free),
   };
 }); };

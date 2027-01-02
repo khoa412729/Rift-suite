@@ -1,5 +1,5 @@
 // Viết kết luận của Lab thành lý do chọn và cấm. Câu nào cũng ứng với một kết luận của lab/meet.js hoặc lab/team.js; không tự thêm lời khuyên.
-import {join} from './base.js';
+import {BOT, facing, join} from './base.js';
 import {cast, coreOf} from './tell.js';
 import {role} from '../../lab/role.js';
 import {LOCK} from '../../lab/fight.js';
@@ -93,9 +93,13 @@ const WITH = {
 };
 /** Chiêu hồi máu phải đặt từ trước một lúc mới đủ tác dụng, như bùa của Bard. */
 const ripe = (data, who, key) => { const f = kitOf(coreOf(data), who).find(k => k.key === key)?.f; return f?.has.has('ripen') ? {ripe: most(f, 'ripen')} : null; };
-/** Những cách phối hợp của hai tướng, tốt nhất đứng trước. `you`: tướng của người chơi, được gọi là "bạn". `near`: hai người đi cùng đường; không thì bỏ cách chỉ có giữa hai người cùng đường. */
+/** Chiêu kéo đồng đội đã kết ước về rồi đưa vào địch: người đi cùng đường chính là người bị kéo và hất tung địch, không phải người dùng chiêu. */
+const thrown = ({id, by, to, how}, a, b) => `${a} dùng ${by} ${b === 'bạn' ? 'kéo bạn về rồi đưa bạn' : `đưa ${b}`} vào hất tung địch${id === 'hold' ? ` để ${b} dồn sát thương` : id === 'chain' && how === 'trap' ? `, ${b} đặt bẫy ${to} nối tiếp` : `, ${b} nối ${to}`}.`;
+/** Chiêu cần đồng đội đã kết ước (`oath`) thì người dùng phải đi đường Rồng hay hỗ trợ, đi đường khác thì không có ai để dùng. `seats`: đường của `a` và `b`. */
+const sworn = (x, a, seats) => !x.oath || !seats || (l => !l || BOT.includes(l))(seats[x.who[0] === a ? 0 : 1]);
+/** Những cách phối hợp của hai tướng, tốt nhất đứng trước. `you`: tướng của người chơi, được gọi là "bạn". `near`: hai người đi cùng đường, hoặc [đường của `a`, đường của `b`]; khác đường thì bỏ cách chỉ có giữa hai người cùng đường. */
 /** `alone`: cùng câu đó khi khống chế tầm gần của người có chiêu móc đã để dành cho người khác, nên sau khi kéo chỉ còn đồng đội nối tiếp. */
-export const combos = (data, a, b, you = null, near = true) => data.core ? pair(coreOf(data), a, b).filter(x => near || !x.bound).map(x => ({...x, ...x.id === 'peel' && x.by && ripe(data, x.who[0], x.by)})).map(x => { const say = y => upper(WITH[x.id](y.prime && y.by ? {...y, by: cast({key: y.by, prime: y.prime})} : y, ...x.who.map(n => n === you ? 'bạn' : n))); return {id: x.id, w: x.w, who: x.who, by: x.by, how: x.how, ...x.ripe && {ripe: x.ripe}, text: say(x), ...x.far && !x.hook && !x.still && {long: say({...x, long: true})}, ...x.hook && {alone: say({...x, by: null})}}; }) : [];
+export const combos = (data, a, b, you = null, near = true) => { const seats = Array.isArray(near) ? near : null, close = seats ? Boolean(seats[0]) && facing(...seats) : near; return data.core ? pair(coreOf(data), a, b).filter(x => close || !x.bound && sworn(x, a, seats)).map(x => ({...x, ...x.id === 'peel' && x.by && ripe(data, x.who[0], x.by)})).map(x => { const flung = close && x.oath && !x.bound, say = y => upper((flung ? thrown : WITH[x.id])(y.prime && y.by ? {...y, by: cast({key: y.by, prime: y.prime})} : y, ...x.who.map(n => n === you ? 'bạn' : n))); return {id: x.id, w: x.w, who: x.who, by: x.by, how: flung ? 'thrown' : x.how, ...x.ripe && {ripe: x.ripe}, text: say(x), ...x.far && !x.hook && !x.still && {long: say({...x, long: true})}, ...x.hook && {alone: say({...x, by: null})}}; }) : []; };
 /** `long`: câu đầy đủ hơn, chỉ dùng ở phần giao tranh, nói thêm trúng bẫy rồi thì được gì. */
 /** Câu phối hợp có mình (`me`), khi đã biết việc của từng chiêu trong giao tranh: chiêu có việc riêng (`once`) thì không nối theo đồng đội nữa, trả về null; khống chế tầm gần đang giữ cho người áp sát (`kept`) thì không nối sau chiêu móc; người phải đứng vận chiêu (`stream`) thì tận dụng lúc đồng đội khống chế cả nhóm. */
 export function bond({id, who, by, how, text, alone, long, ripe}, me, {once = null, stream = null, kept = false, lead = null, keep = null, ward = null} = {}) {
@@ -107,7 +111,7 @@ export function bond({id, who, by, how, text, alone, long, ripe}, me, {once = nu
   // Phần giao tranh đã bảo để đồng đội đó mở giao tranh trước (`lead`) thì không nói ngược lại là mình áp sát trước cho họ bay theo.
   if (lead && id === 'escort' && how === 'join' && who[0] === me && who[1] === lead) return null;
   // Sát thương đánh thức mục tiêu đang ngủ; đẩy lùi thì địch ra khỏi tầm.
-  if (stream && id === 'follow' && who[1] === me) return ['sleep', 'push'].includes(how) ? null : how === 'cage' ? `Duy trì ${stream} ngay khi ${who[0]} giam địch bằng ${by}: lúc đó địch khó ra khỏi tầm.` : ['root', 'pull', 'slow'].includes(how) ? `Duy trì ${stream} ngay khi ${who[0]} ${how === 'root' ? 'trói cả nhóm' : how === 'slow' ? 'làm chậm mạnh cả nhóm' : 'kéo địch vào một chỗ'} bằng ${by}: lúc đó địch khó ra khỏi tầm.` : `Duy trì ${stream} ngay khi ${who[0]} khống chế cả nhóm bằng ${by}: lúc đó địch khó ngắt được chiêu.`;
+  if (stream && id === 'follow' && who[1] === me) return ['sleep', 'push'].includes(how) ? null : how === 'thrown' ? `Duy trì ${stream} ngay khi ${who[0]} dùng ${by} đưa bạn vào hất tung địch: lúc đó địch khó ngắt được chiêu.` : how === 'cage' ? `Duy trì ${stream} ngay khi ${who[0]} giam địch bằng ${by}: lúc đó địch khó ra khỏi tầm.` : ['root', 'pull', 'slow'].includes(how) ? `Duy trì ${stream} ngay khi ${who[0]} ${how === 'root' ? 'trói cả nhóm' : how === 'slow' ? 'làm chậm mạnh cả nhóm' : 'kéo địch vào một chỗ'} bằng ${by}: lúc đó địch khó ra khỏi tầm.` : `Duy trì ${stream} ngay khi ${who[0]} khống chế cả nhóm bằng ${by}: lúc đó địch khó ngắt được chiêu.`;
   const word = w => new RegExp(`(?<![\\p{L}'])${w}(?![\\p{L}'])`, 'u'), mine = text.split(', ').filter(s => /bạn/i.test(s) || word(me).test(s)).join(' ');
   return who.includes(me) && [once].flat().some(k => k && word(k).test(mine)) ? null : long ?? text;
 }
@@ -132,7 +136,7 @@ export function doable(data, {me, lane}, foe, text) {
   return [text.slice(0, cut), ...rest].join('. ').replace(/\.?$/, '.');
 }
 /** Câu chỉ tả chiêu của địch hoặc điều sẽ xảy ra, không bảo phải làm gì. */
-const tells = (foe, s) => s.startsWith(`${foe} `) && !/: /.test(s) || /^(?:Đòn đánh|R) của bạn|^[^:,]{1,20} của bạn (?:dễ )?bị|^Khống chế không có tác dụng|^(?:Nội tại|[QWER]) của .* chặn/.test(s);
+const tells = (foe, s) => s.startsWith(`${foe} `) && !/: /.test(s) || /^Bạn đánh chậm lại khi trúng|^(?:Đòn đánh|R) của bạn|^[^:,]{1,20} của bạn (?:dễ )?bị|^Khống chế không có tác dụng|^(?:Nội tại|[QWER]) của .* chặn/.test(s);
 /** Các câu về một địch đang mạnh: không câu nào bảo phải làm gì thì thêm một việc làm được thật. */
 export function withDeed(data, {me}, foe, lines) {
   if (lines.some(l => l.split(FIRST).some(s => !tells(foe, s)))) return lines;

@@ -14,6 +14,10 @@ import {clashPlan, diversOf, fleeOf} from '../../lab/clash.js';
 import {makePlan, makePlay, whenFed} from '../src/play.js';
 import {lanesOf} from '../src/base.js';
 import {riverThreats} from '../../lab/epic.js';
+import {meet, against} from '../../lab/meet.js';
+import {pair} from '../../lab/pair.js';
+import {trouble} from '../../lab/fight.js';
+import {combos} from '../src/why.js';
 import {exits} from '../../lab/lane.js';
 import {kitOf} from '../../lab/unit.js';
 import {isThin} from '../../lab/fight.js';
@@ -951,4 +955,59 @@ test('nhiệm vụ đã nêu người phải đề phòng thì người khác kh
   let met = 0;
   for (const me of ['Caitlyn', 'Jinx']) for (const d of some(me, 'dragon', 40)) { const m = matchOf(d), {title, fight} = m.verdict; if (!/^(Giữ khoảng cách với|Tránh) /.test(title)) continue; met++; for (const e of m.endings.lose) if (/^Mối đe dọa lớn nhất: /.test(e.title)) { const who = e.title.split(': ')[1]; assert.ok(title.includes(who) || fight.includes(who), `${d.id}: ${title} ‖ ${e.title}`); } }
   assert.ok(met > 20, `${met}`);
+});
+
+/** Mọi câu trước trận, kèm các cặp phối hợp và lý do chọn. */
+const every = d => { const m = matchOf(d); return [...seen(d).all, ...m.team.pairs.map(x => x.text), ...m.fit.reasons.map(r => r.text)].join('\n'); };
+test('tướng đang bám vào đồng đội không thể bị nhắm tới: không lý do nào nói ngắt, giữ chân hay áp sát được người đó', () => {
+  const core = coreOf(data), names = Object.keys(data.champions), met = id => names.filter(n => meet(core, n, 'Yuumi').gain.some(x => x.id === id));
+  for (const id of ['stop', 'grab', 'dive']) assert.deepEqual(met(id), [], id);
+  const bard = foe => every(match('support', 'Bard', ['Ornn', 'Vi', 'Lux', 'Jinx', null], ['Darius', 'Rammus', 'Ahri', ...foe]));
+  assert.doesNotMatch(bard(['Ashe', 'Yuumi']), /ngắt được chiêu cuối của Yuumi/); assert.match(bard(['Miss Fortune', 'Nami']), /ngắt được chiêu cuối của Miss Fortune/);
+  assert.doesNotMatch(every(match('support', 'Yuumi', ['Ornn', 'Lee Sin', 'Ahri', 'Corki', null], ['Garen', 'Amumu', 'Lux', 'Jinx', 'Rakan'])), /dễ bị [^.]*(?:ngắt|giữ chân|áp sát)/i);
+});
+test('chiêu lướt chỉ tới được đồng đội không phải chiêu lao vào địch trong lý do chọn và cấm', () => {
+  const core = coreOf(data), names = Object.keys(data.champions), foes = l => l.map(name => ({name, near: 1}));
+  assert.deepEqual(names.filter(n => meet(core, 'Braum', n).gain.some(x => x.id === 'dive') || meet(core, n, 'Braum').gain.some(x => x.id === 'repel')), []);
+  assert.ok(!against(core, 'Braum', foes(['Garen', 'Vi', 'Ahri', 'Ashe', 'Nami'])).some(x => ['dive', 'repel'].includes(x.id) && x.mine === (x.id === 'dive')));
+  // Rakan có một chiêu nhảy về đồng đội và một chiêu lao vào địch: chỉ chiêu sau được nêu.
+  for (const n of ['Jinx', 'Ashe', 'Lux']) assert.deepEqual(meet(core, 'Rakan', n).gain.find(x => x.id === 'dive')?.by, ['W'], n);
+  for (const n of ['Leona', 'Nautilus']) assert.ok(meet(core, 'Janna', n).gain.some(x => x.id === 'repel'), n);
+});
+test('địch ít chiêu cản áp sát và khó áp sát tuyến sau là hai điều ngược nhau: không nêu cả hai', () => {
+  const core = coreOf(data), bad = [];
+  for (let i = 0; i < 400; i++) { const {me, enemies} = randomDraft(i, {full: true}), l = against(core, me, Object.values(enemies).map(name => ({name, near: 1}))).filter(x => !x.faint && !x.foes.length && (x.id === 'repel' && !x.mine || x.id === 'dive' && x.mine)); if (l.length > 1) bad.push(me); }
+  assert.deepEqual(bad, []);
+});
+test('người có chiêu móc chạm khiên bằng chiêu móc trước, không phải bằng khống chế nối theo sau', () => {
+  const d = match('support', 'Blitzcrank', ['Ornn', 'Vi', 'Lux', 'Jinx', null], ['Dr. Mundo', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']), by = (a, b) => meet(coreOf(data), a, b).gain.find(x => x.id === 'shrug')?.vs;
+  assert.doesNotMatch(every(d), /Chiêu 3 bị nội tại của Dr\. Mundo chặn/); assert.deepEqual(by('Dr. Mundo', 'Blitzcrank'), ['Q']);
+  // Không có chiêu móc thì vẫn là khống chế nặng nhất.
+  assert.deepEqual(by('Dr. Mundo', 'Lux'), ['Q']); assert.deepEqual(by('Dr. Mundo', 'Ashe'), ['R']);
+});
+test('chiêu cuối chỉ dùng được với đồng đội đã kết ước: không đi cùng đường Rồng thì không có ai để dùng, không tính là khống chế', () => {
+  const core = coreOf(data), use = (mate, at) => combos(data, 'Kalista', mate, null, at).filter(x => x.by === 'R').map(x => x.id), lock = lane => trouble(core, 'Camille', 'Kalista', lane).some(x => x.key === 'R');
+  for (const [mate, lane] of [['Viktor', 'mid'], ['Yasuo', 'mid'], ['Caitlyn', 'dragon'], ['Annie', 'support']]) assert.deepEqual(use(mate, ['baron', lane]), [], mate);
+  for (const [mate, lane] of [['Viktor', 'mid'], ['Yasuo', 'mid'], ['Annie', 'support']]) assert.ok(use(mate, ['dragon', lane]).length, mate);
+  assert.ok(!lock('baron') && !lock('mid') && lock('dragon') && lock('support') && lock());
+  const pit = enemies => riverThreats(core, Object.values(enemies), enemies).caught;
+  assert.deepEqual(pit({baron: 'Kalista', support: 'Lulu'}), ['Lulu']); assert.ok(pit({dragon: 'Kalista', support: 'Lulu'}).includes('Kalista'));
+});
+test('đi cùng đường với Kalista thì người bị kéo về rồi đưa vào địch chính là bạn: câu phối hợp nói đúng như vậy', () => {
+  const them = ['Ornn', 'Lee Sin', 'Ahri', 'Ashe', 'Nami'];
+  for (const me of ['Brand', 'Blitzcrank', 'Annie', 'Swain']) {
+    const text = every(match('support', me, ['Garen', 'Vi', 'Lux', 'Kalista', null], them));
+    assert.doesNotMatch(text, /Kalista (?:khống chế|hất tung|giữ chân)[^.]*bằng chiêu cuối,? (?:để )?bạn/, me); assert.match(text, /(?:kéo|đưa) bạn/, me);
+  }
+  // Không đi cùng đường thì người được đưa vào là hỗ trợ, bạn chỉ nối chiêu.
+  assert.match(every(match('mid', 'Brand', ['Garen', 'Vi', null, 'Kalista', 'Leona'], them)), /Kalista khống chế cả nhóm bằng chiêu cuối/);
+});
+test('bẫy đặt dưới đất không mở đầu cho đồng đội: đồng đội khống chế trước rồi bẫy mới nối theo', () => {
+  const core = coreOf(data), names = Object.keys(data.champions), bad = [];
+  for (const a of names) for (const b of names) if (a < b) for (const x of pair(core, a, b)) if (['chain', 'deepen', 'hold'].includes(x.id) && x.by && x.by !== 'R' && kitOf(core, x.who[0]).find(k => k.key === x.by).f.has.has('trap')) bad.push(`${x.who} ${x.id} ${x.by}`);
+  assert.deepEqual(bad, []);
+  const say = me => every(match('dragon', me, ['Garen', 'Lee Sin', 'Ahri', null, 'Swain'], ['Darius', 'Vi', 'Lux', 'Draven', 'Nami']));
+  assert.doesNotMatch(say('Caitlyn'), /Bạn khống chế bằng chiêu 2/); assert.doesNotMatch(say('Jinx'), /Bạn khống chế bằng chiêu 3/);
+  // Chiêu bắn ra thì vẫn mở đầu được.
+  assert.match(say('Ashe'), /Bạn khống chế bằng chiêu cuối, Swain dùng chiêu 3 trói nối tiếp/);
 });
