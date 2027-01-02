@@ -269,4 +269,7 @@ test('chiêu ném hồi nhanh và chiêu cuối hồi máu: nói lúc nào bật
   for (const n of ['Garen', 'Nasus', 'Renekton', 'Vayne', 'Fiora', 'Yasuo', 'Nunu & Willump', "Cho'Gath", 'Aurelion Sol']) { const l = at(n); for (const t of l) assert.ok(wordCount(t) <= 25, t); assert.ok(l.some(t => /khoảng nửa máu|còn nửa máu/.test(t)), n); assert.ok(!l.some(t => new RegExp(`Chờ ${n} dùng [QWER] rồi mới dùng Q.*lướt`).test(t)), n); }
   assert.ok(at('Renekton').some(t => /^Nội tại chặn được W của Renekton/.test(t))); assert.ok(at('Renekton').some(t => /bật W khi Renekton áp sát/.test(t))); assert.ok(!at('Vayne').some(t => /bật W khi Vayne áp sát/.test(t)));
   assert.ok(at('Garen').some(t => /Garen kết liễu bằng R/.test(t)));
+  // Nội tại lo một chiêu thì không câu nào ở bước sẵn sàng còn bảo chờ chiêu đó.
+  const {all} = seen({...draft({lane: 'baron', me: 'Dr. Mundo', allies: {jungle: 'Vi', mid: 'Orianna', dragon: 'Jinx', support: 'Lulu'}, enemies: {baron: 'Malphite', jungle: 'Rammus', mid: 'Lissandra', dragon: 'Ashe', support: 'Leona'}})});
+  assert.ok(all.some(t => /không phải chờ thêm .* của Lissandra/.test(t))); assert.ok(!all.some(t => /Chờ [^.]*Lissandra/.test(t)), all.filter(t => /Lissandra/.test(t)).join(' | '));
 });
