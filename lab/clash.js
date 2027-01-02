@@ -399,7 +399,8 @@ export function clashPlan(core, {me, lane, allies, enemies, strong = [], weak = 
   const freeze = freezeOf(core, {foes, divers, style, pin, weak, up}), turn = mainOf(core, me, lane);
   const bow = bowJob(core, me, {foes, mates, divers, target, thin: aim.thin, style, weak, up}), bomb = bombJob(core, me, {lane, foes, mates, divers, target, thin: aim.thin, style, pin, up});
   const afar = job === 'open' && !go && !hook && isAfar(pin);
-  const halt = helps ? haltOf(core, me, foes, {pin, spare, diver: divers[0]?.who, hook, open: Boolean(hook) && job === 'open', ult: job !== 'open'}, up) : style === 'cast' && !load && !streamOf(core, me, lane) ? stopFor(core, me, foes, {pin, divers}, up) : null, split = helps && divers.length > 1 && job !== 'open' && spare && halt?.by !== spare.key;
+  // Chiêu dùng để lao vào mở giao tranh thì không còn để giữ cho việc ngắt chiêu.
+  const kept = helps ? haltOf(core, me, foes, {pin, spare, diver: divers[0]?.who, hook, open: Boolean(hook) && job === 'open', ult: job !== 'open'}, up) : null, halt = helps ? (job === 'open' && !hook && kept && [go?.key, pin?.key].includes(kept.by) ? null : kept) : style === 'cast' && !load && !streamOf(core, me, lane) ? stopFor(core, me, foes, {pin, divers}, up) : null, split = helps && divers.length > 1 && job !== 'open' && spare && halt?.by !== spare.key;
   // Chiêu nhảy về cạnh đồng đội dành cho người áp sát mà khống chế chính không giữ: khống chế chính đã để ngắt ai thì tính người đó trước. `apart`: có hai việc cho hai người khác nhau.
   const leap = helps && job !== 'open' && divers.length && ward ? leapOf(core, me) : null, held = halt?.by === pin?.key && halt ? halt.who : divers[0]?.who, late = divers.find(d => d.who !== held)?.who, jump = leap ? {key: leap, who: late ?? divers[0].who, apart: Boolean(late)} : null;
   // Chiêu đã có người ngắt thì không cần chắn nữa; `lift` là đồng đội chỉ dùng được chiêu cuối khi mình hất tung địch.

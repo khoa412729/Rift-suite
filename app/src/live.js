@@ -145,7 +145,7 @@ export function runLive(data, m, live) {
   if (m.them.length || live.team !== 'even') teamTalk(data, draft, plan, live, moment, Boolean(verdict), ['leave', 'take', 'wait'].includes(mode)).filter(Boolean).forEach((x, i) => add(!i && ['leave', 'wait', 'take'].includes(mode) ? 'Khi đủ người trở lại' : x.tag, null, [x.text]));
   if (!solo && live.self !== 'even' && (foes || !m.them.length)) add(live.self === 'ahead' ? 'Bạn đang mạnh' : 'Bạn đang yếu', null, [heldLine(data, now, mode, prize, live.team === 'behind') ?? moment.states[live.self]]);
   // Đã bảo cùng đội đi bắt người này thì không dặn thêm là đừng đấu tay đôi.
-  const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
+  const paired = fed && advice.some(x => x.text.includes(`ồng đội bắt ${live.foe}`) || x.text.includes(`bạn vào bắt ${live.foe}`) || /cùng đội|tiến tới trụ/.test(x.text) && x.text.includes(`hạ ${live.foe}`));
   if (fed) add(`${live.foe} đang mạnh`, live.foe, fed.lines.filter(l => !paired || !/^(?:Không đấu tay đôi|Chỉ bắt .+ cùng đồng đội)/.test(l)));
   if (live.ally && mode !== 'take' && !solo) add(`${live.ally} đang mạnh`, live.ally, rides ? rideTalk(data, now, live.ally, gone, now.leave) : gone ? [mode !== 'fight' && `Thiếu ${live.ally}: không chủ động giao tranh, chỉ lấy mục tiêu khi địch không tranh được.`] : now.leave ? [`Rút cùng ${live.ally}, đủ người mới giao tranh trở lại.`] : allyTalk(data, now, live.ally, moment.prey));
   const covered = fed ? fed.lines.join(' ') : '';

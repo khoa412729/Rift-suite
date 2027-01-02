@@ -96,7 +96,12 @@ export function peelFor(core, draft, foe = null) {
   return to.length && !to.includes(foe) ? {key: p.pin.key, who: to[0]} : null;
 }
 /** Người đánh gần giữ khống chế thứ hai, hay câm lặng, để ngắt chiêu cuối của ai: chiêu đó không còn để dùng lên người khác. Chiêu có hai lượt thì chỉ giữ lượt sau, lượt đầu vẫn dùng bình thường. */
-export const cutFor = (core, draft) => { const p = known(core, draft.me) ? clashPlan(core, draft) : null; return p?.melee && !['shield', 'guard'].includes(p.style) && p.halt && (p.halt.by !== p.pin?.key || p.held) && p.halt.by !== 'R' && !(p.go?.again && p.halt.by === p.go.key) ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null; };
+export const cutFor = (core, draft, foe = null) => {
+  const p = known(core, draft.me) ? clashPlan(core, draft) : null;
+  // Người dồn chiêu từ xa giữ khống chế chính để ngắt: gặp đối thủ cùng đường trước trận thì vẫn dùng ở đường.
+  if (p?.style === 'cast' && p.halt && p.halt.by === p.pin?.key && p.halt.by !== 'R' && foe) return draft.live || draft.enemies[draft.lane] !== foe ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null;
+  return p?.melee && !['shield', 'guard'].includes(p.style) && p.halt && (p.halt.by !== p.pin?.key || p.held) && p.halt.by !== 'R' && !(p.go?.again && p.halt.by === p.go.key) ? {key: p.halt.by, who: p.halt.who, vs: p.halt.key} : null;
+};
 
 const BOT = ['dragon', 'support'];
 /** Người đứng xa giữ chiêu lướt (`key`) để thoát những ai áp sát: với tướng khác thì không dùng chiêu đó để né nữa, với chính người áp sát thì chỉ dùng để né cú lao của họ (`lets`). Còn khống chế để chặn người áp sát thì chiêu lướt vẫn rảnh. Trước trận, đối thủ cùng đường còn gặp riêng ở đầu trận nên không tính. */
