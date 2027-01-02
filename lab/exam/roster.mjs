@@ -438,7 +438,7 @@ const ASHE_LIVE = [
 ];
 
 /** Những tướng đã làm xong, theo thứ tự chữ cái, và những đường tướng đó hay đi. Master Yi và Yuumi có bộ đề riêng ở cases.mjs, yuumi.mjs và live.mjs. */
-export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], Aurora: ['mid'], Bard: ['support'], Blitzcrank: ['support'], Brand: ['mid', 'jungle', 'support'], Braum: ['support'], Caitlyn: ['dragon'], Camille: ['baron'], "Cho'Gath": ['baron', 'jungle'], Corki: ['dragon'], Darius: ['baron', 'jungle'], 'Master Yi': ['jungle']};
+export const ROSTER = {Aatrox: ['baron', 'jungle'], Ahri: ['mid'], Akali: ['mid'], Akshan: ['mid'], Alistar: ['support'], Ambessa: ['baron', 'jungle'], Amumu: ['jungle'], Annie: ['mid'], Ashe: ['dragon'], 'Aurelion Sol': ['mid'], Aurora: ['mid'], Bard: ['support'], Blitzcrank: ['support'], Brand: ['mid', 'jungle', 'support'], Braum: ['support'], Caitlyn: ['dragon'], Camille: ['baron'], "Cho'Gath": ['baron', 'jungle'], Corki: ['dragon'], Darius: ['baron', 'jungle'], Diana: ['jungle', 'mid'], 'Master Yi': ['jungle']};
 /** Đề chung về đi lệch vị trí và lúc trận đang diễn ra: tướng nào làm xong cũng phải qua. */
 // Aurelion Sol phun Q liên tục hơn ba giây: bị khống chế là mất chiêu, dừng ở người đầu tiên nên lính cũng chắn. W bay xa, vừa để thoát vừa để giữ Q không hết giờ. E hút địch vào giữa, R choáng cả nhóm. Bụi Sao tích suốt trận nên đầu trận yếu, càng về cuối càng mạnh. Trang bị để tới sau bản 8.0.
 const star = (foe, mates) => clash('Aurelion Sol', 'mid', {mid: foe}, mates), sky = (t, mates) => clash('Aurelion Sol', 'mid', t, mates);
@@ -1014,4 +1014,62 @@ const DARIUS_LIVE = [
   {id: 'Darius 48', group: 'Darius, trong trận', say: 'Kém hai người: làm chậm bằng W rồi lùi; không kéo địch về phía mình bằng E, không mở giao tranh', d: noxus({}), live: {away: ['Vi', 'Orianna']}, want: o => !key('E').test(ours(o.fight)) && !key('R').test(ours(o.fight)) && !/[Mm]ở giao tranh/.test(o.fight)},
 ];
 
-export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...AURORA, ...BARD, ...BLITZ, ...BRAND, ...BRAUM, ...CAITLYN, ...CAMILLE, ...CHO, ...CORKI, ...DARIUS, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...AURORA_LIVE, ...BARD_LIVE, ...BLITZ_LIVE, ...BRAND_LIVE, ...BRAUM_LIVE, ...CAITLYN_LIVE, ...CAMILLE_LIVE, ...CHO_LIVE, ...CORKI_LIVE, ...DARIUS_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];
+// Diana. Core: Q là vệt trăng bay cong, trúng thì đặt Ánh Trăng 3 giây; E lao tới một tướng, mục tiêu đang có Ánh Trăng thì E hồi lại gần như ngay, nên luôn phải trúng Q trước rồi mới E. W là lá chắn cho mình kèm ba quả cầu nổ quanh người.
+// R cần tướng địch đứng gần, vừa đi vừa vận tối đa một giây, sát thương tăng theo thời gian vận và cũng đặt Ánh Trăng, nên sau R lại lao được lần nữa. E phải có mục tiêu nên không dùng để né hay thoát. Không có khống chế cứng. Trang bị để tới sau bản 8.0 nên bộ này không hỏi.
+const moon = (foe, mates) => clash('Diana', 'mid', {mid: foe}, mates), dusk = (foes, mates) => clash('Diana', 'jungle', foes, mates), lunar = (t, mates) => clash('Diana', 'mid', t, mates);
+/** Dùng E hay R để né, thoát: Diana không có chiêu nào như vậy. */
+const MOONFLEE = /(?:^|[.,:;] |rồi |sau đó |[Gg]iữ )(?:dùng )?[ER](?: của bạn)? (?:để )?(?:né|thoát|rút)/iu, HITQ = /(?:Q[^.]*(?:trúng|rồi|trước)|trúng[^.]*Q)/u;
+/** Mọi câu có lao vào bằng E của mình đều phải nói Q trước, hoặc nói R đã trúng: R cũng đặt Ánh Trăng. */
+const moonlit = text => lines(ours(text)).filter(l => /(?:[Dd]ùng|nối|rồi|bằng) E(?![\p{L}'])/u.test(l)).every(l => key('Q').test(l) || key('R').test(l.split(/trúng/)[0]) && /trúng/.test(l));
+const DIANA = [
+  {id: 'Diana 1', group: 'Diana, đi đường', say: 'Veigar, Annie, Orianna, Lux không lướt được: trúng Q rồi lao vào bằng E', each: ['Veigar', 'Annie', 'Orianna', 'Lux'].map(n => moon(n)), want: o => acts(o.early, key('Q'), key('E')) && !/(Veigar|Annie|Orianna|Lux) [^.,]*lướt/.test(o.early)},
+  {id: 'Diana 2', group: 'Diana, đi đường', say: 'E chỉ hồi lại khi Q đã trúng: câu nào bảo lao vào bằng E cũng nói Q trước', each: ['Veigar', 'Ahri', 'Yasuo', 'Galio', 'Lux', 'Zed', 'Fizz', 'Kassadin'].map(n => moon(n)), want: o => moonlit(o.early)},
+  {id: 'Diana 3', group: 'Diana, đi đường', say: 'Ahri: E mê hoặc chặn cú lao, phải nhắc E', d: moon('Ahri'), want: o => names(o.early, 'Ahri', 'E')},
+  {id: 'Diana 4', group: 'Diana, đi đường', say: 'Veigar: nhắc lồng E', d: moon('Veigar'), want: o => names(o.early, 'Veigar', 'E')},
+  {id: 'Diana 5', group: 'Diana, đi đường', say: 'Yasuo: tường gió chặn Q, phải chờ W', d: moon('Yasuo'), want: o => names(o.early, 'Yasuo', 'W')},
+  {id: 'Diana 6', group: 'Diana, đi đường', say: 'Fizz: E làm trượt mọi chiêu, phải chờ E', d: moon('Fizz'), want: o => names(o.early, 'Fizz', 'E')},
+  {id: 'Diana 7', group: 'Diana, đi đường', say: 'Vladimir: W làm trượt mọi chiêu, phải chờ W', d: moon('Vladimir'), want: o => names(o.early, 'Vladimir', 'W')},
+  {id: 'Diana 8', group: 'Diana, đi đường', say: 'Zed: W đổi chỗ với bóng để thoát, phải nhắc W', d: moon('Zed'), want: o => names(o.early, 'Zed', 'W')},
+  {id: 'Diana 9', group: 'Diana, đi đường', say: 'Galio khắc Diana: nhắc W khiêu khích hoặc E hất tung, không bảo lao vào đánh dài', d: moon('Galio'), want: o => names(o.early, 'Galio', 'WE') && !LONG.test(o.early)},
+  {id: 'Diana 10', group: 'Diana, đi đường', say: 'E phải có mục tiêu: không bao giờ bảo dùng E hay R để né hoặc thoát', each: [...['Ahri', 'Yasuo', 'Galio', 'Zed', 'Lux', 'Annie'].map(n => moon(n)), lunar({}), lunar(TEAMS.control), dusk({})], want: o => !MOONFLEE.test(ours(o.brief))},
+  {id: 'Diana 11', group: 'Diana, đi đường', say: 'Hai đối thủ khác nhau thì câu dặn về chiêu của mình khác nhau', d: moon('Annie'), other: moon('Zed'), want: (o, p) => !plain(o).some(l => plain(p).includes(l))},
+  {id: 'Diana 12', group: 'Diana, đường và rừng', say: 'Rừng nhà tới gank: nói Vi khống chế bằng gì trước, mình nối bằng chiêu nào', d: moon('Annie'), want: o => /gank/.test(o.brief) && names(o.brief, 'Vi', 'QR') && lines(ours(o.brief)).some(l => /gank/.test(l) && /(?<![\p{L}'])[QE](?![\p{L}'])/u.test(l))},
+  {id: 'Diana 13', group: 'Diana, đi đường', say: 'Annie, Lux mỏng: từ cấp 5 nói dùng R để hạ', each: ['Annie', 'Lux'].map(n => moon(n)), want: o => says(ours(o.early), /cấp 5/, key('R'))},
+  {id: 'Diana 14', group: 'Diana, đi đường', say: 'Câu cần chiêu cuối ở đi đường đều có "Từ cấp 5"', each: ['Annie', 'Lux', 'Ahri', 'Yasuo', 'Galio', 'Zed'].map(n => moon(n)), want: o => lines(ours(o.early)).every(l => !/(?:[Dd]ùng|nối|thêm) R(?![\p{L}'])/u.test(l) || /cấp 5/.test(l))},
+
+  {id: 'Diana 15', group: 'Diana, đi rừng', say: 'Gank đường: nói dùng Q trước rồi E', each: [dusk({}), dusk(STILL), dusk(TEAMS.kiting)], want: o => says(ours(o.early), /gank|[Đđ]ường/, key('Q'), key('E'))},
+  {id: 'Diana 16', group: 'Diana, đi rừng', say: 'Hai người đi rừng khác nhau thì câu dặn khác nhau', d: dusk({jungle: 'Rammus'}), other: dusk({jungle: "Kha'Zix"}), want: (o, p) => o.early !== p.early && !plain(o).some(l => plain(p).includes(l))},
+  {id: 'Diana 17', group: 'Diana, đi rừng', say: 'Master Yi: Q làm trượt chiêu, phải nhắc Q', d: dusk({jungle: 'Master Yi'}), want: o => names(o.early, 'Master Yi', 'Q')},
+  {id: 'Diana 18', group: 'Diana, đi rừng', say: 'Rammus nhiều kháng hơn khi bật W: phải nhắc W hoặc E của Rammus', d: dusk({jungle: 'Rammus'}), want: o => names(o.brief, 'Rammus', 'WEQ')},
+
+  {id: 'Diana 19', group: 'Diana, nhiệm vụ', say: 'Năm tướng đỡ đòn: không giao việc hạ mục tiêu mỏng ở tuyến sau', d: lunar(TEAMS.tanks), want: o => !/Kết liễu/.test(o.title) && !/mục tiêu mỏng/i.test(o.fight)},
+  {id: 'Diana 20', group: 'Diana, nhiệm vụ', say: 'Tuyến sau mỏng và không có chiêu thoát: áp sát tuyến sau', d: lunar(STILL), want: o => /Annie|Ashe|Soraka/.test(o.title) && key('E').test(ours(o.fight))},
+  {id: 'Diana 21', group: 'Diana, nhiệm vụ', say: 'Không có khống chế cứng: đã có Ornn và Vi thì không giao cho mình mở giao tranh', d: lunar(STILL), want: o => !/Mở giao tranh/.test(o.title)},
+
+  {id: 'Diana 22', group: 'Diana, giao tranh', say: 'Lao vào bằng E thì phải nói trúng Q trước', each: [lunar({}), lunar(STILL), lunar(TEAMS.kiting), lunar(TEAMS.control)], want: o => moonlit(o.fight)},
+  {id: 'Diana 23', group: 'Diana, giao tranh', say: 'R mạnh khi đứng giữa nhiều địch: nói dùng R khi nào, trúng ai', each: [lunar({}), lunar(STILL), lunar(TEAMS.tanks)], want: o => acts(o.fight, key('R'), /nhiều|cả nhóm|đứng gần|cạnh|hai người|trúng/)},
+  {id: 'Diana 24', group: 'Diana, giao tranh', say: 'R không để né, ngắt hay cản ai', each: [lunar({}), lunar(STILL), lunar(TEAMS.kiting), lunar(TEAMS.control)], want: o => !/[Gg]iữ (?:[QWE] và )?R (?:để |cho )?[^.]*(né|ngắt|cản|đẩy)/.test(ours(o.brief))},
+  {id: 'Diana 25', group: 'Diana, giao tranh', say: 'Đồng đội Yasuo: Yasuo nối chiêu cuối ngay sau R của mình', d: clash('Diana', 'jungle', {}, {mid: 'Yasuo'}), want: o => says(o.brief, /Yasuo/, key('R'), /nối|ngay/)},
+  {id: 'Diana 26', group: 'Diana, giao tranh', say: 'Đồng đội Orianna đặt quả cầu lên mình', d: dusk({}), want: o => says(o.brief, /Orianna/, /quả cầu/)},
+  {id: 'Diana 27', group: 'Diana, giao tranh', say: 'Địch nhiều khống chế: nêu chiêu khống chế phải chờ hoặc tránh', d: lunar(TEAMS.control), want: o => LOCKS.some(([who, k]) => names(o.fight, who, k))},
+  {id: 'Diana 28', group: 'Diana, giao tranh', say: 'Janna: R hoặc Q đẩy văng cú lao, phải được nhắc', d: lunar({support: 'Janna'}), want: o => names(o.brief, 'Janna', 'QR')},
+  {id: 'Diana 29', group: 'Diana, giao tranh', say: 'Poppy: W cấm lướt chặn E, phải được nhắc', d: lunar({baron: 'Poppy'}), want: o => names(o.brief, 'Poppy', 'W')},
+  {id: 'Diana 30', group: 'Diana, giao tranh', say: 'Zilean, Kayle: R cứu người sắp bị hạ, phải được nhắc', each: [lunar({support: 'Zilean'}), lunar({mid: 'Kayle'})], want: o => names(o.brief, 'Zilean', 'R') || names(o.brief, 'Kayle', 'R')},
+  {id: 'Diana 31', group: 'Diana, giao tranh', say: 'Hai đội trái ngược thì cách vào giao tranh khác nhau', d: lunar(TEAMS.control), other: lunar(STILL), want: (o, p) => o.frame !== p.frame},
+  {id: 'Diana 32', group: 'Diana, giao tranh', say: 'Gọi người chơi là "bạn", không gọi tên tướng', each: [lunar({}), lunar(TEAMS.tanks), dusk({})], want: o => !/Diana/.test(o.brief.replace(/Diana, (đường|đi) /, '').replace(/quả cầu lên Diana/, ''))},
+  {id: 'Diana 33', group: 'Diana ở đội địch', say: 'Ahri gặp Diana: nhắc Q hoặc E của Diana', d: mid('Diana'), want: o => names(o.early, 'Diana', 'QE')},
+  {id: 'Diana 34', group: 'Diana ở đội địch', say: 'Xạ thủ gặp Diana đi rừng: nhắc E lao vào hoặc R', d: bow({jungle: 'Diana', dragon: 'Jhin', support: 'Soraka'}), want: o => names(o.brief, 'Diana', 'ER')},
+];
+const DIANA_LIVE = [
+  {id: 'Diana 40', group: 'Diana, trong trận', say: 'Malphite mạnh: nhắc chiêu cuối của Malphite', d: lunar(TEAMS.control), live: {foe: 'Malphite'}, want: o => names(o.now, 'Malphite', 'R')},
+  {id: 'Diana 41', group: 'Diana, trong trận', say: 'Galio mạnh: chờ W hoặc E', d: moon('Galio'), live: {foe: 'Galio'}, want: o => names(o.now, 'Galio', 'WE')},
+  {id: 'Diana 42', group: 'Diana, trong trận', say: 'Fizz mạnh: chờ E rồi mới dồn chiêu', d: moon('Fizz'), live: {foe: 'Fizz'}, want: o => names(o.now, 'Fizz', 'E')},
+  {id: 'Diana 43', group: 'Diana, trong trận', say: "Kai'Sa mạnh: nhắc đúng chiêu của Kai'Sa", d: lunar({}), live: {foe: "Kai'Sa"}, want: o => names(o.now, "Kai'Sa", 'ER')},
+  {id: 'Diana 44', group: 'Diana, trong trận', say: 'Tướng địch nào đang mạnh thì lao vào người đó cũng phải trúng Q trước', each: ["Kai'Sa", 'Ahri', 'Nami', 'Garen'].map(foe => ({foe})), d: lunar({}), want: o => moonlit(`${o.now} ${o.fight}`)},
+  {id: 'Diana 45', group: 'Diana, trong trận', say: 'Đang yếu: nêu tên đối thủ phải tránh và người khống chế giúp mình', d: lunar({}), live: {self: 'behind'}, want: o => /Ahri/.test(o.now) && /Vi|Ornn|Lulu/.test(o.now)},
+  {id: 'Diana 46', group: 'Diana, trong trận', say: 'Đang mạnh: câu dặn theo bộ chiêu của mình, có nhắc chiêu', d: lunar({}), live: {self: 'ahead'}, want: o => ['Q', 'W', 'E', 'R'].some(k => key(k).test(ours(o.now)))},
+  {id: 'Diana 47', group: 'Diana, trong trận', say: 'Đang mạnh gặp hai đội hình khác nhau: hai câu khác nhau', d: lunar(TEAMS.tanks), other: lunar(STILL), live: {self: 'ahead'}, want: (o, p) => o.now !== p.now},
+  {id: 'Diana 48', group: 'Diana, trong trận', say: 'Kém hai người: không lao vào bằng E, không dùng R, không mở giao tranh', d: lunar({}), live: {away: ['Vi', 'Ornn']}, want: o => !key('E').test(ours(o.fight)) && !key('R').test(ours(o.fight)) && !/[Mm]ở giao tranh/.test(o.now)},
+];
+
+export const ROSTER_CASES = [...AATROX, ...AHRI, ...AKALI, ...AKSHAN, ...ALISTAR, ...AMBESSA, ...AMUMU, ...ANNIE, ...ASHE, ...SOL, ...AURORA, ...BARD, ...BLITZ, ...BRAND, ...BRAUM, ...CAITLYN, ...CAMILLE, ...CHO, ...CORKI, ...DARIUS, ...DIANA, ...Object.entries(ROSTER).flatMap(([n]) => awayCases(n))], ROSTER_LIVE = [...AATROX_LIVE, ...AHRI_LIVE, ...AKALI_LIVE, ...AKSHAN_LIVE, ...ALISTAR_LIVE, ...AMBESSA_LIVE, ...AMUMU_LIVE, ...ANNIE_LIVE, ...ASHE_LIVE, ...SOL_LIVE, ...AURORA_LIVE, ...BARD_LIVE, ...BLITZ_LIVE, ...BRAND_LIVE, ...BRAUM_LIVE, ...CAITLYN_LIVE, ...CAMILLE_LIVE, ...CHO_LIVE, ...CORKI_LIVE, ...DARIUS_LIVE, ...DIANA_LIVE, ...Object.entries(ROSTER).flatMap(([n, [lane]]) => liveCases(n, lane))];

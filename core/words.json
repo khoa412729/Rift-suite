@@ -280,6 +280,8 @@
  "anyhit": "chiêu và đòn đánh thường đều được tính là một đòn",
  "beast": "sát thương gốc lên lính và quái thay cho mức lên tướng",
  "bleed": "đặt cộng dồn chảy máu lên mục tiêu, đủ số này trên một người thì mạnh hẳn lên",
+ "stamp": "đặt dấu lên mục tiêu trong số giây này, một chiêu lướt của chính mình dùng được dấu đó",
+ "stamped": "mục tiêu đang mang dấu thì chiêu chỉ hồi trong số giây này",
  "ripe": "mạnh hơn theo số cộng dồn của nội tại trên mục tiêu",
  "scatter": "đẩy mọi địch khác ra khỏi chỗ mục tiêu",
  "paced": "hai đòn cường hóa: đòn sau chỉ đủ mạnh khi chờ chừng này giây kể từ đòn đầu",

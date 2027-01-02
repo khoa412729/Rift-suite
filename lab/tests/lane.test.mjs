@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadData} from '../../app/build.mjs';
 import {facePlan} from '../now.js';
-import {tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
+import {spurOf, tugOf, cageOf, endsOf, followOf, muteOf, reapOf, farHit, outreaches, trapOf, botPlan, bowOf, bowPlan, chainOf, gankPlan, lanePlan, loadOf, pinchPlan, mainOf, primeOf, slipOf, roamPlan, flowOf, hookOf, hookPlan, lureOf, raidPlan, shieldLane, stillOf, streamOf, parryOf, tallyOf, tallyPlan} from '../lane.js';
 
 const data = loadData(), core = {...data.core, builds: data.builds, meta: data.meta}, vs = (me, foe, lane = 'baron') => lanePlan(core, me, foe, lane);
 
@@ -424,4 +424,13 @@ test('người đánh xa chỉ lướt vào khi chiêu lướt được hồi l�
 test('đồng đội giữ chân trước thì nối bằng chiêu tự gây sát thương ngay, không phải chiêu thoát, bẫy, nội tại hay chiêu cần cộng dồn', () => {
   const list = {Corki: ['Q', 'E'], Caitlyn: ['Q'], Jhin: ['Q', 'W'], Ashe: ['W'], Ezreal: ['Q', 'W'], Vayne: [], Twitch: [], Draven: []};
   for (const [n, keys] of Object.entries(list)) assert.deepEqual(followOf(core, n), keys, n);
+});
+test('chiêu lướt hồi lại nhờ dấu: phải trúng chiêu đặt dấu trước, tường và chiêu né tính lên đúng chiêu đó', () => {
+  const names = Object.keys(core.champions); assert.deepEqual(names.filter(n => spurOf(core, n)), ['Diana']); assert.deepEqual(spurOf(core, 'Diana'), {go: 'E', by: 'Q', ult: 'R'});
+  const of = foe => lanePlan(core, 'Diana', foe, 'mid'), p = of('Annie'); assert.deepEqual([p.main.key, p.main.then, p.kill], ['Q', 'E', 'R']);
+  assert.equal(of('Yasuo').block, 'W'); assert.equal(of('Fizz').slip ?? of('Fizz').gone, 'E'); assert.equal(of('Zed').slip, 'W'); assert.equal(lanePlan(core, 'Ahri', 'Diana', 'mid').spurs.by, 'Q'); assert.equal(p.spurs, null);
+  const raid = enemies => raidPlan(core, {me: 'Diana', allies: {mid: 'Lux'}, enemies}, 'mid'), lux = raid({mid: 'Lux'}); assert.deepEqual([lux.prime, lux.key, lux.spur, lux.stop], ['Q', 'E', true, null]);
+  // Lá chắn chống khống chế không cản được cú lướt, nên không được che mất tường chắn chiêu đặt dấu.
+  const pair = raidPlan(core, {me: 'Diana', allies: {dragon: 'Jinx', support: 'Lulu'}, enemies: {dragon: 'Yasuo', support: 'Morgana'}}, 'dragon'); assert.deepEqual([pair.stop.who, pair.stop.key, pair.stop.kind], ['Yasuo', 'W', 'wall']);
+  assert.deepEqual(raid({mid: 'Yasuo'}).stop, {who: 'Yasuo', key: 'W', kind: 'wall'}); assert.deepEqual([gankPlan(core, 'Diana', 'Vi', 'Annie').mine.prime, gankPlan(core, 'Diana', 'Vi', 'Annie').mine.key], ['Q', 'E']);
 });

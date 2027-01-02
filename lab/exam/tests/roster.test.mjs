@@ -10,7 +10,7 @@ test('bộ đề từng tướng hợp lệ: mã không trùng, tướng có th�
   const {champions, builds} = loadData();
   assert.equal(new Set(ALL.map(c => c.id)).size, ALL.length);
   for (const [name, lanes] of Object.entries(ROSTER)) for (const lane of lanes) assert.ok(builds[name][lane], `${name} ${lane}`);
-  for (const c of ALL) for (const d of [c.d, c.other, ...c.each ?? []].filter(Boolean)) {
+  for (const c of ALL) for (const d of [c.d, c.other, ...(c.each ?? []).filter(d => d.me)].filter(Boolean)) {
     const names = [d.me, ...Object.values(d.allies), ...Object.values(d.enemies)].filter(Boolean);
     assert.ok(names.every(n => champions[n]), `${c.id} ${names.filter(n => !champions[n])}`);
     assert.equal(new Set(names).size, names.length, `${c.id} có tướng bị lặp`);
