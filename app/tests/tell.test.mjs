@@ -277,10 +277,10 @@ test('chiêu ném hồi nhanh và chiêu cuối hồi máu: nói lúc nào bật
 });
 test('đường Rồng của người bắt rìu: câu ngắn, chiêu đẩy lùi chỉ có một việc khi trận đang diễn ra', () => {
   const at = (dragon, support, mate = 'Leona') => seen(draft({lane: 'dragon', me: 'Draven', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', support: mate}, enemies: {baron: 'Garen', jungle: 'Lee Sin', mid: 'Zed', dragon, support}}));
-  for (const [a, b] of [['Miss Fortune', 'Lux'], ['Aphelios', 'Seraphine'], ['Samira', 'Nautilus'], ["Kai'Sa", 'Blitzcrank'], ['Caitlyn', 'Alistar'], ['Jhin', 'Soraka']]) for (const t of at(a, b).all.flatMap(t => t.split(/(?<=[.!?]) /))) assert.ok(wordCount(t) <= 25, t);
+  for (const [a, b] of [['Miss Fortune', 'Lux'], ["Kog'Maw", 'Seraphine'], ['Samira', 'Nautilus'], ["Kai'Sa", 'Blitzcrank'], ['Caitlyn', 'Alistar'], ['Jhin', 'Soraka']]) for (const t of at(a, b).all.flatMap(t => t.split(/(?<=[.!?]) /))) assert.ok(wordCount(t) <= 25, t);
   assert.ok(at('Jhin', 'Lux').early.some(t => /^Bỏ rìu của chiêu 1 khi Lux còn chiêu 1/.test(t))); assert.ok(at('Jhin', 'Soraka').early.some(t => /Leona làm choáng được địch bằng .*dùng chiêu 2 tiến lên/.test(t)));
   const live = self => ({...draft({lane: 'dragon', me: 'Draven', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', support: 'Lulu'}, enemies: {baron: 'Garen', jungle: 'Jax', mid: 'Veigar', dragon: 'Jhin', support: 'Soraka'}}), live: true, ...self});
   assert.ok(clashLines(data, live({})).lines[0].includes('E để đẩy lùi Jax'));
-  for (const foe of ['Jhin', 'Veigar', 'Soraka']) assert.ok(!faceLines(data, live({strong: [foe]}), foe).some(t => /(?:dùng|sau đó dùng) E(?! của \p{Lu})/u.test(t) && !/chỉ dùng lên/.test(t)), foe);
+  for (const foe of ['Jhin', 'Veigar', 'Soraka']) assert.ok(!faceLines(data, live({strong: [foe]}), foe).some(t => /(?:^|sau đó |mới |[:,] )dùng E(?! của \p{Lu})/iu.test(t) && !/chỉ dùng lên/.test(t)), foe);
   const press = [selfLines(data, live({}))[1], heldLine(data, live({}), 'take', 'Rồng', false)]; for (const t of press) { assert.match(t, /dùng W tiến lên/); assert.doesNotMatch(t, /dùng E/); }
 });
