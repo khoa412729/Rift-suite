@@ -59,6 +59,8 @@ Tỉ lệ thắng và khắc chế đã đối chiếu nằm ở `app/data/` (`m
 | `farthest` | đi xuyên qua người đứng trước, trúng tướng địch xa nhất trên đường chiêu (chiêu cuối Ambessa) |
 | `needshit` / `terrain` | phải trúng địch mới lướt tới hoặc nhận hiệu ứng / trúng địa hình cũng lướt tới được |
 | `anchor` | phải móc vào địa hình ở gần mới dùng được, nên không kịp dùng để né |
+| `stepin3` | vùng đặt từ xa, hiện ra sau 3 giây; chính mình bước vào thì vùng mới khống chế |
+| `rewind3.5` | quay về đúng chỗ đã đứng 3,5 giây trước, hồi thêm theo phần máu vừa mất; sát thương nổ ở chỗ quay về |
 | `perm:armor25~40%` | phần giáp do nội tại của chiêu, vẫn có khi chưa bật chiêu |
 | `truehalf` | một phần sát thương thành chuẩn; không nguồn nào ghi tỉ lệ nên Lab tính một nửa |
 | `?` ở cuối | phỏng đoán, chưa có nguồn |
@@ -87,6 +89,7 @@ Khi game ra bản mới, `node app/tools/read-patch.mjs LINK_BÀI_VIẾT` thay n
   - Darius: cùng ghi chép 7.3h nêu nội tại đặt tối đa 5 cộng dồn chảy máu, đủ 5 trên một người thì sát thương công kích tăng hẳn (`bleed5`). Chiêu 1 chỉ hồi máu, đặt cộng dồn và gây đủ sát thương ở lưỡi rìu (`outer`). Chiêu cuối thêm 20% sát thương cho mỗi cộng dồn (`ripe`).
   - Diana: cùng ghi chép 7.3h nêu chiêu 1 đặt Ánh Trăng 3 giây, chiêu cuối cũng đặt (`stamp3`). Mục tiêu đang mang Ánh Trăng thì chiêu 3 chỉ hồi trong 0,5 giây (`stamped0.5`).
   - Draven: [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Draven) ghi rìu của chiêu 1 rơi xuống sau 2 giây ở chỗ Draven đang đi tới, cả hai đội đều thấy chỗ rơi, bắt được thì đòn sau lại được cường hóa (`catch2`) và chiêu 2 hồi lại (`caught`). Chiêu cuối bay về và gây sát thương thêm một lượt (`returns`).
+  - Ekko: [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Ekko) ghi vùng của chiêu 2 hiện ra khoảng 3 giây sau khi đặt, tồn tại 1,5 giây và chỉ làm choáng khi chính Ekko bước vào (`stepin3`). Chiêu 1 bay về và trúng thêm một lượt (`returns`), nội tại đếm cả chiêu lẫn đòn đánh thường (`anyhit`). Chiêu cuối đưa Ekko về chỗ đã đứng lúc trước; wiki ghi 4 giây, [WildRiftFire](https://www.wildriftfire.com/guide/ekko) ghi 3,5 giây, Core lấy số ít hơn (`rewind3.5`).
   - Chiêu cuối Cho'Gath (`beast1200`): cùng ghi chép 7.3h nêu lên lính và quái gây 1.200 sát thương chuẩn với cùng hệ số, thay cho mức lên tướng.
   - Chiêu cuối Diana (`airborne`): chủ dự án xác nhận ngày 01/01/2027 rằng Yasuo nối được chiêu cuối. [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/WR:Diana) ghi chiêu này kéo địch, còn ảnh 7.3h và [WildRiftFire](https://www.wildriftfire.com/guide/diana) chỉ ghi làm chậm. Vì vậy Core chưa ghi `pull`, và các chiêu kéo khác cũng chưa được tính là mở được chiêu cuối của Yasuo.
 - Thành phần, công thức và 18 ngọc thêm sau: ảnh chụp trong game của chủ dự án, đối chiếu với dữ liệu nhà phát hành Tencent bản 7.3 (phần số của nguồn này đã cũ nên chỉ dùng phần mô tả). Tên tệp hình lấy theo Data Dragon của Riot.

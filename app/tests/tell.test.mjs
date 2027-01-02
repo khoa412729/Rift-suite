@@ -287,3 +287,13 @@ test('đường Rồng của người bắt rìu: câu ngắn, chiêu đẩy lù
   const cat = {...draft({lane: 'dragon', me: 'Draven', allies: {baron: 'Ornn', jungle: 'Vi', mid: 'Orianna', support: 'Lulu'}, enemies: {baron: 'Garen', jungle: 'Amumu', mid: 'Katarina', dragon: 'Ashe', support: 'Soraka'}}), live: true, strong: ['Katarina']};
   const told = [...faceLines(data, cat, 'Katarina'), selfLines(data, cat)[1]]; assert.ok(told.some(t => /^Giữ E để ngắt R của Katarina/.test(t)), told.join(' | ')); assert.ok(!told.some(t => /(?:^|sau đó |mới |[:,] )dùng E(?! của \p{Lu})/iu.test(t)), told.join(' | '));
 });
+
+test('vùng phải đặt trước rồi bước vào: không câu nào bảo dùng ngay hay giữ để ngắt, chiêu quay về chỉ là đường rút', () => {
+  const MINE = /(?:[Dd]ùng|[Nn]ối|[Bb]ằng|[Gg]iữ) chiêu 2(?![\p{L}'])(?! (?:của \p{Lu}|(?:làm choáng|hất tung|khiêu khích|mê hoặc|giữ chân|ru ngủ|đẩy lùi|kéo|áp chế|biến hình|làm hoảng sợ) bạn))/u, FOE = /\p{Lu}[\p{L}'.]*(?: \p{Lu}[\p{L}'.]*| &)*(?: đã| kịp)? dùng chiêu 2/gu;
+  for (const lane of ['mid', 'jungle']) for (let i = 0; i < 40; i++) {
+    const r = randomDraft(i * 7 + 3, {full: true}); if ([...Object.values(r.allies), ...Object.values(r.enemies)].includes('Ekko')) continue;
+    const {[lane]: gone, ...allies} = {...r.allies, [r.lane]: r.me}, x = seen({...r, lane, me: 'Ekko', allies});
+    for (const t of x.all.flatMap(t => t.split(/(?<=[.!?]) /))) { assert.ok(wordCount(t.replace(/chiêu (?:\d|cuối)/gu, 'chiêu')) <= 25, t); assert.ok(!MINE.test(t.replace(FOE, '').replace(/\p{Lu}[\p{L}'.]*(?: \p{Lu}[\p{L}'.]*)* (?:khống chế|giữ chân|bảo vệ|mở giao tranh|trói|làm chậm)[^,.]*/gu, '')), t); }
+    assert.ok(x.fight.some(t => /chiêu cuối/.test(t) && /quay về/.test(t)), x.fight.join(' | '));
+  }
+});

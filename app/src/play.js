@@ -14,7 +14,7 @@ import {outreaches} from '../../lab/lane.js';
 import {role} from '../../lab/role.js';
 import {fightLines} from './fight.js';
 import {faceLines, selfLines, unbuy} from './now.js';
-import {juggleLine, rallyLine, stallLine, bowLine, duoLines, holds, laneLines, roamLine, tallied} from './lane.js';
+import {juggleLine, rallyLine, stallLine, bowLine, duoLines, holds, laneLines, roamLine, tallied, undoLine} from './lane.js';
 
 const MAX_WORDS = 25;
 const words = s => s.split(/\s+/).length;
@@ -67,7 +67,7 @@ function opening(data, draft, r) {
   // Chiêu của đối thủ làm mình mất tác dụng quan trọng hơn cách trao đổi chung; ở đường Rồng thì nói thêm sau nhịp hai đấu hai.
   const plan = bot ? null : laneLines(data, draft, across[0], {losing: marks[0] + marks[1] < 0 || edge?.vs === me, heard: taught ?? '', taught: true});
   // Hai bên cân sức mà đã có hai câu riêng cho đối thủ thì câu về tốc độ dọn lính là thừa.
-  if (plan) return [taught, ...plan, juggleLine(data, draft, across, plan.join(' ')), roamLine(data, draft), plan.length > 1 && marks.every(x => !x) || /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? '') ? null : wave(data, us, across, marks, lane)].filter(Boolean).slice(0, 3);
+  if (plan) return [taught, ...plan, undoLine(data, across), juggleLine(data, draft, across, plan.join(' ')), roamLine(data, draft), plan.length > 1 && marks.every(x => !x) || /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? '') ? null : wave(data, us, across, marks, lane)].filter(Boolean).slice(0, 3);
   const lack = lane === 'support' ? supportLine(data, me, mate, across) : null, duo = !bot ? null : duoLines(data, draft, across, {losing: marks[0] + marks[1] < 0, even: marks[0] + marks[1] <= 0, heard: taught ?? ''}) ?? pairLines(data, me, across);
   // Tướng đã làm trọn: phần mở đầu nói dùng chiêu nào của mình trước ai, sau khi nói rõ mình thiếu gì cho đồng đội.
   // Người có chiêu nguy hiểm nhất được nói trước, kể cả khi câu đó chưa giao việc cho chiêu nào của mình.
@@ -87,7 +87,7 @@ function opening(data, draft, r) {
   // Câu về bộ chiêu của mình trận nào cũng giống nhau nên chỉ thêm khi phần riêng cho đối thủ còn ít.
   const lined = /(ăn|dọn|đẩy|giữ) lính|đợt lính/i.test(taught ?? ''), tide = lined ? null : wave(data, us, across, marks, lane, {hands: ride || lane === 'support' ? mate ?? 'đồng đội' : null, calm: Boolean(ride && !ride.free)});
   // Đã dặn chỉ giao tranh khi địch dùng xong một chiêu thì không giục giao tranh ngay ở cấp 2.
-  const tailored = [ride?.text ?? first, extra, (lack || extra) && /giao tranh ngay/.test(tide ?? '') ? null : tide, pairing ?? tip].filter(Boolean);
+  const tailored = [ride?.text ?? first, extra ?? (bot ? null : undoLine(data, across)), (lack || extra) && /giao tranh ngay/.test(tide ?? '') ? null : tide, pairing ?? tip].filter(Boolean);
   return tailored.length < 3 && !ride && atHome(data, draft, self) ? [...tailored, own] : tailored;
 }
 
@@ -143,7 +143,7 @@ function goal(data, draft, r, said) {
   if (count(team, 'poke') > 2) add(1.7, 'Cấu rỉa quanh Rồng trước khi giành mục tiêu, tránh áp sát trước.');
   if (opener) {
     // Câu giao tranh đã chỉ rõ ai mở và cần chờ đồng đội nào thì chỉ nhắc việc sau khi thắng.
-    const told = opener === me ? /^Mở giao tranh khi .+ ở gần/.test(said) : said.startsWith('Để ');
+    const told = opener === me ? /^Mở giao tranh khi .+ ở gần/.test(said) : /^(?:Để|Ngay trước khi) /.test(said);
     const lead = told ? '' : opener === me ? 'Bạn là tướng mở giao tranh, chỉ vào khi đồng đội ở gần. ' : `Để ${opener} mở giao tranh rồi cả đội phối hợp. `;
     add(1, `${lead}Sau khi thắng giao tranh, lấy ngay Rồng, Baron hoặc trụ.`);
   }
