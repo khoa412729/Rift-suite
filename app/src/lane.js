@@ -163,7 +163,7 @@ export function laneLines(data, {me, lane}, foe, {losing = false, heard = '', li
 function lobLines({lob, brace, soak, block, wall, slip}, foe, {heard, told, safe, duo, trade}) {
   const [q, w] = [lob.key, brace].map(k => mine(k, block)), none = !new RegExp(`(?<!\\p{L})${lob.key}(?! của \\p{Lu}|[\\p{L}'])`, 'u').test(heard.replace(/\p{Lu}[\p{L}']*(?: đã| vừa)? (?:dùng|còn) [QWER](?!\p{L})/gu, '')), heals = 'hồi lại một phần sát thương vừa chịu', out = [];
   if (block && !told(block)) out.push(`Chờ ${foe} dùng ${block} rồi mới dùng ${q}: chiêu này chặn ${wall ? 'mọi đạn bay tới' : 'được một chiêu'}.`);
-  else if (soak && !/nội tại/i.test(heard) && !(soak.key && told(soak.key))) out.push(brief(`Nội tại chặn được ${soak.key ?? 'khống chế đầu tiên'} của ${foe}: còn nội tại thì cứ tiến lên, mất rồi thì giữ khoảng cách.`));
+  else if (soak && !/nội tại/i.test(heard) && !(soak.key && told(soak.key))) out.push(brief(`Nội tại chặn được ${soak.key ?? 'khống chế đầu tiên'} của ${foe}: tiến lên khi còn nội tại, giữ khoảng cách khi đã mất.`));
   else if (safe) out.push(safe);
   else if (slip && !told(slip)) out.push(`${lob.key}${lob.key === slip ? ' của bạn' : ''} dễ trúng nhất ngay khi ${foe} vừa dùng ${slip}: lúc đó ${foe} không còn chiêu lướt để né.`);
   const free = none && !(block && !told(block));
