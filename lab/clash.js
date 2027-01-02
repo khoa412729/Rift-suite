@@ -1,6 +1,6 @@
 // Vào giao tranh thế nào: việc của mình trong trận này là mở giao tranh, lao vào, ở lại giữ đồng đội, đứng xa gây sát thương hay dồn chiêu,
 // giữ khống chế tới lúc nào, ai làm hỏng được khống chế đó, chiêu nào của mình hóa giải khống chế của địch. Trả về kết luận kèm nguyên nhân.
-import {known, kitOf, most, mid, unit, usualOf} from './unit.js';
+import {known, kitOf, most, mid, once, unit, usualOf} from './unit.js';
 import {HARD, LOCK, isFrontline, isThin, lands, lasts, leansOnAttacks, openerOf, saverOf, swell, targetOf, trouble} from './fight.js';
 import {role} from './role.js';
 import {measure} from './measure.js';
@@ -374,6 +374,12 @@ const MELTS = 0.12;
 const meltsOf = (core, me, lane) => { const {deal} = measure(core, me, lane); return deal.share / deal.all >= MELTS ? Object.entries(deal.burn).sort((a, b) => b[1] - a[1])[0][0] : null; };
 /** Việc của `me` trong giao tranh này. `strong`: những người đang mạnh hơn hẳn phần còn lại, chỉ biết khi trận đã bắt đầu. Chưa biết địch, hoặc tướng không có trong Core, thì trả về null. */
 export function clashPlan(core, {me, lane, allies, enemies, strong = [], weak = false}) {
+  // Một trận hỏi việc này nhiều lần với cùng dữ kiện: mỗi thẻ địch, mỗi dòng dặn giữ chiêu. Chỉ giữ kết quả của câu hỏi gần nhất.
+  const id = JSON.stringify([me, lane, allies, enemies, strong, weak]), last = once(core, 'clash', () => ({}));
+  if (last.id !== id) { last.plan = workOut(core, {me, lane, allies, enemies, strong, weak}); last.id = id; }
+  return last.plan;
+}
+function workOut(core, {me, lane, allies, enemies, strong, weak}) {
   const [foes, mates] = [enemies, allies].map(side => Object.entries(side).filter(([, n]) => known(core, n)));
   if (!known(core, me) || !foes.length) return null;
   // Khi sức đánh lâu nhỉnh hơn loạt chiêu đầu, chỉ tướng mỏng mới ưu tiên dồn chiêu rồi rút.

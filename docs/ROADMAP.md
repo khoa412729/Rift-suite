@@ -847,6 +847,7 @@ Năm đề được sửa vì chấm nhầm. Đề 12 và 13 đạt nhầm nhờ
 - Lý do chọn, khắc chế và phối hợp chỉ nói điều đúng với đường đang đi: lý do về đi đường không hiện cho hai tướng khác đường, lời về Trừng Phạt không hiện cho người không đi rừng. Đội địch phối hợp thì câu chữ gọi đúng "đội ta".
 - Thẻ viết sẵn chỉ dặn việc bộ chiêu đang chơi làm được (`doable`, `withDeed` trong `why.js`).
 - Tướng người dùng tự thêm, chưa có trong Core, không còn làm hỏng bước Sẵn sàng.
+- Kết luận giao tranh được dùng lại trong cùng một trận thay vì tính lại cho từng thẻ địch: bước Sẵn sàng tính nhanh hơn trước lần soát khoảng một phần ba, lời khuyên không đổi.
 
 Trọng số của `meet.js` tính lại sau khi luật đổi, đo trên cặp khắc chế và phối hợp đã biết (`lab/bench.mjs`): xếp hạng khắc chế 0,704 giữ nguyên, điểm app hiện 0,727 thành 0,728, số cặp đúng chiều 387 thành 386 trên 500, phối hợp 0,742 thành 0,743. Các thay đổi này nhỏ hơn khoảng tin cậy.
 

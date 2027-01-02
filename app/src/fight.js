@@ -398,7 +398,7 @@ function heldKeys(p, {keys = [], once = null, spent = null}) {
 }
 /** Câu giao tranh theo kết luận của Lab. Trả về cùng khuôn với phần của Master Yi, thêm nhiệm vụ và loại việc. */
 function clashLines(data, draft, covered, said) {
-  const p = data.core && !rideLines(data, draft) ? clashPlan(coreOf(data), draft) : null;
+  const plan = data.core && !rideLines(data, draft) ? clashPlan(coreOf(data), draft) : null, p = plan && {...plan};
   if (!p) return null;
   // Câu dặn lúc bạn đang mạnh đã nói chiêu lướt hồi lại thì không nhắc lần nữa.
   if (/hồi lại ngay/.test([covered].flat().join(' '))) p.renew = null;

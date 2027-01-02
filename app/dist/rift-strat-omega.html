@@ -4585,7 +4585,7 @@ return top ? {name: top.name, gold: top.gold, by: top.by, whole: !['magic', 'phy
 return {scale, gearShift, gearPlan, towerFoe, goldOf, firstPart};
 })();
 const $lab_clash = (() => {
-const {known, kitOf, most, mid, unit, usualOf} = $lab_unit;
+const {known, kitOf, most, mid, once, unit, usualOf} = $lab_unit;
 const {HARD, LOCK, isFrontline, isThin, lands, lasts, leansOnAttacks, openerOf, saverOf, swell, targetOf, trouble} = $lab_fight;
 const {role} = $lab_role;
 const {measure} = $lab_measure;
@@ -4874,6 +4874,11 @@ return hook?.hush && x ? {key: hook.hush, who: x.who, flee: x.flee} : null;
 const MELTS = 0.12;
 const meltsOf = (core, me, lane) => { const {deal} = measure(core, me, lane); return deal.share / deal.all >= MELTS ? Object.entries(deal.burn).sort((a, b) => b[1] - a[1])[0][0] : null; };
 function clashPlan(core, {me, lane, allies, enemies, strong = [], weak = false}) {
+const id = JSON.stringify([me, lane, allies, enemies, strong, weak]), last = once(core, 'clash', () => ({}));
+if (last.id !== id) { last.plan = workOut(core, {me, lane, allies, enemies, strong, weak}); last.id = id; }
+return last.plan;
+}
+function workOut(core, {me, lane, allies, enemies, strong, weak}) {
 const [foes, mates] = [enemies, allies].map(side => Object.entries(side).filter(([, n]) => known(core, n)));
 if (!known(core, me) || !foes.length) return null;
 const mine = role(core, me, lane), bursts = mine.burst >= 0.6 && mine.burst > mine.steady - (isThin(core, me, lane) ? 0.1 : 0), style = styleOf(core, me, lane), melee = ['melee', 'shield'].includes(style), load = loadOf(core, me), pin = loadPin(core, me) ?? pinOf(core, me) ?? (melee ? dragOf(core, me) : null), go = goOf(core, me), bolts = !melee && (style === 'shoot' || pin?.bolt), up = swell(strong), hook = reelOf(core, me, lane), lures = lureOf(core, foes, hook), rushes = hook ? diversOf(core, foes).map(d => d.who) : [], pull = hook ? foes.filter(([, n]) => !lures.some(x => x.who === n) && !attaches(core, n) && !isHidden(core, n)) : foes.filter(([, n]) => !attaches(core, n)), aim = targetOf(core, me, pull.length ? pull : foes, n => (bolts && kitOf(core, n).some(({f}) => has(f, 'wall')) ? 0.6 : 1) * (!hook ? 1 : (slipOf(core, n) ? SLIPS : 1) * (rushes.includes(n) ? COMES : 1)) * up(n)), target = aim.who, tough = mine.tough >= STURDY;
@@ -8202,7 +8207,7 @@ const rush = p.divers.slice(0, 2).map(d => d.who), busy = [['open', 'enter'].inc
 return Object.fromEntries([...all.map(k => [k, ['guard', 'stay'].includes(p.job) || p.crowd ? rush : []]), ...busy.map(k => [k, []])].filter(([k]) => k));
 }
 function clashLines(data, draft, covered, said) {
-const p = data.core && !rideLines(data, draft) ? clashPlan(coreOf(data), draft) : null;
+const plan = data.core && !rideLines(data, draft) ? clashPlan(coreOf(data), draft) : null, p = plan && {...plan};
 if (!p) return null;
 if (/hồi lại ngay/.test([covered].flat().join(' '))) p.renew = null;
 if (p.pin && p.job !== 'stay' && (p.near || p.job === 'enter' && p.pin.key !== p.go?.key) && draft.live && [covered].flat().join(' ').split(/(?<=\.) /).some(l => !l.includes(p.target) && new RegExp(`(?:dùng|nối) ${p.pin.key}(?![\\p{L}'])(?! của \\p{Lu})`, 'u').test(l.replace(/\p{Lu}[\p{L}'.]*(?: đã)? dùng [QWER]/gu, '')))) p.spoken = true;
