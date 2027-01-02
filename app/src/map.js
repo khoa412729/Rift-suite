@@ -105,7 +105,7 @@ function firstPick(data, draft, edges, peak) {
   if (bot === undefined || top === undefined) return null;
   const name = n => n === draft.me ? 'bạn' : n, foe = draft.enemies.jungle, jungle = edges.find(e => e.lane === 'jungle')?.marks[2] ?? 0;
   if (bot < 0 && top < 0) return {side: null, text: `Đường Baron và đường Rồng đều yếu hơn ở cấp 5: chỉ lấy mục tiêu khi ${foe ?? 'rừng địch'} lộ diện ở phía đối diện.`};
-  if (bot > top) return {side: 'dragon', text: bot > 0 ? `Tranh Rồng: đường Rồng mạnh hơn ở cấp 5, ${name(us.baron)} chỉ cần giữ trụ.` : 'Tranh Rồng: đường Rồng cân sức, đường Baron yếu hơn nên khó giành Sứ Giả.'};
+  if (bot > top) return {side: 'dragon', text: bot > 0 ? `Tranh Rồng: đường Rồng mạnh hơn ở cấp 5, ${name(us.baron)} chỉ cần giữ trụ.` : `Tranh Rồng: đường Rồng cân sức, ${draft.enemies.baron ? `${draft.enemies.baron} mạnh hơn ở đường Baron` : 'đường Baron yếu hơn'} nên khó giành Sứ Giả.`};
   if (top > bot) return {side: 'baron', text: bot < 0 ? top > 0 ? 'Đổi Rồng lấy Sứ Giả: đường Baron mạnh hơn, đường Rồng yếu hơn ở cấp 5.' : 'Ưu tiên Sứ Giả: đường Rồng yếu hơn ở cấp 5, tránh giao tranh ở hang Rồng.' : `Tranh Sứ Giả: đường Baron mạnh hơn ở cấp 5, ${join(on(us, 'dragon').map(name))} giữ trụ phía Rồng.`};
   if (bot > 0) return {side: 'dragon', text: 'Đường Baron và đường Rồng đều mạnh hơn ở cấp 5: lấy Rồng trước rồi chuyển sang Sứ Giả.'};
   if (splits(data, us.baron, 'baron')) return {side: 'baron', text: `Hai phía cân sức: ưu tiên Sứ Giả để phá trụ sớm, mở đường cho ${name(us.baron)} đẩy lẻ.`};

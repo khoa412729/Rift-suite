@@ -264,3 +264,9 @@ test('chiêu lướt hồi lại nhờ dấu: mọi câu lao vào đều nói ch
   // Ở phía bên kia, chiêu đặt dấu là chiêu phải né.
   assert.ok(at('Ahri', 'Diana').some(t => /^Né Q của Diana/.test(t)));
 });
+test('chiêu ném hồi nhanh và chiêu cuối hồi máu: nói lúc nào bật, mỗi câu tối đa 25 từ, câu khác nhau theo đối thủ', () => {
+  const at = (foe, lane = 'baron') => told(CAM(foe, {}, 'Dr. Mundo', lane));
+  for (const n of ['Garen', 'Nasus', 'Renekton', 'Vayne', 'Fiora', 'Yasuo', 'Nunu & Willump', "Cho'Gath", 'Aurelion Sol']) { const l = at(n); for (const t of l) assert.ok(wordCount(t) <= 25, t); assert.ok(l.some(t => /khoảng nửa máu|còn nửa máu/.test(t)), n); assert.ok(!l.some(t => new RegExp(`Chờ ${n} dùng [QWER] rồi mới dùng Q.*lướt`).test(t)), n); }
+  assert.ok(at('Renekton').some(t => /^Nội tại chặn được W của Renekton/.test(t))); assert.ok(at('Renekton').some(t => /bật W khi Renekton áp sát/.test(t))); assert.ok(!at('Vayne').some(t => /bật W khi Vayne áp sát/.test(t)));
+  assert.ok(at('Garen').some(t => /Garen kết liễu bằng R/.test(t)));
+});
