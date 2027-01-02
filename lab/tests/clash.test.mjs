@@ -380,7 +380,7 @@ test('câm lặng trước khống chế: không phải đợi mục tiêu hết
 test('chiêu cuối chỉ để kết liễu: đợi người giữ mạng cho địch trước, và người đánh xa phải tránh khi thấp máu', () => {
   const cho = (...foes) => plan('baron', put('baron', "Cho'Gath"), foes).reap;
   assert.equal(cho('Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Nami').stop, null); assert.deepEqual(cho('Garen', 'Lee Sin', 'Ahri', 'Ashe', 'Zilean').stop, {who: 'Zilean', key: 'R', others: false}); assert.equal(cho('Shen', 'Lee Sin', 'Ahri', 'Ashe', 'Nami').stop.others, true);
-  assert.equal(plan('dragon', put('dragon', 'Jinx'), ["Cho'Gath", 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).doom, "Cho'Gath"); assert.equal(plan('dragon', put('dragon', 'Jinx'), ['Camille', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).doom, null);
+  assert.equal(plan('dragon', put('dragon', 'Jinx'), ["Cho'Gath", 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).doom, "Cho'Gath"); assert.deepEqual((p => [p.doom, p.sweep])(plan('dragon', put('dragon', 'Jinx'), ['Garen', 'Evelynn', 'Ahri', 'Ashe', 'Nami'])), ['Garen', false]); assert.deepEqual((p => [p.doom, p.sweep])(plan('dragon', put('dragon', 'Jinx'), ['Camille', 'Evelynn', 'Ahri', 'Ashe', 'Nami'])), ['Evelynn', true]); assert.equal(plan('dragon', put('dragon', 'Jinx'), ['Camille', 'Lee Sin', 'Ahri', 'Ashe', 'Nami']).doom, null);
 });
 test('người đánh gần còn khống chế thứ hai thì giữ lại để ngắt chiêu cuối phải đứng vận', () => {
   const halt = mid => plan('baron', put('baron', "Cho'Gath"), ['Garen', 'Lee Sin', mid, 'Ashe', 'Nami']).halt;
